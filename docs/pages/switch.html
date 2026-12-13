@@ -1,0 +1,264 @@
+<div class="doc-content" data-slug="switch" data-title="Switch">
+  <h1 class="sr-only" tabindex="-1">Switch — Webzicon UI documentation</h1>
+<section id="switch" class="doc-section">
+  <h2 class="doc-section-title">Switch</h2>
+  <p class="doc-requires"><span class="badge badge-green">CSS only</span><span>Link <code>webzicon-ui.css</code> — no JavaScript involved.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A switch is for a setting that takes effect the moment you flip it: notifications on, a rule active, a feature turned off. A checkbox is for an answer that will be submitted with the rest of a form. That is the whole distinction, and getting it wrong is the most common misuse of this control: a switch inside a form with a Save button promises something it does not deliver, because the person flipped it and nothing happened. If there is a Save button, use a checkbox.</p>
+
+  <div id="switch-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a switch for a setting that takes effect the moment it is flipped, such as a notification preference in a settings list. If the value is submitted with the rest of a form behind a Save button, use a <a href="?page=checkbox-radio">checkbox</a> instead, because a switch promises an immediate change.</p>
+    <p class="doc-section-desc">When the two states are not simply on and off, or there are more than two, use radios or a segmented <a href="?page=button-group">button group</a>. Whatever you choose, flipping a switch should produce a visible result, such as a <a href="?page=toasts">toast</a> confirming the change was saved, as every switch on this page does.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="switch-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">It is a real checkbox with <code>role="switch"</code>, so the keyboard behavior, the focus ring and the form value all come from the browser; only the track and knob are drawn. The label wraps the whole control, so the text is part of the target, and it is only as wide as the switch and its text, so clicking the empty space beside it does nothing. Write that text as the thing being switched rather than its state: "Email notifications", not "Turn off email notifications", because the label has to stay true in both positions.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: Space toggles it</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="stack-sm">
+            <label class="switch"><input type="checkbox" role="switch" class="switch-input" checked data-doc-sw="Email notifications"><span class="switch-track"></span> Email notifications</label>
+            <label class="switch"><input type="checkbox" role="switch" class="switch-input" data-doc-sw="The weekly sales summary"><span class="switch-track"></span> Weekly sales summary</label>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack-sm"&gt;
+  &lt;label class="switch"&gt;&lt;input type="checkbox" role="switch" class="switch-input" checked data-doc-sw="Email notifications"&gt;&lt;span class="switch-track"&gt;&lt;/span&gt; Email notifications&lt;/label&gt;
+  &lt;label class="switch"&gt;&lt;input type="checkbox" role="switch" class="switch-input" data-doc-sw="The weekly sales summary"&gt;&lt;span class="switch-track"&gt;&lt;/span&gt; Weekly sales summary&lt;/label&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="switch-settings" class="doc-subsection">
+      <h2 class="doc-subsection-title">In a settings list</h2>
+      <p class="doc-section-desc">Switches earn their place in a list of independent settings, where each row is one thing that turns on and off and takes effect immediately. Give a row help text when the consequence is not obvious from four words, and put that text under the label rather than in a tooltip, because a setting people have to hover to understand is a setting they will get wrong.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: Order Desk notification settings</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="stack">
+            <div>
+              <label class="switch"><input type="checkbox" role="switch" class="switch-input" checked aria-describedby="doc-sw-h1" data-doc-sw="Order status emails"><span class="switch-track"></span> Order status emails</label>
+              <p class="form-help" id="doc-sw-h1">A message to the customer whenever their order changes status.</p>
+            </div>
+            <div>
+              <label class="switch"><input type="checkbox" role="switch" class="switch-input" aria-describedby="doc-sw-h2" data-doc-sw="Low stock alerts"><span class="switch-track"></span> Low stock alerts</label>
+              <p class="form-help" id="doc-sw-h2">An email to the team when a product falls below five in stock.</p>
+            </div>
+            <div>
+              <label class="switch"><input type="checkbox" role="switch" class="switch-input" aria-describedby="doc-sw-h3" data-doc-sw="Anonymous sales statistics"><span class="switch-track"></span> Share anonymous sales statistics</label>
+              <p class="form-help" id="doc-sw-h3">Region totals only. No names or order numbers ever leave Order Desk.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack"&gt;
+  &lt;div&gt;
+    &lt;label class="switch"&gt;&lt;input type="checkbox" role="switch" class="switch-input" checked aria-describedby="doc-sw-h1" data-doc-sw="Order status emails"&gt;&lt;span class="switch-track"&gt;&lt;/span&gt; Order status emails&lt;/label&gt;
+    &lt;p class="form-help" id="doc-sw-h1"&gt;A message to the customer whenever their order changes status.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;label class="switch"&gt;&lt;input type="checkbox" role="switch" class="switch-input" aria-describedby="doc-sw-h2" data-doc-sw="Low stock alerts"&gt;&lt;span class="switch-track"&gt;&lt;/span&gt; Low stock alerts&lt;/label&gt;
+    &lt;p class="form-help" id="doc-sw-h2"&gt;An email to the team when a product falls below five in stock.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;label class="switch"&gt;&lt;input type="checkbox" role="switch" class="switch-input" aria-describedby="doc-sw-h3" data-doc-sw="Anonymous sales statistics"&gt;&lt;span class="switch-track"&gt;&lt;/span&gt; Share anonymous sales statistics&lt;/label&gt;
+    &lt;p class="form-help" id="doc-sw-h3"&gt;Region totals only. No names or order numbers ever leave Order Desk.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="switch-states" class="doc-subsection">
+      <h2 class="doc-subsection-title">States</h2>
+      <p class="doc-section-desc">On, off and disabled. A disabled switch dims its words as well as its track, and needs a reason next to it, more than any other control, because a switch looks like an invitation and a person will try it before they read anything. If the setting depends on another one, say which.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">On, off, and not available yet</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="stack-sm">
+            <label class="switch"><input type="checkbox" role="switch" class="switch-input" checked data-doc-sw="Gift wrap at checkout"><span class="switch-track"></span> Gift wrap at checkout</label>
+            <label class="switch"><input type="checkbox" role="switch" class="switch-input" data-doc-sw="Saturday delivery"><span class="switch-track"></span> Saturday delivery</label>
+            <div>
+              <label class="switch"><input type="checkbox" role="switch" class="switch-input" disabled aria-describedby="doc-sw-dis"><span class="switch-track"></span> Text message updates</label>
+              <p class="form-help" id="doc-sw-dis">Add a mobile number to the store's profile to turn this on.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack-sm"&gt;
+  &lt;label class="switch"&gt;&lt;input type="checkbox" role="switch" class="switch-input" checked data-doc-sw="Gift wrap at checkout"&gt;&lt;span class="switch-track"&gt;&lt;/span&gt; Gift wrap at checkout&lt;/label&gt;
+  &lt;label class="switch"&gt;&lt;input type="checkbox" role="switch" class="switch-input" data-doc-sw="Saturday delivery"&gt;&lt;span class="switch-track"&gt;&lt;/span&gt; Saturday delivery&lt;/label&gt;
+  &lt;div&gt;
+    &lt;label class="switch"&gt;&lt;input type="checkbox" role="switch" class="switch-input" disabled aria-describedby="doc-sw-dis"&gt;&lt;span class="switch-track"&gt;&lt;/span&gt; Text message updates&lt;/label&gt;
+    &lt;p class="form-help" id="doc-sw-dis"&gt;Add a mobile number to the store's profile to turn this on.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="switch-sizes" class="doc-subsection">
+      <h2 class="doc-subsection-title">Sizes</h2>
+      <p class="doc-section-desc"><code>.switch-sm</code> and <code>.switch-lg</code> on the label make the track, the knob and the text a step smaller or larger, to sit with the small and large checkboxes, fields and buttons. <code>--switch-width</code> and <code>--switch-height</code> set any other size; the knob follows the height.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Each size, with its class</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="cluster" style="gap:2rem;">
+            <span class="doc-size"><label class="switch switch-sm"><input type="checkbox" role="switch" class="switch-input" checked data-doc-sw="The small switch"><span class="switch-track"></span> Small</label><span class="doc-size-tag">switch-sm</span></span>
+            <span class="doc-size"><label class="switch"><input type="checkbox" role="switch" class="switch-input" checked data-doc-sw="The default switch"><span class="switch-track"></span> Default</label><span class="doc-size-tag doc-size-default">default</span></span>
+            <span class="doc-size"><label class="switch switch-lg"><input type="checkbox" role="switch" class="switch-input" checked data-doc-sw="The large switch"><span class="switch-track"></span> Large</label><span class="doc-size-tag">switch-lg</span></span>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="cluster" style="gap:2rem;"&gt;
+  &lt;label class="switch switch-sm"&gt;&lt;input type="checkbox" role="switch" class="switch-input" checked data-doc-sw="The small switch"&gt;&lt;span class="switch-track"&gt;&lt;/span&gt; Small&lt;/label&gt;
+  &lt;label class="switch"&gt;&lt;input type="checkbox" role="switch" class="switch-input" checked data-doc-sw="The default switch"&gt;&lt;span class="switch-track"&gt;&lt;/span&gt; Default&lt;/label&gt;
+  &lt;label class="switch switch-lg"&gt;&lt;input type="checkbox" role="switch" class="switch-input" checked data-doc-sw="The large switch"&gt;&lt;span class="switch-track"&gt;&lt;/span&gt; Large&lt;/label&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="switch-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc"><code>role="switch"</code> is what changes the announcement from "checkbox, checked" to "switch, on", which matches what the control looks like and what flipping it does. It stays a checkbox underneath, so <kbd>Space</kbd> toggles it, the focus ring lands on the track, and it submits with the form if it is in one. In right-to-left text the knob starts on the right and slides left, so "on" is always the end of the line.</p>
+    <p class="doc-section-desc">Do not put the state in the label text, such as "Notifications: On" beside a switch that is already on, because a screen reader then announces the state twice and the two can disagree once someone flips it. Since the position of the knob is the only visual signal, the track colors come from the theme's tokens so they hold up in dark and high contrast, and the knob moves as well as the color changing, which is what makes it readable without color at all.</p>
+    <p class="doc-section-desc">The strongest thing you can do for a switch is make the change visible somewhere other than the switch. Flipping one should produce a result a person can see, such as a list that filters or a toast confirming it saved, because the control promises immediacy and silence breaks that promise.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Classes</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;label class="switch"&gt;
+    &lt;input type="checkbox" role="switch" class="switch-input" checked&gt;
+    &lt;span class="switch-track"&gt;&lt;/span&gt;
+    Order status emails
+&lt;/label&gt;
+
+&lt;!-- with an explanation, connected for screen readers --&gt;
+&lt;label class="switch"&gt;
+    &lt;input type="checkbox" role="switch" class="switch-input"
+           aria-describedby="stock-help"&gt;
+    &lt;span class="switch-track"&gt;&lt;/span&gt;
+    Low stock alerts
+&lt;/label&gt;
+&lt;p class="form-help" id="stock-help"&gt;An email when stock falls below five.&lt;/p&gt;
+
+&lt;!-- smaller or larger: on the label --&gt;
+&lt;label class="switch switch-sm"&gt;…&lt;/label&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* every switch on the page confirms what it changed, as a real
+       setting should */
+    document.querySelectorAll('#switch [data-doc-sw]').forEach(function (input) {
+      input.addEventListener('change', function () {
+        WebziconUI.toast.show(input.getAttribute('data-doc-sw') + ' turned ' + (input.checked ? 'on' : 'off'), { variant: 'success' });
+      });
+    });
+  });
+</script>
+
+<section id="switch-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">A switch is a native checkbox with <code>role=&quot;switch&quot;</code>, so the keyboard behavior is the browser's. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Switch keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Space</kbd></th><td class="desc">Turns the focused switch on or off. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="switch-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Switch classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.switch</code></td><td>Component</td><td class="desc">The label wrapping the whole control.</td></tr>
+        <tr><td><code>.switch-input</code></td><td>Part, inside <code>.switch</code></td><td class="desc">The native checkbox that carries the state.</td></tr>
+        <tr><td><code>.switch-track</code></td><td>Part, inside <code>.switch</code></td><td class="desc">The painted track and knob.</td></tr>
+        <tr><td><code>.switch-lg</code></td><td>Modifier, with <code>.switch</code></td><td class="desc"></td></tr>
+        <tr><td><code>.switch-sm</code></td><td>Modifier, with <code>.switch</code></td><td class="desc"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="switch-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;label class=&quot;switch&quot;></code>
+          <span class="anatomy-count">×2</span>
+          <span class="anatomy-role">The label wrapping the whole control.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;input class=&quot;switch-input&quot;></code>
+            <span class="anatomy-role">The native checkbox that carries the state.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;span class=&quot;switch-track&quot;></code>
+            <span class="anatomy-role">The painted track and knob.</span>
+          </div>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/switch.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Switch&amp;body=Page%3A%20Switch%20(%3Fpage%3Dswitch)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fswitch.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=select">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Select</span>
+      <span class="doc-pager-group">Forms</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=textarea">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Textarea</span>
+      <span class="doc-pager-group">Forms</span>
+    </a>
+</nav>
+</div>

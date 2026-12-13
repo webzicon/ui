@@ -1,0 +1,232 @@
+<div class="doc-content" data-slug="exit-page" data-title="Exit This Page">
+  <h1 class="sr-only" tabindex="-1">Exit This Page — Webzicon UI documentation</h1>
+<section id="exit-page" class="doc-section">
+  <h2 class="doc-section-title">Exit This Page</h2>
+  <p class="doc-requires"><span class="badge badge-gray">JS optional</span><span>Works with the stylesheet alone; <code>webzicon-ui.js</code> adds <code>data-exit-page</code>. The link works on its own; <code>data-exit-page</code> adds the instant blanking and the triple-Shift shortcut.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A control that leaves the site at once and puts something neutral in its place. It is for services somebody might be reading in danger, such as domestic abuse resources, crisis lines and some counseling services, where being seen on the page is the risk. Pressing it, or pressing <kbd>Shift</kbd> three times, blanks the page and <em>replaces</em> the history entry, so the Back button does not return here.</p>
+  <p class="doc-section-desc">It follows the GOV.UK Design System's Exit this page component. It is a safety feature rather than a convenience, and everything about how it is placed follows from that.</p>
+
+  <div id="exit-page-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use Exit This Page only on a service that somebody might be reading in danger, where being seen on the page is the risk. On those sites, put it on every page in the same place.</p>
+    <p class="doc-section-desc">It is not a general way out of a page or a journey. To return to the previous step, use a <a href="?page=links">back link</a>, and to leave a journey before it is finished, use an ordinary link or button. On an ordinary service it has no job to do, so leave it out.</p>
+  </div>
+
+  <div id="ep-try" class="doc-subsection">
+    <h2 class="doc-subsection-title">Try it</h2>
+    <p class="doc-section-desc">The frame below is a small support page with the button armed. Press the button, or click inside the frame and press <kbd>Shift</kbd> three times: after the first and second press, dots under the button show how many, and a status line says so. The frame then blanks and shows a weather page, and its Back button does not return. Hold <kbd>Shift</kbd> down and nothing happens, because only separate presses count. Choose the bar to see the layout for phones.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it: leave the page with the button or Shift three times</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack-sm doc-ep-demo">
+          <div class="cluster">
+            <div class="btn-group" role="group" aria-label="Placement" data-segmented id="doc-ep-layout">
+              <button type="button" class="btn btn-outline btn-sm" aria-pressed="true" value="corner">Corner</button>
+              <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="bar">Bar at the top</button>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="doc-ep-reload">Reload the demo</button>
+          </div>
+          <div class="doc-ep-frame" id="doc-ep-frame"></div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack-sm doc-ep-demo"&gt;
+  &lt;div class="cluster"&gt;
+    &lt;div class="btn-group" role="group" aria-label="Placement" data-segmented id="doc-ep-layout"&gt;
+      &lt;button type="button" class="btn btn-outline btn-sm" aria-pressed="true" value="corner"&gt;Corner&lt;/button&gt;
+      &lt;button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="bar"&gt;Bar at the top&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;button type="button" class="btn btn-outline btn-sm" id="doc-ep-reload"&gt;Reload the demo&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="doc-ep-frame" id="doc-ep-frame"&gt;&lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+var holder = document.getElementById('doc-ep-frame');
+if (!holder) return;
+var layout = document.getElementById('doc-ep-layout');
+function asset(sel, attr) {
+  var node = document.querySelector(sel);
+  return node ? node[attr] : '';
+}
+var css = asset('link[rel="stylesheet"][href*="webzicon-ui"]', 'href');
+var icons = asset('link[rel="stylesheet"][href*="webzicon-icons"]', 'href');
+function esc(s) { return String(s).replace(/&amp;/g, '&amp;amp;').replace(/"/g, '&amp;quot;'); }
+
+function build() {
+  var bar = (layout.querySelector('[aria-pressed="true"]') || {}).value === 'bar';
+  var root = document.documentElement;
+  var theme = root.getAttribute('data-theme');
+  var link = '&lt;a class="exit-page" data-exit-page data-exit-href="' + esc(NEUTRAL) + '" href="' + esc(NEUTRAL) + '"&gt;Exit this page&lt;/a&gt;';
+  var doc = '&lt;!doctype html&gt;&lt;html lang="en" dir="' + (root.getAttribute('dir') || 'ltr') + '"' + (theme ? ' data-theme="' + esc(theme) + '"' : '') + '&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;' +
+    '&lt;link rel="stylesheet" href="' + esc(css) + '"&gt;' + (icons ? '&lt;link rel="stylesheet" href="' + esc(icons) + '"&gt;' : '') +
+    '&lt;style&gt;body{margin:0;background:var(--surface);color:var(--text);font-family:var(--font-sans);font-size:var(--text-sm)}main{padding:1rem 1.25rem;max-width:40rem}h1{font-size:var(--text-lg);margin:0 0 .5rem;padding-inline-end:' + (bar ? '0' : '10rem') + '}p{margin:0 0 .75rem;color:var(--text-secondary)}&lt;/style&gt;' +
+    '&lt;title&gt;Family support line&lt;/title&gt;&lt;/head&gt;&lt;body&gt;' +
+    (bar ? '&lt;div class="exit-page-bar"&gt;' + link + '&lt;/div&gt;' : link) +
+    '&lt;main&gt;&lt;h1&gt;Family support line&lt;/h1&gt;' +
+    '&lt;p&gt;You can talk to us in confidence, day or night. We will not tell anyone you called.&lt;/p&gt;' +
+    '&lt;p&gt;To leave quickly, press the Exit this page button or press Shift three times. This hides the page from the Back button. It does not clear your browsing history.&lt;/p&gt;' +
+    '&lt;p&gt;If you are in danger now, call 911.&lt;/p&gt;' +
+    '&lt;p&gt;We can help you make a plan to stay safe, find somewhere to stay, and understand your options. Everything you tell us stays between us.&lt;/p&gt;&lt;/main&gt;' +
+    '&lt;script src="' + esc(js) + '"&gt;&lt;\/script&gt;&lt;/body&gt;&lt;/html&gt;';
+  var frame = document.createElement('iframe');
+  frame.title = 'Exit this page demo';
+  frame.className = 'doc-ep-iframe';
+  frame.srcdoc = doc;
+  /* a new frame each time, so the demo adds nothing to the page's history */
+  holder.replaceChildren(frame);
+}
+layout.addEventListener('click', function (e) { if (e.target.closest('button')) setTimeout(build); });
+document.getElementById('doc-ep-reload').addEventListener('click', build);
+build();</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="ep-placement" class="doc-subsection">
+      <h2 class="doc-subsection-title">Placement</h2>
+      <p class="doc-section-desc">Keep it visible on every page, in the same position, and first in the tab order: somebody reaching for it is not going to hunt. Do not hide it behind a menu, do not let it scroll away, and do not soften the label. "Exit this page" is understood, where a euphemism costs the seconds it exists to save.</p>
+      <p class="doc-section-desc">On its own, <code>.exit-page</code> floats in the top corner at the end of the line, top right in English and top left in a right-to-left page, over whatever is there. On a phone that corner is usually the page's heading or menu, so wrap it in <code>.exit-page-bar</code>: a strip across the top that holds the button in the flow, so it covers nothing, and sticks as the page scrolls, so it is never out of reach.</p>
+    </div>
+
+    <div id="ep-honesty" class="doc-subsection">
+      <h2 class="doc-subsection-title">What it does, and what it does not</h2>
+      <p class="doc-section-desc">On the way out, the script empties the page and its title at once, so nothing is left on screen while the next site loads, and replaces the history entry. It also tells the browser not to send the address of this page to the neutral site, and the link carries <code>rel="noreferrer nofollow"</code>, so the weather site's records do not show where the visitor came from.</p>
+      <p class="doc-section-desc">Be honest about what it does not do. It does not clear the browser history, a shared account's synced history or a router log. Pair the button with a short line explaining how to clear history properly, and link to fuller guidance: a button that implies more safety than it delivers is dangerous in a way an ordinary component never is.</p>
+      <div class="doc-callout doc-callout-info">
+        <div>Test it in the browsers your visitors actually use, and test the <kbd>Shift</kbd> shortcut with a keyboard as well as by clicking. This is the one component where a silent failure has consequences beyond the interface.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ep-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Being first in the tab order is the accessibility requirement here, not a nicety: somebody using a keyboard has to reach it in one press from the top of any page. It stays in a fixed position so it does not move between pages, and it never scrolls out of reach.</p>
+    <p class="doc-section-desc">Use a link with a real <code>href</code> to the neutral site, so it works when JavaScript is unavailable. The triple-<kbd>Shift</kbd> shortcut is an addition for people who cannot reach the pointer quickly. Mention it in the page's guidance rather than leaving it to be discovered. Each press shows a dot and updates a status line, so the shortcut tells sighted and screen reader users alike that it is working, and a key held down counts once.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Attributes</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;!-- first in the document, so it is the first tab stop --&gt;
+&lt;a class="exit-page" data-exit-page
+   data-exit-href="https://www.weather.gov"
+   href="https://www.weather.gov"&gt;Exit this page&lt;/a&gt;
+&lt;!-- the script adds rel="noreferrer nofollow", the three dots and a status line --&gt;
+
+&lt;!-- and, in the page, what it does not do: --&gt;
+&lt;p&gt;To leave quickly, press Shift three times. This hides the page from
+   the Back button. It does not clear your browsing history.
+   &lt;a href="/staying-safe-online"&gt;How to clear your history&lt;/a&gt;.&lt;/p&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var holder = document.getElementById('doc-ep-frame');
+    if (!holder) return;
+    var layout = document.getElementById('doc-ep-layout');
+    function asset(sel, attr) {
+      var node = document.querySelector(sel);
+      return node ? node[attr] : '';
+    }
+    var css = asset('link[rel="stylesheet"][href*="webzicon-ui"]', 'href');
+    var icons = asset('link[rel="stylesheet"][href*="webzicon-icons"]', 'href');
+    var js = asset('script[src*="webzicon-ui"]', 'src');
+    var NEUTRAL = 'data:text/html;charset=utf-8,' + encodeURIComponent(
+      '<!doctype html><html lang="en"><meta charset="utf-8"><title>Weather</title>' +
+      '<body style="font-family:system-ui,sans-serif;margin:1.5rem;color:#1f2937;background:#f8fafc">' +
+      '<h1 style="font-size:1.25rem;margin:0 0 .5rem">Today\'s forecast</h1>' +
+      '<p style="margin:0">Partly cloudy, with a high of 64&deg;F and a light wind from the west.</p></body></html>');
+    function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;'); }
+
+    function build() {
+      var bar = (layout.querySelector('[aria-pressed="true"]') || {}).value === 'bar';
+      var root = document.documentElement;
+      var theme = root.getAttribute('data-theme');
+      var link = '<a class="exit-page" data-exit-page data-exit-href="' + esc(NEUTRAL) + '" href="' + esc(NEUTRAL) + '">Exit this page</a>';
+      var doc = '<!doctype html><html lang="en" dir="' + (root.getAttribute('dir') || 'ltr') + '"' + (theme ? ' data-theme="' + esc(theme) + '"' : '') + '><head><meta charset="utf-8">' +
+        '<link rel="stylesheet" href="' + esc(css) + '">' + (icons ? '<link rel="stylesheet" href="' + esc(icons) + '">' : '') +
+        '<style>body{margin:0;background:var(--surface);color:var(--text);font-family:var(--font-sans);font-size:var(--text-sm)}main{padding:1rem 1.25rem;max-width:40rem}h1{font-size:var(--text-lg);margin:0 0 .5rem;padding-inline-end:' + (bar ? '0' : '10rem') + '}p{margin:0 0 .75rem;color:var(--text-secondary)}</style>' +
+        '<title>Family support line</title></head><body>' +
+        (bar ? '<div class="exit-page-bar">' + link + '</div>' : link) +
+        '<main><h1>Family support line</h1>' +
+        '<p>You can talk to us in confidence, day or night. We will not tell anyone you called.</p>' +
+        '<p>To leave quickly, press the Exit this page button or press Shift three times. This hides the page from the Back button. It does not clear your browsing history.</p>' +
+        '<p>If you are in danger now, call 911.</p>' +
+        '<p>We can help you make a plan to stay safe, find somewhere to stay, and understand your options. Everything you tell us stays between us.</p></main>' +
+        '<script src="' + esc(js) + '"><\/script></body></html>';
+      var frame = document.createElement('iframe');
+      frame.title = 'Exit this page demo';
+      frame.className = 'doc-ep-iframe';
+      frame.srcdoc = doc;
+      /* a new frame each time, so the demo adds nothing to the page's history */
+      holder.replaceChildren(frame);
+    }
+    layout.addEventListener('click', function (e) { if (e.target.closest('button')) setTimeout(build); });
+    document.getElementById('doc-ep-reload').addEventListener('click', build);
+    build();
+  });
+</script>
+
+<section id="exit-page-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">These keys work once <code>webzicon-ui.js</code> is loaded. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Exit This Page keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Shift</kbd></th><td class="desc">Pressed three times, each within two seconds of the last, leaves the page at once from anywhere, even a text field. A held Shift counts once, and any other key starts the count over.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd></th><td class="desc">On the button, leaves the page at once and replaces the history entry.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<section id="exit-page-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="exit-page-js-data-exit-page" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>data-exit-page</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-exit-page]');</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-exit-href</code></td><td>Option</td><td class="desc">Where the exit button navigates to; defaults to a neutral page.</td></tr>
+        <tr><td><code>data-exit-page</code></td><td>Option</td><td class="desc">Turns the button into an exit-this-page safety control that blanks and leaves.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/exit-page.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Exit%20This%20Page&amp;body=Page%3A%20Exit%20This%20Page%20(%3Fpage%3Dexit-page)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fexit-page.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=empty-states">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Empty States</span>
+      <span class="doc-pager-group">Feedback</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=loading-overlay">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Loading Overlay</span>
+      <span class="doc-pager-group">Feedback</span>
+    </a>
+</nav>
+</div>

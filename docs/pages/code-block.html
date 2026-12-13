@@ -1,0 +1,705 @@
+<div class="doc-content" data-slug="code-block" data-title="Code Block &amp; Kbd">
+  <h1 class="sr-only" tabindex="-1">Code Block &amp; Kbd — Webzicon UI documentation</h1>
+<section id="code-block" class="doc-section">
+  <h2 class="doc-section-title">Code Block &amp; Kbd</h2>
+  <p class="doc-requires"><span class="badge badge-gray">JS optional</span><span>Works with the stylesheet alone; <code>webzicon-ui.js</code> adds <code>WebziconUI.codeBlock</code>, <code>data-code-block</code>. Syntax highlighting is the JavaScript; the plain block is CSS.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In the <a href="?page=packages#pkg-content">Content and code</a> (<code>webzicon-content</code>) package. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A code block shows code, configuration or a command in a monospace panel, colored by language with nothing to install. Add <code>data-code-block="&lt;language&gt;"</code> to a <code>.code-block</code> and the script highlights it through theme tokens, so it reads in light, dark and high contrast. It can number its lines, mark the ones that matter, show a diff, fold a long sample and offer a copy button. It only displays code; it isn't an editor. The highlighting builds text nodes and spans, never markup, so a sample can't inject anything into the page.</p>
+  <p class="doc-section-desc">The native <code>&lt;kbd&gt;</code> element shows a key or a shortcut, styled as a keycap. Keys pressed together, keys pressed in turn, and the modifier that differs between a Mac and everything else are covered <a href="#cb-kbd">below</a>.</p>
+  <div class="doc-example">
+    <div class="doc-example-header">
+        <span class="doc-example-title">An order as Order Desk's API returns it</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+    <div class="doc-example-preview">
+      <div class="code-block-frame" data-code-block="json" data-code-label="GET /api/orders/1284" data-code-copy>
+        <pre class="code-block">{
+  "id": 1284,
+  "customer": "Rosa Delgado",
+  "status": "processing",
+  "placed": "11/24/2026",
+  "items": [
+    { "sku": "JKT-200", "name": "Field jacket", "qty": 1, "price": 148.00 },
+    { "sku": "MUG-014", "name": "Stoneware mug", "qty": 2, "price": 18.50 }
+  ],
+  "total": 185.00,
+  "rush": false
+}</pre>
+      </div>
+    </div>
+    <div class="doc-example-code"><pre data-sample="keep" data-panel="html">&lt;div class="code-block-frame" data-code-block="json"
+     data-code-label="GET /api/orders/1284" data-code-copy&gt;
+  &lt;pre class="code-block"&gt;{
+  "id": 1284,
+  "customer": "Rosa Delgado",
+  …
+}&lt;/pre&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-code-block]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.codeBlock.init(el);
+WebziconUI.codeBlock.highlight(target, lang);
+WebziconUI.codeBlock.tokens(src, lang);
+WebziconUI.codeBlock.registerLanguage(names, rules, flags);
+WebziconUI.codeBlock.languages();</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+  </div>
+
+  <div id="code-block-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a code block for a sample of a few lines or more that people read or copy: an API response, a command, a configuration file, a query. Give it a label and a copy button when people are meant to paste it somewhere, number its lines when you'll refer to them by number, and mark lines when a few of them are the point.</p>
+    <p class="doc-section-desc">For a short name inside running text, a plain <code>&lt;code&gt;</code> styled by <a href="?page=prose">prose</a> is enough. To let people copy a single value such as an order number or a tracking link, a <a href="?page=copy-button">copy button</a> beside the value is lighter. For a key or shortcut in a sentence, use <code>&lt;kbd&gt;</code>.</p>
+  </div>
+
+  <div id="cb-plain" class="doc-subsection">
+    <h2 class="doc-subsection-title">A block on its own</h2>
+    <p class="doc-section-desc">A bare <code>&lt;pre class="code-block"&gt;</code> is the plainest form. Without the script it's still a styled, scrollable block; with <code>data-code-block</code> it's colored and becomes a focusable region you can scroll with the keyboard. <code>data-code-copy</code> on a bare block puts the copy button in its top corner; on a framed block (<a href="#cb-frame">below</a>) it goes in the header.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">A command, with a copy button</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <pre class="code-block" data-code-block="powershell" data-code-copy>Invoke-RestMethod -Uri "https://orders.example.com/api/orders?status=open" -Headers @{ Authorization = "Bearer $token" }</pre>
+      </div>
+      <div class="doc-example-code"><pre data-sample="keep" data-panel="html">&lt;pre class="code-block" data-code-block="powershell" data-code-copy&gt;Invoke-RestMethod …&lt;/pre&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-code-block]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.codeBlock.init(el);
+WebziconUI.codeBlock.highlight(target, lang);
+WebziconUI.codeBlock.tokens(src, lang);
+WebziconUI.codeBlock.registerLanguage(names, rules, flags);
+WebziconUI.codeBlock.languages();</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="cb-lines" class="doc-subsection">
+    <h2 class="doc-subsection-title">Line numbers and wrapping</h2>
+    <p class="doc-section-desc"><code>data-code-lines</code> numbers every line. The numbers stay in view while a wide sample scrolls sideways, screen readers skip them, and the copy button leaves them out. Add <code>.code-wrap</code> to the block or its frame to wrap long lines instead of scrolling, which suits prose-like text such as Markdown. The two combine: a wrapped line keeps its one number beside its first row.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">A build pipeline, and release notes that wrap</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-cb-pair">
+          <div class="code-block-frame" data-code-block="yaml" data-code-label="build.yml" data-code-lines>
+            <pre class="code-block"># Build and test Order Desk on every push
+name: build
+on:
+  push:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm test</pre>
+          </div>
+          <div class="code-block-frame code-wrap" data-code-block="markdown" data-code-label="release_notes.md" data-code-lines>
+            <pre class="code-block"># Order Desk 4.2
+
+- [x] Rush orders show a red flag on the order list and on the packing slip, so the warehouse can pull them first
+- [x] Refunds over $500 need a second approval from Finance before they're sent
+- [ ] Customers can track a return from the **Orders** page
+See the [changelog](changelog.md) for every change.</pre>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-sample="keep" data-panel="html">&lt;div class="code-block-frame" data-code-block="yaml"
+     data-code-label="build.yml" data-code-lines&gt;…&lt;/div&gt;
+
+&lt;div class="code-block-frame code-wrap" data-code-block="markdown"
+     data-code-label="release_notes.md" data-code-lines&gt;…&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-code-block]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.codeBlock.init(el);
+WebziconUI.codeBlock.highlight(target, lang);
+WebziconUI.codeBlock.tokens(src, lang);
+WebziconUI.codeBlock.registerLanguage(names, rules, flags);
+WebziconUI.codeBlock.languages();</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="cb-marks" class="doc-subsection">
+    <h2 class="doc-subsection-title">Marking lines and showing a diff</h2>
+    <p class="doc-section-desc"><code>data-code-highlight="4-5"</code> marks lines with a soft fill and a bar at their start, for the lines a paragraph is talking about. List single lines and ranges together, as in <code>"2,6-8"</code>. A sample in the <code>diff</code> language shows a change: lines that start with <code>+</code> are added and drawn in green, lines that start with <code>-</code> are removed and drawn in red, and file and hunk headers are muted. A screen reader hears "Highlighted", "Added" or "Removed" before each such line, and a copy leaves those words out.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">The two lines that find late orders, and a change to the shipping rules</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-cb-pair">
+          <div class="code-block-frame" data-code-block="sql" data-code-label="late_orders.sql" data-code-lines data-code-highlight="4-5">
+            <pre class="code-block">-- Orders still open three days after they were placed
+SELECT o.Id, o.Customer, o.PlacedOn, o.Total
+FROM Orders AS o
+WHERE o.Status = 'Open'
+  AND o.PlacedOn &lt; DATEADD(day, -3, GETDATE())
+ORDER BY o.PlacedOn;</pre>
+          </div>
+          <div class="code-block-frame" data-code-block="diff" data-code-label="shipping.yml">
+            <pre class="code-block">--- a/config/shipping.yml
++++ b/config/shipping.yml
+@@ -4,6 +4,7 @@ carriers:
+   standard:
+     days: 5
+-    free_over: 75
++    free_over: 60
+   rush:
+     days: 1
++    cutoff: "2:00 PM"</pre>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-sample="keep" data-panel="html">&lt;div class="code-block-frame" data-code-block="sql" data-code-label="late_orders.sql"
+     data-code-lines data-code-highlight="4-5"&gt;…&lt;/div&gt;
+
+&lt;div class="code-block-frame" data-code-block="diff" data-code-label="shipping.yml"&gt;…&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-code-block]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.codeBlock.init(el);
+WebziconUI.codeBlock.highlight(target, lang);
+WebziconUI.codeBlock.tokens(src, lang);
+WebziconUI.codeBlock.registerLanguage(names, rules, flags);
+WebziconUI.codeBlock.languages();</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="cb-fold" class="doc-subsection">
+    <h2 class="doc-subsection-title">Long samples</h2>
+    <p class="doc-section-desc"><code>data-code-max-lines="10"</code> folds a long sample to its first ten lines under a fade, with a button beneath it that shows the rest and folds it again. The whole sample is still there for a screen reader and for the copy button, and a sample only a line or two longer than the limit isn't folded at all.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">The deploy script, folded to ten lines</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="code-block-frame" data-code-block="powershell" data-code-label="deploy.ps1" data-code-copy data-code-lines data-code-max-lines="10">
+          <pre class="code-block"># Deploy Order Desk to the web server
+param(
+    [string]$Version = "4.2.0",
+    [string]$Site = "order-desk"
+)
+
+$ErrorActionPreference = "Stop"
+$source = "\\build\order-desk\$Version"
+$target = "D:\sites\$Site"
+
+Write-Host "Deploying Order Desk $Version"
+Stop-WebAppPool -Name $Site
+
+# Keep the last release, in case we need to roll back
+if (Test-Path "$target\current") {
+    Move-Item "$target\current" "$target\previous" -Force
+}
+
+Copy-Item $source "$target\current" -Recurse
+Start-WebAppPool -Name $Site
+
+$status = (Invoke-WebRequest "https://orders.example.com/health").StatusCode
+if ($status -ne 200) {
+    throw "Health check failed with status $status"
+}
+Write-Host "Order Desk $Version is live"</pre>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-sample="keep" data-panel="html">&lt;div class="code-block-frame" data-code-block="powershell" data-code-label="deploy.ps1"
+     data-code-copy data-code-lines data-code-max-lines="10"&gt;…&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-code-block]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.codeBlock.init(el);
+WebziconUI.codeBlock.highlight(target, lang);
+WebziconUI.codeBlock.tokens(src, lang);
+WebziconUI.codeBlock.registerLanguage(names, rules, flags);
+WebziconUI.codeBlock.languages();</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="cb-frame" class="doc-subsection">
+    <h2 class="doc-subsection-title">Label and copy button</h2>
+    <p class="doc-section-desc">Wrap the <code>&lt;pre&gt;</code> in a <code>.code-block-frame</code> and it gets a header. <code>data-code-label</code> names the sample, and a file name or an address works well; without a label the header shows the language's name. <code>data-code-copy</code> adds an icon copy button that copies the code as written, without the highlighting, the line numbers or the words for screen readers. Its clipboard turns into a green check once it has copied, and "Copied to clipboard" is announced.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">A label, and the language's name in its place</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-cb-pair">
+          <div class="code-block-frame" data-code-block="csharp" data-code-copy>
+            <pre class="code-block">// Look up one order
+app.MapGet("/api/orders/{id}", async (int id, IOrderStore store) =&gt;
+{
+    var order = await store.FindAsync(id);
+    return order is null ? Results.NotFound() : Results.Ok(order);
+});</pre>
+          </div>
+          <div class="code-block-frame" data-code-block="python" data-code-label="refund_total.py" data-code-copy>
+            <pre class="code-block"># Total the refunds in a CSV export
+import csv
+
+def refund_total(path: str) -&gt; float:
+    with open(path) as f:
+        return sum(float(row["amount"]) for row in csv.DictReader(f))</pre>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-sample="keep" data-panel="html">&lt;div class="code-block-frame" data-code-block="csharp" data-code-copy&gt;…&lt;/div&gt;
+
+&lt;div class="code-block-frame" data-code-block="python"
+     data-code-label="refund_total.py" data-code-copy&gt;…&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-code-block]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.codeBlock.init(el);
+WebziconUI.codeBlock.highlight(target, lang);
+WebziconUI.codeBlock.tokens(src, lang);
+WebziconUI.codeBlock.registerLanguage(names, rules, flags);
+WebziconUI.codeBlock.languages();</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="cb-languages" class="doc-subsection">
+    <h2 class="doc-subsection-title">Languages</h2>
+    <p class="doc-section-desc">Fifteen languages ship with the script. Each is a short list of rules, so a construct no rule knows is left in the text color rather than colored wrongly, and a language name the script doesn't know leaves the block uncolored but otherwise styled. The name is case-insensitive, and any alias works.</p>
+    <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Languages and what each one colors">
+      <table class="doc-prop-table">
+        <thead><tr><th scope="col">Language</th><th scope="col">Aliases</th><th scope="col">What it colors</th></tr></thead>
+        <tbody>
+          <tr><td><code>html</code></td><td><code>xml</code>, <code>markup</code></td><td class="desc">Tags, attributes, strings and comments, plus script keywords inside the markup.</td></tr>
+          <tr><td><code>js</code></td><td><code>javascript</code>, <code>ts</code>, <code>typescript</code></td><td class="desc">Comments, strings (template literals too), keywords and numbers.</td></tr>
+          <tr><td><code>jsx</code></td><td><code>tsx</code></td><td class="desc">Everything in <code>js</code>, plus tags and attributes inside the script.</td></tr>
+          <tr><td><code>css</code></td><td>none</td><td class="desc">Comments, at-rules, custom properties, property names, selectors, hex colors and values with units.</td></tr>
+          <tr><td><code>scss</code></td><td>none</td><td class="desc">Everything in <code>css</code>, plus line comments, <code>$variables</code>, placeholders, <code>&amp;</code> and <code>!default</code>.</td></tr>
+          <tr><td><code>json</code></td><td>none</td><td class="desc">Property names, string values, literals and numbers.</td></tr>
+          <tr><td><code>yaml</code></td><td><code>yml</code></td><td class="desc">Comments, document markers, keys, strings, anchors and aliases, tags, literals and numbers.</td></tr>
+          <tr><td><code>markdown</code></td><td><code>md</code></td><td class="desc">Headings, fenced and inline code, quotes, list markers, task boxes, links, bold, rules and comments.</td></tr>
+          <tr><td><code>csharp</code></td><td><code>cs</code>, <code>c#</code></td><td class="desc">Comments, verbatim and interpolated strings, keywords and numeric suffixes.</td></tr>
+          <tr><td><code>python</code></td><td><code>py</code></td><td class="desc">Comments, triple-quoted and prefixed strings, decorators and keywords.</td></tr>
+          <tr><td><code>powershell</code></td><td><code>ps</code>, <code>ps1</code>, <code>pwsh</code></td><td class="desc">Comment blocks, strings with backtick escapes, <code>$variables</code>, Verb-Noun cmdlets, parameters and keywords.</td></tr>
+          <tr><td><code>bash</code></td><td><code>sh</code>, <code>shell</code>, <code>zsh</code></td><td class="desc">Comments, strings, <code>$variables</code> and keywords.</td></tr>
+          <tr><td><code>sql</code></td><td><code>tsql</code>, <code>t-sql</code>, <code>mssql</code></td><td class="desc">Comments (block comments nested one level), strings including <code>N'…'</code>, quoted names in brackets, quotes or backticks and <code>#temp</code> tables (in the text color, so no keyword inside them is colored), <code>@variables</code> and <code>@@functions</code>, T-SQL keywords and types in any case, and numbers.</td></tr>
+          <tr><td><code>dockerfile</code></td><td><code>docker</code></td><td class="desc">Instructions in any case, comments, strings, <code>$variables</code>, <code>--flags</code> and numbers.</td></tr>
+          <tr><td><code>diff</code></td><td><code>patch</code></td><td class="desc">File and hunk headers, and added and removed lines drawn as green and red rows.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="doc-section-desc">A framework that renders the code itself, such as React or Blazor, can call <code>WebziconUI.codeBlock.tokens(code, language)</code> for the colored pieces without letting the script touch the page (see <a href="?page=install#install-lifecycle">Installation</a>).</p>
+  </div>
+
+  <div id="cb-custom" class="doc-subsection">
+    <h2 class="doc-subsection-title">Custom languages</h2>
+    <p class="doc-section-desc">Register a language of your own with <code>WebziconUI.codeBlock.registerLanguage(names, rules)</code> before the block initializes, or call <code>WebziconUI.codeBlock.highlight(el, name)</code> after. A language is an ordered list of <code>[className, regexSource]</code> rules: at each position the first rule that matches wins, and text no rule claims stays plain. Use only non-capturing groups <code>(?:…)</code> inside a rule. The token classes are <code>hl-tag</code>, <code>hl-attr</code>, <code>hl-string</code>, <code>hl-keyword</code>, <code>hl-number</code>, <code>hl-variable</code>, <code>hl-symbol</code> for punctuation, <code>hl-ident</code> for a name drawn in the text color, and <code>hl-comment</code>, each mapped to theme tokens.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">An INI file for the warehouse printers</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="code-block-frame" data-code-block="ini" data-code-label="printers.ini" id="demo-ini-frame">
+          <pre class="code-block" id="demo-ini">; label printers in the Northeast warehouse
+[packing]
+host = printer-04.example.com
+port = 9100
+color = false</pre>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-code-language="javascript" data-sample="keep" data-panel="html">WebziconUI.codeBlock.registerLanguage('ini', [
+    ['hl-comment', '[;#][^\\n]*'],
+    ['hl-tag', '^\\[[^\\]\\n]+\\]'],
+    ['hl-attr', '^[A-Za-z_][\\w.-]*(?=\\s*=)'],
+    ['hl-keyword', '\\b(?:true|false)\\b'],
+    ['hl-number', '\\b\\d+(?:\\.\\d+)?\\b'],
+]);
+WebziconUI.codeBlock.highlight(document.getElementById('printers'), 'ini');</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* the INI language is registered here and the block highlighted after,
+   because the library has already initialized the page's blocks */
+WebziconUI.codeBlock.registerLanguage('ini', [
+  ['hl-comment', '[;#][^\n]*'],
+  ['hl-tag', '^\\[[^\\]\n]+\\]'],
+  ['hl-attr', '^[A-Za-z_][\\w.-]*(?=\\s*=)'],
+  ['hl-keyword', '\\b(?:true|false)\\b'],
+  ['hl-number', '\\b\\d+(?:\\.\\d+)?\\b'],
+]);
+WebziconUI.codeBlock.highlight(document.getElementById('demo-ini'), 'ini');</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="cb-kbd" class="doc-subsection">
+    <h2 class="doc-subsection-title">Kbd</h2>
+    <p class="doc-section-desc">Write each key as its own <code>&lt;kbd&gt;</code>, with the key's usual name, since that text is what a screen reader reads. For keys pressed together, put them inside one outer <code>&lt;kbd&gt;</code>, which is HTML's own pattern for a combination: the outer one draws nothing, and a plus sign goes between the keys. For keys pressed one after another, put them in a <code>.kbd-seq</code>, and "then" goes between them. The joining words are read out too.</p>
+    <p class="doc-section-desc">The modifier a shortcut uses differs by device: Command on a Mac, iPhone or iPad, Ctrl everywhere else. Write <code>&lt;kbd data-kbd="mod"&gt;Ctrl&lt;/kbd&gt;</code> and the script shows ⌘ on an Apple device, read as "Command", and Ctrl elsewhere; without the script it shows what you wrote. <code>alt</code>, <code>shift</code> and <code>ctrl</code> work the same way. Call <code>WebziconUI.kbd.init(el)</code> for a key added after the page loads. Inside a button, a menu or a tooltip a key takes that text's size, and in a tooltip its colors. The <a href="?page=shortcuts">keyboard shortcuts</a> overlay lists an app's shortcuts this way.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Keys, combinations and sequences</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-cb-keys">
+          <p>Press <kbd><kbd data-kbd="mod">Ctrl</kbd><kbd>K</kbd></kbd> to search orders.</p>
+          <p>Press <kbd><kbd data-kbd="mod">Ctrl</kbd><kbd data-kbd="shift">Shift</kbd><kbd>R</kbd></kbd> to mark an order as rush.</p>
+          <p>Press <span class="kbd-seq"><kbd>G</kbd><kbd>I</kbd></span> to go to the inbox, or <kbd>?</kbd> for every shortcut.</p>
+          <div class="cluster">
+            <button type="button" class="btn btn-secondary">Search <kbd><kbd data-kbd="mod">Ctrl</kbd><kbd>K</kbd></kbd></button>
+            <button type="button" class="btn btn-primary" data-tooltip-title="New order" data-tooltip="Starts a new order for a customer"><span>New order</span> <kbd>N</kbd></button>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-sample="keep" data-panel="html">Press &lt;kbd&gt;&lt;kbd data-kbd="mod"&gt;Ctrl&lt;/kbd&gt;&lt;kbd&gt;K&lt;/kbd&gt;&lt;/kbd&gt; to search orders.
+Press &lt;span class="kbd-seq"&gt;&lt;kbd&gt;G&lt;/kbd&gt;&lt;kbd&gt;I&lt;/kbd&gt;&lt;/span&gt; to go to the inbox.</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('kbd[data-kbd]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.kbd.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="cb-markup" class="doc-subsection">
+    <h2 class="doc-subsection-title">The markup it draws</h2>
+    <p class="doc-section-desc">The script writes all of this, so you never write it by hand. It's shown here so you know the parts to style and to find in a test, and this copy is a picture you can't press. A frame gets a <code>.code-block-header</code> with its <code>.code-block-label</code> and copy button. Numbered, marked or changed code becomes a <code>.code-rows</code> of <code>.code-line</code> rows, each with a <code>.code-num</code> and its <code>.code-text</code>, and a row's state is <code>.is-marked</code>, <code>.is-added</code> or <code>.is-removed</code>. Plain highlighted code is the token spans alone.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Three lines, one of them marked</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview" data-anatomy>
+        <div class="code-block-frame" inert>
+          <div class="code-block-header"><span class="code-block-label">late_orders.sql</span><button type="button" class="btn-icon btn-sm code-block-copy" aria-label="Copy code"><span class="icon icon-copy copy-icon" aria-hidden="true"></span><span class="icon icon-check copy-check" aria-hidden="true"></span></button></div>
+          <pre class="code-block" tabindex="-1" role="region" aria-label="late_orders.sql code sample"><code class="code-rows" style="--code-digits: 1"><span class="code-line"><span class="code-num" aria-hidden="true">1</span><span class="code-text"><span class="hl-keyword">SELECT</span> o<span class="hl-symbol">.</span>Id</span></span>
+<span class="code-line is-marked"><span class="code-num" aria-hidden="true">2</span><span class="code-text"><span class="sr-only">Highlighted: </span><span class="hl-keyword">FROM</span> Orders <span class="hl-keyword">AS</span> o</span></span>
+<span class="code-line"><span class="code-num" aria-hidden="true">3</span><span class="code-text"><span class="hl-keyword">WHERE</span> o<span class="hl-symbol">.</span>Status <span class="hl-symbol">=</span> <span class="hl-string">'Open'</span><span class="hl-symbol">;</span></span></span></code></pre>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">        &lt;div class="code-block-frame" inert&gt;
+          &lt;div class="code-block-header"&gt;&lt;span class="code-block-label"&gt;late_orders.sql&lt;/span&gt;&lt;button type="button" class="btn-icon btn-sm code-block-copy" aria-label="Copy code"&gt;&lt;span class="icon icon-copy copy-icon" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="icon icon-check copy-check" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+          &lt;pre class="code-block" tabindex="-1" role="region" aria-label="late_orders.sql code sample"&gt;&lt;code class="code-rows" style="--code-digits: 1"&gt;&lt;span class="code-line"&gt;&lt;span class="code-num" aria-hidden="true"&gt;1&lt;/span&gt;&lt;span class="code-text"&gt;&lt;span class="hl-keyword"&gt;SELECT&lt;/span&gt; o&lt;span class="hl-symbol"&gt;.&lt;/span&gt;Id&lt;/span&gt;&lt;/span&gt;
+&lt;span class="code-line is-marked"&gt;&lt;span class="code-num" aria-hidden="true"&gt;2&lt;/span&gt;&lt;span class="code-text"&gt;&lt;span class="sr-only"&gt;Highlighted: &lt;/span&gt;&lt;span class="hl-keyword"&gt;FROM&lt;/span&gt; Orders &lt;span class="hl-keyword"&gt;AS&lt;/span&gt; o&lt;/span&gt;&lt;/span&gt;
+&lt;span class="code-line"&gt;&lt;span class="code-num" aria-hidden="true"&gt;3&lt;/span&gt;&lt;span class="code-text"&gt;&lt;span class="hl-keyword"&gt;WHERE&lt;/span&gt; o&lt;span class="hl-symbol"&gt;.&lt;/span&gt;Status &lt;span class="hl-symbol"&gt;=&lt;/span&gt; &lt;span class="hl-string"&gt;'Open'&lt;/span&gt;&lt;span class="hl-symbol"&gt;;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+        &lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="code-block-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">With <code>data-code-block</code>, the script makes the <code>&lt;pre&gt;</code> a focusable region (<code>tabindex="0"</code> and <code>role="region"</code>), so keyboard users can reach a wide sample and scroll it sideways. It names the region from <code>data-code-label</code>, as in "late_orders.sql code sample", or from the language, as in "C# code sample". A plain <code>.code-block</code> without the attribute needs those set by hand. The highlighting only wraps text in spans, so a screen reader reads the code as text. Line numbers are hidden from screen readers, and a marked, added or removed line starts with a word saying so, which a copy leaves out.</p>
+    <p class="doc-section-desc">The copy button is a real icon button named "Copy code", with a tooltip saying the same, and the result is announced in a polite live region. The fold button says how many lines it will show and reports whether the sample is open. A key's text is what a screen reader reads, so write the key's usual name; a platform key shows ⌘ but reads "Command". See the <a href="?page=accessibility">accessibility</a> page for the library-wide rules.</p>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* the INI language is registered here and the block highlighted after,
+       because the library has already initialized the page's blocks */
+    WebziconUI.codeBlock.registerLanguage('ini', [
+      ['hl-comment', '[;#][^\n]*'],
+      ['hl-tag', '^\\[[^\\]\n]+\\]'],
+      ['hl-attr', '^[A-Za-z_][\\w.-]*(?=\\s*=)'],
+      ['hl-keyword', '\\b(?:true|false)\\b'],
+      ['hl-number', '\\b\\d+(?:\\.\\d+)?\\b'],
+    ]);
+    WebziconUI.codeBlock.highlight(document.getElementById('demo-ini'), 'ini');
+  });
+</script>
+
+<section id="code-block-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">With <code>data-code-block</code> the sample becomes a focusable region named after its label or language, so Tab reaches it even when it holds nothing else to focus. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Code Block keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd></th><td class="desc">Scrolls the focused sample up, down or sideways. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="code-block-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Code Block &amp; Kbd classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.code-block-frame</code></td><td>Component</td><td class="desc">A wrapper that gives the block a header with its label or language and an optional copy button.</td></tr>
+        <tr><td><code>.code-block-copy</code></td><td>Part, inside <code>.code-block-frame</code></td><td class="desc">The Code Block's icon copy button, added by data-code-copy.</td></tr>
+        <tr><td><code>.code-block-header</code></td><td>Part, inside <code>.code-block-frame</code></td><td class="desc">The frame's header, built by the script.</td></tr>
+        <tr><td><code>.code-block-label</code></td><td>Part, inside <code>.code-block-frame</code></td><td class="desc">The label in the header: data-code-label, or the language's name.</td></tr>
+        <tr><td><code>.code-wrap</code></td><td>Modifier, with <code>.code-block-frame</code></td><td class="desc">On the block or its frame: long lines wrap instead of scrolling.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="code-block-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;code-block-frame&quot;></code>
+          <span class="anatomy-role">A wrapper that gives the block a header with its label or language and an optional copy button.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;code-block-header&quot;></code>
+            <span class="anatomy-role">The frame's header, built by the script.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;code-block-label&quot;></code>
+              <span class="anatomy-role">The label in the header: data-code-label, or the language's name.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;button class=&quot;btn-icon btn-sm code-block-copy&quot;></code>
+              <span class="anatomy-role">Square icon-only button — it needs its own accessible name.</span>
+            </div>
+            <ul class="anatomy-tree">
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;span class=&quot;icon copy-icon&quot;></code>
+                <span class="anatomy-role">An icon from webzicon-icons.css; one icon-&lt;name> class beside it picks which.</span>
+              </div>
+            </li>
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;span class=&quot;icon copy-check&quot;></code>
+                <span class="anatomy-role">An icon from webzicon-icons.css; one icon-&lt;name> class beside it picks which.</span>
+              </div>
+            </li>
+            </ul>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;pre class=&quot;code-block&quot;></code>
+            <span class="anatomy-role">The monospace panel: a pre that scrolls sideways, or wraps with .code-wrap.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;code class=&quot;code-rows&quot;></code>
+              <span class="anatomy-role">The code drawn as rows, one per line, when it is numbered, marked or a diff.</span>
+            </div>
+            <ul class="anatomy-tree">
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;span class=&quot;code-line&quot;></code>
+                <span class="anatomy-role">One source line; it carries the line's state.</span>
+              </div>
+              <ul class="anatomy-tree">
+              <li>
+                <div class="anatomy-part">
+                  <code>&lt;span class=&quot;code-num&quot;></code>
+                  <span class="anatomy-role">A line's number: sticky while the code scrolls, hidden from screen readers, left out of a copy.</span>
+                </div>
+              </li>
+              <li>
+                <div class="anatomy-part">
+                  <code>&lt;span class=&quot;code-text&quot;></code>
+                  <span class="anatomy-role">A line's code, which wraps beside its number in a wrapping block.</span>
+                </div>
+                <ul class="anatomy-tree">
+                <li>
+                  <div class="anatomy-part">
+                    <code>&lt;span class=&quot;hl-keyword&quot;></code>
+                    <span class="anatomy-role">A highlighted keyword; hl-tag, hl-attr, hl-string, hl-number, hl-variable, hl-symbol, hl-ident and hl-comment are the other token colors.</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="anatomy-part">
+                    <code>&lt;span class=&quot;hl-symbol&quot;></code>
+                    <span class="anatomy-role">Highlighted punctuation and operators.</span>
+                  </div>
+                </li>
+                </ul>
+              </li>
+              </ul>
+            </li>
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;span class=&quot;code-line is-marked&quot;></code>
+                <span class="anatomy-role">One source line; it carries the line's state.</span>
+              </div>
+              <ul class="anatomy-tree">
+              <li>
+                <div class="anatomy-part">
+                  <code>&lt;span class=&quot;code-num&quot;></code>
+                  <span class="anatomy-role">A line's number: sticky while the code scrolls, hidden from screen readers, left out of a copy.</span>
+                </div>
+              </li>
+              <li>
+                <div class="anatomy-part">
+                  <code>&lt;span class=&quot;code-text&quot;></code>
+                  <span class="anatomy-role">A line's code, which wraps beside its number in a wrapping block.</span>
+                </div>
+                <ul class="anatomy-tree">
+                <li>
+                  <div class="anatomy-part">
+                    <code>&lt;span class=&quot;sr-only&quot;></code>
+                    <span class="anatomy-role">Text for screen readers only — it carries the name the visual design leaves implicit.</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="anatomy-part">
+                    <code>&lt;span class=&quot;hl-keyword&quot;></code>
+                    <span class="anatomy-count">×2</span>
+                    <span class="anatomy-role">A highlighted keyword; hl-tag, hl-attr, hl-string, hl-number, hl-variable, hl-symbol, hl-ident and hl-comment are the other token colors.</span>
+                  </div>
+                </li>
+                </ul>
+              </li>
+              </ul>
+            </li>
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;span class=&quot;code-line&quot;></code>
+                <span class="anatomy-role">One source line; it carries the line's state.</span>
+              </div>
+              <ul class="anatomy-tree">
+              <li>
+                <div class="anatomy-part">
+                  <code>&lt;span class=&quot;code-num&quot;></code>
+                  <span class="anatomy-role">A line's number: sticky while the code scrolls, hidden from screen readers, left out of a copy.</span>
+                </div>
+              </li>
+              <li>
+                <div class="anatomy-part">
+                  <code>&lt;span class=&quot;code-text&quot;></code>
+                  <span class="anatomy-role">A line's code, which wraps beside its number in a wrapping block.</span>
+                </div>
+                <ul class="anatomy-tree">
+                <li>
+                  <div class="anatomy-part">
+                    <code>&lt;span class=&quot;hl-keyword&quot;></code>
+                    <span class="anatomy-role">A highlighted keyword; hl-tag, hl-attr, hl-string, hl-number, hl-variable, hl-symbol, hl-ident and hl-comment are the other token colors.</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="anatomy-part">
+                    <code>&lt;span class=&quot;hl-symbol&quot;></code>
+                    <span class="anatomy-count">×2</span>
+                    <span class="anatomy-role">Highlighted punctuation and operators.</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="anatomy-part">
+                    <code>&lt;span class=&quot;hl-string&quot;></code>
+                    <span class="anatomy-role">A highlighted string.</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="anatomy-part">
+                    <code>&lt;span class=&quot;hl-symbol&quot;></code>
+                    <span class="anatomy-role">Highlighted punctuation and operators.</span>
+                  </div>
+                </li>
+                </ul>
+              </li>
+              </ul>
+            </li>
+            </ul>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="code-block-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="code-block-js-codeBlock" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.codeBlock</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-code-block]');
+
+// call it yourself — after adding markup, or to drive it
+WebziconUI.codeBlock.init(el);
+WebziconUI.codeBlock.highlight(target, lang);
+WebziconUI.codeBlock.tokens(src, lang);
+WebziconUI.codeBlock.registerLanguage(names, rules, flags);
+WebziconUI.codeBlock.languages();</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-code-block</code></td><td>Option</td><td class="desc">Highlights the block, makes it a focusable region and builds a frame's header; the value names the language (any alias, in any case).</td></tr>
+        <tr><td><code>data-code-copy</code></td><td>Option</td><td class="desc">Adds a copy button: in a frame's header, or in the top corner of a block without a frame. It copies the code without line numbers or the words for screen readers.</td></tr>
+        <tr><td><code>data-code-highlight</code></td><td>Option</td><td class="desc">Marks lines with a soft fill and a bar, as single lines and ranges such as 2,6-8; each marked line starts with &quot;Highlighted&quot; for a screen reader.</td></tr>
+        <tr><td><code>data-code-label</code></td><td>Option</td><td class="desc">Caption shown in the code block header, in place of the language name.</td></tr>
+        <tr><td><code>data-code-lines</code></td><td>Option</td><td class="desc">Numbers every line. The numbers stay in view while the code scrolls sideways, sit beside a wrapped line's first row, are hidden from screen readers and are left out of a copy.</td></tr>
+        <tr><td><code>data-code-max-lines</code></td><td>Option</td><td class="desc">Folds a longer sample to this many lines under a fade, with a button beneath to show the rest; a sample only a line or two longer is left whole.</td></tr>
+        <tr><td><code>data-highlighted</code></td><td>Option</td><td class="desc">Present once the code block has been syntax highlighted.</td></tr>
+        <tr><td><code>data-no-highlight</code></td><td>Option</td><td class="desc">Leaves this code block unhighlighted; copying is unaffected.</td></tr>
+        <tr><td><code>data-copy-skip</code></td><td>State</td><td class="desc">Written by the library — style or assert against it.</td></tr>
+        <tr><td><code>data-copy-target</code></td><td>State</td><td class="desc">Selector for the element the button copies: a field's value, a &lt;pre> exactly as written, or anything else as its text reads on screen.</td></tr>
+        <tr><td><code>data-tooltip</code></td><td>State</td><td class="desc">Written by the library — style or assert against it.</td></tr>
+        <tr><td><code>data-tooltip-title</code></td><td>State</td><td class="desc">Written by the library — style or assert against it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/code-block.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Code%20Block%20%26%20Kbd&amp;body=Page%3A%20Code%20Block%20%26%20Kbd%20(%3Fpage%3Dcode-block)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fcode-block.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=charts">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Charts</span>
+      <span class="doc-pager-group">Data Display</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=comment-thread">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Comment Thread</span>
+      <span class="doc-pager-group">Data Display</span>
+    </a>
+</nav>
+</div>

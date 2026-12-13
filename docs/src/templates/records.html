@@ -1,0 +1,164 @@
+      <div class="page-header">
+        <div>
+          <h1 class="page-header-title">Orders</h1>
+          <div class="page-header-meta">
+            <span class="badge badge-blue">238 orders</span>
+            <span>Updated 5 minutes ago</span>
+          </div>
+        </div>
+        <div class="page-header-actions">
+          <button type="button" class="btn btn-outline">Export</button>
+          <button type="button" class="btn btn-primary">New order</button>
+        </div>
+      </div>
+
+      <div class="stack">
+
+        <!-- The quick filters choose one value of the list's state, so they
+             are a segmented group, not pills (pills move between places). -->
+        <div class="filter-bar">
+          <div class="form-search">
+            <span class="search-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
+            </span>
+            <input type="search" id="rec-search" class="form-input form-input-sm" placeholder="Search by customer or order" aria-label="Search orders">
+          </div>
+          <div class="btn-group" role="group" aria-label="Order status" data-segmented>
+            <button type="button" class="btn btn-outline btn-sm" aria-pressed="true" value="all">All</button>
+            <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="open">Open</button>
+            <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="shipped">Shipped</button>
+          </div>
+          <select class="form-select form-select-sm" aria-label="Region" style="width:10rem;">
+            <option>All regions</option>
+            <option>Northeast</option>
+            <option>Southwest</option>
+            <option>Central</option>
+          </select>
+          <button type="button" class="btn btn-outline btn-sm">More filters</button>
+        </div>
+
+        <div id="rec-chips" class="filter-chips" role="group" aria-label="Active filters">
+          <span class="chip" data-value="placed">Placed this month
+            <button type="button" class="chip-remove" data-wz-dismiss aria-label="Remove filter: placed this month"></button>
+          </span>
+          <span class="chip" data-value="total"><span class="chip-field">Total</span>over $50
+            <button type="button" class="chip-remove" data-wz-dismiss aria-label="Remove filter: total over $50"></button>
+          </span>
+          <button type="button" id="rec-clear" class="btn btn-ghost btn-sm" data-wz-clear-chips>Clear all</button>
+        </div>
+
+        <!-- Sortable headers come from webzicon-ui.js (data-sortable); dates
+             and totals sort by their data-sort-value. On a phone,
+             .table-stacked shows each order as a labeled card instead of a
+             table that scrolls sideways. -->
+        <div class="table-container">
+          <table class="table table-striped table-stacked" data-sortable>
+            <caption class="sr-only">Orders placed this month with a total over $50</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-sort="order" aria-sort="descending">Order</th>
+                <th scope="col" data-sort="customer">Customer</th>
+                <th scope="col" data-sort="region">Region</th>
+                <th scope="col" data-sort="placed">Placed</th>
+                <th scope="col" data-sort="total" class="table-num">Total</th>
+                <th scope="col" data-sort="status">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Order" class="text-nowrap"><a href="record-detail.html">WZ-2026-0047</a></td>
+                <td data-label="Customer">Ahmed, Leila</td>
+                <td data-label="Region">Southwest</td>
+                <td data-label="Placed" class="text-nowrap" data-sort-value="2026-11-18">Nov 18, 2026</td>
+                <td data-label="Total" class="table-num" data-sort-value="1240.00">$1,240.00</td>
+                <td data-label="Status"><span class="badge badge-blue badge-dot">Paid</span></td>
+              </tr>
+              <tr>
+                <td data-label="Order" class="text-nowrap"><a href="record-detail.html">WZ-2026-0046</a></td>
+                <td data-label="Customer">Bishop, Daniel</td>
+                <td data-label="Region">Northeast</td>
+                <td data-label="Placed" class="text-nowrap" data-sort-value="2026-11-18">Nov 18, 2026</td>
+                <td data-label="Total" class="table-num" data-sort-value="86.50">$86.50</td>
+                <td data-label="Status"><span class="badge badge-green badge-dot">Shipped</span></td>
+              </tr>
+              <tr>
+                <td data-label="Order" class="text-nowrap"><a href="record-detail.html">WZ-2026-0045</a></td>
+                <td data-label="Customer">Chowdhury, Sana</td>
+                <td data-label="Region">Central</td>
+                <td data-label="Placed" class="text-nowrap" data-sort-value="2026-11-17">Nov 17, 2026</td>
+                <td data-label="Total" class="table-num" data-sort-value="412.99">$412.99</td>
+                <td data-label="Status"><span class="badge badge-amber badge-dot">On hold</span></td>
+              </tr>
+              <tr>
+                <td data-label="Order" class="text-nowrap"><a href="record-detail.html">WZ-2026-0044</a></td>
+                <td data-label="Customer">Delgado, Rosa</td>
+                <td data-label="Region">Southwest</td>
+                <td data-label="Placed" class="text-nowrap" data-sort-value="2026-11-17">Nov 17, 2026</td>
+                <td data-label="Total" class="table-num" data-sort-value="2075.00">$2,075.00</td>
+                <td data-label="Status"><span class="badge badge-green badge-dot">Shipped</span></td>
+              </tr>
+              <tr>
+                <td data-label="Order" class="text-nowrap"><a href="record-detail.html">WZ-2026-0043</a></td>
+                <td data-label="Customer">Evans, Kate</td>
+                <td data-label="Region">Northeast</td>
+                <td data-label="Placed" class="text-nowrap" data-sort-value="2026-11-16">Nov 16, 2026</td>
+                <td data-label="Total" class="table-num" data-sort-value="59.00">$59.00</td>
+                <td data-label="Status"><span class="badge badge-red badge-dot">Refunded</span></td>
+              </tr>
+              <tr>
+                <td data-label="Order" class="text-nowrap"><a href="record-detail.html">WZ-2026-0042</a></td>
+                <td data-label="Customer">Fischer, Lena</td>
+                <td data-label="Region">Central</td>
+                <td data-label="Placed" class="text-nowrap" data-sort-value="2026-11-16">Nov 16, 2026</td>
+                <td data-label="Total" class="table-num" data-sort-value="318.40">$318.40</td>
+                <td data-label="Status"><span class="badge badge-green badge-dot">Shipped</span></td>
+              </tr>
+              <tr>
+                <td data-label="Order" class="text-nowrap"><a href="record-detail.html">WZ-2026-0041</a></td>
+                <td data-label="Customer">Bishop, Daniel</td>
+                <td data-label="Region">Northeast</td>
+                <td data-label="Placed" class="text-nowrap" data-sort-value="2026-11-15">Nov 15, 2026</td>
+                <td data-label="Total" class="table-num" data-sort-value="1284.00">$1,284.00</td>
+                <td data-label="Status"><span class="badge badge-gray badge-dot">Invoiced</span></td>
+              </tr>
+              <tr>
+                <td data-label="Order" class="text-nowrap"><a href="record-detail.html">WZ-2026-0040</a></td>
+                <td data-label="Customer">Garcia, Luis</td>
+                <td data-label="Region">Southwest</td>
+                <td data-label="Placed" class="text-nowrap" data-sort-value="2026-11-14">Nov 14, 2026</td>
+                <td data-label="Total" class="table-num" data-sort-value="745.25">$745.25</td>
+                <td data-label="Status"><span class="badge badge-green badge-dot">Shipped</span></td>
+              </tr>
+              <tr>
+                <td data-label="Order" class="text-nowrap"><a href="record-detail.html">WZ-2026-0039</a></td>
+                <td data-label="Customer">Hughes, Amara</td>
+                <td data-label="Region">Central</td>
+                <td data-label="Placed" class="text-nowrap" data-sort-value="2026-11-14">Nov 14, 2026</td>
+                <td data-label="Total" class="table-num" data-sort-value="132.00">$132.00</td>
+                <td data-label="Status"><span class="badge badge-green badge-dot">Shipped</span></td>
+              </tr>
+              <tr>
+                <td data-label="Order" class="text-nowrap"><a href="record-detail.html">WZ-2026-0038</a></td>
+                <td data-label="Customer">Ito, Ken</td>
+                <td data-label="Region">Northeast</td>
+                <td data-label="Placed" class="text-nowrap" data-sort-value="2026-11-13">Nov 13, 2026</td>
+                <td data-label="Total" class="table-num" data-sort-value="968.75">$968.75</td>
+                <td data-label="Status"><span class="badge badge-green badge-dot">Shipped</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="split">
+          <p class="form-help" style="margin:0;">Showing 1 to 10 of 238</p>
+          <nav class="pagination pagination-end" aria-label="Order pages">
+            <button type="button" class="page-btn page-prev" disabled><span class="page-label">Previous</span></button>
+            <button type="button" class="page-btn" aria-current="page" aria-label="Page 1">1</button>
+            <button type="button" class="page-btn" aria-label="Page 2">2</button>
+            <button type="button" class="page-btn" aria-label="Page 3">3</button>
+            <button type="button" class="page-btn page-next"><span class="page-label">Next</span></button>
+          </nav>
+        </div>
+
+      </div>
+

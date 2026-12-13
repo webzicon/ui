@@ -1,0 +1,285 @@
+<div class="doc-content" data-slug="fieldset" data-title="Fieldset &amp; Legend">
+  <h1 class="sr-only" tabindex="-1">Fieldset &amp; Legend — Webzicon UI documentation</h1>
+<section id="fieldset" class="doc-section">
+  <h2 class="doc-section-title">Fieldset &amp; Legend</h2>
+  <p class="doc-requires"><span class="badge badge-green">CSS only</span><span>Link <code>webzicon-ui.css</code> — no JavaScript involved.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A fieldset groups controls that answer one question, and its legend is that question. It matters most where a label alone is not enough: a set of radios where "Email" means nothing without "How should we reach you about this order?", or a date split across three fields that are meaningless apart. A screen reader reads the legend with every control inside, so the group's question travels with each option instead of being announced once and forgotten.</p>
+
+  <div id="fieldset-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a fieldset when several controls answer one question: a set of radios or checkboxes, or one answer split across fields, such as a date as month, day and year. A single field with a good label needs no fieldset, and wrapping every field in one makes the legend repeat before every announcement.</p>
+    <p class="doc-section-desc">For the visual arrangement of fields, use <a href="?page=form-layout">form layout</a>. For a remembered date, the <a href="?page=date-input">date input</a> already builds on a fieldset. For a long set of options, a <a href="?page=multi-select">multi-select</a> keeps the form compact.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="fs-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">The legend must be the first child of the fieldset: that is what connects them. Help text belongs after the legend and before the controls, so it reads as part of the question, and the fieldset points <code>aria-describedby</code> at it so a screen reader reads it with the legend rather than leaving it for someone to find.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: choose how to be reached</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <fieldset class="form-fieldset" aria-describedby="doc-fs-contact-help">
+            <legend class="form-legend">Contact preference</legend>
+            <p class="form-help" id="doc-fs-contact-help">How should we reach you about this order?</p>
+            <div class="stack-sm">
+              <label class="form-checkbox-label"><input type="radio" name="doc-fs-contact" class="form-radio"> Email</label>
+              <label class="form-checkbox-label"><input type="radio" name="doc-fs-contact" class="form-radio"> Text message</label>
+              <label class="form-checkbox-label"><input type="radio" name="doc-fs-contact" class="form-radio"> Phone call</label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;fieldset class="form-fieldset" aria-describedby="doc-fs-contact-help"&gt;
+  &lt;legend class="form-legend"&gt;Contact preference&lt;/legend&gt;
+  &lt;p class="form-help" id="doc-fs-contact-help"&gt;How should we reach you about this order?&lt;/p&gt;
+  &lt;div class="stack-sm"&gt;
+    &lt;label class="form-checkbox-label"&gt;&lt;input type="radio" name="doc-fs-contact" class="form-radio"&gt; Email&lt;/label&gt;
+    &lt;label class="form-checkbox-label"&gt;&lt;input type="radio" name="doc-fs-contact" class="form-radio"&gt; Text message&lt;/label&gt;
+    &lt;label class="form-checkbox-label"&gt;&lt;input type="radio" name="doc-fs-contact" class="form-radio"&gt; Phone call&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="fs-multipart" class="doc-subsection">
+      <h2 class="doc-subsection-title">Multi-part answers</h2>
+      <p class="doc-section-desc">The other case for a fieldset is one answer split across several fields: a date as month, day and year, or a name across two boxes. Each field still needs its own label, and the legend supplies what they have in common. Without it, someone hears "Month" with no idea which date is being asked for on a form with three of them.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: a requested delivery date</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <fieldset class="form-fieldset" aria-describedby="doc-fs-date-help">
+            <legend class="form-legend">Requested delivery date</legend>
+            <p class="form-help" id="doc-fs-date-help">For example, 12 5 2026.</p>
+            <div class="date-input">
+              <div class="date-input-2">
+                <label class="form-label" for="doc-fs-m">Month</label>
+                <input class="form-input" id="doc-fs-m" inputmode="numeric" maxlength="2">
+              </div>
+              <div class="date-input-2">
+                <label class="form-label" for="doc-fs-d">Day</label>
+                <input class="form-input" id="doc-fs-d" inputmode="numeric" maxlength="2">
+              </div>
+              <div class="date-input-4">
+                <label class="form-label" for="doc-fs-y">Year</label>
+                <input class="form-input" id="doc-fs-y" inputmode="numeric" maxlength="4">
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;fieldset class="form-fieldset" aria-describedby="doc-fs-date-help"&gt;
+  &lt;legend class="form-legend"&gt;Requested delivery date&lt;/legend&gt;
+  &lt;p class="form-help" id="doc-fs-date-help"&gt;For example, 12 5 2026.&lt;/p&gt;
+  &lt;div class="date-input"&gt;
+    &lt;div class="date-input-2"&gt;
+      &lt;label class="form-label" for="doc-fs-m"&gt;Month&lt;/label&gt;
+      &lt;input class="form-input" id="doc-fs-m" inputmode="numeric" maxlength="2"&gt;
+    &lt;/div&gt;
+    &lt;div class="date-input-2"&gt;
+      &lt;label class="form-label" for="doc-fs-d"&gt;Day&lt;/label&gt;
+      &lt;input class="form-input" id="doc-fs-d" inputmode="numeric" maxlength="2"&gt;
+    &lt;/div&gt;
+    &lt;div class="date-input-4"&gt;
+      &lt;label class="form-label" for="doc-fs-y"&gt;Year&lt;/label&gt;
+      &lt;input class="form-input" id="doc-fs-y" inputmode="numeric" maxlength="4"&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="fs-heading" class="doc-subsection">
+      <h2 class="doc-subsection-title">When the question is the page</h2>
+      <p class="doc-section-desc">On a one-question-per-page form, the question is also the page heading, and repeating it as a heading and a legend says it twice. <code>.form-legend-lg</code> sizes the legend as that heading so it can be the only copy; put the <code>&lt;h1&gt;</code> inside the legend when the page has nothing else to be titled by.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">A one-question page, with its class</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <fieldset class="form-fieldset" aria-describedby="doc-fs-us-help">
+            <legend class="form-legend form-legend-lg">Is the shipping address in the United States?</legend>
+            <p class="form-help" id="doc-fs-us-help">We ask because it decides which carriers can deliver the order.</p>
+            <div class="stack-sm">
+              <label class="form-checkbox-label"><input type="radio" name="doc-fs-us" class="form-radio"> Yes</label>
+              <label class="form-checkbox-label"><input type="radio" name="doc-fs-us" class="form-radio"> No</label>
+              <label class="form-checkbox-label"><input type="radio" name="doc-fs-us" class="form-radio"> I am not sure</label>
+            </div>
+            <span class="doc-size-tag">form-legend-lg</span>
+          </fieldset>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;fieldset class="form-fieldset" aria-describedby="doc-fs-us-help"&gt;
+  &lt;legend class="form-legend form-legend-lg"&gt;Is the shipping address in the United States?&lt;/legend&gt;
+  &lt;p class="form-help" id="doc-fs-us-help"&gt;We ask because it decides which carriers can deliver the order.&lt;/p&gt;
+  &lt;div class="stack-sm"&gt;
+    &lt;label class="form-checkbox-label"&gt;&lt;input type="radio" name="doc-fs-us" class="form-radio"&gt; Yes&lt;/label&gt;
+    &lt;label class="form-checkbox-label"&gt;&lt;input type="radio" name="doc-fs-us" class="form-radio"&gt; No&lt;/label&gt;
+    &lt;label class="form-checkbox-label"&gt;&lt;input type="radio" name="doc-fs-us" class="form-radio"&gt; I am not sure&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="fs-error" class="doc-subsection">
+      <h2 class="doc-subsection-title">A group that failed</h2>
+      <p class="doc-section-desc">When the group fails as a whole, such as a required choice left unanswered, the error belongs to the question rather than to any one option. Put the <code>.form-error</code> inside the fieldset after the help text, add it to the fieldset's <code>aria-describedby</code>, and the fieldset takes a red bar along its start edge. <code>.is-error</code> on the fieldset draws the same bar where the message lives elsewhere.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">A required choice, left unanswered</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <fieldset class="form-fieldset" aria-describedby="doc-fs-speed-help doc-fs-speed-err">
+            <legend class="form-legend">Shipping speed <span class="required" aria-hidden="true">*</span></legend>
+            <p class="form-help" id="doc-fs-speed-help">Every option is tracked.</p>
+            <p class="form-error" id="doc-fs-speed-err">Choose a shipping speed.</p>
+            <div class="stack-sm">
+              <label class="form-checkbox-label"><input type="radio" name="doc-fs-speed" class="form-radio" required> Standard, 5 to 7 business days</label>
+              <label class="form-checkbox-label"><input type="radio" name="doc-fs-speed" class="form-radio" required> Two-day</label>
+              <label class="form-checkbox-label"><input type="radio" name="doc-fs-speed" class="form-radio" required> Overnight</label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;fieldset class="form-fieldset" aria-describedby="doc-fs-speed-help doc-fs-speed-err"&gt;
+  &lt;legend class="form-legend"&gt;Shipping speed &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/legend&gt;
+  &lt;p class="form-help" id="doc-fs-speed-help"&gt;Every option is tracked.&lt;/p&gt;
+  &lt;p class="form-error" id="doc-fs-speed-err"&gt;Choose a shipping speed.&lt;/p&gt;
+  &lt;div class="stack-sm"&gt;
+    &lt;label class="form-checkbox-label"&gt;&lt;input type="radio" name="doc-fs-speed" class="form-radio" required&gt; Standard, 5 to 7 business days&lt;/label&gt;
+    &lt;label class="form-checkbox-label"&gt;&lt;input type="radio" name="doc-fs-speed" class="form-radio" required&gt; Two-day&lt;/label&gt;
+    &lt;label class="form-checkbox-label"&gt;&lt;input type="radio" name="doc-fs-speed" class="form-radio" required&gt; Overnight&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="fs-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Use a fieldset when controls need a shared question, and not otherwise. Wrapping every field on a form in one means the legend is repeated before every single announcement, which is exhausting to listen to and makes the groups that do matter harder to notice. A single text input with a good label needs no group at all.</p>
+    <p class="doc-section-desc">Keep legends short for the same reason: they are read many times over. If the question needs explanation, put it in help text after the legend and point the fieldset's <code>aria-describedby</code> at it, rather than lengthening the legend. When a group fails validation, put the error message inside the fieldset after the help text and add it to <code>aria-describedby</code> too, so it is announced with the question rather than beside an option that may not be the one at fault.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Classes</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;fieldset class="form-fieldset" aria-describedby="contact-help"&gt;
+    &lt;legend class="form-legend"&gt;Contact preference&lt;/legend&gt;
+    &lt;p class="form-help" id="contact-help"&gt;How should we reach you?&lt;/p&gt;
+    &lt;label class="form-checkbox-label"&gt;
+        &lt;input type="radio" name="contact" class="form-radio"&gt; Email
+    &lt;/label&gt;
+&lt;/fieldset&gt;
+
+&lt;!-- the whole group failed: the error inside it, after the help --&gt;
+&lt;fieldset class="form-fieldset" aria-describedby="speed-help speed-error"&gt;
+    &lt;legend class="form-legend"&gt;Shipping speed&lt;/legend&gt;
+    &lt;p class="form-help" id="speed-help"&gt;Every option is tracked.&lt;/p&gt;
+    &lt;p class="form-error" id="speed-error"&gt;Choose a shipping speed.&lt;/p&gt;
+    …radios…
+&lt;/fieldset&gt;
+
+&lt;!-- the question is the page: size the legend as the heading --&gt;
+&lt;legend class="form-legend form-legend-lg"&gt;
+    Is the shipping address in the United States?
+&lt;/legend&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<section id="fieldset-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Fieldset &amp; Legend classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.form-fieldset</code></td><td>Component</td><td class="desc">Groups related controls under one legend.</td></tr>
+        <tr><td><code>.form-legend</code></td><td>Part, inside <code>.form-fieldset</code></td><td class="desc">The group's label — a screen reader reads it with every control inside.</td></tr>
+        <tr><td><code>.form-legend-lg</code></td><td>Modifier, with <code>.form-legend</code></td><td class="desc"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="fieldset-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;fieldset class=&quot;form-fieldset&quot;></code>
+          <span class="anatomy-role">Groups related controls under one legend.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;legend class=&quot;form-legend&quot;></code>
+            <span class="anatomy-role">The group's label — a screen reader reads it with every control inside.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;p class=&quot;form-help&quot;></code>
+            <span class="anatomy-role">Guidance shown under the control.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;label class=&quot;form-checkbox-label&quot;></code>
+            <span class="anatomy-count">×3</span>
+            <span class="anatomy-role">Label wrapping the checkbox, so the text is part of the target.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;input class=&quot;form-radio&quot;></code>
+              <span class="anatomy-role">The native radio.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/fieldset.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Fieldset%20%26%20Legend&amp;body=Page%3A%20Fieldset%20%26%20Legend%20(%3Fpage%3Dfieldset)%0ASource%3A%20docs%2Fsrc%2Fpages%2Ffieldset.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=checkbox-radio">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Checkbox &amp; Radio</span>
+      <span class="doc-pager-group">Forms</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=file-upload">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">File Upload</span>
+      <span class="doc-pager-group">Forms</span>
+    </a>
+</nav>
+</div>

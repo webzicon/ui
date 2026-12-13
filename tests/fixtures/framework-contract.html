@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Framework contract fixture</title>
+  <link rel="stylesheet" href="../../webzicon-ui.css">
+  <script src="../../theme.js"></script>
+  <style>
+    body { margin: 2rem; }
+    #shell-host { height: 14rem; border: 1px solid; }
+  </style>
+</head>
+<body>
+  <h1>Framework contract fixture</h1>
+
+  <!-- the framework renders the splitter; the script must adopt it -->
+  <div id="shell-host">
+    <div class="app-shell app-shell-inline" id="shell">
+      <aside class="shell-left" id="drawer" data-resizable data-min-width="120" data-max-width="320" aria-label="Navigation">Drawer</aside>
+      <main class="shell-workspace">Workspace</main>
+      <div class="shell-splitter shell-splitter-left" id="own-splitter"></div>
+    </div>
+  </div>
+
+  <!-- a four-option theme switch -->
+  <div class="theme-switch" id="theme4" role="radiogroup" aria-label="Theme" data-theme-switch>
+    <label class="theme-switch-option"><input type="radio" value="system"><span class="theme-switch-label">System</span></label>
+    <label class="theme-switch-option"><input type="radio" value="light"><span class="theme-switch-label">Light</span></label>
+    <label class="theme-switch-option"><input type="radio" value="dark"><span class="theme-switch-label">Dark</span></label>
+    <label class="theme-switch-option"><input type="radio" value="high-contrast"><span class="theme-switch-label">High contrast</span></label>
+  </div>
+
+  <!-- a plain segmented control owned by the app, no script hooks -->
+  <div class="segmented" id="seg" role="radiogroup" aria-label="Icon type">
+    <label class="segmented-option"><input type="radio" name="icon-type" value="glyph" checked><span class="segmented-label">Glyph</span></label>
+    <label class="segmented-option"><input type="radio" name="icon-type" value="emoji"><span class="segmented-label">Emoji</span></label>
+  </div>
+
+  <!-- tabs and a segmented button group whose selection the framework sets -->
+  <div class="tab-nav" id="tabs" role="tablist" aria-label="Sections">
+    <button class="tab-btn" role="tab" aria-selected="true" type="button">Overview</button>
+    <button class="tab-btn" role="tab" aria-selected="false" type="button">A much longer second tab</button>
+  </div>
+  <div class="btn-group" id="segbtn" data-segmented role="group" aria-label="View">
+    <button class="btn" aria-pressed="true" type="button">List</button>
+    <button class="btn" aria-pressed="false" type="button">Board view</button>
+  </div>
+
+  <script src="../../webzicon-ui.js"></script>
+</body>
+</html>

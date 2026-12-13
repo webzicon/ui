@@ -1,0 +1,432 @@
+<div class="doc-content" data-slug="border-beam" data-title="Border Beam">
+  <h1 class="sr-only" tabindex="-1">Border Beam — Webzicon UI documentation</h1>
+<section id="border-beam" class="doc-section">
+  <h2 class="doc-section-title">Border Beam</h2>
+  <p class="doc-requires"><span class="badge badge-blue">Requires webzicon-ui.js</span><span>Needs <code>webzicon-ui.js</code> for <code>data-beam-follow</code>.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In the <a href="?page=packages#pkg-flair">Flair</a> (<code>webzicon-flair</code>) package. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A border beam sends a light around the edge of a box. Add <code>.beam</code> to anything with rounded corners and a background, such as a card, and a turning gradient is drawn just inside its edge. It needs no JavaScript. It can also glow, hold still, or turn toward the pointer.</p>
+
+  <div id="border-beam-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use the border beam to draw the eye to one thing on a page, such as a panel that is waiting on the person or the option most people should pick. It is decoration: it stops moving under reduced motion and says nothing to a screen reader, so the box must make sense without it. One beam on a page is an accent; several at once are noise, and the effect stops meaning anything.</p>
+    <p class="doc-section-desc">To mark something as selected, required or in error, use a border, a <a href="?page=badges">badge</a> or text instead. To report something that happened, use an <a href="?page=alerts">alert</a>, and to set content apart as an aside, use a <a href="?page=callout">callout</a>.</p>
+  </div>
+
+  <div id="beam-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Basic</h2>
+    <p class="doc-section-desc">The beam paints behind the box's content, so the box needs its own background, which a card already has. The beam takes the box's rounded corners, so put <code>.beam</code> on the element that carries the rounding, not on a wrapper.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Preview</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="beam card doc-beam-one">
+          <div class="card-body stack-sm">
+            <h3 class="card-title">Waiting for your review</h3>
+            <p>Priya Shah suggested three changes to WZ-2026-0045 for Chowdhury, Sana: a new delivery address, a later date and one more desk lamp.</p>
+            <div><button type="button" class="btn btn-primary btn-sm">Review changes</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="beam card doc-beam-one"&gt;
+  &lt;div class="card-body stack-sm"&gt;
+    &lt;h3 class="card-title"&gt;Waiting for your review&lt;/h3&gt;
+    &lt;p&gt;Priya Shah suggested three changes to WZ-2026-0045 for Chowdhury, Sana: a new delivery address, a later date and one more desk lamp.&lt;/p&gt;
+    &lt;div&gt;&lt;button type="button" class="btn btn-primary btn-sm"&gt;Review changes&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="beam-tuning" class="doc-subsection">
+    <h2 class="doc-subsection-title">Color, speed and thickness</h2>
+    <p class="doc-section-desc">Four custom properties shape the light. <code>--beam-color</code> sets its color, <code>--beam-width</code> the thickness of the edge (2px), <code>--beam-duration</code> the time for one lap (4s), and <code>--beam-size</code> how much of the edge the light covers (25%). A larger size reads as a glow and a smaller one as a comet. To keep this page calm, the examples from here on hold still until you point at them or focus inside them.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Preview</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="auto-grid doc-beam-grid doc-beam-calm">
+          <div class="card beam" style="--beam-color:var(--status-success-accent);--beam-duration:2.5s;">
+            <div class="card-body"><strong>Fast and green</strong><p class="form-help">A 2.5 second lap.</p></div>
+          </div>
+          <div class="card beam" style="--beam-color:var(--status-warning-accent);--beam-width:3px;--beam-size:60%;">
+            <div class="card-body"><strong>Wide and long</strong><p class="form-help">A three pixel edge, with the light over 60% of it.</p></div>
+          </div>
+          <div class="card beam" style="--beam-size:10%;--beam-duration:6s;">
+            <div class="card-body"><strong>A short comet</strong><p class="form-help">10% of the edge, and a slow six second lap.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="auto-grid doc-beam-grid doc-beam-calm"&gt;
+  &lt;div class="card beam" style="--beam-color:var(--status-success-accent);--beam-duration:2.5s;"&gt;
+    &lt;div class="card-body"&gt;&lt;strong&gt;Fast and green&lt;/strong&gt;&lt;p class="form-help"&gt;A 2.5 second lap.&lt;/p&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="card beam" style="--beam-color:var(--status-warning-accent);--beam-width:3px;--beam-size:60%;"&gt;
+    &lt;div class="card-body"&gt;&lt;strong&gt;Wide and long&lt;/strong&gt;&lt;p class="form-help"&gt;A three pixel edge, with the light over 60% of it.&lt;/p&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="card beam" style="--beam-size:10%;--beam-duration:6s;"&gt;
+    &lt;div class="card-body"&gt;&lt;strong&gt;A short comet&lt;/strong&gt;&lt;p class="form-help"&gt;10% of the edge, and a slow six second lap.&lt;/p&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <p class="doc-section-desc">Set the properties on the box, inline or in your own class. The block below lists every one with its default; the glow's three come up in their own section.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Custom properties</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">.review-panel {
+  --beam-color: var(--status-success-accent); /* the light; defaults to the primary color */
+  --beam-color-end: var(--blue-500);  /* a second color, for a gradient */
+  --beam-width: 3px;                  /* edge thickness, default 2px */
+  --beam-duration: 2.5s;              /* one lap, default 4s */
+  --beam-size: 60%;                   /* length of the light, default 25% */
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="beam-gradient" class="doc-subsection">
+    <h2 class="doc-subsection-title">Gradients</h2>
+    <p class="doc-section-desc">Name a second color in <code>--beam-color-end</code> and the light shades from one color into the other along its length as it travels. Without it, the light keeps one color. The shift shows best on a longer light, since a short comet has little room for it.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Preview</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="auto-grid doc-beam-grid doc-beam-calm">
+          <div class="card beam" style="--beam-color:var(--blue-500);--beam-color-end:var(--violet-500);--beam-size:60%;">
+            <div class="card-body"><strong>Blue into violet</strong><p class="form-help">Two colors over a long light.</p></div>
+          </div>
+          <div class="card beam" style="--beam-color:var(--status-warning-accent);--beam-color-end:var(--status-danger-accent);--beam-size:45%;--beam-width:3px;">
+            <div class="card-body"><strong>Amber into red</strong><p class="form-help">A warmer pair, on a thicker edge.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="auto-grid doc-beam-grid doc-beam-calm"&gt;
+  &lt;div class="card beam" style="--beam-color:var(--blue-500);--beam-color-end:var(--violet-500);--beam-size:60%;"&gt;
+    &lt;div class="card-body"&gt;&lt;strong&gt;Blue into violet&lt;/strong&gt;&lt;p class="form-help"&gt;Two colors over a long light.&lt;/p&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="card beam" style="--beam-color:var(--status-warning-accent);--beam-color-end:var(--status-danger-accent);--beam-size:45%;--beam-width:3px;"&gt;
+    &lt;div class="card-body"&gt;&lt;strong&gt;Amber into red&lt;/strong&gt;&lt;p class="form-help"&gt;A warmer pair, on a thicker edge.&lt;/p&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="beam-ring" class="doc-subsection">
+    <h2 class="doc-subsection-title">A full gradient edge</h2>
+    <p class="doc-section-desc">Add <code>.beam-ring</code> and the dark gap disappears: the whole edge carries the gradient, and the colors travel around it instead of one light chasing the edge. It is a steadier look, for when the border itself is the feature. Without <code>--beam-color-end</code> the ring runs from the primary color into violet. The two colors meet where the ring starts and ends, so there is no seam.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Preview</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="auto-grid doc-beam-grid doc-beam-calm">
+          <div class="card beam beam-ring">
+            <div class="card-body"><strong>The default pair</strong><p class="form-help">Primary into violet.</p></div>
+          </div>
+          <div class="card beam beam-ring" style="--beam-color:var(--status-success-accent);--beam-color-end:var(--blue-500);--beam-width:3px;--beam-duration:6s;">
+            <div class="card-body"><strong>Green into blue</strong><p class="form-help">Thicker, and a slower lap.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="auto-grid doc-beam-grid doc-beam-calm"&gt;
+  &lt;div class="card beam beam-ring"&gt;
+    &lt;div class="card-body"&gt;&lt;strong&gt;The default pair&lt;/strong&gt;&lt;p class="form-help"&gt;Primary into violet.&lt;/p&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="card beam beam-ring" style="--beam-color:var(--status-success-accent);--beam-color-end:var(--blue-500);--beam-width:3px;--beam-duration:6s;"&gt;
+    &lt;div class="card-body"&gt;&lt;strong&gt;Green into blue&lt;/strong&gt;&lt;p class="form-help"&gt;Thicker, and a slower lap.&lt;/p&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="beam-glow" class="doc-subsection">
+    <h2 class="doc-subsection-title">Glow</h2>
+    <p class="doc-section-desc">Add <code>.beam-glow</code> and a soft bloom of the same colors spills out around the box, turning with the light. It works on a traveling beam, where the glow follows the comet, and on a ring, where the whole box is haloed. <code>--beam-glow-size</code> sets how far the bloom spreads (12px) and <code>--beam-glow-opacity</code> how strong it is (0.75). The bloom is a blurred copy of the light behind the box, and the edge paints the box's own color over its inside so it only shows outside. That color is <code>--beam-fill</code>, the card background unless you set it, so set it to the background of anything that is not a card.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Preview</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="auto-grid doc-beam-grid doc-beam-roomy doc-beam-calm">
+          <div class="card beam beam-glow" style="--beam-size:40%;">
+            <div class="card-body"><strong>A glowing beam</strong><p class="form-help">The bloom travels with the light.</p></div>
+          </div>
+          <div class="card beam beam-ring beam-glow">
+            <div class="card-body"><strong>A glowing ring</strong><p class="form-help">The whole box is haloed.</p></div>
+          </div>
+          <div class="card beam beam-ring beam-glow" style="--beam-color:var(--status-success-accent);--beam-color-end:var(--teal-400);--beam-glow-size:20px;--beam-glow-opacity:0.5;">
+            <div class="card-body"><strong>A wide, faint glow</strong><p class="form-help">20px of bloom at half strength.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="auto-grid doc-beam-grid doc-beam-roomy doc-beam-calm"&gt;
+  &lt;div class="card beam beam-glow" style="--beam-size:40%;"&gt;
+    &lt;div class="card-body"&gt;&lt;strong&gt;A glowing beam&lt;/strong&gt;&lt;p class="form-help"&gt;The bloom travels with the light.&lt;/p&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="card beam beam-ring beam-glow"&gt;
+    &lt;div class="card-body"&gt;&lt;strong&gt;A glowing ring&lt;/strong&gt;&lt;p class="form-help"&gt;The whole box is haloed.&lt;/p&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="card beam beam-ring beam-glow" style="--beam-color:var(--status-success-accent);--beam-color-end:var(--teal-400);--beam-glow-size:20px;--beam-glow-opacity:0.5;"&gt;
+    &lt;div class="card-body"&gt;&lt;strong&gt;A wide, faint glow&lt;/strong&gt;&lt;p class="form-help"&gt;20px of bloom at half strength.&lt;/p&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="beam-static" class="doc-subsection">
+    <h2 class="doc-subsection-title">Holding still</h2>
+    <p class="doc-section-desc">Add <code>.beam-static</code> to stop the beam. A traveling light becomes a soft edge in its colors, running left to right when there are two, because a frozen comet would look like a broken border. A ring and a glow simply stop where they are. This is also exactly what people see when they ask for reduced motion, whether in their system settings or with the page's motion switch. Use it for a glow that should stay without moving, or to calm a beam once the person has dealt with the box. Mark the first change set below as reviewed to see the beam settle.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Preview</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="auto-grid doc-beam-grid doc-beam-roomy">
+          <div class="card beam" id="beam-settle">
+            <div class="card-body stack-sm">
+              <strong>Changes to WZ-2026-0045</strong>
+              <p class="form-help" id="beam-settle-note">Waiting for your review.</p>
+              <div><button type="button" class="btn btn-outline btn-sm" id="beam-settle-btn" aria-pressed="false">Mark as reviewed</button></div>
+            </div>
+          </div>
+          <div class="card beam beam-static" style="--beam-color:var(--blue-500);--beam-color-end:var(--violet-500);">
+            <div class="card-body"><strong>A still edge</strong><p class="form-help">Two colors, left to right.</p></div>
+          </div>
+          <div class="card beam beam-ring beam-glow beam-static">
+            <div class="card-body"><strong>A still glowing ring</strong><p class="form-help">The halo stays; nothing moves.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="auto-grid doc-beam-grid doc-beam-roomy"&gt;
+  &lt;div class="card beam" id="beam-settle"&gt;
+    &lt;div class="card-body stack-sm"&gt;
+      &lt;strong&gt;Changes to WZ-2026-0045&lt;/strong&gt;
+      &lt;p class="form-help" id="beam-settle-note"&gt;Waiting for your review.&lt;/p&gt;
+      &lt;div&gt;&lt;button type="button" class="btn btn-outline btn-sm" id="beam-settle-btn" aria-pressed="false"&gt;Mark as reviewed&lt;/button&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="card beam beam-static" style="--beam-color:var(--blue-500);--beam-color-end:var(--violet-500);"&gt;
+    &lt;div class="card-body"&gt;&lt;strong&gt;A still edge&lt;/strong&gt;&lt;p class="form-help"&gt;Two colors, left to right.&lt;/p&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="card beam beam-ring beam-glow beam-static"&gt;
+    &lt;div class="card-body"&gt;&lt;strong&gt;A still glowing ring&lt;/strong&gt;&lt;p class="form-help"&gt;The halo stays; nothing moves.&lt;/p&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* calm the beam once the change set is reviewed */
+var box = document.getElementById('beam-settle');
+var btn = document.getElementById('beam-settle-btn');
+var note = document.getElementById('beam-settle-note');
+btn.addEventListener('click', function () {
+  var done = btn.getAttribute('aria-pressed') !== 'true';
+  btn.setAttribute('aria-pressed', String(done));
+  btn.textContent = done ? 'Reviewed' : 'Mark as reviewed';
+  note.textContent = done ? 'Reviewed. The beam has settled.' : 'Waiting for your review.';
+  box.classList.toggle('beam-static', done);
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="beam-follow" class="doc-subsection">
+    <h2 class="doc-subsection-title">Following the pointer</h2>
+    <p class="doc-section-desc">With the flair package's script, <code>data-beam-follow</code> turns the light toward the pointer instead of sending it round. The light becomes a spot on the side the pointer is on and eases round as the pointer moves. It brightens as the pointer comes near, and a glow appears with it. The attribute's value is how far away the pointer starts to count, in pixels (160 when it has no value). Move the pointer around the two cards below.</p>
+    <p class="doc-section-desc">A finger has no pointer to follow between taps, so on a touch screen the light rests at the top, and under reduced motion the card keeps the still look. On a ring, the colors turn toward the pointer rather than a spot.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Preview</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="auto-grid doc-beam-grid doc-beam-roomy">
+          <div class="card beam beam-glow" data-beam-follow style="--beam-size:35%;--beam-width:2px;">
+            <div class="card-body"><strong>A spot of light</strong><p class="form-help">It points at you and glows as you come near.</p></div>
+          </div>
+          <div class="card beam beam-ring beam-glow" data-beam-follow="240" style="--beam-color:var(--violet-500);--beam-color-end:var(--sky-400);">
+            <div class="card-body"><strong>A turning ring</strong><p class="form-help">Its colors face the pointer from 240 pixels away.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="auto-grid doc-beam-grid doc-beam-roomy"&gt;
+  &lt;div class="card beam beam-glow" data-beam-follow style="--beam-size:35%;--beam-width:2px;"&gt;
+    &lt;div class="card-body"&gt;&lt;strong&gt;A spot of light&lt;/strong&gt;&lt;p class="form-help"&gt;It points at you and glows as you come near.&lt;/p&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="card beam beam-ring beam-glow" data-beam-follow="240" style="--beam-color:var(--violet-500);--beam-color-end:var(--sky-400);"&gt;
+    &lt;div class="card-body"&gt;&lt;strong&gt;A turning ring&lt;/strong&gt;&lt;p class="form-help"&gt;Its colors face the pointer from 240 pixels away.&lt;/p&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-beam-follow]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.beam.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="beam-inputs" class="doc-subsection">
+    <h2 class="doc-subsection-title">On smaller elements</h2>
+    <p class="doc-section-desc">The beam works on anything with a background and rounded corners, a button included, but the smaller the box the busier it looks. Keep it for a box that has room, and never on a badge or status label, where movement would read as meaning.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Preview</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="cluster doc-beam-calm">
+          <button type="button" class="btn btn-outline beam" style="--beam-size:20%;">Start the review</button>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="cluster doc-beam-calm"&gt;
+  &lt;button type="button" class="btn btn-outline beam" style="--beam-size:20%;"&gt;Start the review&lt;/button&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="beam-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">A movement that never stops is a real problem for some people, so the beam holds still for anyone who asks for reduced motion, whether in their system settings or with <code>data-motion="reduced"</code> on <code>&lt;html&gt;</code> (the motion switch). It then shows the <code>.beam-static</code> look, so its colors stay even though the movement goes. Someone who turns motion back on with <code>data-motion="full"</code> gets the moving beam again. The pointer-following light stays still too, since the script does not update it under reduced motion.</p>
+    <p class="doc-section-desc">The light and the glow are drawn in pseudo-elements that ignore the pointer, so they never get in the way of a click, and they carry nothing for a screen reader to read. Nothing about the box's meaning may depend on the beam: if you need it to say "this one is selected", use a border, a badge or text instead.</p>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* calm the beam once the change set is reviewed */
+    var box = document.getElementById('beam-settle');
+    var btn = document.getElementById('beam-settle-btn');
+    var note = document.getElementById('beam-settle-note');
+    btn.addEventListener('click', function () {
+      var done = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', String(done));
+      btn.textContent = done ? 'Reviewed' : 'Mark as reviewed';
+      note.textContent = done ? 'Reviewed. The beam has settled.' : 'Waiting for your review.';
+      box.classList.toggle('beam-static', done);
+    });
+  });
+</script>
+
+<section id="border-beam-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Border Beam classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.beam</code></td><td>Component</td><td class="desc">Sends a light around the box's edge, drawn just inside it behind the content. The box needs a background and rounded corners.</td></tr>
+        <tr><td><code>.beam-glow</code></td><td>Modifier, with <code>.beam</code></td><td class="desc">Adds a soft bloom of the light's colors outside the box. Set --beam-fill to the box's background when it is not a card.</td></tr>
+        <tr><td><code>.beam-ring</code></td><td>Modifier, with <code>.beam</code></td><td class="desc">The whole edge carries the gradient, and the colors travel round it instead of one light.</td></tr>
+        <tr><td><code>.beam-static</code></td><td>Modifier, with <code>.beam</code></td><td class="desc">Holds the beam still: a soft edge in its colors, or a still ring and glow. Reduced motion shows the same look.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="border-beam-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;beam card&quot;></code>
+          <span class="anatomy-role">Sends a light around the box's edge, drawn just inside it behind the content. The box needs a background and rounded corners.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;card-body&quot;></code>
+            <span class="anatomy-role">Main content area, and the padding most cards need.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;h3 class=&quot;card-title&quot;></code>
+              <span class="anatomy-role">Card heading.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;button class=&quot;btn btn-primary btn-sm&quot;></code>
+              <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="border-beam-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="border-beam-js-beam" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.beam</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-beam-follow]');
+
+// call it yourself — after adding markup, or to drive it
+WebziconUI.beam.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-beam-follow</code></td><td>Option</td><td class="desc">Turns the light toward the pointer instead of sending it round; the value is how far away the pointer starts to count, in pixels (160 by default).</td></tr>
+        <tr><td><code>data-motion</code></td><td>Option</td><td class="desc">Read from &lt;html>, where theme.js sets it: reduced makes moves instant, full keeps them animated, and without it the system setting decides.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/border-beam.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Border%20Beam&amp;body=Page%3A%20Border%20Beam%20(%3Fpage%3Dborder-beam)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fborder-beam.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=board">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Board</span>
+      <span class="doc-pager-group">Layout</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=cards">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Cards</span>
+      <span class="doc-pager-group">Layout</span>
+    </a>
+</nav>
+</div>

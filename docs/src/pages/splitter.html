@@ -1,0 +1,207 @@
+<section id="splitter" class="doc-section">
+  <h2 class="doc-section-title">Splitter</h2>
+  <p class="doc-section-desc">Two panes share a region, with a handle between them that people drag to give one of them more room. A list beside the record it opens, and a record above its history, are the usual cases. The handle works with a pointer, a touch or the keyboard, and the panes stay within the limits you set.</p>
+
+  <div id="splitter-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a splitter when two panes share a region and the user should decide how much room each one gets, such as a list beside a detail view or an editor above a terminal. Nest splitters for three or more panes.</p>
+    <p class="doc-section-desc">For the side drawers of a whole application screen, use the <a href="app-shell.html">app shell</a> with <code>data-resizable</code> instead, which gives the drawer the same kind of handle. When the columns don't need resizing, a plain grid from the <a href="layout-utilities.html">layout utilities</a> is simpler.</p>
+  </div>
+
+  <div id="splitter-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Side by side</h2>
+    <p class="doc-section-desc">Put two <code>.splitter-pane</code> children in a container with <code>class="splitter"</code> and <code>data-splitter="horizontal"</code>, and the script adds the handle between them. The first pane carries the size: <code>data-size</code> sets where it starts, in pixels or as a percentage of the room, and <code>data-min</code> and <code>data-max</code> set its limits in pixels. The second pane fills the rest and can take a <code>data-min</code> of its own, which also caps how far the first pane can grow.</p>
+    <p class="doc-section-desc">The limits hold when the window or the container changes size, and <kbd>Enter</kbd> or a double-click on the handle goes back to the starting size. The layout rules also match <code>data-splitter</code> itself, so the panes sit side by side before the script runs, and the page doesn't jump when it does.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">An order list beside the order</span></div>
+      <div class="doc-example-preview">
+        <div id="doc-split-h" class="splitter doc-split" data-splitter="horizontal" data-splitter-label="Resize the order list">
+          <div class="splitter-pane doc-split-sunken" data-size="200" data-min="120" data-max="420">
+            <p>Orders</p>
+            <p>WZ-2026-0046</p>
+            <p>WZ-2026-0045</p>
+            <p>WZ-2026-0044</p>
+          </div>
+          <div class="splitter-pane" data-min="160">
+            <p>Order WZ-2026-0044</p>
+            <p>Rosa Delgado, Northeast region. Placed August 14, 2026, for $1,284.50 and awaiting approval.</p>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="splitter-vertical" class="doc-subsection">
+    <h2 class="doc-subsection-title">Stacked</h2>
+    <p class="doc-section-desc">Set <code>data-splitter="vertical"</code> to put one pane above the other with the handle between them. The arrow keys become <kbd>Up</kbd> and <kbd>Down</kbd>, and the sizes and limits measure height instead of width.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">An order above its activity</span></div>
+      <div class="doc-example-preview">
+        <div id="doc-split-v" class="splitter doc-split doc-split-tall" data-splitter="vertical" data-splitter-label="Resize the activity log">
+          <div class="splitter-pane" data-size="50%" data-min="64">
+            <p>Order WZ-2026-0044</p>
+            <p>The order lines, the totals and the shipping address.</p>
+          </div>
+          <div class="splitter-pane doc-split-sunken" data-min="48">
+            <p>Activity on August 14</p>
+            <p>9:12 AM. Placed by Rosa Delgado.</p>
+            <p>9:40 AM. Sent for approval.</p>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="splitter-looks" class="doc-subsection">
+    <h2 class="doc-subsection-title">Looks</h2>
+    <p class="doc-section-desc">The handle is an 8px hit area centered on the seam, and it draws a 1px line that highlights on hover, focus and drag. The handle lies over the seam rather than taking space, so two panes of different colors meet cleanly at the line, and a collapsed pane leaves no gap behind.</p>
+    <p class="doc-section-desc">Modifier classes on the container change the look. <code>splitter-bar-hidden</code> keeps the line invisible until you hover or focus it, and <code>splitter-bar-solid</code> puts a filled bar between the panes that takes real space. <code>splitter-primary</code> colors the line, and <code>splitter-no-highlight</code> drops the hover highlight. <code>splitter-grip-dots</code>, <code>splitter-grip-lines</code> and <code>splitter-grip-pill</code> add a grip in the middle of the handle. The classes combine freely.</p>
+    <p class="doc-section-desc">For two cards with a gap between them and dots in the gap, use <code>splitter-bar-solid</code> with <code>--splitter-bar: transparent</code>, as the first example does. Without the bar, the cards would touch and their borders would draw a double line. The knobs <code>--splitter-gutter</code>, <code>--splitter-line</code>, <code>--splitter-line-hover</code>, <code>--splitter-highlight</code>, <code>--splitter-grip</code> and <code>--splitter-bar</code> set the handle's size and colors, and the <a href="design-tokens.html">design tokens</a> page describes each one.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Five looks</span></div>
+      <div class="doc-example-preview">
+        <div class="auto-grid">
+          <div class="splitter splitter-bar-solid splitter-grip-dots doc-split-cards" data-splitter="horizontal" style="--splitter-bar: transparent">
+            <div class="splitter-pane card" data-size="45%">Cards with dots in the gap</div>
+            <div class="splitter-pane card">Hover the gap</div>
+          </div>
+          <div class="splitter splitter-bar-hidden splitter-grip-dots doc-split doc-split-short" data-splitter="horizontal">
+            <div class="splitter-pane" data-size="45%">Hidden line, dots grip</div>
+            <div class="splitter-pane">Hover the seam</div>
+          </div>
+          <div class="splitter splitter-bar-solid splitter-grip-lines doc-split doc-split-short" data-splitter="horizontal">
+            <div class="splitter-pane" data-size="45%">Solid bar, lines grip</div>
+            <div class="splitter-pane">Always visible</div>
+          </div>
+          <div class="splitter splitter-primary splitter-grip-pill doc-split doc-split-short" data-splitter="horizontal">
+            <div class="splitter-pane" data-size="45%">Primary line, pill grip</div>
+            <div class="splitter-pane">Colored</div>
+          </div>
+          <div class="splitter splitter-no-highlight doc-split doc-split-short" data-splitter="horizontal">
+            <div class="splitter-pane" data-size="45%">Plain line, no highlight</div>
+            <div class="splitter-pane">Cursor only</div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="splitter-collapsible" class="doc-subsection">
+    <h2 class="doc-subsection-title">Collapsible pane</h2>
+    <p class="doc-section-desc">Mark a pane <code>data-collapsible</code>, or both of them, and the handle gets a button for each one. The buttons appear when you hover or focus the handle, set off from the grip so the handle stays visible. Side by side, the first pane's button sits above the middle and the second's below; stacked, they sit left and right. Each button shows its name in a tooltip and reports <code>aria-expanded</code>.</p>
+    <p class="doc-section-desc">Only one pane is collapsed at a time. Collapsing remembers the size, and the button, the handle or the arrow keys bring the pane back. While a pane is collapsed, the line and the grip hide and only the restore button stays, as a tab half showing at the collapsed edge. It slides fully into view when you hover or focus the gutter.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">A filter panel that folds away</span></div>
+      <div class="doc-example-preview">
+        <div id="doc-splitter-collapse" class="splitter splitter-grip-pill doc-split" data-splitter="horizontal" data-splitter-label="Resize the filters">
+          <div class="splitter-pane doc-split-sunken" data-size="220" data-min="140" data-collapsible>
+            <p>Filters</p>
+            <p>Status: Awaiting approval</p>
+            <p>Region: Northeast</p>
+          </div>
+          <div class="splitter-pane" data-min="160" data-collapsible>
+            <p>Orders</p>
+            <p>12 orders match the filters.</p>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="splitter-stack" class="doc-subsection">
+    <h2 class="doc-subsection-title">Stacking on narrow screens</h2>
+    <p class="doc-section-desc">Side by side panes rarely fit on a phone. Give a horizontal splitter <code>data-splitter-stack</code> with a width in <code>px</code> or <code>rem</code>, such as <code>data-splitter-stack="48rem"</code>, and whenever the splitter itself is narrower than that, its panes stack: the first pane above the second, each at its natural height, with the handle and collapse buttons hidden and out of the tab order. The splitter gets <code>.is-stacked</code>, the script clears the pane sizes it wrote, and <code>webzicon:splitter-change</code> fires with <code>detail.stacked</code>. I measure the splitter rather than the screen, so a splitter in a narrow side panel stacks too. The size and any collapsed pane are kept, and they come back when the splitter widens again. A collapsed pane still shows while stacked, because nothing else could open it.</p>
+    <p class="doc-section-desc">While stacked, the splitter's height is <code>auto</code> and its panes no longer scroll on their own, so the page scrolls instead. If you give the splitter a fixed height, set it in a class rather than an inline <code>style</code>, which the stacked layout can't override. This example stacks below 40rem, so the copy in the 20rem column is always stacked, and the full-width copy stacks too on a phone.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">The same splitter at full width and in a phone-width column</span></div>
+      <div class="doc-example-preview">
+        <div class="stack-lg">
+          <p class="doc-phone-label">At full width</p>
+          <div class="doc-split doc-split-auto">
+            <div id="doc-split-stack" class="splitter" data-splitter="horizontal" data-splitter-stack="40rem" data-splitter-label="Resize the customer list">
+              <div class="splitter-pane doc-split-sunken" data-size="35%" data-min="140">
+                <p>Customers</p>
+                <p>Daniel Bishop, Rosa Delgado and Sana Chowdhury</p>
+              </div>
+              <div class="splitter-pane" data-min="160">
+                <p>Daniel Bishop</p>
+                <p>Customer since 2021, with 14 orders.</p>
+              </div>
+            </div>
+          </div>
+          <p class="doc-phone-label">In a 20rem column, about the width of a phone</p>
+          <div class="doc-phone-frame">
+            <div class="doc-split doc-split-auto">
+              <div id="doc-split-stack-phone" class="splitter" data-splitter="horizontal" data-splitter-stack="40rem" data-splitter-label="Resize the customer list">
+                <div class="splitter-pane doc-split-sunken" data-size="35%" data-min="140">
+                  <p>Customers</p>
+                  <p>Daniel Bishop, Rosa Delgado and Sana Chowdhury</p>
+                </div>
+                <div class="splitter-pane" data-min="160">
+                  <p>Daniel Bishop</p>
+                  <p>Customer since 2021, with 14 orders.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="splitter-nested" class="doc-subsection">
+    <h2 class="doc-subsection-title">Nested layouts</h2>
+    <p class="doc-section-desc">A splitter is a flex box, so a pane can hold another splitter, which fills that pane. Give each one a <code>data-splitter-label</code> that names what it resizes, so the two handles are told apart. This example also keeps its size and any collapsed pane with <code>data-splitter-persist</code>, so it comes back the way you left it.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Customers beside a customer and their order history</span></div>
+      <div class="doc-example-preview">
+        <div id="doc-split-outer" class="splitter splitter-grip-dots doc-split doc-split-tall" data-splitter="horizontal" data-splitter-persist="docs-customers" data-splitter-label="Resize the customers panel">
+          <div class="splitter-pane doc-split-sunken" data-size="180" data-min="120" data-max="360" data-collapsible>
+            <p>Customers</p>
+            <p>This size is remembered.</p>
+          </div>
+          <div class="splitter-pane" data-min="200">
+            <div id="doc-split-inner" class="splitter" data-splitter="vertical" data-splitter-label="Resize the order history">
+              <div class="splitter-pane" data-size="65%" data-min="48">
+                <p>Daniel Bishop</p>
+                <p>Customer since 2021.</p>
+              </div>
+              <div class="splitter-pane doc-split-sunken" data-min="40" data-collapsible>
+                <p>Order history</p>
+                <p>WZ-2026-0046, placed November 3, 2026.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="splitter-disabled" class="doc-subsection">
+    <h2 class="doc-subsection-title">Disabled</h2>
+    <p class="doc-section-desc"><code>data-splitter-disabled</code>, or <code>setDisabled(true)</code> from script, keeps the divider but removes the affordance: no resize cursor, no highlight and no collapse button, and the handle leaves the tab order with <code>aria-disabled</code>. Call <code>setDisabled(false)</code> to give it back.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">A split that can't be resized</span></div>
+      <div class="doc-example-preview">
+        <div id="doc-split-disabled" class="splitter doc-split doc-split-short" data-splitter="horizontal" data-splitter-disabled>
+          <div class="splitter-pane" data-size="40%">Order lines</div>
+          <div class="splitter-pane">Approval notes, locked while the order awaits approval</div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="splitter-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The handle follows the APG (ARIA Authoring Practices Guide) window splitter pattern. The script gives it <code>role="separator"</code>, an <code>aria-orientation</code>, <code>aria-controls</code> pointing at the first pane, and <code>aria-valuemin</code>, <code>aria-valuemax</code> and <code>aria-valuenow</code> in pixels, which it updates on every change. The handle is in the tab order. <kbd>Left</kbd> and <kbd>Right</kbd> (<kbd>Up</kbd> and <kbd>Down</kbd> on a vertical splitter) move it 16 pixels, <kbd>Home</kbd> and <kbd>End</kbd> jump to the first pane's limits, and <kbd>Enter</kbd> restores the starting size.</p>
+    <p class="doc-section-desc">Each collapse button reports <code>aria-expanded</code> and is named "Collapse left pane" or "Expand left pane" (top, bottom or right as it applies), and the same name shows in its tooltip, because the arrow on the button has no text. A disabled or stacked handle leaves the tab order, and a disabled one carries <code>aria-disabled="true"</code>.</p>
+    <p class="doc-section-desc">The default name is "Resize panes", so give each splitter a <code>data-splitter-label</code> that says which pane it resizes, especially when splitters are nested. See the <a href="accessibility.html">accessibility</a> page for the library's focus and reduced-motion support.</p>
+  </div>
+</section>

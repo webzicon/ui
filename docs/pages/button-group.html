@@ -1,0 +1,709 @@
+<div class="doc-content" data-slug="button-group" data-title="Button Group">
+  <h1 class="sr-only" tabindex="-1">Button Group — Webzicon UI documentation</h1>
+<section id="button-group" class="doc-section">
+  <h2 class="doc-section-title">Button Group</h2>
+  <p class="doc-requires"><span class="badge badge-gray">JS optional</span><span>Works with the stylesheet alone; <code>webzicon-ui.js</code> adds <code>data-segmented</code>. A plain group and the radio-group segmented control are CSS; only <code>data-segmented</code> on a button group needs it.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">Joins related buttons into one strip with merged borders. It does two different jobs depending on one attribute: without <code>data-segmented</code> it is a set of independent actions that happen to belong together, and with it, a segmented control where exactly one option stays chosen. Those are not the same thing, and mixing them up is the usual mistake. Three buttons that each <em>do</em> something are actions; three that each <em>select</em> a view are a segmented control.</p>
+
+  <div id="bg-actions" class="doc-subsection">
+    <h2 class="doc-subsection-title">A strip of actions</h2>
+    <p class="doc-section-desc">Give the wrapper <code>role="group"</code> and a label naming what the buttons have in common, since the visual grouping means nothing to anyone who cannot see it. Each button acts on its own and none stays pressed. Keep the set small and closely related. A strip claims that these things belong together, and that stops being true past about four.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Export orders</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="btn-group" role="group" aria-label="Export orders" id="doc-bg-export">
+          <button type="button" class="btn btn-outline" value="CSV">CSV</button>
+          <button type="button" class="btn btn-outline" value="Excel">Excel</button>
+          <button type="button" class="btn btn-outline" value="PDF">PDF</button>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="btn-group" role="group" aria-label="Export orders" id="doc-bg-export"&gt;
+  &lt;button type="button" class="btn btn-outline" value="CSV"&gt;CSV&lt;/button&gt;
+  &lt;button type="button" class="btn btn-outline" value="Excel"&gt;Excel&lt;/button&gt;
+  &lt;button type="button" class="btn btn-outline" value="PDF"&gt;PDF&lt;/button&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+var exportGroup = document.getElementById('doc-bg-export');
+if (exportGroup) {
+  exportGroup.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (b) WebziconUI.toast.show('Exporting 10 orders as ' + b.value + '.');
+  });
+}
+var density = document.getElementById('doc-bg-seg');
+var densityTable = document.getElementById('doc-bg-density');
+if (density &amp;&amp; densityTable) {
+  density.addEventListener('webzicon:segment-change', function (e) {
+    densityTable.classList.toggle('table-compact', e.detail.value === 'compact');
+  });
+}
+var view = document.getElementById('doc-bg-view');
+if (view &amp;&amp; orders) {
+  view.addEventListener('webzicon:segment-change', function (e) {
+    var grid = e.detail.value === 'grid';
+    orders.classList.toggle('auto-grid', grid);
+    orders.classList.toggle('stack-sm', !grid);
+  });
+}
+var filter = document.getElementById('doc-bg-filter');
+var filterTable = document.getElementById('doc-bg-filter-table');
+var count = document.getElementById('doc-bg-filter-count');
+if (filter &amp;&amp; filterTable &amp;&amp; count) {
+  filter.addEventListener('webzicon:segment-change', function (e) {
+    var days = e.detail.value === 'all' ? Infinity : Number(e.detail.value);
+    var shown = 0;
+    filterTable.querySelectorAll('tbody tr').forEach(function (tr) {
+      var keep = Number(tr.getAttribute('data-days')) &lt;= days;
+      tr.hidden = !keep;
+      if (keep) shown += 1;
+    });
+    count.textContent = shown + ' orders ' + (days === Infinity ? 'in all' : 'in the last ' + days + ' days');
+  });
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="bg-styles" class="doc-subsection">
+    <h2 class="doc-subsection-title">Filled and small groups</h2>
+    <p class="doc-section-desc">Any button style and size can form a group; give every button in it the same ones. Bordered buttons share one border, so each seam is a single line. Filled buttons have no border to share, so they part with a 1px gap that reads as a divider, as the halves of a <a href="?page=menu#split-button">split button</a> do. For a smaller strip, put <code>.btn-sm</code> on each button. A filled group is for actions that are all primary, which is rare; most strips are outlined.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Filled and small</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="cluster" id="doc-bg-styles">
+          <div class="btn-group" role="group" aria-label="Order WZ-2026-0047">
+            <button type="button" class="btn btn-primary">Mark shipped</button>
+            <button type="button" class="btn btn-primary">Print label</button>
+          </div>
+          <div class="btn-group" role="group" aria-label="Print">
+            <button type="button" class="btn btn-outline btn-sm">Packing slip</button>
+            <button type="button" class="btn btn-outline btn-sm">Invoice</button>
+            <button type="button" class="btn btn-outline btn-sm">Label</button>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="cluster" id="doc-bg-styles"&gt;
+  &lt;div class="btn-group" role="group" aria-label="Order WZ-2026-0047"&gt;
+    &lt;button type="button" class="btn btn-primary"&gt;Mark shipped&lt;/button&gt;
+    &lt;button type="button" class="btn btn-primary"&gt;Print label&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="btn-group" role="group" aria-label="Print"&gt;
+    &lt;button type="button" class="btn btn-outline btn-sm"&gt;Packing slip&lt;/button&gt;
+    &lt;button type="button" class="btn btn-outline btn-sm"&gt;Invoice&lt;/button&gt;
+    &lt;button type="button" class="btn btn-outline btn-sm"&gt;Label&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="bg-menu" class="doc-subsection">
+    <h2 class="doc-subsection-title">A menu at the end</h2>
+    <p class="doc-section-desc">When the strip has more actions than it should show, put the rarer ones in an <a href="?page=menu">action menu</a> as its last member. The menu's trigger takes the group's corners and seam like any other button, so the strip stays one piece. Name the trigger for what it holds, or give an icon-only trigger an <code>aria-label</code> such as "More order actions".</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">More in a menu</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="btn-group" role="group" aria-label="Order WZ-2026-0047" id="doc-bg-more">
+          <button type="button" class="btn btn-outline">Edit</button>
+          <button type="button" class="btn btn-outline">Duplicate</button>
+          <div class="menu" data-menu>
+            <button type="button" class="btn btn-outline menu-trigger">More
+              <svg class="chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+            </button>
+            <div class="menu-list hidden">
+              <button type="button" class="menu-item">Print packing slip</button>
+              <button type="button" class="menu-item">Archive</button>
+              <div class="menu-separator" role="separator"></div>
+              <button type="button" class="menu-item menu-item-danger">Cancel order</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="btn-group" role="group" aria-label="Order WZ-2026-0047" id="doc-bg-more"&gt;
+  &lt;button type="button" class="btn btn-outline"&gt;Edit&lt;/button&gt;
+  &lt;button type="button" class="btn btn-outline"&gt;Duplicate&lt;/button&gt;
+  &lt;div class="menu" data-menu&gt;
+    &lt;button type="button" class="btn btn-outline menu-trigger"&gt;More
+      &lt;svg class="chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;div class="menu-list hidden"&gt;
+      &lt;button type="button" class="menu-item"&gt;Print packing slip&lt;/button&gt;
+      &lt;button type="button" class="menu-item"&gt;Archive&lt;/button&gt;
+      &lt;div class="menu-separator" role="separator"&gt;&lt;/div&gt;
+      &lt;button type="button" class="menu-item menu-item-danger"&gt;Cancel order&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-menu]');
+WebziconUI.menu.open(menu, focusLast);
+WebziconUI.menu.close(menu, refocus);
+
+el.addEventListener('webzicon:menu-context', (event) =&gt; {
+    event.detail.target;
+});
+
+el.addEventListener('webzicon:menu-change', (event) =&gt; {
+    event.detail.item;
+    event.detail.checked;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="bg-segmented" class="doc-subsection">
+    <h2 class="doc-subsection-title">A segmented control</h2>
+    <p class="doc-section-desc">Add <code>data-segmented</code> and the strip becomes a single choice. The library moves <code>aria-pressed</code> as people click, slides the highlight to the chosen button, and reports the result through <code>webzicon:segment-change</code>, whose <code>value</code> is the button's <code>value</code> attribute (or its text when it has none). Mark the starting option with <code>aria-pressed="true"</code>, and make sure one always is. A segmented control with nothing selected shows a state the system cannot actually be in.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Table density</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack" style="width:100%;">
+          <div class="btn-group" role="group" aria-label="Table density" data-segmented id="doc-bg-seg">
+            <button type="button" class="btn btn-outline" aria-pressed="true" value="comfortable">Comfortable</button>
+            <button type="button" class="btn btn-outline" aria-pressed="false" value="compact">Compact</button>
+          </div>
+          <div class="table-container">
+            <table class="table table-stacked" id="doc-bg-density">
+              <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col" class="table-num">Total</th><th scope="col">Status</th></tr></thead>
+              <tbody>
+                <tr><td data-label="Order" class="text-nowrap">WZ-2026-0047</td><td data-label="Customer">Leila Ahmed</td><td data-label="Total" class="table-num">$1,240.00</td><td data-label="Status"><span class="badge badge-blue badge-dot">Paid</span></td></tr>
+                <tr><td data-label="Order" class="text-nowrap">WZ-2026-0046</td><td data-label="Customer">Daniel Bishop</td><td data-label="Total" class="table-num">$86.50</td><td data-label="Status"><span class="badge badge-green badge-dot">Shipped</span></td></tr>
+                <tr><td data-label="Order" class="text-nowrap">WZ-2026-0045</td><td data-label="Customer">Sana Chowdhury</td><td data-label="Total" class="table-num">$412.99</td><td data-label="Status"><span class="badge badge-amber badge-dot">On hold</span></td></tr>
+                <tr><td data-label="Order" class="text-nowrap">WZ-2026-0044</td><td data-label="Customer">Rosa Delgado</td><td data-label="Total" class="table-num">$2,075.00</td><td data-label="Status"><span class="badge badge-green badge-dot">Shipped</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack" style="width:100%;"&gt;
+  &lt;div class="btn-group" role="group" aria-label="Table density" data-segmented id="doc-bg-seg"&gt;
+    &lt;button type="button" class="btn btn-outline" aria-pressed="true" value="comfortable"&gt;Comfortable&lt;/button&gt;
+    &lt;button type="button" class="btn btn-outline" aria-pressed="false" value="compact"&gt;Compact&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="table-container"&gt;
+    &lt;table class="table table-stacked" id="doc-bg-density"&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Order&lt;/th&gt;&lt;th scope="col"&gt;Customer&lt;/th&gt;&lt;th scope="col" class="table-num"&gt;Total&lt;/th&gt;&lt;th scope="col"&gt;Status&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;&lt;td data-label="Order" class="text-nowrap"&gt;WZ-2026-0047&lt;/td&gt;&lt;td data-label="Customer"&gt;Leila Ahmed&lt;/td&gt;&lt;td data-label="Total" class="table-num"&gt;$1,240.00&lt;/td&gt;&lt;td data-label="Status"&gt;&lt;span class="badge badge-blue badge-dot"&gt;Paid&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td data-label="Order" class="text-nowrap"&gt;WZ-2026-0046&lt;/td&gt;&lt;td data-label="Customer"&gt;Daniel Bishop&lt;/td&gt;&lt;td data-label="Total" class="table-num"&gt;$86.50&lt;/td&gt;&lt;td data-label="Status"&gt;&lt;span class="badge badge-green badge-dot"&gt;Shipped&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td data-label="Order" class="text-nowrap"&gt;WZ-2026-0045&lt;/td&gt;&lt;td data-label="Customer"&gt;Sana Chowdhury&lt;/td&gt;&lt;td data-label="Total" class="table-num"&gt;$412.99&lt;/td&gt;&lt;td data-label="Status"&gt;&lt;span class="badge badge-amber badge-dot"&gt;On hold&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td data-label="Order" class="text-nowrap"&gt;WZ-2026-0044&lt;/td&gt;&lt;td data-label="Customer"&gt;Rosa Delgado&lt;/td&gt;&lt;td data-label="Total" class="table-num"&gt;$2,075.00&lt;/td&gt;&lt;td data-label="Status"&gt;&lt;span class="badge badge-green badge-dot"&gt;Shipped&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+if (exportGroup) {
+  exportGroup.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (b) WebziconUI.toast.show('Exporting 10 orders as ' + b.value + '.');
+  });
+}
+var density = document.getElementById('doc-bg-seg');
+var densityTable = document.getElementById('doc-bg-density');
+if (density &amp;&amp; densityTable) {
+  density.addEventListener('webzicon:segment-change', function (e) {
+    densityTable.classList.toggle('table-compact', e.detail.value === 'compact');
+  });
+}
+var view = document.getElementById('doc-bg-view');
+if (view &amp;&amp; orders) {
+  view.addEventListener('webzicon:segment-change', function (e) {
+    var grid = e.detail.value === 'grid';
+    orders.classList.toggle('auto-grid', grid);
+    orders.classList.toggle('stack-sm', !grid);
+  });
+}
+var filter = document.getElementById('doc-bg-filter');
+var filterTable = document.getElementById('doc-bg-filter-table');
+var count = document.getElementById('doc-bg-filter-count');
+if (filter &amp;&amp; filterTable &amp;&amp; count) {
+  filter.addEventListener('webzicon:segment-change', function (e) {
+    var days = e.detail.value === 'all' ? Infinity : Number(e.detail.value);
+    var shown = 0;
+    filterTable.querySelectorAll('tbody tr').forEach(function (tr) {
+      var keep = Number(tr.getAttribute('data-days')) &lt;= days;
+      tr.hidden = !keep;
+      if (keep) shown += 1;
+    });
+    count.textContent = shown + ' orders ' + (days === Infinity ? 'in all' : 'in the last ' + days + ' days');
+  });
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="bg-icons" class="doc-subsection">
+    <h2 class="doc-subsection-title">Icons only</h2>
+    <p class="doc-section-desc">A segmented control can show icons alone when they are familiar, as List and Grid are. Every icon-only button still needs a name: give it an <code>aria-label</code>, hide the icon with <code>aria-hidden="true"</code>, and add a <a href="?page=tooltip">tooltip</a> so sighted people can learn the name too. The tooltip opens on hover and on keyboard focus, and the pressed state is still announced.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">List or grid</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack" style="width:100%;">
+          <div class="btn-group" role="group" aria-label="Show orders as" data-segmented id="doc-bg-view">
+            <button type="button" class="btn btn-outline" aria-pressed="true" value="list" aria-label="List" data-tooltip-title="List" data-tooltip="One order per row" data-tooltip-pos="bottom"><span class="icon icon-list" aria-hidden="true"></span></button>
+            <button type="button" class="btn btn-outline" aria-pressed="false" value="grid" aria-label="Grid" data-tooltip-title="Grid" data-tooltip="Orders as cards, side by side" data-tooltip-pos="bottom"><span class="icon icon-grid" aria-hidden="true"></span></button>
+          </div>
+          <ul class="stack-sm" id="doc-bg-orders">
+            <li class="card"><div class="card-body split"><span><strong>WZ-2026-0047</strong><br><span class="text-softer">Leila Ahmed · $1,240.00</span></span><span class="badge badge-blue badge-dot">Paid</span></div></li>
+            <li class="card"><div class="card-body split"><span><strong>WZ-2026-0046</strong><br><span class="text-softer">Daniel Bishop · $86.50</span></span><span class="badge badge-green badge-dot">Shipped</span></div></li>
+            <li class="card"><div class="card-body split"><span><strong>WZ-2026-0045</strong><br><span class="text-softer">Sana Chowdhury · $412.99</span></span><span class="badge badge-amber badge-dot">On hold</span></div></li>
+            <li class="card"><div class="card-body split"><span><strong>WZ-2026-0044</strong><br><span class="text-softer">Rosa Delgado · $2,075.00</span></span><span class="badge badge-green badge-dot">Shipped</span></div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack" style="width:100%;"&gt;
+  &lt;div class="btn-group" role="group" aria-label="Show orders as" data-segmented id="doc-bg-view"&gt;
+    &lt;button type="button" class="btn btn-outline" aria-pressed="true" value="list" aria-label="List" data-tooltip-title="List" data-tooltip="One order per row" data-tooltip-pos="bottom"&gt;&lt;span class="icon icon-list" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;button type="button" class="btn btn-outline" aria-pressed="false" value="grid" aria-label="Grid" data-tooltip-title="Grid" data-tooltip="Orders as cards, side by side" data-tooltip-pos="bottom"&gt;&lt;span class="icon icon-grid" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;ul class="stack-sm" id="doc-bg-orders"&gt;
+    &lt;li class="card"&gt;&lt;div class="card-body split"&gt;&lt;span&gt;&lt;strong&gt;WZ-2026-0047&lt;/strong&gt;&lt;br&gt;&lt;span class="text-softer"&gt;Leila Ahmed · $1,240.00&lt;/span&gt;&lt;/span&gt;&lt;span class="badge badge-blue badge-dot"&gt;Paid&lt;/span&gt;&lt;/div&gt;&lt;/li&gt;
+    &lt;li class="card"&gt;&lt;div class="card-body split"&gt;&lt;span&gt;&lt;strong&gt;WZ-2026-0046&lt;/strong&gt;&lt;br&gt;&lt;span class="text-softer"&gt;Daniel Bishop · $86.50&lt;/span&gt;&lt;/span&gt;&lt;span class="badge badge-green badge-dot"&gt;Shipped&lt;/span&gt;&lt;/div&gt;&lt;/li&gt;
+    &lt;li class="card"&gt;&lt;div class="card-body split"&gt;&lt;span&gt;&lt;strong&gt;WZ-2026-0045&lt;/strong&gt;&lt;br&gt;&lt;span class="text-softer"&gt;Sana Chowdhury · $412.99&lt;/span&gt;&lt;/span&gt;&lt;span class="badge badge-amber badge-dot"&gt;On hold&lt;/span&gt;&lt;/div&gt;&lt;/li&gt;
+    &lt;li class="card"&gt;&lt;div class="card-body split"&gt;&lt;span&gt;&lt;strong&gt;WZ-2026-0044&lt;/strong&gt;&lt;br&gt;&lt;span class="text-softer"&gt;Rosa Delgado · $2,075.00&lt;/span&gt;&lt;/span&gt;&lt;span class="badge badge-green badge-dot"&gt;Shipped&lt;/span&gt;&lt;/div&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+if (exportGroup) {
+  exportGroup.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (b) WebziconUI.toast.show('Exporting 10 orders as ' + b.value + '.');
+  });
+}
+var density = document.getElementById('doc-bg-seg');
+var densityTable = document.getElementById('doc-bg-density');
+if (density &amp;&amp; densityTable) {
+  density.addEventListener('webzicon:segment-change', function (e) {
+    densityTable.classList.toggle('table-compact', e.detail.value === 'compact');
+  });
+}
+var view = document.getElementById('doc-bg-view');
+var orders = document.getElementById('doc-bg-orders');
+if (view &amp;&amp; orders) {
+  view.addEventListener('webzicon:segment-change', function (e) {
+    var grid = e.detail.value === 'grid';
+    orders.classList.toggle('auto-grid', grid);
+    orders.classList.toggle('stack-sm', !grid);
+  });
+}
+var filter = document.getElementById('doc-bg-filter');
+var filterTable = document.getElementById('doc-bg-filter-table');
+var count = document.getElementById('doc-bg-filter-count');
+if (filter &amp;&amp; filterTable &amp;&amp; count) {
+  filter.addEventListener('webzicon:segment-change', function (e) {
+    var days = e.detail.value === 'all' ? Infinity : Number(e.detail.value);
+    var shown = 0;
+    filterTable.querySelectorAll('tbody tr').forEach(function (tr) {
+      var keep = Number(tr.getAttribute('data-days')) &lt;= days;
+      tr.hidden = !keep;
+      if (keep) shown += 1;
+    });
+    count.textContent = shown + ' orders ' + (days === Infinity ? 'in all' : 'in the last ' + days + ' days');
+  });
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="bg-radio" class="doc-subsection">
+    <h2 class="doc-subsection-title">A segmented control as a radio group</h2>
+    <p class="doc-section-desc"><code>.segmented</code> is the same single choice built on native radio buttons, the pattern the theme switch uses. Each option is a <code>.segmented-option</code> label holding a radio and a <code>.segmented-label</code>, and every radio in the group shares one <code>name</code>. The browser supplies the radio-group semantics and the arrow keys, and the sliding pill is placed by CSS from whichever radio is checked. So it needs no JavaScript, and a framework that sets the checked radio itself sees the pill follow. It takes two to eight options, enough for the days of a week, and it has the same height and text size as a default button, so it lines up with the button kind and with any button beside it. Choose it over the button strip when the choice belongs to a form, or when your framework already manages the value. Add <code>.segmented-compact</code> to show icons only, keeping each label for screen readers.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Order view</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="segmented" role="radiogroup" aria-label="Order view">
+          <label class="segmented-option"><input type="radio" name="doc-seg-view" value="list" checked><span class="segmented-label">List</span></label>
+          <label class="segmented-option"><input type="radio" name="doc-seg-view" value="board"><span class="segmented-label">Board</span></label>
+          <label class="segmented-option"><input type="radio" name="doc-seg-view" value="calendar"><span class="segmented-label">Calendar</span></label>
+          <label class="segmented-option"><input type="radio" name="doc-seg-view" value="map"><span class="segmented-label">Map</span></label>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="segmented" role="radiogroup" aria-label="Order view"&gt;
+  &lt;label class="segmented-option"&gt;&lt;input type="radio" name="doc-seg-view" value="list" checked&gt;&lt;span class="segmented-label"&gt;List&lt;/span&gt;&lt;/label&gt;
+  &lt;label class="segmented-option"&gt;&lt;input type="radio" name="doc-seg-view" value="board"&gt;&lt;span class="segmented-label"&gt;Board&lt;/span&gt;&lt;/label&gt;
+  &lt;label class="segmented-option"&gt;&lt;input type="radio" name="doc-seg-view" value="calendar"&gt;&lt;span class="segmented-label"&gt;Calendar&lt;/span&gt;&lt;/label&gt;
+  &lt;label class="segmented-option"&gt;&lt;input type="radio" name="doc-seg-view" value="map"&gt;&lt;span class="segmented-label"&gt;Map&lt;/span&gt;&lt;/label&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="bg-block" class="doc-subsection">
+    <h2 class="doc-subsection-title">Full width on a phone</h2>
+    <p class="doc-section-desc">Add <code>.btn-group-block</code> and the group fills its row, its members sharing the width equally, which suits a phone or a narrow panel. A member never shrinks below its own label. A group that is still too wide for its column, block or not, scrolls inside itself instead of pushing the page wider, so nothing is cut off; keep that for the odd long strip, and use fewer or shorter options where you can.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">On a phone</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack" style="width:100%;">
+          <p class="doc-phone-label">In a 20rem column, about the width of a phone</p>
+          <div class="doc-phone-frame">
+            <div class="stack">
+              <div class="btn-group btn-group-block" role="group" aria-label="Report period" data-segmented id="doc-bg-block">
+                <button type="button" class="btn btn-outline" aria-pressed="false" value="week">Week</button>
+                <button type="button" class="btn btn-outline" aria-pressed="true" value="month">Month</button>
+                <button type="button" class="btn btn-outline" aria-pressed="false" value="quarter">Quarter</button>
+              </div>
+              <div class="btn-group" role="group" aria-label="Report period, five options" data-segmented id="doc-bg-wide">
+                <button type="button" class="btn btn-outline" aria-pressed="false" value="day">Day</button>
+                <button type="button" class="btn btn-outline" aria-pressed="false" value="week">Week</button>
+                <button type="button" class="btn btn-outline" aria-pressed="true" value="month">Month</button>
+                <button type="button" class="btn btn-outline" aria-pressed="false" value="quarter">Quarter</button>
+                <button type="button" class="btn btn-outline" aria-pressed="false" value="year">Year</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack" style="width:100%;"&gt;
+  &lt;p class="doc-phone-label"&gt;In a 20rem column, about the width of a phone&lt;/p&gt;
+  &lt;div class="doc-phone-frame"&gt;
+    &lt;div class="stack"&gt;
+      &lt;div class="btn-group btn-group-block" role="group" aria-label="Report period" data-segmented id="doc-bg-block"&gt;
+        &lt;button type="button" class="btn btn-outline" aria-pressed="false" value="week"&gt;Week&lt;/button&gt;
+        &lt;button type="button" class="btn btn-outline" aria-pressed="true" value="month"&gt;Month&lt;/button&gt;
+        &lt;button type="button" class="btn btn-outline" aria-pressed="false" value="quarter"&gt;Quarter&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class="btn-group" role="group" aria-label="Report period, five options" data-segmented id="doc-bg-wide"&gt;
+        &lt;button type="button" class="btn btn-outline" aria-pressed="false" value="day"&gt;Day&lt;/button&gt;
+        &lt;button type="button" class="btn btn-outline" aria-pressed="false" value="week"&gt;Week&lt;/button&gt;
+        &lt;button type="button" class="btn btn-outline" aria-pressed="true" value="month"&gt;Month&lt;/button&gt;
+        &lt;button type="button" class="btn btn-outline" aria-pressed="false" value="quarter"&gt;Quarter&lt;/button&gt;
+        &lt;button type="button" class="btn btn-outline" aria-pressed="false" value="year"&gt;Year&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('#doc-bg-block');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.buttonGroup.initSegmented(el);
+
+el.addEventListener('webzicon:segment-change', (event) =&gt; {
+    event.detail.button;
+    event.detail.value;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="bg-corners" class="doc-subsection">
+    <h2 class="doc-subsection-title">Corners</h2>
+    <p class="doc-section-desc">A button group has the same rounded corners as its buttons, and a radio-group segmented control has round pill ends. Either kind can take the other shape: add <code>.btn-group-pill</code> for fully round ends, or <code>.btn-group-rounded</code> for the buttons' rounded corners. The sliding selection follows the group's shape. For any other radius, set <code>--group-radius</code> on the group. Pick one shape per screen, so a toolbar of groups does not mix the two. The corners and seams follow the direction of the text, so in a right-to-left language the round ends stay on the outside.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Swapped shapes</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack" style="align-items:flex-start;">
+          <div class="btn-group btn-group-pill" role="group" aria-label="Table density, pill ends" data-segmented>
+            <button type="button" class="btn btn-outline" aria-pressed="true" value="comfortable">Comfortable</button>
+            <button type="button" class="btn btn-outline" aria-pressed="false" value="compact">Compact</button>
+          </div>
+          <div class="segmented btn-group-rounded" role="radiogroup" aria-label="Order view, rounded corners">
+            <label class="segmented-option"><input type="radio" name="doc-seg-corners" value="list" checked><span class="segmented-label">List</span></label>
+            <label class="segmented-option"><input type="radio" name="doc-seg-corners" value="board"><span class="segmented-label">Board</span></label>
+            <label class="segmented-option"><input type="radio" name="doc-seg-corners" value="calendar"><span class="segmented-label">Calendar</span></label>
+            <label class="segmented-option"><input type="radio" name="doc-seg-corners" value="map"><span class="segmented-label">Map</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack" style="align-items:flex-start;"&gt;
+  &lt;div class="btn-group btn-group-pill" role="group" aria-label="Table density, pill ends" data-segmented&gt;
+    &lt;button type="button" class="btn btn-outline" aria-pressed="true" value="comfortable"&gt;Comfortable&lt;/button&gt;
+    &lt;button type="button" class="btn btn-outline" aria-pressed="false" value="compact"&gt;Compact&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="segmented btn-group-rounded" role="radiogroup" aria-label="Order view, rounded corners"&gt;
+    &lt;label class="segmented-option"&gt;&lt;input type="radio" name="doc-seg-corners" value="list" checked&gt;&lt;span class="segmented-label"&gt;List&lt;/span&gt;&lt;/label&gt;
+    &lt;label class="segmented-option"&gt;&lt;input type="radio" name="doc-seg-corners" value="board"&gt;&lt;span class="segmented-label"&gt;Board&lt;/span&gt;&lt;/label&gt;
+    &lt;label class="segmented-option"&gt;&lt;input type="radio" name="doc-seg-corners" value="calendar"&gt;&lt;span class="segmented-label"&gt;Calendar&lt;/span&gt;&lt;/label&gt;
+    &lt;label class="segmented-option"&gt;&lt;input type="radio" name="doc-seg-corners" value="map"&gt;&lt;span class="segmented-label"&gt;Map&lt;/span&gt;&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('.btn-group[data-segmented]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.buttonGroup.initSegmented(el);
+
+el.addEventListener('webzicon:segment-change', (event) =&gt; {
+    event.detail.button;
+    event.detail.value;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="bg-choosing" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use it: segmented control, tabs or radios</h2>
+    <p class="doc-section-desc">All three pick one from a few. A <a href="?page=tabs">tab strip</a> switches which panel of content is showing, and reads as the primary division of a region. A segmented control changes how the <em>same</em> content is presented or filtered, such as a density, a sort or a date range, and leaves the content in place. <a href="?page=checkbox-radio">Radios</a> are for an answer being collected in a form and submitted with it.</p>
+    <p class="doc-section-desc">The test is what happens on choosing. If a panel replaces another, use tabs, and when you want them to look like a segmented control, use <a href="?page=tabs#tb-track">track tabs</a>, which are drawn like one: a settings page with Profile, Organization and Billing shows three different panels, so it is tabs, and a screen reader should hear "tab, 2 of 3", not "toggle button". If the thing on screen changes shape but stays the same thing, use this. If nothing changes until Save is pressed, use radios.</p>
+    <h3 class="doc-subsection-title">Which segmented control</h3>
+    <p class="doc-section-desc">The library draws a segmented control three ways, and they are not interchangeable. <code>.btn-group[data-segmented]</code> is a row of buttons that act at once: choosing one changes the view and fires <code>webzicon:segment-change</code>, and the pressed state lives in <code>aria-pressed</code>. The radio-based <code>.segmented</code> (above, <a href="#bg-radio">as a radio group</a>) is a radio group, so the choice is part of a form and posts with it, and it needs no script at all. The <a href="?page=themes#th-switch">theme switch</a> is that same radio group dressed for one job, choosing System, Light or Dark, with <code>theme.js</code> doing the remembering. Use buttons when the choice acts now, the radio group when it is an answer to submit, and the theme switch only for the theme.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Filter by date</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack" style="width:100%;">
+          <div class="split" style="flex-wrap:wrap;">
+            <div class="btn-group" role="group" aria-label="Show orders from" data-segmented id="doc-bg-filter">
+              <button type="button" class="btn btn-outline" aria-pressed="true" value="7">7 days</button>
+              <button type="button" class="btn btn-outline" aria-pressed="false" value="30">30 days</button>
+              <button type="button" class="btn btn-outline" aria-pressed="false" value="all">All time</button>
+            </div>
+            <p class="form-help" style="margin:0;" role="status" id="doc-bg-filter-count">3 orders in the last 7 days</p>
+          </div>
+          <div class="table-container">
+            <table class="table table-stacked" id="doc-bg-filter-table">
+              <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Placed</th><th scope="col" class="table-num">Total</th><th scope="col">Status</th></tr></thead>
+              <tbody>
+                <tr data-days="2"><td data-label="Order" class="text-nowrap">WZ-2026-0047</td><td data-label="Customer">Leila Ahmed</td><td data-label="Placed" class="text-nowrap">Nov 18, 2026</td><td data-label="Total" class="table-num">$1,240.00</td><td data-label="Status"><span class="badge badge-blue badge-dot">Paid</span></td></tr>
+                <tr data-days="3"><td data-label="Order" class="text-nowrap">WZ-2026-0044</td><td data-label="Customer">Rosa Delgado</td><td data-label="Placed" class="text-nowrap">Nov 17, 2026</td><td data-label="Total" class="table-num">$2,075.00</td><td data-label="Status"><span class="badge badge-green badge-dot">Shipped</span></td></tr>
+                <tr data-days="6"><td data-label="Order" class="text-nowrap">WZ-2026-0040</td><td data-label="Customer">Luis Garcia</td><td data-label="Placed" class="text-nowrap">Nov 14, 2026</td><td data-label="Total" class="table-num">$745.25</td><td data-label="Status"><span class="badge badge-green badge-dot">Shipped</span></td></tr>
+                <tr data-days="18" hidden><td data-label="Order" class="text-nowrap">WZ-2026-0031</td><td data-label="Customer">Kate Evans</td><td data-label="Placed" class="text-nowrap">Nov 2, 2026</td><td data-label="Total" class="table-num">$264.00</td><td data-label="Status"><span class="badge badge-green badge-dot">Shipped</span></td></tr>
+                <tr data-days="27" hidden><td data-label="Order" class="text-nowrap">WZ-2026-0026</td><td data-label="Customer">Daniel Bishop</td><td data-label="Placed" class="text-nowrap">Oct 24, 2026</td><td data-label="Total" class="table-num">$1,118.60</td><td data-label="Status"><span class="badge badge-gray badge-dot">Invoiced</span></td></tr>
+                <tr data-days="170" hidden><td data-label="Order" class="text-nowrap">WZ-2026-0009</td><td data-label="Customer">Rosa Delgado</td><td data-label="Placed" class="text-nowrap">Jun 3, 2026</td><td data-label="Total" class="table-num">$530.00</td><td data-label="Status"><span class="badge badge-red badge-dot">Refunded</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack" style="width:100%;"&gt;
+  &lt;div class="split" style="flex-wrap:wrap;"&gt;
+    &lt;div class="btn-group" role="group" aria-label="Show orders from" data-segmented id="doc-bg-filter"&gt;
+      &lt;button type="button" class="btn btn-outline" aria-pressed="true" value="7"&gt;7 days&lt;/button&gt;
+      &lt;button type="button" class="btn btn-outline" aria-pressed="false" value="30"&gt;30 days&lt;/button&gt;
+      &lt;button type="button" class="btn btn-outline" aria-pressed="false" value="all"&gt;All time&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p class="form-help" style="margin:0;" role="status" id="doc-bg-filter-count"&gt;3 orders in the last 7 days&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="table-container"&gt;
+    &lt;table class="table table-stacked" id="doc-bg-filter-table"&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Order&lt;/th&gt;&lt;th scope="col"&gt;Customer&lt;/th&gt;&lt;th scope="col"&gt;Placed&lt;/th&gt;&lt;th scope="col" class="table-num"&gt;Total&lt;/th&gt;&lt;th scope="col"&gt;Status&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr data-days="2"&gt;&lt;td data-label="Order" class="text-nowrap"&gt;WZ-2026-0047&lt;/td&gt;&lt;td data-label="Customer"&gt;Leila Ahmed&lt;/td&gt;&lt;td data-label="Placed" class="text-nowrap"&gt;Nov 18, 2026&lt;/td&gt;&lt;td data-label="Total" class="table-num"&gt;$1,240.00&lt;/td&gt;&lt;td data-label="Status"&gt;&lt;span class="badge badge-blue badge-dot"&gt;Paid&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr data-days="3"&gt;&lt;td data-label="Order" class="text-nowrap"&gt;WZ-2026-0044&lt;/td&gt;&lt;td data-label="Customer"&gt;Rosa Delgado&lt;/td&gt;&lt;td data-label="Placed" class="text-nowrap"&gt;Nov 17, 2026&lt;/td&gt;&lt;td data-label="Total" class="table-num"&gt;$2,075.00&lt;/td&gt;&lt;td data-label="Status"&gt;&lt;span class="badge badge-green badge-dot"&gt;Shipped&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr data-days="6"&gt;&lt;td data-label="Order" class="text-nowrap"&gt;WZ-2026-0040&lt;/td&gt;&lt;td data-label="Customer"&gt;Luis Garcia&lt;/td&gt;&lt;td data-label="Placed" class="text-nowrap"&gt;Nov 14, 2026&lt;/td&gt;&lt;td data-label="Total" class="table-num"&gt;$745.25&lt;/td&gt;&lt;td data-label="Status"&gt;&lt;span class="badge badge-green badge-dot"&gt;Shipped&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr data-days="18" hidden&gt;&lt;td data-label="Order" class="text-nowrap"&gt;WZ-2026-0031&lt;/td&gt;&lt;td data-label="Customer"&gt;Kate Evans&lt;/td&gt;&lt;td data-label="Placed" class="text-nowrap"&gt;Nov 2, 2026&lt;/td&gt;&lt;td data-label="Total" class="table-num"&gt;$264.00&lt;/td&gt;&lt;td data-label="Status"&gt;&lt;span class="badge badge-green badge-dot"&gt;Shipped&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr data-days="27" hidden&gt;&lt;td data-label="Order" class="text-nowrap"&gt;WZ-2026-0026&lt;/td&gt;&lt;td data-label="Customer"&gt;Daniel Bishop&lt;/td&gt;&lt;td data-label="Placed" class="text-nowrap"&gt;Oct 24, 2026&lt;/td&gt;&lt;td data-label="Total" class="table-num"&gt;$1,118.60&lt;/td&gt;&lt;td data-label="Status"&gt;&lt;span class="badge badge-gray badge-dot"&gt;Invoiced&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr data-days="170" hidden&gt;&lt;td data-label="Order" class="text-nowrap"&gt;WZ-2026-0009&lt;/td&gt;&lt;td data-label="Customer"&gt;Rosa Delgado&lt;/td&gt;&lt;td data-label="Placed" class="text-nowrap"&gt;Jun 3, 2026&lt;/td&gt;&lt;td data-label="Total" class="table-num"&gt;$530.00&lt;/td&gt;&lt;td data-label="Status"&gt;&lt;span class="badge badge-red badge-dot"&gt;Refunded&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+if (view &amp;&amp; orders) {
+  view.addEventListener('webzicon:segment-change', function (e) {
+    var grid = e.detail.value === 'grid';
+    orders.classList.toggle('auto-grid', grid);
+    orders.classList.toggle('stack-sm', !grid);
+  });
+}
+var filter = document.getElementById('doc-bg-filter');
+var filterTable = document.getElementById('doc-bg-filter-table');
+var count = document.getElementById('doc-bg-filter-count');
+if (filter &amp;&amp; filterTable &amp;&amp; count) {
+  filter.addEventListener('webzicon:segment-change', function (e) {
+    var days = e.detail.value === 'all' ? Infinity : Number(e.detail.value);
+    var shown = 0;
+    filterTable.querySelectorAll('tbody tr').forEach(function (tr) {
+      var keep = Number(tr.getAttribute('data-days')) &lt;= days;
+      tr.hidden = !keep;
+      if (keep) shown += 1;
+    });
+    count.textContent = shown + ' orders ' + (days === Infinity ? 'in all' : 'in the last ' + days + ' days');
+  });
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="bg-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The label on the group is what makes the set comprehensible. Without it, someone hears "CSV, Excel, PDF" as three unrelated buttons; with "Export orders" they hear what the three have in common. That label is doing the work the merged borders do visually.</p>
+    <p class="doc-section-desc">In a segmented control, <code>aria-pressed</code> is what announces the current selection. The tinted background says nothing to a screen reader, or to anyone who cannot tell it apart. It is also what the highlight is drawn from, so the two can never disagree. Each button remains a normal tab stop, which is right for buttons: unlike tabs, these are not a roving strip, and someone tabbing through hears each option and its pressed state. An icon-only button is named by its <code>aria-label</code>, and its tooltip shows that name to sighted people on hover and on focus.</p>
+    <p class="doc-section-desc">A group too wide for its column scrolls inside itself, and focusing a button scrolls it into view, so a keyboard user never lands on a button they cannot see. The group keeps room around its buttons for the focus ring, so the scroll box never clips it.</p>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var exportGroup = document.getElementById('doc-bg-export');
+    if (exportGroup) {
+      exportGroup.addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (b) WebziconUI.toast.show('Exporting 10 orders as ' + b.value + '.');
+      });
+    }
+    var density = document.getElementById('doc-bg-seg');
+    var densityTable = document.getElementById('doc-bg-density');
+    if (density && densityTable) {
+      density.addEventListener('webzicon:segment-change', function (e) {
+        densityTable.classList.toggle('table-compact', e.detail.value === 'compact');
+      });
+    }
+    var view = document.getElementById('doc-bg-view');
+    var orders = document.getElementById('doc-bg-orders');
+    if (view && orders) {
+      view.addEventListener('webzicon:segment-change', function (e) {
+        var grid = e.detail.value === 'grid';
+        orders.classList.toggle('auto-grid', grid);
+        orders.classList.toggle('stack-sm', !grid);
+      });
+    }
+    var filter = document.getElementById('doc-bg-filter');
+    var filterTable = document.getElementById('doc-bg-filter-table');
+    var count = document.getElementById('doc-bg-filter-count');
+    if (filter && filterTable && count) {
+      filter.addEventListener('webzicon:segment-change', function (e) {
+        var days = e.detail.value === 'all' ? Infinity : Number(e.detail.value);
+        var shown = 0;
+        filterTable.querySelectorAll('tbody tr').forEach(function (tr) {
+          var keep = Number(tr.getAttribute('data-days')) <= days;
+          tr.hidden = !keep;
+          if (keep) shown += 1;
+        });
+        count.textContent = shown + ' orders ' + (days === Infinity ? 'in all' : 'in the last ' + days + ' days');
+      });
+    }
+  });
+</script>
+
+<section id="button-group-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">The browser provides these keys, because the component is built on a native element. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <h3 class="doc-kb-name">Segmented control (buttons)</h3>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Segmented control (buttons) keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">Presses the focused button and releases the others in the group. Each button stays its own Tab stop. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="doc-kb-name">Segmented control (radio group)</h3>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Segmented control (radio group) keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></th><td class="desc">Moves into the group at the checked option, and out of it again, as one Tab stop. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></th><td class="desc">Checks the next option and moves focus to it, wrapping from the last to the first. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></th><td class="desc">Checks the previous option and moves focus to it, wrapping from the first to the last. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="button-group-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Button Group classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.btn-group</code></td><td>Component</td><td class="desc">Joins adjacent buttons, and an action menu as a member, into one strip with merged borders. Filled buttons part with a 1px divider, the corners follow the text direction, and a group too wide for its column scrolls inside itself.</td></tr>
+        <tr><td><code>.segmented</code></td><td>Component</td><td class="desc">A segmented control built on native radio buttons: a track with a pill that slides to the checked option, placed by CSS alone. The same height and text size as a default button.</td></tr>
+        <tr><td><code>.segmented-label</code></td><td>Part, inside <code>.segmented</code></td><td class="desc">The option's visible name; .segmented-compact keeps it for screen readers only.</td></tr>
+        <tr><td><code>.segmented-option</code></td><td>Part, inside <code>.segmented</code></td><td class="desc">One option: a label holding a radio (shared name) and a .segmented-label.</td></tr>
+        <tr><td><code>.btn-group-block</code></td><td>Modifier, with <code>.btn-group</code></td><td class="desc">Makes a button group fill its row, its members sharing the width equally (none narrower than its label); for phones and narrow panels.</td></tr>
+        <tr><td><code>.btn-group-pill</code></td><td>Modifier, with <code>.btn-group</code></td><td class="desc">Gives a button group or segmented control fully round ends.</td></tr>
+        <tr><td><code>.btn-group-rounded</code></td><td>Modifier, with <code>.segmented</code></td><td class="desc">Gives a button group or segmented control the buttons' rounded corners.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="button-group-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="button-group-js-buttonGroup" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.buttonGroup</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('.btn-group[data-segmented]');
+
+// call it yourself — after adding markup, or to drive it
+WebziconUI.buttonGroup.initSegmented(el);
+
+el.addEventListener('webzicon:segment-change', (event) => {
+    event.detail.button;
+    event.detail.value;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-segmented</code></td><td>Option</td><td class="desc">Turns a button group, or a toolbar group of icon buttons, into a choose-one control with a single pressed option.</td></tr>
+      </tbody>
+    </table>
+    <table class="doc-prop-table">
+      <thead><tr><th>Event</th><th>event.detail</th><th class="desc">When it fires</th></tr></thead>
+      <tbody>
+        <tr><td><code>webzicon:segment-change</code></td><td><code>button</code>, <code>value</code></td><td class="desc">The pressed option in a segmented control changed.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/button-group.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Button%20Group&amp;body=Page%3A%20Button%20Group%20(%3Fpage%3Dbutton-group)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fbutton-group.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=bulk-action-bar">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Bulk Action Bar</span>
+      <span class="doc-pager-group">Actions</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=buttons">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Buttons</span>
+      <span class="doc-pager-group">Actions</span>
+    </a>
+</nav>
+</div>

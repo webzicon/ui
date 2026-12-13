@@ -1,0 +1,170 @@
+<div class="doc-content" data-slug="starter" data-title="Starter Page">
+  <h1 class="sr-only" tabindex="-1">Starter Page — Webzicon UI documentation</h1>
+<section id="starter" class="doc-section">
+  <h2 class="doc-section-title">Starter Page</h2>
+  <p class="doc-section-desc">A whole page you can copy, save and open, so your first look at the library is a working screen rather than a single button. It has a header with the text size button and the theme switch, a page title with an action, a row of cards, a footer and a dialog with a small form, laid out by the <a href="?page=app-shell">App Shell</a>. Every part of it comes from a documented component, and the tests check this exact file with axe in all three themes.</p>
+
+  <div id="starter-live" class="doc-subsection">
+    <h2 class="doc-subsection-title">The page, running</h2>
+    <p class="doc-section-desc">This is the page below, running in a frame exactly as you would save it. Open New project to see the dialog, pick Dark or a larger text size in its header, and resize the window to watch the cards stack.</p>
+    <div class="doc-example">
+      <div class="doc-example-header" data-no-source><span class="doc-example-title">Try it: the starter page in a frame</span></div>
+      <div class="doc-example-preview">
+        <div class="media-frame doc-starter-frame">
+          <iframe src="../templates/starter-preview.html" title="The starter page, running"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="starter-files" class="doc-subsection">
+    <h2 class="doc-subsection-title">Before you paste</h2>
+    <p class="doc-section-desc">The page expects three files in the same folder as itself: <code>webzicon-ui.css</code>, <code>theme.js</code> and <code>webzicon-ui.js</code>. Download them from the repository as described on the <a href="?page=install#install-download">installation page</a>, then save the page below as <code>index.html</code> beside them and open it in a browser. Nothing needs a server or a build step; opening the file from disk works.</p>
+    <p class="doc-section-desc">If your files live somewhere else, such as <code>/css/</code> and <code>/js/</code>, change the three paths in the page to match. For production, point them at the minified files (<code>webzicon-ui.min.css</code>, <code>theme.min.js</code> and <code>webzicon-ui.min.js</code>) instead.</p>
+  </div>
+
+  <div id="starter-page" class="doc-subsection">
+    <h2 class="doc-subsection-title">The page</h2>
+    <p class="doc-section-desc">Use the Copy button in the header of the block, or <a href="../templates/starter.html">open the page on its own</a> to see it at full size before you take it.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">HTML</span></div>
+      <pre data-sample="keep">&lt;!DOCTYPE html>
+&lt;html lang=&quot;en&quot;>
+&lt;head>
+  &lt;meta charset=&quot;UTF-8&quot;>
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;>
+  &lt;title>My application&lt;/title>
+  &lt;!-- The stylesheet, then theme.js as a plain script so the saved theme applies before the first paint -->
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;webzicon-ui.css&quot;>
+  &lt;script src=&quot;theme.js&quot;>&lt;/script>
+&lt;/head>
+&lt;body class=&quot;app-shell&quot;>
+  &lt;a href=&quot;#main&quot; class=&quot;skip-link&quot;>Skip to main content&lt;/a>
+
+  &lt;header class=&quot;shell-header navbar&quot;>
+    &lt;a class=&quot;navbar-brand&quot; href=&quot;#main&quot;>My application&lt;/a>
+    &lt;div class=&quot;navbar-end&quot;>
+      &lt;div class=&quot;menu&quot; data-menu>
+        &lt;button type=&quot;button&quot; class=&quot;btn-icon menu-trigger&quot; aria-label=&quot;Text size&quot; data-tooltip-title=&quot;Text size&quot; data-tooltip=&quot;Make the text larger or smaller, remembered on this device&quot;>
+          &lt;span class=&quot;text-size-glyph&quot; aria-hidden=&quot;true&quot;>&lt;span>A&lt;/span>&lt;span>A&lt;/span>&lt;/span>
+        &lt;/button>
+        &lt;div class=&quot;menu-list hidden&quot; role=&quot;menu&quot; aria-label=&quot;Text size&quot; data-font-size-control>
+          &lt;button type=&quot;button&quot; class=&quot;menu-item&quot; data-menu-radio=&quot;text-size&quot; data-menu-close data-value=&quot;normal&quot;>&lt;span class=&quot;text-size-sample text-size-sample-normal&quot; aria-hidden=&quot;true&quot;>A&lt;/span>&lt;span class=&quot;menu-label&quot;>Normal&lt;/span>&lt;/button>
+          &lt;button type=&quot;button&quot; class=&quot;menu-item&quot; data-menu-radio=&quot;text-size&quot; data-menu-close data-value=&quot;large&quot;>&lt;span class=&quot;text-size-sample text-size-sample-large&quot; aria-hidden=&quot;true&quot;>A&lt;/span>&lt;span class=&quot;menu-label&quot;>Large&lt;/span>&lt;/button>
+          &lt;button type=&quot;button&quot; class=&quot;menu-item&quot; data-menu-radio=&quot;text-size&quot; data-menu-close data-value=&quot;xl&quot;>&lt;span class=&quot;text-size-sample text-size-sample-extra-large&quot; aria-hidden=&quot;true&quot;>A&lt;/span>&lt;span class=&quot;menu-label&quot;>Extra large&lt;/span>&lt;/button>
+        &lt;/div>
+      &lt;/div>
+      &lt;div class=&quot;theme-switch&quot; role=&quot;radiogroup&quot; aria-label=&quot;Theme&quot; data-theme-switch>
+        &lt;label class=&quot;theme-switch-option&quot;>&lt;input type=&quot;radio&quot; value=&quot;system&quot;>&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; fill=&quot;none&quot; viewBox=&quot;0 0 24 24&quot; stroke-width=&quot;1.5&quot; stroke=&quot;currentColor&quot; aria-hidden=&quot;true&quot;>&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; d=&quot;M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25&quot; />&lt;/svg>&lt;span class=&quot;theme-switch-label&quot;>System&lt;/span>&lt;/label>
+        &lt;label class=&quot;theme-switch-option&quot;>&lt;input type=&quot;radio&quot; value=&quot;light&quot;>&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; fill=&quot;none&quot; viewBox=&quot;0 0 24 24&quot; stroke-width=&quot;1.5&quot; stroke=&quot;currentColor&quot; aria-hidden=&quot;true&quot;>&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; d=&quot;M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z&quot; />&lt;/svg>&lt;span class=&quot;theme-switch-label&quot;>Light&lt;/span>&lt;/label>
+        &lt;label class=&quot;theme-switch-option&quot;>&lt;input type=&quot;radio&quot; value=&quot;dark&quot;>&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; fill=&quot;none&quot; viewBox=&quot;0 0 24 24&quot; stroke-width=&quot;1.5&quot; stroke=&quot;currentColor&quot; aria-hidden=&quot;true&quot;>&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; d=&quot;M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z&quot; />&lt;/svg>&lt;span class=&quot;theme-switch-label&quot;>Dark&lt;/span>&lt;/label>
+      &lt;/div>
+    &lt;/div>
+  &lt;/header>
+
+  &lt;main id=&quot;main&quot; class=&quot;shell-workspace&quot; tabindex=&quot;-1&quot;>
+    &lt;div class=&quot;container-fluid stack-lg&quot;>
+      &lt;div class=&quot;page-header&quot;>
+        &lt;div>
+          &lt;h1 class=&quot;page-header-title&quot;>Projects&lt;/h1>
+          &lt;div class=&quot;page-header-meta&quot;>&lt;span>Replace this content with your own. The structure around it is the part to keep.&lt;/span>&lt;/div>
+        &lt;/div>
+        &lt;div class=&quot;page-header-actions&quot;>
+          &lt;button type=&quot;button&quot; class=&quot;btn btn-primary&quot; data-modal-open=&quot;new-project&quot;>New project&lt;/button>
+        &lt;/div>
+      &lt;/div>
+
+      &lt;div class=&quot;auto-grid auto-grid-fit&quot;>
+        &lt;article class=&quot;card&quot;>
+          &lt;div class=&quot;card-body stack-sm&quot;>
+            &lt;h2 class=&quot;card-title&quot;>Works without JavaScript&lt;/h2>
+            &lt;p>Cards, buttons, forms, tables and layout are plain CSS classes.&lt;/p>
+          &lt;/div>
+        &lt;/article>
+        &lt;article class=&quot;card&quot;>
+          &lt;div class=&quot;card-body stack-sm&quot;>
+            &lt;h2 class=&quot;card-title&quot;>Follows the system theme&lt;/h2>
+            &lt;p>Light or dark comes from the reader's setting until they choose one in the header, and the A button beside it makes the text larger.&lt;/p>
+          &lt;/div>
+        &lt;/article>
+        &lt;article class=&quot;card&quot;>
+          &lt;div class=&quot;card-body stack-sm&quot;>
+            &lt;h2 class=&quot;card-title&quot;>Adds behavior when you want it&lt;/h2>
+            &lt;p>The New project button opens a dialog through &lt;code>webzicon-ui.js&lt;/code>, with no code of your own.&lt;/p>
+          &lt;/div>
+        &lt;/article>
+      &lt;/div>
+    &lt;/div>
+  &lt;/main>
+
+  &lt;footer class=&quot;shell-footer&quot;>My application · Built with Webzicon UI&lt;/footer>
+
+  &lt;div id=&quot;new-project&quot; class=&quot;modal-backdrop hidden&quot;>
+    &lt;div class=&quot;modal modal-md&quot;>
+      &lt;div class=&quot;modal-header&quot;>
+        &lt;h2 class=&quot;modal-title&quot;>New project&lt;/h2>
+        &lt;button type=&quot;button&quot; class=&quot;btn-icon btn-sm&quot; aria-label=&quot;Close&quot; data-modal-close>&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; fill=&quot;none&quot; viewBox=&quot;0 0 24 24&quot; stroke-width=&quot;1.5&quot; stroke=&quot;currentColor&quot; aria-hidden=&quot;true&quot;>&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; d=&quot;M6 18 18 6M6 6l12 12&quot; />&lt;/svg>&lt;/button>
+      &lt;/div>
+      &lt;form>
+        &lt;div class=&quot;modal-body stack&quot;>
+          &lt;div class=&quot;form-group&quot;>
+            &lt;label class=&quot;form-label&quot; for=&quot;project-name&quot;>Name&lt;/label>
+            &lt;input id=&quot;project-name&quot; name=&quot;name&quot; class=&quot;form-input&quot; required data-autofocus>
+          &lt;/div>
+          &lt;div class=&quot;form-group&quot;>
+            &lt;label class=&quot;form-label&quot; for=&quot;project-notes&quot;>Notes &lt;span class=&quot;hint&quot;>optional&lt;/span>&lt;/label>
+            &lt;textarea id=&quot;project-notes&quot; name=&quot;notes&quot; class=&quot;form-textarea&quot; rows=&quot;3&quot;>&lt;/textarea>
+          &lt;/div>
+        &lt;/div>
+        &lt;div class=&quot;modal-footer&quot;>
+          &lt;button type=&quot;submit&quot; class=&quot;btn btn-primary&quot;>Create&lt;/button>
+          &lt;button type=&quot;button&quot; class=&quot;btn btn-outline&quot; data-modal-close>Cancel&lt;/button>
+        &lt;/div>
+      &lt;/form>
+    &lt;/div>
+  &lt;/div>
+
+  &lt;!-- The behavior layer goes last, so the markup above exists when it starts -->
+  &lt;script src=&quot;webzicon-ui.js&quot;>&lt;/script>
+&lt;/body>
+&lt;/html></pre>
+    </div>
+  </div>
+
+  <div id="starter-parts" class="doc-subsection">
+    <h2 class="doc-subsection-title">What each part does</h2>
+    <p class="doc-section-desc">The <code>&lt;head&gt;</code> links the stylesheet and then loads <code>theme.js</code> as a plain script, not a deferred one. That order lets the saved theme apply before the first paint, so a reader who chose dark never sees a flash of light. <code>webzicon-ui.js</code> goes last in the body, after the markup it sets up.</p>
+    <p class="doc-section-desc">The skip link is the first thing in the body, so someone using a keyboard can jump past the header to <code>&lt;main&gt;</code>. The header holds a <code>.navbar-end</code> group, which pushes itself to the end of the bar without a style attribute (a strict Content Security Policy blocks those). In it are the <a href="?page=font-size">text size button</a>, a menu of three sizes, and the <a href="?page=themes">theme switch</a>, which follows the system setting until the reader picks Light or Dark. <code>theme.js</code> remembers both choices on that device. The <code>.app-shell</code> class on the body fills the window, keeps the header at the top and the footer at the bottom, and scrolls only <code>&lt;main&gt;</code>. Inside it, <code>.container-fluid</code> gives side gutters that grow with the screen instead of capping the width, and <code>.auto-grid</code> puts the cards side by side when there is room and stacks them on a phone; <code>.auto-grid-fit</code> lets three cards share a wide row instead of leaving empty columns beside them.</p>
+    <p class="doc-section-desc">The New project button opens the <a href="?page=modals">modal</a> through <code>data-modal-open</code>, so the dialog needs no script of your own. The library moves focus to the field marked <code>data-autofocus</code>, keeps <kbd>Tab</kbd> inside the dialog, closes it on <kbd>Escape</kbd> and returns focus to the button. The form inside is an ordinary form; give it an <code>action</code>, or handle its <code>submit</code> event, when you wire it to your application.</p>
+  </div>
+
+  <div id="starter-next" class="doc-subsection">
+    <h2 class="doc-subsection-title">Where to go next</h2>
+    <p class="doc-section-desc">Change the title, the brand name in the header and the content of <code>&lt;main&gt;</code> first, and keep one <code>&lt;h1&gt;</code> per page. When you need a navigation sidebar, add a <code>.shell-left</code> region as the <a href="?page=app-shell">App Shell</a> page shows, and the <a href="?page=templates">page templates</a> show a dashboard, a record list and a long form built that way. If your pages come from React or Blazor, read the <a href="?page=react">React guide</a> or the <a href="?page=blazor">Blazor guide</a> before you copy markup into components.</p>
+  </div>
+</section>
+
+
+
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/starter.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Starter%20Page&amp;body=Page%3A%20Starter%20Page%20(%3Fpage%3Dstarter)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fstarter.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=packages">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Packages</span>
+      <span class="doc-pager-group">Getting Started</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=accessibility">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Accessibility</span>
+      <span class="doc-pager-group">Getting Started</span>
+    </a>
+</nav>
+</div>

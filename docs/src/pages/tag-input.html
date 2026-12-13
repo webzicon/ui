@@ -1,0 +1,169 @@
+<section id="tag-input" class="doc-section">
+  <h2 class="doc-section-title">Tag Input</h2>
+  <p class="doc-section-desc">Free-form entry of several values, each becoming a removable tag. It suits answers that are a list of short things nobody can enumerate in advance: keywords on a product, labels on an order, email addresses. When the values come from a known set, a <a href="multi-select.html">multi-select</a> is better, because it shows what is available instead of asking people to guess the vocabulary. Reach for this when the vocabulary is theirs, not yours.</p>
+
+  <div id="tag-input-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a tag input when the answer is several short values that nobody can list in advance. When the values come from a known set, a <a href="multi-select.html">multi-select</a> shows what is available instead of making people guess, and an <a href="autocomplete.html">autocomplete</a> suits one value from a long known list.</p>
+    <p class="doc-section-desc">Each value becomes a tag, a removable chip drawn exactly like a <a href="filter-bar.html#fb-chips">filter chip</a>. A fixed, read-only label on a record is a <a href="badges.html">badge</a> instead, and the <a href="badges.html#badge-family">Badges</a> page sets badges, chips and tags side by side. For a single free-text answer, a plain <a href="inputs.html">text input</a> is enough.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="tag-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc"><kbd>Enter</kbd> or a comma adds what has been typed, and so does leaving the field, so nothing typed is ever left behind unsent. Duplicates are ignored rather than added twice. Pasting a list separated by commas or new lines adds one tag per item. <kbd>Backspace</kbd> in an empty field removes the last tag, and every tag carries its own labeled remove button, so nothing depends on knowing the shortcut.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: type a word and press Enter, or paste "oak, brass, linen"</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <label class="form-label" for="doc-tags-kw">Search keywords</label>
+            <div class="tag-input" data-tag-input data-name="keywords" id="doc-tags-live">
+              <input class="tag-input-field" type="text" id="doc-tags-kw" placeholder="Add a keyword" aria-describedby="doc-tags-help">
+            </div>
+            <p class="form-help" id="doc-tags-help">Press Enter or type a comma after each. Would submit: <code id="doc-tags-out">(nothing yet)</code></p>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="tag-prefill" class="doc-subsection">
+      <h2 class="doc-subsection-title">Starting with values</h2>
+      <p class="doc-section-desc">Tags written into the markup are there when the page loads, which is how you show what was saved last time. Write each as a <code>.tag-chip</code> with its value in <code>data-value</code> and a <code>.tag-remove</code> button; they count as values from the start, so the hidden field named by <code>data-name</code> posts them even if nobody edits the list. Tags are neutral by default, and a <code>.tint-&lt;hue&gt;</code> class colors them: on one <code>.tag-chip</code>, or on the <code>.tag-input</code> to color every tag in it. The tint classes come from the patterns package.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: remove one</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <label class="form-label" for="doc-tags-pre">Labels on WZ-2026-0051</label>
+            <div class="tag-input tint-blue" data-tag-input data-name="labels">
+              <span class="tag-chip" data-value="Gift wrap">Gift wrap<button type="button" class="tag-remove" aria-label="Remove Gift wrap"></button></span>
+              <span class="tag-chip" data-value="Fragile">Fragile<button type="button" class="tag-remove" aria-label="Remove Fragile"></button></span>
+              <input class="tag-input-field" type="text" id="doc-tags-pre" placeholder="Add a label">
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="tag-sizes" class="doc-subsection">
+      <h2 class="doc-subsection-title">Sizes</h2>
+      <p class="doc-section-desc">A tag input is at least a field's height, so it lines up with an input beside it, and grows a row at a time as tags wrap. <code>.tag-input-sm</code> and <code>.tag-input-lg</code> on the wrapper match <code>.form-input-sm</code> and <code>.form-input-lg</code>, with the tags scaled to fit.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: each size</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields stack">
+            <span class="doc-size doc-size-block"><span class="tag-input tag-input-sm" data-tag-input><span class="tag-chip" data-value="Walnut">Walnut<button type="button" class="tag-remove" aria-label="Remove Walnut"></button></span><input class="tag-input-field" type="text" aria-label="Materials, small"></span><span class="doc-size-tag">tag-input-sm</span></span>
+            <span class="doc-size doc-size-block"><span class="tag-input" data-tag-input><span class="tag-chip" data-value="Walnut">Walnut<button type="button" class="tag-remove" aria-label="Remove Walnut"></button></span><input class="tag-input-field" type="text" aria-label="Materials, default"></span><span class="doc-size-tag doc-size-default">default</span></span>
+            <span class="doc-size doc-size-block"><span class="tag-input tag-input-lg" data-tag-input><span class="tag-chip" data-value="Walnut">Walnut<button type="button" class="tag-remove" aria-label="Remove Walnut"></button></span><input class="tag-input-field" type="text" aria-label="Materials, large"></span><span class="doc-size-tag">tag-input-lg</span></span>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="tag-states" class="doc-subsection">
+      <h2 class="doc-subsection-title">States</h2>
+      <p class="doc-section-desc"><code>aria-invalid</code> on the field draws the red border around the whole tag input; link the message with <code>aria-describedby</code>. A disabled or read-only field takes the field colors, and its tags' remove buttons are disabled with it, following the field if that changes later.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: the disabled tags cannot be removed</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields stack">
+            <div class="form-group">
+              <label class="form-label" for="doc-tags-err">Notify these addresses</label>
+              <div class="tag-input" data-tag-input>
+                <span class="tag-chip" data-value="kate.evans@example">kate.evans@example<button type="button" class="tag-remove" aria-label="Remove kate.evans@example"></button></span>
+                <input class="tag-input-field" type="text" id="doc-tags-err" aria-invalid="true" aria-describedby="doc-tags-err-msg">
+              </div>
+              <p class="form-error" id="doc-tags-err-msg">kate.evans@example is missing its ending, like .com.</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-tags-dis">Customer groups</label>
+              <div class="tag-input" data-tag-input>
+                <span class="tag-chip" data-value="Wholesale">Wholesale<button type="button" class="tag-remove" aria-label="Remove Wholesale"></button></span>
+                <span class="tag-chip" data-value="Net 30">Net 30<button type="button" class="tag-remove" aria-label="Remove Net 30"></button></span>
+                <input class="tag-input-field" type="text" id="doc-tags-dis" disabled aria-describedby="doc-tags-dis-help">
+              </div>
+              <p class="form-help" id="doc-tags-dis-help">Set by Alex Morgan for this customer.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="tag-form" class="doc-subsection">
+      <h2 class="doc-subsection-title">Submitting the values</h2>
+      <p class="doc-section-desc">Give the wrapper a <code>data-name</code> and the library keeps a hidden field holding the values joined with commas, so an ordinary form post carries them with no JavaScript on your side. A value containing a comma cannot survive that round trip, so if yours can, listen for <code>webzicon:tags-change</code> and send the array yourself. Set <code>data-tag-commit="enter"</code> if leaving the field should not add what was typed.</p>
+      <div class="doc-callout doc-callout-info">
+        <div>A tag input accepts anything, which means it will happily collect five spellings of the same thing. If consistency matters more than freedom, use an <a href="autocomplete.html">autocomplete</a> with <code>data-autocomplete-strict</code>, or one that offers suggestions while still allowing new entries.</div>
+      </div>
+    </div>
+
+    <div id="tag-controlled" class="doc-subsection">
+      <h2 class="doc-subsection-title">When a framework renders the tags</h2>
+      <p class="doc-section-desc">In React, Blazor or any app whose framework owns the markup, the script must not add and remove tags behind the framework's back. Write <code>data-tag-input="controlled"</code> and it stops doing so. It still handles the keys, pastes, leaving the field and the remove buttons, and still announces each change, but it only proposes: <code>webzicon:tags-change</code> carries the list as it would be in <code>detail.tags</code>, with <code>detail.added</code> or <code>detail.removed</code>, and your app renders that list, or refuses it. No hidden input is created in this mode, since your app owns the form value.</p>
+    </div>
+  </div>
+
+  <div class="doc-example">
+    <div class="doc-example-header"><span class="doc-example-title">React</span></div>
+    <div class="doc-example-code visible"><pre data-sample="keep" data-code-language="javascript">// the app owns the list; the library proposes changes to it
+const [tags, setTags] = useState(['Gift wrap']);
+useEffect(() =&gt; {
+    const root = ref.current;
+    const onChange = (e) =&gt; setTags(e.detail.tags);
+    root.addEventListener('webzicon:tags-change', onChange);
+    return () =&gt; root.removeEventListener('webzicon:tags-change', onChange);
+}, []);
+
+&lt;div className="tag-input" data-tag-input="controlled" ref={ref}&gt;
+    {tags.map((t) =&gt; (
+        &lt;span key={t} className="tag-chip" data-value={t}&gt;{t}
+            &lt;button type="button" className="tag-remove" aria-label={`Remove ${t}`} /&gt;
+        &lt;/span&gt;
+    ))}
+    &lt;input className="tag-input-field" aria-label="Labels" /&gt;
+&lt;/div&gt;</pre></div>
+  </div>
+
+  <div id="tag-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Adding and removing a tag is announced, which matters because both change something the person is not looking at: the tag appears beside the field they are typing in, and <kbd>Backspace</kbd> would otherwise remove one silently. Each remove button names the value it removes, so "Remove Fragile" is what gets read rather than a row of buttons all called "Remove".</p>
+    <p class="doc-section-desc">The field itself is an ordinary text input with a real label, so nothing about typing is unusual. Say in help text how to add a value, since <kbd>Enter</kbd> or a comma is a convention nobody can see. Because leaving the field adds what was typed, the most common complaint about this pattern, a value silently discarded, cannot happen here.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Attributes &amp; API</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;label class="form-label" for="labels"&gt;Labels&lt;/label&gt;
+&lt;div class="tag-input" data-tag-input data-name="labels"&gt;
+    &lt;!-- values already saved --&gt;
+    &lt;span class="tag-chip" data-value="Fragile"&gt;Fragile
+        &lt;button type="button" class="tag-remove" aria-label="Remove Fragile"&gt;&lt;/button&gt;
+    &lt;/span&gt;
+    &lt;input class="tag-input-field" type="text" id="labels"&gt;
+&lt;/div&gt;
+
+&lt;!-- sizes: class="tag-input tag-input-sm" or tag-input-lg;
+     data-tag-commit="enter": leaving the field adds nothing --&gt;
+
+el.addEventListener('webzicon:tags-change', (event) =&gt; {
+    event.detail.tags;   // ['Gift wrap', 'Fragile']
+});</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var root = document.getElementById('doc-tags-live');
+    var out = document.getElementById('doc-tags-out');
+    if (!root || !out) return;
+    root.addEventListener('webzicon:tags-change', function () {
+      var hidden = root.querySelector('input[type="hidden"]');
+      out.textContent = hidden && hidden.value ? hidden.value : '(nothing yet)';
+    });
+  });
+</script>

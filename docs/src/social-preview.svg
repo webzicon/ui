@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Webzicon UI — a dependency-free CSS component library">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="1" stop-color="#1e3a5f"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- the mark, matching favicon.svg -->
+  <rect x="80" y="72" width="88" height="88" rx="20" fill="#2563eb"/>
+  <path d="M99 101 L110 132 L124 108 L138 132 L149 101"
+        fill="none" stroke="#ffffff" stroke-width="8"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <text x="188" y="132" font-family="system-ui, -apple-system, Segoe UI, sans-serif"
+        font-size="40" font-weight="600" fill="#f9fafb">Webzicon UI</text>
+
+  <text x="80" y="270" font-family="system-ui, -apple-system, Segoe UI, sans-serif"
+        font-size="72" font-weight="700" fill="#ffffff">Semantic components,</text>
+  <text x="80" y="356" font-family="system-ui, -apple-system, Segoe UI, sans-serif"
+        font-size="72" font-weight="700" fill="#ffffff">not utility strings</text>
+
+  <text x="80" y="424" font-family="system-ui, -apple-system, Segoe UI, sans-serif"
+        font-size="32" fill="#9ca3af">A dependency-free CSS component library for web applications.</text>
+
+  <!-- the accents, which are the most distinctive thing to show -->
+  <g>
+    <circle cx="96" cy="500" r="16" fill="#2563eb"/>
+    <circle cx="140" cy="500" r="16" fill="#4f46e5"/>
+    <circle cx="184" cy="500" r="16" fill="#7c3aed"/>
+    <circle cx="228" cy="500" r="16" fill="#0f766e"/>
+    <circle cx="272" cy="500" r="16" fill="#15803d"/>
+    <circle cx="316" cy="500" r="16" fill="#e11d48"/>
+  </g>
+
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" fill="#9ca3af">
+    <text x="80" y="576">93 documented pages</text>
+    <text x="392" y="576">0 dependencies</text>
+    <text x="632" y="576">40 KB gzipped</text>
+    <text x="872" y="576">MIT licensed</text>
+  </g>
+</svg>

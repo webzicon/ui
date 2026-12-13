@@ -1,0 +1,184 @@
+<section id="toolbar" class="doc-section">
+  <h2 class="doc-section-title">Toolbar</h2>
+  <p class="doc-section-desc">A strip of related controls, such as formatting buttons, view switches and a text-size picker, that behaves as one thing on the keyboard. Put <code>data-toolbar</code> and an <code>aria-label</code> on a <code>&lt;div class="toolbar"&gt;</code> and the library applies the APG toolbar pattern: one <kbd>Tab</kbd> stop for the whole strip, arrow keys between the controls, and <kbd>Home</kbd> and <kbd>End</kbd> to the ends. That matters most when a toolbar has a dozen buttons, because without it every one of them sits between the person and the content below.</p>
+
+  <div id="toolbar-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a toolbar for a set of related controls that work on the same content, such as an editor's formatting buttons or a viewer's zoom and tool switches, especially when there are many of them. The single <kbd>Tab</kbd> stop keeps them from crowding the keyboard path.</p>
+    <p class="doc-section-desc">For two to four related buttons, a plain <a href="button-group.html">button group</a> is enough. Commands that are used rarely fit better behind an <a href="menu.html">action menu</a>. Actions for the whole page belong in the <a href="page-header.html">page header</a>, and controls that narrow a list belong in a <a href="filter-bar.html">filter bar</a>.</p>
+  </div>
+
+  <div id="toolbar-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Toggles and a choose-one group</h2>
+    <p class="doc-section-desc">Group buttons that belong together with <code>.toolbar-group</code>, and separate the groups with <code>.toolbar-separator</code>. A button that turns something on and off, like Bold, takes <code>data-wz-toggle</code>: the library flips its <code>aria-pressed</code> on each press and fires <code>webzicon:toggle-change</code>, so the on state is announced, not just colored. When exactly one of a set must be on, like the alignment buttons, give their <code>.toolbar-group</code> a <code>role="group"</code>, an <code>aria-label</code> and <code>data-segmented</code>. The library then keeps one pressed, slides the highlight to it, and fires <code>webzicon:segment-change</code> with the button's <code>value</code>.</p>
+    <p class="doc-section-desc">Tab into the strip once, then use the arrow keys to move along it. On a narrow screen the strip wraps onto a second row instead of spilling out of its box, and the arrow keys keep the reading order. Fields in a toolbar are compact, the same height as the buttons; the text size here is a <code>.form-select</code>, so its list matches the page, and it has a width so it does not change size with its value.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Order note</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-tb-work">
+          <div class="toolbar" data-toolbar aria-label="Note formatting" id="doc-tb-format">
+            <div class="toolbar-group">
+              <button type="button" class="btn-icon btn-sm" data-wz-toggle value="bold" aria-label="Bold"><span class="icon icon-bold" aria-hidden="true"></span></button>
+              <button type="button" class="btn-icon btn-sm" data-wz-toggle value="italic" aria-label="Italic"><span class="icon icon-italic" aria-hidden="true"></span></button>
+              <button type="button" class="btn-icon btn-sm" data-wz-toggle value="underline" aria-label="Underline"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17.995 3.744v7.5a6 6 0 1 1-12 0v-7.5m-2.25 16.502h16.5" /></svg></button>
+            </div>
+            <div class="toolbar-separator"></div>
+            <div class="toolbar-group" role="group" aria-label="Alignment" data-segmented>
+              <button type="button" class="btn-icon btn-sm" aria-pressed="true" value="left" aria-label="Align left"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h10.5m-10.5 5.25h16.5" /></svg></button>
+              <button type="button" class="btn-icon btn-sm" aria-pressed="false" value="center" aria-label="Align center"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M6.75 12h10.5m-13.5 5.25h16.5" /></svg></button>
+              <button type="button" class="btn-icon btn-sm" aria-pressed="false" value="right" aria-label="Align right"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M9.75 12h10.5m-16.5 5.25h16.5" /></svg></button>
+            </div>
+            <div class="toolbar-separator"></div>
+            <label class="sr-only" for="doc-tb-size">Text size</label>
+            <select class="form-select" id="doc-tb-size" style="inline-size:7rem;">
+              <option value="small">Small</option>
+              <option value="normal" selected>Normal</option>
+              <option value="large">Large</option>
+            </select>
+          </div>
+          <p class="doc-tb-note" id="doc-tb-note" data-size="normal">Leave the parcel with the neighbor at number 14 if no one answers. Fragile: two glass vases, packed upright.</p>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="toolbar-mixed" class="doc-subsection">
+    <h2 class="doc-subsection-title">Text fields and a spacer</h2>
+    <p class="doc-section-desc">A text field inside a toolbar keeps its own arrow keys, because moving the caret matters more than moving between buttons; focus leaves the field with <kbd>Tab</kbd> or by clicking. In a vertical toolbar the up and down arrows still move to the next item, since a one-line field has no lines to move between. Use <code>.toolbar-spacer</code> to push whatever follows it to the far end of the strip. Here the Find field filters the orders below as you type, and Export and Print act on the orders that are showing.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Orders</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-tb-work">
+          <div class="toolbar" data-toolbar aria-label="Orders" id="doc-tb-orders-bar">
+            <button type="button" class="btn btn-sm btn-ghost" value="export"><span class="icon icon-export" aria-hidden="true"></span>Export</button>
+            <div class="toolbar-separator"></div>
+            <label class="sr-only" for="doc-tb-find">Find an order</label>
+            <input type="search" class="form-input doc-tb-find" id="doc-tb-find" placeholder="Find an order…" autocomplete="off">
+            <div class="toolbar-spacer"></div>
+            <button type="button" class="btn-icon btn-sm" value="print" aria-label="Print" data-tooltip-title="Print" data-tooltip="Packing slips for the orders showing"><span class="icon icon-print" aria-hidden="true"></span></button>
+          </div>
+          <ul class="list-group doc-tb-orders" id="doc-tb-orders">
+            <li class="list-group-item"><span class="doc-tb-num">WZ-2026-0041</span><span>Leila Ahmed</span></li>
+            <li class="list-group-item"><span class="doc-tb-num">WZ-2026-0042</span><span>Daniel Bishop</span></li>
+            <li class="list-group-item"><span class="doc-tb-num">WZ-2026-0043</span><span>Sana Chowdhury</span></li>
+            <li class="list-group-item"><span class="doc-tb-num">WZ-2026-0044</span><span>Rosa Delgado</span></li>
+            <li class="list-group-item"><span class="doc-tb-num">WZ-2026-0045</span><span>Kate Evans</span></li>
+          </ul>
+          <p class="form-help" style="margin:0;" role="status" id="doc-tb-shown">Showing 5 of 5 orders.</p>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="toolbar-vertical" class="doc-subsection">
+    <h2 class="doc-subsection-title">Vertical</h2>
+    <p class="doc-section-desc">Set <code>data-toolbar="vertical"</code> for a column of tools down the side of a canvas. The orientation is reported to assistive technology, and the arrow keys swap to up and down. A choose-one group works the same way in a column, with the highlight sliding up and down; here it picks the tool, and the zoom buttons scale the shipping label.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Label designer</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-tb-designer">
+          <div class="toolbar" data-toolbar="vertical" aria-label="Label tools" id="doc-tb-tools">
+            <div class="toolbar-group" role="group" aria-label="Tool" data-segmented>
+              <button type="button" class="btn-icon btn-sm" aria-pressed="true" value="select" aria-label="Select" data-tooltip-title="Select" data-tooltip="Pick a field on the label to move it"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.042 21.672 13.684 16.6m0 0-2.51 2.225.569-9.47 5.227 7.917-3.286-.672ZM12 2.25V4.5m5.834.166-1.591 1.591M20.25 10.5H18M7.757 14.743l-1.59 1.59M6 10.5H3.75m4.007-4.243-1.59-1.59" /></svg></button>
+              <button type="button" class="btn-icon btn-sm" aria-pressed="false" value="draw" aria-label="Draw" data-tooltip-title="Draw" data-tooltip="Drag on the label to add a box"><span class="icon icon-edit" aria-hidden="true"></span></button>
+            </div>
+            <div class="toolbar-separator"></div>
+            <button type="button" class="btn-icon btn-sm" value="in" aria-label="Zoom in" data-tooltip-title="Zoom in" data-tooltip="Up to 150%"><span class="icon icon-zoom-in" aria-hidden="true"></span></button>
+            <button type="button" class="btn-icon btn-sm" value="out" aria-label="Zoom out" data-tooltip-title="Zoom out" data-tooltip="Down to 50%"><span class="icon icon-zoom-out" aria-hidden="true"></span></button>
+          </div>
+          <div class="doc-tb-canvas" id="doc-tb-canvas" data-tool="select">
+            <div class="doc-tb-label">
+              <p class="doc-tb-label-kicker">Ship to</p>
+              <p class="doc-tb-label-name">Rosa Delgado</p>
+              <p>48 Maple Avenue<br>Springfield, OR 97477</p>
+              <p class="doc-tb-label-meta">WZ-2026-0044 · 3.4 lb</p>
+              <div class="doc-tb-barcode" aria-hidden="true"></div>
+            </div>
+          </div>
+          <p class="form-help doc-tb-said" role="status" id="doc-tb-label-said">Select tool, zoom 100%.</p>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="toolbar-api" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Every toolbar needs an <code>aria-label</code>, because "toolbar" alone tells a screen-reader user nothing about which one they have landed in. Icon-only buttons need their own labels too, and a toggle needs <code>aria-pressed</code> rather than a class alone, which <code>data-wz-toggle</code> and <code>data-segmented</code> keep current for you. Give a choose-one group its own <code>aria-label</code> as well, so "Alignment" is read before "Align left, pressed".</p>
+    <p class="doc-section-desc">Disabled and hidden controls are skipped as focus travels. Anything inside an open popover, menu or list is left out of the arrow-key order, so a dropdown's or menu's own keyboard handling still works inside the strip.</p>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* Order note: the toggles, the alignment group and the size format the note */
+    var note = document.getElementById('doc-tb-note');
+    var format = document.getElementById('doc-tb-format');
+    var size = document.getElementById('doc-tb-size');
+    if (note && format && size) {
+      format.addEventListener('webzicon:toggle-change', function (event) {
+        note.classList.toggle('is-' + event.target.value, event.detail.pressed);
+      });
+      format.addEventListener('webzicon:segment-change', function (event) {
+        note.style.textAlign = event.detail.value;
+      });
+      size.addEventListener('change', function () {
+        note.dataset.size = size.value;
+      });
+    }
+
+    /* Orders: Find filters the list; Export and Print act on what is showing */
+    var find = document.getElementById('doc-tb-find');
+    var orders = document.querySelectorAll('#doc-tb-orders li');
+    var shown = document.getElementById('doc-tb-shown');
+    var ordersBar = document.getElementById('doc-tb-orders-bar');
+    function showing() {
+      return Array.prototype.filter.call(orders, function (li) { return !li.hidden; }).length;
+    }
+    if (find && shown && ordersBar) {
+      find.addEventListener('input', function () {
+        var q = find.value.trim().toLowerCase();
+        orders.forEach(function (li) { li.hidden = li.textContent.toLowerCase().indexOf(q) === -1; });
+        var n = showing();
+        shown.textContent = n
+          ? 'Showing ' + n + ' of ' + orders.length + ' orders.'
+          : 'No orders match "' + find.value.trim() + '".';
+      });
+      ordersBar.addEventListener('click', function (event) {
+        var button = event.target.closest('button[value]');
+        if (!button) return;
+        var n = showing();
+        var what = n + ' order' + (n === 1 ? '' : 's');
+        if (!n) WebziconUI.toast.show('No orders showing to ' + button.value);
+        else if (button.value === 'export') WebziconUI.toast.show('Exported ' + what + ' to orders.csv', { variant: 'success' });
+        else WebziconUI.toast.show('Sent packing slips for ' + what + ' to the printer');
+      });
+    }
+
+    /* Label designer: the tool group sets the cursor; zoom scales the label */
+    var zooms = [50, 75, 100, 125, 150];
+    var zoomAt = 2;
+    var tools = document.getElementById('doc-tb-tools');
+    var canvas = document.getElementById('doc-tb-canvas');
+    var labelSaid = document.getElementById('doc-tb-label-said');
+    function describe() {
+      var edge = zoomAt === zooms.length - 1 ? ', the largest' : zoomAt === 0 ? ', the smallest' : '';
+      labelSaid.textContent = (canvas.dataset.tool === 'draw' ? 'Draw' : 'Select') + ' tool, zoom ' + zooms[zoomAt] + '%' + edge + '.';
+    }
+    if (tools && canvas && labelSaid) {
+      tools.addEventListener('webzicon:segment-change', function (event) {
+        canvas.dataset.tool = event.detail.value;
+        describe();
+      });
+      tools.addEventListener('click', function (event) {
+        var button = event.target.closest('button[value="in"], button[value="out"]');
+        if (!button) return;
+        zoomAt = Math.max(0, Math.min(zooms.length - 1, zoomAt + (button.value === 'in' ? 1 : -1)));
+        canvas.style.setProperty('--doc-zoom', String(zooms[zoomAt] / 100));
+        describe();
+      });
+    }
+  });
+</script>

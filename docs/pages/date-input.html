@@ -1,0 +1,431 @@
+<div class="doc-content" data-slug="date-input" data-title="Date Input">
+  <h1 class="sr-only" tabindex="-1">Date Input — Webzicon UI documentation</h1>
+<section id="date-input" class="doc-section">
+  <h2 class="doc-section-title">Date Input</h2>
+  <p class="doc-requires"><span class="badge badge-blue">Requires webzicon-ui.js</span><span>Needs <code>webzicon-ui.js</code> for <code>data-date-input</code>.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">Three plain fields for a date somebody already knows: the day they bought something, the date on an invoice, a birth date. The distinction that decides which control to use is recall against choice. A calendar helps you pick a date you are deciding on, and gets in the way of a date you already have in your head; nobody pages back through two years of months to reach the day they placed an order. This is the GOV.UK memorable-date pattern, and USWDS reaches the same conclusion.</p>
+
+  <div id="date-input-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use the date input for a date the person already knows. Typing three short fields is faster than paging a calendar back through the months or years.</p>
+    <p class="doc-section-desc">When people are choosing a date rather than recalling one, especially relative to today or when the day of the week matters, use the <a href="?page=date-picker">date picker</a> instead. To add a time of day, pair the date with a <a href="?page=time-picker">time picker</a>.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="di-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">Three fields, each labeled, in a fieldset whose legend names the date. The legend is what makes the group mean something: "Day" on its own tells nobody which date is being asked for on a form with two. The order is month, day, year, as people in the United States write a date, and an example in help text settles it without anyone having to guess. Use <code>.date-input-2</code> for month and day and <code>.date-input-4</code> for the year, so the width of each box says how many digits it wants.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Preview: a return claim</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <fieldset class="form-fieldset" aria-describedby="doc-di-help">
+            <legend class="form-legend">When did you buy it?</legend>
+            <p class="form-help" id="doc-di-help">For example, 3 27 2026</p>
+            <div class="date-input">
+              <div class="form-group date-input-2">
+                <label class="form-label" for="doc-di-m">Month</label>
+                <input type="text" id="doc-di-m" class="form-input" inputmode="numeric" maxlength="2">
+              </div>
+              <div class="form-group date-input-2">
+                <label class="form-label" for="doc-di-d">Day</label>
+                <input type="text" id="doc-di-d" class="form-input" inputmode="numeric" maxlength="2">
+              </div>
+              <div class="form-group date-input-4">
+                <label class="form-label" for="doc-di-y">Year</label>
+                <input type="text" id="doc-di-y" class="form-input" inputmode="numeric" maxlength="4">
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;fieldset class="form-fieldset" aria-describedby="doc-di-help"&gt;
+  &lt;legend class="form-legend"&gt;When did you buy it?&lt;/legend&gt;
+  &lt;p class="form-help" id="doc-di-help"&gt;For example, 3 27 2026&lt;/p&gt;
+  &lt;div class="date-input"&gt;
+    &lt;div class="form-group date-input-2"&gt;
+      &lt;label class="form-label" for="doc-di-m"&gt;Month&lt;/label&gt;
+      &lt;input type="text" id="doc-di-m" class="form-input" inputmode="numeric" maxlength="2"&gt;
+    &lt;/div&gt;
+    &lt;div class="form-group date-input-2"&gt;
+      &lt;label class="form-label" for="doc-di-d"&gt;Day&lt;/label&gt;
+      &lt;input type="text" id="doc-di-d" class="form-input" inputmode="numeric" maxlength="2"&gt;
+    &lt;/div&gt;
+    &lt;div class="form-group date-input-4"&gt;
+      &lt;label class="form-label" for="doc-di-y"&gt;Year&lt;/label&gt;
+      &lt;input type="text" id="doc-di-y" class="form-input" inputmode="numeric" maxlength="4"&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="di-helper" class="doc-subsection">
+      <h2 class="doc-subsection-title">Reading it as one date</h2>
+      <p class="doc-section-desc">Add <code>data-date-input</code> to the fieldset and mark each field with <code>data-date-part="month"</code>, <code>"day"</code> or <code>"year"</code>. The library then reads the three as one answer: with <code>data-date-name</code> it keeps a hidden field holding the date as <code>2026-03-27</code> once it is complete and real, and every edit fires <code>webzicon:date-input-change</code> with <code>value</code>, <code>complete</code> and <code>valid</code>, so your page can say what is wrong. It knows February 30 is not a date and that 2028 is a leap year; it leaves the fields themselves alone.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: type 2 30 2026, then 2 29 2028</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <fieldset class="form-fieldset" data-date-input data-date-name="invoice_date" id="doc-di-live" aria-describedby="doc-di-live-help doc-di-live-said">
+            <legend class="form-legend">Date on the invoice</legend>
+            <p class="form-help" id="doc-di-live-help">For example, 11 4 2026</p>
+            <div class="date-input">
+              <div class="form-group date-input-2">
+                <label class="form-label" for="doc-di-live-m">Month</label>
+                <input type="text" id="doc-di-live-m" class="form-input" inputmode="numeric" maxlength="2" data-date-part="month">
+              </div>
+              <div class="form-group date-input-2">
+                <label class="form-label" for="doc-di-live-d">Day</label>
+                <input type="text" id="doc-di-live-d" class="form-input" inputmode="numeric" maxlength="2" data-date-part="day">
+              </div>
+              <div class="form-group date-input-4">
+                <label class="form-label" for="doc-di-live-y">Year</label>
+                <input type="text" id="doc-di-live-y" class="form-input" inputmode="numeric" maxlength="4" data-date-part="year">
+              </div>
+            </div>
+            <p class="form-help" id="doc-di-live-said" aria-live="polite">Would submit: (nothing yet)</p>
+          </fieldset>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;fieldset class="form-fieldset" data-date-input data-date-name="invoice_date" id="doc-di-live" aria-describedby="doc-di-live-help doc-di-live-said"&gt;
+  &lt;legend class="form-legend"&gt;Date on the invoice&lt;/legend&gt;
+  &lt;p class="form-help" id="doc-di-live-help"&gt;For example, 11 4 2026&lt;/p&gt;
+  &lt;div class="date-input"&gt;
+    &lt;div class="form-group date-input-2"&gt;
+      &lt;label class="form-label" for="doc-di-live-m"&gt;Month&lt;/label&gt;
+      &lt;input type="text" id="doc-di-live-m" class="form-input" inputmode="numeric" maxlength="2" data-date-part="month"&gt;
+    &lt;/div&gt;
+    &lt;div class="form-group date-input-2"&gt;
+      &lt;label class="form-label" for="doc-di-live-d"&gt;Day&lt;/label&gt;
+      &lt;input type="text" id="doc-di-live-d" class="form-input" inputmode="numeric" maxlength="2" data-date-part="day"&gt;
+    &lt;/div&gt;
+    &lt;div class="form-group date-input-4"&gt;
+      &lt;label class="form-label" for="doc-di-live-y"&gt;Year&lt;/label&gt;
+      &lt;input type="text" id="doc-di-live-y" class="form-input" inputmode="numeric" maxlength="4" data-date-part="year"&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="form-help" id="doc-di-live-said" aria-live="polite"&gt;Would submit: (nothing yet)&lt;/p&gt;
+&lt;/fieldset&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+var root = document.getElementById('doc-di-live');
+var said = document.getElementById('doc-di-live-said');
+if (!root || !said) return;
+root.addEventListener('webzicon:date-input-change', function (e) {
+  if (!e.detail.complete) { said.className = 'form-help'; said.textContent = 'Would submit: (nothing yet)'; return; }
+  if (!e.detail.valid) { said.className = 'form-error'; said.textContent = 'That date does not exist. Check the month and day.'; return; }
+  said.className = 'form-help';
+  said.textContent = 'Would submit: ' + e.detail.value;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="di-errors" class="doc-subsection">
+      <h2 class="doc-subsection-title">Errors</h2>
+      <p class="doc-section-desc">The date is one answer, so the error belongs to the group. Put the message inside the fieldset after the help text, link both to the fieldset with <code>aria-describedby</code> so every field hears them, and mark only the fields at fault with <code>aria-invalid</code>: if the year is missing, the month and day should not turn red. The fieldset draws its red edge by itself once it holds a <code>.form-error</code>. Say what to fix: "The purchase date must include a year" repairs the problem, where "Invalid date" leaves someone rereading three boxes.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Preview: the year is missing</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <fieldset class="form-fieldset" aria-describedby="doc-di3-help doc-di3-err">
+            <legend class="form-legend">When did you buy it? <span class="required" aria-hidden="true">*</span></legend>
+            <p class="form-help" id="doc-di3-help">For example, 3 27 2026</p>
+            <p class="form-error" id="doc-di3-err">The purchase date must include a year.</p>
+            <div class="date-input">
+              <div class="form-group date-input-2">
+                <label class="form-label" for="doc-di3-m">Month</label>
+                <input type="text" id="doc-di3-m" class="form-input" inputmode="numeric" maxlength="2" value="10" required>
+              </div>
+              <div class="form-group date-input-2">
+                <label class="form-label" for="doc-di3-d">Day</label>
+                <input type="text" id="doc-di3-d" class="form-input" inputmode="numeric" maxlength="2" value="14" required>
+              </div>
+              <div class="form-group date-input-4">
+                <label class="form-label" for="doc-di3-y">Year</label>
+                <input type="text" id="doc-di3-y" class="form-input" inputmode="numeric" maxlength="4" required aria-invalid="true">
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;fieldset class="form-fieldset" aria-describedby="doc-di3-help doc-di3-err"&gt;
+  &lt;legend class="form-legend"&gt;When did you buy it? &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/legend&gt;
+  &lt;p class="form-help" id="doc-di3-help"&gt;For example, 3 27 2026&lt;/p&gt;
+  &lt;p class="form-error" id="doc-di3-err"&gt;The purchase date must include a year.&lt;/p&gt;
+  &lt;div class="date-input"&gt;
+    &lt;div class="form-group date-input-2"&gt;
+      &lt;label class="form-label" for="doc-di3-m"&gt;Month&lt;/label&gt;
+      &lt;input type="text" id="doc-di3-m" class="form-input" inputmode="numeric" maxlength="2" value="10" required&gt;
+    &lt;/div&gt;
+    &lt;div class="form-group date-input-2"&gt;
+      &lt;label class="form-label" for="doc-di3-d"&gt;Day&lt;/label&gt;
+      &lt;input type="text" id="doc-di3-d" class="form-input" inputmode="numeric" maxlength="2" value="14" required&gt;
+    &lt;/div&gt;
+    &lt;div class="form-group date-input-4"&gt;
+      &lt;label class="form-label" for="doc-di3-y"&gt;Year&lt;/label&gt;
+      &lt;input type="text" id="doc-di3-y" class="form-input" inputmode="numeric" maxlength="4" required aria-invalid="true"&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="di-order" class="doc-subsection">
+      <h2 class="doc-subsection-title">Field order and widths</h2>
+      <p class="doc-section-desc">The order of the fields is a locale choice. Month, day, year suits a United States audience; for people who write the day first, put the day field first and change the example to match, since the example is what people copy. Keep the fields as text with <code>inputmode="numeric"</code> rather than <code>type="number"</code>: a number field brings spinners, accepts a scroll wheel and drops a leading zero, none of which a date wants.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Preview: day first, for an audience that writes it that way</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <fieldset class="form-fieldset" aria-describedby="doc-di2-help">
+            <legend class="form-legend">Date on the invoice</legend>
+            <p class="form-help" id="doc-di2-help">For example, 27 3 2026</p>
+            <div class="date-input">
+              <div class="form-group date-input-2">
+                <label class="form-label" for="doc-di2-d">Day</label>
+                <input type="text" id="doc-di2-d" class="form-input" inputmode="numeric" maxlength="2" value="27">
+              </div>
+              <div class="form-group date-input-2">
+                <label class="form-label" for="doc-di2-m">Month</label>
+                <input type="text" id="doc-di2-m" class="form-input" inputmode="numeric" maxlength="2" value="03">
+              </div>
+              <div class="form-group date-input-4">
+                <label class="form-label" for="doc-di2-y">Year</label>
+                <input type="text" id="doc-di2-y" class="form-input" inputmode="numeric" maxlength="4" value="2026">
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;fieldset class="form-fieldset" aria-describedby="doc-di2-help"&gt;
+  &lt;legend class="form-legend"&gt;Date on the invoice&lt;/legend&gt;
+  &lt;p class="form-help" id="doc-di2-help"&gt;For example, 27 3 2026&lt;/p&gt;
+  &lt;div class="date-input"&gt;
+    &lt;div class="form-group date-input-2"&gt;
+      &lt;label class="form-label" for="doc-di2-d"&gt;Day&lt;/label&gt;
+      &lt;input type="text" id="doc-di2-d" class="form-input" inputmode="numeric" maxlength="2" value="27"&gt;
+    &lt;/div&gt;
+    &lt;div class="form-group date-input-2"&gt;
+      &lt;label class="form-label" for="doc-di2-m"&gt;Month&lt;/label&gt;
+      &lt;input type="text" id="doc-di2-m" class="form-input" inputmode="numeric" maxlength="2" value="03"&gt;
+    &lt;/div&gt;
+    &lt;div class="form-group date-input-4"&gt;
+      &lt;label class="form-label" for="doc-di2-y"&gt;Year&lt;/label&gt;
+      &lt;input type="text" id="doc-di2-y" class="form-input" inputmode="numeric" maxlength="4" value="2026"&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="di-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Every field keeps its own label and the fieldset supplies the question, so a screen reader announces "When did you buy it?, Month" rather than a bare "Month". That is the reason for the fieldset, and it is why this pattern is more accessible than a single field with a calendar attached even though it looks like more work.</p>
+    <p class="doc-section-desc">Do not move focus automatically from one box to the next when it fills. It feels helpful and it is not: someone correcting a typo finds the cursor has jumped away mid-edit, and anyone using a screen reader loses their place with no announcement of why. Let <kbd>Tab</kbd> do what it always does. For a birth date, the <code>autocomplete</code> tokens <code>bday-month</code>, <code>bday-day</code> and <code>bday-year</code> let the browser fill all three at once.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Classes &amp; attributes</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;fieldset class="form-fieldset" data-date-input data-date-name="purchased"
+          aria-describedby="purchased-help"&gt;
+    &lt;legend class="form-legend"&gt;When did you buy it?&lt;/legend&gt;
+    &lt;p class="form-help" id="purchased-help"&gt;For example, 3 27 2026&lt;/p&gt;
+    &lt;div class="date-input"&gt;
+        &lt;div class="form-group date-input-2"&gt;
+            &lt;label class="form-label" for="purchased-month"&gt;Month&lt;/label&gt;
+            &lt;input type="text" id="purchased-month" class="form-input"
+                   inputmode="numeric" maxlength="2" data-date-part="month"&gt;
+        &lt;/div&gt;
+        &lt;!-- day: .date-input-2, data-date-part="day"
+             year: .date-input-4, data-date-part="year" --&gt;
+    &lt;/div&gt;
+&lt;/fieldset&gt;
+
+fieldset.addEventListener('webzicon:date-input-change', (event) =&gt; {
+    event.detail.value;      // '2026-03-27', or '' until complete and real
+    event.detail.complete;   // all three filled
+    event.detail.valid;      // a real date
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var root = document.getElementById('doc-di-live');
+    var said = document.getElementById('doc-di-live-said');
+    if (!root || !said) return;
+    root.addEventListener('webzicon:date-input-change', function (e) {
+      if (!e.detail.complete) { said.className = 'form-help'; said.textContent = 'Would submit: (nothing yet)'; return; }
+      if (!e.detail.valid) { said.className = 'form-error'; said.textContent = 'That date does not exist. Check the month and day.'; return; }
+      said.className = 'form-help';
+      said.textContent = 'Would submit: ' + e.detail.value;
+    });
+  });
+</script>
+
+<section id="date-input-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Date Input classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.date-input</code></td><td>Component</td><td class="desc">Group of separate month, day and year fields.</td></tr>
+        <tr><td><code>.form-group</code></td><td>Component</td><td class="desc">One field and everything belonging to it: label, control, help, error.</td></tr>
+        <tr><td><code>.form-label</code></td><td>Component</td><td class="desc">The label; connect it to its control with <code>for</code>.</td></tr>
+        <tr><td><code>.date-input-2</code></td><td>Part, inside <code>.date-input</code></td><td class="desc"></td></tr>
+        <tr><td><code>.date-input-4</code></td><td>Part, inside <code>.date-input</code></td><td class="desc"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="date-input-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;fieldset class=&quot;form-fieldset&quot;></code>
+          <span class="anatomy-role">Groups related controls under one legend.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;legend class=&quot;form-legend&quot;></code>
+            <span class="anatomy-role">The group's label — a screen reader reads it with every control inside.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;p class=&quot;form-help&quot;></code>
+            <span class="anatomy-role">Guidance shown under the control.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;date-input&quot;></code>
+            <span class="anatomy-role">Group of separate month, day and year fields.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;div class=&quot;form-group date-input-2&quot;></code>
+              <span class="anatomy-count">×2</span>
+              <span class="anatomy-role">One field and everything belonging to it: label, control, help, error.</span>
+            </div>
+            <ul class="anatomy-tree">
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;label class=&quot;form-label&quot;></code>
+                <span class="anatomy-role">The label; connect it to its control with <code>for</code>.</span>
+              </div>
+            </li>
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;input class=&quot;form-input&quot;></code>
+                <span class="anatomy-role">A text-like input.</span>
+              </div>
+            </li>
+            </ul>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;div class=&quot;form-group date-input-4&quot;></code>
+              <span class="anatomy-role">One field and everything belonging to it: label, control, help, error.</span>
+            </div>
+            <ul class="anatomy-tree">
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;label class=&quot;form-label&quot;></code>
+                <span class="anatomy-role">The label; connect it to its control with <code>for</code>.</span>
+              </div>
+            </li>
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;input class=&quot;form-input&quot;></code>
+                <span class="anatomy-role">A text-like input.</span>
+              </div>
+            </li>
+            </ul>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="date-input-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="date-input-js-data-date-input" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>data-date-input</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-date-input]');
+
+el.addEventListener('webzicon:date-input-change', (event) => {
+    // no detail payload
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-date-input</code></td><td>Option</td><td class="desc">Reads a fieldset's month, day and year fields as one date.</td></tr>
+        <tr><td><code>data-date-name</code></td><td>Option</td><td class="desc">Name of a hidden field the library keeps holding the date as yyyy-mm-dd once it is complete and real.</td></tr>
+        <tr><td><code>data-date-part</code></td><td>Option</td><td class="desc">Which part of the date a field holds: month, day or year.</td></tr>
+      </tbody>
+    </table>
+    <table class="doc-prop-table">
+      <thead><tr><th>Event</th><th>event.detail</th><th class="desc">When it fires</th></tr></thead>
+      <tbody>
+        <tr><td><code>webzicon:date-input-change</code></td><td>no payload</td><td class="desc"><span class="doc-api-todo">Not yet described.</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/date-input.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Date%20Input&amp;body=Page%3A%20Date%20Input%20(%3Fpage%3Ddate-input)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fdate-input.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=color-picker">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Color Picker</span>
+      <span class="doc-pager-group">Pickers &amp; Rich Inputs</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=date-picker">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Date Picker</span>
+      <span class="doc-pager-group">Pickers &amp; Rich Inputs</span>
+    </a>
+</nav>
+</div>

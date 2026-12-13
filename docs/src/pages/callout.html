@@ -1,0 +1,212 @@
+<section id="callout" class="doc-section">
+  <h2 class="doc-section-title">Callout</h2>
+  <p class="doc-section-desc">An inset aside for something the reader should know before they carry on: a note, a tip, a caution, a "before you start". The line between this and an <a href="alerts.html">alert</a> is worth holding. An alert reports an <em>event</em>, something that happened or failed, and a callout is about the <em>content it sits beside</em>. "The import failed" is an alert. "The import replaces the prices it lists" is a callout, and it is true whether or not anything has happened yet.</p>
+  <div class="doc-example">
+    <div class="doc-example-header"><span class="doc-example-title">Order Desk: before an import</span></div>
+    <div class="doc-example-preview">
+      <section class="card doc-co-fill" aria-labelledby="doc-co-import">
+        <div class="card-header"><h3 class="card-title" id="doc-co-import">Import products</h3></div>
+        <div class="card-body stack">
+          <div class="callout callout-warning">
+            <span class="callout-title">Before you start</span>
+            <p>The import replaces the price of every product it lists. <a href="#callout">Download the current catalog</a> first if you may want the old prices back.</p>
+          </div>
+          <div class="cluster">
+            <button type="button" class="btn btn-secondary">Choose a CSV file</button>
+            <span class="form-help">Up to 500 products at a time.</span>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="doc-example-code"><pre></pre></div>
+  </div>
+
+  <div id="callout-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a callout to lift a note, a tip or a caution out of the content it belongs to, such as what to have ready before a form or a limit on what a page can do. It is part of the content, so it is there on every visit, whether or not anything has happened.</p>
+    <p class="doc-section-desc">When you are reporting an event, such as a failure, a save or a lock, use an <a href="alerts.html">alert</a>, or a <a href="toasts.html">toast</a> for a small expected outcome. For a notice that applies to the whole site, use a <a href="site-banner.html">site banner</a>. Keep callouts rare, since a page full of them teaches people to skip them.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="co-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">The plain callout is neutral, and it is the right default. Most asides are information rather than warnings, and a page where every note is amber teaches people to skip amber. An optional <code>.callout-title</code> gives it a lead-in. Keep that to two or three words, because its job is to let someone decide whether the aside applies to them.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">A note, with and without a title</span></div>
+        <div class="doc-example-preview">
+          <div class="stack-sm doc-co-fill">
+            <div class="callout">Orders placed after 2:00 PM ship the next business day.</div>
+            <div class="callout"><span class="callout-title">Gift orders</span>A gift order takes one extra day to pack, and its packing slip prints without prices.</div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="co-variants" class="doc-subsection">
+      <h2 class="doc-subsection-title">Tones</h2>
+      <p class="doc-section-desc">Four tones on top of the neutral default. Info is for something helpful, success for something reassuring, warning for a consequence someone should know about in advance, and danger for something that can't be undone. Use them sparingly: the neutral callout should be the one you reach for most, and the colored ones keep their force only if they are rare.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">One note in each tone</span></div>
+        <div class="doc-example-preview">
+          <div class="stack-sm doc-co-fill">
+            <div class="callout callout-info"><span class="callout-title">Tip</span>Search finds an order by its number, the customer's name or their email address.</div>
+            <div class="callout callout-success"><span class="callout-title">Already set up</span>Your shipping rates are saved, so new products use them automatically.</div>
+            <div class="callout callout-warning"><span class="callout-title">Before you start</span>Price changes can't be saved as a draft. Have the new prices ready before you open the editor.</div>
+            <div class="callout callout-danger"><span class="callout-title">This can't be undone</span>Deleting a product removes it from every order that hasn't shipped yet.</div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="co-icon" class="doc-subsection">
+      <h2 class="doc-subsection-title">Icon</h2>
+      <p class="doc-section-desc">A callout draws no icon of its own. It is an aside, and its title already says what kind. When an icon helps the eye find one, put an <code>.icon</code> first, marked <code>aria-hidden="true"</code>, and the words in one wrapper after it. The icon sits on the first line, beside the title, in the callout's text color; <code>--callout-icon-color</code> gives it another.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">An icon beside the title</span></div>
+        <div class="doc-example-preview">
+          <div class="stack-sm doc-co-fill">
+            <div class="callout callout-info">
+              <span class="icon icon-idea" aria-hidden="true"></span>
+              <div><span class="callout-title">Tip</span>Press <kbd>/</kbd> anywhere in Order Desk to jump to the search box.</div>
+            </div>
+            <div class="callout">
+              <span class="icon icon-gift" aria-hidden="true"></span>
+              <div><span class="callout-title">Gift orders</span>Kate Evans asked for gift wrap on <span class="text-nowrap">WZ-2026-0053</span>, so it ships tomorrow.</div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="co-dismiss" class="doc-subsection">
+      <h2 class="doc-subsection-title">Closing one</h2>
+      <p class="doc-section-desc">A tip that only matters until it has been read, like news of a feature, can be closed. Add an empty <code>.callout-dismiss</code> button with <code>data-wz-dismiss</code> and an <code>aria-label</code> that says what it closes; it draws its own cross with a 24px target. As with an alert, closing fires <code>webzicon:callout-dismiss</code> so the app can remember it, and focus moves on to the next thing you can tab to. Never make a caution closable: it is still true after it has been read.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: close the tip</span></div>
+        <div class="doc-example-preview">
+          <div class="stack-sm doc-co-fill" id="doc-co-dismiss">
+            <div class="callout callout-info">
+              <span class="icon icon-announcement" aria-hidden="true"></span>
+              <div><span class="callout-title">New: bulk price edits</span>Select products in the catalog and choose Edit prices to change them together.</div>
+              <button type="button" class="callout-dismiss" data-wz-dismiss aria-label="Dismiss: bulk price edits"></button>
+            </div>
+            <div class="callout">
+              <div><span class="callout-title">New: packing slips in batches</span>Select orders in the list and choose Print slips.</div>
+              <button type="button" class="callout-dismiss" data-wz-dismiss aria-label="Dismiss: packing slips in batches"></button>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+      <p class="form-help" id="doc-co-dismissed" aria-live="polite">Nothing dismissed yet.</p>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="co-content" class="doc-subsection">
+      <h2 class="doc-subsection-title">Lists and links</h2>
+      <p class="doc-section-desc">A callout holds more than a sentence when it needs to. Paragraphs and lists inside it keep a small, even rhythm, and links keep their color and underline on its tinted ground. Past a short list, though, the content wants a section of its own rather than an aside.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">What to have ready</span></div>
+        <div class="doc-example-preview">
+          <div class="stack-sm doc-co-fill">
+            <div class="callout">
+              <span class="callout-title">Have these ready</span>
+              <ul>
+                <li>A CSV file with one product per row</li>
+                <li>A column named sku that matches Order Desk's product codes</li>
+                <li>Prices in US dollars, without the $ sign</li>
+              </ul>
+              <p>The <a href="#co-content">import guide</a> lists every column it reads.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="co-shape" class="doc-subsection">
+      <h2 class="doc-subsection-title">Corners and edges</h2>
+      <p class="doc-section-desc"><code>--callout-radius</code> rounds the far side, and <code>--callout-start-radius</code> rounds the side with the colored edge, which stays square by default so the edge runs straight. <code>--callout-accent-width</code> sets the edge's thickness (0 removes it), <code>--callout-bg</code> and <code>--callout-text</code> the ground and the words, and <code>--callout-info-accent</code> and its siblings each tone's edge color. Set them on one callout, or on a container to shape every callout inside it. The edge and its corners belong to the start side, so in a right-to-left page they move to the right.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Square, the default, rounder, and rounded all round</span></div>
+        <div class="doc-example-preview">
+          <div class="stack-sm doc-co-fill">
+            <div class="callout callout-info" style="--callout-radius: 0">Returns are accepted for 30 days after delivery.</div>
+            <div class="callout callout-info">Orders placed after 2:00 PM ship the next business day.</div>
+            <div class="callout callout-info" style="--callout-radius: 1.25rem">Gift wrapping is free on every order until December 19, 2026.</div>
+            <div class="callout callout-info" style="--callout-start-radius: var(--radius-lg)">Pickup orders wait at the front desk for 7 days.</div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="co-placement" class="doc-subsection">
+    <h2 class="doc-subsection-title">Placement</h2>
+    <p class="doc-section-desc">A callout belongs immediately before the thing it is about, not at the top of the page. "Download the current catalog first" is useful above the import and useless three screens away from it. A "before you start" callout is the exception that does belong at the top, because the start is exactly what it is about.</p>
+    <p class="doc-section-desc">Inside <a href="prose.html">prose</a>, a callout is the way to lift something out of the flow without turning it into a heading. It reads as an aside rather than a new section, which is what an aside should do.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">A callout inside an article</span></div>
+      <div class="doc-example-preview">
+        <article class="prose">
+          <h3>Setting up your catalog</h3>
+          <p>Order Desk reads your products from the catalog, so every order, packing slip and invoice uses the same names and prices.</p>
+          <div class="callout callout-warning"><span class="callout-title">Before you start</span>A product's code can't be changed once it has been ordered. Pick codes you can keep.</div>
+          <p>You will need a code, a name and a price for each product. A photo and a description are optional and can be added later.</p>
+        </article>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <div class="doc-callout doc-callout-info">
+      <div>One callout is an aside. Three in a row is a list in disguise: if everything on the page is set apart, nothing is. When you find yourself stacking them, the content probably wants to be a list or a section of its own.</div>
+    </div>
+  </div>
+
+  <div id="co-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">A callout is ordinary content in the reading order, and that is deliberate. It carries no role and no live region, because nothing about it is an event. It is read when the reader reaches it, in the place its author put it, which is exactly right for an aside.</p>
+    <p class="doc-section-desc">That does mean the inset is the only thing marking it as separate, so the words have to stand on their own. A callout that says "Note the above" depends entirely on being seen next to what it refers to. Write it so it makes sense read straight through, and put the substance in the text rather than in the color: a danger callout and an info callout are read identically, and only the wording tells them apart. An icon is decoration and is hidden from screen readers. A close button is a real button whose label says what it closes, and closing moves focus on rather than dropping it. In Windows high contrast the edge stays and the cross is drawn in the text color.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Classes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;div class="callout callout-warning"&gt;
+    &lt;span class="callout-title"&gt;Before you start&lt;/span&gt;
+    &lt;p&gt;The import replaces the price of every product it lists.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- tones: .callout-info .callout-success .callout-warning .callout-danger;
+     the plain .callout is the neutral default --&gt;
+
+&lt;!-- with an icon or a close button, the words go in one wrapper --&gt;
+&lt;div class="callout callout-info"&gt;
+    &lt;span class="icon icon-announcement" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;div&gt;
+        &lt;span class="callout-title"&gt;New: bulk price edits&lt;/span&gt;
+        Select products and choose Edit prices.
+    &lt;/div&gt;
+    &lt;button type="button" class="callout-dismiss" data-wz-dismiss
+            aria-label="Dismiss: bulk price edits"&gt;&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;!-- shape: --callout-radius --callout-start-radius --callout-accent-width
+     --callout-bg --callout-text --callout-icon-color --callout-info-accent … --&gt;</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* the app's side of webzicon:callout-dismiss: here it only reports what closed */
+    var said = document.getElementById('doc-co-dismissed');
+    document.getElementById('doc-co-dismiss').addEventListener('webzicon:callout-dismiss', function (e) {
+      var title = e.target.querySelector('.callout-title');
+      said.textContent = 'Dismissed: ' + (title ? title.textContent : 'the tip') + '. The app could remember this and not show it again.';
+    });
+  });
+</script>

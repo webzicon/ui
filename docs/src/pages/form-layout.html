@@ -1,0 +1,144 @@
+<section id="form-layout" class="doc-section">
+  <h2 class="doc-section-title">Form Layout</h2>
+  <p class="doc-section-desc">The classes that arrange a form, rather than the controls themselves. There is one shape that works for almost every form: a single column, labels above their fields, and the actions at the end. It reads in one pass, it survives being narrowed to a phone, and it never asks anyone to match a label on the left to a field on the right. Everything here exists to build that shape and to break out of it only where a genuine reason exists.</p>
+
+  <div id="form-layout-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use these classes to arrange any form: <code>.form-group</code> for each field, <code>.form-grid</code> or <code>.form-grid-3</code> only where fields are one piece of information split up, and <code>.form-actions</code> for the buttons at the end. They arrange fields; they do not group their meaning.</p>
+    <p class="doc-section-desc">When controls answer one shared question, wrap them in a <a href="fieldset.html">fieldset</a> with a legend. When a form is long enough to split into steps, compose a <a href="wizard.html">wizard</a>. For arranging the page around the form, use the <a href="layout-utilities.html">layout utilities</a>.</p>
+  </div>
+
+  <div id="fl-address" class="doc-subsection">
+    <h2 class="doc-subsection-title">A whole form</h2>
+    <p class="doc-section-desc">An Order Desk shipping address, built from the three pieces on this page: fields stacked in one column, the city, state and ZIP code side by side because they are one address line split up, and the actions at the end. Every field is labeled, the required ones carry <code>required</code> with their asterisk hidden from screen readers, and the help text is linked to its field.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Order Desk shipping address</span></div>
+      <div class="doc-example-preview">
+        <form class="doc-fl-form" onsubmit="return false;">
+          <div class="form-group">
+            <label class="form-label" for="doc-fl-name">Full name <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="doc-fl-name" class="form-input" autocomplete="name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="doc-fl-email">Email address <span class="required" aria-hidden="true">*</span></label>
+            <input type="email" id="doc-fl-email" class="form-input" autocomplete="email" required aria-describedby="doc-fl-email-help">
+            <p class="form-help" id="doc-fl-email-help">We send the order confirmation and tracking here.</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="doc-fl-line1">Street address <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="doc-fl-line1" class="form-input" autocomplete="address-line1" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="doc-fl-line2">Apartment, suite or unit <span class="hint">optional</span></label>
+            <input type="text" id="doc-fl-line2" class="form-input" autocomplete="address-line2">
+          </div>
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label class="form-label" for="doc-fl-city">City <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" id="doc-fl-city" class="form-input" autocomplete="address-level2" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-fl-state">State <span class="required" aria-hidden="true">*</span></label>
+              <select id="doc-fl-state" class="form-select" autocomplete="address-level1" required>
+                <option value="">Select</option>
+                <option>California</option>
+                <option>New York</option>
+                <option>Pennsylvania</option>
+                <option>Texas</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-fl-zip">ZIP code <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" id="doc-fl-zip" class="form-input" inputmode="numeric" maxlength="5" autocomplete="postal-code" required>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save address</button>
+            <button type="button" class="btn btn-outline">Cancel</button>
+          </div>
+        </form>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="fl-column" class="doc-subsection">
+      <h2 class="doc-subsection-title">One column</h2>
+      <p class="doc-section-desc"><code>.form-group</code> wraps a label, its control and any help or error text into one unit with the spacing already right, and form groups stacked in a <code>&lt;form&gt;</code> or <code>&lt;fieldset&gt;</code> are spaced apart for you (<code>--form-group-gap</code>, 1rem). Resist the pull toward two columns for a short form: it saves vertical space that costs nothing and introduces a reading order people get wrong.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Two fields, stacked</span></div>
+        <div class="doc-example-preview">
+          <form class="doc-fl-form" onsubmit="return false;">
+            <div class="form-group">
+              <label class="form-label" for="doc-fl-company">Company <span class="hint">optional</span></label>
+              <input type="text" id="doc-fl-company" class="form-input" autocomplete="organization">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-fl-phone">Phone <span class="hint">optional</span></label>
+              <input type="tel" id="doc-fl-phone" class="form-input" autocomplete="tel" aria-describedby="doc-fl-phone-help">
+              <p class="form-help" id="doc-fl-phone-help">Only for the carrier, if they cannot find the address.</p>
+            </div>
+          </form>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="fl-actions" class="doc-subsection">
+      <h2 class="doc-subsection-title">Actions</h2>
+      <p class="doc-section-desc"><code>.form-actions</code> is the row at the end of a form. Put the primary action first in the DOM so it is first in the tab order, and give it the only <code>.btn-primary</code> on the form: two primary buttons is a form that has not decided what it wants people to do. A destructive action does not belong beside Save; move it somewhere it cannot be pressed by muscle memory, and confirm it.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">A save row, and a single action</span></div>
+        <div class="doc-example-preview">
+          <div class="stack doc-fl-form">
+            <div class="form-actions">
+              <button type="button" class="btn btn-primary">Save changes</button>
+              <button type="button" class="btn btn-outline">Cancel</button>
+            </div>
+            <hr class="divider divider-flush">
+            <div class="form-actions">
+              <button type="button" class="btn btn-primary">Place order</button>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="fl-grid" class="doc-subsection">
+    <h2 class="doc-subsection-title">Side by side, where it belongs</h2>
+    <p class="doc-section-desc"><code>.form-grid</code> gives two columns and <code>.form-grid-3</code> gives three, and both collapse to one column when the grid itself is too narrow for them, whether that is a phone or a drawer on a wide screen. <code>--form-grid-min</code> sets the narrowest a column may get (14rem for two columns, 9rem for three). Use them for fields that are one piece of information split up, such as a first and last name or a city, state and ZIP code, where separate lines make the set harder to read. Do not use them to shorten an unrelated list of questions.</p>
+  </div>
+
+  <div id="fl-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Layout is an accessibility decision more than it looks. A single column has one reading order, and that order is the same whether someone is reading it, hearing it, or seeing a quarter of it through a magnifier. Two columns have two possible orders and only the DOM knows which is real, so if you do use a grid, make sure the DOM order matches the order the fields should be answered in, because that is what a screen reader follows.</p>
+    <p class="doc-section-desc">Keep the visual order and the tab order identical for the same reason. It is easy to place a Cancel button to the left of Save with CSS while leaving Save first in the markup; the result is a form where tabbing moves right to left, which is disorienting for everyone and invisible in testing unless somebody uses the keyboard.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Classes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;form&gt;
+    &lt;div class="form-group"&gt;
+        &lt;label class="form-label" for="name"&gt;
+            Full name &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;
+        &lt;/label&gt;
+        &lt;input type="text" id="name" class="form-input" required&gt;
+    &lt;/div&gt;
+    &lt;!-- the next .form-group is spaced from this one for you --&gt;
+
+    &lt;!-- one piece of information split up: collapses when too narrow --&gt;
+    &lt;div class="form-grid-3"&gt;
+        &lt;div class="form-group"&gt;…city…&lt;/div&gt;
+        &lt;div class="form-group"&gt;…state…&lt;/div&gt;
+        &lt;div class="form-group"&gt;…ZIP code…&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class="form-actions"&gt;
+        &lt;button type="submit" class="btn btn-primary"&gt;Save address&lt;/button&gt;
+        &lt;button type="button" class="btn btn-outline"&gt;Cancel&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/form&gt;</pre></div>
+    </div>
+  </div>
+</section>

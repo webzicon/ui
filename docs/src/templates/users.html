@@ -1,0 +1,168 @@
+      <div class="page-header">
+        <div>
+          <h1 class="page-header-title">Users and permissions</h1>
+          <div class="page-header-meta">
+            <span class="badge badge-gray">6 people</span>
+            <span>4 roles</span>
+          </div>
+        </div>
+        <div class="page-header-actions">
+          <button type="button" class="btn btn-primary" data-modal-open="usr-invite">Invite people</button>
+        </div>
+      </div>
+
+      <nav class="tab-nav" aria-label="Users and permissions">
+        <button type="button" class="tab-btn" aria-selected="true" data-tab-target="usr-people">People</button>
+        <button type="button" class="tab-btn" data-tab-target="usr-roles">Roles and permissions</button>
+      </nav>
+
+      <div id="usr-people" class="stack" style="padding-top:var(--space-6);">
+        <div class="filter-bar">
+          <div class="form-search">
+            <span class="search-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
+            </span>
+            <input type="search" class="form-input form-input-sm" placeholder="Search by name or email" aria-label="Search people">
+          </div>
+          <select class="form-select form-select-sm" aria-label="Role" style="width:11rem;">
+            <option>All roles</option>
+            <option>Administrator</option>
+            <option>Editor</option>
+            <option>Reviewer</option>
+            <option>Viewer</option>
+          </select>
+        </div>
+
+        <div class="bulk-bar hidden" data-bulk-for="#usr-table" data-bulk-label="{n} people selected" data-bulk-label-one="{n} person selected">
+          <span class="bulk-count">0 people selected</span>
+          <div class="bulk-actions">
+            <button type="button" class="btn btn-outline btn-sm">Change role</button>
+            <button type="button" class="btn btn-outline btn-sm">Resend invitation</button>
+            <button type="button" class="btn btn-outline btn-sm">Deactivate</button>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" data-bulk-clear>Clear selection</button>
+        </div>
+
+        <div class="table-container">
+          <table class="table" id="usr-table" data-selectable>
+            <caption class="sr-only">People with access</caption>
+            <thead><tr>
+              <th class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-all" aria-label="Select all people"></th>
+              <th scope="col">Name</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Last signed in</th>
+            </tr></thead>
+            <tbody>
+              <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select Alex Morgan"></td>
+                <td><div class="cluster-sm" style="flex-wrap:nowrap;"><span class="avatar avatar-sm" aria-hidden="true">AM</span><div><div>Alex Morgan</div><div class="text-softer">alex@example.com</div></div></div></td>
+                <td><span class="badge badge-violet">Administrator</span></td>
+                <td><span class="cluster-sm" style="flex-wrap:nowrap;"><span class="status-dot dot-online" aria-hidden="true"></span>Active</span></td><td>Today, 8:42 AM</td></tr>
+              <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select Dana Mitchell"></td>
+                <td><div class="cluster-sm" style="flex-wrap:nowrap;"><span class="avatar avatar-sm" aria-hidden="true"><img src="/images/people/dana-mitchell.webp" alt=""></span><div><div>Dana Mitchell</div><div class="text-softer">dana@example.com</div></div></div></td>
+                <td><span class="badge badge-blue">Editor</span></td>
+                <td><span class="cluster-sm" style="flex-wrap:nowrap;"><span class="status-dot dot-online" aria-hidden="true"></span>Active</span></td><td>Yesterday</td></tr>
+              <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select Kim Lee"></td>
+                <td><div class="cluster-sm" style="flex-wrap:nowrap;"><span class="avatar avatar-sm" aria-hidden="true"><img src="/images/people/kim-lee.webp" alt=""></span><div><div>Kim Lee</div><div class="text-softer">kim@example.com</div></div></div></td>
+                <td><span class="badge badge-blue">Editor</span></td>
+                <td><span class="cluster-sm" style="flex-wrap:nowrap;"><span class="status-dot dot-online" aria-hidden="true"></span>Active</span></td><td>Today, 9:03 AM</td></tr>
+              <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select Maria Alvarez"></td>
+                <td><div class="cluster-sm" style="flex-wrap:nowrap;"><span class="avatar avatar-sm" aria-hidden="true"><img src="/images/people/maria-alvarez.webp" alt=""></span><div><div>Maria Alvarez</div><div class="text-softer">maria@example.com</div></div></div></td>
+                <td><span class="badge badge-blue">Editor</span></td>
+                <td><span class="cluster-sm" style="flex-wrap:nowrap;"><span class="status-dot dot-online" aria-hidden="true"></span>Active</span></td><td>Today, 7:58 AM</td></tr>
+              <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select Priya Shah"></td>
+                <td><div class="cluster-sm" style="flex-wrap:nowrap;"><span class="avatar avatar-sm" aria-hidden="true"><img src="/images/people/priya-shah.webp" alt=""></span><div><div>Priya Shah</div><div class="text-softer">priya@example.com</div></div></div></td>
+                <td><span class="badge badge-teal">Reviewer</span></td>
+                <td><span class="cluster-sm" style="flex-wrap:nowrap;"><span class="status-dot dot-online" aria-hidden="true"></span>Active</span></td><td>Nov 12, 2026</td></tr>
+              <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select Thomas Brennan"></td>
+                <td><div class="cluster-sm" style="flex-wrap:nowrap;"><span class="avatar avatar-sm" aria-hidden="true">TB</span><div><div>Thomas Brennan</div><div class="text-softer">thomas@example.com</div></div></div></td>
+                <td><span class="badge badge-blue">Editor</span></td>
+                <td><span class="cluster-sm" style="flex-wrap:nowrap;"><span class="status-dot dot-online" aria-hidden="true"></span>Active</span></td><td>Nov 17, 2026</td></tr>
+              <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select Jordan Reyes"></td>
+                <td><div class="cluster-sm" style="flex-wrap:nowrap;"><span class="avatar avatar-sm" aria-hidden="true">JR</span><div><div>Jordan Reyes</div><div class="text-softer">jordan@example.com</div></div></div></td>
+                <td><span class="badge badge-gray">Viewer</span></td>
+                <td><span class="cluster-sm" style="flex-wrap:nowrap;"><span class="status-dot dot-warning" aria-hidden="true"></span>Invited</span></td><td>Never</td></tr>
+              <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select Owen Walsh"></td>
+                <td><div class="cluster-sm" style="flex-wrap:nowrap;"><span class="avatar avatar-sm" aria-hidden="true"><img src="/images/people/owen-walsh.webp" alt=""></span><div><div>Owen Walsh</div><div class="text-softer">owen@example.com</div></div></div></td>
+                <td><span class="badge badge-blue">Editor</span></td>
+                <td><span class="cluster-sm" style="flex-wrap:nowrap;"><span class="status-dot dot-offline" aria-hidden="true"></span>Deactivated</span></td><td>Aug 30, 2026</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="usr-roles" class="stack" style="padding-top:var(--space-6);">
+        <p class="form-help" style="margin:0;">Tick what each role may do. Changes apply when you save them, to everyone with the role.</p>
+        <div class="table-container">
+          <table class="table table-matrix" data-matrix>
+            <caption class="sr-only">Permissions by role</caption>
+            <thead><tr>
+              <th scope="col">Role</th>
+              <th scope="col" id="usr-p-view">View records</th>
+              <th scope="col" id="usr-p-edit">Edit records</th>
+              <th scope="col" id="usr-p-approve">Approve requests</th>
+              <th scope="col" id="usr-p-export">Export data</th>
+              <th scope="col" id="usr-p-users">Manage users</th>
+            </tr></thead>
+            <tbody>
+              <tr><th scope="row" id="usr-r-viewer">Viewer</th>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="usr-r-viewer usr-p-view" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="usr-r-viewer usr-p-edit"></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="usr-r-viewer usr-p-approve"></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="usr-r-viewer usr-p-export"></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="usr-r-viewer usr-p-users"></td></tr>
+              <tr><th scope="row" id="usr-r-reviewer">Reviewer</th>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="usr-r-reviewer usr-p-view" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="usr-r-reviewer usr-p-edit"></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="usr-r-reviewer usr-p-approve" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="usr-r-reviewer usr-p-export"></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="usr-r-reviewer usr-p-users"></td></tr>
+              <tr><th scope="row" id="usr-r-editor">Editor</th>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="usr-r-editor usr-p-view" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="usr-r-editor usr-p-edit" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="usr-r-editor usr-p-approve"></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="usr-r-editor usr-p-export" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="usr-r-editor usr-p-users"></td></tr>
+              <tr><th scope="row"><span id="usr-r-admin">Administrator</span><button type="button" class="matrix-lock" aria-label="Why Administrator is locked" data-tooltip-title="Always every permission" data-tooltip="Administrators can do everything, so someone can always manage users."></button></th>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="usr-r-admin usr-p-view" checked disabled></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="usr-r-admin usr-p-edit" checked disabled></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="usr-r-admin usr-p-approve" checked disabled></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="usr-r-admin usr-p-export" checked disabled></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="usr-r-admin usr-p-users" checked disabled></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="form-help" style="margin:0;">Administrators always have every permission, so their row cannot be changed.</p>
+        <div class="cluster">
+          <button type="button" class="btn btn-primary">Save permissions</button>
+          <button type="button" class="btn btn-outline">Discard changes</button>
+        </div>
+      </div>
+
+      <div id="usr-invite" class="modal-backdrop hidden">
+        <div class="modal modal-md">
+          <div class="modal-header">
+            <h2 class="modal-title">Invite people</h2>
+            <button type="button" class="btn-icon btn-sm" aria-label="Close" data-modal-close>&times;</button>
+          </div>
+          <form onsubmit="event.preventDefault();">
+            <div class="modal-body stack">
+              <div class="form-group">
+                <label class="form-label" for="usr-emails">Email addresses</label>
+                <textarea class="form-textarea" id="usr-emails" rows="3" aria-describedby="usr-emails-help" data-autofocus></textarea>
+                <p class="form-help" id="usr-emails-help">One per line. Each person gets an email with a link to set up their account.</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="usr-role">Role</label>
+                <select class="form-select" id="usr-role">
+                  <option>Viewer</option>
+                  <option>Reviewer</option>
+                  <option selected>Editor</option>
+                  <option>Administrator</option>
+                </select>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline" data-modal-close>Cancel</button>
+              <button type="submit" class="btn btn-primary" data-modal-close>Send invitations</button>
+            </div>
+          </form>
+        </div>
+      </div>

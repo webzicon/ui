@@ -1,0 +1,112 @@
+<div class="doc-content" data-slug="troubleshooting" data-title="Troubleshooting">
+  <h1 class="sr-only" tabindex="-1">Troubleshooting — Webzicon UI documentation</h1>
+
+<!-- ============================================================ -->
+<!--  TROUBLESHOOTING                                             -->
+<!-- ============================================================ -->
+<section id="troubleshooting" class="doc-section">
+  <h2 class="doc-section-title">Troubleshooting</h2>
+  <p class="doc-section-desc">Most problems with the library come down to a handful of causes: the script did not see the markup, two copies of the library are loaded, a stylesheet is fighting the cascade layers, or a framework and the library both think they own a piece of state. This page goes from the symptom to the cause. Your browser's developer tools are the main instrument, and the first two checks below take a few seconds in the console.</p>
+
+  <div id="troubleshooting-first" class="doc-subsection">
+    <h2 class="doc-subsection-title">Two checks first</h2>
+    <p class="doc-section-desc">Type <code>WebziconUI</code> in the console. If it is undefined, the script did not load, so check the network panel for a failed request or a wrong path. Then inspect the component that is not working and look for <code>data-wz-ready</code> on it. The script adds that attribute to every element it initializes, so its absence means the script never reached that element, and its presence means the problem lies in the markup or the CSS rather than in the wiring.</p>
+  </div>
+
+  <div id="troubleshooting-nothing" class="doc-subsection">
+    <h2 class="doc-subsection-title">A component does nothing</h2>
+    <p class="doc-section-desc">The usual cause is markup added after the page loaded, by a framework, an HTMX swap or your own script. The library initializes the page once at load, so anything added later needs <code>WebziconUI.init(element)</code>, or one <code>WebziconUI.observe(document.body)</code> at startup to handle every later addition. The <a href="?page=install#install-lifecycle">lifecycle section</a> explains both, and the <a href="?page=react">React</a>, <a href="?page=blazor">Blazor</a> and <a href="?page=server-rendering">server-rendered pages</a> guides show where the call goes.</p>
+    <p class="doc-section-desc">If <code>data-wz-ready</code> is there and the component still does nothing, compare your markup with the example on the component's page. A missing wrapper class or attribute is the next most common cause; the anatomy diagram on most component pages shows which parts it needs and how they nest. With the core plus separate packages, also check that the component's package is loaded: each page says which package holds its component, and a package script that loads before the core stops with an error in the console that says so.</p>
+  </div>
+
+  <div id="troubleshooting-twice" class="doc-subsection">
+    <h2 class="doc-subsection-title">Something happens twice, or not at all after an upgrade</h2>
+    <p class="doc-section-desc">Load either the all-in-one files or the core plus packages, never both. A second copy of <code>webzicon-ui.js</code> sees that <code>window.WebziconUI</code> already exists and does nothing, which protects the page, but it also means the copy that won may be the older one. After an upgrade, search your layouts for every <code>webzicon</code> script and stylesheet tag, and make sure each one points at the new files and that your server or CDN is not serving a cached old copy.</p>
+  </div>
+
+  <div id="troubleshooting-styles" class="doc-subsection">
+    <h2 class="doc-subsection-title">My styles do not apply, or the library's do not</h2>
+    <p class="doc-section-desc">Every library rule lives in a cascade layer, and any rule outside a layer beats every layered rule, whatever its specificity. So a plain rule in your stylesheet should win without <code>!important</code>. If it does not, your rule is probably inside a layer of its own, for example because a build tool or another framework wrapped it. Look at the rule in the browser's style panel, which shows the layer each rule belongs to, and either move your rule out of the layer or declare the order of the layers yourself as the <a href="?page=install#install-customizing">customizing section</a> describes.</p>
+    <p class="doc-section-desc">The reverse problem, where the library's styles seem to have no effect at all, usually means another stylesheet's unlayered reset is overriding them, since an unlayered rule beats the library's too. A broad rule such as <code>button { all: unset; }</code> in a reset will flatten every library button. Remove it, or put the reset in a layer declared before <code>webzicon</code>.</p>
+  </div>
+
+  <div id="troubleshooting-theme" class="doc-subsection">
+    <h2 class="doc-subsection-title">The page flashes the wrong theme</h2>
+    <p class="doc-section-desc"><code>theme.js</code> has to run in the head, synchronously, before the page paints. With <code>defer</code>, <code>async</code>, <code>type="module"</code>, or a position at the end of the body, the page paints in the default light theme first and switches when the script runs. In a framework, put the tag in the HTML template the server sends, not in a component.</p>
+  </div>
+
+  <div id="troubleshooting-prefs" class="doc-subsection">
+    <h2 class="doc-subsection-title">The reader's font, text size or density does not apply</h2>
+    <p class="doc-section-desc">These choices are applied by <code>theme.js</code>, which sets <code>data-font</code>, <code>data-font-size</code> and <code>data-density</code> on the <code>&lt;html&gt;</code> element. Inspect that element after choosing: if the attribute is missing, <code>theme.js</code> is not loaded, or it loads too late, as described under the wrong theme above. If the attribute is there and nothing changes, a rule of your own is probably setting a fixed <code>font-size</code> in pixels or a fixed padding, which no preference can scale. Use <code>rem</code> and the spacing tokens instead, so the reader's choice reaches your parts of the page too.</p>
+  </div>
+
+  <div id="troubleshooting-font" class="doc-subsection">
+    <h2 class="doc-subsection-title">The Hyperlegible font does not load</h2>
+    <p class="doc-section-desc"><code>theme.js</code> fetches the font from a <code>fonts</code> folder beside itself, only when a reader picks it. Open the network panel, pick Hyperlegible, and look for <code>atkinson-hyperlegible-next.woff2</code>. A 404 means the <code>fonts</code> folder was not copied next to <code>theme.js</code>; copy it, or put the folder's address in <code>data-font-base</code> on the <code>theme.js</code> script tag. A request blocked by a policy means your Content Security Policy needs that origin in <code>font-src</code>, as the <a href="?page=content-security-policy">Content Security Policy</a> guide explains.</p>
+  </div>
+
+  <div id="troubleshooting-zoom" class="doc-subsection">
+    <h2 class="doc-subsection-title">An iPhone zooms in when someone taps a field</h2>
+    <p class="doc-section-desc">Safari on iOS zooms the page when a field's text is smaller than 16 pixels. The library keeps field text at 16 pixels or more on touch screens, through <code>--control-text-min</code>, so the zoom usually comes from a rule of your own that sets a smaller <code>font-size</code> on inputs or selects. Remove that rule, or write it with <code>max()</code> and <code>var(--control-text-min, 0px)</code> as the library does, so it gives way on a touch screen. Do not turn off zooming in the viewport tag instead, because people who need to zoom could then no longer do it.</p>
+  </div>
+
+  <div id="troubleshooting-keys" class="doc-subsection">
+    <h2 class="doc-subsection-title">A key does nothing</h2>
+    <p class="doc-section-desc">Check the key against the Keyboard section at the end of the component's page, or the <a href="?page=accessibility#a11y-keyboard">keyboard reference</a>, which lists every key each component answers to. If the key is listed, make sure <code>webzicon-ui.js</code> is loaded and the component has <code>data-wz-ready</code>, as in the first two checks. A listener of your own that calls <code>preventDefault()</code> for the same key, such as a page-wide shortcut, also stops the library from acting on it. In Safari, Tab skips links unless "Press Tab to highlight each item" is turned on in its settings; Option+Tab reaches them either way.</p>
+  </div>
+
+  <div id="troubleshooting-state" class="doc-subsection">
+    <h2 class="doc-subsection-title">The highlight jumps back, or two items look selected</h2>
+    <p class="doc-section-desc">The library reads state from ARIA attributes such as <code>aria-selected</code>, <code>aria-pressed</code> and <code>aria-expanded</code>. If your framework renders those attributes from its own state and the library also changes them, the next render puts the framework's value back. Decide who owns each piece of state. In React or Blazor, let the framework own it: render the attributes from state, listen for the library's <code>webzicon:*</code> event, and update the state in the handler.</p>
+  </div>
+
+  <div id="troubleshooting-dialogs" class="doc-subsection">
+    <h2 class="doc-subsection-title">A dialog closes abruptly, or the page stays locked</h2>
+    <p class="doc-section-desc">A modal or drawer locks the page's scrolling while it is open and plays an exit animation when it closes. If your framework removes the dialog's markup the moment it decides to close, the exit is cut off and focus has nowhere to return. Await <code>WebziconUI.modal.close(id)</code> (or <code>drawer.close</code>), which resolves when the exit has played, and remove the markup after that. If a dialog is removed while open, for example because the user navigated away, call <code>close</code> from the component's cleanup so the scroll lock is released.</p>
+  </div>
+
+  <div id="troubleshooting-events" class="doc-subsection">
+    <h2 class="doc-subsection-title">My event listener never fires</h2>
+    <p class="doc-section-desc">Check the event's name against the <a href="?page=api-index">API and events index</a>, which lists every event the script fires. All the events bubble, so a listener on <code>document</code> hears every component, which is a quick way to find out whether an event fires at all. In React and Blazor, remember that the framework's own event props do not receive custom events; add the listener yourself as each guide shows.</p>
+  </div>
+
+  <div id="troubleshooting-motion" class="doc-subsection">
+    <h2 class="doc-subsection-title">Nothing animates</h2>
+    <p class="doc-section-desc">The library honors reduced motion. If the operating system asks for it, or the reader picked Reduced in a motion switch, slides and fades become instant changes. That is deliberate. Check the operating system's accessibility settings, and look for <code>data-motion</code> on the <code>&lt;html&gt;</code> element, which <code>theme.js</code> sets when the reader made a choice.</p>
+  </div>
+
+  <div id="troubleshooting-select" class="doc-subsection">
+    <h2 class="doc-subsection-title">The select list looks like the operating system's</h2>
+    <p class="doc-section-desc">A plain <code>&lt;select&gt;</code> opens a list the operating system draws. A <code>.form-select</code> styles the list itself, but only in Chromium 135 and later; in other browsers it stays a native select on purpose. Where the list must match the library's look in every browser, use a <a href="?page=dropdowns">dropdown</a> or an <a href="?page=autocomplete">autocomplete</a> instead.</p>
+  </div>
+
+  <div id="troubleshooting-csp" class="doc-subsection">
+    <h2 class="doc-subsection-title">Errors that mention a Content Security Policy</h2>
+    <p class="doc-section-desc">The library runs under a strict policy, but your startup script and some style attributes in your markup may not. The <a href="?page=content-security-policy">Content Security Policy</a> guide gives a working policy and the two fixes.</p>
+  </div>
+</section>
+
+
+
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/troubleshooting.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Troubleshooting&amp;body=Page%3A%20Troubleshooting%20(%3Fpage%3Dtroubleshooting)%0ASource%3A%20docs%2Fsrc%2Fpages%2Ftroubleshooting.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=content-security-policy">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Content Security Policy</span>
+      <span class="doc-pager-group">Guides</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=api-index">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">API and Events Index</span>
+      <span class="doc-pager-group">Guides</span>
+    </a>
+</nav>
+</div>

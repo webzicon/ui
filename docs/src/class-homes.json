@@ -1,0 +1,58 @@
+{
+  "$description": "Pins for the generated classes tables (build/docs.mjs). A class normally lives on the component page whose demos use it most, or with its family (btn-lg with btn). List a class here when that guess is wrong, a prefix when a whole family belongs elsewhere or has no root class, in partsOf a part whose parent is an attribute hook rather than a class, in statesOf a class the script sets on an element for a moment (naming where), in notFamilies the short classes whose name only looks like a family root, and in utilities the classes that stand alone wherever they appear (a layout or text helper), so the table calls them a utility rather than guessing a part or modifier from the demos they happen to sit in.",
+  "statesOf": {
+    "drag-over": "[data-drag-list]",
+    "drag-source": "an item of [data-drag-list]",
+    "drag-lifted": "an item of [data-drag-list]"
+  },
+  "partsOf": {
+    "copy-icon": "[data-copy], [data-copy-target]",
+    "copy-check": "[data-copy], [data-copy-target]"
+  },
+  "classes": {
+    "form-fieldset": "fieldset",
+    "form-legend": "fieldset",
+    "hidden": "layout-utilities",
+    "stretched-link": "cards",
+    "card": "cards",
+    "copy-icon": "copy-button",
+    "copy-check": "copy-button",
+    "list-group": "list-group",
+    "table-matrix": "permission-matrix",
+    "sr-only": "accessibility",
+    "stack": "layout-utilities",
+    "stack-sm": "layout-utilities",
+    "stack-lg": "layout-utilities",
+    "cluster": "layout-utilities",
+    "cluster-sm": "layout-utilities",
+    "split": "layout-utilities",
+    "truncate": "layout-utilities",
+    "container-fluid": "layout-utilities",
+    "form-help": "inputs",
+    "form-error": "inputs",
+    "with-aside": "layout-utilities",
+    "line-clamp": "layout-utilities",
+    "scroll-area": "layout-utilities",
+    "is-error": "inputs",
+    "text-primary": "tables",
+    "enter": "themes",
+    "placeholder": "dropdowns",
+    "icon-tile": "avatar",
+    "tree": "tree-view",
+    "tree-item": "tree-view"
+  },
+  "prefixes": {
+    "dot-": "status-dots",
+    "tint-": "badges",
+    "text-": "layout-utilities",
+    "auto-": "layout-utilities",
+    "corner-": "styles",
+    "btn-group": "button-group",
+    "icon-tile": "avatar"
+  },
+  "sharedModifiers": {
+    "tint-": "an icon tile, a chip or a swatch"
+  },
+  "notFamilies": ["split", "stack", "cluster", "container", "text"],
+  "utilities": ["stack", "stack-sm", "stack-lg", "cluster", "cluster-sm", "split", "container", "container-fluid", "auto-grid", "auto-columns", "with-aside", "truncate", "line-clamp", "text-break", "text-nowrap", "scroll-area", "hidden", "text-soft", "text-softer", "text-accent", "text-success", "text-warning", "text-danger", "text-info", "text-mono", "chevron"]
+}

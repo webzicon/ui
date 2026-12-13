@@ -1,0 +1,303 @@
+<div class="doc-content" data-slug="copy-button" data-title="Copy Button">
+  <h1 class="sr-only" tabindex="-1">Copy Button — Webzicon UI documentation</h1>
+<section id="copy-button" class="doc-section">
+  <h2 class="doc-section-title">Copy Button</h2>
+  <p class="doc-requires"><span class="badge badge-blue">Requires webzicon-ui.js</span><span>Needs <code>webzicon-ui.js</code> for <code>data-copy</code>. Without it the button does nothing; the copy action is the JavaScript.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">One press puts a value on the clipboard, and the result is both shown and announced.</p>
+
+  <div id="copy-button-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Put a copy button beside a value that people retype into another system, such as an order number, a tracking number, an email address or a shipping address. Selecting a short string with a pointer is fiddly, selecting it exactly is worse, and a mistyped order number turns into a support call. Values nobody needs to paste elsewhere do not need one.</p>
+    <p class="doc-section-desc">For code shown in a <a href="?page=code-block">code block</a>, add <code>data-code-copy</code> to the block instead, which puts a copy button in its header. When the copy is a menu item that closes as soon as it is chosen, add <code>data-copy-toast</code> so the result shows as a <a href="?page=toasts">toast</a>.</p>
+  </div>
+
+  <div id="cb-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Copy a value on the page</h2>
+    <p class="doc-section-desc">Point <code>data-copy-target</code> at a selector and the button copies that element's text as it reads on screen. Put the button immediately beside what it copies, so the relationship is clear without a label; a copy button anywhere else raises the question of what exactly it takes. An icon-only button still needs an <code>aria-label</code> that names the value.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Order number</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="cluster-sm" style="align-items:center;">
+          <span>Order <strong class="text-mono" id="doc-cb-order">WZ-2026-0047</strong></span>
+          <button type="button" class="btn-icon btn-sm" data-copy-target="#doc-cb-order" aria-label="Copy the order number" data-tooltip-title="Copy the order number"><span class="icon icon-copy copy-icon" aria-hidden="true"></span><span class="icon icon-check copy-check" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="cluster-sm" style="align-items:center;"&gt;
+  &lt;span&gt;Order &lt;strong class="text-mono" id="doc-cb-order"&gt;WZ-2026-0047&lt;/strong&gt;&lt;/span&gt;
+  &lt;button type="button" class="btn-icon btn-sm" data-copy-target="#doc-cb-order" aria-label="Copy the order number" data-tooltip-title="Copy the order number"&gt;&lt;span class="icon icon-copy copy-icon" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="icon icon-check copy-check" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="cb-check" class="doc-subsection">
+    <h2 class="doc-subsection-title">An icon that turns into a check</h2>
+    <p class="doc-section-desc">A copy button confirms the copy where the person is already looking. Put two icons inside it, before any label: the clipboard with <code>.copy-icon</code> and a check with <code>.copy-check</code>. Once the copy succeeds, the check replaces the clipboard in green, and the clipboard comes back after two seconds or as soon as focus leaves the button, whichever comes first. A second copy restarts the clock. The swap is a short fade, and it is instant with reduced motion. It works the same on an icon-only button and on one with a label, where the label stays put beside the icon. The copy is still announced in a live region, so the check adds to the announcement rather than replacing it. These docs use it on every code sample.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Customer details</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <dl class="summary-list" id="doc-cb-details">
+          <div class="summary-row">
+            <dt>Tracking number</dt>
+            <dd class="cluster-sm" style="align-items:center;"><span class="text-mono" id="doc-cb-tracking">1Z 999 AA1 01 2345 6784</span>
+              <button type="button" class="btn-icon btn-sm" data-copy-target="#doc-cb-tracking" aria-label="Copy the tracking number" data-tooltip-title="Copy the tracking number"><span class="icon icon-copy copy-icon" aria-hidden="true"></span><span class="icon icon-check copy-check" aria-hidden="true"></span></button></dd>
+          </div>
+          <div class="summary-row">
+            <dt>Email</dt>
+            <dd class="cluster-sm" style="align-items:center;"><span id="doc-cb-email">leila.ahmed@example.com</span>
+              <button type="button" class="btn btn-outline btn-sm" data-copy-target="#doc-cb-email"><span class="icon icon-copy copy-icon" aria-hidden="true"></span><span class="icon icon-check copy-check" aria-hidden="true"></span>Copy email</button></dd>
+          </div>
+          <div class="summary-row">
+            <dt>Ship to</dt>
+            <dd class="stack-sm" style="align-items:flex-start;">
+              <address id="doc-cb-address" style="font-style:normal;">
+                Leila Ahmed<br>
+                24 Harbor Street<br>
+                Portland, ME 04101
+              </address>
+              <button type="button" class="btn btn-outline btn-sm" data-copy-target="#doc-cb-address"><span class="icon icon-copy copy-icon" aria-hidden="true"></span><span class="icon icon-check copy-check" aria-hidden="true"></span>Copy address</button>
+            </dd>
+          </div>
+        </dl>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;dl class="summary-list" id="doc-cb-details"&gt;
+  &lt;div class="summary-row"&gt;
+    &lt;dt&gt;Tracking number&lt;/dt&gt;
+    &lt;dd class="cluster-sm" style="align-items:center;"&gt;&lt;span class="text-mono" id="doc-cb-tracking"&gt;1Z 999 AA1 01 2345 6784&lt;/span&gt;
+      &lt;button type="button" class="btn-icon btn-sm" data-copy-target="#doc-cb-tracking" aria-label="Copy the tracking number" data-tooltip-title="Copy the tracking number"&gt;&lt;span class="icon icon-copy copy-icon" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="icon icon-check copy-check" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;&lt;/dd&gt;
+  &lt;/div&gt;
+  &lt;div class="summary-row"&gt;
+    &lt;dt&gt;Email&lt;/dt&gt;
+    &lt;dd class="cluster-sm" style="align-items:center;"&gt;&lt;span id="doc-cb-email"&gt;leila.ahmed@example.com&lt;/span&gt;
+      &lt;button type="button" class="btn btn-outline btn-sm" data-copy-target="#doc-cb-email"&gt;&lt;span class="icon icon-copy copy-icon" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="icon icon-check copy-check" aria-hidden="true"&gt;&lt;/span&gt;Copy email&lt;/button&gt;&lt;/dd&gt;
+  &lt;/div&gt;
+  &lt;div class="summary-row"&gt;
+    &lt;dt&gt;Ship to&lt;/dt&gt;
+    &lt;dd class="stack-sm" style="align-items:flex-start;"&gt;
+      &lt;address id="doc-cb-address" style="font-style:normal;"&gt;
+        Leila Ahmed&lt;br&gt;
+        24 Harbor Street&lt;br&gt;
+        Portland, ME 04101
+      &lt;/address&gt;
+      &lt;button type="button" class="btn btn-outline btn-sm" data-copy-target="#doc-cb-address"&gt;&lt;span class="icon icon-copy copy-icon" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="icon icon-check copy-check" aria-hidden="true"&gt;&lt;/span&gt;Copy address&lt;/button&gt;
+    &lt;/dd&gt;
+  &lt;/div&gt;
+&lt;/dl&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <p class="doc-section-desc">The address copies as three lines, the way it reads, without the indentation of the markup around it. Text inside a <code>&lt;pre&gt;</code> is the exception: it copies exactly as written, spaces and all.</p>
+  </div>
+
+  <div id="cb-field" class="doc-subsection">
+    <h2 class="doc-subsection-title">Copy from a field</h2>
+    <p class="doc-section-desc">When the value is long, such as a link to share, show it in a read-only field so people can still see and select all of it, and put the button at the end of an <a href="?page=input-group">input group</a>. Point <code>data-copy-target</code> at the field and the button copies its value.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Tracking link</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="form-group" style="width:100%;">
+          <label class="form-label" for="doc-cb-link">Tracking link for the customer</label>
+          <div class="input-group">
+            <input class="form-input" id="doc-cb-link" readonly value="https://track.example.com/1Z999AA10123456784">
+            <button type="button" class="btn btn-outline" data-copy-target="#doc-cb-link"><span class="icon icon-copy copy-icon" aria-hidden="true"></span><span class="icon icon-check copy-check" aria-hidden="true"></span>Copy link</button>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="form-group" style="width:100%;"&gt;
+  &lt;label class="form-label" for="doc-cb-link"&gt;Tracking link for the customer&lt;/label&gt;
+  &lt;div class="input-group"&gt;
+    &lt;input class="form-input" id="doc-cb-link" readonly value="https://track.example.com/1Z999AA10123456784"&gt;
+    &lt;button type="button" class="btn btn-outline" data-copy-target="#doc-cb-link"&gt;&lt;span class="icon icon-copy copy-icon" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="icon icon-check copy-check" aria-hidden="true"&gt;&lt;/span&gt;Copy link&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="cb-literal" class="doc-subsection">
+    <h2 class="doc-subsection-title">Copy something other than what is shown</h2>
+    <p class="doc-section-desc">Put the text in <code>data-copy</code> when what should be copied differs from what is displayed: a number shown in groups but copied without the spaces, or a full link behind a short label. Keep the two close in meaning, though. A button that copies something visibly different from what it sits beside is a small betrayal, and people paste it somewhere before noticing.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Without the spaces</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="cluster-sm" style="align-items:center;">
+          <span>Tracking <strong class="text-mono">1Z 999 AA1 01 2345 6784</strong></span>
+          <button type="button" class="btn btn-outline btn-sm" data-copy="1Z999AA10123456784"><span class="icon icon-copy copy-icon" aria-hidden="true"></span><span class="icon icon-check copy-check" aria-hidden="true"></span>Copy the number</button>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="cluster-sm" style="align-items:center;"&gt;
+  &lt;span&gt;Tracking &lt;strong class="text-mono"&gt;1Z 999 AA1 01 2345 6784&lt;/strong&gt;&lt;/span&gt;
+  &lt;button type="button" class="btn btn-outline btn-sm" data-copy="1Z999AA10123456784"&gt;&lt;span class="icon icon-copy copy-icon" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="icon icon-check copy-check" aria-hidden="true"&gt;&lt;/span&gt;Copy the number&lt;/button&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <div class="doc-callout doc-callout-info">
+      <div>Never remove the ability to select the text by hand. A copy button is a shortcut on top of ordinary selection, not a replacement for it, and it depends on a clipboard API that a locked-down browser may refuse.</div>
+    </div>
+  </div>
+
+  <div id="cb-toast" class="doc-subsection">
+    <h2 class="doc-subsection-title">When the control goes away: a toast</h2>
+    <p class="doc-section-desc">A copy item in a menu closes the moment it is chosen, so the green check is never seen, and a sighted person cannot tell whether anything was copied or whether the browser refused. Add <code>data-copy-toast</code> and the result shows as a <a href="?page=toasts">toast</a> instead: a success toast reading "Copied to clipboard", or a danger toast when the copy fails. Give the attribute a value to say what was copied, such as <code>data-copy-toast="Order number copied"</code>. The toast announces itself, so it replaces the usual announcement rather than adding a second one.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Copy from a menu</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="menu" data-menu>
+          <button type="button" class="btn btn-outline menu-trigger">Order WZ-2026-0047
+            <svg class="chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+          </button>
+          <div class="menu-list hidden">
+            <button type="button" class="menu-item" data-copy="WZ-2026-0047" data-copy-toast="Order number copied">Copy order number</button>
+            <button type="button" class="menu-item" data-copy="https://track.example.com/1Z999AA10123456784" data-copy-toast="Tracking link copied">Copy tracking link</button>
+            <button type="button" class="menu-item" data-copy-target="#doc-cb-address" data-copy-toast="Address copied">Copy shipping address</button>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="menu" data-menu&gt;
+  &lt;button type="button" class="btn btn-outline menu-trigger"&gt;Order WZ-2026-0047
+    &lt;svg class="chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /&gt;&lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;div class="menu-list hidden"&gt;
+    &lt;button type="button" class="menu-item" data-copy="WZ-2026-0047" data-copy-toast="Order number copied"&gt;Copy order number&lt;/button&gt;
+    &lt;button type="button" class="menu-item" data-copy="https://track.example.com/1Z999AA10123456784" data-copy-toast="Tracking link copied"&gt;Copy tracking link&lt;/button&gt;
+    &lt;button type="button" class="menu-item" data-copy-target="#doc-cb-address" data-copy-toast="Address copied"&gt;Copy shipping address&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-menu]');
+WebziconUI.menu.open(menu, focusLast);
+WebziconUI.menu.close(menu, refocus);
+
+el.addEventListener('webzicon:menu-context', (event) =&gt; {
+    event.detail.target;
+});
+
+el.addEventListener('webzicon:menu-change', (event) =&gt; {
+    event.detail.item;
+    event.detail.checked;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="cb-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The green confirmation, whether the label turns green or the icon becomes a check, is invisible to anyone not watching that spot, so the result is announced in a live region as well. That announcement is the whole accessibility story of this component, and it is why the library version is worth using over a two-line click handler.</p>
+    <p class="doc-section-desc">An icon-only copy button needs a label saying what it copies, not just "Copy". A page with four of them all called "Copy" gives somebody listening no way to tell which is which, and voice control cannot activate them by name at all. "Copy the order number" solves both, and a tooltip with the same words shows it to sighted people.</p>
+    <p class="doc-section-desc">The button does not move focus, which is right: the person is copying something in order to go and paste it, and taking focus away would interrupt exactly that.</p>
+  </div>
+</section>
+
+<section id="copy-button-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">The browser provides these keys, because the component is built on a native element. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Copy Button keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">Copies the value and announces the result, or shows it as a toast with <code>data-copy-toast</code>. Focus stays on the button. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="copy-button-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Copy Button classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.copy-check</code></td><td>Part, inside <code>[data-copy], [data-copy-target]</code></td><td class="desc">The check a copy button shows in place of its .copy-icon, in green, for two seconds after a copy or until focus leaves it.</td></tr>
+        <tr><td><code>.copy-icon</code></td><td>Part, inside <code>[data-copy], [data-copy-target]</code></td><td class="desc">The icon a copy button shows at rest, before any label; it gives way to the .copy-check once the copy succeeds.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="copy-button-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;button class=&quot;btn-icon btn-sm&quot; data-copy-target data-tooltip-title></code>
+          <span class="anatomy-role">Square icon-only button — it needs its own accessible name.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;span class=&quot;icon copy-icon&quot;></code>
+            <span class="anatomy-role">An icon from webzicon-icons.css; one icon-&lt;name> class beside it picks which.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;span class=&quot;icon copy-check&quot;></code>
+            <span class="anatomy-role">An icon from webzicon-icons.css; one icon-&lt;name> class beside it picks which.</span>
+          </div>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="copy-button-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="copy-button-js-data-copy" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>data-copy</code></h2>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-copy</code></td><td>Option</td><td class="desc">The text to copy, for when it differs from what is shown, such as a number without its spaces.</td></tr>
+        <tr><td><code>data-copy-skip</code></td><td>Option</td><td class="desc"><span class="doc-api-todo">Not yet described.</span></td></tr>
+        <tr><td><code>data-copy-target</code></td><td>Option</td><td class="desc">Selector for the element the button copies: a field's value, a &lt;pre> exactly as written, or anything else as its text reads on screen.</td></tr>
+        <tr><td><code>data-copy-toast</code></td><td>Option</td><td class="desc">Reports the copy as a toast instead of in the live region, for a control that closes when used, such as a menu item; a value replaces the success message.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/copy-button.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Copy%20Button&amp;body=Page%3A%20Copy%20Button%20(%3Fpage%3Dcopy-button)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fcopy-button.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=buttons">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Buttons</span>
+      <span class="doc-pager-group">Actions</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=drag-and-drop">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Drag and Drop</span>
+      <span class="doc-pager-group">Actions</span>
+    </a>
+</nav>
+</div>

@@ -1,0 +1,213 @@
+<section id="bulk-action-bar" class="doc-section">
+  <h2 class="doc-section-title">Bulk Action Bar</h2>
+  <p class="doc-section-desc">A strip of actions for the rows someone has selected in a table: ship these, assign these, cancel these. It keeps a count of the selection and offers the actions exactly when they can apply. It works with any <a href="tables.html">table</a> that has row selection.</p>
+
+  <div id="bulk-action-bar-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a bulk action bar when people routinely act on many records at once: marking a batch of orders shipped, moving files to a folder, disabling a set of accounts. It saves them repeating one action row by row, and it keeps those actions out of the way the rest of the time.</p>
+    <p class="doc-section-desc">For actions on a single record, put a button or an <a href="menu.html">action menu</a> on the row itself. For actions that apply to the whole list regardless of selection, such as Export or New, use the <a href="page-header.html">page header</a> or a <a href="toolbar.html">toolbar</a>, which stay visible.</p>
+  </div>
+
+  <div id="bab-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Basic</h2>
+    <p class="doc-section-desc">Place the bar just above the table and point <code>data-bulk-for</code> at the table. Start it with <code>.hidden</code>: it appears when the first row is ticked and goes again when nothing is selected. Inside, <code>.bulk-count</code> holds the count, <code>.bulk-actions</code> holds the actions, and a button with <code>data-bulk-clear</code> clears the selection and returns focus to the select-all checkbox. Rows ticked in the markup count from the start, so this example opens with two orders selected.</p>
+    <p class="doc-section-desc">On a phone the table becomes cards (<code>.table-stacked</code>), each with its checkbox at the start, and the select-all checkbox stays above them with its <code>.table-select-label</code> words. A narrow bar keeps the count and Clear on its first line and moves the actions to a line below.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Two orders selected</span></div>
+      <div class="doc-example-preview">
+        <div class="stack" style="width:100%;">
+          <div class="bulk-bar hidden" data-bulk-for="#doc-bab-table" data-bulk-label="{n} orders selected" data-bulk-label-one="{n} order selected">
+            <span class="bulk-count">0 orders selected</span>
+            <div class="bulk-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-doc-bulk="ship">Mark shipped</button>
+              <div class="menu" data-menu>
+                <button type="button" class="btn btn-outline btn-sm menu-trigger">Assign
+                  <svg class="chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+                </button>
+                <div class="menu-list hidden">
+                  <button class="menu-item" data-doc-bulk="assign">Alex Morgan</button>
+                  <button class="menu-item" data-doc-bulk="assign">Dana Mitchell</button>
+                  <button class="menu-item" data-doc-bulk="assign">Kim Lee</button>
+                </div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" data-doc-bulk="cancel">Cancel orders</button>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" data-bulk-clear>Clear selection</button>
+          </div>
+          <div class="table-container">
+            <table class="table table-stacked" id="doc-bab-table" data-selectable>
+              <thead><tr>
+                <th class="table-select-cell"><label><input type="checkbox" class="form-checkbox table-select-all" aria-label="Select all orders"><span class="table-select-label">Select all</span></label></th>
+                <th scope="col">Order</th><th scope="col">Customer</th><th scope="col" class="table-num">Total</th><th scope="col">Status</th>
+              </tr></thead>
+              <tbody>
+                <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select order WZ-2026-0047" checked></td><td data-label="Order" class="text-nowrap">WZ-2026-0047</td><td data-label="Customer">Leila Ahmed</td><td data-label="Total" class="table-num">$1,240.00</td><td data-label="Status"><span class="badge badge-blue badge-dot">Paid</span></td></tr>
+                <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select order WZ-2026-0046"></td><td data-label="Order" class="text-nowrap">WZ-2026-0046</td><td data-label="Customer">Daniel Bishop</td><td data-label="Total" class="table-num">$86.50</td><td data-label="Status"><span class="badge badge-green badge-dot">Shipped</span></td></tr>
+                <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select order WZ-2026-0045" checked></td><td data-label="Order" class="text-nowrap">WZ-2026-0045</td><td data-label="Customer">Sana Chowdhury</td><td data-label="Total" class="table-num">$412.99</td><td data-label="Status"><span class="badge badge-amber badge-dot">On hold</span></td></tr>
+                <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select order WZ-2026-0044"></td><td data-label="Order" class="text-nowrap">WZ-2026-0044</td><td data-label="Customer">Rosa Delgado</td><td data-label="Total" class="table-num">$2,075.00</td><td data-label="Status"><span class="badge badge-green badge-dot">Shipped</span></td></tr>
+                <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select order WZ-2026-0043"></td><td data-label="Order" class="text-nowrap">WZ-2026-0043</td><td data-label="Customer">Kate Evans</td><td data-label="Total" class="table-num">$59.00</td><td data-label="Status"><span class="badge badge-red badge-dot">Refunded</span></td></tr>
+                <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select order WZ-2026-0042"></td><td data-label="Order" class="text-nowrap">WZ-2026-0042</td><td data-label="Customer">Lena Fischer</td><td data-label="Total" class="table-num">$318.40</td><td data-label="Status"><span class="badge badge-green badge-dot">Shipped</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="bab-hint" class="doc-subsection">
+    <h2 class="doc-subsection-title">Keeping the table still</h2>
+    <p class="doc-section-desc">A bar that appears on the first tick pushes the table down by its own height, and the row someone just ticked slides out from under the pointer. Give the bar <code>data-bulk-hint</code> instead of <code>.hidden</code> and it keeps its space: while nothing is selected it shows that hint over a quiet fill, and the count and actions fade in over it on the first tick. Nothing below it moves. Word the hint as what to do, naming the actions, so the empty bar teaches what the selection is for.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">A hint while nothing is selected</span></div>
+      <div class="doc-example-preview">
+        <div class="stack" style="width:100%;">
+          <div class="bulk-bar" data-bulk-for="#doc-bab-hint-table" data-bulk-label="{n} orders selected" data-bulk-label-one="{n} order selected" data-bulk-hint="Select orders to mark them shipped, assign them or cancel them.">
+            <span class="bulk-count">0 orders selected</span>
+            <div class="bulk-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-doc-bulk="ship">Mark shipped</button>
+              <div class="menu" data-menu>
+                <button type="button" class="btn btn-outline btn-sm menu-trigger">Assign
+                  <svg class="chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+                </button>
+                <div class="menu-list hidden">
+                  <button class="menu-item" data-doc-bulk="assign">Alex Morgan</button>
+                  <button class="menu-item" data-doc-bulk="assign">Dana Mitchell</button>
+                  <button class="menu-item" data-doc-bulk="assign">Kim Lee</button>
+                </div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" data-doc-bulk="cancel">Cancel orders</button>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" data-bulk-clear>Clear selection</button>
+          </div>
+          <div class="table-container">
+            <table class="table table-stacked" id="doc-bab-hint-table" data-selectable>
+              <thead><tr>
+                <th class="table-select-cell"><label><input type="checkbox" class="form-checkbox table-select-all" aria-label="Select all orders"><span class="table-select-label">Select all</span></label></th>
+                <th scope="col">Order</th><th scope="col">Customer</th><th scope="col" class="table-num">Total</th><th scope="col">Status</th>
+              </tr></thead>
+              <tbody>
+                <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select order WZ-2026-0047"></td><td data-label="Order" class="text-nowrap">WZ-2026-0047</td><td data-label="Customer">Leila Ahmed</td><td data-label="Total" class="table-num">$1,240.00</td><td data-label="Status"><span class="badge badge-blue badge-dot">Paid</span></td></tr>
+                <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select order WZ-2026-0046"></td><td data-label="Order" class="text-nowrap">WZ-2026-0046</td><td data-label="Customer">Daniel Bishop</td><td data-label="Total" class="table-num">$86.50</td><td data-label="Status"><span class="badge badge-green badge-dot">Shipped</span></td></tr>
+                <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select order WZ-2026-0045"></td><td data-label="Order" class="text-nowrap">WZ-2026-0045</td><td data-label="Customer">Sana Chowdhury</td><td data-label="Total" class="table-num">$412.99</td><td data-label="Status"><span class="badge badge-amber badge-dot">On hold</span></td></tr>
+                <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select order WZ-2026-0044"></td><td data-label="Order" class="text-nowrap">WZ-2026-0044</td><td data-label="Customer">Rosa Delgado</td><td data-label="Total" class="table-num">$2,075.00</td><td data-label="Status"><span class="badge badge-green badge-dot">Shipped</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="bab-sticky" class="doc-subsection">
+    <h2 class="doc-subsection-title">On a long list</h2>
+    <p class="doc-section-desc">On a list longer than the screen, add <code>.bulk-bar-sticky</code> so the bar stays at the top of the scrolling area while people tick rows further down, instead of scrolling away from them. It sticks within the bar's parent, so keep the bar and the table together in one wrapper, and it stops at the top of whatever scrolls: the page here, so tick an order and scroll down past this example to see it follow. Set <code>--bulk-bar-top</code> to the height of a sticky page header so the bar sits below it. A sticky bar pairs well with a hint, since it is always on screen.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">A sticky bar over a long list</span></div>
+      <div class="doc-example-preview">
+        <div class="stack" style="width:100%;">
+          <div class="bulk-bar bulk-bar-sticky" data-bulk-for="#doc-bab-sticky-table" data-bulk-label="{n} orders selected" data-bulk-label-one="{n} order selected" data-bulk-hint="Select orders to mark them shipped, assign them or cancel them.">
+            <span class="bulk-count">0 orders selected</span>
+            <div class="bulk-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-doc-bulk="ship">Mark shipped</button>
+              <div class="menu" data-menu>
+                <button type="button" class="btn btn-outline btn-sm menu-trigger">Assign
+                  <svg class="chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+                </button>
+                <div class="menu-list hidden">
+                  <button class="menu-item" data-doc-bulk="assign">Alex Morgan</button>
+                  <button class="menu-item" data-doc-bulk="assign">Dana Mitchell</button>
+                  <button class="menu-item" data-doc-bulk="assign">Kim Lee</button>
+                </div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" data-doc-bulk="cancel">Cancel orders</button>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" data-bulk-clear>Clear selection</button>
+          </div>
+          <div class="table-container">
+            <table class="table table-stacked" id="doc-bab-sticky-table" data-selectable>
+              <thead><tr>
+                <th class="table-select-cell"><label><input type="checkbox" class="form-checkbox table-select-all" aria-label="Select all orders"><span class="table-select-label">Select all</span></label></th>
+                <th scope="col">Order</th><th scope="col">Customer</th><th scope="col" class="table-num">Total</th><th scope="col">Status</th>
+              </tr></thead>
+              <tbody>
+                <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select order WZ-2026-0047"></td><td data-label="Order" class="text-nowrap">WZ-2026-0047</td><td data-label="Customer">Leila Ahmed</td><td data-label="Total" class="table-num">$1,240.00</td><td data-label="Status"><span class="badge badge-blue badge-dot">Paid</span></td></tr>
+                <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select order WZ-2026-0046"></td><td data-label="Order" class="text-nowrap">WZ-2026-0046</td><td data-label="Customer">Daniel Bishop</td><td data-label="Total" class="table-num">$86.50</td><td data-label="Status"><span class="badge badge-green badge-dot">Shipped</span></td></tr>
+                <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select order WZ-2026-0045"></td><td data-label="Order" class="text-nowrap">WZ-2026-0045</td><td data-label="Customer">Sana Chowdhury</td><td data-label="Total" class="table-num">$412.99</td><td data-label="Status"><span class="badge badge-amber badge-dot">On hold</span></td></tr>
+                <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select order WZ-2026-0044"></td><td data-label="Order" class="text-nowrap">WZ-2026-0044</td><td data-label="Customer">Rosa Delgado</td><td data-label="Total" class="table-num">$2,075.00</td><td data-label="Status"><span class="badge badge-green badge-dot">Shipped</span></td></tr>
+                <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select order WZ-2026-0043"></td><td data-label="Order" class="text-nowrap">WZ-2026-0043</td><td data-label="Customer">Kate Evans</td><td data-label="Total" class="table-num">$59.00</td><td data-label="Status"><span class="badge badge-red badge-dot">Refunded</span></td></tr>
+                <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select order WZ-2026-0042"></td><td data-label="Order" class="text-nowrap">WZ-2026-0042</td><td data-label="Customer">Lena Fischer</td><td data-label="Total" class="table-num">$318.40</td><td data-label="Status"><span class="badge badge-green badge-dot">Shipped</span></td></tr>
+                <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select order WZ-2026-0041"></td><td data-label="Order" class="text-nowrap">WZ-2026-0041</td><td data-label="Customer">Daniel Bishop</td><td data-label="Total" class="table-num">$1,284.00</td><td data-label="Status"><span class="badge badge-gray badge-dot">Invoiced</span></td></tr>
+                <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select order WZ-2026-0040"></td><td data-label="Order" class="text-nowrap">WZ-2026-0040</td><td data-label="Customer">Luis Garcia</td><td data-label="Total" class="table-num">$745.25</td><td data-label="Status"><span class="badge badge-green badge-dot">Shipped</span></td></tr>
+                <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select order WZ-2026-0039"></td><td data-label="Order" class="text-nowrap">WZ-2026-0039</td><td data-label="Customer">Amara Hughes</td><td data-label="Total" class="table-num">$132.00</td><td data-label="Status"><span class="badge badge-green badge-dot">Shipped</span></td></tr>
+                <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select order WZ-2026-0038"></td><td data-label="Order" class="text-nowrap">WZ-2026-0038</td><td data-label="Customer">Ken Ito</td><td data-label="Total" class="table-num">$968.75</td><td data-label="Status"><span class="badge badge-green badge-dot">Shipped</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="bab-label" class="doc-subsection">
+    <h2 class="doc-subsection-title">Wording the count</h2>
+    <p class="doc-section-desc">The count reads "3 selected" by default. Set <code>data-bulk-label</code> to say what is selected, with <code>{n}</code> where the number goes, and <code>data-bulk-label-one</code> for exactly one, so the count never reads "1 orders". The examples above use <code>"{n} orders selected"</code> and <code>"{n} order selected"</code>: untick one of the two orders in the first example to see the wording change. Name the thing when the page lists more than one kind of record, so the count is never ambiguous.</p>
+    <p class="doc-section-desc">Keep the actions few, two to four, with the most common one first and styled as the primary button. Put anything destructive last, and confirm it with a <a href="confirm.html">confirm dialog</a> that names the count: "Cancel 2 orders?" is a question people can actually answer. Try Cancel orders in any example above.</p>
+  </div>
+
+  <div id="bab-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The bar changes as checkboxes are ticked, which a screen reader user cannot see, so the library announces the count in a polite live region each time it changes ("2 orders selected", then "Selection cleared"). The bar comes before the table in the reading order, so its actions are found by moving back from the table rather than by hunting through the page.</p>
+    <p class="doc-section-desc">Clear selection moves focus back to the select-all checkbox, and so does any action that empties the selection while it has focus. Without that, focus would sit on a button that is about to disappear, and the next <kbd>Tab</kbd> would start from the top of the page. While a hint shows, the hidden actions are out of the tab order and the reading order, and the hint is read in their place.</p>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* each bar acts on the orders ticked in its own table */
+    document.querySelectorAll('#bulk-action-bar .bulk-bar').forEach(function (bar) {
+      var table = document.querySelector(bar.getAttribute('data-bulk-for'));
+      function picked() {
+        return Array.prototype.map.call(table.querySelectorAll('.table-select-row:checked'), function (c) {
+          return c.closest('tr');
+        });
+      }
+      function setStatus(rows, tone, text) {
+        rows.forEach(function (tr) {
+          var badge = tr.querySelector('.badge');
+          badge.className = 'badge badge-' + tone + ' badge-dot';
+          badge.textContent = text;
+        });
+      }
+      function orders(n) { return n + (n === 1 ? ' order' : ' orders'); }
+      bar.addEventListener('click', function (event) {
+        var action = event.target.closest('[data-doc-bulk]');
+        if (!action) return;
+        var rows = picked();
+        var kind = action.getAttribute('data-doc-bulk');
+        if (kind === 'ship') {
+          setStatus(rows, 'green', 'Shipped');
+          WebziconUI.toast.show(orders(rows.length) + ' marked shipped', { variant: 'success' });
+        } else if (kind === 'assign') {
+          WebziconUI.toast.show(orders(rows.length) + ' assigned to ' + action.textContent.trim());
+        } else if (kind === 'cancel') {
+          WebziconUI.confirm({
+            title: 'Cancel ' + orders(rows.length) + '?',
+            message: 'The customers are told, and any payment is refunded. This can’t be undone.',
+            confirmLabel: 'Cancel ' + orders(rows.length),
+            cancelLabel: 'Keep them',
+            variant: 'danger',
+          }).then(function (yes) {
+            if (!yes) return;
+            setStatus(rows, 'gray', 'Canceled');
+            bar.querySelector('[data-bulk-clear]').click();
+            WebziconUI.toast.show(orders(rows.length) + ' canceled');
+          });
+        }
+      });
+    });
+  });
+</script>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Standalone In-Page Nav fixture</title>
+  <!-- deliberately NO webzicon-ui.css / webzicon-ui.js: only the dist build -->
+  <link rel="stylesheet" href="../../dist/webzicon-toc.css">
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; }
+    .layout { display: flex; gap: 2rem; max-width: 60rem; margin: 0 auto; padding: 2rem; }
+    article { flex: 1; }
+    article section { min-height: 60vh; }
+    nav[data-toc] { width: 14rem; position: sticky; top: 1rem; align-self: flex-start; }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <article id="article">
+      <section><h2>Overview</h2><p>Window-scrolled page: no scroll container, just the document.</p></section>
+      <section><h2>Setup</h2><p>Link the two dist files; nothing else.</p></section>
+      <section><h3>Requirements</h3><p>Any static host.</p></section>
+      <section><h2>Usage</h2><p>Add data-toc to a nav.</p></section>
+      <section><h2>Theming</h2><p>Override the custom properties on .toc-nav.</p></section>
+    </article>
+    <nav data-toc data-toc-for="#article" data-toc-progress data-toc-offset="16" aria-label="On this page"></nav>
+  </div>
+  <script src="../../dist/webzicon-toc.js"></script>
+</body>
+</html>

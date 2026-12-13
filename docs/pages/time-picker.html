@@ -1,0 +1,594 @@
+<div class="doc-content" data-slug="time-picker" data-title="Time Picker">
+  <h1 class="sr-only" tabindex="-1">Time Picker — Webzicon UI documentation</h1>
+<section id="time-picker" class="doc-section">
+  <h2 class="doc-section-title">Time Picker</h2>
+  <p class="doc-requires"><span class="badge badge-blue">Requires webzicon-ui.js</span><span>Needs <code>webzicon-ui.js</code> for <code>data-time-picker</code>.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In the <a href="?page=packages#pkg-forms">Advanced form controls</a> (<code>webzicon-forms</code>) package. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A filterable list of times, built on the same combobox as the <a href="?page=autocomplete">autocomplete</a>, so it shares its keyboard, its sizes and its disabled, read-only and error states. It suits times someone picks from what is on offer, at whatever interval your system actually works to. Typing always works and any typed time is accepted, so the list is a shortcut rather than a gate; a time typed as "930" or "2:30p" is tidied into the list's form when the field is left.</p>
+
+  <div id="time-picker-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use the time picker for a time chosen from what your system offers, such as a pickup slot or a delivery window. Pair it with the <a href="?page=date-picker">date picker</a> when the answer is a date and a time.</p>
+    <p class="doc-section-desc">When the time can be anything to the minute and there is no schedule to pick from, a plain <a href="?page=inputs">text input</a> with the format in help text is simpler. For choosing from a long list of things other than times, use the <a href="?page=autocomplete">autocomplete</a> it is built on.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="tp-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">Typing filters as you go, "2:" narrowing to the two o'clocks, and the arrow keys move through what is left, with <kbd>Enter</kbd> to accept. Set the day's range with <code>data-min</code> and <code>data-max</code> so the list holds only the times you can offer. <code>data-autocomplete-trigger</code> adds a button that opens the list without typing. Leave the field after typing "930" or "2:30p" and it is rewritten as "9:30 AM" or "2:30 PM", so what is submitted is always in one form.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: type 1030, then leave the field</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-tp-pickup">Pickup time at the Portland warehouse</label>
+              <div class="time-picker autocomplete" data-time-picker data-autocomplete-trigger data-min="8:00 AM" data-max="5:00 PM" data-step-minutes="30">
+                <input type="text" id="doc-tp-pickup" class="form-input" placeholder="9:30 AM" aria-describedby="doc-tp-pickup-help">
+              </div>
+              <p class="form-help" id="doc-tp-pickup-help">Between 8:00 AM and 5:00 PM.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-tp-pickup"&gt;Pickup time at the Portland warehouse&lt;/label&gt;
+    &lt;div class="time-picker autocomplete" data-time-picker data-autocomplete-trigger data-min="8:00 AM" data-max="5:00 PM" data-step-minutes="30"&gt;
+      &lt;input type="text" id="doc-tp-pickup" class="form-input" placeholder="9:30 AM" aria-describedby="doc-tp-pickup-help"&gt;
+    &lt;/div&gt;
+    &lt;p class="form-help" id="doc-tp-pickup-help"&gt;Between 8:00 AM and 5:00 PM.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-autocomplete]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.autocomplete.init(el, opts);
+el.wzCombo.getValue();
+el.wzCombo.getOption();
+el.wzCombo.setValue(value);
+el.wzCombo.setOptions(next);
+el.wzCombo.open();
+el.wzCombo.close();
+el.wzCombo.refresh();
+
+el.addEventListener('webzicon:autocomplete-create', (event) =&gt; {
+    event.detail.value;
+    event.detail.option;
+});
+
+el.addEventListener('webzicon:autocomplete-change', (event) =&gt; {
+    event.detail.value;
+    event.detail.option;
+});
+
+const el = document.querySelector('[data-time-picker]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.timePicker.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="tp-taken" class="doc-subsection">
+      <h2 class="doc-subsection-title">Slots that are taken</h2>
+      <p class="doc-section-desc"><code>data-time-disabled</code> lists times that are already booked. They stay in the list, dimmed and marked "Unavailable", so the shape of the day is clear, but the arrow keys pass over them and they cannot be chosen. A typed time is still accepted, so check it when the form is sent, as you would any other limit.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: open the list</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-tp-window">Delivery window starts</label>
+              <div class="time-picker autocomplete" data-time-picker data-autocomplete-trigger data-min="9:00 AM" data-max="3:00 PM" data-step-minutes="60" data-time-disabled="10:00 AM,1:00 PM">
+                <input type="text" id="doc-tp-window" class="form-input" placeholder="9:00 AM" aria-describedby="doc-tp-window-help">
+              </div>
+              <p class="form-help" id="doc-tp-window-help">Two-hour windows; 10:00 AM and 1:00 PM are full.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-tp-window"&gt;Delivery window starts&lt;/label&gt;
+    &lt;div class="time-picker autocomplete" data-time-picker data-autocomplete-trigger data-min="9:00 AM" data-max="3:00 PM" data-step-minutes="60" data-time-disabled="10:00 AM,1:00 PM"&gt;
+      &lt;input type="text" id="doc-tp-window" class="form-input" placeholder="9:00 AM" aria-describedby="doc-tp-window-help"&gt;
+    &lt;/div&gt;
+    &lt;p class="form-help" id="doc-tp-window-help"&gt;Two-hour windows; 10:00 AM and 1:00 PM are full.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-autocomplete]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.autocomplete.init(el, opts);
+el.wzCombo.getValue();
+el.wzCombo.getOption();
+el.wzCombo.setValue(value);
+el.wzCombo.setOptions(next);
+el.wzCombo.open();
+el.wzCombo.close();
+el.wzCombo.refresh();
+
+el.addEventListener('webzicon:autocomplete-create', (event) =&gt; {
+    event.detail.value;
+    event.detail.option;
+});
+
+el.addEventListener('webzicon:autocomplete-change', (event) =&gt; {
+    event.detail.value;
+    event.detail.option;
+});
+
+const el = document.querySelector('[data-time-picker]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.timePicker.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="tp-interval" class="doc-subsection">
+      <h2 class="doc-subsection-title">Interval and clock</h2>
+      <p class="doc-section-desc"><code>data-step-minutes</code> sets the spacing, and it should match the real granularity of a booking: fifteen minutes for short slots, thirty for standard ones, sixty where the slot is an hour. A five-minute interval across a working day is over a hundred options, which nobody scans. <code>data-time-format="24"</code> lists and writes times on the 24-hour clock, for an audience that reads 14:30 more easily than 2:30 PM.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: every 15 minutes, and the 24-hour clock</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields stack">
+            <div class="form-group">
+              <label class="form-label" for="doc-tp-15">Packing station slot</label>
+              <div class="time-picker autocomplete" data-time-picker data-min="9:00 AM" data-max="12:00 PM" data-step-minutes="15">
+                <input type="text" id="doc-tp-15" class="form-input" placeholder="9:00 AM">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-tp-24">Cutoff for same-day shipping</label>
+              <div class="time-picker autocomplete" data-time-picker data-time-format="24" data-min="12:00" data-max="18:00" data-step-minutes="30">
+                <input type="text" id="doc-tp-24" class="form-input" placeholder="14:00">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields stack"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-tp-15"&gt;Packing station slot&lt;/label&gt;
+    &lt;div class="time-picker autocomplete" data-time-picker data-min="9:00 AM" data-max="12:00 PM" data-step-minutes="15"&gt;
+      &lt;input type="text" id="doc-tp-15" class="form-input" placeholder="9:00 AM"&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-tp-24"&gt;Cutoff for same-day shipping&lt;/label&gt;
+    &lt;div class="time-picker autocomplete" data-time-picker data-time-format="24" data-min="12:00" data-max="18:00" data-step-minutes="30"&gt;
+      &lt;input type="text" id="doc-tp-24" class="form-input" placeholder="14:00"&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-autocomplete]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.autocomplete.init(el, opts);
+el.wzCombo.getValue();
+el.wzCombo.getOption();
+el.wzCombo.setValue(value);
+el.wzCombo.setOptions(next);
+el.wzCombo.open();
+el.wzCombo.close();
+el.wzCombo.refresh();
+
+el.addEventListener('webzicon:autocomplete-create', (event) =&gt; {
+    event.detail.value;
+    event.detail.option;
+});
+
+el.addEventListener('webzicon:autocomplete-change', (event) =&gt; {
+    event.detail.value;
+    event.detail.option;
+});
+
+const el = document.querySelector('[data-time-picker]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.timePicker.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="tp-scheduling" class="doc-subsection">
+      <h2 class="doc-subsection-title">With a date</h2>
+      <p class="doc-section-desc">A time on its own is rarely the whole answer. Put the date first and the time second, in that reading order, and group them in a fieldset so the pair is announced as one question. Keep them as two controls rather than one combined field: a date and a time are edited separately, and combining them means a typo in one costs you both.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: book a call back</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <fieldset class="form-fieldset" aria-describedby="doc-tp-call-help">
+            <legend class="form-legend">When should Jordan Reyes call you back?</legend>
+            <p class="form-help" id="doc-tp-call-help">Weekdays between 8:00 AM and 5:00 PM.</p>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="doc-tp-date">Date</label>
+                <div class="date-picker" data-date-picker data-date-disabled="weekends">
+                  <input type="text" id="doc-tp-date" class="form-input" placeholder="mm/dd/yyyy">
+                  <button type="button" class="btn-icon btn-sm date-picker-toggle" aria-label="Choose the call date"></button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="doc-tp-time">Time</label>
+                <div class="time-picker autocomplete" data-time-picker data-autocomplete-trigger data-min="8:00 AM" data-max="5:00 PM" data-step-minutes="30">
+                  <input type="text" id="doc-tp-time" class="form-input" placeholder="9:30 AM">
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;fieldset class="form-fieldset" aria-describedby="doc-tp-call-help"&gt;
+  &lt;legend class="form-legend"&gt;When should Jordan Reyes call you back?&lt;/legend&gt;
+  &lt;p class="form-help" id="doc-tp-call-help"&gt;Weekdays between 8:00 AM and 5:00 PM.&lt;/p&gt;
+  &lt;div class="form-grid"&gt;
+    &lt;div class="form-group"&gt;
+      &lt;label class="form-label" for="doc-tp-date"&gt;Date&lt;/label&gt;
+      &lt;div class="date-picker" data-date-picker data-date-disabled="weekends"&gt;
+        &lt;input type="text" id="doc-tp-date" class="form-input" placeholder="mm/dd/yyyy"&gt;
+        &lt;button type="button" class="btn-icon btn-sm date-picker-toggle" aria-label="Choose the call date"&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="form-group"&gt;
+      &lt;label class="form-label" for="doc-tp-time"&gt;Time&lt;/label&gt;
+      &lt;div class="time-picker autocomplete" data-time-picker data-autocomplete-trigger data-min="8:00 AM" data-max="5:00 PM" data-step-minutes="30"&gt;
+        &lt;input type="text" id="doc-tp-time" class="form-input" placeholder="9:30 AM"&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-autocomplete]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.autocomplete.init(el, opts);
+el.wzCombo.getValue();
+el.wzCombo.getOption();
+el.wzCombo.setValue(value);
+el.wzCombo.setOptions(next);
+el.wzCombo.open();
+el.wzCombo.close();
+el.wzCombo.refresh();
+
+el.addEventListener('webzicon:autocomplete-create', (event) =&gt; {
+    event.detail.value;
+    event.detail.option;
+});
+
+el.addEventListener('webzicon:autocomplete-change', (event) =&gt; {
+    event.detail.value;
+    event.detail.option;
+});
+
+const el = document.querySelector('[data-date-picker]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.datePicker.init(el);
+
+el.addEventListener('webzicon:date-change', (event) =&gt; {
+    event.detail.value;
+    event.detail.iso;
+});
+
+const el = document.querySelector('[data-time-picker]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.timePicker.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tp-states" class="doc-subsection">
+    <h2 class="doc-subsection-title">Sizes and states</h2>
+    <p class="doc-section-desc">Everything the autocomplete does here, the time picker does too: <code>.form-input-sm</code> and <code>.form-input-lg</code> on the field resize it and its button, <code>aria-invalid</code> draws the red border, and a disabled or read-only field opens no list.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it: each size, an error and a fixed time</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="form-grid">
+          <div class="stack">
+            <span class="doc-size doc-size-block"><span class="time-picker autocomplete" data-time-picker data-autocomplete-trigger data-min="9:00 AM" data-max="11:00 AM"><input type="text" class="form-input form-input-sm" value="9:30 AM" aria-label="Pickup time, small"></span><span class="doc-size-tag">form-input-sm</span></span>
+            <span class="doc-size doc-size-block"><span class="time-picker autocomplete" data-time-picker data-autocomplete-trigger data-min="9:00 AM" data-max="11:00 AM"><input type="text" class="form-input" value="9:30 AM" aria-label="Pickup time, default"></span><span class="doc-size-tag doc-size-default">default</span></span>
+            <span class="doc-size doc-size-block"><span class="time-picker autocomplete" data-time-picker data-autocomplete-trigger data-min="9:00 AM" data-max="11:00 AM"><input type="text" class="form-input form-input-lg" value="9:30 AM" aria-label="Pickup time, large"></span><span class="doc-size-tag">form-input-lg</span></span>
+          </div>
+          <div class="stack">
+            <div class="form-group">
+              <label class="form-label" for="doc-tp-err">Pickup time</label>
+              <div class="time-picker autocomplete" data-time-picker data-autocomplete-trigger data-min="8:00 AM" data-max="5:00 PM">
+                <input type="text" id="doc-tp-err" class="form-input" value="7:00 PM" aria-invalid="true" aria-describedby="doc-tp-err-msg">
+              </div>
+              <p class="form-error" id="doc-tp-err-msg">The warehouse closes at 5:00 PM. Choose an earlier time.</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-tp-ro">Delivered at</label>
+              <div class="time-picker autocomplete" data-time-picker data-autocomplete-trigger>
+                <input type="text" id="doc-tp-ro" class="form-input" value="2:15 PM" readonly>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="form-grid"&gt;
+  &lt;div class="stack"&gt;
+    &lt;span class="time-picker autocomplete" data-time-picker data-autocomplete-trigger data-min="9:00 AM" data-max="11:00 AM"&gt;&lt;input type="text" class="form-input form-input-sm" value="9:30 AM" aria-label="Pickup time, small"&gt;&lt;/span&gt;
+    &lt;span class="time-picker autocomplete" data-time-picker data-autocomplete-trigger data-min="9:00 AM" data-max="11:00 AM"&gt;&lt;input type="text" class="form-input" value="9:30 AM" aria-label="Pickup time, default"&gt;&lt;/span&gt;
+    &lt;span class="time-picker autocomplete" data-time-picker data-autocomplete-trigger data-min="9:00 AM" data-max="11:00 AM"&gt;&lt;input type="text" class="form-input form-input-lg" value="9:30 AM" aria-label="Pickup time, large"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="stack"&gt;
+    &lt;div class="form-group"&gt;
+      &lt;label class="form-label" for="doc-tp-err"&gt;Pickup time&lt;/label&gt;
+      &lt;div class="time-picker autocomplete" data-time-picker data-autocomplete-trigger data-min="8:00 AM" data-max="5:00 PM"&gt;
+        &lt;input type="text" id="doc-tp-err" class="form-input" value="7:00 PM" aria-invalid="true" aria-describedby="doc-tp-err-msg"&gt;
+      &lt;/div&gt;
+      &lt;p class="form-error" id="doc-tp-err-msg"&gt;The warehouse closes at 5:00 PM. Choose an earlier time.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="form-group"&gt;
+      &lt;label class="form-label" for="doc-tp-ro"&gt;Delivered at&lt;/label&gt;
+      &lt;div class="time-picker autocomplete" data-time-picker data-autocomplete-trigger&gt;
+        &lt;input type="text" id="doc-tp-ro" class="form-input" value="2:15 PM" readonly&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-autocomplete]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.autocomplete.init(el, opts);
+el.wzCombo.getValue();
+el.wzCombo.getOption();
+el.wzCombo.setValue(value);
+el.wzCombo.setOptions(next);
+el.wzCombo.open();
+el.wzCombo.close();
+el.wzCombo.refresh();
+
+el.addEventListener('webzicon:autocomplete-create', (event) =&gt; {
+    event.detail.value;
+    event.detail.option;
+});
+
+el.addEventListener('webzicon:autocomplete-change', (event) =&gt; {
+    event.detail.value;
+    event.detail.option;
+});
+
+const el = document.querySelector('[data-time-picker]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.timePicker.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="tp-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Because it is a combobox underneath, it follows the APG pattern: the field owns the list, the highlighted option is reported with <code>aria-activedescendant</code>, and focus never leaves the input, so typing continues to work while the list is open. <kbd>Escape</kbd> closes the list without discarding what was typed, and a taken slot is announced as unavailable.</p>
+    <p class="doc-section-desc">Say the range in help text. The list makes the available hours obvious to anyone who opens it, but somebody typing a time straight in has no way to know that four in the afternoon is offered and seven in the evening is not until they are told. Accepting a typed time that falls outside the range is the right behavior for the control, since refusing keystrokes is hostile, so check it when the form is sent and say what the limits are.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Attributes</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;label class="form-label" for="pickup"&gt;Pickup time&lt;/label&gt;
+&lt;div class="time-picker autocomplete" data-time-picker data-autocomplete-trigger
+     data-min="8:00 AM" data-max="5:00 PM" data-step-minutes="30"
+     data-time-disabled="10:00 AM,1:00 PM"&gt;
+    &lt;input type="text" id="pickup" class="form-input" placeholder="9:30 AM"&gt;
+&lt;/div&gt;
+
+&lt;!-- data-time-format="24" lists and writes 14:30; a typed "930" or
+     "2:30p" is tidied when the field is left --&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<section id="time-picker-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">The time picker is built on the autocomplete, so it shares its keys. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Time Picker keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></th><td class="desc">Opens the list when it is closed. In an open list it moves to the next time, wrapping at the end and passing over times marked unavailable.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></th><td class="desc">Moves to the previous time in an open list, wrapping at the start.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Home</kbd> <span class="doc-kb-or">or</span> <kbd>End</kbd></th><td class="desc">Moves to the first or last time while the list is open.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd></th><td class="desc">Chooses the highlighted time and closes the list.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Escape</kbd></th><td class="desc">Closes the list and keeps what was typed.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Tab</kbd></th><td class="desc">Closes the list and moves on. A typed time is rewritten in the list's format as the field loses focus.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="time-picker-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Time Picker classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.form-grid</code></td><td>Component</td><td class="desc"></td></tr>
+        <tr><td><code>.form-grid-3</code></td><td>Component</td><td class="desc"></td></tr>
+        <tr><td><code>.time-picker</code></td><td>Component</td><td class="desc">Wrapper around the field and its list of times.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="time-picker-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;form-group&quot;></code>
+          <span class="anatomy-role">One field and everything belonging to it: label, control, help, error.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;label class=&quot;form-label&quot;></code>
+            <span class="anatomy-role">The label; connect it to its control with <code>for</code>.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;time-picker autocomplete&quot; data-time-picker data-autocomplete-trigger data-min data-max data-step-minutes></code>
+            <span class="anatomy-role">Wrapper around the field and its list of times.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;input class=&quot;form-input&quot;></code>
+              <span class="anatomy-role">A text-like input.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;p class=&quot;form-help&quot;></code>
+            <span class="anatomy-role">Guidance shown under the control.</span>
+          </div>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="time-picker-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="time-picker-js-autocomplete" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.autocomplete</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-autocomplete]');
+
+// call it yourself — after adding markup, or to drive it
+WebziconUI.autocomplete.init(el, opts);
+
+// the element carries its own handle once initialized
+el.wzCombo.getValue();
+el.wzCombo.getOption();
+el.wzCombo.setValue(value);
+el.wzCombo.setOptions(next);
+el.wzCombo.open();
+el.wzCombo.close();
+el.wzCombo.refresh();
+
+el.addEventListener('webzicon:autocomplete-create', (event) => {
+    event.detail.value;
+    event.detail.option;
+});
+
+el.addEventListener('webzicon:autocomplete-change', (event) => {
+    event.detail.value;
+    event.detail.option;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-autocomplete</code></td><td>Option</td><td class="desc">Turns the input into a combobox and names the list it filters.</td></tr>
+        <tr><td><code>data-autocomplete-append</code></td><td>Option</td><td class="desc">Each accepted value is appended to the field rather than replacing it — for a list of addresses.</td></tr>
+        <tr><td><code>data-autocomplete-auto</code></td><td>Option</td><td class="desc">Opens the list as soon as the field is focused, before anything is typed.</td></tr>
+        <tr><td><code>data-autocomplete-autohighlight</code></td><td>Option</td><td class="desc">Highlights the first match while typing, so Enter accepts it.</td></tr>
+        <tr><td><code>data-autocomplete-clear</code></td><td>Option</td><td class="desc">Adds a clear button to the field.</td></tr>
+        <tr><td><code>data-autocomplete-create</code></td><td>Option</td><td class="desc">Allows a value that is not in the list, firing webzicon:autocomplete-create.</td></tr>
+        <tr><td><code>data-autocomplete-empty</code></td><td>Option</td><td class="desc">Text for the row shown when nothing matches (default No results).</td></tr>
+        <tr><td><code>data-autocomplete-filter</code></td><td>Option</td><td class="desc">contains (the default) or starts: how typed text matches the options.</td></tr>
+        <tr><td><code>data-autocomplete-max-results</code></td><td>Option</td><td class="desc">The most options rendered at once (default 50).</td></tr>
+        <tr><td><code>data-autocomplete-min-chars</code></td><td>Option</td><td class="desc">Characters typed before the list opens (default 0).</td></tr>
+        <tr><td><code>data-autocomplete-name</code></td><td>Option</td><td class="desc">Name of a hidden field the library keeps holding the chosen value, when there is no nested select.</td></tr>
+        <tr><td><code>data-autocomplete-separator</code></td><td>Option</td><td class="desc">In a textarea, what separates the values: newline (the default), comma, or any text.</td></tr>
+        <tr><td><code>data-autocomplete-strict</code></td><td>Option</td><td class="desc">Rejects anything not in the list, reverting to the last committed value.</td></tr>
+        <tr><td><code>data-autocomplete-trigger</code></td><td>Option</td><td class="desc">Adds a caret button that opens the full list without typing.</td></tr>
+        <tr><td><code>data-description</code></td><td>Option</td><td class="desc">On a nested option, a second line shown under its label.</td></tr>
+        <tr><td><code>data-icon</code></td><td>Option</td><td class="desc">On a nested option, an icon name from webzicon-icons.css that leads the row.</td></tr>
+        <tr><td><code>data-max</code></td><td>Option</td><td class="desc">Upper bound — the latest time for a time picker, the largest pane size for a splitter.</td></tr>
+        <tr><td><code>data-min</code></td><td>Option</td><td class="desc">Lower bound — the earliest time for a time picker, the smallest pane size for a splitter.</td></tr>
+        <tr><td><code>data-options</code></td><td>Option</td><td class="desc">Comma-separated options for a simple list.</td></tr>
+        <tr><td><code>data-step-minutes</code></td><td>Option</td><td class="desc">Interval between the times offered, in minutes.</td></tr>
+        <tr><td><code>data-time-disabled</code></td><td>Option</td><td class="desc">Times already taken, comma separated; they are dimmed, marked Unavailable and cannot be chosen.</td></tr>
+        <tr><td><code>data-time-format</code></td><td>Option</td><td class="desc">24 lists and writes times on the 24-hour clock; the default is 12-hour with AM and PM.</td></tr>
+        <tr><td><code>data-time-picker</code></td><td>Option</td><td class="desc">Attaches the time list to the field.</td></tr>
+        <tr><td><code>data-placement</code></td><td>State</td><td class="desc">Written by the library — style or assert against it.</td></tr>
+      </tbody>
+    </table>
+    <table class="doc-prop-table">
+      <thead><tr><th>Event</th><th>event.detail</th><th class="desc">When it fires</th></tr></thead>
+      <tbody>
+        <tr><td><code>webzicon:autocomplete-create</code></td><td><code>value</code>, <code>option</code></td><td class="desc">Someone accepted a value that was not in the list.</td></tr>
+        <tr><td><code>webzicon:autocomplete-change</code></td><td><code>value</code>, <code>option</code></td><td class="desc">A value was accepted from a combobox list, or the field was cleared.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div id="time-picker-js-timePicker" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.timePicker</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-time-picker]');
+
+// call it yourself — after adding markup, or to drive it
+WebziconUI.timePicker.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-max</code></td><td>Option</td><td class="desc">Upper bound — the latest time for a time picker, the largest pane size for a splitter.</td></tr>
+        <tr><td><code>data-min</code></td><td>Option</td><td class="desc">Lower bound — the earliest time for a time picker, the smallest pane size for a splitter.</td></tr>
+        <tr><td><code>data-step-minutes</code></td><td>Option</td><td class="desc">Interval between the times offered, in minutes.</td></tr>
+        <tr><td><code>data-time-disabled</code></td><td>Option</td><td class="desc">Times already taken, comma separated; they are dimmed, marked Unavailable and cannot be chosen.</td></tr>
+        <tr><td><code>data-time-format</code></td><td>Option</td><td class="desc">24 lists and writes times on the 24-hour clock; the default is 12-hour with AM and PM.</td></tr>
+        <tr><td><code>data-time-picker</code></td><td>Option</td><td class="desc">Attaches the time list to the field.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/time-picker.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Time%20Picker&amp;body=Page%3A%20Time%20Picker%20(%3Fpage%3Dtime-picker)%0ASource%3A%20docs%2Fsrc%2Fpages%2Ftime-picker.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=tag-input">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Tag Input</span>
+      <span class="doc-pager-group">Pickers &amp; Rich Inputs</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=back-to-top">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Back to Top</span>
+      <span class="doc-pager-group">Navigation</span>
+    </a>
+</nav>
+</div>

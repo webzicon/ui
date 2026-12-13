@@ -1,0 +1,328 @@
+<div class="doc-content" data-slug="index" data-title="Introduction">
+  <h1 class="sr-only" tabindex="-1">Introduction — Webzicon UI documentation</h1>
+<!-- ============================================================ -->
+<!--  INTRODUCTION                                                -->
+<!-- ============================================================ -->
+<section id="introduction" class="doc-section">
+  <h2 class="doc-section-title">Introduction</h2>
+
+  <div class="doc-intro-hero">
+    <div class="stack">
+      <p class="doc-intro-lead">Webzicon UI is a component library for web applications that needs nothing else: one stylesheet, an optional behavior script and a small theme script, under the MIT license.</p>
+      <p class="doc-section-desc">You write ordinary HTML with class names that read like what they are, such as <code>btn btn-primary</code>, and it works the same in Razor Pages, Blazor, React, HTMX or a page saved on disk. There is no framework to adopt and no build step. 48 of the 94 components work with the stylesheet alone, and the script adds keyboard handling and focus management to the rest.</p>
+      <p class="doc-section-desc">Every component draws its colors, spacing and type from one set of design tokens. That is why the theme, accent and text size switches in the header reach the whole page at once, including the example beside this text.</p>
+    </div>
+
+    <div class="doc-example">
+      <div class="doc-example-header" data-no-source><span class="doc-example-title">Try it: an order card from four components</span></div>
+      <div class="doc-example-preview">
+        <article class="card doc-intro-sample">
+          <div class="card-body stack">
+            <div class="doc-intro-sample-head">
+              <h3 class="card-title">Order WZ-2026-0041</h3>
+              <span class="badge badge-green">Shipped</span>
+            </div>
+            <nav class="tab-nav" aria-label="Order WZ-2026-0041">
+              <button type="button" class="tab-btn" aria-selected="true" data-tab-target="doc-intro-overview">Overview</button>
+              <button type="button" class="tab-btn" data-tab-target="doc-intro-items">Items</button>
+              <button type="button" class="tab-btn" data-tab-target="doc-intro-note">Note</button>
+            </nav>
+            <div id="doc-intro-overview" class="tab-panel">
+              <p>Thomas Brennan's order left the warehouse on December 3 by ground freight and arrives in three to five business days.</p>
+            </div>
+            <div id="doc-intro-items" class="tab-panel hidden">
+              <div class="table-container">
+                <table class="table table-compact">
+                  <thead><tr><th scope="col">Item</th><th scope="col" class="table-num">Qty</th><th scope="col" class="table-num">Total</th></tr></thead>
+                  <tbody>
+                    <tr><td>Walnut desk organizer</td><td class="table-num">1</td><td class="table-num">$1,118.00</td></tr>
+                    <tr><td>Cable tray</td><td class="table-num">2</td><td class="table-num">$166.00</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div id="doc-intro-note" class="tab-panel hidden">
+              <form class="stack-sm" id="doc-intro-form" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="doc-intro-text">Note to Thomas Brennan</label>
+                  <input type="text" id="doc-intro-text" class="form-input" autocomplete="off" aria-describedby="doc-intro-error">
+                  <p class="form-error" id="doc-intro-error"></p>
+                </div>
+                <div><button type="submit" class="btn btn-primary">Send note</button></div>
+              </form>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <div id="intro-start" class="doc-subsection">
+    <h2 class="doc-subsection-title">Where to start</h2>
+    <p class="doc-section-desc">Most people take one of these four paths, roughly in this order.</p>
+    <div class="auto-grid auto-grid-fit doc-intro-paths">
+      <article class="card card-interactive">
+        <div class="card-body stack-sm">
+          <h3 class="card-title"><a class="stretched-link" href="?page=install">Installation</a></h3>
+          <p>Download the files, put them in your project and check that they load. Five minutes, and nothing to compile.</p>
+        </div>
+      </article>
+      <article class="card card-interactive">
+        <div class="card-body stack-sm">
+          <h3 class="card-title"><a class="stretched-link" href="?page=starter">Starter Page</a></h3>
+          <p>A whole working page to save beside the files: a header with the theme switch, cards and a dialog.</p>
+        </div>
+      </article>
+      <article class="card card-interactive">
+        <div class="card-body stack-sm">
+          <h3 class="card-title"><a class="stretched-link" href="?page=templates">Page Templates</a></h3>
+          <p>15 complete screens, from a dashboard to a sign-in page, to open, read and copy.</p>
+        </div>
+      </article>
+      <article class="card card-interactive">
+        <div class="card-body stack-sm">
+          <h3 class="card-title"><a class="stretched-link" href="?page=themes">Themes</a></h3>
+          <p>Light, dark and high contrast, six accents and four styles, and how to make an accent from your own color.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div id="intro-box" class="doc-subsection">
+    <h2 class="doc-subsection-title">What's in the box</h2>
+    <p class="doc-section-desc">94 components in nine groups, each with its own page of working examples, the markup to copy, and the keyboard and screen reader behavior it follows. The sidebar lists the same pages, and its Without JS and Needs JS filters show which ones need the script.</p>
+    <div class="auto-grid auto-grid-fit doc-intro-groups">
+      <article class="card doc-intro-group">
+  <div class="card-body stack-sm">
+    <h3 class="card-title">Layout <span class="badge badge-gray">10</span></h3>
+    <ul class="doc-intro-pages">
+      <li><a href="?page=accordion">Accordion</a></li>
+      <li><a href="?page=app-shell">App Shell</a></li>
+      <li><a href="?page=board">Board</a></li>
+      <li><a href="?page=border-beam">Border Beam</a></li>
+      <li><a href="?page=cards">Cards</a></li>
+      <li><a href="?page=dividers">Dividers</a></li>
+      <li><a href="?page=footer">Footer</a></li>
+      <li><a href="?page=layout-utilities">Layout Utilities</a></li>
+      <li><a href="?page=page-header">Page Header</a></li>
+      <li><a href="?page=splitter">Splitter</a></li>
+    </ul>
+  </div>
+</article>
+<article class="card doc-intro-group">
+  <div class="card-body stack-sm">
+    <h3 class="card-title">Actions <span class="badge badge-gray">8</span></h3>
+    <ul class="doc-intro-pages">
+      <li><a href="?page=menu">Action Menu</a></li>
+      <li><a href="?page=bulk-action-bar">Bulk Action Bar</a></li>
+      <li><a href="?page=button-group">Button Group</a></li>
+      <li><a href="?page=buttons">Buttons</a></li>
+      <li><a href="?page=copy-button">Copy Button</a></li>
+      <li><a href="?page=drag-and-drop">Drag and Drop</a></li>
+      <li><a href="?page=dropdowns">Dropdowns</a></li>
+      <li><a href="?page=toolbar">Toolbar</a></li>
+    </ul>
+  </div>
+</article>
+<article class="card doc-intro-group">
+  <div class="card-body stack-sm">
+    <h3 class="card-title">Overlays <span class="badge badge-gray">5</span></h3>
+    <ul class="doc-intro-pages">
+      <li><a href="?page=confirm">Confirm Dialog</a></li>
+      <li><a href="?page=drawer">Drawer</a></li>
+      <li><a href="?page=modals">Modals</a></li>
+      <li><a href="?page=popover">Popover</a></li>
+      <li><a href="?page=tooltip">Tooltip</a></li>
+    </ul>
+  </div>
+</article>
+<article class="card doc-intro-group">
+  <div class="card-body stack-sm">
+    <h3 class="card-title">Data Display <span class="badge badge-gray">15</span></h3>
+    <ul class="doc-intro-pages">
+      <li><a href="?page=avatar">Avatar</a></li>
+      <li><a href="?page=badges">Badges</a></li>
+      <li><a href="?page=calendar">Calendar</a></li>
+      <li><a href="?page=charts">Charts</a></li>
+      <li><a href="?page=code-block">Code Block &amp; Kbd</a></li>
+      <li><a href="?page=comment-thread">Comment Thread</a></li>
+      <li><a href="?page=filter-bar">Filter Bar &amp; Chips</a></li>
+      <li><a href="?page=list-group">List Group</a></li>
+      <li><a href="?page=meter">Meter</a></li>
+      <li><a href="?page=permission-matrix">Permission Matrix</a></li>
+      <li><a href="?page=property-grid">Property Grid</a></li>
+      <li><a href="?page=status-dots">Status Indicators</a></li>
+      <li><a href="?page=summary-list">Summary List</a></li>
+      <li><a href="?page=tables">Tables</a></li>
+      <li><a href="?page=timeline">Timeline</a></li>
+    </ul>
+  </div>
+</article>
+<article class="card doc-intro-group">
+  <div class="card-body stack-sm">
+    <h3 class="card-title">Content <span class="badge badge-gray">8</span></h3>
+    <ul class="doc-intro-pages">
+      <li><a href="?page=alerts">Alerts</a></li>
+      <li><a href="?page=brand-logos">Brand Logos</a></li>
+      <li><a href="?page=callout">Callout</a></li>
+      <li><a href="?page=confirmation-panel">Confirmation Panel</a></li>
+      <li><a href="?page=icons">Icons</a></li>
+      <li><a href="?page=media-frame">Media Frame</a></li>
+      <li><a href="?page=prose">Prose</a></li>
+      <li><a href="?page=site-banner">Site Banner</a></li>
+    </ul>
+  </div>
+</article>
+<article class="card doc-intro-group">
+  <div class="card-body stack-sm">
+    <h3 class="card-title">Forms <span class="badge badge-gray">13</span></h3>
+    <ul class="doc-intro-pages">
+      <li><a href="?page=char-counter">Character Counter</a></li>
+      <li><a href="?page=checkbox-radio">Checkbox &amp; Radio</a></li>
+      <li><a href="?page=fieldset">Fieldset &amp; Legend</a></li>
+      <li><a href="?page=file-upload">File Upload</a></li>
+      <li><a href="?page=form-layout">Form Layout</a></li>
+      <li><a href="?page=input-group">Input Group</a></li>
+      <li><a href="?page=inputs">Inputs</a></li>
+      <li><a href="?page=password">Password Input</a></li>
+      <li><a href="?page=select">Select</a></li>
+      <li><a href="?page=switch">Switch</a></li>
+      <li><a href="?page=textarea">Textarea</a></li>
+      <li><a href="?page=validation">Validation</a></li>
+      <li><a href="?page=wizard">Wizard</a></li>
+    </ul>
+  </div>
+</article>
+<article class="card doc-intro-group">
+  <div class="card-body stack-sm">
+    <h3 class="card-title">Pickers &amp; Rich Inputs <span class="badge badge-gray">12</span></h3>
+    <ul class="doc-intro-pages">
+      <li><a href="?page=autocomplete">Autocomplete</a></li>
+      <li><a href="?page=color-picker">Color Picker</a></li>
+      <li><a href="?page=date-input">Date Input</a></li>
+      <li><a href="?page=date-picker">Date Picker</a></li>
+      <li><a href="?page=input-mask">Input Masking</a></li>
+      <li><a href="?page=multi-select">Multi-Select</a></li>
+      <li><a href="?page=number-input">Number Input</a></li>
+      <li><a href="?page=pin-input">PIN Input</a></li>
+      <li><a href="?page=range">Range Slider</a></li>
+      <li><a href="?page=rating">Rating</a></li>
+      <li><a href="?page=tag-input">Tag Input</a></li>
+      <li><a href="?page=time-picker">Time Picker</a></li>
+    </ul>
+  </div>
+</article>
+<article class="card doc-intro-group">
+  <div class="card-body stack-sm">
+    <h3 class="card-title">Navigation <span class="badge badge-gray">15</span></h3>
+    <ul class="doc-intro-pages">
+      <li><a href="?page=back-to-top">Back to Top</a></li>
+      <li><a href="?page=breadcrumb">Breadcrumb</a></li>
+      <li><a href="?page=command-palette">Command Palette</a></li>
+      <li><a href="?page=in-page-nav">In-Page Nav</a></li>
+      <li><a href="?page=shortcuts">Keyboard Shortcuts</a></li>
+      <li><a href="?page=links">Links</a></li>
+      <li><a href="?page=mega-menu">Mega Menu</a></li>
+      <li><a href="?page=navbar">Navbar</a></li>
+      <li><a href="?page=pagination">Pagination</a></li>
+      <li><a href="?page=sidebar">Sidebar</a></li>
+      <li><a href="?page=stepper">Stepper</a></li>
+      <li><a href="?page=tabs">Tabs</a></li>
+      <li><a href="?page=task-list">Task List</a></li>
+      <li><a href="?page=top-bar">Top Bar</a></li>
+      <li><a href="?page=tree-view">Tree View</a></li>
+    </ul>
+  </div>
+</article>
+<article class="card doc-intro-group">
+  <div class="card-body stack-sm">
+    <h3 class="card-title">Feedback <span class="badge badge-gray">8</span></h3>
+    <ul class="doc-intro-pages">
+      <li><a href="?page=empty-states">Empty States</a></li>
+      <li><a href="?page=exit-page">Exit This Page</a></li>
+      <li><a href="?page=loading-overlay">Loading Overlay</a></li>
+      <li><a href="?page=readiness-checklist">Readiness Checklist</a></li>
+      <li><a href="?page=session-timeout">Session Timeout</a></li>
+      <li><a href="?page=skeletons">Skeleton Loading</a></li>
+      <li><a href="?page=spinner-progress">Spinner &amp; Progress</a></li>
+      <li><a href="?page=toasts">Toasts</a></li>
+    </ul>
+  </div>
+</article>
+    </div>
+  </div>
+
+  <div id="intro-why" class="doc-subsection">
+    <h2 class="doc-subsection-title">What it does for you</h2>
+    <div class="doc-intro-why">
+      <div class="stack-sm">
+        <h3 class="doc-intro-why-title">Accessible by construction</h3>
+        <p class="doc-section-desc">Interactive components follow the ARIA Authoring Practices keyboard patterns and manage focus for you. Contrast is checked in every theme, motion stops when a reader asks for less, and Windows high contrast mode is supported. Every docs page is tested with axe in light and dark.</p>
+      </div>
+      <div class="stack-sm">
+        <h3 class="doc-intro-why-title">Yours to restyle</h3>
+        <p class="doc-section-desc">Three themes, six accents and four styles are built in, and the <a href="?page=theme-generator">Theme Generator</a> derives an accent from your own color. Change a design token and every component follows. Your own CSS beats the library's without <code>!important</code>, because the library sits in cascade layers.</p>
+      </div>
+      <div class="stack-sm">
+        <h3 class="doc-intro-why-title">Each reader's choice</h3>
+        <p class="doc-section-desc">People can pick their theme, text size, <a href="?page=typography">reading font</a>, <a href="?page=density">density</a> and motion, and <code>theme.js</code> remembers each choice on their device. There are no cookies, no analytics and no requests to anyone else's server.</p>
+      </div>
+      <div class="stack-sm">
+        <h3 class="doc-intro-why-title">Only what a page uses</h3>
+        <p class="doc-section-desc">Take the all-in-one files, or core and only the <a href="?page=packages">packages</a> a page needs. TypeScript declarations ship beside the script, and every file has a size budget the tests enforce.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* The note form: an empty note says so under the field, a written one
+       is sent, announced by a toast and cleared. */
+    var form = document.getElementById('doc-intro-form');
+    var input = document.getElementById('doc-intro-text');
+    var error = document.getElementById('doc-intro-error');
+    if (!form || !input || !error) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var text = input.value.trim();
+      if (!text) {
+        input.setAttribute('aria-invalid', 'true');
+        error.textContent = 'Write the note before you send it.';
+        input.focus();
+        return;
+      }
+      input.removeAttribute('aria-invalid');
+      error.textContent = '';
+      input.value = '';
+      WebziconUI.toast.show('Note sent to Thomas Brennan', { variant: 'success' });
+    });
+    input.addEventListener('input', function () {
+      if (input.value.trim()) {
+        input.removeAttribute('aria-invalid');
+        error.textContent = '';
+      }
+    });
+  });
+</script>
+
+
+
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/index.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Introduction&amp;body=Page%3A%20Introduction%20(%3Fpage%3Dindex)%0ASource%3A%20docs%2Fsrc%2Fpages%2Findex.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <span></span>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=install">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Installation</span>
+      <span class="doc-pager-group">Getting Started</span>
+    </a>
+</nav>
+</div>

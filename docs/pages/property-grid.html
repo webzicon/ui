@@ -1,0 +1,717 @@
+<div class="doc-content" data-slug="property-grid" data-title="Property Grid">
+  <h1 class="sr-only" tabindex="-1">Property Grid — Webzicon UI documentation</h1>
+<section id="property-grid" class="doc-section">
+  <h2 class="doc-section-title">Property Grid</h2>
+  <p class="doc-requires"><span class="badge badge-blue">Requires webzicon-ui.js</span><span>Needs <code>webzicon-ui.js</code> for <code>WebziconUI.propertyGrid</code>.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In the <a href="?page=packages#pkg-property-grid">Property grid</a> (<code>webzicon-property-grid</code>) package, which needs <a href="?page=packages#pkg-forms">Advanced form controls</a> (<code>webzicon-forms</code>) loaded first. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A name-and-value grid for inspecting and editing the properties of one object: store settings, a document template, the configuration of one record. It is the panel that grew up in designer tools such as Delphi and Visual Studio, and it suits a long list of unrelated values that someone scans, searches and edits a few of. A <a href="?page=form-layout">form</a> is the better answer when the fields are a task to be completed in order and submitted together; this is for a panel that sits beside the thing it describes, where each edit shows at once.</p>
+  <p class="doc-section-desc">The value column holds the <em>real</em> control at all times, styled flat until hovered or focused, rather than swapping a label for an editor on click. That is what makes the grid usable from the keyboard and readable by a screen reader: there is never a moment when a value is text pretending to be a field.</p>
+
+  <div class="doc-example">
+    <div class="doc-example-header">
+        <span class="doc-example-title">Order Desk: store settings</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+    <div class="doc-example-preview">
+      <div class="doc-pg-scene">
+        <div id="doc-pg" class="doc-pg-host"></div>
+        <article class="card doc-pg-slip" id="doc-pg-slip" aria-labelledby="doc-pg-slip-store">
+          <div class="doc-pg-slip-band" aria-hidden="true"></div>
+          <div class="card-body stack">
+            <div class="doc-pg-slip-head">
+              <div>
+                <p class="doc-pg-slip-kicker">Packing slip preview · <span data-slip="paper">Letter</span></p>
+                <h3 class="card-title" id="doc-pg-slip-store" data-slip="store">Order Desk Supply</h3>
+              </div>
+              <span class="doc-pg-slip-order" data-slip="order">WZ-0042</span>
+            </div>
+            <dl class="kv-tiles">
+              <div class="kv-tile"><dt>Ship to</dt><dd>Daniel Bishop, Northeast</dd></div>
+              <div class="kv-tile"><dt>Ships from</dt><dd data-slip="from">Northeast warehouse</dd></div>
+              <div class="kv-tile" data-slip-packer><dt>Packed by</dt><dd data-slip="packer">Kim Lee</dd></div>
+              <div class="kv-tile"><dt>Cutoff</dt><dd>Orders before <span data-slip="cutoff">3:00 PM</span> ship today</dd></div>
+            </dl>
+            <div class="table-container">
+              <table class="table table-compact">
+                <thead><tr><th scope="col">Item</th><th scope="col" class="table-num">Qty</th><th scope="col" class="table-num" data-slip-price>Price</th></tr></thead>
+                <tbody>
+                  <tr><td>Packing tape, 6 rolls</td><td class="table-num">2</td><td class="table-num" data-slip-price>$18.00</td></tr>
+                  <tr><td>Shipping labels, 500</td><td class="table-num">1</td><td class="table-num" data-slip-price>$42.50</td></tr>
+                  <tr data-slip-rush><td>Rush fee</td><td class="table-num">1</td><td class="table-num" data-slip-price data-slip="rush">$12.50</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="doc-pg-slip-footer" data-slip="footer">Thank you for your order!</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-pg-scene"&gt;
+  &lt;div id="doc-pg" class="doc-pg-host"&gt;&lt;/div&gt;
+  &lt;article class="card doc-pg-slip" id="doc-pg-slip" aria-labelledby="doc-pg-slip-store"&gt;
+    &lt;div class="doc-pg-slip-band" aria-hidden="true"&gt;&lt;/div&gt;
+    &lt;div class="card-body stack"&gt;
+      &lt;div class="doc-pg-slip-head"&gt;
+        &lt;div&gt;
+          &lt;p class="doc-pg-slip-kicker"&gt;Packing slip preview · &lt;span data-slip="paper"&gt;Letter&lt;/span&gt;&lt;/p&gt;
+          &lt;h3 class="card-title" id="doc-pg-slip-store" data-slip="store"&gt;Order Desk Supply&lt;/h3&gt;
+        &lt;/div&gt;
+        &lt;span class="doc-pg-slip-order" data-slip="order"&gt;WZ-0042&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;dl class="kv-tiles"&gt;
+        &lt;div class="kv-tile"&gt;&lt;dt&gt;Ship to&lt;/dt&gt;&lt;dd&gt;Daniel Bishop, Northeast&lt;/dd&gt;&lt;/div&gt;
+        &lt;div class="kv-tile"&gt;&lt;dt&gt;Ships from&lt;/dt&gt;&lt;dd data-slip="from"&gt;Northeast warehouse&lt;/dd&gt;&lt;/div&gt;
+        &lt;div class="kv-tile" data-slip-packer&gt;&lt;dt&gt;Packed by&lt;/dt&gt;&lt;dd data-slip="packer"&gt;Kim Lee&lt;/dd&gt;&lt;/div&gt;
+        &lt;div class="kv-tile"&gt;&lt;dt&gt;Cutoff&lt;/dt&gt;&lt;dd&gt;Orders before &lt;span data-slip="cutoff"&gt;3:00 PM&lt;/span&gt; ship today&lt;/dd&gt;&lt;/div&gt;
+      &lt;/dl&gt;
+      &lt;div class="table-container"&gt;
+        &lt;table class="table table-compact"&gt;
+          &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Item&lt;/th&gt;&lt;th scope="col" class="table-num"&gt;Qty&lt;/th&gt;&lt;th scope="col" class="table-num" data-slip-price&gt;Price&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr&gt;&lt;td&gt;Packing tape, 6 rolls&lt;/td&gt;&lt;td class="table-num"&gt;2&lt;/td&gt;&lt;td class="table-num" data-slip-price&gt;$18.00&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Shipping labels, 500&lt;/td&gt;&lt;td class="table-num"&gt;1&lt;/td&gt;&lt;td class="table-num" data-slip-price&gt;$42.50&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr data-slip-rush&gt;&lt;td&gt;Rush fee&lt;/td&gt;&lt;td class="table-num"&gt;1&lt;/td&gt;&lt;td class="table-num" data-slip-price data-slip="rush"&gt;$12.50&lt;/td&gt;&lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+      &lt;p class="doc-pg-slip-footer" data-slip="footer"&gt;Thank you for your order!&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* the app's side: each object has its own properties, and every change
+   redraws the packing slip beside the grid */
+var staff = ['Dana Mitchell', 'Kim Lee', 'Maria Alvarez', 'Owen Walsh'];
+var objects = {
+  store: { tabs: [
+    { id: 'props', label: 'Properties', properties: [
+      { key: 'store', label: 'Store name', type: 'text', value: 'Order Desk Supply', default: 'Order Desk Supply', group: 'Store', description: 'The name at the top of every packing slip and email.' },
+      { key: 'accent', label: 'Accent color', type: 'color', value: '#2563eb', default: '#2563eb', group: 'Store', description: 'The band across the top of the packing slip.' },
+      { key: 'currency', label: 'Currency', type: 'select', value: 'USD', default: 'USD', options: ['USD', 'CAD', 'EUR'], group: 'Store' },
+      { key: 'prefix', label: 'Order number prefix', type: 'text', value: 'WZ-', default: 'WZ-', group: 'Orders', description: 'Put before each order number, such as WZ-0042.' },
+      { key: 'rushFee', label: 'Rush fee', type: 'number', value: 12.5, default: 12.5, min: 0, max: 50, step: 0.5, unit: 'USD', group: 'Orders', description: 'Added to rush orders, from 0 to 50 USD in steps of 0.50.' },
+      { key: 'cutoff', label: 'Daily cutoff', type: 'time', value: '3:00 PM', default: '3:00 PM', group: 'Orders', description: 'Orders placed before this time ship the same day.' },
+      { key: 'regions', label: 'Ships from', type: 'set', value: ['Northeast', 'Central', 'Southwest'], default: ['Northeast', 'Central', 'Southwest'], options: ['Northeast', 'Central', 'Southwest'], group: 'Orders', description: 'The warehouses that fill orders.' },
+      { key: 'autoAssign', label: 'Auto-assign a packer', type: 'boolean', value: true, default: true, group: 'Orders', description: 'Give each new order to the packer with the shortest queue.' },
+      { key: 'fiscal', label: 'Fiscal year starts', type: 'date', value: '01/01/2027', default: '01/01/2027', group: 'Accounts' },
+    ]},
+    { id: 'notify', label: 'Notifications', properties: [
+      { key: 'newOrder', label: 'Email on a new order', type: 'boolean', value: true, default: true },
+      { key: 'refund', label: 'Email on a refund', type: 'boolean', value: true, default: true },
+      { key: 'summaryAt', label: 'Daily summary at', type: 'time', value: '5:00 PM', default: '5:00 PM' },
+      { key: 'summaryTo', label: 'Send the summary to', type: 'select', value: 'Dana Mitchell', default: 'Dana Mitchell', options: staff },
+    ]},
+  ]},
+  slip: { tabs: [
+    { id: 'props', label: 'Properties', properties: [
+      { key: 'paper', label: 'Paper size', type: 'select', value: 'Letter', default: 'Letter', options: ['Letter', 'A4', '4 × 6 label'], description: 'The printer paper the slip is laid out for.' },
+      { key: 'prices', label: 'Show prices', type: 'boolean', value: true, default: true, description: 'Leave prices off a slip that goes in a gift.' },
+      { key: 'showPacker', label: 'Show who packed it', type: 'boolean', value: true, default: true },
+      { key: 'footer', label: 'Footer message', type: 'text', value: 'Thank you for your order!', default: 'Thank you for your order!' },
+      { key: 'margin', label: 'Margins', type: 'number', value: 0.5, default: 0.5, min: 0.25, max: 1, step: 0.25, unit: 'in' },
+    ]},
+  ]},
+  warehouse: { tabs: [
+    { id: 'props', label: 'Properties', properties: [
+      { key: 'manager', label: 'Manager', type: 'select', value: 'Kim Lee', default: 'Kim Lee', options: staff, description: 'Signs off the packing slips from this warehouse.' },
+      { key: 'bins', label: 'Bins', type: 'number', value: 100, default: 100, min: 10, max: 500, step: 10, unit: 'bins' },
+      { key: 'opens', label: 'Opens at', type: 'time', value: '7:00 AM', default: '7:00 AM' },
+    ]},
+  ]},
+};
+var current = { store: {}, slip: {}, warehouse: {} };
+Object.keys(objects).forEach(function (id) {
+  objects[id].tabs.forEach(function (t) {
+    t.properties.forEach(function (p) { current[id][p.key] = p.value; });
+  });
+});
+
+var host = document.getElementById('doc-pg');
+var slip = document.getElementById('doc-pg-slip');
+var grid = WebziconUI.propertyGrid.init(host, {
+  label: 'Store settings',
+  objects: [
+    { id: 'store', label: 'Store settings' },
+    { id: 'slip', label: 'Packing slip' },
+    { id: 'warehouse', label: 'Northeast warehouse' },
+  ],
+  tabs: objects.store.tabs,
+  dividerPersistKey: 'docs-store-settings',
+});
+var objectNow = 'store';
+
+function put(name, text) {
+  slip.querySelectorAll('[data-slip="' + name + '"]').forEach(function (n) { n.textContent = text; });
+}
+function draw() {
+  var s = current.store, p = current.slip, w = current.warehouse;
+  var money = { USD: '$', CAD: 'CA$', EUR: '€' }[s.currency] || '$';
+  put('store', s.store);
+  put('order', s.prefix + '0042');
+  put('cutoff', s.cutoff);
+  put('rush', money + Number(s.rushFee).toFixed(2));
+  put('paper', p.paper);
+  put('footer', p.footer);
+  put('packer', w.manager);
+  put('from', s.regions.length ? s.regions.join(', ') + ' warehouse' + (s.regions.length &gt; 1 ? 's' : '') : 'No warehouse chosen');
+  slip.style.setProperty('--doc-pg-accent', s.accent);
+  slip.querySelectorAll('[data-slip-price]').forEach(function (n) { n.hidden = !p.prices; });
+  slip.querySelector('[data-slip-packer]').hidden = !p.showPacker;
+  slip.querySelectorAll('tbody td[data-slip-price]:not([data-slip])').forEach(function (n, i) {
+    n.textContent = money + ['18.00', '42.50'][i];
+  });
+}
+
+host.addEventListener('webzicon:property-change', function (e) {
+  current[objectNow][e.detail.key] = e.detail.value;
+  draw();
+});
+host.addEventListener('webzicon:object-change', function (e) {
+  objectNow = e.detail.object;
+  grid.setObject(objectNow);
+  grid.load({ tabs: objects[objectNow].tabs });
+});
+draw();
+
+/* the plain grid: rows only */
+WebziconUI.propertyGrid.init(document.getElementById('doc-pg-plain'), {
+  label: 'Central warehouse',
+  showSearch: false,
+  showDescription: false,
+  properties: [
+    { key: 'manager', label: 'Manager', type: 'select', value: 'Maria Alvarez', default: 'Maria Alvarez', options: staff },
+    { key: 'bins', label: 'Bins', type: 'number', value: 160, default: 160, min: 10, max: 500, step: 10, unit: 'bins' },
+    { key: 'opens', label: 'Opens at', type: 'time', value: '6:30 AM', default: '6:30 AM' },
+    { key: 'weekend', label: 'Open on weekends', type: 'boolean', value: false, default: false },
+  ],
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+  </div>
+
+  <div id="pg-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">The grid earns its complexity when there are enough properties that searching beats scrolling, when they are different enough that a form layout would look arbitrary, and when edits take effect at once rather than on a Save button. A settings panel, a designer's inspector and an admin view over a configuration object all fit. Eight fields collected once do not: that is a form.</p>
+    <p class="doc-section-desc">Every part of the grid's chrome switches off on its own, and most panels want fewer parts than are available. Turn on tabs only when there are too many properties for one list, and the description bar only when the property names cannot carry their own meaning.</p>
+  </div>
+
+  <div id="pg-editors" class="doc-subsection">
+    <h2 class="doc-subsection-title">Editor types</h2>
+    <p class="doc-section-desc">Each property's <code>type</code> picks its editor. Give a property a <code>group</code> and it sits under a header that opens and closes, and <code>readOnly</code> on the grid or on one property disables editing.</p>
+    <div class="table-container doc-pg-types">
+      <table class="table table-compact">
+        <thead><tr><th scope="col">type</th><th scope="col">Editor</th><th scope="col">Options</th></tr></thead>
+        <tbody>
+          <tr><td><code>text</code></td><td>A text field</td><td></td></tr>
+          <tr><td><code>number</code></td><td>A number field; a blank or out-of-range entry is refused with a message, and the value keeps what it had</td><td><code>min</code>, <code>max</code>, <code>step</code>, and <code>unit</code> shown after it ("USD", "bins")</td></tr>
+          <tr><td><code>select</code></td><td>A <code>.form-select</code>, whose list the page draws</td><td><code>options</code></td></tr>
+          <tr><td><code>boolean</code></td><td>A checkbox</td><td></td></tr>
+          <tr><td><code>color</code></td><td>A swatch with its hex value beside it</td><td></td></tr>
+          <tr><td><code>date</code></td><td>A date typed as mm/dd/yyyy</td><td></td></tr>
+          <tr><td><code>time</code></td><td>A time with a list that filters as you type</td><td></td></tr>
+          <tr><td><code>set</code></td><td>A multi-select for several values at once</td><td><code>options</code></td></tr>
+          <tr><td><code>custom</code></td><td>Any element your <code>render(prop, commit)</code> returns; call <code>commit(value)</code> when it changes</td><td><code>render</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="pg-keyboard" class="doc-subsection">
+    <h2 class="doc-subsection-title">How the keys work</h2>
+    <p class="doc-section-desc">Every value is in the Tab order, as in a form, so Tab and Shift+Tab reach each one and the Reset of a changed row. The arrow keys are a shortcut on top: they move between rows from a text field, a checkbox or a color. A number keeps its arrows for stepping its value, and a select, a time or a set keeps them for its list, so add <kbd>Ctrl</kbd> to move from one of those. Clicking a property's name selects its row and focuses its editor.</p>
+    <p class="doc-section-desc">A grid that is one Tab stop, with the arrow keys moving between cells, needs an edit mode: you arrow to a cell, press Enter to edit it, and Escape to leave. This grid keeps the real control in every cell instead, so it takes the form's model, and it is announced as a table rather than an ARIA grid.</p>
+    <p class="doc-section-desc">The <a href="#property-grid-keyboard">Keyboard</a> section at the end of this page lists every key.</p>
+  </div>
+
+  <div id="pg-changed" class="doc-subsection">
+    <h2 class="doc-subsection-title">Changed values and Reset</h2>
+    <p class="doc-section-desc">Give a property a <code>default</code> and the grid marks it while its value differs: the name turns semibold and takes a dot, so the change does not rest on weight alone. A Reset button then shows on the row on hover or focus, and Tab reaches it from the row's editor; it puts the default back and fires <code>webzicon:property-change</code> with <code>reset: true</code>. <code>grid.reset(key)</code> does the same from code, and <code>grid.reset()</code> resets every changed property on the current tab. A property without a default marks itself once it is edited.</p>
+  </div>
+
+  <div id="pg-parts" class="doc-subsection">
+    <h2 class="doc-subsection-title">Choosing the parts you show</h2>
+    <p class="doc-section-desc">The object selector appears when you pass <code>objects</code>, the tabs when you pass more than one tab, and the search and description bar by default. Turn each off with <code>showObjectSelector</code>, <code>showTabs</code>, <code>showSearch</code> and <code>showDescription</code>, and change the description bar's opening words with <code>descriptionHint</code>. The name column starts at 11rem, or less than half the grid when it is narrow; <code>dividerPersistKey</code> remembers where someone drags it. A grid with only a few properties needs none of the chrome, as this warehouse panel shows.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Just the rows</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div id="doc-pg-plain" class="doc-pg-plain"></div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div id="doc-pg-plain" class="doc-pg-plain"&gt;&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* the app's side: each object has its own properties, and every change
+   redraws the packing slip beside the grid */
+var staff = ['Dana Mitchell', 'Kim Lee', 'Maria Alvarez', 'Owen Walsh'];
+var objects = {
+  store: { tabs: [
+    { id: 'props', label: 'Properties', properties: [
+      { key: 'store', label: 'Store name', type: 'text', value: 'Order Desk Supply', default: 'Order Desk Supply', group: 'Store', description: 'The name at the top of every packing slip and email.' },
+      { key: 'accent', label: 'Accent color', type: 'color', value: '#2563eb', default: '#2563eb', group: 'Store', description: 'The band across the top of the packing slip.' },
+      { key: 'currency', label: 'Currency', type: 'select', value: 'USD', default: 'USD', options: ['USD', 'CAD', 'EUR'], group: 'Store' },
+      { key: 'prefix', label: 'Order number prefix', type: 'text', value: 'WZ-', default: 'WZ-', group: 'Orders', description: 'Put before each order number, such as WZ-0042.' },
+      { key: 'rushFee', label: 'Rush fee', type: 'number', value: 12.5, default: 12.5, min: 0, max: 50, step: 0.5, unit: 'USD', group: 'Orders', description: 'Added to rush orders, from 0 to 50 USD in steps of 0.50.' },
+      { key: 'cutoff', label: 'Daily cutoff', type: 'time', value: '3:00 PM', default: '3:00 PM', group: 'Orders', description: 'Orders placed before this time ship the same day.' },
+      { key: 'regions', label: 'Ships from', type: 'set', value: ['Northeast', 'Central', 'Southwest'], default: ['Northeast', 'Central', 'Southwest'], options: ['Northeast', 'Central', 'Southwest'], group: 'Orders', description: 'The warehouses that fill orders.' },
+      { key: 'autoAssign', label: 'Auto-assign a packer', type: 'boolean', value: true, default: true, group: 'Orders', description: 'Give each new order to the packer with the shortest queue.' },
+      { key: 'fiscal', label: 'Fiscal year starts', type: 'date', value: '01/01/2027', default: '01/01/2027', group: 'Accounts' },
+    ]},
+    { id: 'notify', label: 'Notifications', properties: [
+      { key: 'newOrder', label: 'Email on a new order', type: 'boolean', value: true, default: true },
+      { key: 'refund', label: 'Email on a refund', type: 'boolean', value: true, default: true },
+      { key: 'summaryAt', label: 'Daily summary at', type: 'time', value: '5:00 PM', default: '5:00 PM' },
+      { key: 'summaryTo', label: 'Send the summary to', type: 'select', value: 'Dana Mitchell', default: 'Dana Mitchell', options: staff },
+    ]},
+  ]},
+  slip: { tabs: [
+    { id: 'props', label: 'Properties', properties: [
+      { key: 'paper', label: 'Paper size', type: 'select', value: 'Letter', default: 'Letter', options: ['Letter', 'A4', '4 × 6 label'], description: 'The printer paper the slip is laid out for.' },
+      { key: 'prices', label: 'Show prices', type: 'boolean', value: true, default: true, description: 'Leave prices off a slip that goes in a gift.' },
+      { key: 'showPacker', label: 'Show who packed it', type: 'boolean', value: true, default: true },
+      { key: 'footer', label: 'Footer message', type: 'text', value: 'Thank you for your order!', default: 'Thank you for your order!' },
+      { key: 'margin', label: 'Margins', type: 'number', value: 0.5, default: 0.5, min: 0.25, max: 1, step: 0.25, unit: 'in' },
+    ]},
+  ]},
+  warehouse: { tabs: [
+    { id: 'props', label: 'Properties', properties: [
+      { key: 'manager', label: 'Manager', type: 'select', value: 'Kim Lee', default: 'Kim Lee', options: staff, description: 'Signs off the packing slips from this warehouse.' },
+      { key: 'bins', label: 'Bins', type: 'number', value: 100, default: 100, min: 10, max: 500, step: 10, unit: 'bins' },
+      { key: 'opens', label: 'Opens at', type: 'time', value: '7:00 AM', default: '7:00 AM' },
+    ]},
+  ]},
+};
+var current = { store: {}, slip: {}, warehouse: {} };
+Object.keys(objects).forEach(function (id) {
+  objects[id].tabs.forEach(function (t) {
+    t.properties.forEach(function (p) { current[id][p.key] = p.value; });
+  });
+});
+
+var host = document.getElementById('doc-pg');
+var slip = document.getElementById('doc-pg-slip');
+var grid = WebziconUI.propertyGrid.init(host, {
+  label: 'Store settings',
+  objects: [
+    { id: 'store', label: 'Store settings' },
+    { id: 'slip', label: 'Packing slip' },
+    { id: 'warehouse', label: 'Northeast warehouse' },
+  ],
+  tabs: objects.store.tabs,
+  dividerPersistKey: 'docs-store-settings',
+});
+var objectNow = 'store';
+
+function put(name, text) {
+  slip.querySelectorAll('[data-slip="' + name + '"]').forEach(function (n) { n.textContent = text; });
+}
+function draw() {
+  var s = current.store, p = current.slip, w = current.warehouse;
+  var money = { USD: '$', CAD: 'CA$', EUR: '€' }[s.currency] || '$';
+  put('store', s.store);
+  put('order', s.prefix + '0042');
+  put('cutoff', s.cutoff);
+  put('rush', money + Number(s.rushFee).toFixed(2));
+  put('paper', p.paper);
+  put('footer', p.footer);
+  put('packer', w.manager);
+  put('from', s.regions.length ? s.regions.join(', ') + ' warehouse' + (s.regions.length &gt; 1 ? 's' : '') : 'No warehouse chosen');
+  slip.style.setProperty('--doc-pg-accent', s.accent);
+  slip.querySelectorAll('[data-slip-price]').forEach(function (n) { n.hidden = !p.prices; });
+  slip.querySelector('[data-slip-packer]').hidden = !p.showPacker;
+  slip.querySelectorAll('tbody td[data-slip-price]:not([data-slip])').forEach(function (n, i) {
+    n.textContent = money + ['18.00', '42.50'][i];
+  });
+}
+
+host.addEventListener('webzicon:property-change', function (e) {
+  current[objectNow][e.detail.key] = e.detail.value;
+  draw();
+});
+host.addEventListener('webzicon:object-change', function (e) {
+  objectNow = e.detail.object;
+  grid.setObject(objectNow);
+  grid.load({ tabs: objects[objectNow].tabs });
+});
+draw();
+
+/* the plain grid: rows only */
+WebziconUI.propertyGrid.init(document.getElementById('doc-pg-plain'), {
+  label: 'Central warehouse',
+  showSearch: false,
+  showDescription: false,
+  properties: [
+    { key: 'manager', label: 'Manager', type: 'select', value: 'Maria Alvarez', default: 'Maria Alvarez', options: staff },
+    { key: 'bins', label: 'Bins', type: 'number', value: 160, default: 160, min: 10, max: 500, step: 10, unit: 'bins' },
+    { key: 'opens', label: 'Opens at', type: 'time', value: '6:30 AM', default: '6:30 AM' },
+    { key: 'weekend', label: 'Open on weekends', type: 'boolean', value: false, default: false },
+  ],
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="pg-api" class="doc-subsection">
+    <h2 class="doc-subsection-title">Events and API</h2>
+    <p class="doc-section-desc">Editing fires <code>webzicon:property-change</code> with the object, the key and the new value, and choosing another object fires <code>webzicon:object-change</code>; load that object's properties with <code>grid.load()</code>. Because each change applies as it is made, show its effect where people can see it, as the packing slip above does. A panel that saves silently leaves people unsure whether their edit took.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Setting up a grid</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">const grid = WebziconUI.propertyGrid.init(host, {
+    objects: [{ id: 'store', label: 'Store settings' },
+              { id: 'slip', label: 'Packing slip' }],
+    tabs: [
+        { id: 'props', label: 'Properties', properties: [
+            { key: 'prefix', label: 'Order number prefix', type: 'text',
+              value: 'WZ-', default: 'WZ-', group: 'Orders' },
+            { key: 'rushFee', label: 'Rush fee', type: 'number',
+              value: 12.5, default: 12.5, min: 0, max: 50, step: 0.5,
+              unit: 'USD', group: 'Orders' },
+            { key: 'regions', label: 'Ships from', type: 'set',
+              value: ['Northeast'], options: ['Northeast', 'Central', 'Southwest'] },
+        ]},
+        { id: 'notify', label: 'Notifications', properties: [ … ] },
+    ],
+    dividerPersistKey: 'store-settings',
+});
+
+host.addEventListener('webzicon:property-change', (event) =&gt; {
+    event.detail.key;     // 'rushFee'
+    event.detail.value;   // 15
+    event.detail.reset;   // true when Reset put the default back
+});
+host.addEventListener('webzicon:object-change', (event) =&gt; {
+    grid.load(propertiesFor(event.detail.object));
+});
+grid.values();            // { prefix: 'WZ-', rushFee: 15, … }
+grid.set('rushFee', 10);  // set a value from code
+grid.reset('rushFee');    // back to its default</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="pg-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Keeping the real editor in place is the accessibility decision. A grid that swaps a span for an input on click has to reproduce focus management, announce the change and cope with somebody arriving by keyboard, and usually manages none of it. Here each value is an ordinary control named by its property and in the Tab order, so it is announced with its name and edited the way any field is. A number's unit is part of its description, and the selects are themed native selects, so they keep the platform's keyboard and screen reader support.</p>
+    <p class="doc-section-desc">A refused number is marked <code>aria-invalid</code>, its message is announced and shown in the description bar, and the value keeps what it had. Each Reset button is named for its property ("Reset Rush fee"), its tooltip says what the default is, and resetting is announced. The divider between the columns is a window splitter: it is focusable, the arrow keys move it in the page's direction, and <kbd>Enter</kbd> puts it back.</p>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* the app's side: each object has its own properties, and every change
+       redraws the packing slip beside the grid */
+    var staff = ['Dana Mitchell', 'Kim Lee', 'Maria Alvarez', 'Owen Walsh'];
+    var objects = {
+      store: { tabs: [
+        { id: 'props', label: 'Properties', properties: [
+          { key: 'store', label: 'Store name', type: 'text', value: 'Order Desk Supply', default: 'Order Desk Supply', group: 'Store', description: 'The name at the top of every packing slip and email.' },
+          { key: 'accent', label: 'Accent color', type: 'color', value: '#2563eb', default: '#2563eb', group: 'Store', description: 'The band across the top of the packing slip.' },
+          { key: 'currency', label: 'Currency', type: 'select', value: 'USD', default: 'USD', options: ['USD', 'CAD', 'EUR'], group: 'Store' },
+          { key: 'prefix', label: 'Order number prefix', type: 'text', value: 'WZ-', default: 'WZ-', group: 'Orders', description: 'Put before each order number, such as WZ-0042.' },
+          { key: 'rushFee', label: 'Rush fee', type: 'number', value: 12.5, default: 12.5, min: 0, max: 50, step: 0.5, unit: 'USD', group: 'Orders', description: 'Added to rush orders, from 0 to 50 USD in steps of 0.50.' },
+          { key: 'cutoff', label: 'Daily cutoff', type: 'time', value: '3:00 PM', default: '3:00 PM', group: 'Orders', description: 'Orders placed before this time ship the same day.' },
+          { key: 'regions', label: 'Ships from', type: 'set', value: ['Northeast', 'Central', 'Southwest'], default: ['Northeast', 'Central', 'Southwest'], options: ['Northeast', 'Central', 'Southwest'], group: 'Orders', description: 'The warehouses that fill orders.' },
+          { key: 'autoAssign', label: 'Auto-assign a packer', type: 'boolean', value: true, default: true, group: 'Orders', description: 'Give each new order to the packer with the shortest queue.' },
+          { key: 'fiscal', label: 'Fiscal year starts', type: 'date', value: '01/01/2027', default: '01/01/2027', group: 'Accounts' },
+        ]},
+        { id: 'notify', label: 'Notifications', properties: [
+          { key: 'newOrder', label: 'Email on a new order', type: 'boolean', value: true, default: true },
+          { key: 'refund', label: 'Email on a refund', type: 'boolean', value: true, default: true },
+          { key: 'summaryAt', label: 'Daily summary at', type: 'time', value: '5:00 PM', default: '5:00 PM' },
+          { key: 'summaryTo', label: 'Send the summary to', type: 'select', value: 'Dana Mitchell', default: 'Dana Mitchell', options: staff },
+        ]},
+      ]},
+      slip: { tabs: [
+        { id: 'props', label: 'Properties', properties: [
+          { key: 'paper', label: 'Paper size', type: 'select', value: 'Letter', default: 'Letter', options: ['Letter', 'A4', '4 × 6 label'], description: 'The printer paper the slip is laid out for.' },
+          { key: 'prices', label: 'Show prices', type: 'boolean', value: true, default: true, description: 'Leave prices off a slip that goes in a gift.' },
+          { key: 'showPacker', label: 'Show who packed it', type: 'boolean', value: true, default: true },
+          { key: 'footer', label: 'Footer message', type: 'text', value: 'Thank you for your order!', default: 'Thank you for your order!' },
+          { key: 'margin', label: 'Margins', type: 'number', value: 0.5, default: 0.5, min: 0.25, max: 1, step: 0.25, unit: 'in' },
+        ]},
+      ]},
+      warehouse: { tabs: [
+        { id: 'props', label: 'Properties', properties: [
+          { key: 'manager', label: 'Manager', type: 'select', value: 'Kim Lee', default: 'Kim Lee', options: staff, description: 'Signs off the packing slips from this warehouse.' },
+          { key: 'bins', label: 'Bins', type: 'number', value: 100, default: 100, min: 10, max: 500, step: 10, unit: 'bins' },
+          { key: 'opens', label: 'Opens at', type: 'time', value: '7:00 AM', default: '7:00 AM' },
+        ]},
+      ]},
+    };
+    var current = { store: {}, slip: {}, warehouse: {} };
+    Object.keys(objects).forEach(function (id) {
+      objects[id].tabs.forEach(function (t) {
+        t.properties.forEach(function (p) { current[id][p.key] = p.value; });
+      });
+    });
+
+    var host = document.getElementById('doc-pg');
+    var slip = document.getElementById('doc-pg-slip');
+    var grid = WebziconUI.propertyGrid.init(host, {
+      label: 'Store settings',
+      objects: [
+        { id: 'store', label: 'Store settings' },
+        { id: 'slip', label: 'Packing slip' },
+        { id: 'warehouse', label: 'Northeast warehouse' },
+      ],
+      tabs: objects.store.tabs,
+      dividerPersistKey: 'docs-store-settings',
+    });
+    var objectNow = 'store';
+
+    function put(name, text) {
+      slip.querySelectorAll('[data-slip="' + name + '"]').forEach(function (n) { n.textContent = text; });
+    }
+    function draw() {
+      var s = current.store, p = current.slip, w = current.warehouse;
+      var money = { USD: '$', CAD: 'CA$', EUR: '€' }[s.currency] || '$';
+      put('store', s.store);
+      put('order', s.prefix + '0042');
+      put('cutoff', s.cutoff);
+      put('rush', money + Number(s.rushFee).toFixed(2));
+      put('paper', p.paper);
+      put('footer', p.footer);
+      put('packer', w.manager);
+      put('from', s.regions.length ? s.regions.join(', ') + ' warehouse' + (s.regions.length > 1 ? 's' : '') : 'No warehouse chosen');
+      slip.style.setProperty('--doc-pg-accent', s.accent);
+      slip.querySelectorAll('[data-slip-price]').forEach(function (n) { n.hidden = !p.prices; });
+      slip.querySelector('[data-slip-packer]').hidden = !p.showPacker;
+      slip.querySelectorAll('tbody td[data-slip-price]:not([data-slip])').forEach(function (n, i) {
+        n.textContent = money + ['18.00', '42.50'][i];
+      });
+    }
+
+    host.addEventListener('webzicon:property-change', function (e) {
+      current[objectNow][e.detail.key] = e.detail.value;
+      draw();
+    });
+    host.addEventListener('webzicon:object-change', function (e) {
+      objectNow = e.detail.object;
+      grid.setObject(objectNow);
+      grid.load({ tabs: objects[objectNow].tabs });
+    });
+    draw();
+
+    /* the plain grid: rows only */
+    WebziconUI.propertyGrid.init(document.getElementById('doc-pg-plain'), {
+      label: 'Central warehouse',
+      showSearch: false,
+      showDescription: false,
+      properties: [
+        { key: 'manager', label: 'Manager', type: 'select', value: 'Maria Alvarez', default: 'Maria Alvarez', options: staff },
+        { key: 'bins', label: 'Bins', type: 'number', value: 160, default: 160, min: 10, max: 500, step: 10, unit: 'bins' },
+        { key: 'opens', label: 'Opens at', type: 'time', value: '6:30 AM', default: '6:30 AM' },
+        { key: 'weekend', label: 'Open on weekends', type: 'boolean', value: false, default: false },
+      ],
+    });
+  });
+</script>
+
+<section id="property-grid-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">Every value is an ordinary control in the Tab order, so Tab and Shift+Tab reach each one and the Reset of a changed row. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Property Grid keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></th><td class="desc">In a text field, a checkbox or a color, moves focus to the editor in the row above or below. In a number they step the value, and in a select, a time or a set they work the control's own list.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><kbd>Ctrl</kbd><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Ctrl</kbd><kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></kbd></th><td class="desc">Moves focus to the editor in the row above or below from any editor, including a number, a select, a time or a set. The code accepts Ctrl only, not Cmd on a Mac.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd></th><td class="desc">On the divider, narrows or widens the name column by 16 pixels. In right-to-left text the arrows are mirrored, so the arrow pointing away from the names widens them.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Home</kbd> <span class="doc-kb-or">or</span> <kbd>End</kbd></th><td class="desc">On the divider, makes the name column as narrow or as wide as it can be.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd></th><td class="desc">On the divider, puts the name column back to its starting width.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Escape</kbd></th><td class="desc">In the search field, clears the search and shows every property again. When the field is already empty, the key passes on, for example to a dialog the grid sits in.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="property-grid-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;article class=&quot;card&quot;></code>
+          <span class="anatomy-role">The card container.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;card-body&quot;></code>
+            <span class="anatomy-role">Main content area, and the padding most cards need.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;h3 class=&quot;card-title&quot;></code>
+              <span class="anatomy-role">Card heading.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;dl class=&quot;kv-tiles&quot;></code>
+              <span class="anatomy-role"><span class="doc-api-todo">Not yet described.</span></span>
+            </div>
+            <ul class="anatomy-tree">
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;div class=&quot;kv-tile&quot;></code>
+                <span class="anatomy-count">×4</span>
+                <span class="anatomy-role"><span class="doc-api-todo">Not yet described.</span></span>
+              </div>
+            </li>
+            </ul>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;div class=&quot;table-container&quot;></code>
+              <span class="anatomy-role">Scrolling wrapper — it is what keeps a wide table from widening the page.</span>
+            </div>
+            <ul class="anatomy-tree">
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;table class=&quot;table table-compact&quot;></code>
+                <span class="anatomy-role">The table.</span>
+              </div>
+              <ul class="anatomy-tree">
+              <li>
+                <div class="anatomy-part">
+                  <code>&lt;thead></code>
+                  <span class="anatomy-role">Header row group.</span>
+                </div>
+                <ul class="anatomy-tree">
+                <li>
+                  <div class="anatomy-part">
+                    <code>&lt;tr></code>
+                    <span class="anatomy-role">One row.</span>
+                  </div>
+                  <ul class="anatomy-tree">
+                  <li>
+                    <div class="anatomy-part">
+                      <code>&lt;th></code>
+                      <span class="anatomy-role">A header cell; it carries the sort control when the table is sortable.</span>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="anatomy-part">
+                      <code>&lt;th class=&quot;table-num&quot;></code>
+                      <span class="anatomy-count">×2</span>
+                      <span class="anatomy-role">Right-aligns a number column's header and cells, with digits of one width so they line up and no line breaks.</span>
+                    </div>
+                  </li>
+                  </ul>
+                </li>
+                </ul>
+              </li>
+              <li>
+                <div class="anatomy-part">
+                  <code>&lt;tbody></code>
+                  <span class="anatomy-role">Body row group.</span>
+                </div>
+                <ul class="anatomy-tree">
+                <li>
+                  <div class="anatomy-part">
+                    <code>&lt;tr></code>
+                    <span class="anatomy-count">×3</span>
+                    <span class="anatomy-role">One row.</span>
+                  </div>
+                  <ul class="anatomy-tree">
+                  <li>
+                    <div class="anatomy-part">
+                      <code>&lt;td></code>
+                      <span class="anatomy-role">A data cell.</span>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="anatomy-part">
+                      <code>&lt;td class=&quot;table-num&quot;></code>
+                      <span class="anatomy-count">×2</span>
+                      <span class="anatomy-role">Right-aligns a number column's header and cells, with digits of one width so they line up and no line breaks.</span>
+                    </div>
+                  </li>
+                  </ul>
+                </li>
+                </ul>
+              </li>
+              </ul>
+            </li>
+            </ul>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="property-grid-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="property-grid-js-propertyGrid" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.propertyGrid</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// call it yourself — after adding markup, or to drive it
+WebziconUI.propertyGrid.init(host, opts);
+
+el.addEventListener('webzicon:object-change', (event) => {
+    event.detail.object;
+});
+
+el.addEventListener('webzicon:property-change', (event) => {
+    event.detail.object;
+    event.detail.key;
+    event.detail.value;
+    event.detail.reset;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-pg-group</code></td><td>Option</td><td class="desc">Group heading a property grid row belongs under.</td></tr>
+        <tr><td><code>data-pg-in-group</code></td><td>Option</td><td class="desc">Marks a row as sitting inside a group, for collapsing with its heading.</td></tr>
+        <tr><td><code>data-pg-key</code></td><td>Option</td><td class="desc">Property name a grid row edits — the key reported by webzicon:property-change.</td></tr>
+        <tr><td><code>data-pg-tab</code></td><td>Option</td><td class="desc">Which property grid tab the row appears on.</td></tr>
+        <tr><td><code>data-date-picker</code></td><td>State</td><td class="desc">Attaches the calendar dialog to the date field.</td></tr>
+        <tr><td><code>data-multi-select</code></td><td>State</td><td class="desc">Turns the wrapper into a multi-select with chips for the chosen values.</td></tr>
+        <tr><td><code>data-time-picker</code></td><td>State</td><td class="desc">Attaches the time list to the field.</td></tr>
+        <tr><td><code>data-tooltip</code></td><td>State</td><td class="desc">Written by the library — style or assert against it.</td></tr>
+        <tr><td><code>data-tooltip-title</code></td><td>State</td><td class="desc">Written by the library — style or assert against it.</td></tr>
+      </tbody>
+    </table>
+    <table class="doc-prop-table">
+      <thead><tr><th>Event</th><th>event.detail</th><th class="desc">When it fires</th></tr></thead>
+      <tbody>
+        <tr><td><code>webzicon:object-change</code></td><td><code>object</code></td><td class="desc">Someone chose another object in the property grid's selector; load its properties with grid.load().</td></tr>
+        <tr><td><code>webzicon:property-change</code></td><td><code>object</code>, <code>key</code>, <code>value</code>, <code>reset</code></td><td class="desc">A property was edited in the property grid, or its Reset put the default back (reset is true then). A number outside its range is refused and fires nothing.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/property-grid.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Property%20Grid&amp;body=Page%3A%20Property%20Grid%20(%3Fpage%3Dproperty-grid)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fproperty-grid.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=permission-matrix">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Permission Matrix</span>
+      <span class="doc-pager-group">Data Display</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=status-dots">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Status Indicators</span>
+      <span class="doc-pager-group">Data Display</span>
+    </a>
+</nav>
+</div>

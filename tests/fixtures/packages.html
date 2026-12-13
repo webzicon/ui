@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Packages fixture</title>
+  <script>
+    /* ?mode=bundle (default) | packages | min | core: which build to load.
+       Stylesheets go in the head now; scripts are added at the end of the
+       body with async = false, so they still run in order. */
+    (function () {
+      var mode = new URLSearchParams(location.search).get('mode') || 'bundle';
+      var all = ['theming', 'forms', 'navigation', 'data', 'patterns', 'content', 'property-grid', 'splitter', 'color-picker', 'data-viz', 'data-viz-extra', 'flair', 'toc'];
+      var css;
+      var js;
+      if (mode === 'bundle') {
+        css = ['../../webzicon-ui.css'];
+        js = ['../../webzicon-ui.js'];
+      } else {
+        var min = mode === 'min' ? '.min' : '';
+        var list = mode === 'core' ? [] : all;
+        var href = function (p, ext) { return '../../packages/webzicon-' + p + min + ext; };
+        css = [href('core', '.css')].concat(list.map(function (p) { return href(p, '.css'); }));
+        js = [href('core', '.js')].concat(list.filter(function (p) { return p !== 'theming'; }).map(function (p) { return href(p, '.js'); }));
+      }
+      /* scripts wait for every stylesheet, as they would on a real page where
+         the links come first; a component that measures (the splitter) must
+         see its CSS */
+      var pending = css.length;
+      window.__stylesReady = new Promise(function (resolve) {
+        css.forEach(function (h) {
+          var link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = h;
+          link.onload = link.onerror = function () { if (--pending === 0) resolve(); };
+          document.head.appendChild(link);
+        });
+      });
+      window.__scripts = js;
+    })();
+  </script>
+  <link rel="stylesheet" href="../../webzicon-icons.css">
+</head>
+<body>
+  <h1>Packages fixture</h1>
+  <main id="sample">
+    <button type="button" class="btn btn-primary" id="s-btn">Save</button>
+    <span class="badge badge-sky" id="s-badge">Sky</span>
+    <div class="card" id="s-card"><div class="card-body">Card</div></div>
+    <div class="dropdown" data-dropdown id="s-dd">
+      <button class="dropdown-trigger btn" type="button">Choose</button>
+      <div class="dropdown-menu hidden"><div class="dropdown-items"><div class="dropdown-item">One</div></div></div>
+    </div>
+    <div class="autocomplete" data-autocomplete data-options="Alpha,Beta" id="s-auto"><input type="text" class="form-input" aria-label="Pick"></div>
+    <div class="menu" data-menu id="s-menu"><button class="btn menu-trigger" type="button">Actions</button><div class="menu-list hidden"><button class="menu-item" type="button">Open</button></div></div>
+    <table class="table" data-sortable id="s-table"><thead><tr><th data-sort="text">Name</th></tr></thead><tbody><tr><td>B</td></tr><tr><td>A</td></tr></tbody></table>
+    <section class="expander" data-expander id="s-exp"><div class="expander-header"><button type="button" class="expander-toggle" aria-expanded="false" aria-controls="s-exp-body">Expand</button></div><div class="expander-body" id="s-exp-body">Body</div></section>
+    <span class="icon-tile tint-emerald" id="s-tile"><span class="icon icon-cart" aria-hidden="true"></span></span>
+    <pre class="code-block" data-code-block="sql" id="s-code">SELECT 1 -- one</pre>
+    <article class="prose" id="s-prose"><h5>Five</h5><p>Text</p></article>
+    <div class="splitter" data-splitter id="s-split" style="height:6rem"><div class="splitter-pane">A</div><div class="splitter-pane">B</div></div>
+    <input type="text" data-color-picker value="#336699" aria-label="Colour" id="s-color">
+    <div class="flip-card" data-flip id="s-flip"><div class="flip-card-inner"><div class="flip-card-face flip-card-front">Front</div><div class="flip-card-face flip-card-back">Back</div></div></div>
+    <div class="theme-switch" role="radiogroup" aria-label="Theme" data-theme-switch id="s-theme">
+      <label class="theme-switch-option"><input type="radio" value="system"><span class="theme-switch-label">System</span></label>
+      <label class="theme-switch-option"><input type="radio" value="light"><span class="theme-switch-label">Light</span></label>
+    </div>
+  </main>
+  <script>
+    /* __scriptsReady settles once the last script has run, so a test can
+       wait for every package rather than only for core */
+    window.__scriptsReady = window.__stylesReady.then(function () {
+      return new Promise(function (resolve) {
+        window.__scripts.forEach(function (src, i) {
+          var s = document.createElement('script');
+          s.src = src;
+          s.async = false;
+          if (i === window.__scripts.length - 1) s.onload = s.onerror = function () { resolve(); };
+          document.body.appendChild(s);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

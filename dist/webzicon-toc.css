@@ -1,0 +1,299 @@
+/*! Webzicon In-Page Nav (progress-nav scrollspy) v1.0.0 — standalone build
+ *  Generated from src/components.css by build/standalone.mjs — do not edit.
+ *  MIT License. https://github.com/webzicon/ui
+ *
+ *  Theming: the rules use design-token custom properties; the defaults
+ *  below are scoped to .toc-nav so they never leak into your page.
+ *  Override any of them (or --toc-indicator / --toc-track / --toc-stroke)
+ *  on .toc-nav to restyle. The dark block applies under
+ *  [data-theme="dark"], a .dark ancestor, or .dark on the nav itself. */
+
+.toc-nav {
+  --color-primary-text: #2563eb;
+  --border-strong: #d1d5db;
+  --text-sm: 0.875rem;
+  --space-2: 0.5rem;
+  --text-xs: 0.75rem;
+  --font-semibold: 600;
+  --text-softer: #4b5563;
+  --font-medium: 500;
+  --transition-fast: 150ms cubic-bezier(0.42, 0, 0.58, 1);
+  --space-5: 1.25rem;
+  --space-1: 0.25rem;
+  --space-1-5: 0.375rem;
+  --radius-sm: 0.375rem;
+  --text: #111827;
+  --hover-soft: #f9fafb;
+  --color-primary-ring: #3b82f6;
+  --space-3: 0.75rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --surface-raised: #ffffff;
+  --border: #e5e7eb;
+  --radius-lg: 0.625rem;
+  --space-4: 1rem;
+}
+
+[data-theme="dark"] .toc-nav,
+.dark .toc-nav,
+.toc-nav.dark {
+  --color-primary-text: #60a5fa;
+  --border-strong: #4b5563;
+  --text-sm: 0.875rem;
+  --space-2: 0.5rem;
+  --text-xs: 0.75rem;
+  --font-semibold: 600;
+  --text-softer: #d1d5db;
+  --font-medium: 500;
+  --transition-fast: 150ms cubic-bezier(0.42, 0, 0.58, 1);
+  --space-5: 1.25rem;
+  --space-1: 0.25rem;
+  --space-1-5: 0.375rem;
+  --radius-sm: 0.375rem;
+  --text: #f3f4f6;
+  --hover-soft: rgba(55, 65, 81, 0.3);
+  --color-primary-ring: #3b82f6;
+  --space-3: 0.75rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --surface-raised: #1f2937;
+  --border: #374151;
+  --radius-lg: 0.625rem;
+  --space-4: 1rem;
+}
+
+/* ==========  IN-PAGE NAV (progress-nav scrollspy TOC)  ========== */
+/* <nav class="toc-nav" data-toc data-toc-for="#content"></nav>
+   webzicon-ui.js builds the header, animated SVG progress indicator, and
+   nested link list from the target's headings, and tracks the reading
+   position while scrolling (nested scroll containers included). Theme via
+   --toc-* custom properties; all default to semantic tokens.
+   .toc-layout puts an article and its nav side by side; under 44rem of its
+   own width the nav moves above the article and folds into an "On this
+   page" button (data-toc-collapse folds it at any width). Logical
+   properties throughout, so the track and indents follow dir="rtl". */
+
+.toc-nav {
+  --toc-indicator: var(--color-primary-text);
+  --toc-track: var(--border-strong);
+  --toc-stroke: 2px;
+
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.toc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.toc-title {
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  color: var(--text-softer);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+.toc-progress {
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  color: var(--color-primary-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.toc-body {
+  position: relative;
+  display: flex;
+}
+
+.toc-svg {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  width: 16px;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.toc-track {
+  stroke: var(--toc-track);
+  stroke-width: var(--toc-stroke);
+}
+
+.toc-indicator {
+  stroke: var(--toc-indicator);
+  stroke-width: calc(var(--toc-stroke) + 1px);
+  transition: stroke-dasharray var(--transition-fast), stroke-dashoffset var(--transition-fast);
+}
+
+.toc-links {
+  flex: 1;
+  min-width: 0;
+  padding-inline-start: var(--space-5);
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-item {
+  margin: 0;
+  padding: 0;
+}
+
+.toc-link {
+  display: block;
+  padding: var(--space-1) var(--space-1-5);
+  color: var(--text-softer);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+  overflow-wrap: anywhere; /* long unbroken headings wrap instead of overflowing */
+}
+
+.toc-link:hover {
+  color: var(--text);
+  background: var(--hover-soft);
+}
+
+.toc-link[aria-current]:not([aria-current="false"]) {
+  color: var(--color-primary-text);
+  font-weight: var(--font-medium);
+}
+
+.toc-link:focus-visible {
+  outline: 2px solid var(--color-primary-ring);
+  outline-offset: -2px;
+}
+
+/* deeper headings indent and shrink */
+.toc-level-3 { padding-inline-start: calc(var(--space-1-5) + var(--space-3)); font-size: var(--text-xs); }
+.toc-level-4 { padding-inline-start: calc(var(--space-1-5) + var(--space-6)); font-size: var(--text-xs); }
+.toc-level-5,
+.toc-level-6 { padding-inline-start: calc(var(--space-1-5) + var(--space-8)); font-size: var(--text-xs); }
+
+/* with data-toc-title="" the header holds only the hidden fold button */
+.toc-header-bare { margin-bottom: 0; }
+
+/* the fold-up button: hidden until the nav is folded */
+.toc-toggle {
+  display: none;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-2) var(--space-1);
+  font: inherit;
+  font-weight: var(--font-semibold);
+  color: var(--text);
+  text-align: start;
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.toc-toggle::after {
+  content: "" / "";
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin-inline-start: auto;
+  flex-shrink: 0;
+  background-color: var(--text-softer);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform var(--transition-fast);
+}
+.toc-toggle[aria-expanded="true"]::after { transform: rotate(180deg); }
+.toc-toggle:hover { background: var(--hover-soft); }
+.toc-toggle:focus-visible {
+  outline: 2px solid var(--color-primary-ring);
+  outline-offset: -2px;
+}
+
+/* folded: the nav becomes a bordered box, the button replaces the title,
+   and the list shows when open */
+.toc-nav[data-toc-collapse] {
+  padding: var(--space-1) var(--space-3);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.toc-nav[data-toc-collapse] .toc-toggle { display: flex; }
+.toc-nav[data-toc-collapse] .toc-title { display: none; }
+.toc-nav[data-toc-collapse] .toc-header { margin-bottom: 0; gap: var(--space-2); }
+.toc-nav[data-toc-collapse]:not(.is-open) .toc-body { display: none; }
+.toc-nav[data-toc-collapse].is-open .toc-body {
+  margin-block: var(--space-1) var(--space-2);
+  animation: toc-open var(--transition-fast) both;
+}
+
+@keyframes toc-open {
+  from { opacity: 0; transform: translateY(-0.25rem); }
+}
+
+/* An article beside its nav:
+   <div class="toc-layout">
+     <article id="guide">…</article>
+     <nav data-toc data-toc-for="#guide"></nav>
+   </div>
+   The nav keeps --toc-width (13rem) at the end side and sticks --toc-top
+   from the top of the window while the article scrolls past. */
+.toc-layout {
+  container: toc-layout / inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-4) var(--space-8);
+}
+.toc-layout > :not(.toc-nav) {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.toc-layout > .toc-nav {
+  flex: 0 0 var(--toc-width, 13rem);
+  position: sticky;
+  top: var(--toc-top, var(--space-4));
+}
+
+@container toc-layout (max-width: 43.99rem) {
+  .toc-layout > :not(.toc-nav),
+  .toc-layout > .toc-nav { flex-basis: 100%; }
+  .toc-layout > .toc-nav {
+    order: -1;
+    position: static;
+    padding: var(--space-1) var(--space-3);
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+  .toc-layout > .toc-nav .toc-toggle { display: flex; }
+  .toc-layout > .toc-nav .toc-title { display: none; }
+  .toc-layout > .toc-nav .toc-header { margin-bottom: 0; gap: var(--space-2); }
+  .toc-layout > .toc-nav:not(.is-open) .toc-body { display: none; }
+  .toc-layout > .toc-nav.is-open .toc-body {
+    margin-block: var(--space-1) var(--space-2);
+    animation: toc-open var(--transition-fast) both;
+  }
+}
+
+@media print {
+  .toc-nav { display: none; }
+}
+
+/* The library's global reduced-motion rule isn't part of this build, so
+   honor the preference for the component's own transitions here. */
+@media (prefers-reduced-motion: reduce) {
+  .toc-nav *,
+  .toc-nav *::before,
+  .toc-nav *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

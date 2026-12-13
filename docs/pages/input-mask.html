@@ -1,0 +1,316 @@
+<div class="doc-content" data-slug="input-mask" data-title="Input Masking">
+  <h1 class="sr-only" tabindex="-1">Input Masking — Webzicon UI documentation</h1>
+<section id="input-mask" class="doc-section">
+  <h2 class="doc-section-title">Input Masking</h2>
+  <p class="doc-requires"><span class="badge badge-blue">Requires webzicon-ui.js</span><span>Needs <code>webzicon-ui.js</code> for <code>data-mask</code>, <code>data-mask-pattern</code>.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In the <a href="?page=packages#pkg-forms">Advanced form controls</a> (<code>webzicon-forms</code>) package. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">Formats what is typed into a familiar shape as it goes, so a phone number looks like one before anyone submits it. A mask is a formatting aid and nothing more: it never blocks a submission, never validates, and never replaces a check on the server. Use it where the format is fixed and widely recognized. Do not use it where the shape varies, such as international phone numbers, postal codes outside one country, or anything a person might enter in more than one form.</p>
+
+  <div id="input-mask-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use an input mask on a field whose format is fixed and widely recognized: a ten-digit phone number, a ZIP code, a tax ID, or an internal reference with one known shape. Skip it when the shape varies, and use a plain <a href="?page=inputs">text input</a> with clear help text instead.</p>
+    <p class="doc-section-desc">A mask only formats, so checking the value is still the job of <a href="?page=validation">validation</a> and your server. For a date, use the <a href="?page=date-input">date input</a> or the <a href="?page=date-picker">date picker</a>. For a short one-time code, use the <a href="?page=pin-input">PIN input</a>.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="mask-builtin" class="doc-subsection">
+      <h2 class="doc-subsection-title">Built-in masks</h2>
+      <p class="doc-section-desc">Four come with the library. <code>data-mask="phone"</code> gives (000) 000-0000, <code>"zip"</code> gives five digits with the plus-four dash appearing only if someone keeps typing, <code>"ein"</code> gives an employer tax ID, 00-0000000, and <code>"ssn"</code> gives 000-00-0000 for the rare form that truly needs one. Set a placeholder showing the same shape, so the format is visible before the first keystroke. Edit in the middle of a value and the cursor stays where you are typing.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: type digits, then fix one in the middle</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields stack">
+            <div class="form-group">
+              <label class="form-label" for="doc-mask-phone">Phone for delivery questions</label>
+              <input type="tel" id="doc-mask-phone" class="form-input" data-mask="phone" placeholder="(000) 000-0000" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-mask-zip">ZIP code</label>
+              <input type="text" id="doc-mask-zip" class="form-input" data-mask="zip" placeholder="00000" autocomplete="off" inputmode="numeric">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-mask-ein">Wholesale customer's tax ID (EIN)</label>
+              <input type="text" id="doc-mask-ein" class="form-input" data-mask="ein" placeholder="00-0000000" autocomplete="off" inputmode="numeric">
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields stack"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-mask-phone"&gt;Phone for delivery questions&lt;/label&gt;
+    &lt;input type="tel" id="doc-mask-phone" class="form-input" data-mask="phone" placeholder="(000) 000-0000" autocomplete="off"&gt;
+  &lt;/div&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-mask-zip"&gt;ZIP code&lt;/label&gt;
+    &lt;input type="text" id="doc-mask-zip" class="form-input" data-mask="zip" placeholder="00000" autocomplete="off" inputmode="numeric"&gt;
+  &lt;/div&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-mask-ein"&gt;Wholesale customer's tax ID (EIN)&lt;/label&gt;
+    &lt;input type="text" id="doc-mask-ein" class="form-input" data-mask="ein" placeholder="00-0000000" autocomplete="off" inputmode="numeric"&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('#doc-mask-phone');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="mask-custom" class="doc-subsection">
+      <h2 class="doc-subsection-title">A pattern of your own</h2>
+      <p class="doc-section-desc"><code>data-mask-pattern</code> takes a pattern where <code>#</code> is a digit, <code>A</code> a letter (shown in capitals) and <code>*</code> a letter or digit; everything else, fixed letters included, is punctuation put in as the person reaches it. That covers the internal formats every business has: an order number, a product code, a discount code. Keep the pattern to something people already recognize from a receipt or an email, because a mask that imposes an unfamiliar shape makes the field harder rather than easier.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: type 20260051, then dsk0042</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields stack">
+            <div class="form-group">
+              <label class="form-label" for="doc-mask-order">Order number</label>
+              <input type="text" id="doc-mask-order" class="form-input" data-mask-pattern="WZ-####-####" placeholder="WZ-2026-0051" autocomplete="off" inputmode="numeric">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-mask-sku">Product code</label>
+              <input type="text" id="doc-mask-sku" class="form-input" data-mask-pattern="AAA-####" placeholder="DSK-0042" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-mask-promo">Discount code</label>
+              <input type="text" id="doc-mask-promo" class="form-input" data-mask-pattern="****-****" placeholder="SAVE-10AB" autocomplete="off">
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields stack"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-mask-order"&gt;Order number&lt;/label&gt;
+    &lt;input type="text" id="doc-mask-order" class="form-input" data-mask-pattern="WZ-####-####" placeholder="WZ-2026-0051" autocomplete="off" inputmode="numeric"&gt;
+  &lt;/div&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-mask-sku"&gt;Product code&lt;/label&gt;
+    &lt;input type="text" id="doc-mask-sku" class="form-input" data-mask-pattern="AAA-####" placeholder="DSK-0042" autocomplete="off"&gt;
+  &lt;/div&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-mask-promo"&gt;Discount code&lt;/label&gt;
+    &lt;input type="text" id="doc-mask-promo" class="form-input" data-mask-pattern="****-****" placeholder="SAVE-10AB" autocomplete="off"&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('#doc-mask-order');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="mask-raw" class="doc-subsection">
+      <h2 class="doc-subsection-title">Sending the value without punctuation</h2>
+      <p class="doc-section-desc">A form posts what the field shows, punctuation and all. When your server wants only what was typed into the slots, add <code>data-mask-raw</code> with a field name: the library keeps a hidden field of that name holding the bare value, while the visible field keeps the friendly shape.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: watch both values</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-mask-rawdemo">Phone</label>
+              <input type="tel" id="doc-mask-rawdemo" class="form-input" name="phone_display" data-mask="phone" data-mask-raw="phone" placeholder="(000) 000-0000" autocomplete="off" aria-describedby="doc-mask-rawout">
+              <p class="form-help" id="doc-mask-rawout">Would submit phone=<code id="doc-mask-rawval">(empty)</code></p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-mask-rawdemo"&gt;Phone&lt;/label&gt;
+    &lt;input type="tel" id="doc-mask-rawdemo" class="form-input" name="phone_display" data-mask="phone" data-mask-raw="phone" placeholder="(000) 000-0000" autocomplete="off" aria-describedby="doc-mask-rawout"&gt;
+    &lt;p class="form-help" id="doc-mask-rawout"&gt;Would submit phone=&lt;code id="doc-mask-rawval"&gt;(empty)&lt;/code&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+var field = document.getElementById('doc-mask-rawdemo');
+var out = document.getElementById('doc-mask-rawval');
+if (!field || !out) return;
+/* read after the library has updated the hidden field */
+field.addEventListener('input', function () {
+  setTimeout(function () {
+    var hidden = field.parentNode.querySelector('input[type="hidden"][name="phone"]');
+    out.textContent = hidden &amp;&amp; hidden.value ? hidden.value : '(empty)';
+  }, 0);
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="mask-care" class="doc-subsection">
+      <h2 class="doc-subsection-title">What a mask must not do</h2>
+      <p class="doc-section-desc">Paste has to keep working. Copying a reference number out of an email is the most common way these fields get filled, and the library's masks accept a paste and format it. The mask also never decides whether the value is acceptable: it will happily format nine digits of a phone number, so check separately and say what is wrong in a <code>.form-error</code>, and check on the server too, since anything that reaches your API may never have passed through the mask.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Preview: formatted, and still wrong</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-mask-err">Phone <span class="required" aria-hidden="true">*</span></label>
+              <input type="tel" id="doc-mask-err" class="form-input" data-mask="phone" value="5550101" required aria-invalid="true" aria-describedby="doc-mask-err-msg">
+              <p class="form-error" id="doc-mask-err-msg">Enter all ten digits, including the area code.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-mask-err"&gt;Phone &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+    &lt;input type="tel" id="doc-mask-err" class="form-input" data-mask="phone" value="5550101" required aria-invalid="true" aria-describedby="doc-mask-err-msg"&gt;
+    &lt;p class="form-error" id="doc-mask-err-msg"&gt;Enter all ten digits, including the area code.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('#doc-mask-err');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="mask-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Characters appearing that nobody typed are disorienting if you cannot see them, so say what the field expects in help text or the label rather than relying on the shape emerging as people go. "Enter your ten-digit phone number" costs one line and removes the surprise.</p>
+    <p class="doc-section-desc">A digits-only pattern gets <code>inputmode="numeric"</code> so a phone offers the number pad; a pattern with letters keeps the full keyboard. Set <code>autocomplete</code> honestly: <code>tel</code> and <code>postal-code</code> let the browser fill the field, and a mask formats what autofill inserts just as it formats typing. Do not set <code>autocomplete="off"</code> on a field a browser could reasonably fill; the examples here do it only because they are demonstrations rather than real forms.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Attributes</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;!-- built in: phone, zip, ein, ssn --&gt;
+&lt;input type="tel" class="form-input" data-mask="phone"
+       placeholder="(000) 000-0000" autocomplete="tel"&gt;
+
+&lt;!-- your own shape: # a digit, A a letter, * either; the rest is punctuation --&gt;
+&lt;input type="text" class="form-input" data-mask-pattern="WZ-####-####"
+       placeholder="WZ-2026-0051" inputmode="numeric"&gt;
+
+&lt;!-- also post the bare value in a hidden field named "phone" --&gt;
+&lt;input type="tel" class="form-input" data-mask="phone" data-mask-raw="phone"&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var field = document.getElementById('doc-mask-rawdemo');
+    var out = document.getElementById('doc-mask-rawval');
+    if (!field || !out) return;
+    /* read after the library has updated the hidden field */
+    field.addEventListener('input', function () {
+      setTimeout(function () {
+        var hidden = field.parentNode.querySelector('input[type="hidden"][name="phone"]');
+        out.textContent = hidden && hidden.value ? hidden.value : '(empty)';
+      }, 0);
+    });
+  });
+</script>
+
+
+<section id="input-mask-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;form-group&quot;></code>
+          <span class="anatomy-count">×3</span>
+          <span class="anatomy-role">One field and everything belonging to it: label, control, help, error.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;label class=&quot;form-label&quot;></code>
+            <span class="anatomy-role">The label; connect it to its control with <code>for</code>.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;input class=&quot;form-input&quot; data-mask></code>
+            <span class="anatomy-role">A text-like input.</span>
+          </div>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="input-mask-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="input-mask-js-data-mask" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>data-mask</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-mask]');</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-mask</code></td><td>Option</td><td class="desc">Applies a built-in input mask: phone, zip, ein or ssn; data-mask-pattern sets your own.</td></tr>
+        <tr><td><code>data-mask-pattern</code></td><td>Option</td><td class="desc">Pattern for a custom mask: # is a digit, A a letter, * a letter or digit, and anything else is punctuation.</td></tr>
+        <tr><td><code>data-mask-raw</code></td><td>Option</td><td class="desc">Name of a hidden field the library keeps holding only what went into the mask's slots.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div id="input-mask-js-data-mask-pattern" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>data-mask-pattern</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-mask-pattern]');</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-mask</code></td><td>Option</td><td class="desc">Applies a built-in input mask: phone, zip, ein or ssn; data-mask-pattern sets your own.</td></tr>
+        <tr><td><code>data-mask-pattern</code></td><td>Option</td><td class="desc">Pattern for a custom mask: # is a digit, A a letter, * a letter or digit, and anything else is punctuation.</td></tr>
+        <tr><td><code>data-mask-raw</code></td><td>Option</td><td class="desc">Name of a hidden field the library keeps holding only what went into the mask's slots.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/input-mask.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Input%20Masking&amp;body=Page%3A%20Input%20Masking%20(%3Fpage%3Dinput-mask)%0ASource%3A%20docs%2Fsrc%2Fpages%2Finput-mask.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=date-picker">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Date Picker</span>
+      <span class="doc-pager-group">Pickers &amp; Rich Inputs</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=multi-select">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Multi-Select</span>
+      <span class="doc-pager-group">Pickers &amp; Rich Inputs</span>
+    </a>
+</nav>
+</div>

@@ -1,0 +1,111 @@
+<section id="char-counter" class="doc-section">
+  <h2 class="doc-section-title">Character Counter</h2>
+  <p class="doc-section-desc">Adds a live count of what is left to any field with a <code>maxlength</code>. It exists because a limit without a counter is a trap: the field simply stops accepting characters, usually mid-word, and most people assume their keyboard has failed rather than that they have reached a limit nobody mentioned. Add <code>data-char-counter</code> and the library adds the count, connects it to the field, tells a screen reader once typing pauses, and turns it red as the limit approaches.</p>
+
+  <div id="char-counter-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use the character counter on any field with a real <code>maxlength</code>, whether a <a href="textarea.html">textarea</a> or a single-line <a href="inputs.html">text input</a>, so the limit is known before anyone runs into it. The counter reads its limit from <code>maxlength</code>, so a field with no limit has nothing to count.</p>
+    <p class="doc-section-desc">For a value with a fixed length and shape, such as a phone number or a verification code, an <a href="input-mask.html">input mask</a> or the <a href="pin-input.html">PIN input</a> shows the length better than a countdown.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="cc-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">The counter reads the limit from the field's own <code>maxlength</code>, so there is one number to keep right rather than two. It works on a textarea or a single-line input, anywhere a limit exists, and it goes after any help text that follows the field, so the field's own help reads first.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: type toward 120</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-cc-gift">Gift message <span class="hint">120 characters</span></label>
+              <textarea id="doc-cc-gift" class="form-textarea" rows="3" maxlength="120" data-char-counter aria-describedby="doc-cc-gift-help"></textarea>
+              <p class="form-help" id="doc-cc-gift-help">Printed on a card in the box.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="cc-limits" class="doc-subsection">
+      <h2 class="doc-subsection-title">Choosing the limit</h2>
+      <p class="doc-section-desc">Set the limit to what the system genuinely cannot store or print, not to what you would prefer people wrote. A short limit on a free-text field forces someone to cut a real answer, and the cut version is what your records keep. Where the limit is generous, the counter is quiet reassurance rather than pressure; where it is tight, say so in the label as well, so the constraint is known before the typing starts.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: a tight limit and a generous one</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-cc-title">Product name <span class="hint">60 characters</span></label>
+              <input type="text" id="doc-cc-title" class="form-input" maxlength="60" data-char-counter value="Walnut desk organizer">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-cc-notes">Note for the packer</label>
+              <textarea id="doc-cc-notes" class="form-textarea" rows="3" maxlength="500" data-char-counter aria-describedby="doc-cc-notes-help"></textarea>
+              <p class="form-help" id="doc-cc-notes-help">Plenty of room; the count is only there so the end is not a surprise.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="cc-warn" class="doc-subsection">
+      <h2 class="doc-subsection-title">Approaching the limit</h2>
+      <p class="doc-section-desc">The counter takes <code>.char-counter-warn</code> as the remaining count gets low, which turns it red. Color is the secondary signal and the number is the primary one: someone who cannot distinguish the red still reads "4 characters remaining", which is the part that matters. A text message has a hard 160-character limit, so try it there.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: type past 140</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-cc-sms">Text message update <span class="hint">160 characters</span></label>
+              <textarea id="doc-cc-sms" class="form-textarea" rows="3" maxlength="160" data-char-counter>Your Order Desk order WZ-2026-0051 has shipped. Track it at the link in your email, or reply STOP to end texts about this order.</textarea>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+      <div class="doc-callout doc-callout-info">
+        <div>Counting up to a limit, as in "62 / 80", reads as a target and quietly encourages people to fill it. Counting down what remains reads as a budget. The library counts down for that reason.</div>
+      </div>
+    </div>
+
+    <div id="cc-paste" class="doc-subsection">
+      <h2 class="doc-subsection-title">A paste that does not fit</h2>
+      <p class="doc-section-desc">The browser enforces <code>maxlength</code> by cutting a paste that is too long, silently. The counter notices and says so on the same line, in red, such as "12 characters from your paste did not fit.", so the person knows the end of what they pasted is missing and can shorten it. The note stays until the next edit, and a screen reader hears it with the count.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: copy this sentence, paste it twice</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <p class="form-help">Please wrap the lamp separately and add extra padding around the shade.</p>
+            <div class="form-group">
+              <label class="form-label" for="doc-cc-paste">Packing instructions <span class="hint">100 characters</span></label>
+              <textarea id="doc-cc-paste" class="form-textarea" rows="3" maxlength="100" data-char-counter></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cc-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The count is connected to the field with <code>aria-describedby</code>, so it is read out when focus arrives: someone hears the limit before they start typing rather than discovering it by running into it. While they type, the visible count changes with every key, but a screen reader hears it only once typing pauses for a second, through a hidden polite live region. Announcing every keystroke would leave a fast typist followed by a queue of numbers, which is why the two are separate.</p>
+    <p class="doc-section-desc">Because the field keeps its native <code>maxlength</code>, the browser still enforces the limit even with JavaScript unavailable: the counter is an enhancement on top of behavior that already works, not the thing doing the work.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Classes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;label class="form-label" for="gift"&gt;
+    Gift message &lt;span class="hint"&gt;120 characters&lt;/span&gt;
+&lt;/label&gt;
+&lt;textarea id="gift" class="form-textarea" rows="3"
+          maxlength="120" data-char-counter&gt;&lt;/textarea&gt;
+
+&lt;!-- webzicon-ui.js adds the count after the field (and after any help
+     text that follows it), links it with aria-describedby, tells a screen
+     reader once typing pauses, adds .char-counter-warn near the limit, and
+     says when a paste was cut --&gt;</pre></div>
+    </div>
+  </div>
+</section>

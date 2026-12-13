@@ -1,0 +1,844 @@
+<div class="doc-content" data-slug="accessibility" data-title="Accessibility">
+  <h1 class="sr-only" tabindex="-1">Accessibility — Webzicon UI documentation</h1>
+<!-- ============================================================ -->
+<!--  ACCESSIBILITY                                               -->
+<!-- ============================================================ -->
+<section id="accessibility" class="doc-section">
+  <h2 class="doc-section-title">Accessibility</h2>
+  <p class="doc-section-desc">The library targets WCAG 2.1 AA, and its targets meet the WCAG 2.2 minimum size. The stylesheet handles contrast, focus, motion and high contrast, and <code>webzicon-ui.js</code> gives the interactive components the keyboard and screen reader behavior of the ARIA Authoring Practices Guide (APG). That still leaves part of the work to your application: the words, the labels, the page structure and the order things come in. This page says which part is which, lists every component's keys, and shows how to test your own pages.</p>
+
+  <div id="a11y-split" class="doc-subsection">
+    <h2 class="doc-subsection-title">What the library does, and what you do</h2>
+    <p class="doc-section-desc">Each row is one area of WCAG. The middle column is done for you once you link the files. The last column is what only your application can do, because it depends on your content.</p>
+    <div class="doc-table-scroll" tabindex="0" role="region" aria-label="What the library does and what you do">
+      <table class="doc-prop-table doc-a11y-split">
+        <thead><tr><th scope="col">Area</th><th scope="col">The library</th><th scope="col">Your application</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Contrast</th><td>Every text and surface pair in the light, dark and high contrast themes passes AA. The tests run axe on every documentation page in light and dark, and on the templates in high contrast too.</td><td>Check colors you add. The <a href="?page=theme-generator">Theme Generator</a> checks an accent of your own.</td></tr>
+          <tr><th scope="row">Focus</th><td>A ring on every focusable element, the same distance from each control, inside menus and lists as well.</td><td>Never remove it with <code>outline: none</code>. Give a control of your own the same ring.</td></tr>
+          <tr><th scope="row">Keyboard</th><td>Menus, tabs, listboxes, grids, trees and dialogs follow the APG keyboard patterns, listed under <a href="#a11y-keyboard">Keyboard</a> below.</td><td>Use real <code>&lt;button&gt;</code> and <code>&lt;a&gt;</code> elements, and keep the source order the reading order.</td></tr>
+          <tr><th scope="row">Screen readers</th><td>Roles, states and names on the parts the script drives, and polite announcements for toasts, counts and loading.</td><td>Label every field and icon-only button, write alt text, and announce updates the library does not know about.</td></tr>
+          <tr><th scope="row">Motion</th><td>Honors <code>prefers-reduced-motion</code>, and offers an in-app Reduced setting.</td><td>Time your own animation with the duration tokens, so it stops too.</td></tr>
+          <tr><th scope="row">High contrast</th><td>Draws real borders and system colors in Windows high contrast (<code>forced-colors</code>), and ships a high contrast theme.</td><td>Never carry meaning in a background color alone in your own CSS.</td></tr>
+          <tr><th scope="row">Text size and zoom</th><td>Sizes in rem, fluid layouts that reflow on narrow screens, a remembered text size, and field text of at least 16 px on touch screens.</td><td>Avoid fixed heights on anything holding text, and test at 200% and 400%.</td></tr>
+          <tr><th scope="row">Forms</th><td>Error, help and required styles, and the <a href="?page=validation">validation</a> and error summary patterns.</td><td>Write each error so it says how to fix the field, and link it with <code>aria-describedby</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="a11y-app" class="doc-subsection">
+    <h2 class="doc-subsection-title">What your application must do</h2>
+    <p class="doc-section-desc">These are the checks I run on every page I build with the library. None of them can be done by a stylesheet or a script, and together they catch most of what an audit finds.</p>
+    <ul class="doc-a11y-checks">
+      <li><strong>The page names itself.</strong> Set <code>&lt;html lang="en"&gt;</code> (or your language) and a <code>&lt;title&gt;</code> that changes with each view, such as "Order WZ-2026-0041, Order Desk".</li>
+      <li><strong>Headings and landmarks outline the page.</strong> One <code>&lt;h1&gt;</code>, headings that never skip a level, and <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code> and <code>&lt;footer&gt;</code> around the parts they name. A skip link comes first (see below).</li>
+      <li><strong>Every control has a name.</strong> A <code>&lt;label&gt;</code> for each field, and <code>.sr-only</code> text or <code>aria-label</code> for each icon-only button. A placeholder is not a label.</li>
+      <li><strong>Images say what they show.</strong> Alt text for an image that carries meaning, and <code>alt=""</code> for one that only decorates. An icon beside a word gets <code>aria-hidden="true"</code>.</li>
+      <li><strong>Color is never the only signal.</strong> A status badge has a word, a status dot has a label, and an error has text as well as a red border.</li>
+      <li><strong>Errors say how to fix them.</strong> "Enter a ZIP code with 5 digits", not "Invalid". On submit, focus the error summary and link each error to its field.</li>
+      <li><strong>Links and buttons say where they go.</strong> "View order WZ-2026-0041", not "Click here". A link that opens a new tab says so.</li>
+      <li><strong>Changes are announced.</strong> When something changes away from focus, such as a save that finished or a filter that left 12 orders, say so with a <a href="?page=toasts">toast</a> or a <code>role="status"</code> region.</li>
+      <li><strong>Time limits can be extended.</strong> Use the <a href="?page=session-timeout">session timeout</a> warning rather than signing people out without notice.</li>
+    </ul>
+  </div>
+
+  <div id="a11y-skip" class="doc-subsection">
+    <h2 class="doc-subsection-title">Skip link</h2>
+    <p class="doc-section-desc">A skip link lets a keyboard user jump past the header and navigation straight to the content. Make it the first element inside <code>&lt;body&gt;</code> and point it at your main landmark. It stays out of sight until it takes focus. Inside an <a href="?page=app-shell">app shell</a> the main landmark is <code>.shell-workspace</code>, and <code>tabindex="-1"</code> on it lets the link move focus there.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it: press Start, then Tab, then Enter</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-skip-demo">
+          <button type="button" class="btn btn-secondary btn-sm doc-skip-start">Start</button>
+          <div class="doc-skip-page">
+            <a class="skip-link" href="#doc-skip-main">Skip to main content</a>
+            <nav class="doc-skip-nav" aria-label="Order Desk">
+              <strong>Order Desk</strong>
+              <a href="#doc-skip-main">Dashboard</a>
+              <a href="#doc-skip-main">Orders</a>
+              <a href="#doc-skip-main">Customers</a>
+              <a href="#doc-skip-main">Products</a>
+              <a href="#doc-skip-main">Reports</a>
+            </nav>
+            <div id="doc-skip-main" class="doc-skip-main">
+              <p>Orders needing attention: 3. Focus lands here, and the next Tab goes to <a href="#doc-skip-main">the first order</a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-sample="keep" data-panel="html">&lt;a class="skip-link" href="#main"&gt;Skip to main content&lt;/a&gt;
+&lt;header&gt;…&lt;/header&gt;
+&lt;nav aria-label="Main"&gt;…&lt;/nav&gt;
+&lt;main id="main" tabindex="-1"&gt;…&lt;/main&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <p class="doc-section-desc">Safari leaves links out of the Tab order unless "Press Tab to highlight each item" is on in its settings, so there press Option+Tab to reach the skip link. Without the skip link, the same keyboard user presses Tab six times in this small example to reach the content, and on every page of a real application.</p>
+  </div>
+
+  <div id="a11y-focus" class="doc-subsection">
+    <h2 class="doc-subsection-title">Focus ring</h2>
+    <p class="doc-section-desc">Every focusable element shows a 2px ring in <code>--color-primary-ring</code> when it takes keyboard focus: buttons, fields, plain links in your own content, native checkboxes, and anything you give a <code>tabindex</code>. The rule has no specificity, so each component keeps its own focus style and you can drop any global focus rule of your own. A target with <code>tabindex="-1"</code>, such as the main landmark a skip link moves to, gets no ring, because script put focus there and a ring around a whole region only gets in the way.</p>
+    <p class="doc-section-desc">The ring sits the same distance from every standalone control, so a search field, a select and a button in one row all show the same gap. That gap is <code>--focus-ring-offset</code>, 1px by default. Rings drawn inside an item, such as a menu item, a tree row or a segmented option, keep their own inset, because a ring outside them would run into the item next to them.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it: pick a gap, then Tab through the row</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">CSS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack">
+          <div class="stack-xs">
+            <span class="form-label" id="doc-ring-label">Ring gap (<code>--focus-ring-offset</code>)</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="doc-ring-label" data-ring-offset>
+              <label class="segmented-option"><input type="radio" name="doc-ring" value="0px"><span class="segmented-label">0px</span></label>
+              <label class="segmented-option"><input type="radio" name="doc-ring" value="1px" checked><span class="segmented-label">1px</span></label>
+              <label class="segmented-option"><input type="radio" name="doc-ring" value="2px"><span class="segmented-label">2px</span></label>
+              <label class="segmented-option"><input type="radio" name="doc-ring" value="4px"><span class="segmented-label">4px</span></label>
+            </div>
+          </div>
+          <div class="cluster doc-ring-row" data-ring-row>
+            <label class="sr-only" for="doc-ring-search">Search orders</label>
+            <input id="doc-ring-search" class="form-input" type="search" placeholder="Search orders">
+            <label class="sr-only" for="doc-ring-status">Status</label>
+            <select id="doc-ring-status" class="form-select"><option>All statuses</option><option>Invoiced</option><option>Shipped</option></select>
+            <button type="button" class="btn btn-primary">New order</button>
+            <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox"> Only mine</label>
+            <a href="#a11y-focus">Order WZ-2026-0041</a>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-sample="keep" data-code-language="css" data-panel="html">:root { --focus-ring-offset: 2px; } /* every standalone ring moves out */</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <p class="doc-section-desc">The library does not reset the browser's paragraph, heading and list spacing in your own content, so your prose keeps its ordinary rhythm. Its components do not depend on a reset either: a part written as a <code>&lt;p&gt;</code>, a heading, a <code>&lt;dt&gt;</code> or a <code>&lt;dd&gt;</code> starts with no browser margin, a list the library styles has no bullets or indent, and a sidebar link written as a <code>&lt;button&gt;</code> has none of the browser's button styling.</p>
+  </div>
+
+  <div id="a11y-keyboard" class="doc-subsection">
+    <h2 class="doc-subsection-title">Keyboard</h2>
+    <p class="doc-section-desc">Every key the components respond to, 68 components in all, grouped as the sidebar groups them. The same rows appear in a Keyboard section on each component's page. A row marked Browser comes from the native element the component is built on, and the rest need <code>webzicon-ui.js</code>. Type a component or a key, such as Escape, to narrow the list.</p>
+    <div class="doc-kb-filter">
+      <label class="form-label" for="doc-kb-search">Filter keys</label>
+      <input id="doc-kb-search" class="form-input form-search" type="search" placeholder="Component or key" data-kb-filter aria-describedby="doc-kb-count">
+      <p id="doc-kb-count" class="form-help" aria-live="polite" data-kb-count></p>
+    </div>
+    <div class="doc-kb-groups">
+<div class="doc-kb-group" data-kb-group>
+  <h3 class="doc-kb-group-title">Layout</h3>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Layout keys">
+    <table class="doc-prop-table doc-kb-table doc-kb-ref">
+      <thead><tr><th scope="col">Component</th><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody data-kb-item data-kb-text="accordion enter space on a section's summary, opens or closes that section. items that share a name close the others when one opens, and with `data-accordion-always-open` the last open section cannot be closed.">
+        <tr><th scope="rowgroup" rowspan="1"><a href="?page=accordion#accordion-keyboard">Accordion</a></th><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On a section's summary, opens or closes that section. Items that share a name close the others when one opens, and with <code>data-accordion-always-open</code> the last open section cannot be closed. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="expander enter space on the expander toggle button, opens or closes the expander's body. with `data-expander`, the script updates the button's `aria-expanded`. space on a select-all checkbox, checks or clears every checkbox in its group.">
+        <tr><th scope="rowgroup" rowspan="2"><a href="?page=accordion#accordion-keyboard">Expander</a></th><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On the expander toggle button, opens or closes the expander's body. With <code>data-expander</code>, the script updates the button's <code>aria-expanded</code>. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Space</kbd></td><td class="desc">On a select-all checkbox, checks or clears every checkbox in its group. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="app shell arrowleft arrowright moves the drawer's edge 16 pixels in the direction pressed, within the drawer's minimum and maximum width. home shrinks the drawer to its narrowest width (`data-min-width`, 160 pixels by default). end widens the drawer to its widest width (`data-max-width`, 560 pixels by default). enter puts the drawer back to the width it started at. tab reaches the workspace itself while it overflows and holds nothing focusable, so it can be scrolled from the keyboard. the script removes it from the tab order again once it no longer needs it. arrowup arrowdown pageup pagedown with focus on the workspace, scrolls it.">
+        <tr><th scope="rowgroup" rowspan="6"><a href="?page=app-shell#app-shell-keyboard">App Shell</a></th><td class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd></td><td class="desc">Moves the drawer's edge 16 pixels in the direction pressed, within the drawer's minimum and maximum width.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Home</kbd></td><td class="desc">Shrinks the drawer to its narrowest width (<code>data-min-width</code>, 160 pixels by default).</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>End</kbd></td><td class="desc">Widens the drawer to its widest width (<code>data-max-width</code>, 560 pixels by default).</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd></td><td class="desc">Puts the drawer back to the width it started at.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Tab</kbd></td><td class="desc">Reaches the workspace itself while it overflows and holds nothing focusable, so it can be scrolled from the keyboard. The script removes it from the tab order again once it no longer needs it.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd>PageUp</kbd> <span class="doc-kb-or">or</span> <kbd>PageDown</kbd></td><td class="desc">With focus on the workspace, scrolls it. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="flip card enter space on the turn button, turns the card to its other face. focus stays on the button, and the face turned away can no longer be reached with tab.">
+        <tr><th scope="rowgroup" rowspan="1"><a href="?page=cards#cards-keyboard">Flip card</a></th><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On the turn button, turns the card to its other face. Focus stays on the button, and the face turned away can no longer be reached with Tab. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="splitter arrowright arrowdown moves the handle 16 pixels toward the second pane, so the first pane grows. arrowright applies to side-by-side panes and arrowdown to a vertical splitter. a collapsed pane comes back from its collapsed edge. arrowleft arrowup moves the handle 16 pixels toward the first pane, so the first pane shrinks. arrowleft applies to side-by-side panes and arrowup to a vertical splitter. a collapsed pane comes back from its collapsed edge. home shrinks the first pane to its minimum size (`data-min`). end grows the first pane to its largest size, set by its `data-max` or by the room the second pane needs. enter restores the starting size and expands a collapsed pane. enter space on a collapse button, collapses its pane or expands it again.">
+        <tr><th scope="rowgroup" rowspan="6"><a href="?page=splitter#splitter-keyboard">Splitter</a></th><td class="doc-kb-keys"><kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></td><td class="desc">Moves the handle 16 pixels toward the second pane, so the first pane grows. ArrowRight applies to side-by-side panes and ArrowDown to a vertical splitter. A collapsed pane comes back from its collapsed edge.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></td><td class="desc">Moves the handle 16 pixels toward the first pane, so the first pane shrinks. ArrowLeft applies to side-by-side panes and ArrowUp to a vertical splitter. A collapsed pane comes back from its collapsed edge.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Home</kbd></td><td class="desc">Shrinks the first pane to its minimum size (<code>data-min</code>).</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>End</kbd></td><td class="desc">Grows the first pane to its largest size, set by its <code>data-max</code> or by the room the second pane needs.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd></td><td class="desc">Restores the starting size and expands a collapsed pane.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On a collapse button, collapses its pane or expands it again. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="doc-kb-group" data-kb-group>
+  <h3 class="doc-kb-group-title">Actions</h3>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Actions keys">
+    <table class="doc-prop-table doc-kb-table doc-kb-ref">
+      <thead><tr><th scope="col">Component</th><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody data-kb-item data-kb-text="menu button arrowdown opens the menu and focuses the first item. in a menu of radio choices, it focuses the checked item instead. arrowup opens the menu and focuses the last item. enter space opens the menu, focusing the first item or the checked radio item, or closes it when it is open.">
+        <tr><th scope="rowgroup" rowspan="3"><a href="?page=menu#menu-keyboard">Menu button</a></th><td class="doc-kb-keys"><kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></td><td class="desc">Opens the menu and focuses the first item. In a menu of radio choices, it focuses the checked item instead.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></td><td class="desc">Opens the menu and focuses the last item.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">Opens the menu, focusing the first item or the checked radio item, or closes it when it is open. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="open menu arrowdown moves focus to the next item and wraps from the last to the first. disabled items are skipped. arrowup moves focus to the previous item and wraps from the first to the last. disabled items are skipped. home moves focus to the first item. end moves focus to the last item. printable characters moves focus to the next item whose label starts with the typed characters. pressing one letter repeatedly cycles through the items that start with it. enter space activates the focused item. a plain item runs its action, closes the menu and returns focus to the trigger, while a checkbox or radio item changes its checked state and keeps the menu open unless it has `data-menu-close`. enter space on an item that has a submenu, opens the submenu and focuses its first item, or closes it if it is open. arrowright on an item that has a submenu, opens the submenu and focuses its first item. arrowleft inside a submenu, closes it and returns focus to the item that opened it. escape closes the submenu that holds focus, or the whole menu at the top level. focus returns to the item that opened the submenu, or to the trigger. tab shift+tab closes the menu and its submenus, and focus moves on to the next or previous control on the page.">
+        <tr><th scope="rowgroup" rowspan="11"><a href="?page=menu#menu-keyboard">Open menu</a></th><td class="doc-kb-keys"><kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></td><td class="desc">Moves focus to the next item and wraps from the last to the first. Disabled items are skipped.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></td><td class="desc">Moves focus to the previous item and wraps from the first to the last. Disabled items are skipped.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Home</kbd></td><td class="desc">Moves focus to the first item.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>End</kbd></td><td class="desc">Moves focus to the last item.</td></tr>
+        <tr><td class="doc-kb-keys">Typing</td><td class="desc">Moves focus to the next item whose label starts with the typed characters. Pressing one letter repeatedly cycles through the items that start with it.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">Activates the focused item. A plain item runs its action, closes the menu and returns focus to the trigger, while a checkbox or radio item changes its checked state and keeps the menu open unless it has <code>data-menu-close</code>. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On an item that has a submenu, opens the submenu and focuses its first item, or closes it if it is open. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd></td><td class="desc">On an item that has a submenu, opens the submenu and focuses its first item.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd></td><td class="desc">Inside a submenu, closes it and returns focus to the item that opened it.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Escape</kbd></td><td class="desc">Closes the submenu that holds focus, or the whole menu at the top level. Focus returns to the item that opened the submenu, or to the trigger.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></td><td class="desc">Closes the menu and its submenus, and focus moves on to the next or previous control on the page.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="context menu contextmenu shift+f10 with focus on or inside an element the menu is attached to, opens the menu beside that element and focuses its first item. escape closes the menu and returns focus to the element it opened for. the other keys work as in an open menu.">
+        <tr><th scope="rowgroup" rowspan="2"><a href="?page=menu#menu-keyboard">Context menu</a></th><td class="doc-kb-keys"><kbd>Menu</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>F10</kbd></kbd></td><td class="desc">With focus on or inside an element the menu is attached to, opens the menu beside that element and focuses its first item.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Escape</kbd></td><td class="desc">Closes the menu and returns focus to the element it opened for. The other keys work as in an open menu.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="split button enter space on the main half, runs the primary action. on the arrow half, opens the menu, which then takes the same keys as any open menu. arrowdown arrowup on the arrow half, opens the menu on its first or last item, as a menu button does.">
+        <tr><th scope="rowgroup" rowspan="2"><a href="?page=menu#menu-keyboard">Split button</a></th><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On the main half, runs the primary action. On the arrow half, opens the menu, which then takes the same keys as any open menu. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></td><td class="desc">On the arrow half, opens the menu on its first or last item, as a menu button does.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="bulk action bar space on a row's checkbox, selects or clears that row. the bar appears while any row is selected and announces the new count. space on the select-all checkbox, selects or clears every row. enter space on the clear selection button (`data-bulk-clear`), clears every row and moves focus to the select-all checkbox. any action that empties the selection while focus is in the bar moves focus there too.">
+        <tr><th scope="rowgroup" rowspan="3"><a href="?page=bulk-action-bar#bulk-action-bar-keyboard">Bulk Action Bar</a></th><td class="doc-kb-keys"><kbd>Space</kbd></td><td class="desc">On a row's checkbox, selects or clears that row. The bar appears while any row is selected and announces the new count. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Space</kbd></td><td class="desc">On the select-all checkbox, selects or clears every row. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On the clear selection button (<code>data-bulk-clear</code>), clears every row and moves focus to the select-all checkbox. Any action that empties the selection while focus is in the bar moves focus there too. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="segmented control (buttons) enter space presses the focused button and releases the others in the group. each button stays its own tab stop.">
+        <tr><th scope="rowgroup" rowspan="1"><a href="?page=button-group#button-group-keyboard">Segmented control (buttons)</a></th><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">Presses the focused button and releases the others in the group. Each button stays its own Tab stop. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="segmented control (radio group) tab shift+tab moves into the group at the checked option, and out of it again, as one tab stop. arrowright arrowdown checks the next option and moves focus to it, wrapping from the last to the first. arrowleft arrowup checks the previous option and moves focus to it, wrapping from the first to the last.">
+        <tr><th scope="rowgroup" rowspan="3"><a href="?page=button-group#button-group-keyboard">Segmented control (radio group)</a></th><td class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></td><td class="desc">Moves into the group at the checked option, and out of it again, as one Tab stop. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></td><td class="desc">Checks the next option and moves focus to it, wrapping from the last to the first. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></td><td class="desc">Checks the previous option and moves focus to it, wrapping from the first to the last. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="button enter space activates the focused button. a button with `aria-disabled=&quot;true&quot;` stays focusable, and the app ignores its press. enter space on a toggle button (`data-wz-toggle`), switches it between pressed and not pressed and updates `aria-pressed`.">
+        <tr><th scope="rowgroup" rowspan="2"><a href="?page=buttons#buttons-keyboard">Button</a></th><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">Activates the focused button. A button with <code>aria-disabled=&quot;true&quot;</code> stays focusable, and the app ignores its press. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On a toggle button (<code>data-wz-toggle</code>), switches it between pressed and not pressed and updates <code>aria-pressed</code>. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="copy button enter space copies the value and announces the result, or shows it as a toast with `data-copy-toast`. focus stays on the button.">
+        <tr><th scope="rowgroup" rowspan="1"><a href="?page=copy-button#copy-button-keyboard">Copy Button</a></th><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">Copies the value and announces the result, or shows it as a toast with <code>data-copy-toast</code>. Focus stays on the button. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="drag and drop space enter on a handle, picks up its item and announces where it is. while the item is lifted, drops it in its new place. arrowup arrowdown moves the lifted item one place up or down in its list and announces the new position. arrowleft arrowright moves the lifted item into the previous or next list that shares its `data-drag-list` name, at the same position, unless that list refuses it. in a list that stands alone, moves the item one place back or forward instead. home end moves the lifted item to the start or the end of its list. escape puts the lifted item back where it was picked up and ends the drag. it does not also close a modal the list sits in. tab shift+tab moving focus away from the handle while the item is lifted puts the item back where it was picked up.">
+        <tr><th scope="rowgroup" rowspan="6"><a href="?page=drag-and-drop#drag-and-drop-keyboard">Drag and Drop</a></th><td class="doc-kb-keys"><kbd>Space</kbd> <span class="doc-kb-or">or</span> <kbd>Enter</kbd></td><td class="desc">On a handle, picks up its item and announces where it is. While the item is lifted, drops it in its new place.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></td><td class="desc">Moves the lifted item one place up or down in its list and announces the new position.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd></td><td class="desc">Moves the lifted item into the previous or next list that shares its <code>data-drag-list</code> name, at the same position, unless that list refuses it. In a list that stands alone, moves the item one place back or forward instead.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Home</kbd> <span class="doc-kb-or">or</span> <kbd>End</kbd></td><td class="desc">Moves the lifted item to the start or the end of its list.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Escape</kbd></td><td class="desc">Puts the lifted item back where it was picked up and ends the drag. It does not also close a modal the list sits in.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></td><td class="desc">Moving focus away from the handle while the item is lifted puts the item back where it was picked up.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="dropdown arrowdown arrowup on the trigger, opens the list and focuses the selected option, or the first option when none is selected. a list with a search field focuses the field instead. enter space on the trigger, opens the list the same way, or closes it when it is open. arrowdown moves focus to the next option and stops at the last one. from the search field, it moves to the first option still shown. arrowup moves focus to the previous option and stops at the first one. home moves focus to the first option. end moves focus to the last option. enter space chooses the focused option, shows it on the trigger, closes the list and returns focus to the trigger. escape closes the list without changing the value and returns focus to the trigger. it does not also close a modal the dropdown sits in. tab shift+tab closes the list, and focus moves on to the next or previous control on the page. printable characters in a list's search field, shows only the options that contain the typed text. printable characters in a list with no search field, moves to the next option that starts with the typed letters (type quickly to match more than one letter; the same letter again steps through the options that start with it). on the closed trigger, opens the list at that option.">
+        <tr><th scope="rowgroup" rowspan="11"><a href="?page=dropdowns#dropdowns-keyboard">Dropdown</a></th><td class="doc-kb-keys"><kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></td><td class="desc">On the trigger, opens the list and focuses the selected option, or the first option when none is selected. A list with a search field focuses the field instead.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On the trigger, opens the list the same way, or closes it when it is open. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></td><td class="desc">Moves focus to the next option and stops at the last one. From the search field, it moves to the first option still shown.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></td><td class="desc">Moves focus to the previous option and stops at the first one.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Home</kbd></td><td class="desc">Moves focus to the first option.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>End</kbd></td><td class="desc">Moves focus to the last option.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">Chooses the focused option, shows it on the trigger, closes the list and returns focus to the trigger.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Escape</kbd></td><td class="desc">Closes the list without changing the value and returns focus to the trigger. It does not also close a modal the dropdown sits in.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></td><td class="desc">Closes the list, and focus moves on to the next or previous control on the page.</td></tr>
+        <tr><td class="doc-kb-keys">Typing</td><td class="desc">In a list's search field, shows only the options that contain the typed text.</td></tr>
+        <tr><td class="doc-kb-keys">Typing</td><td class="desc">In a list with no search field, moves to the next option that starts with the typed letters (type quickly to match more than one letter; the same letter again steps through the options that start with it). On the closed trigger, opens the list at that option.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="toolbar tab shift+tab moves focus into the toolbar at the control used last (the first control at the start), and out of it to the next or previous control on the page. arrowright arrowdown moves focus to the next control and wraps from the last to the first. arrowright applies in a horizontal toolbar and arrowdown in a vertical one (`data-toolbar=&quot;vertical&quot;`). arrowleft arrowup moves focus to the previous control and wraps from the first to the last. arrowleft applies in a horizontal toolbar and arrowup in a vertical one. home moves focus to the first control. end moves focus to the last control. arrowleft arrowright home end in a text field, these keys move the caret as usual instead of moving between controls. in a vertical toolbar, arrowup and arrowdown still move focus out of the field.">
+        <tr><th scope="rowgroup" rowspan="6"><a href="?page=toolbar#toolbar-keyboard">Toolbar</a></th><td class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></td><td class="desc">Moves focus into the toolbar at the control used last (the first control at the start), and out of it to the next or previous control on the page.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></td><td class="desc">Moves focus to the next control and wraps from the last to the first. ArrowRight applies in a horizontal toolbar and ArrowDown in a vertical one (<code>data-toolbar=&quot;vertical&quot;</code>).</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></td><td class="desc">Moves focus to the previous control and wraps from the first to the last. ArrowLeft applies in a horizontal toolbar and ArrowUp in a vertical one.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Home</kbd></td><td class="desc">Moves focus to the first control.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>End</kbd></td><td class="desc">Moves focus to the last control.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd>Home</kbd> <span class="doc-kb-or">or</span> <kbd>End</kbd></td><td class="desc">In a text field, these keys move the caret as usual instead of moving between controls. In a vertical toolbar, ArrowUp and ArrowDown still move focus out of the field.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="doc-kb-group" data-kb-group>
+  <h3 class="doc-kb-group-title">Overlays</h3>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Overlays keys">
+    <table class="doc-prop-table doc-kb-table doc-kb-ref">
+      <thead><tr><th scope="col">Component</th><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody data-kb-item data-kb-text="confirm tab shift+tab moves focus through the dialog's controls and wraps at the ends, so focus never leaves the dialog. escape cancels, so the promise resolves false, and returns focus to the control that opened the dialog. it is ignored while onconfirm work is running. enter space on cancel, resolves false and closes the dialog. on the confirm button, resolves true, or first runs onconfirm and keeps the dialog open until it finishes. enter in the requiretext field, presses the confirm button, which does nothing until the typed text matches.">
+        <tr><th scope="rowgroup" rowspan="4"><a href="?page=confirm#confirm-keyboard">Confirm</a></th><td class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></td><td class="desc">Moves focus through the dialog's controls and wraps at the ends, so focus never leaves the dialog.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Escape</kbd></td><td class="desc">Cancels, so the promise resolves false, and returns focus to the control that opened the dialog. It is ignored while onConfirm work is running.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On Cancel, resolves false and closes the dialog. On the confirm button, resolves true, or first runs onConfirm and keeps the dialog open until it finishes. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd></td><td class="desc">In the requireText field, presses the confirm button, which does nothing until the typed text matches.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="drawer tab shift+tab moves focus through the drawer's controls and wraps at the ends, so focus never leaves the drawer. escape closes the drawer and returns focus to the control that opened it. it is ignored while the drawer has `aria-busy=&quot;true&quot;`, and the app can cancel it from `webzicon:drawer-before-close`. enter space on a control with `data-modal-open`, opens that drawer. on a control with `data-modal-close`, closes the drawer and returns focus to its opener.">
+        <tr><th scope="rowgroup" rowspan="3"><a href="?page=drawer#drawer-keyboard">Drawer</a></th><td class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></td><td class="desc">Moves focus through the drawer's controls and wraps at the ends, so focus never leaves the drawer.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Escape</kbd></td><td class="desc">Closes the drawer and returns focus to the control that opened it. It is ignored while the drawer has <code>aria-busy=&quot;true&quot;</code>, and the app can cancel it from <code>webzicon:drawer-before-close</code>.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On a control with <code>data-modal-open</code>, opens that drawer. On a control with <code>data-modal-close</code>, closes the drawer and returns focus to its opener. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="modal tab shift+tab moves focus through the dialog's controls and wraps at the ends, so focus never leaves the dialog. escape closes the top dialog and returns focus to the control that opened it. it is ignored while the dialog has `aria-busy=&quot;true&quot;`, and the app can cancel it from `webzicon:modal-before-close`. enter space on a control with `data-modal-open`, opens that dialog. on a control with `data-modal-close`, closes the dialog and returns focus to its opener.">
+        <tr><th scope="rowgroup" rowspan="3"><a href="?page=modals#modals-keyboard">Modal</a></th><td class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></td><td class="desc">Moves focus through the dialog's controls and wraps at the ends, so focus never leaves the dialog.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Escape</kbd></td><td class="desc">Closes the top dialog and returns focus to the control that opened it. It is ignored while the dialog has <code>aria-busy=&quot;true&quot;</code>, and the app can cancel it from <code>webzicon:modal-before-close</code>.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On a control with <code>data-modal-open</code>, opens that dialog. On a control with <code>data-modal-close</code>, closes the dialog and returns focus to its opener. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="popover and info tip enter space on the trigger, opens the panel and moves focus to its first focusable control, or to the panel itself. pressed again while the panel is open, it closes the panel. escape closes the panel and returns focus to the trigger. it does not also close a modal the popover sits in. tab shift+tab moving focus out of the trigger and panel closes the panel. enter space on a button with `data-popover-close`, closes the panel and returns focus to the trigger.">
+        <tr><th scope="rowgroup" rowspan="4"><a href="?page=popover#popover-keyboard">Popover and info tip</a></th><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On the trigger, opens the panel and moves focus to its first focusable control, or to the panel itself. Pressed again while the panel is open, it closes the panel. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Escape</kbd></td><td class="desc">Closes the panel and returns focus to the trigger. It does not also close a modal the popover sits in.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></td><td class="desc">Moving focus out of the trigger and panel closes the panel.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On a button with <code>data-popover-close</code>, closes the panel and returns focus to the trigger. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="hover card tab focusing the trigger shows the card without moving focus, and the next tab moves into the card. moving focus out of the trigger and card closes it. enter space on the trigger, opens the card and moves focus into it when the card is not showing. it does not close the card. escape closes the card and returns focus to the trigger.">
+        <tr><th scope="rowgroup" rowspan="3"><a href="?page=popover#popover-keyboard">Hover card</a></th><td class="doc-kb-keys"><kbd>Tab</kbd></td><td class="desc">Focusing the trigger shows the card without moving focus, and the next Tab moves into the card. Moving focus out of the trigger and card closes it.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On the trigger, opens the card and moves focus into it when the card is not showing. It does not close the card. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Escape</kbd></td><td class="desc">Closes the card and returns focus to the trigger.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="tooltip tab shift+tab keyboard focus on a control shows its tooltip at once, and the tooltip stays until focus moves on. focus from a mouse click does not show it. escape hides the tooltip without moving focus. inside a dialog, the same press leaves the dialog open. enter space activates the control and hides its tooltip, which stays hidden until focus leaves the control.">
+        <tr><th scope="rowgroup" rowspan="3"><a href="?page=tooltip#tooltip-keyboard">Tooltip</a></th><td class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></td><td class="desc">Keyboard focus on a control shows its tooltip at once, and the tooltip stays until focus moves on. Focus from a mouse click does not show it.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Escape</kbd></td><td class="desc">Hides the tooltip without moving focus. Inside a dialog, the same press leaves the dialog open.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">Activates the control and hides its tooltip, which stays hidden until focus leaves the control. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="doc-kb-group" data-kb-group>
+  <h3 class="doc-kb-group-title">Data Display</h3>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Data Display keys">
+    <table class="doc-prop-table doc-kb-table doc-kb-ref">
+      <thead><tr><th scope="col">Component</th><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody data-kb-item data-kb-text="avatar contact card tab moving focus onto the avatar shows its card without moving focus into it. the next tab moves into the card, and tabbing out of the card closes it. escape closes the card and returns focus to the avatar. enter space on the avatar, opens the card again after escape closed it and moves focus to the card's first control.">
+        <tr><th scope="rowgroup" rowspan="3"><a href="?page=avatar#avatar-keyboard">Avatar contact card</a></th><td class="doc-kb-keys"><kbd>Tab</kbd></td><td class="desc">Moving focus onto the avatar shows its card without moving focus into it. The next Tab moves into the card, and tabbing out of the card closes it.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Escape</kbd></td><td class="desc">Closes the card and returns focus to the avatar.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On the avatar, opens the card again after Escape closed it and moves focus to the card's first control.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="calendar arrowleft arrowright moves focus to the previous or next day. moving out of the month shows that month. arrowup arrowdown moves focus to the same day of the previous or next week. moving out of the month shows that month. pageup pagedown shows the previous or next month and moves focus to the same day of the month, or its last day when the month is shorter. home end moves focus to the first or last day of the week as the calendar draws it, so a calendar with firstday: 1 goes to monday and sunday. enter space chooses the focused day, marks it selected and fires `webzicon:calendar-select`. focus stays on the day.">
+        <tr><th scope="rowgroup" rowspan="5"><a href="?page=calendar#calendar-keyboard">Calendar</a></th><td class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd></td><td class="desc">Moves focus to the previous or next day. Moving out of the month shows that month.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></td><td class="desc">Moves focus to the same day of the previous or next week. Moving out of the month shows that month.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>PageUp</kbd> <span class="doc-kb-or">or</span> <kbd>PageDown</kbd></td><td class="desc">Shows the previous or next month and moves focus to the same day of the month, or its last day when the month is shorter.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Home</kbd> <span class="doc-kb-or">or</span> <kbd>End</kbd></td><td class="desc">Moves focus to the first or last day of the week as the calendar draws it, so a calendar with firstDay: 1 goes to Monday and Sunday.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">Chooses the focused day, marks it selected and fires <code>webzicon:calendar-select</code>. Focus stays on the day.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="charts arrowleft arrowright moves focus to the previous or next mark, such as a bar, a slice, a point or a cell. it stops at the first and last mark. arrowup arrowdown moves focus to the previous or next mark. in a heatmap they move to the cell above or below in the same column. home end moves focus to the first or last mark. escape hides the focused mark's tooltip. focus stays on the mark.">
+        <tr><th scope="rowgroup" rowspan="4"><a href="?page=charts#charts-keyboard">Charts</a></th><td class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd></td><td class="desc">Moves focus to the previous or next mark, such as a bar, a slice, a point or a cell. It stops at the first and last mark.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></td><td class="desc">Moves focus to the previous or next mark. In a heatmap they move to the cell above or below in the same column.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Home</kbd> <span class="doc-kb-or">or</span> <kbd>End</kbd></td><td class="desc">Moves focus to the first or last mark.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Escape</kbd></td><td class="desc">Hides the focused mark's tooltip. Focus stays on the mark.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="code block arrowup arrowdown arrowleft arrowright scrolls the focused sample up, down or sideways.">
+        <tr><th scope="rowgroup" rowspan="1"><a href="?page=code-block#code-block-keyboard">Code Block</a></th><td class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd></td><td class="desc">Scrolls the focused sample up, down or sideways. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="comment thread enter space on the earlier-messages control, shows or hides the earlier messages. arrowleft arrowright arrowup arrowdown in the reply or note choice, moves between the two options and selects as it goes. the choice is one tab stop.">
+        <tr><th scope="rowgroup" rowspan="2"><a href="?page=comment-thread#comment-thread-keyboard">Comment Thread</a></th><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On the earlier-messages control, shows or hides the earlier messages. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></td><td class="desc">In the reply or note choice, moves between the two options and selects as it goes. The choice is one tab stop. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="filter bar &amp; chips enter space on a chip's remove button, takes the chip off and fires `webzicon:chip-remove`. focus moves to the next chip's remove button, or the one before, or to the search in the filter bar when no chip is left. enter space on a clear-all button (`data-wz-clear-chips`), takes every chip off, fires `webzicon:chips-clear` and moves focus to the search in the filter bar or to the `data-chips-return` target.">
+        <tr><th scope="rowgroup" rowspan="2"><a href="?page=filter-bar#filter-bar-keyboard">Filter Bar &amp; Chips</a></th><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On a chip's remove button, takes the chip off and fires <code>webzicon:chip-remove</code>. Focus moves to the next chip's remove button, or the one before, or to the search in the filter bar when no chip is left.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On a clear-all button (<code>data-wz-clear-chips</code>), takes every chip off, fires <code>webzicon:chips-clear</code> and moves focus to the search in the filter bar or to the <code>data-chips-return</code> target.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="permission matrix arrowleft arrowright moves focus to the nearest enabled checkbox before or after it in the same row. in right-to-left text the arrows are mirrored. arrowup arrowdown moves focus to the nearest enabled checkbox above or below it in the same column. home end moves focus to the first or last enabled checkbox in the row, which may be the role's all checkbox. space toggles the focused checkbox. on a `data-matrix-all` checkbox it sets every checkbox it heads.">
+        <tr><th scope="rowgroup" rowspan="4"><a href="?page=permission-matrix#permission-matrix-keyboard">Permission Matrix</a></th><td class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd></td><td class="desc">Moves focus to the nearest enabled checkbox before or after it in the same row. In right-to-left text the arrows are mirrored.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></td><td class="desc">Moves focus to the nearest enabled checkbox above or below it in the same column.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Home</kbd> <span class="doc-kb-or">or</span> <kbd>End</kbd></td><td class="desc">Moves focus to the first or last enabled checkbox in the row, which may be the role's all checkbox.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Space</kbd></td><td class="desc">Toggles the focused checkbox. On a <code>data-matrix-all</code> checkbox it sets every checkbox it heads. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="property grid arrowup arrowdown in a text field, a checkbox or a color, moves focus to the editor in the row above or below. in a number they step the value, and in a select, a time or a set they work the control's own list. ctrl+arrowup ctrl+arrowdown moves focus to the editor in the row above or below from any editor, including a number, a select, a time or a set. the code accepts ctrl only, not cmd on a mac. arrowleft arrowright on the divider, narrows or widens the name column by 16 pixels. in right-to-left text the arrows are mirrored, so the arrow pointing away from the names widens them. home end on the divider, makes the name column as narrow or as wide as it can be. enter on the divider, puts the name column back to its starting width. escape in the search field, clears the search and shows every property again. when the field is already empty, the key passes on, for example to a dialog the grid sits in.">
+        <tr><th scope="rowgroup" rowspan="6"><a href="?page=property-grid#property-grid-keyboard">Property Grid</a></th><td class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></td><td class="desc">In a text field, a checkbox or a color, moves focus to the editor in the row above or below. In a number they step the value, and in a select, a time or a set they work the control's own list.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><kbd>Ctrl</kbd><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Ctrl</kbd><kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></kbd></td><td class="desc">Moves focus to the editor in the row above or below from any editor, including a number, a select, a time or a set. The code accepts Ctrl only, not Cmd on a Mac.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd></td><td class="desc">On the divider, narrows or widens the name column by 16 pixels. In right-to-left text the arrows are mirrored, so the arrow pointing away from the names widens them.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Home</kbd> <span class="doc-kb-or">or</span> <kbd>End</kbd></td><td class="desc">On the divider, makes the name column as narrow or as wide as it can be.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd></td><td class="desc">On the divider, puts the name column back to its starting width.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Escape</kbd></td><td class="desc">In the search field, clears the search and shows every property again. When the field is already empty, the key passes on, for example to a dialog the grid sits in.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="sorting enter space sorts by that column, ascending the first time and reversing the order on each press after that. focus stays on the header button.">
+        <tr><th scope="rowgroup" rowspan="1"><a href="?page=tables#tables-keyboard">Sorting</a></th><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">Sorts by that column, ascending the first time and reversing the order on each press after that. Focus stays on the header button.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="row navigation tab moves focus into the rows as one tab stop, landing on the row that last had focus. the next tab leaves the rows. arrowup arrowdown moves focus to the previous or next row and scrolls it into view below a sticky header. in a virtual table it scrolls to rows that are not rendered yet. home end moves focus to the first or last row. in a virtual table it scrolls to the very start or end of the list first. enter space activates the focused row and fires `webzicon:row-activate`.">
+        <tr><th scope="rowgroup" rowspan="4"><a href="?page=tables#tables-keyboard">Row navigation</a></th><td class="doc-kb-keys"><kbd>Tab</kbd></td><td class="desc">Moves focus into the rows as one tab stop, landing on the row that last had focus. The next Tab leaves the rows.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></td><td class="desc">Moves focus to the previous or next row and scrolls it into view below a sticky header. In a virtual table it scrolls to rows that are not rendered yet.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Home</kbd> <span class="doc-kb-or">or</span> <kbd>End</kbd></td><td class="desc">Moves focus to the first or last row. In a virtual table it scrolls to the very start or end of the list first.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">Activates the focused row and fires <code>webzicon:row-activate</code>.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="scrolling container arrowup arrowdown arrowleft arrowright scrolls the focused container up, down or sideways.">
+        <tr><th scope="rowgroup" rowspan="1"><a href="?page=tables#tables-keyboard">Scrolling container</a></th><td class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd></td><td class="desc">Scrolls the focused container up, down or sideways. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="doc-kb-group" data-kb-group>
+  <h3 class="doc-kb-group-title">Content</h3>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Content keys">
+    <table class="doc-prop-table doc-kb-table doc-kb-ref">
+      <thead><tr><th scope="col">Component</th><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody data-kb-item data-kb-text="alerts enter space on a dismiss button (`data-wz-dismiss`), closes the alert and fires `webzicon:alert-dismiss`. focus moves to the `data-dismiss-return` target, or else to the next focusable element after the alert, or the one before it.">
+        <tr><th scope="rowgroup" rowspan="1"><a href="?page=alerts#alerts-keyboard">Alerts</a></th><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On a dismiss button (<code>data-wz-dismiss</code>), closes the alert and fires <code>webzicon:alert-dismiss</code>. Focus moves to the <code>data-dismiss-return</code> target, or else to the next focusable element after the alert, or the one before it.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="callout enter space on a dismiss button (`data-wz-dismiss`), closes the callout and fires `webzicon:callout-dismiss`. focus moves to the `data-dismiss-return` target, or else to the next focusable element after the callout, or the one before it.">
+        <tr><th scope="rowgroup" rowspan="1"><a href="?page=callout#callout-keyboard">Callout</a></th><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On a dismiss button (<code>data-wz-dismiss</code>), closes the callout and fires <code>webzicon:callout-dismiss</code>. Focus moves to the <code>data-dismiss-return</code> target, or else to the next focusable element after the callout, or the one before it.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="icon picker printable characters in the search field, filters the grid to icons whose name or keywords contain every word typed. arrowleft arrowright moves to the previous or next icon and selects it. arrowup arrowdown moves to the icon one row up or down among the icons shown and selects it. on the first or last row the key does nothing.">
+        <tr><th scope="rowgroup" rowspan="3"><a href="?page=icons#icons-keyboard">Icon Picker</a></th><td class="doc-kb-keys">Typing</td><td class="desc">In the search field, filters the grid to icons whose name or keywords contain every word typed.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd></td><td class="desc">Moves to the previous or next icon and selects it. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></td><td class="desc">Moves to the icon one row up or down among the icons shown and selects it. On the first or last row the key does nothing.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="site banner enter space on a dismiss button (`data-wz-dismiss`), closes the banner and fires `webzicon:site-banner-dismiss`. focus moves to the `data-dismiss-return` target, or else to the next focusable element after the banner, or the one before it.">
+        <tr><th scope="rowgroup" rowspan="1"><a href="?page=site-banner#site-banner-keyboard">Site Banner</a></th><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On a dismiss button (<code>data-wz-dismiss</code>), closes the banner and fires <code>webzicon:site-banner-dismiss</code>. Focus moves to the <code>data-dismiss-return</code> target, or else to the next focusable element after the banner, or the one before it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="doc-kb-group" data-kb-group>
+  <h3 class="doc-kb-group-title">Forms</h3>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Forms keys">
+    <table class="doc-prop-table doc-kb-table doc-kb-ref">
+      <thead><tr><th scope="col">Component</th><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody data-kb-item data-kb-text="checkbox &amp; radio space toggles the focused checkbox. tab reaches each checkbox in turn. a radio group is one tab stop, so tab lands on the selected radio, or the first one when none is selected. arrowup arrowdown arrowleft arrowright in a radio group, moves to the previous or next radio and selects it.">
+        <tr><th scope="rowgroup" rowspan="3"><a href="?page=checkbox-radio#checkbox-radio-keyboard">Checkbox &amp; Radio</a></th><td class="doc-kb-keys"><kbd>Space</kbd></td><td class="desc">Toggles the focused checkbox. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Tab</kbd></td><td class="desc">Reaches each checkbox in turn. A radio group is one tab stop, so Tab lands on the selected radio, or the first one when none is selected. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd></td><td class="desc">In a radio group, moves to the previous or next radio and selects it. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="file upload enter space opens the system file picker. files chosen there fire `webzicon:files-change`, the same as dropped files.">
+        <tr><th scope="rowgroup" rowspan="1"><a href="?page=file-upload#file-upload-keyboard">File Upload</a></th><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">Opens the system file picker. Files chosen there fire <code>webzicon:files-change</code>, the same as dropped files. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="password enter space on the show and hide button, shows or masks the password and updates the button's pressed state and name. focus stays on the button. capslock while caps lock is on, any key pressed in the field shows &quot;caps lock is on.&quot; under it. the line clears when caps lock is turned off or focus leaves the field.">
+        <tr><th scope="rowgroup" rowspan="2"><a href="?page=password#password-keyboard">Password</a></th><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On the show and hide button, shows or masks the password and updates the button's pressed state and name. Focus stays on the button.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Caps Lock</kbd></td><td class="desc">While Caps Lock is on, any key pressed in the field shows &quot;Caps Lock is on.&quot; under it. The line clears when Caps Lock is turned off or focus leaves the field.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="select arrowup arrowdown moves to the previous or next option. while the list is open they move the highlight instead. alt+arrowdown alt+arrowup opens or closes the list. printable characters jumps to the first option that starts with the letters typed. enter while the list is open, chooses the highlighted option and closes the list. escape closes the open list without changing the choice.">
+        <tr><th scope="rowgroup" rowspan="5"><a href="?page=select#select-keyboard">Select</a></th><td class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></td><td class="desc">Moves to the previous or next option. While the list is open they move the highlight instead. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd><kbd>Alt</kbd><kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Alt</kbd><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></kbd></td><td class="desc">Opens or closes the list. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys">Typing</td><td class="desc">Jumps to the first option that starts with the letters typed. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd></td><td class="desc">While the list is open, chooses the highlighted option and closes the list. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Escape</kbd></td><td class="desc">Closes the open list without changing the choice. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="switch space turns the focused switch on or off.">
+        <tr><th scope="rowgroup" rowspan="1"><a href="?page=switch#switch-keyboard">Switch</a></th><td class="doc-kb-keys"><kbd>Space</kbd></td><td class="desc">Turns the focused switch on or off. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="validation enter on a link in the error summary, moves focus to the field that link names.">
+        <tr><th scope="rowgroup" rowspan="1"><a href="?page=validation#validation-keyboard">Validation</a></th><td class="doc-kb-keys"><kbd>Enter</kbd></td><td class="desc">On a link in the error summary, moves focus to the field that link names.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="doc-kb-group" data-kb-group>
+  <h3 class="doc-kb-group-title">Pickers &amp; Rich Inputs</h3>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Pickers &amp; Rich Inputs keys">
+    <table class="doc-prop-table doc-kb-table doc-kb-ref">
+      <thead><tr><th scope="col">Component</th><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody data-kb-item data-kb-text="autocomplete arrowdown opens the list when it is closed. in an open list it moves to the next option, wrapping from the last to the first and passing over disabled options. in a textarea the up and down arrows move the caret until the list is open. arrowup moves to the previous option in an open list, wrapping from the first to the last. home end moves to the first or last option while the list is open. with the list closed they move the caret as usual. enter chooses the highlighted option and closes the list. in a textarea it takes the option instead of starting a new line. escape closes the list and keeps what was typed. tab closes the list and moves on. in a strict field, text that matches no option is put back to the last chosen value. ctrl+space shows suggestions for what has been typed, which is the way to open the list in a textarea that does not suggest as you type. cmd+space works on a mac.">
+        <tr><th scope="rowgroup" rowspan="7"><a href="?page=autocomplete#autocomplete-keyboard">Autocomplete</a></th><td class="doc-kb-keys"><kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></td><td class="desc">Opens the list when it is closed. In an open list it moves to the next option, wrapping from the last to the first and passing over disabled options. In a textarea the up and down arrows move the caret until the list is open.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></td><td class="desc">Moves to the previous option in an open list, wrapping from the first to the last.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Home</kbd> <span class="doc-kb-or">or</span> <kbd>End</kbd></td><td class="desc">Moves to the first or last option while the list is open. With the list closed they move the caret as usual.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd></td><td class="desc">Chooses the highlighted option and closes the list. In a textarea it takes the option instead of starting a new line.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Escape</kbd></td><td class="desc">Closes the list and keeps what was typed.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Tab</kbd></td><td class="desc">Closes the list and moves on. In a strict field, text that matches no option is put back to the last chosen value.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><kbd>Ctrl</kbd><kbd>Space</kbd></kbd></td><td class="desc">Shows suggestions for what has been typed, which is the way to open the list in a textarea that does not suggest as you type. Cmd+Space works on a Mac.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="color picker enter space on the swatch, opens the panel and moves focus to the color area. arrowleft arrowright in the color area, lowers or raises the saturation by one percent. arrowup arrowdown in the color area, raises or lowers the brightness by one percent. shift+arrowleft shift+arrowright shift+arrowup shift+arrowdown in the color area, moves ten percent at a time. home end in the color area, sets the saturation to none or to full. arrowleft arrowright on the hue or opacity slider, steps the slider. escape closes the panel and returns focus to the swatch. tab shift+tab moves through the panel's controls. moving focus out of the picker closes the panel.">
+        <tr><th scope="rowgroup" rowspan="8"><a href="?page=color-picker#color-picker-keyboard">Color Picker</a></th><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On the swatch, opens the panel and moves focus to the color area.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd></td><td class="desc">In the color area, lowers or raises the saturation by one percent.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></td><td class="desc">In the color area, raises or lowers the brightness by one percent.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><kbd>Shift</kbd><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd></kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd></kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></kbd></td><td class="desc">In the color area, moves ten percent at a time.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Home</kbd> <span class="doc-kb-or">or</span> <kbd>End</kbd></td><td class="desc">In the color area, sets the saturation to none or to full.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd></td><td class="desc">On the hue or opacity slider, steps the slider. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Escape</kbd></td><td class="desc">Closes the panel and returns focus to the swatch.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></td><td class="desc">Moves through the panel's controls. Moving focus out of the picker closes the panel.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="date picker enter space on the calendar button, opens the calendar with focus on the chosen date, or on today when the field is empty. arrowleft arrowright moves to the previous or next day that is on offer, passing over unavailable days. in right-to-left text the two keys swap so they follow the week as drawn. arrowup arrowdown moves to the same weekday in the previous or next week, passing over weeks where that day is unavailable. pageup pagedown moves to the previous or next month on the same day number, or to that month's last day when it is shorter. home end moves to the sunday or the saturday of the current week. enter space chooses the focused day, closes the calendar and returns focus to the calendar button. an unavailable day is ignored. escape closes the calendar and returns focus to the calendar button.">
+        <tr><th scope="rowgroup" rowspan="7"><a href="?page=date-picker#date-picker-keyboard">Date Picker</a></th><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On the calendar button, opens the calendar with focus on the chosen date, or on today when the field is empty.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd></td><td class="desc">Moves to the previous or next day that is on offer, passing over unavailable days. In right-to-left text the two keys swap so they follow the week as drawn.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></td><td class="desc">Moves to the same weekday in the previous or next week, passing over weeks where that day is unavailable.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>PageUp</kbd> <span class="doc-kb-or">or</span> <kbd>PageDown</kbd></td><td class="desc">Moves to the previous or next month on the same day number, or to that month's last day when it is shorter.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Home</kbd> <span class="doc-kb-or">or</span> <kbd>End</kbd></td><td class="desc">Moves to the Sunday or the Saturday of the current week.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">Chooses the focused day, closes the calendar and returns focus to the calendar button. An unavailable day is ignored.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Escape</kbd></td><td class="desc">Closes the calendar and returns focus to the calendar button.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="multi-select enter space on the trigger, opens the panel and moves focus to its search box, or to the first option when there is no search box. arrowdown moves to the next option that is showing, passing over disabled ones. from the search box it moves to the first option, and it stops at the last. arrowup moves to the previous option. from the first option it goes back to the search box. home end moves to the first or last option that is showing. in the search box they move the caret instead. space checks or unchecks the focused option. escape closes the panel and returns focus to the trigger.">
+        <tr><th scope="rowgroup" rowspan="6"><a href="?page=multi-select#multi-select-keyboard">Multi-Select</a></th><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On the trigger, opens the panel and moves focus to its search box, or to the first option when there is no search box.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></td><td class="desc">Moves to the next option that is showing, passing over disabled ones. From the search box it moves to the first option, and it stops at the last.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></td><td class="desc">Moves to the previous option. From the first option it goes back to the search box.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Home</kbd> <span class="doc-kb-or">or</span> <kbd>End</kbd></td><td class="desc">Moves to the first or last option that is showing. In the search box they move the caret instead.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Space</kbd></td><td class="desc">Checks or unchecks the focused option. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Escape</kbd></td><td class="desc">Closes the panel and returns focus to the trigger.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="number input arrowup arrowdown steps the value up or down by the field's step. enter space on the minus or plus button, steps the value once. holding the key repeats through the keyboard's own repeat until the button reaches its limit.">
+        <tr><th scope="rowgroup" rowspan="2"><a href="?page=number-input#number-input-keyboard">Number Input</a></th><td class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></td><td class="desc">Steps the value up or down by the field's step. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On the minus or plus button, steps the value once. Holding the key repeats through the keyboard's own repeat until the button reaches its limit.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="pin input printable characters fills the box and moves focus to the next one. a numeric code ignores anything but digits. backspace in an empty box, clears the box before it and moves focus there. in a filled box it deletes that character. arrowleft arrowright moves focus to the previous or next box. ctrl+v pastes a code and spreads its characters across the boxes from the focused one onward. cmd+v works on a mac.">
+        <tr><th scope="rowgroup" rowspan="4"><a href="?page=pin-input#pin-input-keyboard">PIN Input</a></th><td class="doc-kb-keys">Typing</td><td class="desc">Fills the box and moves focus to the next one. A numeric code ignores anything but digits.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Backspace</kbd></td><td class="desc">In an empty box, clears the box before it and moves focus there. In a filled box it deletes that character.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd></td><td class="desc">Moves focus to the previous or next box.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><kbd>Ctrl</kbd><kbd>V</kbd></kbd></td><td class="desc">Pastes a code and spreads its characters across the boxes from the focused one onward. Cmd+V works on a Mac.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="range arrowright arrowup increases the value by one step. arrowleft arrowdown decreases the value by one step. pageup pagedown moves the value in larger jumps. home end moves the value to the minimum or the maximum.">
+        <tr><th scope="rowgroup" rowspan="4"><a href="?page=range#range-keyboard">Range</a></th><td class="doc-kb-keys"><kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></td><td class="desc">Increases the value by one step. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></td><td class="desc">Decreases the value by one step. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd>PageUp</kbd> <span class="doc-kb-or">or</span> <kbd>PageDown</kbd></td><td class="desc">Moves the value in larger jumps. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Home</kbd> <span class="doc-kb-or">or</span> <kbd>End</kbd></td><td class="desc">Moves the value to the minimum or the maximum. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="rating tab moves into the group on the chosen star, or on the first star when none is chosen. the whole group is one tab stop. arrowright arrowdown chooses the next star and fills the stars up to it. arrowleft arrowup chooses the previous star. delete backspace clears the rating and announces it, when the rating carries `data-rating-clearable`.">
+        <tr><th scope="rowgroup" rowspan="4"><a href="?page=rating#rating-keyboard">Rating</a></th><td class="doc-kb-keys"><kbd>Tab</kbd></td><td class="desc">Moves into the group on the chosen star, or on the first star when none is chosen. The whole group is one tab stop. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></td><td class="desc">Chooses the next star and fills the stars up to it. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></td><td class="desc">Chooses the previous star. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Delete</kbd> <span class="doc-kb-or">or</span> <kbd>Backspace</kbd></td><td class="desc">Clears the rating and announces it, when the rating carries <code>data-rating-clearable</code>.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="tag input enter , adds what has been typed as a tag and empties the field. a blank entry or a duplicate is ignored. backspace in an empty field, removes the last tag and announces it. enter space on a tag's remove button, removes that tag and moves focus back to the field. tab leaving the field adds what was typed as a tag, unless the input carries `data-tag-commit=&quot;enter&quot;`.">
+        <tr><th scope="rowgroup" rowspan="4"><a href="?page=tag-input#tag-input-keyboard">Tag Input</a></th><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>,</kbd></td><td class="desc">Adds what has been typed as a tag and empties the field. A blank entry or a duplicate is ignored.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Backspace</kbd></td><td class="desc">In an empty field, removes the last tag and announces it.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On a tag's remove button, removes that tag and moves focus back to the field.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Tab</kbd></td><td class="desc">Leaving the field adds what was typed as a tag, unless the input carries <code>data-tag-commit=&quot;enter&quot;</code>.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="time picker arrowdown opens the list when it is closed. in an open list it moves to the next time, wrapping at the end and passing over times marked unavailable. arrowup moves to the previous time in an open list, wrapping at the start. home end moves to the first or last time while the list is open. enter chooses the highlighted time and closes the list. escape closes the list and keeps what was typed. tab closes the list and moves on. a typed time is rewritten in the list's format as the field loses focus.">
+        <tr><th scope="rowgroup" rowspan="6"><a href="?page=time-picker#time-picker-keyboard">Time Picker</a></th><td class="doc-kb-keys"><kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></td><td class="desc">Opens the list when it is closed. In an open list it moves to the next time, wrapping at the end and passing over times marked unavailable.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></td><td class="desc">Moves to the previous time in an open list, wrapping at the start.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Home</kbd> <span class="doc-kb-or">or</span> <kbd>End</kbd></td><td class="desc">Moves to the first or last time while the list is open.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd></td><td class="desc">Chooses the highlighted time and closes the list.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Escape</kbd></td><td class="desc">Closes the list and keeps what was typed.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Tab</kbd></td><td class="desc">Closes the list and moves on. A typed time is rewritten in the list's format as the field loses focus.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="doc-kb-group" data-kb-group>
+  <h3 class="doc-kb-group-title">Navigation</h3>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Navigation keys">
+    <table class="doc-prop-table doc-kb-table doc-kb-ref">
+      <thead><tr><th scope="col">Component</th><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody data-kb-item data-kb-text="back to top enter space scrolls to the top and moves focus to the main content, so the next tab starts from the top of the page.">
+        <tr><th scope="rowgroup" rowspan="1"><a href="?page=back-to-top#back-to-top-keyboard">Back to Top</a></th><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">Scrolls to the top and moves focus to the main content, so the next Tab starts from the top of the page.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="command palette ctrl+k opens the palette from anywhere on the page, or closes it when it is open. cmd+k works on a mac. it does nothing while another dialog is open. arrowdown arrowup moves to the next or previous result, wrapping at the ends. the first result is highlighted as the list draws. enter runs the highlighted command and closes the palette. escape closes the palette and returns focus to where it was. over another dialog, only the palette closes. tab shift+tab keeps focus on the search field, the only stop in the dialog.">
+        <tr><th scope="rowgroup" rowspan="5"><a href="?page=command-palette#command-palette-keyboard">Command Palette</a></th><td class="doc-kb-keys"><kbd><kbd>Ctrl</kbd><kbd>K</kbd></kbd></td><td class="desc">Opens the palette from anywhere on the page, or closes it when it is open. Cmd+K works on a Mac. It does nothing while another dialog is open.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></td><td class="desc">Moves to the next or previous result, wrapping at the ends. The first result is highlighted as the list draws.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd></td><td class="desc">Runs the highlighted command and closes the palette.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Escape</kbd></td><td class="desc">Closes the palette and returns focus to where it was. Over another dialog, only the palette closes.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></td><td class="desc">Keeps focus on the search field, the only stop in the dialog.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="in-page nav enter on a link, scrolls to the section and moves focus to its heading. a folded list folds again as the page moves. enter space on the on this page button of a folded nav, opens or folds the list. escape folds the open list and returns focus to the on this page button.">
+        <tr><th scope="rowgroup" rowspan="3"><a href="?page=in-page-nav#in-page-nav-keyboard">In-Page Nav</a></th><td class="doc-kb-keys"><kbd>Enter</kbd></td><td class="desc">On a link, scrolls to the section and moves focus to its heading. A folded list folds again as the page moves.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On the On this page button of a folded nav, opens or folds the list.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Escape</kbd></td><td class="desc">Folds the open list and returns focus to the On this page button.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="keyboard shortcuts overlay ? opens the reference from anywhere outside a text field, or closes it when it is open. it is ignored while ctrl, alt or cmd is held, while another dialog is open, and while single-key shortcuts are turned off. escape closes the reference and returns focus to where it was. tab shift+tab moves through the controls in the reference and stays inside it while it is open.">
+        <tr><th scope="rowgroup" rowspan="3"><a href="?page=shortcuts#shortcuts-keyboard">Keyboard Shortcuts Overlay</a></th><td class="doc-kb-keys"><kbd>?</kbd></td><td class="desc">Opens the reference from anywhere outside a text field, or closes it when it is open. It is ignored while Ctrl, Alt or Cmd is held, while another dialog is open, and while single-key shortcuts are turned off.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Escape</kbd></td><td class="desc">Closes the reference and returns focus to where it was.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></td><td class="desc">Moves through the controls in the reference and stays inside it while it is open.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="mega menu enter space on the trigger, opens or closes the panel without moving focus. arrowdown on the trigger, opens the panel and moves focus to its first link. escape closes the panel and returns focus to the trigger. tab shift+tab moves through the links in the panel. moving focus out of the menu closes the panel.">
+        <tr><th scope="rowgroup" rowspan="4"><a href="?page=mega-menu#mega-menu-keyboard">Mega Menu</a></th><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On the trigger, opens or closes the panel without moving focus.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></td><td class="desc">On the trigger, opens the panel and moves focus to its first link.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Escape</kbd></td><td class="desc">Closes the panel and returns focus to the trigger.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></td><td class="desc">Moves through the links in the panel. Moving focus out of the menu closes the panel.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="menu toggle enter space on the menu toggle, shows or hides the links. the links follow the toggle in the tab order. escape closes the open menu and returns focus to the toggle. when a submenu is open, the first escape closes only the submenu. tab shift+tab moving focus out of the navbar closes the open menu.">
+        <tr><th scope="rowgroup" rowspan="3"><a href="?page=navbar#navbar-keyboard">Menu toggle</a></th><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On the Menu toggle, shows or hides the links. The links follow the toggle in the tab order.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Escape</kbd></td><td class="desc">Closes the open menu and returns focus to the toggle. When a submenu is open, the first Escape closes only the submenu.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></td><td class="desc">Moving focus out of the navbar closes the open menu.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="submenus enter space arrowdown on a section's trigger, opens its submenu and moves focus to the first item. arrowup on a section's trigger, opens its submenu and moves focus to the last item. arrowdown arrowup moves to the next or previous item, wrapping at the ends. home end moves to the first or last item. printable characters moves to the next item whose name starts with the typed letters. escape closes the submenu and returns focus to its trigger. tab closes the submenu and moves focus on.">
+        <tr><th scope="rowgroup" rowspan="7"><a href="?page=navbar#navbar-keyboard">Submenus</a></th><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></td><td class="desc">On a section's trigger, opens its submenu and moves focus to the first item.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></td><td class="desc">On a section's trigger, opens its submenu and moves focus to the last item.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></td><td class="desc">Moves to the next or previous item, wrapping at the ends.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Home</kbd> <span class="doc-kb-or">or</span> <kbd>End</kbd></td><td class="desc">Moves to the first or last item.</td></tr>
+        <tr><td class="doc-kb-keys">Typing</td><td class="desc">Moves to the next item whose name starts with the typed letters.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Escape</kbd></td><td class="desc">Closes the submenu and returns focus to its trigger.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Tab</kbd></td><td class="desc">Closes the submenu and moves focus on.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="pagination enter space on a page or on previous or next, shows that page. focus stays on what was chosen, or moves to the element named by `data-pagination-focus`.">
+        <tr><th scope="rowgroup" rowspan="1"><a href="?page=pagination#pagination-keyboard">Pagination</a></th><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On a page or on Previous or Next, shows that page. Focus stays on what was chosen, or moves to the element named by <code>data-pagination-focus</code>.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="sidebar enter space on a group's heading, opens or closes the group. the group is a native disclosure, so this works without the script.">
+        <tr><th scope="rowgroup" rowspan="1"><a href="?page=sidebar#sidebar-keyboard">Sidebar</a></th><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On a group's heading, opens or closes the group. The group is a native disclosure, so this works without the script. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="tabs tab moves into the strip on the selected tab, then on to any controls at the end of the bar and into the panel. the strip is a single tab stop. arrowleft arrowright moves to the previous or next tab and shows its panel, wrapping at the ends and passing over disabled tabs. in right-to-left text left moves to the next tab and right to the previous one. arrowup arrowdown moves to the previous or next tab instead of left and right while a vertical strip stands in a column. home end moves to the first or last tab that can be chosen and shows its panel.">
+        <tr><th scope="rowgroup" rowspan="4"><a href="?page=tabs#tabs-keyboard">Tabs</a></th><td class="doc-kb-keys"><kbd>Tab</kbd></td><td class="desc">Moves into the strip on the selected tab, then on to any controls at the end of the bar and into the panel. The strip is a single tab stop.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd></td><td class="desc">Moves to the previous or next tab and shows its panel, wrapping at the ends and passing over disabled tabs. In right-to-left text Left moves to the next tab and Right to the previous one.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></td><td class="desc">Moves to the previous or next tab instead of Left and Right while a vertical strip stands in a column.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Home</kbd> <span class="doc-kb-or">or</span> <kbd>End</kbd></td><td class="desc">Moves to the first or last tab that can be chosen and shows its panel.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="tree view arrowdown arrowup moves to the next or previous visible item, skipping anything inside a closed group. movement stops at the ends. arrowright opens a closed group. on an open group it moves to the first child. in right-to-left text left and right trade places. arrowleft closes an open group. on a child or a closed group it moves to the parent item. home end moves to the first or last visible item. enter space opens or closes a group, or activates an item that has no children. * opens every group at the same level as the focused item. printable characters moves to the next visible item that starts with the letter. letters typed quickly match a longer start.">
+        <tr><th scope="rowgroup" rowspan="7"><a href="?page=tree-view#tree-view-keyboard">Tree View</a></th><td class="doc-kb-keys"><kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></td><td class="desc">Moves to the next or previous visible item, skipping anything inside a closed group. Movement stops at the ends.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd></td><td class="desc">Opens a closed group. On an open group it moves to the first child. In right-to-left text Left and Right trade places.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd></td><td class="desc">Closes an open group. On a child or a closed group it moves to the parent item.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Home</kbd> <span class="doc-kb-or">or</span> <kbd>End</kbd></td><td class="desc">Moves to the first or last visible item.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">Opens or closes a group, or activates an item that has no children.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>*</kbd></td><td class="desc">Opens every group at the same level as the focused item.</td></tr>
+        <tr><td class="doc-kb-keys">Typing</td><td class="desc">Moves to the next visible item that starts with the letter. Letters typed quickly match a longer start.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="doc-kb-group" data-kb-group>
+  <h3 class="doc-kb-group-title">Feedback</h3>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Feedback keys">
+    <table class="doc-prop-table doc-kb-table doc-kb-ref">
+      <thead><tr><th scope="col">Component</th><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody data-kb-item data-kb-text="exit this page shift pressed three times, each within two seconds of the last, leaves the page at once from anywhere, even a text field. a held shift counts once, and any other key starts the count over. enter on the button, leaves the page at once and replaces the history entry.">
+        <tr><th scope="rowgroup" rowspan="2"><a href="?page=exit-page#exit-page-keyboard">Exit This Page</a></th><td class="doc-kb-keys"><kbd>Shift</kbd></td><td class="desc">Pressed three times, each within two seconds of the last, leaves the page at once from anywhere, even a text field. A held Shift counts once, and any other key starts the count over.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd></td><td class="desc">On the button, leaves the page at once and replaces the history entry.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="loading overlay tab shift+tab passes over everything the overlay covers, which is inert while it shows. focus that was inside moves to the cancel button or the overlay, and goes back when the overlay lifts. enter space on the cancel button, cancels the work and lifts the overlay.">
+        <tr><th scope="rowgroup" rowspan="2"><a href="?page=loading-overlay#loading-overlay-keyboard">Loading Overlay</a></th><td class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></td><td class="desc">Passes over everything the overlay covers, which is inert while it shows. Focus that was inside moves to the Cancel button or the overlay, and goes back when the overlay lifts.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">On the Cancel button, cancels the work and lifts the overlay.</td></tr>
+      </tbody>
+      <tbody data-kb-item data-kb-text="session timeout enter space focus starts on stay signed in, so either key keeps the session. on sign out now they end it. escape keeps the session, the same as stay signed in. it is ignored while a slow extension is still being checked. tab shift+tab moves between the warning's buttons and stays inside the warning.">
+        <tr><th scope="rowgroup" rowspan="3"><a href="?page=session-timeout#session-timeout-keyboard">Session Timeout</a></th><td class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></td><td class="desc">Focus starts on Stay signed in, so either key keeps the session. On Sign out now they end it.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Escape</kbd></td><td class="desc">Keeps the session, the same as Stay signed in. It is ignored while a slow extension is still being checked.</td></tr>
+        <tr><td class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></td><td class="desc">Moves between the warning's buttons and stays inside the warning.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+    </div>
+    <p class="doc-section-desc" data-kb-empty hidden>No component uses that key or name. Try a key name such as Enter, Space or Home.</p>
+  </div>
+
+  <div id="a11y-prefs" class="doc-subsection">
+    <h2 class="doc-subsection-title">Reader preferences</h2>
+    <p class="doc-section-desc">Some needs differ from reader to reader, so the library lets each person set them and remembers the choice on their device. The settings below change this whole site, the way they would change your application. Each control is plain markup with a <code>data-*-control</code> or <code>data-*-switch</code> attribute, and <code>theme.js</code> applies the choice before the first paint, so nobody sees a flash of the wrong theme or size.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it: this changes the whole site</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-a11y-prefs">
+          <div class="stack-xs">
+            <span class="form-label" id="doc-pref-theme">Theme</span>
+            <div class="theme-switch" role="radiogroup" aria-labelledby="doc-pref-theme" data-theme-switch>
+              <label class="theme-switch-option"><input type="radio" value="system"><span class="theme-switch-label">System</span></label>
+              <label class="theme-switch-option"><input type="radio" value="light"><span class="theme-switch-label">Light</span></label>
+              <label class="theme-switch-option"><input type="radio" value="dark"><span class="theme-switch-label">Dark</span></label>
+              <label class="theme-switch-option"><input type="radio" value="high-contrast"><span class="theme-switch-label">High contrast</span></label>
+            </div>
+          </div>
+          <div class="stack-xs">
+            <span class="form-label" id="doc-pref-motion">Motion</span>
+            <div class="theme-switch" role="radiogroup" aria-labelledby="doc-pref-motion" data-motion-switch>
+              <label class="theme-switch-option"><input type="radio" value="system"><span class="theme-switch-label">System</span></label>
+              <label class="theme-switch-option"><input type="radio" value="full"><span class="theme-switch-label">Full</span></label>
+              <label class="theme-switch-option"><input type="radio" value="reduced"><span class="theme-switch-label">Reduced</span></label>
+            </div>
+          </div>
+          <div class="stack-xs">
+            <span class="form-label" id="doc-pref-size">Text size</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="doc-pref-size" data-font-size-control>
+              <label class="segmented-option"><input type="radio" name="doc-pref-size" value="normal"><span class="segmented-label">Normal</span></label>
+              <label class="segmented-option"><input type="radio" name="doc-pref-size" value="large"><span class="segmented-label">Large</span></label>
+              <label class="segmented-option"><input type="radio" name="doc-pref-size" value="xl"><span class="segmented-label">Extra large</span></label>
+            </div>
+          </div>
+          <div class="stack-xs">
+            <span class="form-label" id="doc-pref-font">Reading font</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="doc-pref-font" data-font-control>
+              <label class="segmented-option"><input type="radio" name="doc-pref-font" value="system"><span class="segmented-label">System</span></label>
+              <label class="segmented-option"><input type="radio" name="doc-pref-font" value="serif"><span class="segmented-label">Serif</span></label>
+              <label class="segmented-option"><input type="radio" name="doc-pref-font" value="hyperlegible"><span class="segmented-label">Hyperlegible</span></label>
+            </div>
+          </div>
+          <div class="stack-xs">
+            <span class="form-label" id="doc-pref-density">Density</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="doc-pref-density" data-density-control>
+              <label class="segmented-option"><input type="radio" name="doc-pref-density" value="comfortable"><span class="segmented-label">Comfortable</span></label>
+              <label class="segmented-option"><input type="radio" name="doc-pref-density" value="compact"><span class="segmented-label">Compact</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-a11y-prefs"&gt;
+  &lt;div class="stack-xs"&gt;
+    &lt;span class="form-label" id="doc-pref-theme"&gt;Theme&lt;/span&gt;
+    &lt;div class="theme-switch" role="radiogroup" aria-labelledby="doc-pref-theme" data-theme-switch&gt;
+      &lt;label class="theme-switch-option"&gt;&lt;input type="radio" value="system"&gt;&lt;span class="theme-switch-label"&gt;System&lt;/span&gt;&lt;/label&gt;
+      &lt;label class="theme-switch-option"&gt;&lt;input type="radio" value="light"&gt;&lt;span class="theme-switch-label"&gt;Light&lt;/span&gt;&lt;/label&gt;
+      &lt;label class="theme-switch-option"&gt;&lt;input type="radio" value="dark"&gt;&lt;span class="theme-switch-label"&gt;Dark&lt;/span&gt;&lt;/label&gt;
+      &lt;label class="theme-switch-option"&gt;&lt;input type="radio" value="high-contrast"&gt;&lt;span class="theme-switch-label"&gt;High contrast&lt;/span&gt;&lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="stack-xs"&gt;
+    &lt;span class="form-label" id="doc-pref-motion"&gt;Motion&lt;/span&gt;
+    &lt;div class="theme-switch" role="radiogroup" aria-labelledby="doc-pref-motion" data-motion-switch&gt;
+      &lt;label class="theme-switch-option"&gt;&lt;input type="radio" value="system"&gt;&lt;span class="theme-switch-label"&gt;System&lt;/span&gt;&lt;/label&gt;
+      &lt;label class="theme-switch-option"&gt;&lt;input type="radio" value="full"&gt;&lt;span class="theme-switch-label"&gt;Full&lt;/span&gt;&lt;/label&gt;
+      &lt;label class="theme-switch-option"&gt;&lt;input type="radio" value="reduced"&gt;&lt;span class="theme-switch-label"&gt;Reduced&lt;/span&gt;&lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="stack-xs"&gt;
+    &lt;span class="form-label" id="doc-pref-size"&gt;Text size&lt;/span&gt;
+    &lt;div class="segmented" role="radiogroup" aria-labelledby="doc-pref-size" data-font-size-control&gt;
+      &lt;label class="segmented-option"&gt;&lt;input type="radio" name="doc-pref-size" value="normal"&gt;&lt;span class="segmented-label"&gt;Normal&lt;/span&gt;&lt;/label&gt;
+      &lt;label class="segmented-option"&gt;&lt;input type="radio" name="doc-pref-size" value="large"&gt;&lt;span class="segmented-label"&gt;Large&lt;/span&gt;&lt;/label&gt;
+      &lt;label class="segmented-option"&gt;&lt;input type="radio" name="doc-pref-size" value="xl"&gt;&lt;span class="segmented-label"&gt;Extra large&lt;/span&gt;&lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="stack-xs"&gt;
+    &lt;span class="form-label" id="doc-pref-font"&gt;Reading font&lt;/span&gt;
+    &lt;div class="segmented" role="radiogroup" aria-labelledby="doc-pref-font" data-font-control&gt;
+      &lt;label class="segmented-option"&gt;&lt;input type="radio" name="doc-pref-font" value="system"&gt;&lt;span class="segmented-label"&gt;System&lt;/span&gt;&lt;/label&gt;
+      &lt;label class="segmented-option"&gt;&lt;input type="radio" name="doc-pref-font" value="serif"&gt;&lt;span class="segmented-label"&gt;Serif&lt;/span&gt;&lt;/label&gt;
+      &lt;label class="segmented-option"&gt;&lt;input type="radio" name="doc-pref-font" value="hyperlegible"&gt;&lt;span class="segmented-label"&gt;Hyperlegible&lt;/span&gt;&lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="stack-xs"&gt;
+    &lt;span class="form-label" id="doc-pref-density"&gt;Density&lt;/span&gt;
+    &lt;div class="segmented" role="radiogroup" aria-labelledby="doc-pref-density" data-density-control&gt;
+      &lt;label class="segmented-option"&gt;&lt;input type="radio" name="doc-pref-density" value="comfortable"&gt;&lt;span class="segmented-label"&gt;Comfortable&lt;/span&gt;&lt;/label&gt;
+      &lt;label class="segmented-option"&gt;&lt;input type="radio" name="doc-pref-density" value="compact"&gt;&lt;span class="segmented-label"&gt;Compact&lt;/span&gt;&lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-density-control]');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);
+
+const el = document.querySelector('[data-font-control]');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);
+
+const el = document.querySelector('[data-font-size-control]');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);
+
+const el = document.querySelector('[data-motion-switch]');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);
+
+const el = document.querySelector('[data-theme-switch]');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <p class="doc-section-desc">System follows the operating system's own settings: <code>prefers-color-scheme</code> for the theme and <code>prefers-reduced-motion</code> for motion, live, so the page changes the moment those change. Windows high contrast (<code>forced-colors</code>) always wins over the theme, because the reader chose it for the whole computer. Each choice has its own page: <a href="?page=themes">Themes</a>, <a href="?page=themes#th-motion">motion</a>, <a href="?page=font-size">Font-Size Control</a>, <a href="?page=typography">Typography</a> (with a WCAG text spacing test) and <a href="?page=density">Density</a>. The privacy table on the <a href="?page=install#install-privacy">Installation</a> page lists the key each one is stored under.</p>
+  </div>
+
+  <div id="a11y-sr" class="doc-subsection">
+    <h2 class="doc-subsection-title">Screen reader text and announcements</h2>
+    <p class="doc-section-desc">Use <code>.sr-only</code> for words a screen reader needs and the screen does not, such as the name of an icon-only button or the state behind a status dot.</p>
+    <p class="doc-section-desc">For a message about something that just happened, use a <a href="?page=toasts">toast</a>: its live region is set up for you and announces politely, after whatever the reader is saying now. For an error the person must deal with before going on, put the message in the page with <code>role="alert"</code>, which interrupts. Keep a live region in the page from the start and change its text, because a region added together with its text is often not announced at all.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">HTML</span></div>
+      <pre>&lt;button class="btn btn-icon" type="button"&gt;
+  &lt;span class="icon icon-trash" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="sr-only"&gt;Delete order WZ-2026-0041&lt;/span&gt;
+&lt;/button&gt;
+
+&lt;p class="sr-only" role="status" id="order-count"&gt;&lt;/p&gt;  &lt;!-- in the page from the start --&gt;</pre>
+    </div>
+  </div>
+
+  <div id="a11y-testing" class="doc-subsection">
+    <h2 class="doc-subsection-title">Testing your own pages</h2>
+    <p class="doc-section-desc">Automated checks find about a third of the problems an audit finds, so I pair them with three short manual passes. Run all four on each new screen, in both the light and the dark theme.</p>
+    <h3 class="doc-a11y-step">1. Run axe in your tests</h3>
+    <p class="doc-section-desc">axe-core finds missing labels, low contrast, broken ARIA and duplicate ids. With Playwright, install the checker once as a development dependency:</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">PowerShell</span></div>
+      <pre>npm install --save-dev @axe-core/playwright</pre>
+    </div>
+    <p class="doc-section-desc">Then add a test per screen. This one opens the orders page, runs every WCAG A and AA rule, and fails with the list of problems if there are any. The library's own tests do the same for every documentation page, in each theme and in Chromium, Firefox and WebKit.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">JavaScript</span></div>
+      <pre>import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+test('orders page has no WCAG A or AA problems', async ({ page }) =&gt; {
+  await page.goto('/orders');
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(results.violations).toEqual([]);
+});</pre>
+    </div>
+    <h3 class="doc-a11y-step">2. Put the mouse away</h3>
+    <p class="doc-section-desc">Press Tab through the whole screen. Every control should be reachable, in the order you read it, with the ring always visible. Open each menu, dialog and picker from the keyboard, check its keys against the <a href="#a11y-keyboard">table above</a>, and make sure Escape brings focus back where it started.</p>
+    <h3 class="doc-a11y-step">3. Zoom to 200% and 400%</h3>
+    <p class="doc-section-desc">Press Ctrl and + until the browser shows 200%, then 400%. At 400% a 1280 px window is 320 px wide, the width WCAG reflow asks for. Nothing should overlap or be cut off, and nothing but a wide table should need a sideways scroll.</p>
+    <h3 class="doc-a11y-step">4. Try high contrast and a screen reader</h3>
+    <p class="doc-section-desc">In Chrome or Edge, open DevTools, press Ctrl+Shift+P, run "Show Rendering", and set "Emulate CSS media feature forced-colors" to active. Every control should keep a visible edge. Then listen to the screen once with a screen reader: NVDA (free) with Firefox or Chrome on Windows, VoiceOver with Safari on a Mac or iPhone, or TalkBack on Android. Each control should announce its name, its role and its state.</p>
+  </div>
+
+  <div id="a11y-limits" class="doc-subsection">
+    <h2 class="doc-subsection-title">Known limits</h2>
+    <p class="doc-section-desc">These are the gaps I know of. Each component page says more where it applies.</p>
+    <ul class="doc-a11y-checks">
+      <li><strong>No formal screen reader audit yet.</strong> The tests check roles, names, states and focus in three browser engines, but no test can judge how a screen reader actually reads a screen. If you find something that reads badly, please report it.</li>
+      <li><strong>Right-to-left languages are not supported.</strong> Some arrow keys already mirror, but layouts and icons have not been checked in right-to-left (see <a href="?page=browser-support">Browser Support</a>).</li>
+      <li><strong>The script's own words are English.</strong> Announcements and labels the script writes, such as "2 orders selected" or "Close", have no single place to translate yet.</li>
+      <li><strong>A native select's list is drawn by the system outside Chromium.</strong> <code>.form-select</code> draws the list with the library's style in Chrome and Edge, and Firefox and Safari show their own list, which is fully accessible but looks different (see <a href="?page=select">Select</a>).</li>
+      <li><strong>A chart is a picture.</strong> Give every chart a text summary or its data table (<code>table: true</code>), because a screen reader cannot read values off a drawing (see <a href="?page=charts">Charts</a>).</li>
+      <li><strong>Dragging needs a second way.</strong> Drag and drop works from the keyboard, but some people use a switch or cannot hold a finger steady, so give each list move buttons or a "Move to" menu as well (see <a href="?page=drag-and-drop">Drag and Drop</a>).</li>
+      <li><strong><code>aria-busy</code> is not announced.</strong> Report the outcome of a busy action in a status region or a toast (see <a href="?page=buttons">Buttons</a>).</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* The ring gap: the chosen radio sets --focus-ring-offset on the row of
+       controls only, so the rest of the site keeps its rings. */
+    var offset = document.querySelector('[data-ring-offset]');
+    var row = document.querySelector('[data-ring-row]');
+    if (offset && row) {
+      offset.addEventListener('change', function (e) {
+        if (e.target.name === 'doc-ring') row.style.setProperty('--focus-ring-offset', e.target.value);
+      });
+    }
+
+    /* The skip link demo: Start puts focus just before the small page, so
+       the next Tab lands on its skip link. */
+    var start = document.querySelector('.doc-skip-start');
+    if (start) start.addEventListener('click', function () { start.focus(); });
+
+    /* The keyboard filter: a component shows when its name, a key or what
+       the key does contains every word typed. */
+    var input = document.querySelector('[data-kb-filter]');
+    var count = document.querySelector('[data-kb-count]');
+    var empty = document.querySelector('[data-kb-empty]');
+    if (!input) return;
+    var items = Array.prototype.slice.call(document.querySelectorAll('[data-kb-item]'));
+    var groups = Array.prototype.slice.call(document.querySelectorAll('[data-kb-group]'));
+    function apply() {
+      var words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      var shown = 0;
+      items.forEach(function (item) {
+        var text = item.getAttribute('data-kb-text');
+        var match = words.every(function (w) { return text.indexOf(w) !== -1; });
+        item.hidden = !match;
+        if (match) shown++;
+      });
+      groups.forEach(function (g) { g.hidden = !g.querySelector('[data-kb-item]:not([hidden])'); });
+      empty.hidden = shown > 0;
+      count.textContent = words.length ? shown + ' of ' + items.length + ' components shown' : '';
+    }
+    input.addEventListener('input', apply);
+  });
+</script>
+
+<section id="accessibility-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Accessibility classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.skip-link</code></td><td>Component</td><td class="desc"></td></tr>
+        <tr><td><code>.sr-only</code></td><td>Component</td><td class="desc">Text for screen readers only — it carries the name the visual design leaves implicit.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/accessibility.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Accessibility&amp;body=Page%3A%20Accessibility%20(%3Fpage%3Daccessibility)%0ASource%3A%20docs%2Fsrc%2Fpages%2Faccessibility.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=starter">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Starter Page</span>
+      <span class="doc-pager-group">Getting Started</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=templates">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Page Templates</span>
+      <span class="doc-pager-group">Getting Started</span>
+    </a>
+</nav>
+</div>

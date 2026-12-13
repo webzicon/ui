@@ -1,0 +1,352 @@
+<div class="doc-content" data-slug="navbar" data-title="Navbar">
+  <h1 class="sr-only" tabindex="-1">Navbar — Webzicon UI documentation</h1>
+<section id="navbar" class="doc-section">
+  <h2 class="doc-section-title">Navbar</h2>
+  <p class="doc-requires"><span class="badge badge-gray">JS optional</span><span>Works with the stylesheet alone; <code>webzicon-ui.js</code> adds <code>data-navbar-toggle</code>. Only the mobile toggle needs it.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. Some variants on this page come from <a href="?page=packages#pkg-navigation">Advanced navigation</a> (<code>webzicon-navigation</code>). The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A horizontal header across the top: the brand at the start, the primary links beside it, and submenus where a section has children. It suits a site with a handful of top-level destinations, since it costs no width and reads in one glance. An application with fifteen destinations wants a <a href="?page=sidebar">sidebar</a> instead, since a row that wide stops being scannable.</p>
+  <p class="doc-section-desc">When the navbar's content is narrower than 40rem (640 pixels), its links fold behind a toggle labeled Menu. It measures its own width rather than the screen's, so a navbar in a narrow column collapses just as it would on a phone. That is not a smaller navbar but a different one, and it is worth trying at that width rather than assuming.</p>
+
+  <div id="navbar-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a navbar for a site with a handful of top-level destinations, where one row across the top reads at a glance and costs no width. It carries the brand, the primary links and submenus for sections with children.</p>
+    <p class="doc-section-desc">An application with a dozen or more destinations wants a <a href="?page=sidebar">sidebar</a>, with a <a href="?page=top-bar">top bar</a> for the controls every screen needs. When a section has so many links that they need columns and descriptions, consider a <a href="?page=mega-menu">mega menu</a>. For commands rather than destinations, use an <a href="?page=menu">action menu</a>.</p>
+  </div>
+
+  <div id="nb-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Basic</h2>
+    <p class="doc-section-desc">The brand links home; it is the one link everybody expects to work that way. Mark the current page with <code>aria-current="page"</code>, which both draws the marker and announces it, so the two can never disagree. Pick a width below to see the navbar fold: at Phone the links move behind the toggle, which opens them below the bar with a short slide. The open menu closes on <kbd>Escape</kbd>, returning focus to the toggle, when a link is chosen, and when focus moves out of the navbar.</p>
+    <p class="doc-section-desc">Anything that belongs at the end edge, such as a Sign in button, the theme switch or an account menu, goes in a <code>.navbar-end</code> after the links. It pushes itself to the end without a style attribute of your own, which a strict Content Security Policy would block. When the navbar folds, it sits beside the toggle, and with the links open it follows them.</p>
+    <div class="cluster" style="margin-bottom:var(--space-3);">
+      <div class="btn-group" role="group" aria-label="Navbar width" data-segmented id="doc-nb-width">
+        <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="23.4375rem">Phone</button>
+        <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="48rem">Tablet</button>
+        <button type="button" class="btn btn-outline btn-sm" aria-pressed="true" value="">Full</button>
+      </div>
+    </div>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it: choose Phone, then open the menu</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div id="doc-nb-frame" class="doc-width-frame">
+          <header class="navbar doc-bar-frame" id="doc-nb-basic">
+            <a class="navbar-brand" href="#nb-basic">Order Desk</a>
+            <button type="button" class="btn btn-ghost btn-sm navbar-toggle" data-navbar-toggle>
+              <span class="icon icon-menu" aria-hidden="true"></span>Menu
+            </button>
+            <nav class="navbar-nav" aria-label="Primary">
+              <a class="navbar-link" aria-current="page" href="#nb-basic">Shop</a>
+              <a class="navbar-link" href="#nb-basic">Gift sets</a>
+              <a class="navbar-link" href="#nb-basic">About</a>
+              <a class="navbar-link" href="#nb-basic">Contact</a>
+            </nav>
+            <div class="navbar-end">
+              <a class="btn btn-outline btn-sm" href="#nb-basic">Sign in</a>
+            </div>
+          </header>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div id="doc-nb-frame" class="doc-width-frame"&gt;
+  &lt;header class="navbar" id="doc-nb-basic"&gt;
+    &lt;a class="navbar-brand" href="#nb-basic"&gt;Order Desk&lt;/a&gt;
+    &lt;button type="button" class="btn btn-ghost btn-sm navbar-toggle" data-navbar-toggle&gt;
+      &lt;span class="icon icon-menu" aria-hidden="true"&gt;&lt;/span&gt;Menu
+    &lt;/button&gt;
+    &lt;nav class="navbar-nav" aria-label="Primary"&gt;
+      &lt;a class="navbar-link" aria-current="page" href="#nb-basic"&gt;Shop&lt;/a&gt;
+      &lt;a class="navbar-link" href="#nb-basic"&gt;Gift sets&lt;/a&gt;
+      &lt;a class="navbar-link" href="#nb-basic"&gt;About&lt;/a&gt;
+      &lt;a class="navbar-link" href="#nb-basic"&gt;Contact&lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;div class="navbar-end"&gt;
+      &lt;a class="btn btn-outline btn-sm" href="#nb-basic"&gt;Sign in&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+var frame = document.getElementById('doc-nb-frame');
+if (frame &amp;&amp; sw) {
+  sw.addEventListener('webzicon:segment-change', function (e) {
+    frame.style.maxWidth = e.detail.button.value;
+  });
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="nb-submenus" class="doc-subsection">
+    <h2 class="doc-subsection-title">Submenus</h2>
+    <p class="doc-section-desc">A section with children uses the <a href="?page=menu">action menu</a> machinery, so the keyboard behavior and the top-layer rendering come from a component that already gets both right. When the current page is inside a submenu, put <code>aria-current="true"</code> on its trigger: the section is marked like a current link, and a screen reader hears that the current page is in there. Keep submenus to one level; a second level in a header is hard to reach with a pointer, worse on touch, and usually means the site wants a <a href="?page=mega-menu">mega menu</a> or a landing page for that section.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it: open Shop</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview" style="min-height:14rem;">
+        <header class="navbar doc-bar-frame">
+          <a class="navbar-brand" href="#nb-submenus">Order Desk</a>
+          <button type="button" class="btn btn-ghost btn-sm navbar-toggle" data-navbar-toggle>
+            <span class="icon icon-menu" aria-hidden="true"></span>Menu
+          </button>
+          <nav class="navbar-nav" aria-label="Primary">
+            <div class="menu" data-menu>
+              <button type="button" class="navbar-link menu-trigger" aria-current="true">Shop</button>
+              <div class="menu-list hidden">
+                <a class="menu-item" href="#nb-submenus">Kitchen</a>
+                <a class="menu-item" href="#nb-submenus" aria-current="page">Candles</a>
+                <a class="menu-item" href="#nb-submenus">Table linens</a>
+              </div>
+            </div>
+            <a class="navbar-link" href="#nb-submenus">Gift sets</a>
+            <a class="navbar-link" href="#nb-submenus">Contact</a>
+          </nav>
+        </header>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;header class="navbar"&gt;
+  &lt;a class="navbar-brand" href="#nb-submenus"&gt;Order Desk&lt;/a&gt;
+  &lt;button type="button" class="btn btn-ghost btn-sm navbar-toggle" data-navbar-toggle&gt;
+    &lt;span class="icon icon-menu" aria-hidden="true"&gt;&lt;/span&gt;Menu
+  &lt;/button&gt;
+  &lt;nav class="navbar-nav" aria-label="Primary"&gt;
+    &lt;div class="menu" data-menu&gt;
+      &lt;button type="button" class="navbar-link menu-trigger" aria-current="true"&gt;Shop&lt;/button&gt;
+      &lt;div class="menu-list hidden"&gt;
+        &lt;a class="menu-item" href="#nb-submenus"&gt;Kitchen&lt;/a&gt;
+        &lt;a class="menu-item" href="#nb-submenus" aria-current="page"&gt;Candles&lt;/a&gt;
+        &lt;a class="menu-item" href="#nb-submenus"&gt;Table linens&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;a class="navbar-link" href="#nb-submenus"&gt;Gift sets&lt;/a&gt;
+    &lt;a class="navbar-link" href="#nb-submenus"&gt;Contact&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-navbar-toggle]');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);
+
+const el = document.querySelector('[data-menu]');
+WebziconUI.menu.open(menu, focusLast);
+WebziconUI.menu.close(menu, refocus);
+
+el.addEventListener('webzicon:menu-context', (event) =&gt; {
+    event.detail.target;
+});
+
+el.addEventListener('webzicon:menu-change', (event) =&gt; {
+    event.detail.item;
+    event.detail.checked;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="nb-scale" class="doc-subsection">
+    <h2 class="doc-subsection-title">How many links</h2>
+    <p class="doc-section-desc">Five or six at the top level is comfortable; beyond seven the row runs long and nobody reads the far end. If a site truly has more destinations than that, group them, either into fewer sections with landing pages or into a <a href="?page=mega-menu">mega menu</a> where the structure has room to be shown.</p>
+    <p class="doc-section-desc">Order matters. People look at the first and last items most, so put the most-used destination first and something people hunt for, such as contact or sign in, at the end. Resist ordering by internal importance; the navigation is for the visitor.</p>
+    <div class="doc-callout doc-callout-info">
+      <div>Give the toggle a word, not just an icon. "Menu" beside the lines is easier to find than the lines alone, particularly for people who did not grow up with the convention, and it costs a few dozen pixels on the one width where the toggle appears at all. The toggle sits at the end edge, so in right-to-left text it moves to the left.</div>
+    </div>
+  </div>
+
+  <div id="nb-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The links live in a labeled <code>&lt;nav&gt;</code> so they are a navigation landmark somebody can jump to. Use the <code>&lt;header&gt;</code> element for the bar itself, which makes it the banner landmark, and keep to one of each per page.</p>
+    <p class="doc-section-desc">The toggle manages its own <code>aria-expanded</code>, which is what tells a screen-reader user whether the links are showing; an icon that changes says nothing. When the menu is open the links follow the toggle in the tab order, which is what people expect, and <kbd>Escape</kbd> closes it and puts focus back on the toggle.</p>
+    <p class="doc-section-desc"><code>aria-current="page"</code> on the current link is the piece most often left out. Without it, someone hearing six links has no way to know which one they are already on, and the highlight that makes it obvious visually is doing nothing for them.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Classes</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;header class="navbar"&gt;
+    &lt;a class="navbar-brand" href="/"&gt;Order Desk&lt;/a&gt;
+    &lt;button type="button" class="btn btn-ghost btn-sm navbar-toggle" data-navbar-toggle&gt;
+        &lt;span class="icon icon-menu" aria-hidden="true"&gt;&lt;/span&gt;Menu
+    &lt;/button&gt;
+    &lt;nav class="navbar-nav" aria-label="Primary"&gt;
+        &lt;a class="navbar-link" aria-current="page" href="/shop"&gt;Shop&lt;/a&gt;
+
+        &lt;!-- a section with children: the action menu machinery --&gt;
+        &lt;div class="menu" data-menu&gt;
+            &lt;button type="button" class="navbar-link menu-trigger"&gt;Gift sets&lt;/button&gt;
+            &lt;div class="menu-list hidden"&gt;
+                &lt;a class="menu-item" href="/gift-sets/candles"&gt;Candles&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/nav&gt;
+&lt;/header&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var frame = document.getElementById('doc-nb-frame');
+    var sw = document.getElementById('doc-nb-width');
+    if (frame && sw) {
+      sw.addEventListener('webzicon:segment-change', function (e) {
+        frame.style.maxWidth = e.detail.button.value;
+      });
+    }
+  });
+</script>
+
+<section id="navbar-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">These keys work once <code>webzicon-ui.js</code> is loaded. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <h3 class="doc-kb-name">Menu toggle</h3>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Menu toggle keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">On the Menu toggle, shows or hides the links. The links follow the toggle in the tab order.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Escape</kbd></th><td class="desc">Closes the open menu and returns focus to the toggle. When a submenu is open, the first Escape closes only the submenu.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></th><td class="desc">Moving focus out of the navbar closes the open menu.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="doc-kb-name">Submenus</h3>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Submenus keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></th><td class="desc">On a section's trigger, opens its submenu and moves focus to the first item.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></th><td class="desc">On a section's trigger, opens its submenu and moves focus to the last item.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></th><td class="desc">Moves to the next or previous item, wrapping at the ends.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Home</kbd> <span class="doc-kb-or">or</span> <kbd>End</kbd></th><td class="desc">Moves to the first or last item.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys">Typing</th><td class="desc">Moves to the next item whose name starts with the typed letters.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Escape</kbd></th><td class="desc">Closes the submenu and returns focus to its trigger.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Tab</kbd></th><td class="desc">Closes the submenu and moves focus on.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="navbar-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Navbar classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.navbar</code></td><td>Component</td><td class="desc">The site navigation bar.</td></tr>
+        <tr><td><code>.navbar-brand</code></td><td>Part, inside <code>.navbar</code></td><td class="desc">Home link, usually the logo and name.</td></tr>
+        <tr><td><code>.navbar-end</code></td><td>Part, inside <code>.navbar</code></td><td class="desc">Holds what sits at the end edge, such as the theme switch or an account menu.</td></tr>
+        <tr><td><code>.navbar-link</code></td><td>Part, inside <code>.navbar</code></td><td class="desc">One navigation link.</td></tr>
+        <tr><td><code>.navbar-nav</code></td><td>Part, inside <code>.navbar</code></td><td class="desc">The list of links.</td></tr>
+        <tr><td><code>.navbar-toggle</code></td><td>Part, inside <code>.navbar</code></td><td class="desc"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="navbar-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;header class=&quot;navbar&quot;></code>
+          <span class="anatomy-role">The site navigation bar.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;a class=&quot;navbar-brand&quot;></code>
+            <span class="anatomy-role">Home link, usually the logo and name.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;button class=&quot;btn btn-ghost btn-sm navbar-toggle&quot; data-navbar-toggle></code>
+            <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;icon&quot;></code>
+              <span class="anatomy-role">An icon from webzicon-icons.css; one icon-&lt;name> class beside it picks which.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;nav class=&quot;navbar-nav&quot;></code>
+            <span class="anatomy-role">The list of links.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;a class=&quot;navbar-link&quot;></code>
+              <span class="anatomy-count">×4</span>
+              <span class="anatomy-role">One navigation link.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;navbar-end&quot;></code>
+            <span class="anatomy-role">Holds what sits at the end edge, such as the theme switch or an account menu.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;a class=&quot;btn btn-outline btn-sm&quot;></code>
+              <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="navbar-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="navbar-js-data-navbar-toggle" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>data-navbar-toggle</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-navbar-toggle]');</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-navbar-toggle</code></td><td>Option</td><td class="desc">The button that opens and closes the links when the navbar is narrower than 40rem; Escape, choosing a link and leaving the navbar close them.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/navbar.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Navbar&amp;body=Page%3A%20Navbar%20(%3Fpage%3Dnavbar)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fnavbar.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=mega-menu">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Mega Menu</span>
+      <span class="doc-pager-group">Navigation</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=pagination">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Pagination</span>
+      <span class="doc-pager-group">Navigation</span>
+    </a>
+</nav>
+</div>

@@ -1,0 +1,227 @@
+      <div class="page-header">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="#main">My applications</a></li>
+              <li aria-current="page">Community facilities grant</li>
+            </ol>
+          </nav>
+          <h1 class="page-header-title">Community facilities grant</h1>
+          <div class="page-header-meta">
+            <span class="badge badge-blue">Draft</span>
+            <span>Reference GR-2027-0418 · saved Nov 15, 2026 · closes Jan 31, 2027</span>
+          </div>
+        </div>
+        <div class="page-header-actions">
+          <button type="button" class="btn btn-outline">Save and finish later</button>
+        </div>
+      </div>
+
+      <div class="with-aside" style="--with-aside-main: 3fr; --with-aside-min: 18rem;">
+
+        <div class="stack-lg" id="ga-wizard">
+          <ol class="stepper" id="ga-stepper" aria-label="Application steps">
+            <li class="stepper-step is-complete"><span class="stepper-marker" aria-hidden="true">1</span><span class="stepper-label"><span class="sr-only">Completed: </span>Eligibility</span></li>
+            <li class="stepper-step is-complete"><span class="stepper-marker" aria-hidden="true">2</span><span class="stepper-label"><span class="sr-only">Completed: </span>Applicant</span></li>
+            <li class="stepper-step is-complete"><span class="stepper-marker" aria-hidden="true">3</span><span class="stepper-label"><span class="sr-only">Completed: </span>Project and budget</span></li>
+            <li class="stepper-step is-complete"><span class="stepper-marker" aria-hidden="true">4</span><span class="stepper-label"><span class="sr-only">Completed: </span>Documents</span></li>
+            <li class="stepper-step is-current" aria-current="step"><span class="stepper-marker" aria-hidden="true">5</span><span class="stepper-label">Review and submit</span></li>
+          </ol>
+
+          <section class="stack hidden" data-step="1" aria-labelledby="ga-s1">
+            <h2 id="ga-s1" tabindex="-1">Check you can apply</h2>
+            <fieldset class="form-fieldset">
+              <legend class="form-legend">Is your organization a registered nonprofit?</legend>
+              <div class="stack-sm">
+                <label class="form-checkbox-label"><input type="radio" class="form-radio" name="ga-np" checked> Yes</label>
+                <label class="form-checkbox-label"><input type="radio" class="form-radio" name="ga-np"> No</label>
+              </div>
+            </fieldset>
+            <fieldset class="form-fieldset">
+              <legend class="form-legend">Will the facility be open to the public?</legend>
+              <div class="stack-sm">
+                <label class="form-checkbox-label"><input type="radio" class="form-radio" name="ga-public" checked> Yes, at least 20 hours a week</label>
+                <label class="form-checkbox-label"><input type="radio" class="form-radio" name="ga-public"> No</label>
+              </div>
+            </fieldset>
+          </section>
+
+          <section class="stack hidden" data-step="2" aria-labelledby="ga-s2">
+            <h2 id="ga-s2" tabindex="-1">About your organization</h2>
+            <div class="form-grid">
+              <div class="form-group"><label class="form-label" for="ga-org">Organization name</label><input class="form-input" id="ga-org" value="Riverside Community Center"></div>
+              <div class="form-group"><label class="form-label" for="ga-ein">Registration number</label><input class="form-input" id="ga-ein" value="00-1234567" inputmode="numeric"></div>
+              <div class="form-group"><label class="form-label" for="ga-contact">Contact name</label><input class="form-input" id="ga-contact" value="Alex Morgan" autocomplete="name"></div>
+              <div class="form-group"><label class="form-label" for="ga-email">Contact email</label><input type="email" class="form-input" id="ga-email" value="alex@example.com" autocomplete="email"></div>
+            </div>
+          </section>
+
+          <section class="stack hidden" data-step="3" aria-labelledby="ga-s3">
+            <h2 id="ga-s3" tabindex="-1">Your project and budget</h2>
+            <div class="form-group"><label class="form-label" for="ga-title">Project title</label><input class="form-input" id="ga-title" value="Accessible entrance and restrooms"></div>
+            <div class="form-group">
+              <label class="form-label" for="ga-summary">Summary</label>
+              <textarea class="form-textarea" id="ga-summary" rows="4" maxlength="600" data-char-counter>Rebuild the main entrance with a ramp and automatic doors, and refit two restrooms, so the center can host programs for older residents and wheelchair users.</textarea>
+            </div>
+            <div class="form-grid">
+              <div class="form-group"><label class="form-label" for="ga-amount">Amount requested</label><input class="form-input" id="ga-amount" value="$48,500" inputmode="decimal"></div>
+              <div class="form-group"><label class="form-label" for="ga-start">Start date</label><input type="date" class="form-input" id="ga-start" value="2027-02-15"></div>
+            </div>
+          </section>
+
+          <section class="stack hidden" data-step="4" aria-labelledby="ga-s4">
+            <h2 id="ga-s4" tabindex="-1">Supporting documents</h2>
+            <p class="form-help" style="margin:0;">PDF, Word or Excel files, up to 10 MB each. This template uploads nothing.</p>
+            <ul class="task-list">
+              <li class="task-item"><span class="task-name">Proof of nonprofit status</span><span class="badge badge-green">Uploaded</span></li>
+              <li class="task-item"><span class="task-name">Two contractor quotes</span><span class="badge badge-green">Uploaded</span></li>
+              <li class="task-item"><span class="task-name">Budget breakdown</span><span class="badge badge-red" id="ga-budget-badge">Missing</span></li>
+              <li class="task-item"><span class="task-name">Letters of support (optional)</span><span class="badge badge-gray">None yet</span></li>
+            </ul>
+            <div>
+              <label class="form-label" for="ga-file">Add a document</label>
+              <div class="file-drop" data-file-drop>
+                <input type="file" id="ga-file" class="file-drop-input" multiple accept=".pdf,.doc,.docx,.xls,.xlsx">
+                <p class="file-drop-text">Drag files here or <strong>browse</strong></p>
+                <p class="file-drop-hint">PDF, Word or Excel · up to 10 MB each</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="stack" data-step="5" aria-labelledby="ga-s5">
+            <h2 id="ga-s5" tabindex="-1">Check before you submit</h2>
+            <div class="alert alert-danger hidden" id="ga-blocked" role="alert" tabindex="-1">
+              <div><div class="alert-title">You cannot submit yet</div><span id="ga-blocked-text"></span></div>
+            </div>
+            <ul class="checklist">
+              <li class="checklist-item checklist-item-fail" id="ga-check-budget">
+                <span class="checklist-state">Missing</span>
+                <div><span class="checklist-title">Budget breakdown</span><span class="checklist-detail">Upload it as a PDF or spreadsheet before you submit.</span></div>
+                <a class="checklist-action" href="#ga-s4" data-go="4">Upload it<span class="sr-only">: budget breakdown</span></a>
+              </li>
+              <li class="checklist-item checklist-item-warn">
+                <span class="checklist-state">Needs attention</span>
+                <div><span class="checklist-title">Start date</span><span class="checklist-detail">Awards are paid about 60 days after the deadline, after your start date of Feb 15.</span></div>
+                <a class="checklist-action" href="#ga-s3" data-go="3">Review it<span class="sr-only">: start date</span></a>
+              </li>
+              <li class="checklist-item checklist-item-pass">
+                <span class="checklist-state">Passed</span>
+                <div><span class="checklist-title">Eligibility and applicant details</span><span class="checklist-detail">All required answers are complete.</span></div>
+              </li>
+            </ul>
+
+            <dl class="summary-list">
+              <div class="summary-row"><dt>Organization</dt><dd>Riverside Community Center</dd><dd class="summary-action"><a href="#ga-s2" data-go="2">Change<span class="sr-only"> organization</span></a></dd></div>
+              <div class="summary-row"><dt>Project</dt><dd>Accessible entrance and restrooms</dd><dd class="summary-action"><a href="#ga-s3" data-go="3">Change<span class="sr-only"> project</span></a></dd></div>
+              <div class="summary-row"><dt>Amount requested</dt><dd>$48,500</dd><dd class="summary-action"><a href="#ga-s3" data-go="3">Change<span class="sr-only"> amount</span></a></dd></div>
+              <div class="summary-row"><dt>Documents</dt><dd id="ga-docs-count">2 of 3 required uploaded</dd><dd class="summary-action"><a href="#ga-s4" data-go="4">Change<span class="sr-only"> documents</span></a></dd></div>
+            </dl>
+
+            <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" id="ga-declare"> I confirm the information in this application is true and complete.</label>
+          </section>
+
+          <section class="stack hidden" data-step="6" aria-labelledby="ga-s6">
+            <div class="confirm-panel">
+              <h2 class="confirm-panel-title" id="ga-s6" tabindex="-1">Application submitted</h2>
+              <div class="confirm-panel-body">Your reference number<br><strong>GR-2027-0418</strong></div>
+            </div>
+            <h3 style="margin:0;">What happens next</h3>
+            <ol class="timeline">
+              <li class="timeline-item"><span class="timeline-marker timeline-marker-success" aria-hidden="true"></span><div class="timeline-title">Submitted</div><div class="timeline-meta">Today</div></li>
+              <li class="timeline-item"><span class="timeline-marker timeline-marker-current" aria-hidden="true"></span><div class="timeline-title">Eligibility check</div><div class="timeline-meta">Within 5 working days</div></li>
+              <li class="timeline-item"><span class="timeline-marker" aria-hidden="true"></span><div class="timeline-title">Panel review</div><div class="timeline-meta">February 2027</div></li>
+              <li class="timeline-item"><span class="timeline-marker" aria-hidden="true"></span><div class="timeline-title">Decision</div><div class="timeline-meta">By March 31, 2027</div></li>
+            </ol>
+          </section>
+
+          <div class="cluster" id="ga-nav">
+            <button type="button" class="btn btn-outline" id="ga-back">Back</button>
+            <button type="button" class="btn btn-primary" id="ga-next">Submit application</button>
+          </div>
+        </div>
+
+        <aside class="stack" aria-label="Your applications and help">
+          <section class="card" aria-labelledby="ga-mine">
+            <div class="card-header"><h2 class="card-title" id="ga-mine">My applications</h2></div>
+            <ul class="list-group list-group-flush">
+              <li><a class="list-group-item" href="#main" aria-current="page"><span><span class="list-group-title">Community facilities grant</span><span class="list-group-desc">Closes Jan 31</span></span><span class="list-group-end"><span class="badge badge-blue badge-sm">Draft</span></span></a></li>
+              <li><a class="list-group-item" href="#main"><span><span class="list-group-title">Arts and culture grant</span><span class="list-group-desc">Submitted Oct 2</span></span><span class="list-group-end"><span class="badge badge-amber badge-sm">Under review</span></span></a></li>
+              <li><a class="list-group-item" href="#main"><span><span class="list-group-title">Youth programs grant</span><span class="list-group-desc">$12,000 · June 2026</span></span><span class="list-group-end"><span class="badge badge-green badge-sm">Awarded</span></span></a></li>
+            </ul>
+          </section>
+          <div class="callout callout-info"><span class="callout-title">Need help?</span>Call the grants team on 555-0142, weekdays 9 to 5, or read the <a href="#main">program guidelines</a>.</div>
+        </aside>
+      </div>
+
+      <script>
+        /* Steps are panels in one page here, as the wizard documentation
+           describes for short flows: Back and Continue move between them, the
+           stepper follows, and focus goes to each step's heading. A real
+           service would save each step to the server as it goes. */
+        (function () {
+          var current = 5;
+          var steps = document.querySelectorAll('#ga-stepper .stepper-step');
+          var back = document.getElementById('ga-back');
+          var next = document.getElementById('ga-next');
+          function show(n) {
+            current = n;
+            document.querySelectorAll('#ga-wizard [data-step]').forEach(function (s) {
+              s.classList.toggle('hidden', Number(s.getAttribute('data-step')) !== n);
+            });
+            steps.forEach(function (li, i) {
+              var done = i + 1 < n || n === 6;
+              li.classList.toggle('is-complete', done);
+              li.classList.toggle('is-current', i + 1 === n);
+              if (i + 1 === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+              var label = li.querySelector('.stepper-label');
+              var mark = label.querySelector('.sr-only');
+              if (done && !mark) label.insertAdjacentHTML('afterbegin', '<span class="sr-only">Completed: </span>');
+              if (!done && mark) mark.remove();
+            });
+            document.getElementById('ga-nav').classList.toggle('hidden', n === 6);
+            back.classList.toggle('hidden', n === 1);
+            next.textContent = n === 5 ? 'Submit application' : 'Continue';
+            var heading = document.getElementById('ga-s' + n);
+            if (heading) heading.focus();
+          }
+          /* choosing a file on the documents step stands in for uploading
+             the missing budget, which clears its check */
+          document.getElementById('ga-file').addEventListener('change', function () {
+            if (!this.files.length) return;
+            var badge = document.getElementById('ga-budget-badge');
+            badge.textContent = 'Uploaded';
+            badge.className = 'badge badge-green';
+            var check = document.getElementById('ga-check-budget');
+            check.className = 'checklist-item checklist-item-pass';
+            check.querySelector('.checklist-state').textContent = 'Passed';
+            check.querySelector('.checklist-detail').textContent = 'Uploaded ' + this.files[0].name + '.';
+            var fix = check.querySelector('.checklist-action');
+            if (fix) fix.remove();
+            document.getElementById('ga-docs-count').textContent = '3 of 3 required uploaded';
+          });
+          back.addEventListener('click', function () { show(current - 1); });
+          next.addEventListener('click', function () {
+            if (current < 5) { show(current + 1); return; }
+            /* the sanity check before submitting: nothing missing, and the
+               declaration ticked */
+            var problems = [];
+            if (document.querySelector('#ga-wizard .checklist-item-fail')) problems.push('upload the missing budget breakdown');
+            if (!document.getElementById('ga-declare').checked) problems.push('confirm the declaration');
+            var alert = document.getElementById('ga-blocked');
+            if (problems.length) {
+              document.getElementById('ga-blocked-text').textContent = 'First ' + problems.join(', and ') + '.';
+              alert.classList.remove('hidden');
+              alert.focus();
+              return;
+            }
+            alert.classList.add('hidden');
+            show(6);
+          });
+          document.getElementById('ga-wizard').addEventListener('click', function (e) {
+            var go = e.target.closest('[data-go]');
+            if (!go) return;
+            e.preventDefault();
+            show(Number(go.getAttribute('data-go')));
+          });
+        })();
+      </script>

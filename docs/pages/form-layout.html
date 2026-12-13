@@ -1,0 +1,357 @@
+<div class="doc-content" data-slug="form-layout" data-title="Form Layout">
+  <h1 class="sr-only" tabindex="-1">Form Layout — Webzicon UI documentation</h1>
+<section id="form-layout" class="doc-section">
+  <h2 class="doc-section-title">Form Layout</h2>
+  <p class="doc-requires"><span class="badge badge-green">CSS only</span><span>Link <code>webzicon-ui.css</code> — no JavaScript involved.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">The classes that arrange a form, rather than the controls themselves. There is one shape that works for almost every form: a single column, labels above their fields, and the actions at the end. It reads in one pass, it survives being narrowed to a phone, and it never asks anyone to match a label on the left to a field on the right. Everything here exists to build that shape and to break out of it only where a genuine reason exists.</p>
+
+  <div id="form-layout-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use these classes to arrange any form: <code>.form-group</code> for each field, <code>.form-grid</code> or <code>.form-grid-3</code> only where fields are one piece of information split up, and <code>.form-actions</code> for the buttons at the end. They arrange fields; they do not group their meaning.</p>
+    <p class="doc-section-desc">When controls answer one shared question, wrap them in a <a href="?page=fieldset">fieldset</a> with a legend. When a form is long enough to split into steps, compose a <a href="?page=wizard">wizard</a>. For arranging the page around the form, use the <a href="?page=layout-utilities">layout utilities</a>.</p>
+  </div>
+
+  <div id="fl-address" class="doc-subsection">
+    <h2 class="doc-subsection-title">A whole form</h2>
+    <p class="doc-section-desc">An Order Desk shipping address, built from the three pieces on this page: fields stacked in one column, the city, state and ZIP code side by side because they are one address line split up, and the actions at the end. Every field is labeled, the required ones carry <code>required</code> with their asterisk hidden from screen readers, and the help text is linked to its field.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Order Desk shipping address</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <form class="doc-fl-form" onsubmit="return false;">
+          <div class="form-group">
+            <label class="form-label" for="doc-fl-name">Full name <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="doc-fl-name" class="form-input" autocomplete="name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="doc-fl-email">Email address <span class="required" aria-hidden="true">*</span></label>
+            <input type="email" id="doc-fl-email" class="form-input" autocomplete="email" required aria-describedby="doc-fl-email-help">
+            <p class="form-help" id="doc-fl-email-help">We send the order confirmation and tracking here.</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="doc-fl-line1">Street address <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="doc-fl-line1" class="form-input" autocomplete="address-line1" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="doc-fl-line2">Apartment, suite or unit <span class="hint">optional</span></label>
+            <input type="text" id="doc-fl-line2" class="form-input" autocomplete="address-line2">
+          </div>
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label class="form-label" for="doc-fl-city">City <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" id="doc-fl-city" class="form-input" autocomplete="address-level2" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-fl-state">State <span class="required" aria-hidden="true">*</span></label>
+              <select id="doc-fl-state" class="form-select" autocomplete="address-level1" required>
+                <option value="">Select</option>
+                <option>California</option>
+                <option>New York</option>
+                <option>Pennsylvania</option>
+                <option>Texas</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-fl-zip">ZIP code <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" id="doc-fl-zip" class="form-input" inputmode="numeric" maxlength="5" autocomplete="postal-code" required>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save address</button>
+            <button type="button" class="btn btn-outline">Cancel</button>
+          </div>
+        </form>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;form class="doc-fl-form" onsubmit="return false;"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-fl-name"&gt;Full name &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+    &lt;input type="text" id="doc-fl-name" class="form-input" autocomplete="name" required&gt;
+  &lt;/div&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-fl-email"&gt;Email address &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+    &lt;input type="email" id="doc-fl-email" class="form-input" autocomplete="email" required aria-describedby="doc-fl-email-help"&gt;
+    &lt;p class="form-help" id="doc-fl-email-help"&gt;We send the order confirmation and tracking here.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-fl-line1"&gt;Street address &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+    &lt;input type="text" id="doc-fl-line1" class="form-input" autocomplete="address-line1" required&gt;
+  &lt;/div&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-fl-line2"&gt;Apartment, suite or unit &lt;span class="hint"&gt;optional&lt;/span&gt;&lt;/label&gt;
+    &lt;input type="text" id="doc-fl-line2" class="form-input" autocomplete="address-line2"&gt;
+  &lt;/div&gt;
+  &lt;div class="form-grid-3"&gt;
+    &lt;div class="form-group"&gt;
+      &lt;label class="form-label" for="doc-fl-city"&gt;City &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+      &lt;input type="text" id="doc-fl-city" class="form-input" autocomplete="address-level2" required&gt;
+    &lt;/div&gt;
+    &lt;div class="form-group"&gt;
+      &lt;label class="form-label" for="doc-fl-state"&gt;State &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+      &lt;select id="doc-fl-state" class="form-select" autocomplete="address-level1" required&gt;
+        &lt;option value=""&gt;Select&lt;/option&gt;
+        &lt;option&gt;California&lt;/option&gt;
+        &lt;option&gt;New York&lt;/option&gt;
+        &lt;option&gt;Pennsylvania&lt;/option&gt;
+        &lt;option&gt;Texas&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/div&gt;
+    &lt;div class="form-group"&gt;
+      &lt;label class="form-label" for="doc-fl-zip"&gt;ZIP code &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+      &lt;input type="text" id="doc-fl-zip" class="form-input" inputmode="numeric" maxlength="5" autocomplete="postal-code" required&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="form-actions"&gt;
+    &lt;button type="submit" class="btn btn-primary"&gt;Save address&lt;/button&gt;
+    &lt;button type="button" class="btn btn-outline"&gt;Cancel&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="fl-column" class="doc-subsection">
+      <h2 class="doc-subsection-title">One column</h2>
+      <p class="doc-section-desc"><code>.form-group</code> wraps a label, its control and any help or error text into one unit with the spacing already right, and form groups stacked in a <code>&lt;form&gt;</code> or <code>&lt;fieldset&gt;</code> are spaced apart for you (<code>--form-group-gap</code>, 1rem). Resist the pull toward two columns for a short form: it saves vertical space that costs nothing and introduces a reading order people get wrong.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Two fields, stacked</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <form class="doc-fl-form" onsubmit="return false;">
+            <div class="form-group">
+              <label class="form-label" for="doc-fl-company">Company <span class="hint">optional</span></label>
+              <input type="text" id="doc-fl-company" class="form-input" autocomplete="organization">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-fl-phone">Phone <span class="hint">optional</span></label>
+              <input type="tel" id="doc-fl-phone" class="form-input" autocomplete="tel" aria-describedby="doc-fl-phone-help">
+              <p class="form-help" id="doc-fl-phone-help">Only for the carrier, if they cannot find the address.</p>
+            </div>
+          </form>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;form class="doc-fl-form" onsubmit="return false;"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-fl-company"&gt;Company &lt;span class="hint"&gt;optional&lt;/span&gt;&lt;/label&gt;
+    &lt;input type="text" id="doc-fl-company" class="form-input" autocomplete="organization"&gt;
+  &lt;/div&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-fl-phone"&gt;Phone &lt;span class="hint"&gt;optional&lt;/span&gt;&lt;/label&gt;
+    &lt;input type="tel" id="doc-fl-phone" class="form-input" autocomplete="tel" aria-describedby="doc-fl-phone-help"&gt;
+    &lt;p class="form-help" id="doc-fl-phone-help"&gt;Only for the carrier, if they cannot find the address.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="fl-actions" class="doc-subsection">
+      <h2 class="doc-subsection-title">Actions</h2>
+      <p class="doc-section-desc"><code>.form-actions</code> is the row at the end of a form. Put the primary action first in the DOM so it is first in the tab order, and give it the only <code>.btn-primary</code> on the form: two primary buttons is a form that has not decided what it wants people to do. A destructive action does not belong beside Save; move it somewhere it cannot be pressed by muscle memory, and confirm it.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">A save row, and a single action</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="stack doc-fl-form">
+            <div class="form-actions">
+              <button type="button" class="btn btn-primary">Save changes</button>
+              <button type="button" class="btn btn-outline">Cancel</button>
+            </div>
+            <hr class="divider divider-flush">
+            <div class="form-actions">
+              <button type="button" class="btn btn-primary">Place order</button>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack doc-fl-form"&gt;
+  &lt;div class="form-actions"&gt;
+    &lt;button type="button" class="btn btn-primary"&gt;Save changes&lt;/button&gt;
+    &lt;button type="button" class="btn btn-outline"&gt;Cancel&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;hr class="divider divider-flush"&gt;
+  &lt;div class="form-actions"&gt;
+    &lt;button type="button" class="btn btn-primary"&gt;Place order&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="fl-grid" class="doc-subsection">
+    <h2 class="doc-subsection-title">Side by side, where it belongs</h2>
+    <p class="doc-section-desc"><code>.form-grid</code> gives two columns and <code>.form-grid-3</code> gives three, and both collapse to one column when the grid itself is too narrow for them, whether that is a phone or a drawer on a wide screen. <code>--form-grid-min</code> sets the narrowest a column may get (14rem for two columns, 9rem for three). Use them for fields that are one piece of information split up, such as a first and last name or a city, state and ZIP code, where separate lines make the set harder to read. Do not use them to shorten an unrelated list of questions.</p>
+  </div>
+
+  <div id="fl-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Layout is an accessibility decision more than it looks. A single column has one reading order, and that order is the same whether someone is reading it, hearing it, or seeing a quarter of it through a magnifier. Two columns have two possible orders and only the DOM knows which is real, so if you do use a grid, make sure the DOM order matches the order the fields should be answered in, because that is what a screen reader follows.</p>
+    <p class="doc-section-desc">Keep the visual order and the tab order identical for the same reason. It is easy to place a Cancel button to the left of Save with CSS while leaving Save first in the markup; the result is a form where tabbing moves right to left, which is disorienting for everyone and invisible in testing unless somebody uses the keyboard.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Classes</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;form&gt;
+    &lt;div class="form-group"&gt;
+        &lt;label class="form-label" for="name"&gt;
+            Full name &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;
+        &lt;/label&gt;
+        &lt;input type="text" id="name" class="form-input" required&gt;
+    &lt;/div&gt;
+    &lt;!-- the next .form-group is spaced from this one for you --&gt;
+
+    &lt;!-- one piece of information split up: collapses when too narrow --&gt;
+    &lt;div class="form-grid-3"&gt;
+        &lt;div class="form-group"&gt;…city…&lt;/div&gt;
+        &lt;div class="form-group"&gt;…state…&lt;/div&gt;
+        &lt;div class="form-group"&gt;…ZIP code…&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class="form-actions"&gt;
+        &lt;button type="submit" class="btn btn-primary"&gt;Save address&lt;/button&gt;
+        &lt;button type="button" class="btn btn-outline"&gt;Cancel&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/form&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<section id="form-layout-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Form Layout classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.required</code></td><td>Component</td><td class="desc">Marks a required field in its label.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="form-layout-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;form-group&quot;></code>
+          <span class="anatomy-count">×4</span>
+          <span class="anatomy-role">One field and everything belonging to it: label, control, help, error.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;label class=&quot;form-label&quot;></code>
+            <span class="anatomy-role">The label; connect it to its control with <code>for</code>.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;required&quot;></code>
+              <span class="anatomy-role">Marks a required field in its label.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;input class=&quot;form-input&quot;></code>
+            <span class="anatomy-role">A text-like input.</span>
+          </div>
+        </li>
+        </ul>
+      </li>
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;form-grid-3&quot;></code>
+          <span class="anatomy-role"><span class="doc-api-todo">Not yet described.</span></span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;form-group&quot;></code>
+            <span class="anatomy-count">×3</span>
+            <span class="anatomy-role">One field and everything belonging to it: label, control, help, error.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;label class=&quot;form-label&quot;></code>
+              <span class="anatomy-role">The label; connect it to its control with <code>for</code>.</span>
+            </div>
+            <ul class="anatomy-tree">
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;span class=&quot;required&quot;></code>
+                <span class="anatomy-role">Marks a required field in its label.</span>
+              </div>
+            </li>
+            </ul>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;input class=&quot;form-input&quot;></code>
+              <span class="anatomy-role">A text-like input.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;form-actions&quot;></code>
+          <span class="anatomy-role">The button row at the end of a form.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;button class=&quot;btn btn-primary&quot;></code>
+            <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;button class=&quot;btn btn-outline&quot;></code>
+            <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+          </div>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/form-layout.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Form%20Layout&amp;body=Page%3A%20Form%20Layout%20(%3Fpage%3Dform-layout)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fform-layout.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=file-upload">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">File Upload</span>
+      <span class="doc-pager-group">Forms</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=input-group">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Input Group</span>
+      <span class="doc-pager-group">Forms</span>
+    </a>
+</nav>
+</div>

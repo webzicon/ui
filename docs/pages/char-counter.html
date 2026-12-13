@@ -1,0 +1,279 @@
+<div class="doc-content" data-slug="char-counter" data-title="Character Counter">
+  <h1 class="sr-only" tabindex="-1">Character Counter — Webzicon UI documentation</h1>
+<section id="char-counter" class="doc-section">
+  <h2 class="doc-section-title">Character Counter</h2>
+  <p class="doc-requires"><span class="badge badge-blue">Requires webzicon-ui.js</span><span>Needs <code>webzicon-ui.js</code> for <code>data-char-counter</code>.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">Adds a live count of what is left to any field with a <code>maxlength</code>. It exists because a limit without a counter is a trap: the field simply stops accepting characters, usually mid-word, and most people assume their keyboard has failed rather than that they have reached a limit nobody mentioned. Add <code>data-char-counter</code> and the library adds the count, connects it to the field, tells a screen reader once typing pauses, and turns it red as the limit approaches.</p>
+
+  <div id="char-counter-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use the character counter on any field with a real <code>maxlength</code>, whether a <a href="?page=textarea">textarea</a> or a single-line <a href="?page=inputs">text input</a>, so the limit is known before anyone runs into it. The counter reads its limit from <code>maxlength</code>, so a field with no limit has nothing to count.</p>
+    <p class="doc-section-desc">For a value with a fixed length and shape, such as a phone number or a verification code, an <a href="?page=input-mask">input mask</a> or the <a href="?page=pin-input">PIN input</a> shows the length better than a countdown.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="cc-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">The counter reads the limit from the field's own <code>maxlength</code>, so there is one number to keep right rather than two. It works on a textarea or a single-line input, anywhere a limit exists, and it goes after any help text that follows the field, so the field's own help reads first.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: type toward 120</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-cc-gift">Gift message <span class="hint">120 characters</span></label>
+              <textarea id="doc-cc-gift" class="form-textarea" rows="3" maxlength="120" data-char-counter aria-describedby="doc-cc-gift-help"></textarea>
+              <p class="form-help" id="doc-cc-gift-help">Printed on a card in the box.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-cc-gift"&gt;Gift message &lt;span class="hint"&gt;120 characters&lt;/span&gt;&lt;/label&gt;
+    &lt;textarea id="doc-cc-gift" class="form-textarea" rows="3" maxlength="120" data-char-counter aria-describedby="doc-cc-gift-help"&gt;&lt;/textarea&gt;
+    &lt;p class="form-help" id="doc-cc-gift-help"&gt;Printed on a card in the box.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('#doc-cc-gift');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="cc-limits" class="doc-subsection">
+      <h2 class="doc-subsection-title">Choosing the limit</h2>
+      <p class="doc-section-desc">Set the limit to what the system genuinely cannot store or print, not to what you would prefer people wrote. A short limit on a free-text field forces someone to cut a real answer, and the cut version is what your records keep. Where the limit is generous, the counter is quiet reassurance rather than pressure; where it is tight, say so in the label as well, so the constraint is known before the typing starts.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: a tight limit and a generous one</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-cc-title">Product name <span class="hint">60 characters</span></label>
+              <input type="text" id="doc-cc-title" class="form-input" maxlength="60" data-char-counter value="Walnut desk organizer">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-cc-notes">Note for the packer</label>
+              <textarea id="doc-cc-notes" class="form-textarea" rows="3" maxlength="500" data-char-counter aria-describedby="doc-cc-notes-help"></textarea>
+              <p class="form-help" id="doc-cc-notes-help">Plenty of room; the count is only there so the end is not a surprise.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-cc-title"&gt;Product name &lt;span class="hint"&gt;60 characters&lt;/span&gt;&lt;/label&gt;
+    &lt;input type="text" id="doc-cc-title" class="form-input" maxlength="60" data-char-counter value="Walnut desk organizer"&gt;
+  &lt;/div&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-cc-notes"&gt;Note for the packer&lt;/label&gt;
+    &lt;textarea id="doc-cc-notes" class="form-textarea" rows="3" maxlength="500" data-char-counter aria-describedby="doc-cc-notes-help"&gt;&lt;/textarea&gt;
+    &lt;p class="form-help" id="doc-cc-notes-help"&gt;Plenty of room; the count is only there so the end is not a surprise.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('#doc-cc-title');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="cc-warn" class="doc-subsection">
+      <h2 class="doc-subsection-title">Approaching the limit</h2>
+      <p class="doc-section-desc">The counter takes <code>.char-counter-warn</code> as the remaining count gets low, which turns it red. Color is the secondary signal and the number is the primary one: someone who cannot distinguish the red still reads "4 characters remaining", which is the part that matters. A text message has a hard 160-character limit, so try it there.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: type past 140</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-cc-sms">Text message update <span class="hint">160 characters</span></label>
+              <textarea id="doc-cc-sms" class="form-textarea" rows="3" maxlength="160" data-char-counter>Your Order Desk order WZ-2026-0051 has shipped. Track it at the link in your email, or reply STOP to end texts about this order.</textarea>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-cc-sms"&gt;Text message update &lt;span class="hint"&gt;160 characters&lt;/span&gt;&lt;/label&gt;
+    &lt;textarea id="doc-cc-sms" class="form-textarea" rows="3" maxlength="160" data-char-counter&gt;Your Order Desk order WZ-2026-0051 has shipped. Track it at the link in your email, or reply STOP to end texts about this order.&lt;/textarea&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('#doc-cc-sms');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+      <div class="doc-callout doc-callout-info">
+        <div>Counting up to a limit, as in "62 / 80", reads as a target and quietly encourages people to fill it. Counting down what remains reads as a budget. The library counts down for that reason.</div>
+      </div>
+    </div>
+
+    <div id="cc-paste" class="doc-subsection">
+      <h2 class="doc-subsection-title">A paste that does not fit</h2>
+      <p class="doc-section-desc">The browser enforces <code>maxlength</code> by cutting a paste that is too long, silently. The counter notices and says so on the same line, in red, such as "12 characters from your paste did not fit.", so the person knows the end of what they pasted is missing and can shorten it. The note stays until the next edit, and a screen reader hears it with the count.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: copy this sentence, paste it twice</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <p class="form-help">Please wrap the lamp separately and add extra padding around the shade.</p>
+            <div class="form-group">
+              <label class="form-label" for="doc-cc-paste">Packing instructions <span class="hint">100 characters</span></label>
+              <textarea id="doc-cc-paste" class="form-textarea" rows="3" maxlength="100" data-char-counter></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;p class="form-help"&gt;Please wrap the lamp separately and add extra padding around the shade.&lt;/p&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-cc-paste"&gt;Packing instructions &lt;span class="hint"&gt;100 characters&lt;/span&gt;&lt;/label&gt;
+    &lt;textarea id="doc-cc-paste" class="form-textarea" rows="3" maxlength="100" data-char-counter&gt;&lt;/textarea&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('#doc-cc-paste');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cc-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The count is connected to the field with <code>aria-describedby</code>, so it is read out when focus arrives: someone hears the limit before they start typing rather than discovering it by running into it. While they type, the visible count changes with every key, but a screen reader hears it only once typing pauses for a second, through a hidden polite live region. Announcing every keystroke would leave a fast typist followed by a queue of numbers, which is why the two are separate.</p>
+    <p class="doc-section-desc">Because the field keeps its native <code>maxlength</code>, the browser still enforces the limit even with JavaScript unavailable: the counter is an enhancement on top of behavior that already works, not the thing doing the work.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Classes</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;label class="form-label" for="gift"&gt;
+    Gift message &lt;span class="hint"&gt;120 characters&lt;/span&gt;
+&lt;/label&gt;
+&lt;textarea id="gift" class="form-textarea" rows="3"
+          maxlength="120" data-char-counter&gt;&lt;/textarea&gt;
+
+&lt;!-- webzicon-ui.js adds the count after the field (and after any help
+     text that follows it), links it with aria-describedby, tells a screen
+     reader once typing pauses, adds .char-counter-warn near the limit, and
+     says when a paste was cut --&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<section id="char-counter-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Character Counter classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.hint</code></td><td>Component</td><td class="desc">Small supporting text.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="char-counter-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;form-group&quot;></code>
+          <span class="anatomy-role">One field and everything belonging to it: label, control, help, error.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;label class=&quot;form-label&quot;></code>
+            <span class="anatomy-role">The label; connect it to its control with <code>for</code>.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;hint&quot;></code>
+              <span class="anatomy-role">Small supporting text.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;textarea class=&quot;form-textarea&quot; data-char-counter></code>
+            <span class="anatomy-role">A multi-line input.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;p class=&quot;form-help&quot;></code>
+            <span class="anatomy-role">Guidance shown under the control.</span>
+          </div>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="char-counter-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="char-counter-js-data-char-counter" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>data-char-counter</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-char-counter]');</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-char-counter</code></td><td>Option</td><td class="desc">Counts characters in the field and announces the remaining allowance.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/char-counter.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Character%20Counter&amp;body=Page%3A%20Character%20Counter%20(%3Fpage%3Dchar-counter)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fchar-counter.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=site-banner">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Site Banner</span>
+      <span class="doc-pager-group">Content</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=checkbox-radio">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Checkbox &amp; Radio</span>
+      <span class="doc-pager-group">Forms</span>
+    </a>
+</nav>
+</div>

@@ -1,0 +1,98 @@
+name: Bug report
+description: Something in the library does not behave the way it is documented.
+labels: ["bug", "needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this.
+
+        Before you start, please search the existing issues. This project is maintained by
+        one person alongside other work, and `SUPPORT.md` says what is and is not promised
+        about replies.
+
+        If this is a **security** problem, do not file it here. Use the Security tab's
+        private vulnerability reporting instead.
+
+  - type: textarea
+    id: what-happens
+    attributes:
+      label: What happens
+      description: What did you see? What did you expect to see instead?
+      placeholder: |
+        The small select sits three pixels lower than the button beside it,
+        so a filter bar does not line up. I expected them to match.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: The smallest markup that reproduces it
+      description: >
+        Trimmed down as far as it will go while still showing the problem. This is
+        usually the difference between a fix today and a fix in three weeks.
+      render: html
+      placeholder: |
+        <div class="cluster">
+          <select class="form-select form-select-sm">…</select>
+          <button class="btn btn-sm">Apply</button>
+        </div>
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Library version
+      description: >
+        From the header comment at the top of `webzicon-ui.css`, or `WebziconUI.version`
+        in the browser console.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and operating system
+      description: >
+        Please be specific about the version. Several bugs here have only ever appeared on
+        one platform, because font metrics and form-control rendering differ.
+      placeholder: "Firefox 130 on Ubuntu 24.04"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: layer
+    attributes:
+      label: Which part is involved?
+      multiple: true
+      options:
+        - CSS only (webzicon-ui.css)
+        - JavaScript behavior (webzicon-ui.js)
+        - Theme or accent (theme.js, data-theme, data-accent)
+        - The optional packages (packages/)
+        - The documentation site
+        - The build (npm run build)
+        - Not sure
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and this is not already reported.
+          required: true
+        - label: I can reproduce this with the library alone, not only inside my own application.
+        - label: I checked whether it also happens in the other themes.
+
+  - type: textarea
+    id: anything-else
+    attributes:
+      label: Anything else
+      description: >
+        Screenshots, console output, or what you have already tried. If the problem is
+        visual, a screenshot is worth a paragraph.

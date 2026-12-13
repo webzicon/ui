@@ -1,0 +1,397 @@
+<div class="doc-content" data-slug="summary-list" data-title="Summary List">
+  <h1 class="sr-only" tabindex="-1">Summary List — Webzicon UI documentation</h1>
+<section id="summary-list" class="doc-section">
+  <h2 class="doc-section-title">Summary List</h2>
+  <p class="doc-requires"><span class="badge badge-green">CSS only</span><span>Link <code>webzicon-ui.css</code> — no JavaScript involved.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. Some variants on this page come from <a href="?page=packages#pkg-patterns">Application patterns</a> (<code>webzicon-patterns</code>). The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">Key and value pairs for reviewing what was entered: the "check your answers" step at the end of every multi-step form, and the right way to show a read-only record anywhere else. It is a description list, not a table: each row is one fact about one thing, where a table compares the same facts across many things. If you find yourself wanting column headers, you want a <a href="?page=tables">table</a>.</p>
+
+  <div class="doc-example">
+    <div class="doc-example-header">
+        <span class="doc-example-title">Order Desk: check the order before you place it</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+    <div class="doc-example-preview">
+      <div class="doc-sl-review">
+        <div class="doc-sl-cards">
+          <section class="card summary-card" aria-labelledby="doc-sl-customer">
+            <div class="card-header"><h3 class="card-title" id="doc-sl-customer">Customer</h3></div>
+            <div class="card-body">
+              <dl class="summary-list">
+                <div class="summary-row"><dt>Name</dt><dd>Daniel Bishop</dd><dd class="summary-action"><a href="#sl-change">Change<span class="sr-only"> name</span></a></dd></div>
+                <div class="summary-row"><dt>Email</dt><dd>dbishop@example.com</dd><dd class="summary-action"><a href="#sl-change">Change<span class="sr-only"> email</span></a></dd></div>
+                <div class="summary-row"><dt>Phone</dt><dd class="summary-empty">Not provided</dd><dd class="summary-action"><a href="#sl-empty">Add<span class="sr-only"> a phone number</span></a></dd></div>
+              </dl>
+            </div>
+          </section>
+          <section class="card summary-card" aria-labelledby="doc-sl-shipping">
+            <div class="card-header"><h3 class="card-title" id="doc-sl-shipping">Shipping</h3><a class="summary-card-action" href="#sl-sections">Change<span class="sr-only"> shipping</span></a></div>
+            <div class="card-body">
+              <dl class="summary-list">
+                <div class="summary-row"><dt>Ship to</dt><dd>Daniel Bishop<br>1450 Harbor Street, Suite 210<br>Portland, ME 04101</dd></div>
+                <div class="summary-row"><dt>Carrier</dt><dd>FedEx 2Day</dd></div>
+                <div class="summary-row"><dt>Ship by</dt><dd>11/28/2026</dd></div>
+                <div class="summary-row"><dt>Rush</dt><dd>Yes, $12.50 fee</dd></div>
+              </dl>
+            </div>
+          </section>
+          <section class="card summary-card" aria-labelledby="doc-sl-items">
+            <div class="card-header"><h3 class="card-title" id="doc-sl-items">Items</h3><a class="summary-card-action" href="#sl-sections">Change<span class="sr-only"> items</span></a></div>
+            <div class="card-body">
+              <dl class="summary-list">
+                <div class="summary-row"><dt>Packing tape, 6 rolls</dt><dd>2 × $9.00</dd></div>
+                <div class="summary-row"><dt>Shipping labels, 500</dt><dd>1 × $42.50</dd></div>
+                <div class="summary-row"><dt>Rush fee</dt><dd>$12.50</dd></div>
+                <div class="summary-row"><dt>Total</dt><dd><strong>$73.00</strong></dd></div>
+              </dl>
+            </div>
+          </section>
+          <section class="card summary-card" aria-labelledby="doc-sl-payment">
+            <div class="card-header"><h3 class="card-title" id="doc-sl-payment">Payment</h3><a class="summary-card-action" href="#sl-sections">Change<span class="sr-only"> payment</span></a></div>
+            <div class="card-body">
+              <dl class="summary-list">
+                <div class="summary-row"><dt>Card</dt><dd>Visa ending 1881</dd></div>
+                <div class="summary-row"><dt>Billing address</dt><dd>Same as shipping</dd></div>
+                <div class="summary-row"><dt>PO number</dt><dd class="summary-empty">Not provided</dd></div>
+                <div class="summary-row"><dt>Gift note</dt><dd class="summary-empty">Not provided</dd></div>
+              </dl>
+            </div>
+          </section>
+        </div>
+        <div class="doc-sl-place">
+          <button type="button" class="btn btn-primary">Place order</button>
+          <span class="doc-sl-place-note">You can change an order until it is packed.</span>
+        </div>
+      </div>
+    </div>
+    <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-sl-review"&gt;
+  &lt;div class="doc-sl-cards"&gt;
+    &lt;section class="card summary-card" aria-labelledby="doc-sl-customer"&gt;
+      &lt;div class="card-header"&gt;&lt;h3 class="card-title" id="doc-sl-customer"&gt;Customer&lt;/h3&gt;&lt;/div&gt;
+      &lt;div class="card-body"&gt;
+        &lt;dl class="summary-list"&gt;
+          &lt;div class="summary-row"&gt;&lt;dt&gt;Name&lt;/dt&gt;&lt;dd&gt;Daniel Bishop&lt;/dd&gt;&lt;dd class="summary-action"&gt;&lt;a href="#sl-change"&gt;Change&lt;span class="sr-only"&gt; name&lt;/span&gt;&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+          &lt;div class="summary-row"&gt;&lt;dt&gt;Email&lt;/dt&gt;&lt;dd&gt;dbishop@example.com&lt;/dd&gt;&lt;dd class="summary-action"&gt;&lt;a href="#sl-change"&gt;Change&lt;span class="sr-only"&gt; email&lt;/span&gt;&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+          &lt;div class="summary-row"&gt;&lt;dt&gt;Phone&lt;/dt&gt;&lt;dd class="summary-empty"&gt;Not provided&lt;/dd&gt;&lt;dd class="summary-action"&gt;&lt;a href="#sl-empty"&gt;Add&lt;span class="sr-only"&gt; a phone number&lt;/span&gt;&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;/dl&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+    &lt;section class="card summary-card" aria-labelledby="doc-sl-shipping"&gt;
+      &lt;div class="card-header"&gt;&lt;h3 class="card-title" id="doc-sl-shipping"&gt;Shipping&lt;/h3&gt;&lt;a class="summary-card-action" href="#sl-sections"&gt;Change&lt;span class="sr-only"&gt; shipping&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;
+      &lt;div class="card-body"&gt;
+        &lt;dl class="summary-list"&gt;
+          &lt;div class="summary-row"&gt;&lt;dt&gt;Ship to&lt;/dt&gt;&lt;dd&gt;Daniel Bishop&lt;br&gt;1450 Harbor Street, Suite 210&lt;br&gt;Portland, ME 04101&lt;/dd&gt;&lt;/div&gt;
+          &lt;div class="summary-row"&gt;&lt;dt&gt;Carrier&lt;/dt&gt;&lt;dd&gt;FedEx 2Day&lt;/dd&gt;&lt;/div&gt;
+          &lt;div class="summary-row"&gt;&lt;dt&gt;Ship by&lt;/dt&gt;&lt;dd&gt;11/28/2026&lt;/dd&gt;&lt;/div&gt;
+          &lt;div class="summary-row"&gt;&lt;dt&gt;Rush&lt;/dt&gt;&lt;dd&gt;Yes, $12.50 fee&lt;/dd&gt;&lt;/div&gt;
+        &lt;/dl&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+    &lt;section class="card summary-card" aria-labelledby="doc-sl-items"&gt;
+      &lt;div class="card-header"&gt;&lt;h3 class="card-title" id="doc-sl-items"&gt;Items&lt;/h3&gt;&lt;a class="summary-card-action" href="#sl-sections"&gt;Change&lt;span class="sr-only"&gt; items&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;
+      &lt;div class="card-body"&gt;
+        &lt;dl class="summary-list"&gt;
+          &lt;div class="summary-row"&gt;&lt;dt&gt;Packing tape, 6 rolls&lt;/dt&gt;&lt;dd&gt;2 × $9.00&lt;/dd&gt;&lt;/div&gt;
+          &lt;div class="summary-row"&gt;&lt;dt&gt;Shipping labels, 500&lt;/dt&gt;&lt;dd&gt;1 × $42.50&lt;/dd&gt;&lt;/div&gt;
+          &lt;div class="summary-row"&gt;&lt;dt&gt;Rush fee&lt;/dt&gt;&lt;dd&gt;$12.50&lt;/dd&gt;&lt;/div&gt;
+          &lt;div class="summary-row"&gt;&lt;dt&gt;Total&lt;/dt&gt;&lt;dd&gt;&lt;strong&gt;$73.00&lt;/strong&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;/dl&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+    &lt;section class="card summary-card" aria-labelledby="doc-sl-payment"&gt;
+      &lt;div class="card-header"&gt;&lt;h3 class="card-title" id="doc-sl-payment"&gt;Payment&lt;/h3&gt;&lt;a class="summary-card-action" href="#sl-sections"&gt;Change&lt;span class="sr-only"&gt; payment&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;
+      &lt;div class="card-body"&gt;
+        &lt;dl class="summary-list"&gt;
+          &lt;div class="summary-row"&gt;&lt;dt&gt;Card&lt;/dt&gt;&lt;dd&gt;Visa ending 1881&lt;/dd&gt;&lt;/div&gt;
+          &lt;div class="summary-row"&gt;&lt;dt&gt;Billing address&lt;/dt&gt;&lt;dd&gt;Same as shipping&lt;/dd&gt;&lt;/div&gt;
+          &lt;div class="summary-row"&gt;&lt;dt&gt;PO number&lt;/dt&gt;&lt;dd class="summary-empty"&gt;Not provided&lt;/dd&gt;&lt;/div&gt;
+          &lt;div class="summary-row"&gt;&lt;dt&gt;Gift note&lt;/dt&gt;&lt;dd class="summary-empty"&gt;Not provided&lt;/dd&gt;&lt;/div&gt;
+        &lt;/dl&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+  &lt;div class="doc-sl-place"&gt;
+    &lt;button type="button" class="btn btn-primary"&gt;Place order&lt;/button&gt;
+    &lt;span class="doc-sl-place-note"&gt;You can change an order until it is packed.&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+  </div>
+
+  <div id="summary-list-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a summary list to show the facts of one thing: the "check your answers" step at the end of a <a href="?page=wizard">wizard</a>, or a read-only record such as an order or a customer. Each row is a key and its value, with an optional link to change it.</p>
+    <p class="doc-section-desc">When you compare the same facts across many records, use a <a href="?page=tables">table</a>. When every row takes you somewhere else, use a <a href="?page=list-group">list group</a>. For a record's short fields read at a glance, the <a href="#sl-tiles">key/value tiles</a> lay the same list out as a grid.</p>
+  </div>
+
+  <div id="sl-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Rows</h2>
+    <p class="doc-section-desc">A <code>&lt;dl class="summary-list"&gt;</code> with a <code>.summary-row</code> per fact, each holding a <code>&lt;dt&gt;</code> for the key and a <code>&lt;dd&gt;</code> for the value. Use the same wording as the question that collected it: if the form asked "Region", the review says "Region", not "Territory". A person checking their answers is matching what they typed against what you show, and every rewording makes that harder.</p>
+    <p class="doc-section-desc">The key column is 14rem, or a third of a narrower list, and the same in every row, so on a wide screen a value stays close to its key rather than drifting to the middle of the page, and in a narrow card the value keeps its room. Set <code>--summary-key-width</code> for longer keys.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">A staff record</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <dl class="summary-list">
+          <div class="summary-row"><dt>Name</dt><dd>Dana Mitchell</dd></div>
+          <div class="summary-row"><dt>Role</dt><dd>Manager</dd></div>
+          <div class="summary-row"><dt>Region</dt><dd>Northeast</dd></div>
+          <div class="summary-row"><dt>Started</dt><dd>03/27/2024</dd></div>
+        </dl>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;dl class="summary-list"&gt;
+  &lt;div class="summary-row"&gt;&lt;dt&gt;Name&lt;/dt&gt;&lt;dd&gt;Dana Mitchell&lt;/dd&gt;&lt;/div&gt;
+  &lt;div class="summary-row"&gt;&lt;dt&gt;Role&lt;/dt&gt;&lt;dd&gt;Manager&lt;/dd&gt;&lt;/div&gt;
+  &lt;div class="summary-row"&gt;&lt;dt&gt;Region&lt;/dt&gt;&lt;dd&gt;Northeast&lt;/dd&gt;&lt;/div&gt;
+  &lt;div class="summary-row"&gt;&lt;dt&gt;Started&lt;/dt&gt;&lt;dd&gt;03/27/2024&lt;/dd&gt;&lt;/div&gt;
+&lt;/dl&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="sl-change" class="doc-subsection">
+    <h2 class="doc-subsection-title">Change links</h2>
+    <p class="doc-section-desc">A review screen without a way back is a dead end. Add a <code>.summary-action</code> cell with a link to the step that edits that answer, and give every link hidden context: "Change" plus an <code>.sr-only</code> span naming the field, in the same words as its key. A screen reader can list every link on a page, and eight links all called "Change" is a list that helps nobody.</p>
+    <p class="doc-section-desc">Send people back to the review after they change something, rather than forward through the remaining steps. Somebody who clicked Change on their region wants to fix the region and get back to checking.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Each answer with its own link</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <dl class="summary-list">
+          <div class="summary-row"><dt>Name</dt><dd>Dana Mitchell</dd><dd class="summary-action"><a href="#sl-change">Change<span class="sr-only"> name</span></a></dd></div>
+          <div class="summary-row"><dt>Region</dt><dd>Northeast</dd><dd class="summary-action"><a href="#sl-change">Change<span class="sr-only"> region</span></a></dd></div>
+          <div class="summary-row"><dt>Role</dt><dd>Manager</dd><dd class="summary-action"><a href="#sl-change">Change<span class="sr-only"> role</span></a></dd></div>
+        </dl>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;dl class="summary-list"&gt;
+  &lt;div class="summary-row"&gt;&lt;dt&gt;Name&lt;/dt&gt;&lt;dd&gt;Dana Mitchell&lt;/dd&gt;&lt;dd class="summary-action"&gt;&lt;a href="#sl-change"&gt;Change&lt;span class="sr-only"&gt; name&lt;/span&gt;&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+  &lt;div class="summary-row"&gt;&lt;dt&gt;Region&lt;/dt&gt;&lt;dd&gt;Northeast&lt;/dd&gt;&lt;dd class="summary-action"&gt;&lt;a href="#sl-change"&gt;Change&lt;span class="sr-only"&gt; region&lt;/span&gt;&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+  &lt;div class="summary-row"&gt;&lt;dt&gt;Role&lt;/dt&gt;&lt;dd&gt;Manager&lt;/dd&gt;&lt;dd class="summary-action"&gt;&lt;a href="#sl-change"&gt;Change&lt;span class="sr-only"&gt; role&lt;/span&gt;&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+&lt;/dl&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="sl-empty" class="doc-subsection">
+    <h2 class="doc-subsection-title">Empty answers and long ones</h2>
+    <p class="doc-section-desc">Show the row even when there is no value, with <code>.summary-empty</code> on a value that says so. A missing row makes an unanswered optional question invisible, and the person cannot tell whether they skipped it or whether you never asked. "Not provided" is honest; an empty cell is ambiguous.</p>
+    <p class="doc-section-desc">Where a value has several parts, such as an address, put them on separate lines inside one <code>&lt;dd&gt;</code> rather than splitting them into rows. The key is what the person was asked; the value is whatever they gave, however long.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Not provided, and an address</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <dl class="summary-list">
+          <div class="summary-row"><dt>Ship to</dt><dd>Daniel Bishop<br>1450 Harbor Street, Suite 210<br>Portland, ME 04101</dd><dd class="summary-action"><a href="#sl-empty">Change<span class="sr-only"> ship to</span></a></dd></div>
+          <div class="summary-row"><dt>Phone</dt><dd class="summary-empty">Not provided</dd><dd class="summary-action"><a href="#sl-empty">Add<span class="sr-only"> a phone number</span></a></dd></div>
+        </dl>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;dl class="summary-list"&gt;
+  &lt;div class="summary-row"&gt;&lt;dt&gt;Ship to&lt;/dt&gt;&lt;dd&gt;Daniel Bishop&lt;br&gt;1450 Harbor Street, Suite 210&lt;br&gt;Portland, ME 04101&lt;/dd&gt;&lt;dd class="summary-action"&gt;&lt;a href="#sl-empty"&gt;Change&lt;span class="sr-only"&gt; ship to&lt;/span&gt;&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+  &lt;div class="summary-row"&gt;&lt;dt&gt;Phone&lt;/dt&gt;&lt;dd class="summary-empty"&gt;Not provided&lt;/dd&gt;&lt;dd class="summary-action"&gt;&lt;a href="#sl-empty"&gt;Add&lt;span class="sr-only"&gt; a phone number&lt;/span&gt;&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+&lt;/dl&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="sl-sections" class="doc-subsection">
+    <h2 class="doc-subsection-title">A review in sections</h2>
+    <p class="doc-section-desc">A long review reads better in parts, as the order above is. Put each part in a <code>.summary-card</code>: a <a href="?page=cards">card</a> whose header holds the section's title and, when the whole section is edited on one step, a single <code>.summary-card-action</code> link that reads "Change shipping" with the section's name hidden. Rows can still carry their own links where each answer has its own step, as the Customer card's do. The cards sit side by side on a wide screen and stack on a phone.</p>
+  </div>
+
+  <div id="sl-narrow" class="doc-subsection">
+    <h2 class="doc-subsection-title">In a narrow space</h2>
+    <p class="doc-section-desc">The list measures itself rather than the screen: when it is narrower than 20rem, each value moves under its key and the action moves up beside the key. So a summary in a sidebar card stacks on a large monitor too, as this order panel does, and needs no extra class.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">An order in a side panel</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <section class="card doc-sl-side" aria-labelledby="doc-sl-side-title">
+          <div class="card-header"><h3 class="card-title" id="doc-sl-side-title">WZ-2026-0042</h3></div>
+          <div class="card-body">
+            <dl class="summary-list">
+              <div class="summary-row"><dt>Customer</dt><dd>Daniel Bishop</dd><dd class="summary-action"><a href="#sl-narrow">Change<span class="sr-only"> customer</span></a></dd></div>
+              <div class="summary-row"><dt>Packer</dt><dd>Kim Lee</dd><dd class="summary-action"><a href="#sl-narrow">Change<span class="sr-only"> packer</span></a></dd></div>
+              <div class="summary-row"><dt>Internal note</dt><dd class="summary-empty">None</dd><dd class="summary-action"><a href="#sl-narrow">Add<span class="sr-only"> an internal note</span></a></dd></div>
+            </dl>
+          </div>
+        </section>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;section class="card doc-sl-side" aria-labelledby="doc-sl-side-title"&gt;
+  &lt;div class="card-header"&gt;&lt;h3 class="card-title" id="doc-sl-side-title"&gt;WZ-2026-0042&lt;/h3&gt;&lt;/div&gt;
+  &lt;div class="card-body"&gt;
+    &lt;dl class="summary-list"&gt;
+      &lt;div class="summary-row"&gt;&lt;dt&gt;Customer&lt;/dt&gt;&lt;dd&gt;Daniel Bishop&lt;/dd&gt;&lt;dd class="summary-action"&gt;&lt;a href="#sl-narrow"&gt;Change&lt;span class="sr-only"&gt; customer&lt;/span&gt;&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+      &lt;div class="summary-row"&gt;&lt;dt&gt;Packer&lt;/dt&gt;&lt;dd&gt;Kim Lee&lt;/dd&gt;&lt;dd class="summary-action"&gt;&lt;a href="#sl-narrow"&gt;Change&lt;span class="sr-only"&gt; packer&lt;/span&gt;&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+      &lt;div class="summary-row"&gt;&lt;dt&gt;Internal note&lt;/dt&gt;&lt;dd class="summary-empty"&gt;None&lt;/dd&gt;&lt;dd class="summary-action"&gt;&lt;a href="#sl-narrow"&gt;Add&lt;span class="sr-only"&gt; an internal note&lt;/span&gt;&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+    &lt;/dl&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="sl-tiles" class="doc-subsection">
+    <h2 class="doc-subsection-title">Key/value tiles</h2>
+    <p class="doc-section-desc">When a record's fields are short and read better at a glance than in rows, lay the description list out as tiles: <code>.kv-tiles</code> on the <code>&lt;dl&gt;</code> and a <code>.kv-tile</code> around each <code>&lt;dt&gt;</code> and <code>&lt;dd&gt;</code> pair. The tiles share the row between them and add columns as it widens; <code>--kv-tile-min</code> sets how narrow a tile may get.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">An order at a glance</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <dl class="kv-tiles doc-sl-tiles">
+          <div class="kv-tile"><dt>Order</dt><dd>WZ-2026-0042</dd></div>
+          <div class="kv-tile"><dt>Placed</dt><dd>11/26/2026</dd></div>
+          <div class="kv-tile"><dt>Items</dt><dd>3</dd></div>
+          <div class="kv-tile"><dt>Total</dt><dd>$73.00</dd></div>
+          <div class="kv-tile"><dt>Carrier</dt><dd>FedEx 2Day</dd></div>
+          <div class="kv-tile"><dt>Packer</dt><dd>Kim Lee</dd></div>
+        </dl>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;dl class="kv-tiles doc-sl-tiles"&gt;
+  &lt;div class="kv-tile"&gt;&lt;dt&gt;Order&lt;/dt&gt;&lt;dd&gt;WZ-2026-0042&lt;/dd&gt;&lt;/div&gt;
+  &lt;div class="kv-tile"&gt;&lt;dt&gt;Placed&lt;/dt&gt;&lt;dd&gt;11/26/2026&lt;/dd&gt;&lt;/div&gt;
+  &lt;div class="kv-tile"&gt;&lt;dt&gt;Items&lt;/dt&gt;&lt;dd&gt;3&lt;/dd&gt;&lt;/div&gt;
+  &lt;div class="kv-tile"&gt;&lt;dt&gt;Total&lt;/dt&gt;&lt;dd&gt;$73.00&lt;/dd&gt;&lt;/div&gt;
+  &lt;div class="kv-tile"&gt;&lt;dt&gt;Carrier&lt;/dt&gt;&lt;dd&gt;FedEx 2Day&lt;/dd&gt;&lt;/div&gt;
+  &lt;div class="kv-tile"&gt;&lt;dt&gt;Packer&lt;/dt&gt;&lt;dd&gt;Kim Lee&lt;/dd&gt;&lt;/div&gt;
+&lt;/dl&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="sl-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The description list is doing real work here. A screen reader announces each value with its key, so "Region, Northeast" arrives as a pair rather than two loose pieces of text, which is exactly what a review screen needs and what a set of styled divs would not give you. Each section card is a region named by its title.</p>
+    <p class="doc-section-desc">The hidden text in each Change link is the other half. Out of context, "Change" is meaningless, and links are one of the main ways people move around a page. Name the field in the same words as its key, so the link says "Change region" beside the key "Region". That also makes the link usable by voice: "click change region" only works if that is what the link is called.</p>
+  </div>
+</section>
+
+<section id="summary-list-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Summary List classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.summary-card</code></td><td>Component</td><td class="desc">A section of a review: a card whose header holds the title and the section's Change link.</td></tr>
+        <tr><td><code>.summary-list</code></td><td>Component</td><td class="desc">Key and value pairs for reviewing an answer or reading a record. It measures its own width: under 20rem each value moves under its key.</td></tr>
+        <tr><td><code>.summary-action</code></td><td>Part, inside <code>.summary-list</code></td><td class="desc">The link back to the question, at the end of the row; name the field in a hidden span.</td></tr>
+        <tr><td><code>.summary-card-action</code></td><td>Part, inside <code>.summary-card</code></td><td class="desc">The one Change link for a whole section, in the card's header.</td></tr>
+        <tr><td><code>.summary-empty</code></td><td>Part, inside <code>.summary-list</code></td><td class="desc">A value for an answer nobody gave (Not provided), the same size as the others in a softer color.</td></tr>
+        <tr><td><code>.summary-row</code></td><td>Part, inside <code>.summary-list</code></td><td class="desc">One key, its value, and the change link; the key column is --summary-key-width (14rem) or a third of a narrower list.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="summary-list-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;section class=&quot;card summary-card&quot;></code>
+          <span class="anatomy-count">×4</span>
+          <span class="anatomy-role">The card container.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;card-header&quot;></code>
+            <span class="anatomy-role">Top band, usually the title and subtitle.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;h3 class=&quot;card-title&quot;></code>
+              <span class="anatomy-role">Card heading.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;card-body&quot;></code>
+            <span class="anatomy-role">Main content area, and the padding most cards need.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;dl class=&quot;summary-list&quot;></code>
+              <span class="anatomy-role">Key and value pairs for reviewing an answer or reading a record. It measures its own width: under 20rem each value moves under its key.</span>
+            </div>
+            <ul class="anatomy-tree">
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;div class=&quot;summary-row&quot;></code>
+                <span class="anatomy-count">×3</span>
+                <span class="anatomy-role">One key, its value, and the change link; the key column is --summary-key-width (14rem) or a third of a narrower list.</span>
+              </div>
+              <ul class="anatomy-tree">
+              <li>
+                <div class="anatomy-part">
+                  <code>&lt;dd class=&quot;summary-action&quot;></code>
+                  <span class="anatomy-role">The link back to the question, at the end of the row; name the field in a hidden span.</span>
+                </div>
+                <ul class="anatomy-tree">
+                <li>
+                  <div class="anatomy-part">
+                    <code>&lt;span class=&quot;sr-only&quot;></code>
+                    <span class="anatomy-role">Text for screen readers only — it carries the name the visual design leaves implicit.</span>
+                  </div>
+                </li>
+                </ul>
+              </li>
+              </ul>
+            </li>
+            </ul>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/summary-list.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Summary%20List&amp;body=Page%3A%20Summary%20List%20(%3Fpage%3Dsummary-list)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fsummary-list.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=status-dots">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Status Indicators</span>
+      <span class="doc-pager-group">Data Display</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=tables">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Tables</span>
+      <span class="doc-pager-group">Data Display</span>
+    </a>
+</nav>
+</div>

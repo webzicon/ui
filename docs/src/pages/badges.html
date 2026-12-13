@@ -1,0 +1,380 @@
+<section id="badges" class="doc-section">
+  <h2 class="doc-section-title">Badges</h2>
+  <p class="doc-section-desc">A short label attached to something else — a status on a row, a count on a tab, a category on a card. A badge is a noun, not a sentence: "Shipped", "Backordered", "3 new". If it needs a verb it is an <a href="alerts.html">alert</a>, and if someone can press it or remove it, it is a <a href="#badge-family">chip or a tag</a>. The color is a second signal on top of the word, never instead of it, because a green pill and a red pill are the same pill to a good many readers.</p>
+
+  <div id="badges-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a badge when you need a word or a number to ride along with something that already has its own label: an order's status, a tab's count, a customer's account type. It does nothing when pressed and says nothing on its own.</p>
+    <p class="doc-section-desc">Reach for something else when the message is the point. An event that needs reading is an <a href="alerts.html">alert</a>. Anything someone can press or remove is a chip or a tag rather than a badge, and the next section sets all five side by side. For something live, like a service being up or a person being available, a <a href="status-dots.html">status dot</a> beside the word usually fits better.</p>
+  </div>
+
+  <div id="badge-family" class="doc-subsection">
+    <h2 class="doc-subsection-title">Badges, chips and tags</h2>
+    <p class="doc-section-desc">Five small, rounded labels share one look: the same small type, the same pill shape and the same twenty-one color pairs. What sets them apart is what someone can do with one, so choose by that rather than by how it looks. A badge is the only one that does nothing at all.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">One family, five jobs</span></div>
+      <div class="doc-example-preview">
+        <ul class="list-group doc-bd-family" aria-label="Badges, chips and tags">
+          <li class="list-group-item">
+            <span><span class="badge badge-teal">Shipped</span></span>
+            <span><strong>Badge.</strong> You only read it. It labels something else, such as an order's status, and it is what this page covers.</span>
+          </li>
+          <li class="list-group-item">
+            <span><span class="count-chip tint-red">Overdue <span class="count-chip-value">3</span></span></span>
+            <span><strong>Count chip.</strong> You only read it too, but it sums up a set with a label and a number. See <a href="filter-bar.html#filter-parts">Filter Bar &amp; Chips</a>.</span>
+          </li>
+          <li class="list-group-item">
+            <span><button type="button" class="chip-toggle tint-orange" data-wz-toggle aria-pressed="true">Rush</button></span>
+            <span><strong>Pressable chip.</strong> You turn it on or off. It is a button with <code>aria-pressed</code>, for a quick filter such as rush orders only. See <a href="filter-bar.html#filter-parts">Filter Bar &amp; Chips</a>.</span>
+          </li>
+          <li class="list-group-item">
+            <span><span class="chip">Backordered<button type="button" class="chip-remove" data-wz-dismiss aria-label="Remove the Backordered filter">×</button></span></span>
+            <span><strong>Filter chip.</strong> You take it off. It names a filter that is narrowing a list and carries a button that removes it. See <a href="filter-bar.html#fb-chips">Filter Bar &amp; Chips</a>.</span>
+          </li>
+          <li class="list-group-item">
+            <span class="tag-input" data-tag-input>
+              <span class="tag-chip" data-value="Gift wrap">Gift wrap<button type="button" class="tag-remove" aria-label="Remove Gift wrap">×</button></span>
+              <input class="tag-input-field" type="text" aria-label="Tags on this order" placeholder="Add a tag">
+            </span>
+            <span><strong>Tag.</strong> You add and remove it while editing. It is a value typed into a <a href="tag-input.html">tag input</a>, and it is drawn exactly like a filter chip because it behaves like one.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="doc-example-code"><pre data-sample="keep">&lt;!-- a badge: read only --&gt;
+&lt;span class="badge badge-teal"&gt;Shipped&lt;/span&gt;
+
+&lt;!-- a count chip: read only, a label and a number --&gt;
+&lt;span class="count-chip tint-red"&gt;Overdue &lt;span class="count-chip-value"&gt;3&lt;/span&gt;&lt;/span&gt;
+
+&lt;!-- a pressable chip: a toggle button --&gt;
+&lt;button type="button" class="chip-toggle tint-orange" data-wz-toggle aria-pressed="true"&gt;Rush&lt;/button&gt;
+
+&lt;!-- a filter chip: removable --&gt;
+&lt;span class="chip"&gt;Backordered
+    &lt;button type="button" class="chip-remove" data-wz-dismiss
+            aria-label="Remove the Backordered filter"&gt;&amp;times;&lt;/button&gt;
+&lt;/span&gt;
+
+&lt;!-- a tag: a removable value in a tag input --&gt;
+&lt;div class="tag-input" data-tag-input&gt;
+    &lt;span class="tag-chip" data-value="Gift wrap"&gt;Gift wrap
+        &lt;button type="button" class="tag-remove" aria-label="Remove Gift wrap"&gt;&amp;times;&lt;/button&gt;
+    &lt;/span&gt;
+    &lt;input class="tag-input-field" type="text" aria-label="Tags on this order"&gt;
+&lt;/div&gt;</pre></div>
+    </div>
+    <p class="doc-section-desc">The test is simple. If you find yourself adding a click handler to a badge, you want a pressable chip, and if you are adding a close button, you want a filter chip or a tag. The colors carry across the family too: a badge names its hue in its own class, and the chips and tags take the shared <a href="#badge-tint"><code>.tint-&lt;hue&gt;</code></a> modifier, so the same hue means the same thing on each.</p>
+  </div>
+
+  <div id="badge-colors" class="doc-subsection">
+    <h2 class="doc-subsection-title">Colors</h2>
+    <p class="doc-section-desc">Twenty-one tints, one for every hue in the palette. Pick them by meaning and then use them consistently across the whole application — the value of a color is that it means the same thing on every screen, which is lost the moment green means "delivered" here and "in stock" there. Write down what each one means for your app; the library deliberately names them after colors rather than states so it does not decide that for you. Order Desk uses the eight below for an order's status, and every example on this page keeps to them.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Order statuses</span></div>
+      <div class="doc-example-preview">
+        <div class="cluster">
+          <span class="badge badge-gray">Pending</span>
+          <span class="badge badge-blue">Paid</span>
+          <span class="badge badge-indigo">Packed</span>
+          <span class="badge badge-teal">Shipped</span>
+          <span class="badge badge-green">Delivered</span>
+          <span class="badge badge-amber">Backordered</span>
+          <span class="badge badge-violet">Refunded</span>
+          <span class="badge badge-red">Canceled</span>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <p class="doc-section-desc">Most applications need five to eight of these. The rest exist for data that is encoded in color, such as a product line or a sales region, where a small set runs out quickly. Every one adapts to dark and high contrast, and each text color is measured against its tint in all three themes.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">The full set</span></div>
+      <div class="doc-example-preview">
+        <div class="cluster">
+          <span class="badge badge-gray">gray</span>
+          <span class="badge badge-slate">slate</span>
+          <span class="badge badge-zinc">zinc</span>
+          <span class="badge badge-stone">stone</span>
+          <span class="badge badge-red">red</span>
+          <span class="badge badge-rose">rose</span>
+          <span class="badge badge-pink">pink</span>
+          <span class="badge badge-fuchsia">fuchsia</span>
+          <span class="badge badge-purple">purple</span>
+          <span class="badge badge-violet">violet</span>
+          <span class="badge badge-indigo">indigo</span>
+          <span class="badge badge-blue">blue</span>
+          <span class="badge badge-sky">sky</span>
+          <span class="badge badge-cyan">cyan</span>
+          <span class="badge badge-teal">teal</span>
+          <span class="badge badge-emerald">emerald</span>
+          <span class="badge badge-green">green</span>
+          <span class="badge badge-lime">lime</span>
+          <span class="badge badge-yellow">yellow</span>
+          <span class="badge badge-amber">amber</span>
+          <span class="badge badge-orange">orange</span>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="badge-dot" class="doc-subsection">
+    <h2 class="doc-subsection-title">With a dot</h2>
+    <p class="doc-section-desc"><code>.badge-dot</code> adds a small mark before the text. It gives the badge a second, non-color signal at a glance and helps a column of statuses read as a set. The dot is decoration — the word beside it still carries the meaning — so nothing is lost when it cannot be seen.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Sales channels</span></div>
+      <div class="doc-example-preview">
+        <ul class="list-group doc-bd-list" aria-label="Sales channels">
+          <li class="list-group-item"><span class="doc-bd-grow">Web store</span><span class="badge badge-green badge-dot">Taking orders</span></li>
+          <li class="list-group-item"><span class="doc-bd-grow">Phone orders</span><span class="badge badge-amber badge-dot">Paused</span></li>
+          <li class="list-group-item"><span class="doc-bd-grow">Wholesale portal</span><span class="badge badge-gray badge-dot">Closed</span></li>
+        </ul>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="badge-icon" class="doc-subsection">
+    <h2 class="doc-subsection-title">With an icon</h2>
+    <p class="doc-section-desc">An <a href="icons.html">icon</a> inside a badge sits before the text and is sized to it: 12px on a small badge, 14px on the default and 16px on a large one. Like the dot, it is a second signal rather than the message, so mark it <code>aria-hidden="true"</code> and let the word speak. Use one where a status is scanned often and a shape helps it stand out, such as a warning on the one order out of fifty that is stuck.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Statuses that need a second look</span></div>
+      <div class="doc-example-preview">
+        <div class="cluster">
+          <span class="badge badge-blue"><span class="icon icon-payment" aria-hidden="true"></span>Paid</span>
+          <span class="badge badge-teal"><span class="icon icon-shipping" aria-hidden="true"></span>Shipped</span>
+          <span class="badge badge-amber"><span class="icon icon-warning" aria-hidden="true"></span>Backordered</span>
+          <span class="badge badge-violet"><span class="icon icon-undo" aria-hidden="true"></span>Refunded</span>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="badge-outline" class="doc-subsection">
+    <h2 class="doc-subsection-title">Outlined</h2>
+    <p class="doc-section-desc"><code>.badge-outline</code> moves the color to the edge and drops the fill. Pair it with a color class: <code>badge badge-purple badge-outline</code>. It is a choice per badge rather than per project, because filled and outlined can mean different things on one row. Order Desk fills the badge for the state an order is in and outlines the tags applied to it, so the eye finds the status first and the tags second. These tags are read-only labels. Where staff add and remove an order's tags while editing it, that is a <a href="tag-input.html">tag input</a>, whose tags are removable chips.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">A status and its tags</span></div>
+      <div class="doc-example-preview">
+        <ul class="list-group doc-bd-list" aria-label="Recent orders">
+          <li class="list-group-item">
+            <span class="doc-bd-grow">WZ-2026-0046 · Leila Ahmed</span>
+            <span class="cluster cluster-sm">
+              <span class="badge badge-blue">Paid</span>
+              <span class="badge badge-purple badge-outline">Wholesale</span>
+            </span>
+          </li>
+          <li class="list-group-item">
+            <span class="doc-bd-grow">WZ-2026-0045 · Daniel Bishop</span>
+            <span class="cluster cluster-sm">
+              <span class="badge badge-indigo">Packed</span>
+              <span class="badge badge-pink badge-outline">Gift</span>
+              <span class="badge badge-orange badge-outline">Rush</span>
+            </span>
+          </li>
+          <li class="list-group-item">
+            <span class="doc-bd-grow">WZ-2026-0044 · Sana Chowdhury</span>
+            <span class="cluster cluster-sm">
+              <span class="badge badge-teal">Shipped</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="badge-sizes" class="doc-subsection">
+    <h2 class="doc-subsection-title">Sizes</h2>
+    <p class="doc-section-desc">Three sizes, each with a place. <code>.badge-sm</code> fits a dense table or a tab, where a row has no height to spare. The default suits a list or a card. <code>.badge-lg</code> sits beside a heading, where it needs the weight to hold its own next to the title. Sizes change the padding, the type and any icon, never the color, so any color works at any size.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Three sizes, three places</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-bd-places">
+          <div class="cluster doc-bd-heading">
+            <h3 class="doc-bd-title">Order WZ-2026-0044</h3>
+            <span class="badge badge-teal badge-lg">Shipped</span><span class="doc-size-tag">badge-lg</span>
+          </div>
+          <ul class="list-group" aria-label="Wholesale customers">
+            <li class="list-group-item"><span class="doc-bd-grow">Lena Fischer</span><span class="doc-size-tag doc-size-default">default</span><span class="badge badge-blue">Paid</span></li>
+            <li class="list-group-item"><span class="doc-bd-grow">Luis Garcia</span><span class="badge badge-gray">Pending</span></li>
+          </ul>
+          <div class="table-container">
+            <table class="table table-compact">
+              <thead><tr><th scope="col">Item</th><th scope="col" class="table-num">Qty</th><th scope="col">Stock</th></tr></thead>
+              <tbody>
+                <tr><td>Walnut desk tray</td><td class="table-num">2</td><td><span class="badge badge-green badge-sm">In stock</span> <span class="doc-size-tag">badge-sm</span></td></tr>
+                <tr><td>Brass pen cup</td><td class="table-num">1</td><td><span class="badge badge-amber badge-sm">Backordered</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="badge-recipes" class="doc-subsection">
+    <h2 class="doc-subsection-title">Recipes</h2>
+    <p class="doc-section-desc">The colors above decide what a badge <em>means</em>. How it is drawn — whether it has an edge, whether it sits flat on the page or slightly above it — is a separate question, and one a project answers once. Setting <code>data-recipe</code> on the <code>&lt;html&gt;</code> element changes it for buttons, badges and alerts together, so the whole interface agrees.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">The same five badges under each recipe</span></div>
+      <div class="doc-example-preview">
+{{BADGE_RECIPES}}
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <p class="doc-section-desc">The text color is identical in every row, which is the part that matters: a status keeps its meaning whichever recipe is running. What the recipes spend is corner radius, border strength and depth — radius especially, because it is the most visible thing that can be changed with no bearing on legibility at all.</p>
+    <p class="doc-section-desc">The tinted row is the one exception worth naming. It drops the fill, so the text is sitting on the page rather than on its own tint, and that <em>is</em> a contrast question rather than a decorative one. It is measured rather than assumed: every color, under every recipe, in all three themes, is asserted against whatever it actually ends up on.</p>
+    <p class="doc-section-desc">To go further, every value is a knob — <code>--badge-bg</code>, <code>--badge-text</code> and <code>--badge-border</code> for the colors, <code>--badge-border-mix</code> for how much of the tint color the border carries, plus <code>--badge-radius</code>, <code>--badge-border-width</code>, <code>--badge-font-weight</code>, <code>--badge-letter-spacing</code>, <code>--badge-text-transform</code> and <code>--badge-shadow</code>. Each falls back to what the library already uses, so setting none of them changes nothing. To change one color only, set the knob on that color's class in your own stylesheet, as in <code>.badge-blue { --badge-border: …; }</code>.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">A custom badge recipe — squared, outlined, uppercase</span></div>
+      <div class="doc-example-preview">
+        <div class="cluster doc-bd-custom">
+          <span class="badge badge-blue">Paid</span>
+          <span class="badge badge-teal">Shipped</span>
+          <span class="badge badge-red">Canceled</span>
+        </div>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="css" data-sample="keep">.app {
+    --badge-radius: var(--radius-sm);
+    --badge-border-width: 1px;
+    --badge-text-transform: uppercase;
+    --badge-letter-spacing: 0.05em;
+    --badge-font-weight: var(--font-semibold);
+    --badge-border-mix: 100%;   /* a full-strength edge in each badge's own color */
+}</pre></div>
+    </div>
+    <div class="doc-callout doc-callout-info">
+      <div>A badge always draws a 1px border, transparent by default, and takes the same pixel off its padding, so its outer size never changes. Turning an edge on, through a recipe, <code>.badge-outline</code> or a knob of your own, therefore never nudges the layout, even in a column that mixes filled and outlined badges.</div>
+    </div>
+  </div>
+
+  <div id="badge-count" class="doc-subsection">
+    <h2 class="doc-subsection-title">A count on a control</h2>
+    <p class="doc-section-desc">An unread count on a bell or an inbox is a different component from a badge in a table, and it uses a different pair of classes. <code>.badge-anchor</code> goes on a wrapper around the control — it is the positioning context, nothing more — and <code>.notification-badge</code> is the bubble that sits in the corner. Putting the bubble class on the control, or the anchor class on the bubble, leaves the count sitting beside the button in normal flow rather than on it.</p>
+    <p class="doc-section-desc">Left empty, the bubble shrinks to a plain dot, which is the right choice when "something is waiting" is the whole message and the exact number is not worth reading. The dot's gap is cut out of the control, so a hovered or tinted control shows through it. A count is parted from the control by a ring in the raised surface color instead, because its width changes with the number; set <code>--notification-badge-ring</code> on an ancestor that sits on a different surface.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">A count and a dot</span></div>
+      <div class="doc-example-preview" data-anatomy>
+        <div class="cluster doc-bd-controls">
+          <span class="badge-anchor">
+            <button type="button" class="btn btn-outline" aria-label="Notifications, 12 unread"><span class="icon icon-notification" aria-hidden="true"></span>Notifications</button>
+            <span class="notification-badge" aria-hidden="true">12</span>
+          </span>
+          <span class="badge-anchor">
+            <button type="button" class="btn btn-outline" aria-label="Messages, new messages waiting"><span class="icon icon-email" aria-hidden="true"></span>Messages</button>
+            <span class="notification-badge" aria-hidden="true"></span>
+          </span>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <p class="doc-section-desc">The bubble is red by default, for something that needs a person. <code>.notification-badge-info</code>, <code>-success</code>, <code>-warning</code> and <code>-neutral</code> change it, the same set an <a href="avatar.html#av-badges">avatar's badge</a> takes; gray suits a count that is only information. Cap a number that can grow — "99+" rather than a bubble four digits wide, which pushes out of the corner and over the control.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Other colors and a cap</span></div>
+      <div class="doc-example-preview">
+        <div class="cluster doc-bd-controls">
+          <span class="badge-anchor">
+            <button type="button" class="btn btn-outline" aria-label="New orders, more than 99"><span class="icon icon-cart" aria-hidden="true"></span>New orders</button>
+            <span class="notification-badge notification-badge-neutral" aria-hidden="true">99+</span>
+          </span>
+          <span class="badge-anchor">
+            <button type="button" class="btn btn-outline" aria-label="Returns, 3 to review"><span class="icon icon-undo" aria-hidden="true"></span>Returns</button>
+            <span class="notification-badge notification-badge-info" aria-hidden="true">3</span>
+          </span>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <div class="doc-callout doc-callout-info">
+      <div>The bubble is <code>aria-hidden</code> and the count lives in the control's own label — "Notifications, 12 unread". A bare "12" read out after a button name tells somebody listening nothing about what there are twelve of, and an empty dot announces nothing at all. This is the one part of the pattern that is easy to get wrong and impossible to notice without listening to it.</div>
+    </div>
+  </div>
+
+  <div id="badge-tabs" class="doc-subsection">
+    <h2 class="doc-subsection-title">A count on a tab</h2>
+    <p class="doc-section-desc">A tab works the opposite way. The count belongs <em>inside</em> the tab rather than floating over its corner — a tab is a wide target with room for it, and a bubble hanging off one would collide with its neighbor. Make it an ordinary small badge in the tab's own text, so a screen reader announces "Returns 3" as a single name rather than reading the number adrift from what it counts. That is the reverse of the bubble above, which is hidden precisely because it sits outside its control's label.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it</span></div>
+      <div class="doc-example-preview">
+        <nav class="tab-nav" aria-label="Order queues">
+          <button type="button" class="tab-btn" aria-selected="true" data-tab-target="doc-bd-tab-orders">Orders <span class="badge badge-gray badge-sm">12</span></button>
+          <button type="button" class="tab-btn" data-tab-target="doc-bd-tab-returns">Returns <span class="badge badge-red badge-sm">3</span></button>
+          <button type="button" class="tab-btn" data-tab-target="doc-bd-tab-notes">Notes</button>
+        </nav>
+        <div id="doc-bd-tab-orders" class="doc-bd-panel">Twelve orders are waiting to be packed.</div>
+        <div id="doc-bd-tab-returns" class="doc-bd-panel">Three returns need a decision before the customer is refunded.</div>
+        <div id="doc-bd-tab-notes" class="doc-bd-panel">No notes yet, so the tab shows no count rather than a zero.</div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <p class="doc-section-desc">Leave a zero out rather than showing it: a tab reading "Notes 0" draws the eye to nothing, and the absence of a badge says the same thing more quietly. Keep the badge neutral unless the number means something needs attention — gray for "there are twelve of these", red for "three of these need you". If every count is red, none of them is urgent. The <a href="tabs.html#tb-labels">tabs</a> page covers the tabs themselves.</p>
+  </div>
+
+  <div id="badge-context" class="doc-subsection">
+    <h2 class="doc-subsection-title">In context</h2>
+    <p class="doc-section-desc">Badges do their best work in a column of a table, where the eye can compare them down the page. Keep the wording short and the set small — a status column with eleven possible badges is a legend nobody has, and at that point the column wants plain text.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Today's orders</span></div>
+      <div class="doc-example-preview">
+        <div class="table-container">
+          <table class="table">
+            <caption class="sr-only">Today's orders</caption>
+            <thead><tr><th scope="col">Order</th><th scope="col" class="table-num doc-bd-wide">Total</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><td><span class="text-nowrap">WZ-2026-0046</span><span class="doc-bd-sub">Leila Ahmed<span class="doc-bd-narrow"> · $248.00</span></span></td><td class="table-num doc-bd-wide">$248.00</td><td><span class="badge badge-blue badge-dot">Paid</span></td></tr>
+              <tr><td><span class="text-nowrap">WZ-2026-0045</span><span class="doc-bd-sub">Daniel Bishop<span class="doc-bd-narrow"> · $96.50</span></span></td><td class="table-num doc-bd-wide">$96.50</td><td><span class="badge badge-indigo badge-dot">Packed</span></td></tr>
+              <tr><td><span class="text-nowrap">WZ-2026-0044</span><span class="doc-bd-sub">Sana Chowdhury<span class="doc-bd-narrow"> · $1,320.00</span></span></td><td class="table-num doc-bd-wide">$1,320.00</td><td><span class="badge badge-teal badge-dot">Shipped</span></td></tr>
+              <tr><td><span class="text-nowrap">WZ-2026-0043</span><span class="doc-bd-sub">Rosa Delgado<span class="doc-bd-narrow"> · $64.00</span></span></td><td class="table-num doc-bd-wide">$64.00</td><td><span class="badge badge-amber badge-dot">Backordered</span></td></tr>
+              <tr><td><span class="text-nowrap">WZ-2026-0042</span><span class="doc-bd-sub">Kate Evans<span class="doc-bd-narrow"> · $182.25</span></span></td><td class="table-num doc-bd-wide">$182.25</td><td><span class="badge badge-green badge-dot">Delivered</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="badge-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">A badge is text, so it is read out in place with whatever surrounds it — which is why the word has to carry the meaning on its own. "Backordered" works read aloud; an amber dot with no text does not, and neither does a badge whose only content is a number.</p>
+    <p class="doc-section-desc">When a number needs more words than fit on the badge, put them in the badge as visually hidden text with <code>.sr-only</code>. Do not reach for <code>aria-label</code>: on a plain <code>&lt;span&gt;</code> it is not allowed, and most screen readers ignore it. Inside a tab or beside a heading the label nearby usually says enough, as "Returns 3" does.</p>
+    <p class="doc-section-desc">If a badge appears or changes in response to something — a count going up, a status flipping — announce that change through a live region rather than relying on the badge itself, because nothing about a span updating is announced. And do not make a badge clickable: it has no button semantics, no focus ring and no keyboard behavior. If it needs to be pressed, it is a <a href="buttons.html">button</a> or a <a href="filter-bar.html#filter-parts">pressable chip</a>, and if it needs to be removed, it is a <a href="#badge-family">filter chip or a tag</a>.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">The markup at a glance</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;span class="badge badge-teal"&gt;Shipped&lt;/span&gt;
+
+&lt;!-- a second signal beside the color: a dot, or a hidden icon --&gt;
+&lt;span class="badge badge-blue badge-dot"&gt;Paid&lt;/span&gt;
+&lt;span class="badge badge-amber"&gt;&lt;span class="icon icon-warning" aria-hidden="true"&gt;&lt;/span&gt;Backordered&lt;/span&gt;
+
+&lt;!-- outlined, for a tag rather than a state --&gt;
+&lt;span class="badge badge-purple badge-outline"&gt;Wholesale&lt;/span&gt;
+
+&lt;!-- sizes: .badge-sm, default, .badge-lg --&gt;
+&lt;span class="badge badge-gray badge-sm"&gt;12&lt;/span&gt;
+
+&lt;!-- a number that needs words: hidden text, not aria-label --&gt;
+&lt;span class="badge badge-red"&gt;3&lt;span class="sr-only"&gt; returns to review&lt;/span&gt;&lt;/span&gt;
+
+&lt;!-- a count on a control: .badge-anchor wraps, .notification-badge sits
+     in the corner, and the number goes in the control's own label --&gt;
+&lt;span class="badge-anchor"&gt;
+    &lt;button class="btn btn-outline"
+            aria-label="Notifications, 12 unread"&gt;Notifications&lt;/button&gt;
+    &lt;span class="notification-badge" aria-hidden="true"&gt;12&lt;/span&gt;
+&lt;/span&gt;
+
+&lt;!-- empty: a plain dot, for "something is waiting" --&gt;
+&lt;span class="notification-badge" aria-hidden="true"&gt;&lt;/span&gt;</pre></div>
+    </div>
+  </div>
+
+  <div id="badge-tint" class="doc-subsection">
+    <h2 class="doc-subsection-title">Tint modifier</h2>
+    <p class="doc-section-desc">Badges name their color in their own class. Other components that take a data color, the <a href="avatar.html#avatar-icon-tile">icon tile</a>, the <a href="filter-bar.html#filter-parts">pressable chip, count chip</a> and <a href="filter-bar.html#fb-chips">filter chip</a>, the tag in a <a href="tag-input.html#tag-prefill">tag input</a>, an event on the <a href="calendar.html#cal-colors">calendar</a>, and the dropdown <a href="dropdowns.html#dd-leading">swatch</a>, read it from one shared modifier instead: <code>.tint-&lt;hue&gt;</code>, for any of the twenty-one hues. It sets <code>--hue-bg</code> and <code>--hue-text</code> from that hue's tint pair, which holds AA contrast in every theme, so the same class colors a tile, a chip and a swatch consistently.</p>
+    <p class="doc-section-desc">That makes three color families, each for a different shape of thing. A <code>.badge-&lt;hue&gt;</code> is a label with words in it. A <code>.tint-&lt;hue&gt;</code> colors a surface that is something else first, a tile, a chip or a swatch. A <code>.dot-&lt;hue&gt;</code> on a <a href="status-dots.html">status dot</a> is a small indicator beside a word. All three read the same twenty-one hue pairs, so the same hue means the same thing whichever shape carries it.</p>
+  </div>
+
+</section>

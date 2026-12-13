@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    /* Every path in this page is relative to the docs folder. Served at
+       ".../docs" without the trailing slash, the browser would look for
+       docs.css and docs.js one folder up and the page would load unstyled,
+       so add the slash before anything else is requested. */
+    if (/\/docs$/.test(location.pathname)) {
+      location.replace(location.pathname + '/' + location.search + location.hash);
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Webzicon UI — Documentation</title>
+  <meta name="description" content="A dependency-free CSS component library for web application interfaces: one stylesheet, optional JavaScript, three themes and six accents, built on W3C design tokens and checked against WCAG contrast in CI.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../webzicon-ui.css">
+  <link rel="stylesheet" href="../webzicon-icons.css">
+  <link rel="stylesheet" href="../webzicon-brands.css">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="../theme.js"></script>
+  <script>
+    /* Demo scripts in page fragments register through this instead of
+       DOMContentLoaded, so they run both on a full page load AND when
+       docs.js swaps a page's content into the workspace (by which time
+       DOMContentLoaded has long since fired). */
+    window.WebziconDocs = {
+      ready: function (fn) {
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', fn);
+        } else {
+          fn();
+        }
+      },
+      /* A demo that reaches outside its page (a timer, a document
+         listener, a dialog on the body) registers its cleanup here; docs.js
+         runs it before the next page is swapped in. */
+      leave: function (fn) {
+        (window.WebziconDocs.leaving = window.WebziconDocs.leaving || []).push(fn);
+      },
+    };
+  </script>
+</head>
+
+<!-- App Shell, layout #9: full-height left drawer; header + workspace right -->
+<body class="app-shell" data-expand-left="top">
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- Mobile sidebar overlay -->
+<div class="doc-sidebar-overlay" data-doc-close-sidebar></div>
+
+<!-- =========================================== -->
+<!--  LEFT DRAWER (nav generated from manifest)  -->
+<!-- =========================================== -->
+<aside class="shell-left doc-sidebar" data-resizable data-min-width="220" data-max-width="480" data-resize-persist="docs-sidebar">
+  <div class="doc-sidebar-header">
+    <a href="../index.html" class="doc-sidebar-brand">
+      Webzicon UI <span>v1.0.0</span>
+    </a>
+  </div>
+
+  <!-- fixed tools: list layout + name filter (the library's segmented
+       button group and search input) -->
+  <div class="doc-sidebar-tools">
+    <div class="doc-nav-toggle btn-group" data-segmented role="group" aria-label="Component list layout">
+      <button type="button" class="btn btn-outline btn-sm" data-nav-view="grouped" aria-pressed="true">Grouped</button>
+      <button type="button" class="btn btn-outline btn-sm" data-nav-view="flat" aria-pressed="false">A&#8211;Z</button>
+    </div>
+    <input type="search" id="doc-nav-filter" class="form-input doc-nav-filter" placeholder="Filter by name&#8230;" aria-label="Filter pages by name" autocomplete="off">
+    <div class="doc-nav-tier btn-group" data-segmented role="group" aria-label="Filter by requirements">
+      <button type="button" class="btn btn-outline btn-sm" data-tier-filter="all" aria-pressed="true"
+              data-tooltip-title="All pages" data-tooltip="Every page, components and guides">All</button>
+      <button type="button" class="btn btn-outline btn-sm" data-tier-filter="css" aria-pressed="false"
+              data-tooltip-title="Works without JavaScript" data-tooltip="Components that work with the stylesheet alone: CSS only (no mark), and JS optional (an outlined JS), where the script only adds extras">Without JS</button>
+      <button type="button" class="btn btn-outline btn-sm" data-tier-filter="js" aria-pressed="false"
+              data-tooltip-title="Needs JavaScript" data-tooltip="Components that need webzicon-ui.js or theme.js to work, marked with a filled JS">Needs JS</button>
+    </div>
+  </div>
+
+  <nav class="doc-sidebar-nav" aria-label="Documentation">
+    <div class="doc-nav-view" data-view="grouped">
+    <div class="doc-nav-section">
+      <div class="doc-nav-heading"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" /></svg><span>Getting Started</span></div>
+      <a href="?page=index" class="doc-nav-link" data-slug="index" data-tier="reading" data-title="Introduction">Introduction</a>
+      <a href="?page=install" class="doc-nav-link" data-slug="install" data-tier="reading" data-title="Installation">Installation</a>
+      <a href="?page=packages" class="doc-nav-link" data-slug="packages" data-tier="reading" data-title="Packages">Packages</a>
+      <a href="?page=starter" class="doc-nav-link" data-slug="starter" data-tier="reading" data-title="Starter Page">Starter Page</a>
+      <a href="?page=accessibility" class="doc-nav-link" data-slug="accessibility" data-tier="reading" data-title="Accessibility">Accessibility</a>
+      <a href="?page=templates" class="doc-nav-link" data-slug="templates" data-tier="reading" data-title="Page Templates">Page Templates</a>
+      <a href="?page=changelog" class="doc-nav-link" data-slug="changelog" data-tier="reading" data-title="Changelog">Changelog</a>
+    </div>
+
+    <div class="doc-nav-section">
+      <div class="doc-nav-heading"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.098 19.902a3.75 3.75 0 0 0 5.304 0l6.401-6.402M6.75 21A3.75 3.75 0 0 1 3 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 0 0 3.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88M6.75 17.25h.008v.008H6.75v-.008Z" /></svg><span>Theming & Customization</span></div>
+      <a href="?page=themes" class="doc-nav-link" data-slug="themes" data-tier="reading" data-title="Themes">Themes</a>
+      <a href="?page=theme-generator" class="doc-nav-link" data-slug="theme-generator" data-tier="reading" data-title="Theme Generator">Theme Generator</a>
+      <a href="?page=styles" class="doc-nav-link" data-slug="styles" data-tier="reading" data-title="Styles">Styles</a>
+      <a href="?page=design-tokens" class="doc-nav-link" data-slug="design-tokens" data-tier="reading" data-title="Design Tokens">Design Tokens</a>
+      <a href="?page=typography" class="doc-nav-link" data-slug="typography" data-tier="reading" data-title="Typography">Typography</a>
+      <a href="?page=density" class="doc-nav-link" data-slug="density" data-tier="reading" data-title="Density">Density</a>
+      <a href="?page=sizing" class="doc-nav-link" data-slug="sizing" data-tier="reading" data-title="Sizing">Sizing</a>
+      <a href="?page=font-size" class="doc-nav-link" data-slug="font-size" data-tier="reading" data-title="Font-Size Control">Font-Size Control</a>
+      <a href="?page=print-styles" class="doc-nav-link" data-slug="print-styles" data-tier="reading" data-title="Print Styles">Print Styles</a>
+    </div>
+
+    <div class="doc-nav-section">
+      <div class="doc-nav-heading"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75 2.383a14.406 14.406 0 0 1-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 1 0-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" /></svg><span>Guides</span></div>
+      <a href="?page=react" class="doc-nav-link" data-slug="react" data-tier="reading" data-title="React and Other Frameworks">React and Other Frameworks</a>
+      <a href="?page=blazor" class="doc-nav-link" data-slug="blazor" data-tier="reading" data-title="Blazor">Blazor</a>
+      <a href="?page=server-rendering" class="doc-nav-link" data-slug="server-rendering" data-tier="reading" data-title="Server-Rendered Pages">Server-Rendered Pages</a>
+      <a href="?page=browser-support" class="doc-nav-link" data-slug="browser-support" data-tier="reading" data-title="Browser Support">Browser Support</a>
+      <a href="?page=content-security-policy" class="doc-nav-link" data-slug="content-security-policy" data-tier="reading" data-title="Content Security Policy">Content Security Policy</a>
+      <a href="?page=troubleshooting" class="doc-nav-link" data-slug="troubleshooting" data-tier="reading" data-title="Troubleshooting">Troubleshooting</a>
+      <a href="?page=api-index" class="doc-nav-link" data-slug="api-index" data-tier="reading" data-title="API and Events Index">API and Events Index</a>
+    </div>
+
+    <div class="doc-nav-section">
+      <div class="doc-nav-heading"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" /></svg><span>Layout</span></div>
+      <a href="?page=accordion" class="doc-nav-link" data-slug="accordion" data-tier="optional" data-title="Accordion">Accordion<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=app-shell" class="doc-nav-link" data-slug="app-shell" data-tier="optional" data-title="App Shell">App Shell<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=board" class="doc-nav-link" data-slug="board" data-tier="optional" data-title="Board">Board<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=border-beam" class="doc-nav-link" data-slug="border-beam" data-tier="js" data-title="Border Beam">Border Beam<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=cards" class="doc-nav-link" data-slug="cards" data-tier="optional" data-title="Cards">Cards<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=dividers" class="doc-nav-link" data-slug="dividers" data-tier="optional" data-title="Dividers">Dividers<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=footer" class="doc-nav-link" data-slug="footer" data-tier="css" data-title="Footer">Footer</a>
+      <a href="?page=layout-utilities" class="doc-nav-link" data-slug="layout-utilities" data-tier="css" data-title="Layout Utilities">Layout Utilities</a>
+      <a href="?page=page-header" class="doc-nav-link" data-slug="page-header" data-tier="css" data-title="Page Header">Page Header</a>
+      <a href="?page=splitter" class="doc-nav-link" data-slug="splitter" data-tier="js" data-title="Splitter">Splitter<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+    </div>
+
+    <div class="doc-nav-section">
+      <div class="doc-nav-heading"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.042 21.672 13.684 16.6m0 0-2.51 2.225.569-9.47 5.227 7.917-3.286-.672ZM12 2.25V4.5m5.834.166-1.591 1.591M20.25 10.5H18M7.757 14.743l-1.59 1.59M6 10.5H3.75m4.007-4.243-1.59-1.59" /></svg><span>Actions</span></div>
+      <a href="?page=menu" class="doc-nav-link" data-slug="menu" data-tier="js" data-title="Action Menu">Action Menu<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=bulk-action-bar" class="doc-nav-link" data-slug="bulk-action-bar" data-tier="js" data-title="Bulk Action Bar">Bulk Action Bar<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=button-group" class="doc-nav-link" data-slug="button-group" data-tier="optional" data-title="Button Group">Button Group<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=buttons" class="doc-nav-link" data-slug="buttons" data-tier="optional" data-title="Buttons">Buttons<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=copy-button" class="doc-nav-link" data-slug="copy-button" data-tier="js" data-title="Copy Button">Copy Button<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=drag-and-drop" class="doc-nav-link" data-slug="drag-and-drop" data-tier="js" data-title="Drag and Drop">Drag and Drop<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=dropdowns" class="doc-nav-link" data-slug="dropdowns" data-tier="js" data-title="Dropdowns">Dropdowns<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=toolbar" class="doc-nav-link" data-slug="toolbar" data-tier="js" data-title="Toolbar">Toolbar<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+    </div>
+
+    <div class="doc-nav-section">
+      <div class="doc-nav-heading"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><span>Overlays</span></div>
+      <a href="?page=confirm" class="doc-nav-link" data-slug="confirm" data-tier="js" data-title="Confirm Dialog">Confirm Dialog<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=drawer" class="doc-nav-link" data-slug="drawer" data-tier="js" data-title="Drawer">Drawer<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=modals" class="doc-nav-link" data-slug="modals" data-tier="js" data-title="Modals">Modals<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=popover" class="doc-nav-link" data-slug="popover" data-tier="js" data-title="Popover">Popover<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=tooltip" class="doc-nav-link" data-slug="tooltip" data-tier="js" data-title="Tooltip">Tooltip<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+    </div>
+
+    <div class="doc-nav-section">
+      <div class="doc-nav-heading"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 0 1-1.125-1.125M3.375 19.5h7.5c.621 0 1.125-.504 1.125-1.125m-9.75 0V5.625m0 12.75v-1.5c0-.621.504-1.125 1.125-1.125m18.375 2.625V5.625m0 12.75c0 .621-.504 1.125-1.125 1.125m1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125m0 3.75h-7.5A1.125 1.125 0 0 1 12 18.375m9.75-12.75c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125m19.5 0v1.5c0 .621-.504 1.125-1.125 1.125M2.25 5.625v1.5c0 .621.504 1.125 1.125 1.125m0 0h17.25m-17.25 0h7.5c.621 0 1.125.504 1.125 1.125M3.375 8.25c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125m17.25-3.75h-7.5c-.621 0-1.125.504-1.125 1.125m8.625-1.125c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125m-17.25 0h7.5m-7.5 0c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125M12 10.875v-1.5m0 1.5c0 .621-.504 1.125-1.125 1.125M12 10.875c0 .621.504 1.125 1.125 1.125m-2.25 0c.621 0 1.125.504 1.125 1.125M13.125 12h7.5m-7.5 0c-.621 0-1.125.504-1.125 1.125M20.625 12c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125m-17.25 0h7.5M12 14.625v-1.5m0 1.5c0 .621-.504 1.125-1.125 1.125M12 14.625c0 .621.504 1.125 1.125 1.125m-2.25 0c.621 0 1.125.504 1.125 1.125m0 1.5v-1.5m0 0c0-.621.504-1.125 1.125-1.125m0 0h7.5" /></svg><span>Data Display</span></div>
+      <a href="?page=avatar" class="doc-nav-link" data-slug="avatar" data-tier="css" data-title="Avatar">Avatar</a>
+      <a href="?page=badges" class="doc-nav-link" data-slug="badges" data-tier="css" data-title="Badges">Badges</a>
+      <a href="?page=calendar" class="doc-nav-link" data-slug="calendar" data-tier="js" data-title="Calendar">Calendar<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=charts" class="doc-nav-link" data-slug="charts" data-tier="js" data-title="Charts">Charts<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=code-block" class="doc-nav-link" data-slug="code-block" data-tier="optional" data-title="Code Block & Kbd">Code Block & Kbd<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=comment-thread" class="doc-nav-link" data-slug="comment-thread" data-tier="css" data-title="Comment Thread">Comment Thread</a>
+      <a href="?page=filter-bar" class="doc-nav-link" data-slug="filter-bar" data-tier="optional" data-title="Filter Bar & Chips">Filter Bar & Chips<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=list-group" class="doc-nav-link" data-slug="list-group" data-tier="css" data-title="List Group">List Group</a>
+      <a href="?page=meter" class="doc-nav-link" data-slug="meter" data-tier="css" data-title="Meter">Meter</a>
+      <a href="?page=permission-matrix" class="doc-nav-link" data-slug="permission-matrix" data-tier="js" data-title="Permission Matrix">Permission Matrix<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=property-grid" class="doc-nav-link" data-slug="property-grid" data-tier="js" data-title="Property Grid">Property Grid<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=status-dots" class="doc-nav-link" data-slug="status-dots" data-tier="css" data-title="Status Indicators">Status Indicators</a>
+      <a href="?page=summary-list" class="doc-nav-link" data-slug="summary-list" data-tier="css" data-title="Summary List">Summary List</a>
+      <a href="?page=tables" class="doc-nav-link" data-slug="tables" data-tier="optional" data-title="Tables">Tables<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=timeline" class="doc-nav-link" data-slug="timeline" data-tier="css" data-title="Timeline">Timeline</a>
+    </div>
+
+    <div class="doc-nav-section">
+      <div class="doc-nav-heading"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" /></svg><span>Content</span></div>
+      <a href="?page=alerts" class="doc-nav-link" data-slug="alerts" data-tier="optional" data-title="Alerts">Alerts<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=brand-logos" class="doc-nav-link" data-slug="brand-logos" data-tier="css" data-title="Brand Logos">Brand Logos</a>
+      <a href="?page=callout" class="doc-nav-link" data-slug="callout" data-tier="optional" data-title="Callout">Callout<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=confirmation-panel" class="doc-nav-link" data-slug="confirmation-panel" data-tier="css" data-title="Confirmation Panel">Confirmation Panel</a>
+      <a href="?page=icons" class="doc-nav-link" data-slug="icons" data-tier="js" data-title="Icons">Icons<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=media-frame" class="doc-nav-link" data-slug="media-frame" data-tier="css" data-title="Media Frame">Media Frame</a>
+      <a href="?page=prose" class="doc-nav-link" data-slug="prose" data-tier="css" data-title="Prose">Prose</a>
+      <a href="?page=site-banner" class="doc-nav-link" data-slug="site-banner" data-tier="optional" data-title="Site Banner">Site Banner<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+    </div>
+
+    <div class="doc-nav-section">
+      <div class="doc-nav-heading"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" /></svg><span>Forms</span></div>
+      <a href="?page=char-counter" class="doc-nav-link" data-slug="char-counter" data-tier="js" data-title="Character Counter">Character Counter<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=checkbox-radio" class="doc-nav-link" data-slug="checkbox-radio" data-tier="css" data-title="Checkbox & Radio">Checkbox & Radio</a>
+      <a href="?page=fieldset" class="doc-nav-link" data-slug="fieldset" data-tier="css" data-title="Fieldset & Legend">Fieldset & Legend</a>
+      <a href="?page=file-upload" class="doc-nav-link" data-slug="file-upload" data-tier="js" data-title="File Upload">File Upload<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=form-layout" class="doc-nav-link" data-slug="form-layout" data-tier="css" data-title="Form Layout">Form Layout</a>
+      <a href="?page=input-group" class="doc-nav-link" data-slug="input-group" data-tier="css" data-title="Input Group">Input Group</a>
+      <a href="?page=inputs" class="doc-nav-link" data-slug="inputs" data-tier="css" data-title="Inputs">Inputs</a>
+      <a href="?page=password" class="doc-nav-link" data-slug="password" data-tier="js" data-title="Password Input">Password Input<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=select" class="doc-nav-link" data-slug="select" data-tier="css" data-title="Select">Select</a>
+      <a href="?page=switch" class="doc-nav-link" data-slug="switch" data-tier="css" data-title="Switch">Switch</a>
+      <a href="?page=textarea" class="doc-nav-link" data-slug="textarea" data-tier="css" data-title="Textarea">Textarea</a>
+      <a href="?page=validation" class="doc-nav-link" data-slug="validation" data-tier="js" data-title="Validation">Validation<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=wizard" class="doc-nav-link" data-slug="wizard" data-tier="css" data-title="Wizard">Wizard</a>
+    </div>
+
+    <div class="doc-nav-section">
+      <div class="doc-nav-heading"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75" /></svg><span>Pickers & Rich Inputs</span></div>
+      <a href="?page=autocomplete" class="doc-nav-link" data-slug="autocomplete" data-tier="js" data-title="Autocomplete">Autocomplete<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=color-picker" class="doc-nav-link" data-slug="color-picker" data-tier="js" data-title="Color Picker">Color Picker<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=date-input" class="doc-nav-link" data-slug="date-input" data-tier="js" data-title="Date Input">Date Input<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=date-picker" class="doc-nav-link" data-slug="date-picker" data-tier="js" data-title="Date Picker">Date Picker<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=input-mask" class="doc-nav-link" data-slug="input-mask" data-tier="js" data-title="Input Masking">Input Masking<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=multi-select" class="doc-nav-link" data-slug="multi-select" data-tier="js" data-title="Multi-Select">Multi-Select<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=number-input" class="doc-nav-link" data-slug="number-input" data-tier="js" data-title="Number Input">Number Input<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=pin-input" class="doc-nav-link" data-slug="pin-input" data-tier="js" data-title="PIN Input">PIN Input<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=range" class="doc-nav-link" data-slug="range" data-tier="js" data-title="Range Slider">Range Slider<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=rating" class="doc-nav-link" data-slug="rating" data-tier="js" data-title="Rating">Rating<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=tag-input" class="doc-nav-link" data-slug="tag-input" data-tier="js" data-title="Tag Input">Tag Input<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=time-picker" class="doc-nav-link" data-slug="time-picker" data-tier="js" data-title="Time Picker">Time Picker<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+    </div>
+
+    <div class="doc-nav-section">
+      <div class="doc-nav-heading"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498 4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 0 0-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0Z" /></svg><span>Navigation</span></div>
+      <a href="?page=back-to-top" class="doc-nav-link" data-slug="back-to-top" data-tier="js" data-title="Back to Top">Back to Top<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=breadcrumb" class="doc-nav-link" data-slug="breadcrumb" data-tier="optional" data-title="Breadcrumb">Breadcrumb<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=command-palette" class="doc-nav-link" data-slug="command-palette" data-tier="js" data-title="Command Palette">Command Palette<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=in-page-nav" class="doc-nav-link" data-slug="in-page-nav" data-tier="js" data-title="In-Page Nav">In-Page Nav<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=shortcuts" class="doc-nav-link" data-slug="shortcuts" data-tier="js" data-title="Keyboard Shortcuts">Keyboard Shortcuts<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=links" class="doc-nav-link" data-slug="links" data-tier="optional" data-title="Links">Links<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=mega-menu" class="doc-nav-link" data-slug="mega-menu" data-tier="js" data-title="Mega Menu">Mega Menu<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=navbar" class="doc-nav-link" data-slug="navbar" data-tier="optional" data-title="Navbar">Navbar<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=pagination" class="doc-nav-link" data-slug="pagination" data-tier="optional" data-title="Pagination">Pagination<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=sidebar" class="doc-nav-link" data-slug="sidebar" data-tier="optional" data-title="Sidebar">Sidebar<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=stepper" class="doc-nav-link" data-slug="stepper" data-tier="js" data-title="Stepper">Stepper<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=tabs" class="doc-nav-link" data-slug="tabs" data-tier="js" data-title="Tabs">Tabs<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=task-list" class="doc-nav-link" data-slug="task-list" data-tier="css" data-title="Task List">Task List</a>
+      <a href="?page=top-bar" class="doc-nav-link" data-slug="top-bar" data-tier="css" data-title="Top Bar">Top Bar</a>
+      <a href="?page=tree-view" class="doc-nav-link" data-slug="tree-view" data-tier="js" data-title="Tree View">Tree View<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+    </div>
+
+    <div class="doc-nav-section">
+      <div class="doc-nav-heading"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" /></svg><span>Feedback</span></div>
+      <a href="?page=empty-states" class="doc-nav-link" data-slug="empty-states" data-tier="css" data-title="Empty States">Empty States</a>
+      <a href="?page=exit-page" class="doc-nav-link" data-slug="exit-page" data-tier="optional" data-title="Exit This Page">Exit This Page<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=loading-overlay" class="doc-nav-link" data-slug="loading-overlay" data-tier="js" data-title="Loading Overlay">Loading Overlay<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=readiness-checklist" class="doc-nav-link" data-slug="readiness-checklist" data-tier="js" data-title="Readiness Checklist">Readiness Checklist<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=session-timeout" class="doc-nav-link" data-slug="session-timeout" data-tier="js" data-title="Session Timeout">Session Timeout<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=skeletons" class="doc-nav-link" data-slug="skeletons" data-tier="css" data-title="Skeleton Loading">Skeleton Loading</a>
+      <a href="?page=spinner-progress" class="doc-nav-link" data-slug="spinner-progress" data-tier="css" data-title="Spinner & Progress">Spinner & Progress</a>
+      <a href="?page=toasts" class="doc-nav-link" data-slug="toasts" data-tier="js" data-title="Toasts">Toasts<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+    </div>
+    </div>
+    <div class="doc-nav-view" data-view="flat" hidden>
+    <div class="doc-nav-section">
+      <div class="doc-nav-heading"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" /></svg><span>Getting Started</span></div>
+      <a href="?page=index" class="doc-nav-link" data-slug="index" data-tier="reading" data-title="Introduction">Introduction</a>
+      <a href="?page=install" class="doc-nav-link" data-slug="install" data-tier="reading" data-title="Installation">Installation</a>
+      <a href="?page=packages" class="doc-nav-link" data-slug="packages" data-tier="reading" data-title="Packages">Packages</a>
+      <a href="?page=starter" class="doc-nav-link" data-slug="starter" data-tier="reading" data-title="Starter Page">Starter Page</a>
+      <a href="?page=accessibility" class="doc-nav-link" data-slug="accessibility" data-tier="reading" data-title="Accessibility">Accessibility</a>
+      <a href="?page=templates" class="doc-nav-link" data-slug="templates" data-tier="reading" data-title="Page Templates">Page Templates</a>
+      <a href="?page=changelog" class="doc-nav-link" data-slug="changelog" data-tier="reading" data-title="Changelog">Changelog</a>
+    </div>
+
+    <div class="doc-nav-section">
+      <div class="doc-nav-heading"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.098 19.902a3.75 3.75 0 0 0 5.304 0l6.401-6.402M6.75 21A3.75 3.75 0 0 1 3 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 0 0 3.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88M6.75 17.25h.008v.008H6.75v-.008Z" /></svg><span>Theming & Customization</span></div>
+      <a href="?page=themes" class="doc-nav-link" data-slug="themes" data-tier="reading" data-title="Themes">Themes</a>
+      <a href="?page=theme-generator" class="doc-nav-link" data-slug="theme-generator" data-tier="reading" data-title="Theme Generator">Theme Generator</a>
+      <a href="?page=styles" class="doc-nav-link" data-slug="styles" data-tier="reading" data-title="Styles">Styles</a>
+      <a href="?page=design-tokens" class="doc-nav-link" data-slug="design-tokens" data-tier="reading" data-title="Design Tokens">Design Tokens</a>
+      <a href="?page=typography" class="doc-nav-link" data-slug="typography" data-tier="reading" data-title="Typography">Typography</a>
+      <a href="?page=density" class="doc-nav-link" data-slug="density" data-tier="reading" data-title="Density">Density</a>
+      <a href="?page=sizing" class="doc-nav-link" data-slug="sizing" data-tier="reading" data-title="Sizing">Sizing</a>
+      <a href="?page=font-size" class="doc-nav-link" data-slug="font-size" data-tier="reading" data-title="Font-Size Control">Font-Size Control</a>
+      <a href="?page=print-styles" class="doc-nav-link" data-slug="print-styles" data-tier="reading" data-title="Print Styles">Print Styles</a>
+    </div>
+
+    <div class="doc-nav-section">
+      <div class="doc-nav-heading"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75 2.383a14.406 14.406 0 0 1-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 1 0-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" /></svg><span>Guides</span></div>
+      <a href="?page=react" class="doc-nav-link" data-slug="react" data-tier="reading" data-title="React and Other Frameworks">React and Other Frameworks</a>
+      <a href="?page=blazor" class="doc-nav-link" data-slug="blazor" data-tier="reading" data-title="Blazor">Blazor</a>
+      <a href="?page=server-rendering" class="doc-nav-link" data-slug="server-rendering" data-tier="reading" data-title="Server-Rendered Pages">Server-Rendered Pages</a>
+      <a href="?page=browser-support" class="doc-nav-link" data-slug="browser-support" data-tier="reading" data-title="Browser Support">Browser Support</a>
+      <a href="?page=content-security-policy" class="doc-nav-link" data-slug="content-security-policy" data-tier="reading" data-title="Content Security Policy">Content Security Policy</a>
+      <a href="?page=troubleshooting" class="doc-nav-link" data-slug="troubleshooting" data-tier="reading" data-title="Troubleshooting">Troubleshooting</a>
+      <a href="?page=api-index" class="doc-nav-link" data-slug="api-index" data-tier="reading" data-title="API and Events Index">API and Events Index</a>
+    </div>
+
+    <div class="doc-nav-section">
+      <div class="doc-nav-heading"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6.878V6a2.25 2.25 0 0 1 2.25-2.25h7.5A2.25 2.25 0 0 1 18 6v.878m-12 0c.235-.083.487-.128.75-.128h10.5c.263 0 .515.045.75.128m-12 0A2.25 2.25 0 0 0 4.5 9v.878m13.5-3A2.25 2.25 0 0 1 19.5 9v.878m0 0a2.246 2.246 0 0 0-.75-.128H5.25c-.263 0-.515.045-.75.128m15 0A2.25 2.25 0 0 1 21 12v6a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 18v-6c0-.98.626-1.813 1.5-2.122" /></svg><span>All Components</span></div>
+      <a href="?page=accordion" class="doc-nav-link" data-slug="accordion" data-tier="optional" data-title="Accordion">Accordion<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=menu" class="doc-nav-link" data-slug="menu" data-tier="js" data-title="Action Menu">Action Menu<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=alerts" class="doc-nav-link" data-slug="alerts" data-tier="optional" data-title="Alerts">Alerts<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=app-shell" class="doc-nav-link" data-slug="app-shell" data-tier="optional" data-title="App Shell">App Shell<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=autocomplete" class="doc-nav-link" data-slug="autocomplete" data-tier="js" data-title="Autocomplete">Autocomplete<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=avatar" class="doc-nav-link" data-slug="avatar" data-tier="css" data-title="Avatar">Avatar</a>
+      <a href="?page=back-to-top" class="doc-nav-link" data-slug="back-to-top" data-tier="js" data-title="Back to Top">Back to Top<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=badges" class="doc-nav-link" data-slug="badges" data-tier="css" data-title="Badges">Badges</a>
+      <a href="?page=board" class="doc-nav-link" data-slug="board" data-tier="optional" data-title="Board">Board<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=border-beam" class="doc-nav-link" data-slug="border-beam" data-tier="js" data-title="Border Beam">Border Beam<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=brand-logos" class="doc-nav-link" data-slug="brand-logos" data-tier="css" data-title="Brand Logos">Brand Logos</a>
+      <a href="?page=breadcrumb" class="doc-nav-link" data-slug="breadcrumb" data-tier="optional" data-title="Breadcrumb">Breadcrumb<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=bulk-action-bar" class="doc-nav-link" data-slug="bulk-action-bar" data-tier="js" data-title="Bulk Action Bar">Bulk Action Bar<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=button-group" class="doc-nav-link" data-slug="button-group" data-tier="optional" data-title="Button Group">Button Group<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=buttons" class="doc-nav-link" data-slug="buttons" data-tier="optional" data-title="Buttons">Buttons<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=calendar" class="doc-nav-link" data-slug="calendar" data-tier="js" data-title="Calendar">Calendar<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=callout" class="doc-nav-link" data-slug="callout" data-tier="optional" data-title="Callout">Callout<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=cards" class="doc-nav-link" data-slug="cards" data-tier="optional" data-title="Cards">Cards<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=char-counter" class="doc-nav-link" data-slug="char-counter" data-tier="js" data-title="Character Counter">Character Counter<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=charts" class="doc-nav-link" data-slug="charts" data-tier="js" data-title="Charts">Charts<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=checkbox-radio" class="doc-nav-link" data-slug="checkbox-radio" data-tier="css" data-title="Checkbox & Radio">Checkbox & Radio</a>
+      <a href="?page=code-block" class="doc-nav-link" data-slug="code-block" data-tier="optional" data-title="Code Block & Kbd">Code Block & Kbd<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=color-picker" class="doc-nav-link" data-slug="color-picker" data-tier="js" data-title="Color Picker">Color Picker<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=command-palette" class="doc-nav-link" data-slug="command-palette" data-tier="js" data-title="Command Palette">Command Palette<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=comment-thread" class="doc-nav-link" data-slug="comment-thread" data-tier="css" data-title="Comment Thread">Comment Thread</a>
+      <a href="?page=confirm" class="doc-nav-link" data-slug="confirm" data-tier="js" data-title="Confirm Dialog">Confirm Dialog<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=confirmation-panel" class="doc-nav-link" data-slug="confirmation-panel" data-tier="css" data-title="Confirmation Panel">Confirmation Panel</a>
+      <a href="?page=copy-button" class="doc-nav-link" data-slug="copy-button" data-tier="js" data-title="Copy Button">Copy Button<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=date-input" class="doc-nav-link" data-slug="date-input" data-tier="js" data-title="Date Input">Date Input<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=date-picker" class="doc-nav-link" data-slug="date-picker" data-tier="js" data-title="Date Picker">Date Picker<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=dividers" class="doc-nav-link" data-slug="dividers" data-tier="optional" data-title="Dividers">Dividers<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=drag-and-drop" class="doc-nav-link" data-slug="drag-and-drop" data-tier="js" data-title="Drag and Drop">Drag and Drop<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=drawer" class="doc-nav-link" data-slug="drawer" data-tier="js" data-title="Drawer">Drawer<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=dropdowns" class="doc-nav-link" data-slug="dropdowns" data-tier="js" data-title="Dropdowns">Dropdowns<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=empty-states" class="doc-nav-link" data-slug="empty-states" data-tier="css" data-title="Empty States">Empty States</a>
+      <a href="?page=exit-page" class="doc-nav-link" data-slug="exit-page" data-tier="optional" data-title="Exit This Page">Exit This Page<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=fieldset" class="doc-nav-link" data-slug="fieldset" data-tier="css" data-title="Fieldset & Legend">Fieldset & Legend</a>
+      <a href="?page=file-upload" class="doc-nav-link" data-slug="file-upload" data-tier="js" data-title="File Upload">File Upload<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=filter-bar" class="doc-nav-link" data-slug="filter-bar" data-tier="optional" data-title="Filter Bar & Chips">Filter Bar & Chips<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=footer" class="doc-nav-link" data-slug="footer" data-tier="css" data-title="Footer">Footer</a>
+      <a href="?page=form-layout" class="doc-nav-link" data-slug="form-layout" data-tier="css" data-title="Form Layout">Form Layout</a>
+      <a href="?page=icons" class="doc-nav-link" data-slug="icons" data-tier="js" data-title="Icons">Icons<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=in-page-nav" class="doc-nav-link" data-slug="in-page-nav" data-tier="js" data-title="In-Page Nav">In-Page Nav<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=input-group" class="doc-nav-link" data-slug="input-group" data-tier="css" data-title="Input Group">Input Group</a>
+      <a href="?page=input-mask" class="doc-nav-link" data-slug="input-mask" data-tier="js" data-title="Input Masking">Input Masking<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=inputs" class="doc-nav-link" data-slug="inputs" data-tier="css" data-title="Inputs">Inputs</a>
+      <a href="?page=shortcuts" class="doc-nav-link" data-slug="shortcuts" data-tier="js" data-title="Keyboard Shortcuts">Keyboard Shortcuts<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=layout-utilities" class="doc-nav-link" data-slug="layout-utilities" data-tier="css" data-title="Layout Utilities">Layout Utilities</a>
+      <a href="?page=links" class="doc-nav-link" data-slug="links" data-tier="optional" data-title="Links">Links<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=list-group" class="doc-nav-link" data-slug="list-group" data-tier="css" data-title="List Group">List Group</a>
+      <a href="?page=loading-overlay" class="doc-nav-link" data-slug="loading-overlay" data-tier="js" data-title="Loading Overlay">Loading Overlay<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=media-frame" class="doc-nav-link" data-slug="media-frame" data-tier="css" data-title="Media Frame">Media Frame</a>
+      <a href="?page=mega-menu" class="doc-nav-link" data-slug="mega-menu" data-tier="js" data-title="Mega Menu">Mega Menu<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=meter" class="doc-nav-link" data-slug="meter" data-tier="css" data-title="Meter">Meter</a>
+      <a href="?page=modals" class="doc-nav-link" data-slug="modals" data-tier="js" data-title="Modals">Modals<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=multi-select" class="doc-nav-link" data-slug="multi-select" data-tier="js" data-title="Multi-Select">Multi-Select<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=navbar" class="doc-nav-link" data-slug="navbar" data-tier="optional" data-title="Navbar">Navbar<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=number-input" class="doc-nav-link" data-slug="number-input" data-tier="js" data-title="Number Input">Number Input<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=page-header" class="doc-nav-link" data-slug="page-header" data-tier="css" data-title="Page Header">Page Header</a>
+      <a href="?page=pagination" class="doc-nav-link" data-slug="pagination" data-tier="optional" data-title="Pagination">Pagination<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=password" class="doc-nav-link" data-slug="password" data-tier="js" data-title="Password Input">Password Input<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=permission-matrix" class="doc-nav-link" data-slug="permission-matrix" data-tier="js" data-title="Permission Matrix">Permission Matrix<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=pin-input" class="doc-nav-link" data-slug="pin-input" data-tier="js" data-title="PIN Input">PIN Input<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=popover" class="doc-nav-link" data-slug="popover" data-tier="js" data-title="Popover">Popover<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=property-grid" class="doc-nav-link" data-slug="property-grid" data-tier="js" data-title="Property Grid">Property Grid<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=prose" class="doc-nav-link" data-slug="prose" data-tier="css" data-title="Prose">Prose</a>
+      <a href="?page=range" class="doc-nav-link" data-slug="range" data-tier="js" data-title="Range Slider">Range Slider<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=rating" class="doc-nav-link" data-slug="rating" data-tier="js" data-title="Rating">Rating<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=readiness-checklist" class="doc-nav-link" data-slug="readiness-checklist" data-tier="js" data-title="Readiness Checklist">Readiness Checklist<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=select" class="doc-nav-link" data-slug="select" data-tier="css" data-title="Select">Select</a>
+      <a href="?page=session-timeout" class="doc-nav-link" data-slug="session-timeout" data-tier="js" data-title="Session Timeout">Session Timeout<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=sidebar" class="doc-nav-link" data-slug="sidebar" data-tier="optional" data-title="Sidebar">Sidebar<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=site-banner" class="doc-nav-link" data-slug="site-banner" data-tier="optional" data-title="Site Banner">Site Banner<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=skeletons" class="doc-nav-link" data-slug="skeletons" data-tier="css" data-title="Skeleton Loading">Skeleton Loading</a>
+      <a href="?page=spinner-progress" class="doc-nav-link" data-slug="spinner-progress" data-tier="css" data-title="Spinner & Progress">Spinner & Progress</a>
+      <a href="?page=splitter" class="doc-nav-link" data-slug="splitter" data-tier="js" data-title="Splitter">Splitter<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=status-dots" class="doc-nav-link" data-slug="status-dots" data-tier="css" data-title="Status Indicators">Status Indicators</a>
+      <a href="?page=stepper" class="doc-nav-link" data-slug="stepper" data-tier="js" data-title="Stepper">Stepper<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=summary-list" class="doc-nav-link" data-slug="summary-list" data-tier="css" data-title="Summary List">Summary List</a>
+      <a href="?page=switch" class="doc-nav-link" data-slug="switch" data-tier="css" data-title="Switch">Switch</a>
+      <a href="?page=tables" class="doc-nav-link" data-slug="tables" data-tier="optional" data-title="Tables">Tables<span class="nav-badge nav-badge-optional" aria-hidden="true">JS</span><span class="sr-only">, JavaScript optional</span></a>
+      <a href="?page=tabs" class="doc-nav-link" data-slug="tabs" data-tier="js" data-title="Tabs">Tabs<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=tag-input" class="doc-nav-link" data-slug="tag-input" data-tier="js" data-title="Tag Input">Tag Input<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=task-list" class="doc-nav-link" data-slug="task-list" data-tier="css" data-title="Task List">Task List</a>
+      <a href="?page=textarea" class="doc-nav-link" data-slug="textarea" data-tier="css" data-title="Textarea">Textarea</a>
+      <a href="?page=time-picker" class="doc-nav-link" data-slug="time-picker" data-tier="js" data-title="Time Picker">Time Picker<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=timeline" class="doc-nav-link" data-slug="timeline" data-tier="css" data-title="Timeline">Timeline</a>
+      <a href="?page=toasts" class="doc-nav-link" data-slug="toasts" data-tier="js" data-title="Toasts">Toasts<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=toolbar" class="doc-nav-link" data-slug="toolbar" data-tier="js" data-title="Toolbar">Toolbar<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=tooltip" class="doc-nav-link" data-slug="tooltip" data-tier="js" data-title="Tooltip">Tooltip<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=top-bar" class="doc-nav-link" data-slug="top-bar" data-tier="css" data-title="Top Bar">Top Bar</a>
+      <a href="?page=tree-view" class="doc-nav-link" data-slug="tree-view" data-tier="js" data-title="Tree View">Tree View<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=validation" class="doc-nav-link" data-slug="validation" data-tier="js" data-title="Validation">Validation<span class="nav-badge" aria-hidden="true">JS</span><span class="sr-only">, needs JavaScript</span></a>
+      <a href="?page=wizard" class="doc-nav-link" data-slug="wizard" data-tier="css" data-title="Wizard">Wizard</a>
+    </div>
+    </div>
+    <p class="doc-nav-empty hidden" role="status">No pages match.</p>
+  </nav>
+
+</aside>
+
+<!-- =========================================== -->
+<!--  HEADER                                     -->
+<!-- =========================================== -->
+<header class="shell-header doc-header">
+  <div class="doc-header-left">
+    <button type="button" class="doc-menu-btn" data-doc-open-sidebar aria-label="Open navigation">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+    </button>
+    <nav class="doc-breadcrumb" aria-label="Breadcrumb">
+      <a href="?page=index">Docs</a>
+      <span class="separator" aria-hidden="true">/</span>
+      <span class="current">Documentation</span>
+    </nav>
+  </div>
+  <!-- the search sits in the middle of the bar, between the page's place
+       and the display controls -->
+  <div class="doc-header-center">
+    <button type="button" class="btn btn-secondary btn-sm doc-search-btn" data-doc-search
+            aria-keyshortcuts="Control+K Meta+K"
+            data-tooltip-title="Search" data-tooltip="Find any page or section of the documentation">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
+      <span class="doc-search-label">Search</span>
+      <kbd class="doc-search-kbd" aria-hidden="true">Ctrl K</kbd>
+    </button>
+  </div>
+  <div class="doc-header-right">
+    <div class="menu" data-menu>
+      <button type="button" class="btn-icon btn-sm menu-trigger" aria-label="Button style"
+              data-tooltip-title="Button style" data-tooltip="How every button on the site is drawn: flat, raised, tinted or bevelled">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="2" /></svg>
+      </button>
+      <div class="menu-list hidden" role="menu" aria-label="Button style">
+        <button class="menu-item" role="menuitemradio" aria-checked="false"
+                data-doc-recipe="flat">
+          <span class="menu-label">Flat</span>
+        </button>
+        <button class="menu-item" role="menuitemradio" aria-checked="false"
+                data-doc-recipe="raised">
+          <span class="menu-label">Raised</span>
+        </button>
+        <button class="menu-item" role="menuitemradio" aria-checked="false"
+                data-doc-recipe="bevel">
+          <span class="menu-label">Bevel</span>
+        </button>
+        <button class="menu-item" role="menuitemradio" aria-checked="false"
+                data-doc-recipe="tinted">
+          <span class="menu-label">Tinted</span>
+        </button>
+      </div>
+    </div>
+    <div class="menu" data-menu>
+      <button type="button" class="btn-icon btn-sm menu-trigger" aria-label="Text size"
+              data-tooltip-title="Text size" data-tooltip="Make the text larger or smaller, remembered on this device">
+        <span class="text-size-glyph" aria-hidden="true"><span>A</span><span>A</span></span>
+      </button>
+      <div class="menu-list hidden" role="menu" aria-label="Text size" data-font-size-control>
+        <button type="button" class="menu-item" data-menu-radio="doc-text-size" data-menu-close data-value="normal"><span class="text-size-sample text-size-sample-normal" aria-hidden="true">A</span><span class="menu-label">Normal</span></button>
+        <button type="button" class="menu-item" data-menu-radio="doc-text-size" data-menu-close data-value="large"><span class="text-size-sample text-size-sample-large" aria-hidden="true">A</span><span class="menu-label">Large</span></button>
+        <button type="button" class="menu-item" data-menu-radio="doc-text-size" data-menu-close data-value="xl"><span class="text-size-sample text-size-sample-extra-large" aria-hidden="true">A</span><span class="menu-label">Extra large</span></button>
+      </div>
+    </div>
+    <div class="menu" data-menu>
+      <button type="button" class="btn-icon btn-sm menu-trigger" aria-label="Accent color"
+              data-tooltip-title="Accent color" data-tooltip="The primary color for the whole site, remembered on this device">
+        <span class="doc-accent-swatch doc-accent-swatch-current" aria-hidden="true"></span>
+      </button>
+      <div class="menu-list hidden" role="menu" aria-label="Accent color">
+        <button class="menu-item" role="menuitemradio" aria-checked="false"
+                data-doc-accent="blue">
+          <span class="doc-accent-swatch" data-accent-swatch="blue" aria-hidden="true"></span>
+          <span class="menu-label">Blue</span>
+        </button>
+        <button class="menu-item" role="menuitemradio" aria-checked="false"
+                data-doc-accent="indigo">
+          <span class="doc-accent-swatch" data-accent-swatch="indigo" aria-hidden="true"></span>
+          <span class="menu-label">Indigo</span>
+        </button>
+        <button class="menu-item" role="menuitemradio" aria-checked="false"
+                data-doc-accent="violet">
+          <span class="doc-accent-swatch" data-accent-swatch="violet" aria-hidden="true"></span>
+          <span class="menu-label">Violet</span>
+        </button>
+        <button class="menu-item" role="menuitemradio" aria-checked="false"
+                data-doc-accent="teal">
+          <span class="doc-accent-swatch" data-accent-swatch="teal" aria-hidden="true"></span>
+          <span class="menu-label">Teal</span>
+        </button>
+        <button class="menu-item" role="menuitemradio" aria-checked="false"
+                data-doc-accent="green">
+          <span class="doc-accent-swatch" data-accent-swatch="green" aria-hidden="true"></span>
+          <span class="menu-label">Green</span>
+        </button>
+        <button class="menu-item" role="menuitemradio" aria-checked="false"
+                data-doc-accent="rose">
+          <span class="doc-accent-swatch" data-accent-swatch="rose" aria-hidden="true"></span>
+          <span class="menu-label">Rose</span>
+        </button>
+      </div>
+    </div>
+    <div class="theme-switch theme-switch-compact" role="radiogroup" aria-label="Theme" data-theme-switch>
+      <label class="theme-switch-option"><input type="radio" value="system"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25" /></svg><span class="theme-switch-label">System</span></label>
+      <label class="theme-switch-option"><input type="radio" value="light"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" /></svg><span class="theme-switch-label">Light</span></label>
+      <label class="theme-switch-option"><input type="radio" value="dark"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" /></svg><span class="theme-switch-label">Dark</span></label>
+    </div>
+  </div>
+</header>
+
+<!-- =========================================== -->
+<!--  WORKSPACE (docs.js loads page fragments here) -->
+<!-- =========================================== -->
+<main class="shell-workspace" id="main">
+  <div class="doc-content-wrapper">
+    <noscript><p style="padding:2rem;">The documentation needs JavaScript — page content is loaded into this workspace.</p></noscript>
+  </div>
+  <button type="button" class="back-to-top hidden" data-back-to-top data-back-to-top-after="200">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" /></svg>
+    Back to top
+  </button>
+</main>
+
+<script src="../webzicon-ui.js"></script>
+<script src="docs.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!-- ============================================================ -->
+<!--  INTRODUCTION                                                -->
+<!-- ============================================================ -->
+<section id="introduction" class="doc-section">
+  <h2 class="doc-section-title">Introduction</h2>
+
+  <div class="doc-intro-hero">
+    <div class="stack">
+      <p class="doc-intro-lead">Webzicon UI is a component library for web applications that needs nothing else: one stylesheet, an optional behavior script and a small theme script, under the MIT license.</p>
+      <p class="doc-section-desc">You write ordinary HTML with class names that read like what they are, such as <code>btn btn-primary</code>, and it works the same in Razor Pages, Blazor, React, HTMX or a page saved on disk. There is no framework to adopt and no build step. {{CSS_ONLY_COUNT}} of the {{COMPONENT_PAGES}} components work with the stylesheet alone, and the script adds keyboard handling and focus management to the rest.</p>
+      <p class="doc-section-desc">Every component draws its colors, spacing and type from one set of design tokens. That is why the theme, accent and text size switches in the header reach the whole page at once, including the example beside this text.</p>
+    </div>
+
+    <div class="doc-example">
+      <div class="doc-example-header" data-no-source><span class="doc-example-title">Try it: an order card from four components</span></div>
+      <div class="doc-example-preview">
+        <article class="card doc-intro-sample">
+          <div class="card-body stack">
+            <div class="doc-intro-sample-head">
+              <h3 class="card-title">Order WZ-2026-0041</h3>
+              <span class="badge badge-green">Shipped</span>
+            </div>
+            <nav class="tab-nav" aria-label="Order WZ-2026-0041">
+              <button type="button" class="tab-btn" aria-selected="true" data-tab-target="doc-intro-overview">Overview</button>
+              <button type="button" class="tab-btn" data-tab-target="doc-intro-items">Items</button>
+              <button type="button" class="tab-btn" data-tab-target="doc-intro-note">Note</button>
+            </nav>
+            <div id="doc-intro-overview" class="tab-panel">
+              <p>Thomas Brennan's order left the warehouse on December 3 by ground freight and arrives in three to five business days.</p>
+            </div>
+            <div id="doc-intro-items" class="tab-panel hidden">
+              <div class="table-container">
+                <table class="table table-compact">
+                  <thead><tr><th scope="col">Item</th><th scope="col" class="table-num">Qty</th><th scope="col" class="table-num">Total</th></tr></thead>
+                  <tbody>
+                    <tr><td>Walnut desk organizer</td><td class="table-num">1</td><td class="table-num">$1,118.00</td></tr>
+                    <tr><td>Cable tray</td><td class="table-num">2</td><td class="table-num">$166.00</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div id="doc-intro-note" class="tab-panel hidden">
+              <form class="stack-sm" id="doc-intro-form" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="doc-intro-text">Note to Thomas Brennan</label>
+                  <input type="text" id="doc-intro-text" class="form-input" autocomplete="off" aria-describedby="doc-intro-error">
+                  <p class="form-error" id="doc-intro-error"></p>
+                </div>
+                <div><button type="submit" class="btn btn-primary">Send note</button></div>
+              </form>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <div id="intro-start" class="doc-subsection">
+    <h2 class="doc-subsection-title">Where to start</h2>
+    <p class="doc-section-desc">Most people take one of these four paths, roughly in this order.</p>
+    <div class="auto-grid auto-grid-fit doc-intro-paths">
+      <article class="card card-interactive">
+        <div class="card-body stack-sm">
+          <h3 class="card-title"><a class="stretched-link" href="install.html">Installation</a></h3>
+          <p>Download the files, put them in your project and check that they load. Five minutes, and nothing to compile.</p>
+        </div>
+      </article>
+      <article class="card card-interactive">
+        <div class="card-body stack-sm">
+          <h3 class="card-title"><a class="stretched-link" href="starter.html">Starter Page</a></h3>
+          <p>A whole working page to save beside the files: a header with the theme switch, cards and a dialog.</p>
+        </div>
+      </article>
+      <article class="card card-interactive">
+        <div class="card-body stack-sm">
+          <h3 class="card-title"><a class="stretched-link" href="templates.html">Page Templates</a></h3>
+          <p>{{TEMPLATE_COUNT}} complete screens, from a dashboard to a sign-in page, to open, read and copy.</p>
+        </div>
+      </article>
+      <article class="card card-interactive">
+        <div class="card-body stack-sm">
+          <h3 class="card-title"><a class="stretched-link" href="themes.html">Themes</a></h3>
+          <p>Light, dark and high contrast, six accents and four styles, and how to make an accent from your own color.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div id="intro-box" class="doc-subsection">
+    <h2 class="doc-subsection-title">What's in the box</h2>
+    <p class="doc-section-desc">{{COMPONENT_PAGES}} components in nine groups, each with its own page of working examples, the markup to copy, and the keyboard and screen reader behavior it follows. The sidebar lists the same pages, and its Without JS and Needs JS filters show which ones need the script.</p>
+    <div class="auto-grid auto-grid-fit doc-intro-groups">
+      {{COMPONENT_GROUPS}}
+    </div>
+  </div>
+
+  <div id="intro-why" class="doc-subsection">
+    <h2 class="doc-subsection-title">What it does for you</h2>
+    <div class="doc-intro-why">
+      <div class="stack-sm">
+        <h3 class="doc-intro-why-title">Accessible by construction</h3>
+        <p class="doc-section-desc">Interactive components follow the ARIA Authoring Practices keyboard patterns and manage focus for you. Contrast is checked in every theme, motion stops when a reader asks for less, and Windows high contrast mode is supported. Every docs page is tested with axe in light and dark.</p>
+      </div>
+      <div class="stack-sm">
+        <h3 class="doc-intro-why-title">Yours to restyle</h3>
+        <p class="doc-section-desc">Three themes, six accents and four styles are built in, and the <a href="theme-generator.html">Theme Generator</a> derives an accent from your own color. Change a design token and every component follows. Your own CSS beats the library's without <code>!important</code>, because the library sits in cascade layers.</p>
+      </div>
+      <div class="stack-sm">
+        <h3 class="doc-intro-why-title">Each reader's choice</h3>
+        <p class="doc-section-desc">People can pick their theme, text size, <a href="typography.html">reading font</a>, <a href="density.html">density</a> and motion, and <code>theme.js</code> remembers each choice on their device. There are no cookies, no analytics and no requests to anyone else's server.</p>
+      </div>
+      <div class="stack-sm">
+        <h3 class="doc-intro-why-title">Only what a page uses</h3>
+        <p class="doc-section-desc">Take the all-in-one files, or core and only the <a href="packages.html">packages</a> a page needs. TypeScript declarations ship beside the script, and every file has a size budget the tests enforce.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* The note form: an empty note says so under the field, a written one
+       is sent, announced by a toast and cleared. */
+    var form = document.getElementById('doc-intro-form');
+    var input = document.getElementById('doc-intro-text');
+    var error = document.getElementById('doc-intro-error');
+    if (!form || !input || !error) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var text = input.value.trim();
+      if (!text) {
+        input.setAttribute('aria-invalid', 'true');
+        error.textContent = 'Write the note before you send it.';
+        input.focus();
+        return;
+      }
+      input.removeAttribute('aria-invalid');
+      error.textContent = '';
+      input.value = '';
+      WebziconUI.toast.show('Note sent to Thomas Brennan', { variant: 'success' });
+    });
+    input.addEventListener('input', function () {
+      if (input.value.trim()) {
+        input.removeAttribute('aria-invalid');
+        error.textContent = '';
+      }
+    });
+  });
+</script>

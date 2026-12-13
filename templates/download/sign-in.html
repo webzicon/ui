@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Sign in, a Webzicon UI 1.0.0 page template. Put webzicon-ui.css,
+       theme.js and webzicon-ui.js beside this file, or change the three paths. -->
+  <title>Sign in</title>
+  <meta name="description" content="A sign-in page with a panel about the app beside the form: field errors, a failure and a password reset that reveal no account, a signed-out notice and a Caps Lock warning.">
+  <link rel="stylesheet" href="webzicon-ui.css">
+  <script src="theme.js"></script>
+  <style>
+    /* Sign in: when the space beside the templates drawer is wide enough, a
+       panel about the application sits beside the form, takes two fifths of
+       it and fills the height; when it is narrower the panel keeps only the
+       application's name and the notice, above the form. The space is
+       measured with a container query rather than the window, because the
+       drawer takes part of the window on a laptop and none on a phone. */
+    /* a column the height of the screen less the header and the page
+       padding: the layout grows to fill it, which rests the quiet footer at
+       the bottom of a short page and lets it follow a long one */
+    .si-wrap {
+      container-type: inline-size;
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100dvh - 7rem);
+    }
+    .si-layout {
+      flex: 1;
+      display: grid;
+      gap: var(--space-6);
+      align-content: center;
+      justify-items: center;
+    }
+    /* the page padding already insets the footer's line */
+    .si-footer { --footer-inset: 0; margin-top: var(--space-6); }
+    .si-intro,
+    .si-main { width: min(100%, clamp(24rem, 36cqi, 30rem)); }
+    .si-intro { display: grid; gap: var(--space-4); }
+    .si-brand { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-lg); font-weight: var(--font-semibold); }
+    .si-more { display: none; }
+    .si-tagline { margin: 0; font-size: clamp(var(--text-2xl), 3.2cqi, 2.75rem); line-height: 1.2; font-weight: var(--font-semibold); max-inline-size: 18ch; }
+    .si-points { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-4); max-inline-size: 34rem; }
+    .si-points li { display: flex; gap: var(--space-3); align-items: flex-start; }
+    .si-points svg { flex-shrink: 0; width: 1.5rem; height: 1.5rem; color: var(--color-primary); }
+    @container (min-width: 50rem) {
+      .si-layout { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-content: stretch; align-items: stretch; }
+      .si-intro {
+        width: 100%;
+        align-content: space-between;
+        /* 24px, so the 16px points still fit a 1280 by 800 screen without scrolling */
+        gap: var(--space-6);
+        padding: clamp(var(--space-6), 4cqi, var(--space-12));
+        background: var(--surface-raised);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xl);
+      }
+      .si-more { display: grid; gap: var(--space-8); }
+      .si-main { align-self: center; }
+    }
+  </style>
+</head>
+<body class="app-shell">
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="shell-header navbar">
+    <a class="navbar-brand" href="#main">Order Desk</a>
+    <div class="navbar-end">
+      <div class="theme-switch theme-switch-compact" role="radiogroup" aria-label="Theme" data-theme-switch>
+        <label class="theme-switch-option"><input type="radio" value="system"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25" /></svg><span class="theme-switch-label">System</span></label>
+        <label class="theme-switch-option"><input type="radio" value="light"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" /></svg><span class="theme-switch-label">Light</span></label>
+        <label class="theme-switch-option"><input type="radio" value="dark"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" /></svg><span class="theme-switch-label">Dark</span></label>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell-workspace" id="main" tabindex="-1">
+    <div style="padding:var(--space-6) clamp(var(--space-4), 3vw, var(--space-12));">
+      <div class="si-wrap">
+      <div class="si-layout">
+        <!-- The application, said once: its name and mark, what it is for,
+             and a notice everyone signing in should see. -->
+        <section class="si-intro" aria-label="About Webzicon Orders">
+          <div class="si-brand">
+            <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" style="fill:var(--color-primary)"/><path d="M7 10.5 11 21.5 16 13 21 21.5 25 10.5" style="fill:none;stroke:var(--color-primary-contrast)" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Webzicon Orders
+          </div>
+          <div class="si-more">
+            <p class="si-tagline">Every order, from approval to delivery, in one place.</p>
+            <ul class="si-points">
+              <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg><span>Approve orders the day they arrive, with the customer's history beside each one.</span></li>
+              <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg><span>See what the team is working on from the task board.</span></li>
+              <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg><span>Find any order by number, customer or region in seconds.</span></li>
+            </ul>
+          </div>
+          <div class="alert alert-info">
+            <div>
+              <div class="alert-title">Scheduled maintenance</div>
+              Saturday, November 21, from 2 to 4 AM. You can sign in, but orders can't be saved during that time.
+            </div>
+          </div>
+        </section>
+
+        <div class="si-main stack">
+          <div class="card">
+            <div class="card-body stack" id="si-card">
+              <div>
+                <h1 class="page-header-title" tabindex="-1" data-title>Sign in</h1>
+                <p class="form-help" style="margin:0;" data-lede>Use the account your organization gave you.</p>
+              </div>
+
+              <!-- Shown when the address carries ?expired=1, where the session
+                   timeout sends someone it signed out. -->
+              <div class="alert alert-info hidden" data-expired>
+                <div>
+                  <div class="alert-title">You were signed out</div>
+                  That happens after 20 minutes without activity. Sign in to pick up where you left off.
+                </div>
+              </div>
+
+              <!-- A failed sign-in names no field: saying which of the two was
+                   wrong tells an attacker which accounts exist. -->
+              <div class="alert alert-danger hidden" id="si-error" data-error>
+                <div>
+                  <div class="alert-title">That email and password do not match</div>
+                  Check both and try again. After five attempts the account locks for 15 minutes.
+                </div>
+              </div>
+
+              <form class="stack" novalidate data-view="signin">
+                <div class="form-group">
+                  <label class="form-label" for="si-email">Email address</label>
+                  <input type="email" id="si-email" class="form-input" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+                  <p class="form-error hidden" id="si-email-error"></p>
+                </div>
+
+                <div class="form-group">
+                  <div class="split">
+                    <label class="form-label" for="si-password">Password</label>
+                    <a href="#reset" style="font-size:var(--text-sm);" data-action="forgot">Forgot your password?</a>
+                  </div>
+                  <div class="password-input" data-password-toggle>
+                    <input type="password" id="si-password" class="form-input" autocomplete="current-password" required>
+                  </div>
+                  <p class="form-error hidden" id="si-password-error"></p>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-checkbox-label">
+                    <input type="checkbox" class="form-checkbox" aria-describedby="si-keep-help"> Keep me signed in on this device
+                  </label>
+                  <p class="form-help" id="si-keep-help">For 30 days. Don't use this on a shared computer.</p>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+              </form>
+
+              <form class="stack hidden" novalidate data-view="reset">
+                <div class="form-group">
+                  <label class="form-label" for="si-reset-email">Email address</label>
+                  <input type="email" id="si-reset-email" class="form-input" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+                  <p class="form-error hidden" id="si-reset-email-error"></p>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Send reset link</button>
+                <a href="#sign-in" data-action="back" style="font-size:var(--text-sm);text-align:center;">Back to sign in</a>
+              </form>
+
+              <!-- The same message whether or not the address has an account,
+                   for the same reason the sign-in error names no field. -->
+              <div class="stack hidden" data-view="sent">
+                <div class="alert alert-success">
+                  <div>
+                    <div class="alert-title">Check your email</div>
+                    If <strong data-sent-to></strong> has an account, we sent it a link to choose a new password. The link works for 30 minutes.
+                  </div>
+                </div>
+                <button type="button" class="btn btn-outline btn-block" data-action="back">Back to sign in</button>
+              </div>
+
+              <p class="sr-only" role="status" data-status></p>
+
+              <hr class="divider divider-flush">
+              <p class="form-help" style="margin:0;">No account? Ask your administrator for an invitation. It arrives by email and expires after seven days.</p>
+            </div>
+          </div>
+
+          <p class="form-help" style="margin:0;text-align:center;">
+            Trouble signing in? Call the service desk at (555) 010-0142.
+          </p>
+        </div>
+      </div>
+
+      <!-- A quiet footer: no band under a single card, its line stopping
+           short of the edges. On a real sign-in page it sits outside <main>,
+           as the page's contentinfo landmark; here the template frame puts
+           every page inside <main>. -->
+      <footer class="footer footer-quiet si-footer">
+        <div class="footer-legal">
+          <span>© 2026 Webzicon Orders</span>
+          <div class="footer-legal-links">
+            <button type="button" class="btn-link" data-modal-open="si-privacy">Privacy</button>
+          </div>
+        </div>
+      </footer>
+      </div>
+
+      <div id="si-privacy" class="modal-backdrop hidden">
+        <div class="modal modal-md">
+          <div class="modal-header">
+            <h2 class="modal-title">What signing in stores</h2>
+            <button type="button" class="btn-icon btn-sm" aria-label="Close" data-modal-close>&times;</button>
+          </div>
+          <div class="modal-body stack">
+            <p style="margin:0;">Signing in stores one cookie on this device. It keeps you signed in until you sign out or close the browser, or for 30 days if you choose <strong>Keep me signed in</strong>.</p>
+            <p style="margin:0;">Webzicon Orders stores nothing else on your device and uses no tracking or advertising cookies, so there's nothing to accept.</p>
+            <p style="margin:0;">To remove the cookie, sign out, or clear this site's data in your browser's settings.</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-primary" data-modal-close>Close</button>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        /* The card swaps between three views (sign in, reset, sent) by
+           showing one and hiding the others; the one that appears fades in,
+           instantly under reduced motion. Fields are checked on submit, each
+           error is tied to its field, and focus goes to the first problem. A
+           real application would call its server; this page waits a moment
+           instead: the first sign-in fails, the next opens the dashboard. */
+        (function () {
+          var root = document.documentElement;
+          var card = document.getElementById('si-card');
+          var title = card.querySelector('[data-title]');
+          var lede = card.querySelector('[data-lede]');
+          var status = card.querySelector('[data-status]');
+          var failure = card.querySelector('[data-error]');
+          var signin = card.querySelector('[data-view="signin"]');
+          var reset = card.querySelector('[data-view="reset"]');
+          var email = document.getElementById('si-email');
+          var password = document.getElementById('si-password');
+          var resetEmail = document.getElementById('si-reset-email');
+          var tries = 0;
+          var HEAD = {
+            signin: ['Sign in', 'Use the account your organization gave you.'],
+            reset: ['Reset your password', "Enter the email you sign in with and we'll send you a link to choose a new password."],
+            sent: ['Reset your password', 'The link is on its way.'],
+          };
+
+          function reduced() {
+            var m = root.getAttribute('data-motion');
+            if (m === 'reduced') return true;
+            if (m === 'full') return false;
+            return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          }
+          function fadeIn(el) {
+            el.classList.remove('hidden');
+            if (reduced()) return el;
+            var style = getComputedStyle(root);
+            el.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], {
+              duration: parseFloat(style.getPropertyValue('--duration-base')) || 0,
+              easing: style.getPropertyValue('--ease-out').trim() || 'ease-out',
+            });
+            return el;
+          }
+          function say(text) { status.textContent = text; }
+          function show(name) {
+            card.querySelectorAll('[data-view]').forEach(function (view) {
+              if (view.getAttribute('data-view') !== name) view.classList.add('hidden');
+            });
+            failure.classList.add('hidden');
+            card.querySelector('[data-expired]').classList.add('hidden');
+            title.textContent = HEAD[name][0];
+            lede.textContent = HEAD[name][1];
+            return fadeIn(card.querySelector('[data-view="' + name + '"]'));
+          }
+
+          /* one field's error: shown under it, tied to it, and cleared as
+             soon as the field is changed */
+          function fieldError(input, text) {
+            var msg = document.getElementById(input.id + '-error');
+            var ids = (input.getAttribute('aria-describedby') || '').split(' ').filter(function (id) { return id && id !== msg.id; });
+            if (text) ids.unshift(msg.id);
+            if (ids.length) input.setAttribute('aria-describedby', ids.join(' '));
+            else input.removeAttribute('aria-describedby');
+            msg.textContent = text;
+            msg.classList.toggle('hidden', !text);
+            input.classList.toggle('is-error', !!text);
+            if (text) input.setAttribute('aria-invalid', 'true');
+            else input.removeAttribute('aria-invalid');
+            return !text;
+          }
+          function checkEmail(input) {
+            var v = input.value.trim();
+            return fieldError(input, !v ? 'Enter your email address.'
+              : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Enter an email address like name@example.com.');
+          }
+          [email, password, resetEmail].forEach(function (input) {
+            input.addEventListener('input', function () {
+              if (input.classList.contains('is-error')) fieldError(input, '');
+            });
+          });
+          /* the sign-in error describes the password field while it shows */
+          function linkFailure(on) {
+            var ids = (password.getAttribute('aria-describedby') || '').split(' ').filter(function (id) { return id && id !== 'si-error'; });
+            if (on) ids.unshift('si-error');
+            password.setAttribute('aria-describedby', ids.join(' '));
+          }
+
+          function busy(btn, label) {
+            btn.dataset.label = btn.textContent;
+            btn.textContent = label;
+            btn.setAttribute('aria-busy', 'true');
+            btn.setAttribute('aria-disabled', 'true');
+          }
+          function done(btn) {
+            btn.textContent = btn.dataset.label;
+            btn.removeAttribute('aria-busy');
+            btn.removeAttribute('aria-disabled');
+          }
+
+          signin.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var btn = signin.querySelector('[type="submit"]');
+            if (btn.hasAttribute('aria-busy')) return;
+            var ok = checkEmail(email);
+            ok = fieldError(password, password.value ? '' : 'Enter your password.') && ok;
+            if (!ok) { signin.querySelector('.is-error').focus(); return; }
+            failure.classList.add('hidden');
+            card.querySelector('[data-expired]').classList.add('hidden');
+            linkFailure(false);
+            busy(btn, 'Signing in…');
+            say('Signing in');
+            setTimeout(function () {
+              tries += 1;
+              if (tries === 1) {
+                done(btn);
+                fadeIn(failure);
+                linkFailure(true);
+                password.value = '';
+                password.focus();
+                say('That email and password do not match.');
+                return;
+              }
+              say('Signed in. Opening your dashboard.');
+              window.location.href = 'dashboard.html';
+            }, 1000);
+          });
+
+          reset.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var btn = reset.querySelector('[type="submit"]');
+            if (btn.hasAttribute('aria-busy')) return;
+            if (!checkEmail(resetEmail)) { resetEmail.focus(); return; }
+            busy(btn, 'Sending…');
+            say('Sending the reset link');
+            setTimeout(function () {
+              done(btn);
+              card.querySelector('[data-sent-to]').textContent = resetEmail.value.trim();
+              show('sent');
+              title.focus();
+              say('Check your email for a link to choose a new password.');
+            }, 800);
+          });
+
+          card.addEventListener('click', function (e) {
+            var link = e.target.closest('[data-action]');
+            if (!link) return;
+            e.preventDefault();
+            if (link.getAttribute('data-action') === 'forgot') {
+              resetEmail.value = email.value.trim();
+              fieldError(resetEmail, '');
+              show('reset');
+              resetEmail.focus();
+              say('Reset your password');
+            } else {
+              show('signin');
+              linkFailure(false);
+              (email.value ? password : email).focus();
+              say('Sign in');
+            }
+          });
+
+          if (new URLSearchParams(window.location.search).get('expired') === '1') {
+            card.querySelector('[data-expired]').classList.remove('hidden');
+          }
+        })();
+      </script>
+    </div>
+  </main>
+
+  <script src="webzicon-ui.js"></script>
+</body>
+</html>

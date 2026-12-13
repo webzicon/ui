@@ -1,0 +1,499 @@
+<div class="doc-content" data-slug="prose" data-title="Prose">
+  <h1 class="sr-only" tabindex="-1">Prose — Webzicon UI documentation</h1>
+<section id="prose" class="doc-section">
+  <h2 class="doc-section-title">Prose</h2>
+  <p class="doc-requires"><span class="badge badge-green">CSS only</span><span>Link <code>webzicon-ui.css</code> — no JavaScript involved.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In the <a href="?page=packages#pkg-content">Content and code</a> (<code>webzicon-content</code>) package. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">Typographic defaults for long-form content: rendered Markdown, help articles, policies and release notes, anything written rather than assembled. Wrap it in <code>.prose</code>, and headings, paragraphs, lists, quotes, code, tables, images and rules all get their spacing and scale without a class on any of them. That is the point, because content that arrives as Markdown has no classes to give it, so the styling has to come from the container.</p>
+  <div class="doc-example">
+    <div class="doc-example-header">
+        <span class="doc-example-title">Order Desk help: returning an item</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+    <div class="doc-example-preview">
+      <div class="doc-pr-split">
+        <nav class="doc-pr-toc" aria-labelledby="doc-pr-toc-title">
+          <p class="doc-pr-toc-title" id="doc-pr-toc-title">In this article</p>
+          <ul>
+            <li><a href="#doc-pr-start">Starting a return</a></li>
+            <li><a href="#doc-pr-windows">Return windows</a></li>
+            <li><a href="#doc-pr-refunds">Refunds</a></li>
+          </ul>
+          <p class="doc-pr-toc-title">Related articles</p>
+          <ul>
+            <li><a href="#prose">Issuing a partial refund</a></li>
+            <li><a href="#prose">Exchanging an item</a></li>
+          </ul>
+        </nav>
+        <article class="prose">
+          <h3>Returning an item</h3>
+          <p>Customers can return most items within 30 days of delivery. You start the return in Order Desk, the customer sends the item back with the label we email them, and the refund goes to the card they paid with once the warehouse checks it in.</p>
+          <h4 id="doc-pr-start">Starting a return</h4>
+          <ol>
+            <li>Open the order and choose <strong>Start a return</strong>.</li>
+            <li>Pick the items coming back and the reason for each one.</li>
+            <li>Choose a refund or a replacement, then send the return label.</li>
+          </ol>
+          <h4 id="doc-pr-windows">Return windows</h4>
+          <table>
+            <thead><tr><th>Item</th><th>Return within</th></tr></thead>
+            <tbody>
+              <tr><td>Most items</td><td>30 days of delivery</td></tr>
+              <tr><td>Lamps and lighting</td><td>14 days of delivery</td></tr>
+              <tr><td>Gift cards</td><td>Not returnable</td></tr>
+            </tbody>
+          </table>
+          <h4 id="doc-pr-refunds">Refunds</h4>
+          <p>The refund reaches the original card within five business days of the item being checked in. If the order used a discount code, the customer gets back what they paid, not the list price. To refund part of an order without a return, see <a href="#prose">Issuing a partial refund</a>.</p>
+        </article>
+      </div>
+    </div>
+    <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-pr-split"&gt;
+  &lt;nav class="doc-pr-toc" aria-labelledby="doc-pr-toc-title"&gt;
+    &lt;p class="doc-pr-toc-title" id="doc-pr-toc-title"&gt;In this article&lt;/p&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#doc-pr-start"&gt;Starting a return&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#doc-pr-windows"&gt;Return windows&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#doc-pr-refunds"&gt;Refunds&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;p class="doc-pr-toc-title"&gt;Related articles&lt;/p&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#prose"&gt;Issuing a partial refund&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#prose"&gt;Exchanging an item&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+  &lt;article class="prose"&gt;
+    &lt;h3&gt;Returning an item&lt;/h3&gt;
+    &lt;p&gt;Customers can return most items within 30 days of delivery. You start the return in Order Desk, the customer sends the item back with the label we email them, and the refund goes to the card they paid with once the warehouse checks it in.&lt;/p&gt;
+    &lt;h4 id="doc-pr-start"&gt;Starting a return&lt;/h4&gt;
+    &lt;ol&gt;
+      &lt;li&gt;Open the order and choose &lt;strong&gt;Start a return&lt;/strong&gt;.&lt;/li&gt;
+      &lt;li&gt;Pick the items coming back and the reason for each one.&lt;/li&gt;
+      &lt;li&gt;Choose a refund or a replacement, then send the return label.&lt;/li&gt;
+    &lt;/ol&gt;
+    &lt;h4 id="doc-pr-windows"&gt;Return windows&lt;/h4&gt;
+    &lt;table&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Item&lt;/th&gt;&lt;th&gt;Return within&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;&lt;td&gt;Most items&lt;/td&gt;&lt;td&gt;30 days of delivery&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Lamps and lighting&lt;/td&gt;&lt;td&gt;14 days of delivery&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Gift cards&lt;/td&gt;&lt;td&gt;Not returnable&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+    &lt;h4 id="doc-pr-refunds"&gt;Refunds&lt;/h4&gt;
+    &lt;p&gt;The refund reaches the original card within five business days of the item being checked in. If the order used a discount code, the customer gets back what they paid, not the list price. To refund part of an order without a return, see &lt;a href="#prose"&gt;Issuing a partial refund&lt;/a&gt;.&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+  </div>
+
+  <div id="prose-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use <code>.prose</code> around content that is written rather than assembled: rendered Markdown, help articles, policies and release notes. It styles the plain HTML inside, so the content needs no classes of its own.</p>
+    <p class="doc-section-desc">Don't wrap an application screen of forms, tables and cards in it, because those components carry their own styling. Inside prose, a <a href="?page=callout">callout</a> still lifts out a warning, and a <a href="?page=code-block">code block</a> adds syntax highlighting that a plain <code>&lt;pre&gt;</code> lacks. For a single helper line under a field, use the form's own help text rather than prose. As in the article above, a long piece of prose reads best in a column beside other content, such as its own table of contents, rather than alone in a narrowed page.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="pr-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">Put one class on the wrapper, then write plain HTML inside. The block ends flush, with no margin under its last paragraph or list, so it sits neatly in a card or a panel. Headings that a table of contents links to leave room above them for a sticky top bar, 4.5rem unless you set <code>--prose-scroll-margin</code>.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">A packing guide</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <article class="prose">
+            <h3>Packing an order</h3>
+            <p>Pack orders oldest first. Each one should leave the warehouse within one business day of being placed.</p>
+            <p>Before you seal the box, check that it holds:</p>
+            <ul>
+              <li>every item on the packing slip</li>
+              <li>the packing slip itself, face up</li>
+              <li>a gift note, for an order marked <strong>Gift</strong></li>
+            </ul>
+          </article>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;article class="prose"&gt;
+  &lt;h3&gt;Packing an order&lt;/h3&gt;
+  &lt;p&gt;Pack orders oldest first. Each one should leave the warehouse within one business day of being placed.&lt;/p&gt;
+  &lt;p&gt;Before you seal the box, check that it holds:&lt;/p&gt;
+  &lt;ul&gt;
+    &lt;li&gt;every item on the packing slip&lt;/li&gt;
+    &lt;li&gt;the packing slip itself, face up&lt;/li&gt;
+    &lt;li&gt;a gift note, for an order marked &lt;strong&gt;Gift&lt;/strong&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/article&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="pr-tasks" class="doc-subsection">
+      <h2 class="doc-subsection-title">Task lists and small type</h2>
+      <p class="doc-section-desc">A list item that starts with a checkbox, which is what Markdown's <code>- [ ]</code> becomes, drops its bullet and lines the box up with the text, so a checklist reads as one. Markdown makes those boxes disabled, and browsers draw a disabled box faint, so prose draws them at full strength. <code>.prose-sm</code> sets the text a step smaller, for side panels and dialogs. Headings go down to <code>h6</code>, and the last two are set apart by weight and color rather than size.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">A checklist in a side panel</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <article class="prose prose-sm">
+            <h5>Before WZ-2026-0054 ships</h5>
+            <ul>
+              <li><input type="checkbox" checked disabled aria-label="Done"> Confirm the delivery address with Leila Ahmed</li>
+              <li><input type="checkbox" checked disabled aria-label="Done"> Add the gift note</li>
+              <li><input type="checkbox" disabled aria-label="Not done"> Print the packing slip</li>
+            </ul>
+            <h6>Notes</h6>
+            <p>Leila asked for the parcel to be left with the building's front desk.</p>
+          </article>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;article class="prose prose-sm"&gt;
+  &lt;h5&gt;Before WZ-2026-0054 ships&lt;/h5&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;input type="checkbox" checked disabled aria-label="Done"&gt; Confirm the delivery address with Leila Ahmed&lt;/li&gt;
+    &lt;li&gt;&lt;input type="checkbox" checked disabled aria-label="Done"&gt; Add the gift note&lt;/li&gt;
+    &lt;li&gt;&lt;input type="checkbox" disabled aria-label="Not done"&gt; Print the packing slip&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;h6&gt;Notes&lt;/h6&gt;
+  &lt;p&gt;Leila asked for the parcel to be left with the building's front desk.&lt;/p&gt;
+&lt;/article&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pr-elements" class="doc-subsection">
+    <h2 class="doc-subsection-title">What it covers</h2>
+    <p class="doc-section-desc">Prose covers everything Markdown produces: headings at every level, ordered and unordered lists, blockquotes, inline code and code blocks, tables, images with captions, and horizontal rules. Nothing needs a class, which means a document can be written by someone who has never seen this library and still land correctly on the page. Lists declare their own bullets and numbers, so a CSS reset elsewhere in your app can't remove them, while a component list such as <code>.list-rows</code> inside prose keeps its own look. An image keeps its shape as it shrinks, even with <code>width</code> and <code>height</code> attributes set.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Order Desk release notes</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <article class="prose">
+          <h3>Order Desk 4.2</h3>
+          <p>This release prints product photos on packing slips and finds an order from its tracking number. Kim Lee, who packs orders in the warehouse, tried the new search first:</p>
+          <blockquote>Finding an order from the label on a parcel used to take me five minutes. Now it takes five seconds.</blockquote>
+          <figure>
+            <img src="/images/samples/walnut-desk-organizer.svg" width="120" height="120" alt="A walnut desk organizer holding pencils and a ruler">
+            <figcaption>The walnut desk organizer as it now prints on the packing slip for <span class="text-nowrap">WZ-2026-0047</span>.</figcaption>
+          </figure>
+          <h4>Upgrading</h4>
+          <ol>
+            <li>Back up your data from <strong>Settings</strong>, then <strong>Backups</strong>.</li>
+            <li>Install the update from <strong>Settings</strong>, then <strong>About</strong>, and sign in again.</li>
+          </ol>
+          <h4>For developers</h4>
+          <p>The orders API gains a <code>tracking</code> filter, and each order it returns has a new field:</p>
+          <pre><code>GET /api/orders?tracking=1Z999AA10123456784</code></pre>
+          <table>
+            <thead><tr><th>Field</th><th>Type</th><th>Holds</th></tr></thead>
+            <tbody>
+              <tr><td><code>tracking</code></td><td>string</td><td>The carrier's tracking number, once the order ships</td></tr>
+            </tbody>
+          </table>
+          <hr>
+          <p>Questions about this release go to Owen Walsh in support.</p>
+        </article>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;article class="prose"&gt;
+  &lt;h3&gt;Order Desk 4.2&lt;/h3&gt;
+  &lt;p&gt;This release prints product photos on packing slips and finds an order from its tracking number. Kim Lee, who packs orders in the warehouse, tried the new search first:&lt;/p&gt;
+  &lt;blockquote&gt;Finding an order from the label on a parcel used to take me five minutes. Now it takes five seconds.&lt;/blockquote&gt;
+  &lt;figure&gt;
+    &lt;img src="/images/samples/walnut-desk-organizer.svg" width="120" height="120" alt="A walnut desk organizer holding pencils and a ruler"&gt;
+    &lt;figcaption&gt;The walnut desk organizer as it now prints on the packing slip for &lt;span class="text-nowrap"&gt;WZ-2026-0047&lt;/span&gt;.&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;h4&gt;Upgrading&lt;/h4&gt;
+  &lt;ol&gt;
+    &lt;li&gt;Back up your data from &lt;strong&gt;Settings&lt;/strong&gt;, then &lt;strong&gt;Backups&lt;/strong&gt;.&lt;/li&gt;
+    &lt;li&gt;Install the update from &lt;strong&gt;Settings&lt;/strong&gt;, then &lt;strong&gt;About&lt;/strong&gt;, and sign in again.&lt;/li&gt;
+  &lt;/ol&gt;
+  &lt;h4&gt;For developers&lt;/h4&gt;
+  &lt;p&gt;The orders API gains a &lt;code&gt;tracking&lt;/code&gt; filter, and each order it returns has a new field:&lt;/p&gt;
+  &lt;pre&gt;&lt;code&gt;GET /api/orders?tracking=1Z999AA10123456784&lt;/code&gt;&lt;/pre&gt;
+  &lt;table&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Field&lt;/th&gt;&lt;th&gt;Type&lt;/th&gt;&lt;th&gt;Holds&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;&lt;code&gt;tracking&lt;/code&gt;&lt;/td&gt;&lt;td&gt;string&lt;/td&gt;&lt;td&gt;The carrier's tracking number, once the order ships&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+  &lt;hr&gt;
+  &lt;p&gt;Questions about this release go to Owen Walsh in support.&lt;/p&gt;
+&lt;/article&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="pr-measure" class="doc-subsection">
+    <h2 class="doc-subsection-title">Reading width</h2>
+    <p class="doc-section-desc">Prose caps its line length, because a line much longer than about 75 characters makes the eye lose its place on the return sweep. The cap is the <code>--measure</code> custom property, 42rem unless you set it. Give it a value on <code>:root</code> to set it once for a whole app, or on a container to change one area. In <code>ch</code> units, the width of a zero in the current font, a line keeps the same number of characters at any text size. This site sets <code>--measure: 100ch</code>, about 120 characters, because its readers are developers used to an editor's 120-column ruler. <code>.prose-full</code> removes the cap, for prose in a column beside other content, where the column already keeps lines a comfortable length. Switch between the three to compare them.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it: change the measure</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack doc-pr-fill">
+          <div class="segmented" role="radiogroup" aria-label="Reading width">
+            <label class="segmented-option"><input type="radio" name="doc-pr-measure" value="default" checked><span class="segmented-label">Default, 42rem</span></label>
+            <label class="segmented-option"><input type="radio" name="doc-pr-measure" value="site"><span class="segmented-label">This site, 100ch</span></label>
+            <label class="segmented-option"><input type="radio" name="doc-pr-measure" value="full"><span class="segmented-label">Full width</span></label>
+          </div>
+          <article class="prose" id="doc-pr-measured" style="--measure: 42rem;">
+            <h3>Shipping times</h3>
+            <p>Orders placed before 2 p.m. Eastern on a business day leave the warehouse the same day. Orders placed later, or on a weekend or holiday, leave on the next business day. Standard shipping takes three to five business days from there, and express takes one or two.</p>
+            <p>Large items such as floor lamps ship by freight, which adds two business days and needs someone at the address to sign for the delivery. Order Desk marks these orders <strong>Freight</strong> so the customer can be told when they order.</p>
+          </article>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack doc-pr-fill"&gt;
+  &lt;div class="segmented" role="radiogroup" aria-label="Reading width"&gt;
+    &lt;label class="segmented-option"&gt;&lt;input type="radio" name="doc-pr-measure" value="default" checked&gt;&lt;span class="segmented-label"&gt;Default, 42rem&lt;/span&gt;&lt;/label&gt;
+    &lt;label class="segmented-option"&gt;&lt;input type="radio" name="doc-pr-measure" value="site"&gt;&lt;span class="segmented-label"&gt;This site, 100ch&lt;/span&gt;&lt;/label&gt;
+    &lt;label class="segmented-option"&gt;&lt;input type="radio" name="doc-pr-measure" value="full"&gt;&lt;span class="segmented-label"&gt;Full width&lt;/span&gt;&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;article class="prose" id="doc-pr-measured" style="--measure: 42rem;"&gt;
+    &lt;h3&gt;Shipping times&lt;/h3&gt;
+    &lt;p&gt;Orders placed before 2 p.m. Eastern on a business day leave the warehouse the same day. Orders placed later, or on a weekend or holiday, leave on the next business day. Standard shipping takes three to five business days from there, and express takes one or two.&lt;/p&gt;
+    &lt;p&gt;Large items such as floor lamps ship by freight, which adds two business days and needs someone at the address to sign for the delivery. Order Desk marks these orders &lt;strong&gt;Freight&lt;/strong&gt; so the customer can be told when they order.&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* the reading-width demo: the default, this site's 100ch, or no cap */
+var article = document.getElementById('doc-pr-measured');
+document.querySelectorAll('input[name="doc-pr-measure"]').forEach(function (radio) {
+  radio.addEventListener('change', function () {
+    article.style.setProperty('--measure', radio.value === 'site' ? '100ch' : '42rem');
+    article.classList.toggle('prose-full', radio.value === 'full');
+  });
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="pr-bordered" class="doc-subsection">
+      <h2 class="doc-subsection-title">Ruled tables</h2>
+      <p class="doc-section-desc"><code>.prose-bordered</code> rules every table cell and fills the header row, for the dense tables of a specification, where bottom rules alone make the rows hard to follow. Its first column holds the ID, so it stays on one line and "REQ-01" never breaks at its hyphen on a phone.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">A requirements table</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <article class="prose prose-sm prose-bordered">
+            <table>
+              <thead><tr><th>ID</th><th>Requirement</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>REQ-01</td><td>An invoice can be split across two cost centers</td><td>Implemented</td></tr>
+                <tr><td>REQ-02</td><td>The customer list exports to CSV</td><td>Planned</td></tr>
+                <tr><td>REQ-03</td><td>Search finds an order by its tracking number</td><td>Implemented</td></tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;article class="prose prose-sm prose-bordered"&gt;
+  &lt;table&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th&gt;ID&lt;/th&gt;&lt;th&gt;Requirement&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;REQ-01&lt;/td&gt;&lt;td&gt;An invoice can be split across two cost centers&lt;/td&gt;&lt;td&gt;Implemented&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;REQ-02&lt;/td&gt;&lt;td&gt;The customer list exports to CSV&lt;/td&gt;&lt;td&gt;Planned&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;REQ-03&lt;/td&gt;&lt;td&gt;Search finds an order by its tracking number&lt;/td&gt;&lt;td&gt;Implemented&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/article&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="pr-mixing" class="doc-subsection">
+      <h2 class="doc-subsection-title">Mixing in components</h2>
+      <p class="doc-section-desc">Library components can sit inside prose and keep their own styling: a <a href="?page=callout">callout</a> to lift a warning out of the flow, an <a href="?page=alerts">alert</a> for something that happened, a <a href="?page=tables">table</a> where the plain one is not enough. Prose styles the elements it recognizes and leaves anything with its own classes alone. Use that sparingly, though. A prose block is valuable because it reads as continuous writing, and every component dropped into it breaks that reading.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">A warning in a help article</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <article class="prose">
+            <h3>Importing products</h3>
+            <p>Order Desk can import your catalog from a spreadsheet of up to 5,000 rows, one product to a row.</p>
+            <div class="callout callout-warning"><span class="callout-title">An import replaces prices</span>Every product in the file takes the file's price, including ones on sale.</div>
+            <p>When the import finishes, Order Desk lists any rows it skipped and why.</p>
+          </article>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;article class="prose"&gt;
+  &lt;h3&gt;Importing products&lt;/h3&gt;
+  &lt;p&gt;Order Desk can import your catalog from a spreadsheet of up to 5,000 rows, one product to a row.&lt;/p&gt;
+  &lt;div class="callout callout-warning"&gt;&lt;span class="callout-title"&gt;An import replaces prices&lt;/span&gt;Every product in the file takes the file's price, including ones on sale.&lt;/div&gt;
+  &lt;p&gt;When the import finishes, Order Desk lists any rows it skipped and why.&lt;/p&gt;
+&lt;/article&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pr-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Prose is only as accessible as the document inside it, and the two things that matter most are heading order and link text. People using a screen reader move through a long page by its headings rather than reading straight through, so the levels have to descend without skipping, and each heading has to describe its section rather than decorate it. A page whose headings read as a coherent outline is easy to move through, and one whose headings were chosen for their size is not.</p>
+    <p class="doc-section-desc">Link text has to make sense out of context, because links get listed the same way headings do. "Read the return policy" is useful in that list, while "click here" and "read more" are not, and three links called "read more" can't be told apart. Images need real <code>alt</code> text, or an empty <code>alt</code> when the text around them already says what they show. Task-list boxes need a label that says whether the item is done, and they are drawn at full strength so the state can be seen. In Windows high contrast mode they go back to the system's own checkbox.</p>
+    <p class="doc-section-desc">The capped measure and the generous line height are accessibility features as much as looks. They are what make a long page readable for someone with dyslexia or low vision, and they are the first thing lost when a layout stretches text to fill the width. Prose uses logical properties, so the quote's edge, the list indent and the table headers follow <code>dir="rtl"</code>.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Classes</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;article class="prose"&gt;
+    &lt;h1&gt;Returning an item&lt;/h1&gt;
+    &lt;p&gt;Customers can return most items within 30 days.&lt;/p&gt;
+    &lt;ol&gt;
+        &lt;li&gt;Open the order and choose Start a return.&lt;/li&gt;
+    &lt;/ol&gt;
+
+    &lt;!-- components keep their own styling inside prose --&gt;
+    &lt;div class="callout callout-warning"&gt;…&lt;/div&gt;
+&lt;/article&gt;
+
+&lt;!-- nothing inside needs a class: that is the point, since
+     rendered Markdown arrives without any
+     variants: .prose-sm  .prose-full  .prose-bordered
+     settings: --measure (42rem)  --prose-scroll-margin (4.5rem) --&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* the reading-width demo: the default, this site's 100ch, or no cap */
+    var article = document.getElementById('doc-pr-measured');
+    document.querySelectorAll('input[name="doc-pr-measure"]').forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        article.style.setProperty('--measure', radio.value === 'site' ? '100ch' : '42rem');
+        article.classList.toggle('prose-full', radio.value === 'full');
+      });
+    });
+  });
+</script>
+
+<section id="prose-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Prose classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.prose</code></td><td>Component</td><td class="desc">Long-form typography for written content such as rendered Markdown: styles the plain headings, paragraphs, lists, quotes, code, tables, images and rules inside, capped at the --measure reading width.</td></tr>
+        <tr><td><code>.prose-bordered</code></td><td>Modifier, with <code>.prose</code></td><td class="desc">Rules every table cell and fills the header row, for the dense tables of a specification; the first column, the ID, stays on one line.</td></tr>
+        <tr><td><code>.prose-sm</code></td><td>Modifier, with <code>.prose</code></td><td class="desc">Prose a step smaller, for side panels and dialogs.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="prose-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;article class=&quot;prose&quot;></code>
+          <span class="anatomy-role">Long-form typography for written content such as rendered Markdown: styles the plain headings, paragraphs, lists, quotes, code, tables, images and rules inside, capped at the --measure reading width.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;table></code>
+            <span class="anatomy-role"><span class="doc-api-todo">Not yet described.</span></span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;thead></code>
+              <span class="anatomy-role">Header row group.</span>
+            </div>
+            <ul class="anatomy-tree">
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;tr></code>
+                <span class="anatomy-role">One row.</span>
+              </div>
+              <ul class="anatomy-tree">
+              <li>
+                <div class="anatomy-part">
+                  <code>&lt;th></code>
+                  <span class="anatomy-count">×2</span>
+                  <span class="anatomy-role">A header cell; it carries the sort control when the table is sortable.</span>
+                </div>
+              </li>
+              </ul>
+            </li>
+            </ul>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;tbody></code>
+              <span class="anatomy-role">Body row group.</span>
+            </div>
+            <ul class="anatomy-tree">
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;tr></code>
+                <span class="anatomy-count">×3</span>
+                <span class="anatomy-role">One row.</span>
+              </div>
+              <ul class="anatomy-tree">
+              <li>
+                <div class="anatomy-part">
+                  <code>&lt;td></code>
+                  <span class="anatomy-count">×2</span>
+                  <span class="anatomy-role">A data cell.</span>
+                </div>
+              </li>
+              </ul>
+            </li>
+            </ul>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/prose.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Prose&amp;body=Page%3A%20Prose%20(%3Fpage%3Dprose)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fprose.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=media-frame">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Media Frame</span>
+      <span class="doc-pager-group">Content</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=site-banner">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Site Banner</span>
+      <span class="doc-pager-group">Content</span>
+    </a>
+</nav>
+</div>

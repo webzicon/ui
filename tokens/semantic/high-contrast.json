@@ -1,0 +1,183 @@
+{
+  "color": {
+    "primary":           { "$value": "{blue.800}", "$type": "color" },
+    "primary-hover":     { "$value": "{blue.950}", "$type": "color" },
+    "primary-contrast":  { "$value": "{white}",    "$type": "color" },
+    "primary-ring":      { "$value": "{black}",    "$type": "color" },
+    "primary-soft":      { "$value": "{blue.100}", "$type": "color" },
+    "primary-soft-text": { "$value": "{blue.950}", "$type": "color" },
+    "primary-text":      { "$value": "{blue.800}", "$type": "color" }
+  },
+  "focus": {
+    "ring":        { "$value": "rgba(0, 0, 0, 0.6)",   "$type": "color" },
+    "ring-danger": { "$value": "rgba(153, 27, 27, 0.6)", "$type": "color" }
+  },
+  "surface": {
+    "default": { "$value": "{white}", "$type": "color" },
+    "raised":  { "$value": "{white}", "$type": "color" },
+    "sunken":  { "$value": "{white}", "$type": "color" },
+    "field":   { "$value": "{white}", "$type": "color", "$description": "Fill of a field: white, as every surface here is; high contrast separates a field by its strong border instead." },
+    "field-readonly": { "$value": "{gray.100}", "$type": "color", "$description": "Fill of a read-only field: a light gray behind full black text." },
+    "field-disabled": { "$value": "{gray.200}", "$type": "color", "$description": "Fill of a disabled field, with text-disabled." },
+    "field-inset": { "$value": "rgba(0, 0, 0, 0)", "$type": "color", "$description": "No inner shadow in high contrast; the strong border does the work." },
+    "field-sink": { "$value": "rgba(0, 0, 0, 0)", "$type": "color", "$description": "No sunken shadow in high contrast; the strong border does the work." },
+    "field-sunk": { "$value": "{white}", "$type": "color", "$description": "Fill of a field under the raised recipe: white, as every field here is." },
+    "field-bevel-shade": { "$value": "rgba(0, 0, 0, 0)", "$type": "color", "$description": "No bevel lines in high contrast; the strong border does the work." },
+    "field-bevel-light": { "$value": "rgba(0, 0, 0, 0)", "$type": "color", "$description": "No bevel lines in high contrast." },
+    "muted":   { "$value": "{gray.100}", "$type": "color" },
+    "overlay": { "$value": "rgba(0, 0, 0, 0.7)", "$type": "color" }
+  },
+  "hover": {
+    "soft":   { "$value": "{gray.100}", "$type": "color" },
+    "muted":  { "$value": "{gray.200}", "$type": "color" },
+    "strong": { "$value": "{gray.300}", "$type": "color" }
+  },
+  "border": {
+    "default": { "$value": "{black}",    "$type": "color" },
+    "strong": { "$value": "{black}",    "$type": "color" },
+    "field-disabled": { "$value": "{gray.500}", "$type": "color", "$description": "Border of a disabled field: paler than border-control, since a disabled control needs no 3:1 edge (WCAG 1.4.11 exempts it) and should look unavailable." },
+    "control": { "$value": "{black}",    "$type": "color" },
+    "subtle": { "$value": "{gray.600}", "$type": "color" }
+  },
+  "text": {
+    "default":   { "$value": "{black}",    "$type": "color" },
+    "label":     { "$value": "{black}",    "$type": "color" },
+    "soft":      { "$value": "{black}",    "$type": "color" },
+    "softer":    { "$value": "{black}",    "$type": "color" },
+    "secondary": { "$value": "{gray.800}", "$type": "color" },
+    "disabled":  { "$value": "{gray.600}", "$type": "color", "$description": "Text in a disabled field, at full opacity (WCAG 1.4.3 exempts disabled controls)." },
+    "tertiary":  { "$value": "{gray.700}", "$type": "color" },
+    "inverse":   { "$value": "{white}",    "$type": "color" },
+    "link":      { "$value": "{blue.800}", "$type": "color" }
+  },
+  "placeholder": { "$value": "{gray.700}", "$type": "color" },
+  "shadow": {
+    "sm": { "$value": [{ "offsetX": "0", "offsetY": "0", "blur": "0", "spread": "0", "color": "rgba(0, 0, 0, 0)" }], "$type": "shadow", "$description": "High contrast relies on borders, not shadows." },
+    "md": { "$value": [{ "offsetX": "0", "offsetY": "0", "blur": "0", "spread": "0", "color": "rgba(0, 0, 0, 0)" }], "$type": "shadow" },
+    "lg": { "$value": [{ "offsetX": "0", "offsetY": "0", "blur": "0", "spread": "0", "color": "rgba(0, 0, 0, 0)" }], "$type": "shadow" },
+    "xl": { "$value": [{ "offsetX": "0", "offsetY": "0", "blur": "0", "spread": "0", "color": "rgba(0, 0, 0, 0)" }], "$type": "shadow" }
+  },
+  "status": {
+    "info": {
+      "solid-bg":    { "$value": "{blue.800}", "$type": "color" },
+      "solid-hover": { "$value": "{blue.950}", "$type": "color" },
+      "solid-text":  { "$value": "{white}",    "$type": "color" },
+      "soft-bg":     { "$value": "{white}",    "$type": "color" },
+      "soft-text":   { "$value": "{blue.950}", "$type": "color" },
+      "soft-border": { "$value": "{blue.800}", "$type": "color" },
+      "text":        { "$value": "{blue.800}", "$type": "color" },
+      "accent":      { "$value": "{blue.800}", "$type": "color" }
+    },
+    "success": {
+      "solid-bg":    { "$value": "{green.800}", "$type": "color" },
+      "solid-hover": { "$value": "{green.950}", "$type": "color" },
+      "solid-text":  { "$value": "{white}",     "$type": "color" },
+      "soft-bg":     { "$value": "{white}",     "$type": "color" },
+      "soft-text":   { "$value": "{green.950}", "$type": "color" },
+      "soft-border": { "$value": "{green.800}", "$type": "color" },
+      "text":        { "$value": "{green.800}", "$type": "color" },
+      "accent":      { "$value": "{green.800}", "$type": "color" }
+    },
+    "warning": {
+      "solid-bg":    { "$value": "{amber.800}", "$type": "color", "$description": "amber.700 with white text is ~4.2:1; amber.800 passes." },
+      "solid-hover": { "$value": "{amber.950}", "$type": "color" },
+      "solid-text":  { "$value": "{white}",     "$type": "color" },
+      "soft-bg":     { "$value": "{white}",     "$type": "color" },
+      "soft-text":   { "$value": "{amber.950}", "$type": "color" },
+      "soft-border": { "$value": "{amber.700}", "$type": "color" },
+      "text":        { "$value": "{amber.700}", "$type": "color" },
+      "accent":      { "$value": "{amber.700}", "$type": "color" }
+    },
+    "danger": {
+      "solid-bg":    { "$value": "{red.700}", "$type": "color" },
+      "solid-hover": { "$value": "{red.900}", "$type": "color" },
+      "solid-text":  { "$value": "{white}",   "$type": "color" },
+      "soft-bg":     { "$value": "{white}",   "$type": "color" },
+      "soft-text":   { "$value": "{red.950}", "$type": "color" },
+      "soft-border": { "$value": "{red.700}", "$type": "color" },
+      "text":        { "$value": "{red.700}", "$type": "color" },
+      "accent":      { "$value": "{red.700}", "$type": "color" }
+    }
+  },
+  "highlight": {
+    "bg":   { "$value": "{yellow.300}", "$type": "color", "$description": "Matched text in search results and filters (mark)." },
+    "text": { "$value": "{black}", "$type": "color" }
+  },
+  "tint": {
+    "gray":   { "bg": { "$value": "{gray.200}",   "$type": "color" }, "text": { "$value": "{black}",      "$type": "color" } },
+    "blue":   { "bg": { "$value": "{blue.200}",   "$type": "color" }, "text": { "$value": "{blue.950}",   "$type": "color" } },
+    "green":  { "bg": { "$value": "{green.200}",  "$type": "color" }, "text": { "$value": "{green.950}",  "$type": "color" } },
+    "red":    { "bg": { "$value": "{red.200}",    "$type": "color" }, "text": { "$value": "{red.950}",    "$type": "color" } },
+    "amber":  { "bg": { "$value": "{amber.200}",  "$type": "color" }, "text": { "$value": "{amber.950}",  "$type": "color" } },
+    "indigo": { "bg": { "$value": "{indigo.200}", "$type": "color" }, "text": { "$value": "{indigo.900}", "$type": "color" } },
+    "violet": { "bg": { "$value": "{violet.200}", "$type": "color" }, "text": { "$value": "{violet.900}", "$type": "color" } },
+    "teal":    { "bg": { "$value": "{teal.200}", "$type": "color" }, "text": { "$value": "{teal.900}", "$type": "color" } },
+    "rose":    { "bg": { "$value": "{rose.200}", "$type": "color" }, "text": { "$value": "{rose.950}", "$type": "color" } },
+    "slate":   { "bg": { "$value": "{slate.200}", "$type": "color" }, "text": { "$value": "{slate.900}", "$type": "color" } },
+    "zinc":    { "bg": { "$value": "{zinc.200}", "$type": "color" }, "text": { "$value": "{zinc.900}", "$type": "color" } },
+    "stone":   { "bg": { "$value": "{stone.200}", "$type": "color" }, "text": { "$value": "{stone.900}", "$type": "color" } },
+    "orange":  { "bg": { "$value": "{orange.200}", "$type": "color" }, "text": { "$value": "{orange.950}", "$type": "color" } },
+    "yellow":  { "bg": { "$value": "{yellow.200}", "$type": "color" }, "text": { "$value": "{yellow.900}", "$type": "color" } },
+    "lime":    { "bg": { "$value": "{lime.200}", "$type": "color" }, "text": { "$value": "{lime.900}", "$type": "color" } },
+    "emerald": { "bg": { "$value": "{emerald.200}", "$type": "color" }, "text": { "$value": "{emerald.900}", "$type": "color" } },
+    "cyan":    { "bg": { "$value": "{cyan.200}", "$type": "color" }, "text": { "$value": "{cyan.900}", "$type": "color" } },
+    "sky":     { "bg": { "$value": "{sky.200}", "$type": "color" }, "text": { "$value": "{sky.900}", "$type": "color" } },
+    "purple":  { "bg": { "$value": "{purple.200}", "$type": "color" }, "text": { "$value": "{purple.900}", "$type": "color" } },
+    "fuchsia": { "bg": { "$value": "{fuchsia.200}", "$type": "color" }, "text": { "$value": "{fuchsia.900}", "$type": "color" } },
+    "pink":    { "bg": { "$value": "{pink.200}", "$type": "color" }, "text": { "$value": "{pink.950}", "$type": "color" } }
+  },
+  "table": {
+    "header-bg": { "$value": "{gray.100}", "$type": "color" }
+  },
+  "pagination": {
+    "bg":       { "$value": "{white}",    "$type": "color" },
+    "border":   { "$value": "{black}",    "$type": "color" },
+    "text":     { "$value": "{black}",    "$type": "color" },
+    "hover-bg": { "$value": "{gray.200}", "$type": "color" }
+  },
+  "skeleton": {
+    "base":      { "$value": "{gray.300}", "$type": "color" },
+    "highlight": { "$value": "{gray.100}", "$type": "color" }
+  },
+  "code": {
+    "comment-text": { "$value": "{gray.800}", "$type": "color" },
+    "symbol-text":  { "$value": "{red.950}", "$type": "color" }
+  },
+  "scrollbar": {
+    "thumb":       { "$value": "{gray.700}", "$type": "color" },
+    "thumb-hover": { "$value": "{black}", "$type": "color" },
+    "track":       { "$value": "{gray.200}", "$type": "color" }
+  },
+  "input": {
+    "muted-bg": { "$value": "{white}", "$type": "color" }
+  },
+  "tooltip": {
+    "bg":     { "$value": "{black}", "$type": "color", "$description": "Black with white text: the strongest pair, and distinct from the white surfaces." },
+    "text":   { "$value": "{white}", "$type": "color" },
+    "border": { "$value": "{black}", "$type": "color" }
+  },
+  "chart": {
+    "1": { "$value": "{blue.700}", "$type": "color", "$description": "Series colors for charts, in order: blue, orange, teal, rose, violet, lime, fuchsia, gray. The 700 and 800 shades: each is at least 4.5:1 against white. An app drawing its own charts (Chart.js, D3) can read these too." },
+    "2": { "$value": "{orange.800}", "$type": "color" },
+    "3": { "$value": "{teal.700}", "$type": "color" },
+    "4": { "$value": "{rose.700}", "$type": "color" },
+    "5": { "$value": "{violet.700}", "$type": "color" },
+    "6": { "$value": "{lime.800}", "$type": "color" },
+    "7": { "$value": "{fuchsia.700}", "$type": "color" },
+    "8": { "$value": "{gray.600}", "$type": "color" }
+  },
+  "meter": {
+    "track": { "$value": "{white}", "$type": "color" },
+    "edge":  { "$value": "{gray.900}", "$type": "color", "$description": "A dark line around the track so the meter's full length shows against a white card." },
+    "good":  { "$value": "{green.800}", "$type": "color" },
+    "fair":  { "$value": "{amber.800}", "$type": "color" },
+    "poor":  { "$value": "{red.700}", "$type": "color" }
+  },
+  "dot": {
+    "online":  { "$value": "{green.800}", "$type": "color" },
+    "warning": { "$value": "{amber.700}", "$type": "color" },
+    "error":   { "$value": "{red.700}", "$type": "color" },
+    "info":    { "$value": "{blue.800}", "$type": "color" },
+    "offline": { "$value": "{gray.700}", "$type": "color" }
+  }
+}

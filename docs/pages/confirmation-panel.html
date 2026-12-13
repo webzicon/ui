@@ -1,0 +1,371 @@
+<div class="doc-content" data-slug="confirmation-panel" data-title="Confirmation Panel">
+  <h1 class="sr-only" tabindex="-1">Confirmation Panel — Webzicon UI documentation</h1>
+<section id="confirmation-panel" class="doc-section">
+  <h2 class="doc-section-title">Confirmation Panel</h2>
+  <p class="doc-requires"><span class="badge badge-green">CSS only</span><span>Link <code>webzicon-ui.css</code> — no JavaScript involved.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">The end of a journey. After someone submits something that took real effort, they need to know beyond doubt that it worked, and to leave with the reference they will need later. This is the GOV.UK panel: unmistakable, once per journey, at the top of its own page. It is not an <a href="?page=alerts">alert</a>. An alert reports an event in a page the person is still working in, and this replaces the page.</p>
+  <div class="doc-example">
+    <div class="doc-example-header">
+        <span class="doc-example-title">Order Desk: a phone order placed</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+    <div class="doc-example-preview">
+      <div class="doc-cp-split">
+        <div class="confirm-panel">
+          <h3 class="confirm-panel-title">Order placed</h3>
+          <div class="confirm-panel-body">Order number
+            <div class="confirm-panel-ref"><span id="doc-cp-ref">WZ-2026-0054</span><button type="button" class="btn-icon btn-sm" data-copy-target="#doc-cp-ref" aria-label="Copy the order number" data-tooltip-title="Copy the order number"><span class="icon icon-copy copy-icon" aria-hidden="true"></span><span class="icon icon-check copy-check" aria-hidden="true"></span></button></div>
+          </div>
+        </div>
+        <div class="stack-sm">
+          <h4 class="doc-cp-next">What happens next</h4>
+          <p>The warehouse packs the order by the end of the next business day. Leila Ahmed gets an email with the tracking number when it ships. Nothing else is needed from you.</p>
+          <p>A copy of the order was emailed to Leila Ahmed.</p>
+          <div class="cluster">
+            <button type="button" class="btn btn-outline">Print this page</button>
+            <a class="btn btn-outline" href="#confirmation-panel">Open the order</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-cp-split"&gt;
+  &lt;div class="confirm-panel"&gt;
+    &lt;h3 class="confirm-panel-title"&gt;Order placed&lt;/h3&gt;
+    &lt;div class="confirm-panel-body"&gt;Order number
+      &lt;div class="confirm-panel-ref"&gt;&lt;span id="doc-cp-ref"&gt;WZ-2026-0054&lt;/span&gt;&lt;button type="button" class="btn-icon btn-sm" data-copy-target="#doc-cp-ref" aria-label="Copy the order number" data-tooltip-title="Copy the order number"&gt;&lt;span class="icon icon-copy copy-icon" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="icon icon-check copy-check" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="stack-sm"&gt;
+    &lt;h4 class="doc-cp-next"&gt;What happens next&lt;/h4&gt;
+    &lt;p&gt;The warehouse packs the order by the end of the next business day. Leila Ahmed gets an email with the tracking number when it ships. Nothing else is needed from you.&lt;/p&gt;
+    &lt;p&gt;A copy of the order was emailed to Leila Ahmed.&lt;/p&gt;
+    &lt;div class="cluster"&gt;
+      &lt;button type="button" class="btn btn-outline"&gt;Print this page&lt;/button&gt;
+      &lt;a class="btn btn-outline" href="#confirmation-panel"&gt;Open the order&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+  </div>
+
+  <div id="confirmation-panel-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a confirmation panel once, at the end of a journey that took real effort, such as placing an order or approving a return, on the page that follows the submit. It tells people beyond doubt that it worked and gives them the reference they will need later.</p>
+    <p class="doc-section-desc">For a small expected outcome inside a page, such as a saved setting, use a <a href="?page=toasts">toast</a>. For an event that needs reading while the person keeps working, use an <a href="?page=alerts">alert</a>. To ask before something happens, use a <a href="?page=confirm">confirm dialog</a>, which is a question rather than a result.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="cp-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">The title and the reference</h2>
+      <p class="doc-section-desc">The title says what happened, in the past tense: "Order placed", not "Thank you", which says nothing about whether it worked. The body carries the reference, because it is the one thing the person can't reconstruct and the thing every follow-up call asks for. Put it in a <code>.confirm-panel-ref</code>, which gives it weight, keeps it on one line so it never breaks at a hyphen, and leaves room for a <a href="?page=copy-button">copy button</a>. The title grows with the panel, from 1.5rem in a narrow one to 1.875rem in a wide one.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">An outcome and its number</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="confirm-panel doc-cp-fill">
+            <h3 class="confirm-panel-title">Return approved</h3>
+            <div class="confirm-panel-body">Return number
+              <div class="confirm-panel-ref">RT-2026-0012</div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="confirm-panel doc-cp-fill"&gt;
+  &lt;h3 class="confirm-panel-title"&gt;Return approved&lt;/h3&gt;
+  &lt;div class="confirm-panel-body"&gt;Return number
+    &lt;div class="confirm-panel-ref"&gt;RT-2026-0012&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="cp-outcomes" class="doc-subsection">
+      <h2 class="doc-subsection-title">Not only for success</h2>
+      <p class="doc-section-desc">The panel suits any definite end, including ones nobody wanted. A canceled order, a closed ticket and a declined refund deserve the same clarity: the outcome stated plainly, the reference kept, and what can be done next. <code>.confirm-panel-neutral</code> draws those in the page's own colors with a strong border, since green would read as good news. Softening a refusal into vagueness helps nobody, because a person who can't tell whether they were refused will call to ask.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">An order canceled</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="stack-sm doc-cp-fill">
+            <div class="confirm-panel confirm-panel-neutral">
+              <h3 class="confirm-panel-title">Order canceled</h3>
+              <div class="confirm-panel-body">Order number
+                <div class="confirm-panel-ref">WZ-2026-0050</div>
+              </div>
+            </div>
+            <p class="form-help">Nothing further happens with this order, and Daniel Bishop's card was not charged. You can place a new order for him at any time.</p>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack-sm doc-cp-fill"&gt;
+  &lt;div class="confirm-panel confirm-panel-neutral"&gt;
+    &lt;h3 class="confirm-panel-title"&gt;Order canceled&lt;/h3&gt;
+    &lt;div class="confirm-panel-body"&gt;Order number
+      &lt;div class="confirm-panel-ref"&gt;WZ-2026-0050&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="form-help"&gt;Nothing further happens with this order, and Daniel Bishop's card was not charged. You can place a new order for him at any time.&lt;/p&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="cp-icon" class="doc-subsection">
+      <h2 class="doc-subsection-title">Icon</h2>
+      <p class="doc-section-desc">The title already says what happened, so the panel needs no icon. When one helps the outcome land at a glance, put an <code>.icon</code> first in the panel, marked <code>aria-hidden="true"</code>, and it shows large above the title in the panel's text color.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">A check above the title</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="confirm-panel doc-cp-fill">
+            <span class="icon icon-success" aria-hidden="true"></span>
+            <h3 class="confirm-panel-title">Refund issued</h3>
+            <div class="confirm-panel-body">$24.00 to Rosa Delgado's card
+              <div class="confirm-panel-ref">RF-2026-0031</div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="confirm-panel doc-cp-fill"&gt;
+  &lt;span class="icon icon-success" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;h3 class="confirm-panel-title"&gt;Refund issued&lt;/h3&gt;
+  &lt;div class="confirm-panel-body"&gt;$24.00 to Rosa Delgado's card
+    &lt;div class="confirm-panel-ref"&gt;RF-2026-0031&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="cp-inplace" class="doc-subsection">
+      <h2 class="doc-subsection-title">In a single-page flow</h2>
+      <p class="doc-section-desc">When the panel replaces a form without a new page load, as in a <a href="?page=wizard">wizard</a>, nothing announces it by itself. Give the title <code>tabindex="-1"</code> and move focus to it once it shows, so a screen reader reads the outcome first, just as it would on a new page. Don't make the title a live region as well, or it is read twice.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: approve the return</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-cp-fill">
+            <form class="stack-sm" id="doc-cp-form">
+              <p>Rosa Delgado is returning the walnut desk organizer from <span class="text-nowrap">WZ-2026-0047</span>. The refund of $24.00 goes back to her card.</p>
+              <div><button type="submit" class="btn btn-primary">Approve the return</button></div>
+            </form>
+            <div class="stack-sm hidden" id="doc-cp-done">
+              <div class="confirm-panel">
+                <h3 class="confirm-panel-title" id="doc-cp-done-title" tabindex="-1">Return approved</h3>
+                <div class="confirm-panel-body">Return number
+                  <div class="confirm-panel-ref">RT-2026-0013</div>
+                </div>
+              </div>
+              <div><button type="button" class="btn btn-outline btn-sm" id="doc-cp-again">Show the form again</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-cp-fill"&gt;
+  &lt;form class="stack-sm" id="doc-cp-form"&gt;
+    &lt;p&gt;Rosa Delgado is returning the walnut desk organizer from &lt;span class="text-nowrap"&gt;WZ-2026-0047&lt;/span&gt;. The refund of $24.00 goes back to her card.&lt;/p&gt;
+    &lt;div&gt;&lt;button type="submit" class="btn btn-primary"&gt;Approve the return&lt;/button&gt;&lt;/div&gt;
+  &lt;/form&gt;
+  &lt;div class="stack-sm hidden" id="doc-cp-done"&gt;
+    &lt;div class="confirm-panel"&gt;
+      &lt;h3 class="confirm-panel-title" id="doc-cp-done-title" tabindex="-1"&gt;Return approved&lt;/h3&gt;
+      &lt;div class="confirm-panel-body"&gt;Return number
+        &lt;div class="confirm-panel-ref"&gt;RT-2026-0013&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div&gt;&lt;button type="button" class="btn btn-outline btn-sm" id="doc-cp-again"&gt;Show the form again&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* the panel replaces the form in place, so focus moves to its title
+   and a screen reader reads the outcome first */
+var form = document.getElementById('doc-cp-form');
+var done = document.getElementById('doc-cp-done');
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
+  form.classList.add('hidden');
+  done.classList.remove('hidden');
+  document.getElementById('doc-cp-done-title').focus();
+});
+document.getElementById('doc-cp-again').addEventListener('click', function () {
+  done.classList.add('hidden');
+  form.classList.remove('hidden');
+  form.querySelector('button').focus();
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cp-after" class="doc-subsection">
+    <h2 class="doc-subsection-title">What comes after it</h2>
+    <p class="doc-section-desc">The panel is not the whole page. Beside it or under it belongs what happens next and by when, whether anything is still needed from the person, and a way to keep the reference, such as an email copy or a printable page. A confirmation that ends at the panel leaves people wondering whether to wait or to chase, and that uncertainty is what produces the phone call the form was meant to avoid. The opening example puts the panel and the next steps side by side on a wide screen and one above the other on a phone.</p>
+    <p class="doc-section-desc">Printed, the panel becomes black text in a black frame, since its reference number is what people print it for, and the buttons are left off the page.</p>
+    <div class="doc-callout doc-callout-info">
+      <div>Never let the browser's back button return someone to a form that would submit again. Reach the confirmation page by a redirect after the submission, so refreshing or going back can't create a second order. A duplicate order is worse for the customer than an error message.</div>
+    </div>
+  </div>
+
+  <div id="cp-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The panel title should be the page's <code>&lt;h1&gt;</code>. It is a new page and the outcome is what it is about, so it is also the first thing a screen reader announces on arrival, which is exactly what someone wants to hear after pressing Submit. The examples here use <code>h3</code> only because they sit inside this documentation page. Arriving by a redirect is a page load, so there is no live region to think about; in a single-page flow, move focus to the title as shown above.</p>
+    <p class="doc-section-desc">The reference should be plain selectable text, never an image or a canvas, so it can be copied, magnified, read aloud and searched for later. A copy button beside it needs a label that names what it copies. The success green carries white text at more than 4.5:1 in every theme, the neutral panel uses the page's own text colors, and in Windows high contrast the panel keeps a border where its fill is removed.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Classes</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;div class="confirm-panel"&gt;
+    &lt;h1 class="confirm-panel-title"&gt;Order placed&lt;/h1&gt;
+    &lt;div class="confirm-panel-body"&gt;
+        Order number
+        &lt;div class="confirm-panel-ref"&gt;&lt;span id="order-ref"&gt;WZ-2026-0054&lt;/span&gt;
+            &lt;button type="button" class="btn-icon btn-sm" data-copy-target="#order-ref"
+                    aria-label="Copy the order number"&gt;…&lt;/button&gt;&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- an end nobody wanted: .confirm-panel-neutral
+     an icon first shows large above the title
+     in a single-page flow: tabindex="-1" on the title, then focus it
+     settings: --confirm-panel-radius --confirm-panel-padding
+               --confirm-panel-success-bg / -text, --confirm-panel-neutral-bg / -text / -border --&gt;
+
+&lt;!-- then, beside or under the panel: what happens next, by when,
+     and how to keep the reference --&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* the panel replaces the form in place, so focus moves to its title
+       and a screen reader reads the outcome first */
+    var form = document.getElementById('doc-cp-form');
+    var done = document.getElementById('doc-cp-done');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      form.classList.add('hidden');
+      done.classList.remove('hidden');
+      document.getElementById('doc-cp-done-title').focus();
+    });
+    document.getElementById('doc-cp-again').addEventListener('click', function () {
+      done.classList.add('hidden');
+      form.classList.remove('hidden');
+      form.querySelector('button').focus();
+    });
+  });
+</script>
+
+<section id="confirmation-panel-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Confirmation Panel classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.confirm-panel</code></td><td>Component</td><td class="desc">The end of a journey: a large panel at the top of the page that follows a submit, saying what happened and giving the reference. Success green by default.</td></tr>
+        <tr><td><code>.confirm-panel-body</code></td><td>Part, inside <code>.confirm-panel</code></td><td class="desc">The line that introduces the reference, such as Order number.</td></tr>
+        <tr><td><code>.confirm-panel-ref</code></td><td>Part, inside <code>.confirm-panel</code></td><td class="desc">The reference itself: large, on one line, plain selectable text, with room for a copy button beside it.</td></tr>
+        <tr><td><code>.confirm-panel-title</code></td><td>Part, inside <code>.confirm-panel</code></td><td class="desc">The outcome in the past tense, usually the page's h1. It scales with the panel's width; give it tabindex=&quot;-1&quot; and focus it when the panel replaces a form in place.</td></tr>
+        <tr><td><code>.confirm-panel-neutral</code></td><td>Modifier, with <code>.confirm-panel</code></td><td class="desc">A confirmation panel for an end nobody wanted (canceled, closed, declined), in the page's own colors with a strong border.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="confirmation-panel-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;confirm-panel&quot;></code>
+          <span class="anatomy-role">The end of a journey: a large panel at the top of the page that follows a submit, saying what happened and giving the reference. Success green by default.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;h3 class=&quot;confirm-panel-title&quot;></code>
+            <span class="anatomy-role">The outcome in the past tense, usually the page's h1. It scales with the panel's width; give it tabindex=&quot;-1&quot; and focus it when the panel replaces a form in place.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;confirm-panel-body&quot;></code>
+            <span class="anatomy-role">The line that introduces the reference, such as Order number.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;div class=&quot;confirm-panel-ref&quot;></code>
+              <span class="anatomy-role">The reference itself: large, on one line, plain selectable text, with room for a copy button beside it.</span>
+            </div>
+            <ul class="anatomy-tree">
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;button class=&quot;btn-icon btn-sm&quot; data-copy-target data-tooltip-title></code>
+                <span class="anatomy-role">Square icon-only button — it needs its own accessible name.</span>
+              </div>
+              <ul class="anatomy-tree">
+              <li>
+                <div class="anatomy-part">
+                  <code>&lt;span class=&quot;icon copy-icon&quot;></code>
+                  <span class="anatomy-role">An icon from webzicon-icons.css; one icon-&lt;name> class beside it picks which.</span>
+                </div>
+              </li>
+              <li>
+                <div class="anatomy-part">
+                  <code>&lt;span class=&quot;icon copy-check&quot;></code>
+                  <span class="anatomy-role">An icon from webzicon-icons.css; one icon-&lt;name> class beside it picks which.</span>
+                </div>
+              </li>
+              </ul>
+            </li>
+            </ul>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/confirmation-panel.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Confirmation%20Panel&amp;body=Page%3A%20Confirmation%20Panel%20(%3Fpage%3Dconfirmation-panel)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fconfirmation-panel.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=callout">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Callout</span>
+      <span class="doc-pager-group">Content</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=icons">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Icons</span>
+      <span class="doc-pager-group">Content</span>
+    </a>
+</nav>
+</div>

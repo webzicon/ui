@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Icon picker, code viewer and prose fixture</title>
+  <link rel="stylesheet" href="../../webzicon-ui.css">
+  <link rel="stylesheet" href="../../webzicon-icons.css">
+  <style>body { margin: 2rem; }</style>
+</head>
+<body>
+  <h1>Icon picker, code viewer and prose fixture</h1>
+
+  <div class="icon-picker" data-icon-picker id="picker" style="width:13rem">
+    <input type="search" class="form-input icon-picker-search" aria-label="Search icons">
+    <div class="icon-picker-grid" role="radiogroup" aria-label="Icon">
+      <label class="icon-picker-option" data-keywords="storage data"><input type="radio" name="ic" value="database" checked><span class="icon icon-database" aria-hidden="true"></span><span class="sr-only">Database</span></label>
+      <label class="icon-picker-option" data-keywords="globe"><input type="radio" name="ic" value="web"><span class="icon icon-web" aria-hidden="true"></span><span class="sr-only">Web</span></label>
+      <label class="icon-picker-option" data-keywords="hosting"><input type="radio" name="ic" value="cloud"><span class="icon icon-cloud" aria-hidden="true"></span><span class="sr-only">Cloud</span></label>
+      <label class="icon-picker-option" data-keywords="docker"><input type="radio" name="ic" value="container"><span class="icon icon-container" aria-hidden="true"></span><span class="sr-only">Container</span></label>
+      <label class="icon-picker-option" data-keywords="hammer"><input type="radio" name="ic" value="build"><span class="icon icon-build" aria-hidden="true"></span><span class="sr-only">Build</span></label>
+      <label class="icon-picker-option" data-keywords="shop"><input type="radio" name="ic" value="cart"><span class="icon icon-cart" aria-hidden="true"></span><span class="sr-only">Cart</span></label>
+      <label class="icon-picker-option" data-keywords="report"><input type="radio" name="ic" value="chart"><span class="icon icon-chart" aria-hidden="true"></span><span class="sr-only">Chart</span></label>
+      <label class="icon-picker-option" data-keywords="speed"><input type="radio" name="ic" value="bolt"><span class="icon icon-bolt" aria-hidden="true"></span><span class="sr-only">Bolt</span></label>
+    </div>
+    <p class="icon-picker-empty" hidden>No icons match.</p>
+  </div>
+
+  <div class="icon-picker" id="rendered"><div class="icon-picker-grid" role="radiogroup" aria-label="Rendered"></div></div>
+
+  <div class="code-block-frame" data-code-block="yaml" data-code-lines data-code-copy data-code-label="ci.yml" id="lines-frame">
+    <pre class="code-block" id="lines"><code>name: build
+on: push
+jobs:
+  test: true</code></pre>
+  </div>
+  <pre class="code-block code-wrap" data-code-block="markdown" data-code-lines id="wrapping"># Title
+A long line of markdown text.</pre>
+
+  <article class="prose" id="prose">
+    <h5 id="h5">Five</h5>
+    <h6 id="h6">Six</h6>
+    <p id="body-p">Body text.</p>
+    <ul><li id="task"><input type="checkbox" aria-label="Done"> Task</li><li id="plain">Plain</li></ul>
+  </article>
+  <article class="prose prose-full prose-sm prose-bordered" id="prose-variants">
+    <table><thead><tr><th>A</th></tr></thead><tbody><tr><td id="cell">1</td></tr></tbody></table>
+  </article>
+
+  <script src="../../webzicon-ui.js"></script>
+</body>
+</html>

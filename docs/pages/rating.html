@@ -1,0 +1,393 @@
+<div class="doc-content" data-slug="rating" data-title="Rating">
+  <h1 class="sr-only" tabindex="-1">Rating — Webzicon UI documentation</h1>
+<section id="rating" class="doc-section">
+  <h2 class="doc-section-title">Rating</h2>
+  <p class="doc-requires"><span class="badge badge-blue">Requires webzicon-ui.js</span><span>Needs <code>webzicon-ui.js</code> for <code>data-rating</code>, <code>data-value</code>.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In the <a href="?page=packages#pkg-forms">Advanced form controls</a> (<code>webzicon-forms</code>) package. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A star rating built on a real radio group. The radios stay in the markup, so keyboard support, screen-reader announcement and form submission all come from the browser, and the control still works with JavaScript switched off; the library only tracks the chosen value and the preview so the stars can fill. Put <code>data-rating</code> on a <code>&lt;fieldset class="rating"&gt;</code> and give each star a <code>.rating-star</code> label wrapping its radio.</p>
+
+  <div id="rating-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use the rating to collect a score on a short scale of stars, such as a product review or a delivery survey, and its read-only variant to display one. When each level needs words rather than stars, plain <a href="?page=checkbox-radio">radios</a> with visible labels say more, or add the words to the stars as shown below.</p>
+    <p class="doc-section-desc">For a continuous value with many steps, a <a href="?page=range">range slider</a> or a <a href="?page=number-input">number input</a> fits better than a row of stars.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="rating-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">Each radio needs a name, visible or screen-reader-only, because "3" on its own tells a screen-reader user nothing. Tab moves into the group, the arrow keys move between the stars, and the fill previews as the pointer or focus travels. Empty stars are drawn at 3:1 against the page, so the unchosen ones still read as part of the control.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: rate the delivery</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <fieldset class="rating" data-rating id="doc-rating-basic" aria-describedby="doc-rating-out">
+            <legend class="form-label">How was your delivery?</legend>
+            <label class="rating-star"><input type="radio" name="doc-rating" value="1"><span class="sr-only">1 star</span></label>
+            <label class="rating-star"><input type="radio" name="doc-rating" value="2"><span class="sr-only">2 stars</span></label>
+            <label class="rating-star"><input type="radio" name="doc-rating" value="3" checked><span class="sr-only">3 stars</span></label>
+            <label class="rating-star"><input type="radio" name="doc-rating" value="4"><span class="sr-only">4 stars</span></label>
+            <label class="rating-star"><input type="radio" name="doc-rating" value="5"><span class="sr-only">5 stars</span></label>
+          </fieldset>
+          <p class="form-help" id="doc-rating-out">You chose 3 of 5.</p>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;fieldset class="rating" data-rating id="doc-rating-basic" aria-describedby="doc-rating-out"&gt;
+  &lt;legend class="form-label"&gt;How was your delivery?&lt;/legend&gt;
+  &lt;label class="rating-star"&gt;&lt;input type="radio" name="doc-rating" value="1"&gt;&lt;span class="sr-only"&gt;1 star&lt;/span&gt;&lt;/label&gt;
+  &lt;label class="rating-star"&gt;&lt;input type="radio" name="doc-rating" value="2"&gt;&lt;span class="sr-only"&gt;2 stars&lt;/span&gt;&lt;/label&gt;
+  &lt;label class="rating-star"&gt;&lt;input type="radio" name="doc-rating" value="3" checked&gt;&lt;span class="sr-only"&gt;3 stars&lt;/span&gt;&lt;/label&gt;
+  &lt;label class="rating-star"&gt;&lt;input type="radio" name="doc-rating" value="4"&gt;&lt;span class="sr-only"&gt;4 stars&lt;/span&gt;&lt;/label&gt;
+  &lt;label class="rating-star"&gt;&lt;input type="radio" name="doc-rating" value="5"&gt;&lt;span class="sr-only"&gt;5 stars&lt;/span&gt;&lt;/label&gt;
+&lt;/fieldset&gt;
+&lt;p class="form-help" id="doc-rating-out"&gt;You chose 3 of 5.&lt;/p&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+var out = document.getElementById('doc-rating-out');
+var root = document.getElementById('doc-rating-basic');
+if (out &amp;&amp; root) {
+  root.addEventListener('webzicon:rating-change', function (e) {
+    out.textContent = e.detail.value ? 'You chose ' + e.detail.value + ' of 5.' : 'No rating chosen.';
+  });
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="rating-words" class="doc-subsection">
+      <h2 class="doc-subsection-title">Words, and taking it back</h2>
+      <p class="doc-section-desc"><code>data-rating-labels</code> gives each star a word. The word for the star being previewed or chosen shows beside the stars, and each star's name ends with its word, so a screen reader hears "4 stars, Very good". A radio group cannot normally be emptied once something is chosen, so add <code>data-rating-clearable</code> to let a second click on the chosen star, or <kbd>Delete</kbd> or <kbd>Backspace</kbd> on a star, take the rating back.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: choose, then click the same star again</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <fieldset class="rating" data-rating data-rating-clearable data-rating-labels="Poor,Fair,Good,Very good,Excellent">
+            <legend class="form-label">How well was it packed?</legend>
+            <label class="rating-star"><input type="radio" name="doc-rating-words" value="1"><span class="sr-only">1 star</span></label>
+            <label class="rating-star"><input type="radio" name="doc-rating-words" value="2"><span class="sr-only">2 stars</span></label>
+            <label class="rating-star"><input type="radio" name="doc-rating-words" value="3"><span class="sr-only">3 stars</span></label>
+            <label class="rating-star"><input type="radio" name="doc-rating-words" value="4"><span class="sr-only">4 stars</span></label>
+            <label class="rating-star"><input type="radio" name="doc-rating-words" value="5"><span class="sr-only">5 stars</span></label>
+          </fieldset>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;fieldset class="rating" data-rating data-rating-clearable data-rating-labels="Poor,Fair,Good,Very good,Excellent"&gt;
+  &lt;legend class="form-label"&gt;How well was it packed?&lt;/legend&gt;
+  &lt;label class="rating-star"&gt;&lt;input type="radio" name="doc-rating-words" value="1"&gt;&lt;span class="sr-only"&gt;1 star&lt;/span&gt;&lt;/label&gt;
+  &lt;label class="rating-star"&gt;&lt;input type="radio" name="doc-rating-words" value="2"&gt;&lt;span class="sr-only"&gt;2 stars&lt;/span&gt;&lt;/label&gt;
+  &lt;label class="rating-star"&gt;&lt;input type="radio" name="doc-rating-words" value="3"&gt;&lt;span class="sr-only"&gt;3 stars&lt;/span&gt;&lt;/label&gt;
+  &lt;label class="rating-star"&gt;&lt;input type="radio" name="doc-rating-words" value="4"&gt;&lt;span class="sr-only"&gt;4 stars&lt;/span&gt;&lt;/label&gt;
+  &lt;label class="rating-star"&gt;&lt;input type="radio" name="doc-rating-words" value="5"&gt;&lt;span class="sr-only"&gt;5 stars&lt;/span&gt;&lt;/label&gt;
+&lt;/fieldset&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-rating]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.rating.init(el);
+
+el.addEventListener('webzicon:rating-change', (event) =&gt; {
+    event.detail.value;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="rating-readonly" class="doc-subsection">
+      <h2 class="doc-subsection-title">Read-only display</h2>
+      <p class="doc-section-desc">To show a score rather than collect one, drop the radios. Use <code>.rating.rating-readonly</code> with <code>data-value</code>, plain <code>.rating-item</code> spans, and <code>role="img"</code> with a label that states the score in words: the stars are decoration and the label is what gets read out. Halves draw, so <code>data-value="4.5"</code> shows four and a half stars, and the script rounds any other decimal to the nearest half.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Preview: product scores</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="stack">
+            <div class="cluster" style="align-items:center;">
+              <div class="rating rating-readonly" data-value="4.5" role="img" aria-label="Rated 4.5 out of 5">
+                <span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span>
+              </div>
+              <span class="form-help">Walnut desk organizer, 4.5 from 128 reviews</span>
+            </div>
+            <div class="cluster" style="align-items:center;">
+              <div class="rating rating-readonly" data-value="3.7" role="img" aria-label="Rated 3.7 out of 5">
+                <span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span>
+              </div>
+              <span class="form-help">Brass desk lamp, 3.7 from 41 reviews</span>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack"&gt;
+  &lt;div class="cluster" style="align-items:center;"&gt;
+    &lt;div class="rating rating-readonly" data-value="4.5" role="img" aria-label="Rated 4.5 out of 5"&gt;
+      &lt;span class="rating-item"&gt;&lt;/span&gt;&lt;span class="rating-item"&gt;&lt;/span&gt;&lt;span class="rating-item"&gt;&lt;/span&gt;&lt;span class="rating-item"&gt;&lt;/span&gt;&lt;span class="rating-item"&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;span class="form-help"&gt;Walnut desk organizer, 4.5 from 128 reviews&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="cluster" style="align-items:center;"&gt;
+    &lt;div class="rating rating-readonly" data-value="3.7" role="img" aria-label="Rated 3.7 out of 5"&gt;
+      &lt;span class="rating-item"&gt;&lt;/span&gt;&lt;span class="rating-item"&gt;&lt;/span&gt;&lt;span class="rating-item"&gt;&lt;/span&gt;&lt;span class="rating-item"&gt;&lt;/span&gt;&lt;span class="rating-item"&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;span class="form-help"&gt;Brass desk lamp, 3.7 from 41 reviews&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('.rating-readonly[data-value]');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="rating-size" class="doc-subsection">
+      <h2 class="doc-subsection-title">Sizes, color and disabled</h2>
+      <p class="doc-section-desc"><code>.rating-sm</code> and <code>.rating-lg</code> step the stars down or up; the read-only variant is already small, so it sits inline with body text. <code>--rating-color</code> sets the fill and <code>--rating-empty</code> the empty stars. A disabled fieldset dims its stars, drops the pointer and stops the preview.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: each size, and a disabled one</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="stack">
+            <span class="doc-size doc-size-block"><span class="rating rating-readonly rating-sm" data-value="4" role="img" aria-label="Rated 4 out of 5, small"><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span></span><span class="doc-size-tag">rating-sm</span></span>
+            <span class="doc-size doc-size-block"><span class="rating rating-readonly" data-value="4" role="img" aria-label="Rated 4 out of 5"><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span></span><span class="doc-size-tag doc-size-default">default</span></span>
+            <span class="doc-size doc-size-block"><span class="rating rating-readonly rating-lg" data-value="4" role="img" aria-label="Rated 4 out of 5, large"><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span></span><span class="doc-size-tag">rating-lg</span></span>
+            <fieldset class="rating" data-rating disabled aria-describedby="doc-rating-dis-help">
+              <legend class="form-label">Your review of WZ-2026-0051</legend>
+              <label class="rating-star"><input type="radio" name="doc-rating-dis" value="1"><span class="sr-only">1 star</span></label>
+              <label class="rating-star"><input type="radio" name="doc-rating-dis" value="2"><span class="sr-only">2 stars</span></label>
+              <label class="rating-star"><input type="radio" name="doc-rating-dis" value="3"><span class="sr-only">3 stars</span></label>
+              <label class="rating-star"><input type="radio" name="doc-rating-dis" value="4" checked><span class="sr-only">4 stars</span></label>
+              <label class="rating-star"><input type="radio" name="doc-rating-dis" value="5"><span class="sr-only">5 stars</span></label>
+            </fieldset>
+            <p class="form-help" id="doc-rating-dis-help">Reviews close 30 days after delivery.</p>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack"&gt;
+  &lt;span class="rating rating-readonly rating-sm" data-value="4" role="img" aria-label="Rated 4 out of 5, small"&gt;&lt;span class="rating-item"&gt;&lt;/span&gt;&lt;span class="rating-item"&gt;&lt;/span&gt;&lt;span class="rating-item"&gt;&lt;/span&gt;&lt;span class="rating-item"&gt;&lt;/span&gt;&lt;span class="rating-item"&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="rating rating-readonly" data-value="4" role="img" aria-label="Rated 4 out of 5"&gt;&lt;span class="rating-item"&gt;&lt;/span&gt;&lt;span class="rating-item"&gt;&lt;/span&gt;&lt;span class="rating-item"&gt;&lt;/span&gt;&lt;span class="rating-item"&gt;&lt;/span&gt;&lt;span class="rating-item"&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="rating rating-readonly rating-lg" data-value="4" role="img" aria-label="Rated 4 out of 5, large"&gt;&lt;span class="rating-item"&gt;&lt;/span&gt;&lt;span class="rating-item"&gt;&lt;/span&gt;&lt;span class="rating-item"&gt;&lt;/span&gt;&lt;span class="rating-item"&gt;&lt;/span&gt;&lt;span class="rating-item"&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;fieldset class="rating" data-rating disabled aria-describedby="doc-rating-dis-help"&gt;
+    &lt;legend class="form-label"&gt;Your review of WZ-2026-0051&lt;/legend&gt;
+    &lt;label class="rating-star"&gt;&lt;input type="radio" name="doc-rating-dis" value="1"&gt;&lt;span class="sr-only"&gt;1 star&lt;/span&gt;&lt;/label&gt;
+    &lt;label class="rating-star"&gt;&lt;input type="radio" name="doc-rating-dis" value="2"&gt;&lt;span class="sr-only"&gt;2 stars&lt;/span&gt;&lt;/label&gt;
+    &lt;label class="rating-star"&gt;&lt;input type="radio" name="doc-rating-dis" value="3"&gt;&lt;span class="sr-only"&gt;3 stars&lt;/span&gt;&lt;/label&gt;
+    &lt;label class="rating-star"&gt;&lt;input type="radio" name="doc-rating-dis" value="4" checked&gt;&lt;span class="sr-only"&gt;4 stars&lt;/span&gt;&lt;/label&gt;
+    &lt;label class="rating-star"&gt;&lt;input type="radio" name="doc-rating-dis" value="5"&gt;&lt;span class="sr-only"&gt;5 stars&lt;/span&gt;&lt;/label&gt;
+  &lt;/fieldset&gt;
+  &lt;p class="form-help" id="doc-rating-dis-help"&gt;Reviews close 30 days after delivery.&lt;/p&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('.rating-readonly[data-value]');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);
+
+const el = document.querySelector('[data-rating]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.rating.init(el);
+
+el.addEventListener('webzicon:rating-change', (event) =&gt; {
+    event.detail.value;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="rating-api" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility &amp; API</h2>
+    <p class="doc-section-desc">Because the group is a fieldset of radios, a screen reader announces the legend, the position in the group and the name of each star without any ARIA of our own. Do not rely on the fill color alone to convey the score: pair it with the number in text, as the examples do. The stars are drawn with a mask over a background color, so they follow forced-colors mode rather than disappearing, and clearing a rating is announced.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Attributes &amp; API</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;fieldset class="rating" data-rating data-rating-clearable
+          data-rating-labels="Poor,Fair,Good,Very good,Excellent"&gt;
+    &lt;legend class="form-label"&gt;How was your delivery?&lt;/legend&gt;
+    &lt;label class="rating-star"&gt;
+        &lt;input type="radio" name="score" value="1"&gt;
+        &lt;span class="sr-only"&gt;1 star&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;!-- four more --&gt;
+&lt;/fieldset&gt;
+
+&lt;!-- read-only, with halves --&gt;
+&lt;div class="rating rating-readonly" data-value="4.5" role="img"
+     aria-label="Rated 4.5 out of 5"&gt;…five .rating-item spans…&lt;/div&gt;
+
+el.addEventListener('webzicon:rating-change', e =&gt; {
+    e.detail.value;   // 4, or 0 once cleared
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var out = document.getElementById('doc-rating-out');
+    var root = document.getElementById('doc-rating-basic');
+    if (out && root) {
+      root.addEventListener('webzicon:rating-change', function (e) {
+        out.textContent = e.detail.value ? 'You chose ' + e.detail.value + ' of 5.' : 'No rating chosen.';
+      });
+    }
+  });
+</script>
+
+<section id="rating-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">The stars are a native radio group, so moving between them comes from the browser. A row marked Browser comes from the native element itself. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Rating keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Tab</kbd></th><td class="desc">Moves into the group on the chosen star, or on the first star when none is chosen. The whole group is one tab stop. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></th><td class="desc">Chooses the next star and fills the stars up to it. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></th><td class="desc">Chooses the previous star. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Delete</kbd> <span class="doc-kb-or">or</span> <kbd>Backspace</kbd></th><td class="desc">Clears the rating and announces it, when the rating carries <code>data-rating-clearable</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="rating-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Rating classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.rating</code></td><td>Component</td><td class="desc">The fieldset holding the radios.</td></tr>
+        <tr><td><code>.rating-item</code></td><td>Part, inside <code>.rating</code></td><td class="desc"></td></tr>
+        <tr><td><code>.rating-star</code></td><td>Part, inside <code>.rating</code></td><td class="desc">One star — a label wrapping its radio.</td></tr>
+        <tr><td><code>.rating-lg</code></td><td>Modifier, with <code>.rating</code></td><td class="desc"></td></tr>
+        <tr><td><code>.rating-readonly</code></td><td>Modifier, with <code>.rating</code></td><td class="desc"></td></tr>
+        <tr><td><code>.rating-sm</code></td><td>Modifier, with <code>.rating</code></td><td class="desc"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="rating-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;fieldset class=&quot;rating&quot; data-rating></code>
+          <span class="anatomy-role">The fieldset holding the radios.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;legend class=&quot;form-label&quot;></code>
+            <span class="anatomy-role">The label; connect it to its control with <code>for</code>.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;label class=&quot;rating-star&quot;></code>
+            <span class="anatomy-count">×5</span>
+            <span class="anatomy-role">One star — a label wrapping its radio.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;input type=&quot;radio&quot;></code>
+              <span class="anatomy-role">A native input — the library styles it rather than replacing it.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;sr-only&quot;></code>
+              <span class="anatomy-role">Text for screen readers only — it carries the name the visual design leaves implicit.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="rating-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="rating-js-data-value" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>data-value</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('.rating-readonly[data-value]');</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-value</code></td><td>Option</td><td class="desc">The value an item stands for when it differs from its text: a menu item's choice (such as a text size), a tree item, a filter chip, or a rating's current score.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div id="rating-js-rating" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.rating</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-rating]');
+
+// call it yourself — after adding markup, or to drive it
+WebziconUI.rating.init(el);
+
+el.addEventListener('webzicon:rating-change', (event) => {
+    event.detail.value;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-hover</code></td><td>Option</td><td class="desc">The value being previewed while a star is hovered or focused, before it is chosen.</td></tr>
+        <tr><td><code>data-rating</code></td><td>Option</td><td class="desc">Turns the fieldset of radios into a star rating.</td></tr>
+        <tr><td><code>data-rating-clearable</code></td><td>Option</td><td class="desc">Lets a second click on the chosen star, or Delete or Backspace, take the rating back.</td></tr>
+        <tr><td><code>data-rating-labels</code></td><td>Option</td><td class="desc">A word per star, comma separated; the word for the previewed or chosen star shows beside the stars and ends each star's name.</td></tr>
+        <tr><td><code>data-value</code></td><td>Option</td><td class="desc">The value an item stands for when it differs from its text: a menu item's choice (such as a text size), a tree item, a filter chip, or a rating's current score.</td></tr>
+      </tbody>
+    </table>
+    <table class="doc-prop-table">
+      <thead><tr><th>Event</th><th>event.detail</th><th class="desc">When it fires</th></tr></thead>
+      <tbody>
+        <tr><td><code>webzicon:rating-change</code></td><td><code>value</code></td><td class="desc">A star was chosen. Previewing on hover or focus does not fire it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/rating.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Rating&amp;body=Page%3A%20Rating%20(%3Fpage%3Drating)%0ASource%3A%20docs%2Fsrc%2Fpages%2Frating.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=range">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Range Slider</span>
+      <span class="doc-pager-group">Pickers &amp; Rich Inputs</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=tag-input">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Tag Input</span>
+      <span class="doc-pager-group">Pickers &amp; Rich Inputs</span>
+    </a>
+</nav>
+</div>

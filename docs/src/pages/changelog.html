@@ -1,0 +1,14 @@
+<section id="changelog" class="doc-section">
+  <h2 class="doc-section-title">Changelog</h2>
+  <p class="doc-section-desc">What changed, in what release, and what comes next. The page starts with the latest release, then what has changed since it, then the work planned and the requests people have made, and ends with the earlier releases. It is generated from <code>changelog.md</code> and <code>roadmap.md</code> in the repository on every build, so it is the same history and the same plans the source keeps rather than a second copy that drifts away from them. Read it before upgrading: the entries say what changed in how things look or work, not only what was added.</p>
+
+{{CHANGELOG}}
+
+  <div id="cl-versions" class="doc-subsection">
+    <h2 class="doc-subsection-title">How versions work</h2>
+    <p class="doc-section-desc">The library follows semantic versioning. A patch release, such as 1.0.1, only fixes things. A minor release, such as 1.1.0, adds things without breaking what you have. A major release, such as 2.0.0, is the only kind that may remove or change something you rely on, and its entry here says what to change and how.</p>
+    <p class="doc-section-desc">What counts as something you rely on is written down. The class names, <code>data-</code> attributes, events and <code>WebziconUI</code> calls in these docs are the public surface, and so are the semantic tokens and component knobs the <a href="design-tokens.html#token-stability">design tokens</a> page lists. A component's internal custom properties and its markup beyond what its page documents carry no promise.</p>
+    <p class="doc-section-desc">When a name has to change, the new name ships first and the old one keeps working as a deprecated alias until the next major release, so an upgrade within a major version never breaks a page. The release that adds the new name says so here, and the next major release removes the old one.</p>
+    <p class="doc-section-desc">Upgrading is a matter of replacing the files you copied into your application and committing them. Because the files live in your repository, the upgrade arrives as a diff you can review, and undoing it is one revert. The <a href="install.html#install-cache">Installation</a> page explains how to make browsers fetch the new files.</p>
+  </div>
+</section>

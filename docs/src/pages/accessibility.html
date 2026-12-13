@@ -1,0 +1,278 @@
+<!-- ============================================================ -->
+<!--  ACCESSIBILITY                                               -->
+<!-- ============================================================ -->
+<section id="accessibility" class="doc-section">
+  <h2 class="doc-section-title">Accessibility</h2>
+  <p class="doc-section-desc">The library targets WCAG 2.1 AA, and its targets meet the WCAG 2.2 minimum size. The stylesheet handles contrast, focus, motion and high contrast, and <code>webzicon-ui.js</code> gives the interactive components the keyboard and screen reader behavior of the ARIA Authoring Practices Guide (APG). That still leaves part of the work to your application: the words, the labels, the page structure and the order things come in. This page says which part is which, lists every component's keys, and shows how to test your own pages.</p>
+
+  <div id="a11y-split" class="doc-subsection">
+    <h2 class="doc-subsection-title">What the library does, and what you do</h2>
+    <p class="doc-section-desc">Each row is one area of WCAG. The middle column is done for you once you link the files. The last column is what only your application can do, because it depends on your content.</p>
+    <div class="doc-table-scroll" tabindex="0" role="region" aria-label="What the library does and what you do">
+      <table class="doc-prop-table doc-a11y-split">
+        <thead><tr><th scope="col">Area</th><th scope="col">The library</th><th scope="col">Your application</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Contrast</th><td>Every text and surface pair in the light, dark and high contrast themes passes AA. The tests run axe on every documentation page in light and dark, and on the templates in high contrast too.</td><td>Check colors you add. The <a href="theme-generator.html">Theme Generator</a> checks an accent of your own.</td></tr>
+          <tr><th scope="row">Focus</th><td>A ring on every focusable element, the same distance from each control, inside menus and lists as well.</td><td>Never remove it with <code>outline: none</code>. Give a control of your own the same ring.</td></tr>
+          <tr><th scope="row">Keyboard</th><td>Menus, tabs, listboxes, grids, trees and dialogs follow the APG keyboard patterns, listed under <a href="#a11y-keyboard">Keyboard</a> below.</td><td>Use real <code>&lt;button&gt;</code> and <code>&lt;a&gt;</code> elements, and keep the source order the reading order.</td></tr>
+          <tr><th scope="row">Screen readers</th><td>Roles, states and names on the parts the script drives, and polite announcements for toasts, counts and loading.</td><td>Label every field and icon-only button, write alt text, and announce updates the library does not know about.</td></tr>
+          <tr><th scope="row">Motion</th><td>Honors <code>prefers-reduced-motion</code>, and offers an in-app Reduced setting.</td><td>Time your own animation with the duration tokens, so it stops too.</td></tr>
+          <tr><th scope="row">High contrast</th><td>Draws real borders and system colors in Windows high contrast (<code>forced-colors</code>), and ships a high contrast theme.</td><td>Never carry meaning in a background color alone in your own CSS.</td></tr>
+          <tr><th scope="row">Text size and zoom</th><td>Sizes in rem, fluid layouts that reflow on narrow screens, a remembered text size, and field text of at least 16 px on touch screens.</td><td>Avoid fixed heights on anything holding text, and test at 200% and 400%.</td></tr>
+          <tr><th scope="row">Forms</th><td>Error, help and required styles, and the <a href="validation.html">validation</a> and error summary patterns.</td><td>Write each error so it says how to fix the field, and link it with <code>aria-describedby</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="a11y-app" class="doc-subsection">
+    <h2 class="doc-subsection-title">What your application must do</h2>
+    <p class="doc-section-desc">These are the checks I run on every page I build with the library. None of them can be done by a stylesheet or a script, and together they catch most of what an audit finds.</p>
+    <ul class="doc-a11y-checks">
+      <li><strong>The page names itself.</strong> Set <code>&lt;html lang="en"&gt;</code> (or your language) and a <code>&lt;title&gt;</code> that changes with each view, such as "Order WZ-2026-0041, Order Desk".</li>
+      <li><strong>Headings and landmarks outline the page.</strong> One <code>&lt;h1&gt;</code>, headings that never skip a level, and <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code> and <code>&lt;footer&gt;</code> around the parts they name. A skip link comes first (see below).</li>
+      <li><strong>Every control has a name.</strong> A <code>&lt;label&gt;</code> for each field, and <code>.sr-only</code> text or <code>aria-label</code> for each icon-only button. A placeholder is not a label.</li>
+      <li><strong>Images say what they show.</strong> Alt text for an image that carries meaning, and <code>alt=""</code> for one that only decorates. An icon beside a word gets <code>aria-hidden="true"</code>.</li>
+      <li><strong>Color is never the only signal.</strong> A status badge has a word, a status dot has a label, and an error has text as well as a red border.</li>
+      <li><strong>Errors say how to fix them.</strong> "Enter a ZIP code with 5 digits", not "Invalid". On submit, focus the error summary and link each error to its field.</li>
+      <li><strong>Links and buttons say where they go.</strong> "View order WZ-2026-0041", not "Click here". A link that opens a new tab says so.</li>
+      <li><strong>Changes are announced.</strong> When something changes away from focus, such as a save that finished or a filter that left 12 orders, say so with a <a href="toasts.html">toast</a> or a <code>role="status"</code> region.</li>
+      <li><strong>Time limits can be extended.</strong> Use the <a href="session-timeout.html">session timeout</a> warning rather than signing people out without notice.</li>
+    </ul>
+  </div>
+
+  <div id="a11y-skip" class="doc-subsection">
+    <h2 class="doc-subsection-title">Skip link</h2>
+    <p class="doc-section-desc">A skip link lets a keyboard user jump past the header and navigation straight to the content. Make it the first element inside <code>&lt;body&gt;</code> and point it at your main landmark. It stays out of sight until it takes focus. Inside an <a href="app-shell.html">app shell</a> the main landmark is <code>.shell-workspace</code>, and <code>tabindex="-1"</code> on it lets the link move focus there.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: press Start, then Tab, then Enter</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-skip-demo">
+          <button type="button" class="btn btn-secondary btn-sm doc-skip-start">Start</button>
+          <div class="doc-skip-page">
+            <a class="skip-link" href="#doc-skip-main">Skip to main content</a>
+            <nav class="doc-skip-nav" aria-label="Order Desk">
+              <strong>Order Desk</strong>
+              <a href="#doc-skip-main">Dashboard</a>
+              <a href="#doc-skip-main">Orders</a>
+              <a href="#doc-skip-main">Customers</a>
+              <a href="#doc-skip-main">Products</a>
+              <a href="#doc-skip-main">Reports</a>
+            </nav>
+            <div id="doc-skip-main" class="doc-skip-main">
+              <p>Orders needing attention: 3. Focus lands here, and the next Tab goes to <a href="#doc-skip-main">the first order</a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-sample="keep">&lt;a class="skip-link" href="#main"&gt;Skip to main content&lt;/a&gt;
+&lt;header&gt;…&lt;/header&gt;
+&lt;nav aria-label="Main"&gt;…&lt;/nav&gt;
+&lt;main id="main" tabindex="-1"&gt;…&lt;/main&gt;</pre></div>
+    </div>
+    <p class="doc-section-desc">Safari leaves links out of the Tab order unless "Press Tab to highlight each item" is on in its settings, so there press Option+Tab to reach the skip link. Without the skip link, the same keyboard user presses Tab six times in this small example to reach the content, and on every page of a real application.</p>
+  </div>
+
+  <div id="a11y-focus" class="doc-subsection">
+    <h2 class="doc-subsection-title">Focus ring</h2>
+    <p class="doc-section-desc">Every focusable element shows a 2px ring in <code>--color-primary-ring</code> when it takes keyboard focus: buttons, fields, plain links in your own content, native checkboxes, and anything you give a <code>tabindex</code>. The rule has no specificity, so each component keeps its own focus style and you can drop any global focus rule of your own. A target with <code>tabindex="-1"</code>, such as the main landmark a skip link moves to, gets no ring, because script put focus there and a ring around a whole region only gets in the way.</p>
+    <p class="doc-section-desc">The ring sits the same distance from every standalone control, so a search field, a select and a button in one row all show the same gap. That gap is <code>--focus-ring-offset</code>, 1px by default. Rings drawn inside an item, such as a menu item, a tree row or a segmented option, keep their own inset, because a ring outside them would run into the item next to them.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: pick a gap, then Tab through the row</span></div>
+      <div class="doc-example-preview">
+        <div class="stack">
+          <div class="stack-xs">
+            <span class="form-label" id="doc-ring-label">Ring gap (<code>--focus-ring-offset</code>)</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="doc-ring-label" data-ring-offset>
+              <label class="segmented-option"><input type="radio" name="doc-ring" value="0px"><span class="segmented-label">0px</span></label>
+              <label class="segmented-option"><input type="radio" name="doc-ring" value="1px" checked><span class="segmented-label">1px</span></label>
+              <label class="segmented-option"><input type="radio" name="doc-ring" value="2px"><span class="segmented-label">2px</span></label>
+              <label class="segmented-option"><input type="radio" name="doc-ring" value="4px"><span class="segmented-label">4px</span></label>
+            </div>
+          </div>
+          <div class="cluster doc-ring-row" data-ring-row>
+            <label class="sr-only" for="doc-ring-search">Search orders</label>
+            <input id="doc-ring-search" class="form-input" type="search" placeholder="Search orders">
+            <label class="sr-only" for="doc-ring-status">Status</label>
+            <select id="doc-ring-status" class="form-select"><option>All statuses</option><option>Invoiced</option><option>Shipped</option></select>
+            <button type="button" class="btn btn-primary">New order</button>
+            <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox"> Only mine</label>
+            <a href="#a11y-focus">Order WZ-2026-0041</a>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-sample="keep" data-code-language="css">:root { --focus-ring-offset: 2px; } /* every standalone ring moves out */</pre></div>
+    </div>
+    <p class="doc-section-desc">The library does not reset the browser's paragraph, heading and list spacing in your own content, so your prose keeps its ordinary rhythm. Its components do not depend on a reset either: a part written as a <code>&lt;p&gt;</code>, a heading, a <code>&lt;dt&gt;</code> or a <code>&lt;dd&gt;</code> starts with no browser margin, a list the library styles has no bullets or indent, and a sidebar link written as a <code>&lt;button&gt;</code> has none of the browser's button styling.</p>
+  </div>
+
+  <div id="a11y-keyboard" class="doc-subsection">
+    <h2 class="doc-subsection-title">Keyboard</h2>
+    <p class="doc-section-desc">Every key the components respond to, {{KEYBOARD_COUNT}} components in all, grouped as the sidebar groups them. The same rows appear in a Keyboard section on each component's page. A row marked Browser comes from the native element the component is built on, and the rest need <code>webzicon-ui.js</code>. Type a component or a key, such as Escape, to narrow the list.</p>
+    <div class="doc-kb-filter">
+      <label class="form-label" for="doc-kb-search">Filter keys</label>
+      <input id="doc-kb-search" class="form-input form-search" type="search" placeholder="Component or key" data-kb-filter aria-describedby="doc-kb-count">
+      <p id="doc-kb-count" class="form-help" aria-live="polite" data-kb-count></p>
+    </div>
+    <div class="doc-kb-groups">
+{{KEYBOARD_REFERENCE}}
+    </div>
+    <p class="doc-section-desc" data-kb-empty hidden>No component uses that key or name. Try a key name such as Enter, Space or Home.</p>
+  </div>
+
+  <div id="a11y-prefs" class="doc-subsection">
+    <h2 class="doc-subsection-title">Reader preferences</h2>
+    <p class="doc-section-desc">Some needs differ from reader to reader, so the library lets each person set them and remembers the choice on their device. The settings below change this whole site, the way they would change your application. Each control is plain markup with a <code>data-*-control</code> or <code>data-*-switch</code> attribute, and <code>theme.js</code> applies the choice before the first paint, so nobody sees a flash of the wrong theme or size.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: this changes the whole site</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-a11y-prefs">
+          <div class="stack-xs">
+            <span class="form-label" id="doc-pref-theme">Theme</span>
+            <div class="theme-switch" role="radiogroup" aria-labelledby="doc-pref-theme" data-theme-switch>
+              <label class="theme-switch-option"><input type="radio" value="system"><span class="theme-switch-label">System</span></label>
+              <label class="theme-switch-option"><input type="radio" value="light"><span class="theme-switch-label">Light</span></label>
+              <label class="theme-switch-option"><input type="radio" value="dark"><span class="theme-switch-label">Dark</span></label>
+              <label class="theme-switch-option"><input type="radio" value="high-contrast"><span class="theme-switch-label">High contrast</span></label>
+            </div>
+          </div>
+          <div class="stack-xs">
+            <span class="form-label" id="doc-pref-motion">Motion</span>
+            <div class="theme-switch" role="radiogroup" aria-labelledby="doc-pref-motion" data-motion-switch>
+              <label class="theme-switch-option"><input type="radio" value="system"><span class="theme-switch-label">System</span></label>
+              <label class="theme-switch-option"><input type="radio" value="full"><span class="theme-switch-label">Full</span></label>
+              <label class="theme-switch-option"><input type="radio" value="reduced"><span class="theme-switch-label">Reduced</span></label>
+            </div>
+          </div>
+          <div class="stack-xs">
+            <span class="form-label" id="doc-pref-size">Text size</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="doc-pref-size" data-font-size-control>
+              <label class="segmented-option"><input type="radio" name="doc-pref-size" value="normal"><span class="segmented-label">Normal</span></label>
+              <label class="segmented-option"><input type="radio" name="doc-pref-size" value="large"><span class="segmented-label">Large</span></label>
+              <label class="segmented-option"><input type="radio" name="doc-pref-size" value="xl"><span class="segmented-label">Extra large</span></label>
+            </div>
+          </div>
+          <div class="stack-xs">
+            <span class="form-label" id="doc-pref-font">Reading font</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="doc-pref-font" data-font-control>
+              <label class="segmented-option"><input type="radio" name="doc-pref-font" value="system"><span class="segmented-label">System</span></label>
+              <label class="segmented-option"><input type="radio" name="doc-pref-font" value="serif"><span class="segmented-label">Serif</span></label>
+              <label class="segmented-option"><input type="radio" name="doc-pref-font" value="hyperlegible"><span class="segmented-label">Hyperlegible</span></label>
+            </div>
+          </div>
+          <div class="stack-xs">
+            <span class="form-label" id="doc-pref-density">Density</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="doc-pref-density" data-density-control>
+              <label class="segmented-option"><input type="radio" name="doc-pref-density" value="comfortable"><span class="segmented-label">Comfortable</span></label>
+              <label class="segmented-option"><input type="radio" name="doc-pref-density" value="compact"><span class="segmented-label">Compact</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <p class="doc-section-desc">System follows the operating system's own settings: <code>prefers-color-scheme</code> for the theme and <code>prefers-reduced-motion</code> for motion, live, so the page changes the moment those change. Windows high contrast (<code>forced-colors</code>) always wins over the theme, because the reader chose it for the whole computer. Each choice has its own page: <a href="themes.html">Themes</a>, <a href="themes.html#th-motion">motion</a>, <a href="font-size.html">Font-Size Control</a>, <a href="typography.html">Typography</a> (with a WCAG text spacing test) and <a href="density.html">Density</a>. The privacy table on the <a href="install.html#install-privacy">Installation</a> page lists the key each one is stored under.</p>
+  </div>
+
+  <div id="a11y-sr" class="doc-subsection">
+    <h2 class="doc-subsection-title">Screen reader text and announcements</h2>
+    <p class="doc-section-desc">Use <code>.sr-only</code> for words a screen reader needs and the screen does not, such as the name of an icon-only button or the state behind a status dot.</p>
+    <p class="doc-section-desc">For a message about something that just happened, use a <a href="toasts.html">toast</a>: its live region is set up for you and announces politely, after whatever the reader is saying now. For an error the person must deal with before going on, put the message in the page with <code>role="alert"</code>, which interrupts. Keep a live region in the page from the start and change its text, because a region added together with its text is often not announced at all.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">HTML</span></div>
+      <pre>&lt;button class="btn btn-icon" type="button"&gt;
+  &lt;span class="icon icon-trash" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="sr-only"&gt;Delete order WZ-2026-0041&lt;/span&gt;
+&lt;/button&gt;
+
+&lt;p class="sr-only" role="status" id="order-count"&gt;&lt;/p&gt;  &lt;!-- in the page from the start --&gt;</pre>
+    </div>
+  </div>
+
+  <div id="a11y-testing" class="doc-subsection">
+    <h2 class="doc-subsection-title">Testing your own pages</h2>
+    <p class="doc-section-desc">Automated checks find about a third of the problems an audit finds, so I pair them with three short manual passes. Run all four on each new screen, in both the light and the dark theme.</p>
+    <h3 class="doc-a11y-step">1. Run axe in your tests</h3>
+    <p class="doc-section-desc">axe-core finds missing labels, low contrast, broken ARIA and duplicate ids. With Playwright, install the checker once as a development dependency:</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">PowerShell</span></div>
+      <pre>npm install --save-dev @axe-core/playwright</pre>
+    </div>
+    <p class="doc-section-desc">Then add a test per screen. This one opens the orders page, runs every WCAG A and AA rule, and fails with the list of problems if there are any. The library's own tests do the same for every documentation page, in each theme and in Chromium, Firefox and WebKit.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">JavaScript</span></div>
+      <pre>import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+test('orders page has no WCAG A or AA problems', async ({ page }) =&gt; {
+  await page.goto('/orders');
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(results.violations).toEqual([]);
+});</pre>
+    </div>
+    <h3 class="doc-a11y-step">2. Put the mouse away</h3>
+    <p class="doc-section-desc">Press Tab through the whole screen. Every control should be reachable, in the order you read it, with the ring always visible. Open each menu, dialog and picker from the keyboard, check its keys against the <a href="#a11y-keyboard">table above</a>, and make sure Escape brings focus back where it started.</p>
+    <h3 class="doc-a11y-step">3. Zoom to 200% and 400%</h3>
+    <p class="doc-section-desc">Press Ctrl and + until the browser shows 200%, then 400%. At 400% a 1280 px window is 320 px wide, the width WCAG reflow asks for. Nothing should overlap or be cut off, and nothing but a wide table should need a sideways scroll.</p>
+    <h3 class="doc-a11y-step">4. Try high contrast and a screen reader</h3>
+    <p class="doc-section-desc">In Chrome or Edge, open DevTools, press Ctrl+Shift+P, run "Show Rendering", and set "Emulate CSS media feature forced-colors" to active. Every control should keep a visible edge. Then listen to the screen once with a screen reader: NVDA (free) with Firefox or Chrome on Windows, VoiceOver with Safari on a Mac or iPhone, or TalkBack on Android. Each control should announce its name, its role and its state.</p>
+  </div>
+
+  <div id="a11y-limits" class="doc-subsection">
+    <h2 class="doc-subsection-title">Known limits</h2>
+    <p class="doc-section-desc">These are the gaps I know of. Each component page says more where it applies.</p>
+    <ul class="doc-a11y-checks">
+      <li><strong>No formal screen reader audit yet.</strong> The tests check roles, names, states and focus in three browser engines, but no test can judge how a screen reader actually reads a screen. If you find something that reads badly, please report it.</li>
+      <li><strong>Right-to-left languages are not supported.</strong> Some arrow keys already mirror, but layouts and icons have not been checked in right-to-left (see <a href="browser-support.html">Browser Support</a>).</li>
+      <li><strong>The script's own words are English.</strong> Announcements and labels the script writes, such as "2 orders selected" or "Close", have no single place to translate yet.</li>
+      <li><strong>A native select's list is drawn by the system outside Chromium.</strong> <code>.form-select</code> draws the list with the library's style in Chrome and Edge, and Firefox and Safari show their own list, which is fully accessible but looks different (see <a href="select.html">Select</a>).</li>
+      <li><strong>A chart is a picture.</strong> Give every chart a text summary or its data table (<code>table: true</code>), because a screen reader cannot read values off a drawing (see <a href="charts.html">Charts</a>).</li>
+      <li><strong>Dragging needs a second way.</strong> Drag and drop works from the keyboard, but some people use a switch or cannot hold a finger steady, so give each list move buttons or a "Move to" menu as well (see <a href="drag-and-drop.html">Drag and Drop</a>).</li>
+      <li><strong><code>aria-busy</code> is not announced.</strong> Report the outcome of a busy action in a status region or a toast (see <a href="buttons.html">Buttons</a>).</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* The ring gap: the chosen radio sets --focus-ring-offset on the row of
+       controls only, so the rest of the site keeps its rings. */
+    var offset = document.querySelector('[data-ring-offset]');
+    var row = document.querySelector('[data-ring-row]');
+    if (offset && row) {
+      offset.addEventListener('change', function (e) {
+        if (e.target.name === 'doc-ring') row.style.setProperty('--focus-ring-offset', e.target.value);
+      });
+    }
+
+    /* The skip link demo: Start puts focus just before the small page, so
+       the next Tab lands on its skip link. */
+    var start = document.querySelector('.doc-skip-start');
+    if (start) start.addEventListener('click', function () { start.focus(); });
+
+    /* The keyboard filter: a component shows when its name, a key or what
+       the key does contains every word typed. */
+    var input = document.querySelector('[data-kb-filter]');
+    var count = document.querySelector('[data-kb-count]');
+    var empty = document.querySelector('[data-kb-empty]');
+    if (!input) return;
+    var items = Array.prototype.slice.call(document.querySelectorAll('[data-kb-item]'));
+    var groups = Array.prototype.slice.call(document.querySelectorAll('[data-kb-group]'));
+    function apply() {
+      var words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      var shown = 0;
+      items.forEach(function (item) {
+        var text = item.getAttribute('data-kb-text');
+        var match = words.every(function (w) { return text.indexOf(w) !== -1; });
+        item.hidden = !match;
+        if (match) shown++;
+      });
+      groups.forEach(function (g) { g.hidden = !g.querySelector('[data-kb-item]:not([hidden])'); });
+      empty.hidden = shown > 0;
+      count.textContent = words.length ? shown + ' of ' + items.length + ' components shown' : '';
+    }
+    input.addEventListener('input', apply);
+  });
+</script>

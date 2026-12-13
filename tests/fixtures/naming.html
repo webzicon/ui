@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naming fixture</title>
+  <link rel="stylesheet" href="../../webzicon-ui.css">
+  <style>body { margin: 2rem; }</style>
+</head>
+<body>
+  <h1>Naming fixture</h1>
+
+  <span class="status-dot dot-online" id="dot-new"></span>
+  <span class="status-dot online" id="dot-old"></span>
+  <span class="status-dot dot-running" id="run-new"></span>
+  <span class="status-dot running" id="run-old"></span>
+
+  <p class="text-softer" id="softer">Softer</p>
+  <p class="text-muted" id="muted">Muted</p>
+
+  <button type="button" class="btn btn-outline" id="toggle-new" data-wz-toggle>Bold</button>
+  <button type="button" class="btn btn-outline" id="toggle-old" data-toggle>Italic</button>
+
+  <div class="alert alert-info" id="alert-new"><span>New</span><button type="button" class="btn-icon btn-sm alert-dismiss" data-wz-dismiss aria-label="Dismiss">x</button></div>
+  <div class="alert alert-info" id="alert-old"><span>Old</span><button type="button" class="btn-icon btn-sm alert-dismiss" data-dismiss aria-label="Dismiss">x</button></div>
+
+  <nav aria-label="Pages">
+    <button type="button" class="page-btn" id="page-aria" aria-current="page">1</button>
+    <button type="button" class="page-btn active" id="page-old">2</button>
+    <button type="button" class="page-btn" id="page-none">3</button>
+  </nav>
+
+  <div class="modal-backdrop hidden" id="dlg"><div class="modal" role="dialog" aria-label="Fixture dialog"><p>Dialog</p></div></div>
+
+  <script src="../../webzicon-ui.js"></script>
+</body>
+</html>

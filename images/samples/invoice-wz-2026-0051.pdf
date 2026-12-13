@@ -1,0 +1,77 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 1599 >>
+stream
+BT /F2 22 Tf 56 770 Td (Invoice) Tj ET
+BT /F1 11 Tf 56 748 Td (Order Desk) Tj ET
+BT /F2 11 Tf 400 770 Td (Invoice WZ-INV-2026-0051) Tj ET
+BT /F1 10 Tf 400 754 Td (Issued Nov 26, 2026) Tj ET
+BT /F1 10 Tf 400 740 Td (Order WZ-2026-0051) Tj ET
+0.8 G 1 w 56 720 m 556 720 l S
+BT /F2 10 Tf 56 696 Td (Billed to) Tj ET
+BT /F1 11 Tf 56 680 Td (Leila Ahmed) Tj ET
+BT /F1 10 Tf 56 666 Td (leila.ahmed@example.com) Tj ET
+BT /F2 10 Tf 320 696 Td (Paid) Tj ET
+BT /F1 11 Tf 320 680 Td (Visa ending 4242, Nov 26, 2026) Tj ET
+BT /F2 10 Tf 56 620 Td (Item) Tj ET
+BT /F2 10 Tf 360 620 Td (Qty) Tj ET
+BT /F2 10 Tf 420 620 Td (Price) Tj ET
+BT /F2 10 Tf 500 620 Td (Amount) Tj ET
+0.8 G 1 w 56 612 m 556 612 l S
+BT /F1 11 Tf 56 594 Td (Walnut desk organizer) Tj ET
+BT /F1 11 Tf 366 594 Td (1) Tj ET
+BT /F1 11 Tf 420 594 Td ($58.00) Tj ET
+BT /F1 11 Tf 500 594 Td ($58.00) Tj ET
+BT /F1 11 Tf 56 568 Td (Linen notebook set) Tj ET
+BT /F1 11 Tf 366 568 Td (1) Tj ET
+BT /F1 11 Tf 420 568 Td ($24.50) Tj ET
+BT /F1 11 Tf 500 568 Td ($24.50) Tj ET
+BT /F1 11 Tf 56 542 Td (Ceramic mug) Tj ET
+BT /F1 11 Tf 366 542 Td (1) Tj ET
+BT /F1 11 Tf 420 542 Td ($32.00) Tj ET
+BT /F1 11 Tf 500 542 Td ($32.00) Tj ET
+0.8 G 1 w 56 528 m 556 528 l S
+BT /F1 11 Tf 400 506 Td (Subtotal) Tj ET
+BT /F1 11 Tf 500 506 Td ($114.50) Tj ET
+BT /F1 11 Tf 400 484 Td (Shipping) Tj ET
+BT /F1 11 Tf 500 484 Td ($15.00) Tj ET
+BT /F2 11 Tf 400 462 Td (Total) Tj ET
+BT /F2 11 Tf 500 462 Td ($129.50) Tj ET
+BT /F1 9 Tf 56 96 Td (Thank you for your order. Questions: reply to your order email or call the number on our website.) Tj ET
+0.85 G 1 w 56 84 m 556 84 l S
+endstream
+endobj
+7 0 obj
+<< /Title (Invoice WZ-INV-2026-0051) /Producer (Webzicon UI docs) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000354 00000 n 
+0000000456 00000 n 
+0000002107 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+2191
+%%EOF

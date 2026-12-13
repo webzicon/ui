@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lifecycle fixture</title>
+  <link rel="stylesheet" href="../../webzicon-ui.css">
+  <style>
+    body { margin: 2rem; font-family: system-ui, sans-serif; }
+    #stage { min-height: 10rem; border: 1px dashed #999; padding: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Lifecycle fixture</h1>
+  <p>Exercises WebziconUI.init, destroy, observe and unobserve against markup that a framework adds, removes and re-renders.</p>
+
+  <!-- a right-click target and a context menu that listens on document -->
+  <div id="target" class="card"><div class="card-body">Right-click me</div></div>
+
+  <div id="stage"></div>
+
+  <template id="tpl-table">
+    <table class="table" data-sortable>
+      <thead><tr><th data-sort="text">Name</th><th data-sort="number">Qty</th></tr></thead>
+      <tbody><tr><td>Beta</td><td>2</td></tr><tr><td>Alpha</td><td>1</td></tr></tbody>
+    </table>
+  </template>
+
+  <template id="tpl-menu">
+    <div class="menu" data-menu data-menu-context="#target">
+      <button class="btn menu-trigger" type="button">Actions</button>
+      <div class="menu-list hidden">
+        <button class="menu-item" type="button">Open</button>
+        <button class="menu-item" type="button">Rename</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-dropdown">
+    <div class="dropdown" data-dropdown>
+      <button class="dropdown-trigger btn" type="button">Choose</button>
+      <div class="dropdown-menu hidden">
+        <div class="dropdown-items">
+          <div class="dropdown-item">One</div>
+          <div class="dropdown-item">Two</div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="../../webzicon-ui.js"></script>
+  <script>
+    /* helpers the test drives through page.evaluate */
+    window.fx = {
+      add: function (id) {
+        var node = document.getElementById(id).content.firstElementChild.cloneNode(true);
+        document.getElementById('stage').appendChild(node);
+        return node;
+      },
+      clear: function () { document.getElementById('stage').replaceChildren(); },
+    };
+  </script>
+</body>
+</html>

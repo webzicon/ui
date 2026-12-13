@@ -1,0 +1,534 @@
+<div class="doc-content" data-slug="inputs" data-title="Inputs">
+  <h1 class="sr-only" tabindex="-1">Inputs — Webzicon UI documentation</h1>
+<section id="form-inputs" class="doc-section">
+  <h2 class="doc-section-title">Inputs</h2>
+  <p class="doc-requires"><span class="badge badge-green">CSS only</span><span>Link <code>webzicon-ui.css</code> — no JavaScript involved.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">The text field is the control every form is built around, and most of what makes one good happens outside the box itself: the label above it, the help text under it, and what the form says when the answer is wrong. Reach for <code>.form-input</code> whenever the answer is free text, a number, a date the person knows by heart, or anything short enough to read back in one glance. When the answer is one of a known set, a select or a combobox saves them the typing; when it runs to paragraphs, use a textarea so the field looks like the amount of writing you are asking for.</p>
+
+  <div id="inputs-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use <code>.form-input</code> for a short answer the person types: a name, an email address, an order number, a search term. When the answer is one item from a short, known list, a <a href="?page=select">select</a> shows the choices instead. When the list is long, an <a href="?page=autocomplete">autocomplete</a> filters it as they type. Answers that run to sentences belong in a <a href="?page=textarea">textarea</a>.</p>
+    <p class="doc-section-desc">For a quantity someone nudges up and down, use the <a href="?page=number-input">number input</a>. For a date they already know, use the <a href="?page=date-input">date input</a>. For a fixed format such as a phone number, add an <a href="?page=input-mask">input mask</a> to the field.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="inputs-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">Wrap the label, the control and its help text in a <code>.form-group</code> so they stay together as one field. Connect the label with <code>for</code> and <code>id</code> every time: that is what lets someone click the label to focus the field, and what a screen reader reads when focus lands there. Point <code>aria-describedby</code> at the help text so it is read too. For a required field, put <code>required</code> on the input, which screen readers announce and the browser checks, and show <code>.required</code> in the label as the visible mark, hidden from screen readers so it is not read as "star".</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Order Desk checkout</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-in-email">Email address <span class="required" aria-hidden="true">*</span></label>
+              <input type="email" id="doc-in-email" class="form-input" autocomplete="email" placeholder="name@example.com" required aria-describedby="doc-in-email-help">
+              <p class="form-help" id="doc-in-email-help">We send the order confirmation here.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-in-email"&gt;Email address &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+    &lt;input type="email" id="doc-in-email" class="form-input" autocomplete="email" placeholder="name@example.com" required aria-describedby="doc-in-email-help"&gt;
+    &lt;p class="form-help" id="doc-in-email-help"&gt;We send the order confirmation here.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+      <div class="doc-callout doc-callout-info">
+        <div>A placeholder is not a label. It disappears the moment someone types, some screen readers skip it, and it is the faintest text in the field. Use it for an example of the format, such as <code>name@example.com</code>, and never for the name of the field.</div>
+      </div>
+    </div>
+
+    <div id="inputs-types" class="doc-subsection">
+      <h2 class="doc-subsection-title">Choosing the type</h2>
+      <p class="doc-section-desc">The <code>type</code> and <code>autocomplete</code> attributes do more work than any styling. Together they bring up the right keyboard on a phone, let a password manager or the browser fill the field, and give the browser its own validation for free. Use <code>type="email"</code>, <code>type="tel"</code> and <code>type="url"</code> for what they describe, and <code>inputmode="numeric"</code> for a number that is really a string of digits, such as a ZIP code, since <code>type="number"</code> brings spinners and scroll-wheel surprises a ZIP code does not want.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Order Desk shipping address</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-in-tel">Phone <span class="hint">optional</span></label>
+              <input type="tel" id="doc-in-tel" class="form-input" autocomplete="tel" placeholder="717-555-0142" aria-describedby="doc-in-tel-help">
+              <p class="form-help" id="doc-in-tel-help">Only for the carrier, if they cannot find the address.</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-in-zip">ZIP code <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" id="doc-in-zip" class="form-input" inputmode="numeric" autocomplete="postal-code" maxlength="5" required style="max-width:8rem;">
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-in-tel"&gt;Phone &lt;span class="hint"&gt;optional&lt;/span&gt;&lt;/label&gt;
+    &lt;input type="tel" id="doc-in-tel" class="form-input" autocomplete="tel" placeholder="717-555-0142" aria-describedby="doc-in-tel-help"&gt;
+    &lt;p class="form-help" id="doc-in-tel-help"&gt;Only for the carrier, if they cannot find the address.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-in-zip"&gt;ZIP code &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+    &lt;input type="text" id="doc-in-zip" class="form-input" inputmode="numeric" autocomplete="postal-code" maxlength="5" required style="max-width:8rem;"&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+      <div class="doc-callout doc-callout-tip">
+        <div>Size the field to the answer. A five-digit ZIP code in a full-width box invites someone to wonder what else belongs there. It is the cheapest piece of guidance a form can give, and the library leaves it to you because only you know what the field holds.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="inputs-states" class="doc-subsection">
+    <h2 class="doc-subsection-title">States</h2>
+    <p class="doc-section-desc">When a field fails validation, set <code>aria-invalid="true"</code> on it and put the reason in a <code>.form-error</code> underneath, in place of the help text. The attribute alone draws the error border, so the thing a screen reader needs and the thing a sighted person sees can never disagree; <code>.is-error</code> does the same where you cannot set the attribute. The message should say what to do: "Enter a date in mm/dd/yyyy format" is a repair, "Invalid date" is a complaint.</p>
+    <p class="doc-section-desc">Use <code>readonly</code> when the value matters but must not change. A read-only field is a step darker than an editable one, with full-strength text, so it reads as something to copy; it stays focusable and still submits. Reserve <code>disabled</code> for a field that cannot be used yet, and say why nearby, because a disabled field is skipped by the keyboard and someone tabbing through never learns what is wrong with it. A disabled field is darker again, with dimmer text and a paler border.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">An Order Desk order, in each state</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-in-states">
+          <div class="form-group">
+            <label class="form-label" for="doc-in-normal">Customer</label>
+            <input type="text" id="doc-in-normal" class="form-input" value="Leila Ahmed" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="doc-in-error">Ship by <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="doc-in-error" class="form-input" value="03/45/2026" required aria-invalid="true" aria-describedby="doc-in-error-msg">
+            <p class="form-error" id="doc-in-error-msg">Enter a date in mm/dd/yyyy format.</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="doc-in-readonly">Order number</label>
+            <input type="text" id="doc-in-readonly" class="form-input" value="WZ-2026-0051" readonly aria-describedby="doc-in-readonly-help">
+            <p class="form-help" id="doc-in-readonly-help">Set when the order is placed. You can copy it but not change it.</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="doc-in-disabled">Tracking number</label>
+            <input type="text" id="doc-in-disabled" class="form-input" placeholder="Available once the order ships" disabled aria-describedby="doc-in-disabled-help">
+            <p class="form-help" id="doc-in-disabled-help">The carrier assigns it when the order ships.</p>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-states"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-in-normal"&gt;Customer&lt;/label&gt;
+    &lt;input type="text" id="doc-in-normal" class="form-input" value="Leila Ahmed" autocomplete="off"&gt;
+  &lt;/div&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-in-error"&gt;Ship by &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+    &lt;input type="text" id="doc-in-error" class="form-input" value="03/45/2026" required aria-invalid="true" aria-describedby="doc-in-error-msg"&gt;
+    &lt;p class="form-error" id="doc-in-error-msg"&gt;Enter a date in mm/dd/yyyy format.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-in-readonly"&gt;Order number&lt;/label&gt;
+    &lt;input type="text" id="doc-in-readonly" class="form-input" value="WZ-2026-0051" readonly aria-describedby="doc-in-readonly-help"&gt;
+    &lt;p class="form-help" id="doc-in-readonly-help"&gt;Set when the order is placed. You can copy it but not change it.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-in-disabled"&gt;Tracking number&lt;/label&gt;
+    &lt;input type="text" id="doc-in-disabled" class="form-input" placeholder="Available once the order ships" disabled aria-describedby="doc-in-disabled-help"&gt;
+    &lt;p class="form-help" id="doc-in-disabled-help"&gt;The carrier assigns it when the order ships.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="inputs-search" class="doc-subsection">
+      <h2 class="doc-subsection-title">Search</h2>
+      <p class="doc-section-desc">Wrap the field in <code>.form-search</code> with a <code>.search-icon</code> and the icon sits inside the box without overlapping the text, at the start of the line, so it moves to the right in right-to-left text. The icon can be an inline <code>&lt;svg&gt;</code> or the library's own <code>&lt;span class="icon icon-search"&gt;</code>; both are drawn at 1rem in the tertiary text color. The icon is decoration, so mark it <code>aria-hidden</code> and keep a real label: visible if the context is not obvious, screen-reader-only if the search sits where its purpose is plain.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: type a name or an order number</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+            <label class="sr-only" for="doc-in-search">Search orders</label>
+            <div class="form-search">
+              <span class="search-icon" aria-hidden="true"><span class="icon icon-search"></span></span>
+              <input type="search" id="doc-in-search" class="form-input" placeholder="Search orders" aria-controls="doc-in-orders" aria-describedby="doc-in-found">
+            </div>
+            <p class="form-help" id="doc-in-found" aria-live="polite">5 orders</p>
+            </div>
+            <ul class="list-group" id="doc-in-orders" aria-label="Orders">
+              <li><span class="list-group-item"><span><span class="list-group-title">WZ-2026-0051 · Leila Ahmed</span><span class="list-group-desc">Walnut desk organizer · $129.50</span></span></span></li>
+              <li><span class="list-group-item"><span><span class="list-group-title">WZ-2026-0052 · Daniel Bishop</span><span class="list-group-desc">Brass desk lamp · $84.00</span></span></span></li>
+              <li><span class="list-group-item"><span><span class="list-group-title">WZ-2026-0053 · Sana Chowdhury</span><span class="list-group-desc">Linen notebook set · $36.00</span></span></span></li>
+              <li><span class="list-group-item"><span><span class="list-group-title">WZ-2026-0054 · Rosa Delgado</span><span class="list-group-desc">Walnut monitor stand · $212.00</span></span></span></li>
+              <li><span class="list-group-item"><span><span class="list-group-title">WZ-2026-0055 · Kate Evans</span><span class="list-group-desc">Brass pen cup · $28.75</span></span></span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;div class="form-group"&gt;
+  &lt;label class="sr-only" for="doc-in-search"&gt;Search orders&lt;/label&gt;
+  &lt;div class="form-search"&gt;
+    &lt;span class="search-icon" aria-hidden="true"&gt;&lt;span class="icon icon-search"&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;input type="search" id="doc-in-search" class="form-input" placeholder="Search orders" aria-controls="doc-in-orders" aria-describedby="doc-in-found"&gt;
+  &lt;/div&gt;
+  &lt;p class="form-help" id="doc-in-found" aria-live="polite"&gt;5 orders&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;ul class="list-group" id="doc-in-orders" aria-label="Orders"&gt;
+    &lt;li&gt;&lt;span class="list-group-item"&gt;&lt;span&gt;&lt;span class="list-group-title"&gt;WZ-2026-0051 · Leila Ahmed&lt;/span&gt;&lt;span class="list-group-desc"&gt;Walnut desk organizer · $129.50&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span class="list-group-item"&gt;&lt;span&gt;&lt;span class="list-group-title"&gt;WZ-2026-0052 · Daniel Bishop&lt;/span&gt;&lt;span class="list-group-desc"&gt;Brass desk lamp · $84.00&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span class="list-group-item"&gt;&lt;span&gt;&lt;span class="list-group-title"&gt;WZ-2026-0053 · Sana Chowdhury&lt;/span&gt;&lt;span class="list-group-desc"&gt;Linen notebook set · $36.00&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span class="list-group-item"&gt;&lt;span&gt;&lt;span class="list-group-title"&gt;WZ-2026-0054 · Rosa Delgado&lt;/span&gt;&lt;span class="list-group-desc"&gt;Walnut monitor stand · $212.00&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span class="list-group-item"&gt;&lt;span&gt;&lt;span class="list-group-title"&gt;WZ-2026-0055 · Kate Evans&lt;/span&gt;&lt;span class="list-group-desc"&gt;Brass pen cup · $28.75&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* the search example filters the orders under it by every word typed,
+   and says how many match */
+var search = document.getElementById('doc-in-search');
+var found = document.getElementById('doc-in-found');
+var rows = document.querySelectorAll('#doc-in-orders &gt; li');
+search.addEventListener('input', function () {
+  var words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  var shown = 0;
+  rows.forEach(function (row) {
+    var text = row.textContent.toLowerCase();
+    var match = words.every(function (w) { return text.indexOf(w) !== -1; });
+    row.hidden = !match;
+    if (match) shown++;
+  });
+  found.textContent = shown === 0 ? 'No orders match "' + search.value.trim() + '"'
+    : shown === rows.length ? rows.length + ' orders'
+    : shown + ' of ' + rows.length + ' orders';
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="inputs-sizes" class="doc-subsection">
+      <h2 class="doc-subsection-title">Sizes</h2>
+      <p class="doc-section-desc"><code>.form-input-sm</code> and <code>.form-input-lg</code> shift the field down or up one step, and the default needs no class. The small one is built to be exactly the height of <code>.btn-sm</code>, so a search field and the button beside it line up in a filter bar without anybody nudging a margin; the large one matches <code>.btn-lg</code> the same way. Reach for small in a toolbar or a dense administrative screen. If most of a screen wants to be small, set <a href="?page=density">density</a> on its container instead, which also reaches the table cells and card padding no modifier does. The full picture is on the <a href="?page=sizing">sizing</a> page.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Each row is level</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="stack">
+            <div class="cluster-sm" style="align-items:center;">
+              <input type="text" class="form-input form-input-sm" style="width:11rem;" placeholder="Small" aria-label="Small input">
+              <button type="button" class="btn btn-outline btn-sm">Search</button>
+              <span class="doc-size-tag">form-input-sm</span> <span class="doc-size-tag">btn-sm</span>
+            </div>
+            <div class="cluster" style="align-items:center;">
+              <input type="text" class="form-input" style="width:12rem;" placeholder="Default" aria-label="Default input">
+              <button type="button" class="btn btn-outline">Search</button>
+              <span class="doc-size-tag doc-size-default">default</span>
+            </div>
+            <div class="cluster" style="align-items:center;">
+              <input type="text" class="form-input form-input-lg" style="width:13rem;" placeholder="Large" aria-label="Large input">
+              <button type="button" class="btn btn-outline btn-lg">Search</button>
+              <span class="doc-size-tag">form-input-lg</span> <span class="doc-size-tag">btn-lg</span>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack"&gt;
+  &lt;div class="cluster-sm" style="align-items:center;"&gt;
+    &lt;input type="text" class="form-input form-input-sm" style="width:11rem;" placeholder="Small" aria-label="Small input"&gt;
+    &lt;button type="button" class="btn btn-outline btn-sm"&gt;Search&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="cluster" style="align-items:center;"&gt;
+    &lt;input type="text" class="form-input" style="width:12rem;" placeholder="Default" aria-label="Default input"&gt;
+    &lt;button type="button" class="btn btn-outline"&gt;Search&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="cluster" style="align-items:center;"&gt;
+    &lt;input type="text" class="form-input form-input-lg" style="width:13rem;" placeholder="Large" aria-label="Large input"&gt;
+    &lt;button type="button" class="btn btn-outline btn-lg"&gt;Search&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="inputs-recipes" class="doc-subsection">
+    <h2 class="doc-subsection-title">Recipes</h2>
+    <p class="doc-section-desc">How a field is drawn (outlined, filled, underlined) is a decision a project makes once, not per field. Setting <code>data-recipe</code> on the <code>&lt;html&gt;</code> element changes it for buttons, badges, alerts, fields and cards together, so the whole interface agrees rather than each component being restyled separately.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">The same field under each recipe</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-recipe-grid">
+        <div class="doc-recipe-demo">
+          <div class="doc-recipe-head">
+            <strong>Flat</strong>
+            <code>no attribute</code>
+          </div>
+          <p class="doc-recipe-says">A plain field</p>
+          <div class="stack-sm" data-recipe="flat">
+            <label class="form-label" for="doc-rc-flat">Reference number</label>
+            <input type="text" id="doc-rc-flat" class="form-input" value="WZ-2026-0042" style="max-width:18rem;">
+          </div>
+        </div>
+        <div class="doc-recipe-demo">
+          <div class="doc-recipe-head">
+            <strong>Raised</strong>
+            <code>data-recipe="raised"</code>
+          </div>
+          <p class="doc-recipe-says">The field sinks in</p>
+          <div class="stack-sm" data-recipe="raised">
+            <label class="form-label" for="doc-rc-raised">Reference number</label>
+            <input type="text" id="doc-rc-raised" class="form-input" value="WZ-2026-0042" style="max-width:18rem;">
+          </div>
+        </div>
+        <div class="doc-recipe-demo">
+          <div class="doc-recipe-head">
+            <strong>Bevel</strong>
+            <code>data-recipe="bevel"</code>
+          </div>
+          <p class="doc-recipe-says">A chiseled, cut-in edge</p>
+          <div class="stack-sm" data-recipe="bevel">
+            <label class="form-label" for="doc-rc-bevel">Reference number</label>
+            <input type="text" id="doc-rc-bevel" class="form-input" value="WZ-2026-0042" style="max-width:18rem;">
+          </div>
+        </div>
+        <div class="doc-recipe-demo">
+          <div class="doc-recipe-head">
+            <strong>Tinted</strong>
+            <code>data-recipe="tinted"</code>
+          </div>
+          <p class="doc-recipe-says">Filled, with only the bottom edge drawn</p>
+          <div class="stack-sm" data-recipe="tinted">
+            <label class="form-label" for="doc-rc-tinted">Reference number</label>
+            <input type="text" id="doc-rc-tinted" class="form-input" value="WZ-2026-0042" style="max-width:18rem;">
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-recipe-grid"&gt;
+&lt;div class="doc-recipe-demo"&gt;
+  &lt;div class="doc-recipe-head"&gt;
+    &lt;strong&gt;Flat&lt;/strong&gt;
+    &lt;code&gt;no attribute&lt;/code&gt;
+  &lt;/div&gt;
+  &lt;p class="doc-recipe-says"&gt;A plain field&lt;/p&gt;
+  &lt;div class="stack-sm" data-recipe="flat"&gt;
+    &lt;label class="form-label" for="doc-rc-flat"&gt;Reference number&lt;/label&gt;
+    &lt;input type="text" id="doc-rc-flat" class="form-input" value="WZ-2026-0042" style="max-width:18rem;"&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="doc-recipe-demo"&gt;
+  &lt;div class="doc-recipe-head"&gt;
+    &lt;strong&gt;Raised&lt;/strong&gt;
+    &lt;code&gt;data-recipe="raised"&lt;/code&gt;
+  &lt;/div&gt;
+  &lt;p class="doc-recipe-says"&gt;The field sinks in&lt;/p&gt;
+  &lt;div class="stack-sm" data-recipe="raised"&gt;
+    &lt;label class="form-label" for="doc-rc-raised"&gt;Reference number&lt;/label&gt;
+    &lt;input type="text" id="doc-rc-raised" class="form-input" value="WZ-2026-0042" style="max-width:18rem;"&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="doc-recipe-demo"&gt;
+  &lt;div class="doc-recipe-head"&gt;
+    &lt;strong&gt;Bevel&lt;/strong&gt;
+    &lt;code&gt;data-recipe="bevel"&lt;/code&gt;
+  &lt;/div&gt;
+  &lt;p class="doc-recipe-says"&gt;A chiseled, cut-in edge&lt;/p&gt;
+  &lt;div class="stack-sm" data-recipe="bevel"&gt;
+    &lt;label class="form-label" for="doc-rc-bevel"&gt;Reference number&lt;/label&gt;
+    &lt;input type="text" id="doc-rc-bevel" class="form-input" value="WZ-2026-0042" style="max-width:18rem;"&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="doc-recipe-demo"&gt;
+  &lt;div class="doc-recipe-head"&gt;
+    &lt;strong&gt;Tinted&lt;/strong&gt;
+    &lt;code&gt;data-recipe="tinted"&lt;/code&gt;
+  &lt;/div&gt;
+  &lt;p class="doc-recipe-says"&gt;Filled, with only the bottom edge drawn&lt;/p&gt;
+  &lt;div class="stack-sm" data-recipe="tinted"&gt;
+    &lt;label class="form-label" for="doc-rc-tinted"&gt;Reference number&lt;/label&gt;
+    &lt;input type="text" id="doc-rc-tinted" class="form-input" value="WZ-2026-0042" style="max-width:18rem;"&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <p class="doc-section-desc">By default a field fills with <code>--surface-field</code>. In the light theme that is white, the lightest thing on the page, so an editable field never looks grayed out, and a faint inner shadow along its top (<code>--surface-field-inset</code>) sets it into a white card. In the dark theme it is the page tone, a step darker than a card. The field's border keeps at least 3:1 against both the page and the cards in every theme, which is the edge WCAG asks for. High contrast keeps fields white and separates them by their strong border. Read-only and disabled fields take <code>--surface-field-readonly</code> and <code>--surface-field-disabled</code>, and each has a knob (<code>--input-readonly-bg</code>, <code>--input-disabled-bg</code>, <code>--input-disabled-text</code>, <code>--input-disabled-border</code>). <code>--input-radius</code> also sets the corners of the list a select, dropdown or autocomplete opens, so a square field opens a square list and a rounded one a rounded list.</p>
+    <p class="doc-section-desc">The tinted row is the one that changes the shape of the field rather than its decoration: a filled background with only the bottom edge drawn. That is the other common way to build a form, and it is why <code>--input-underline-width</code> exists separately from <code>--input-border-width</code>: "the border" and "the line under the field" are different intentions, and one knob could only do both at once.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">A custom field recipe</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="css" data-sample="keep">.app {
+    --input-bg: var(--surface-muted);
+    --input-border-width: 0;
+    --input-underline-width: 2px;
+    --input-border: var(--border-control);
+    --input-border-focus: var(--color-primary);
+    --input-radius: var(--radius-sm);
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <div class="doc-callout doc-callout-info">
+      <div>Replace the focus ring rather than removing it. <code>--input-focus-shadow: none</code> together with a hidden outline is the single most effective way to make a form unusable by keyboard, and it fails WCAG 2.4.7: somebody tabbing through has no way to tell where they are. Every recipe the library ships is tested to leave a focused field visibly different from a resting one, in all three themes.</div>
+    </div>
+  </div>
+
+  <div id="inputs-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Everything a text field needs from the keyboard it already has, so the work is in what surrounds it. Point <code>aria-describedby</code> at the help text and at the error, so both are read out when focus arrives rather than being noticed only by someone who can see them. Mark a failed field with <code>aria-invalid="true"</code>, which also draws its red border, and never rely on color alone: the message underneath carries the meaning, and the border only draws the eye to it. Put <code>required</code> on a required field and keep its visible asterisk <code>aria-hidden</code>; if the form has several, a line at the top such as "Fields marked * are required" explains the mark once.</p>
+    <p class="doc-section-desc">If several fields fail at once, an error summary at the top of the form is worth more than four red borders scattered down the page; the <a href="?page=validation">Validation</a> page covers that pattern, and the library has <code>WebziconUI.errorSummary</code> for it.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Classes</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="email"&gt;
+        Email address &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;
+        &lt;!-- or: &lt;span class="hint"&gt;optional&lt;/span&gt; --&gt;
+    &lt;/label&gt;
+    &lt;input type="email" id="email" class="form-input" required
+           autocomplete="email"
+           aria-describedby="email-help"&gt;
+    &lt;p class="form-help" id="email-help"&gt;We send the order confirmation here.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- failing validation: the attribute also draws the error border --&gt;
+&lt;input class="form-input" aria-invalid="true"
+       aria-describedby="email-error"&gt;
+&lt;p class="form-error" id="email-error"&gt;Enter an email address.&lt;/p&gt;
+
+&lt;!-- read-only: copy, not edit; disabled: not yet available --&gt;
+&lt;input class="form-input" value="WZ-2026-0051" readonly&gt;
+&lt;input class="form-input" disabled&gt;
+
+&lt;!-- search, with the icon inside the box at the start of the line --&gt;
+&lt;div class="form-search"&gt;
+    &lt;span class="search-icon" aria-hidden="true"&gt;&lt;span class="icon icon-search"&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;input type="search" class="form-input"&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* the search example filters the orders under it by every word typed,
+       and says how many match */
+    var search = document.getElementById('doc-in-search');
+    var found = document.getElementById('doc-in-found');
+    var rows = document.querySelectorAll('#doc-in-orders > li');
+    search.addEventListener('input', function () {
+      var words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      var shown = 0;
+      rows.forEach(function (row) {
+        var text = row.textContent.toLowerCase();
+        var match = words.every(function (w) { return text.indexOf(w) !== -1; });
+        row.hidden = !match;
+        if (match) shown++;
+      });
+      found.textContent = shown === 0 ? 'No orders match "' + search.value.trim() + '"'
+        : shown === rows.length ? rows.length + ' orders'
+        : shown + ' of ' + rows.length + ' orders';
+    });
+  });
+</script>
+
+<section id="inputs-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Inputs classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.form-error</code></td><td>Component</td><td class="desc">The message under a field that says what to fix. Put <code>.is-error</code> on the field and link the two with <code>aria-describedby</code>.</td></tr>
+        <tr><td><code>.form-help</code></td><td>Component</td><td class="desc">Guidance shown under the control.</td></tr>
+        <tr><td><code>.form-input</code></td><td>Component</td><td class="desc">A text-like input.</td></tr>
+        <tr><td><code>.is-error</code></td><td>Component</td><td class="desc">A state: the part it is on has a problem, such as a fieldset that failed as a whole or a stepper step that needs attention (a red marker with an exclamation mark).</td></tr>
+        <tr><td><code>.form-input-lg</code></td><td>Modifier, with <code>.form-input</code></td><td class="desc"></td></tr>
+        <tr><td><code>.form-input-sm</code></td><td>Modifier, with <code>.form-input</code></td><td class="desc"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="inputs-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;form-group&quot;></code>
+          <span class="anatomy-role">One field and everything belonging to it: label, control, help, error.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;label class=&quot;form-label&quot;></code>
+            <span class="anatomy-role">The label; connect it to its control with <code>for</code>.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;required&quot;></code>
+              <span class="anatomy-role">Marks a required field in its label.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;input class=&quot;form-input&quot;></code>
+            <span class="anatomy-role">A text-like input.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;p class=&quot;form-help&quot;></code>
+            <span class="anatomy-role">Guidance shown under the control.</span>
+          </div>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/inputs.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Inputs&amp;body=Page%3A%20Inputs%20(%3Fpage%3Dinputs)%0ASource%3A%20docs%2Fsrc%2Fpages%2Finputs.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=input-group">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Input Group</span>
+      <span class="doc-pager-group">Forms</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=password">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Password Input</span>
+      <span class="doc-pager-group">Forms</span>
+    </a>
+</nav>
+</div>

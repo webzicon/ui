@@ -1,0 +1,128 @@
+<section id="switch" class="doc-section">
+  <h2 class="doc-section-title">Switch</h2>
+  <p class="doc-section-desc">A switch is for a setting that takes effect the moment you flip it: notifications on, a rule active, a feature turned off. A checkbox is for an answer that will be submitted with the rest of a form. That is the whole distinction, and getting it wrong is the most common misuse of this control: a switch inside a form with a Save button promises something it does not deliver, because the person flipped it and nothing happened. If there is a Save button, use a checkbox.</p>
+
+  <div id="switch-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a switch for a setting that takes effect the moment it is flipped, such as a notification preference in a settings list. If the value is submitted with the rest of a form behind a Save button, use a <a href="checkbox-radio.html">checkbox</a> instead, because a switch promises an immediate change.</p>
+    <p class="doc-section-desc">When the two states are not simply on and off, or there are more than two, use radios or a segmented <a href="button-group.html">button group</a>. Whatever you choose, flipping a switch should produce a visible result, such as a <a href="toasts.html">toast</a> confirming the change was saved, as every switch on this page does.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="switch-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">It is a real checkbox with <code>role="switch"</code>, so the keyboard behavior, the focus ring and the form value all come from the browser; only the track and knob are drawn. The label wraps the whole control, so the text is part of the target, and it is only as wide as the switch and its text, so clicking the empty space beside it does nothing. Write that text as the thing being switched rather than its state: "Email notifications", not "Turn off email notifications", because the label has to stay true in both positions.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: Space toggles it</span></div>
+        <div class="doc-example-preview">
+          <div class="stack-sm">
+            <label class="switch"><input type="checkbox" role="switch" class="switch-input" checked data-doc-sw="Email notifications"><span class="switch-track"></span> Email notifications</label>
+            <label class="switch"><input type="checkbox" role="switch" class="switch-input" data-doc-sw="The weekly sales summary"><span class="switch-track"></span> Weekly sales summary</label>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="switch-settings" class="doc-subsection">
+      <h2 class="doc-subsection-title">In a settings list</h2>
+      <p class="doc-section-desc">Switches earn their place in a list of independent settings, where each row is one thing that turns on and off and takes effect immediately. Give a row help text when the consequence is not obvious from four words, and put that text under the label rather than in a tooltip, because a setting people have to hover to understand is a setting they will get wrong.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: Order Desk notification settings</span></div>
+        <div class="doc-example-preview">
+          <div class="stack">
+            <div>
+              <label class="switch"><input type="checkbox" role="switch" class="switch-input" checked aria-describedby="doc-sw-h1" data-doc-sw="Order status emails"><span class="switch-track"></span> Order status emails</label>
+              <p class="form-help" id="doc-sw-h1">A message to the customer whenever their order changes status.</p>
+            </div>
+            <div>
+              <label class="switch"><input type="checkbox" role="switch" class="switch-input" aria-describedby="doc-sw-h2" data-doc-sw="Low stock alerts"><span class="switch-track"></span> Low stock alerts</label>
+              <p class="form-help" id="doc-sw-h2">An email to the team when a product falls below five in stock.</p>
+            </div>
+            <div>
+              <label class="switch"><input type="checkbox" role="switch" class="switch-input" aria-describedby="doc-sw-h3" data-doc-sw="Anonymous sales statistics"><span class="switch-track"></span> Share anonymous sales statistics</label>
+              <p class="form-help" id="doc-sw-h3">Region totals only. No names or order numbers ever leave Order Desk.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="switch-states" class="doc-subsection">
+      <h2 class="doc-subsection-title">States</h2>
+      <p class="doc-section-desc">On, off and disabled. A disabled switch dims its words as well as its track, and needs a reason next to it, more than any other control, because a switch looks like an invitation and a person will try it before they read anything. If the setting depends on another one, say which.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">On, off, and not available yet</span></div>
+        <div class="doc-example-preview">
+          <div class="stack-sm">
+            <label class="switch"><input type="checkbox" role="switch" class="switch-input" checked data-doc-sw="Gift wrap at checkout"><span class="switch-track"></span> Gift wrap at checkout</label>
+            <label class="switch"><input type="checkbox" role="switch" class="switch-input" data-doc-sw="Saturday delivery"><span class="switch-track"></span> Saturday delivery</label>
+            <div>
+              <label class="switch"><input type="checkbox" role="switch" class="switch-input" disabled aria-describedby="doc-sw-dis"><span class="switch-track"></span> Text message updates</label>
+              <p class="form-help" id="doc-sw-dis">Add a mobile number to the store's profile to turn this on.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="switch-sizes" class="doc-subsection">
+      <h2 class="doc-subsection-title">Sizes</h2>
+      <p class="doc-section-desc"><code>.switch-sm</code> and <code>.switch-lg</code> on the label make the track, the knob and the text a step smaller or larger, to sit with the small and large checkboxes, fields and buttons. <code>--switch-width</code> and <code>--switch-height</code> set any other size; the knob follows the height.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Each size, with its class</span></div>
+        <div class="doc-example-preview">
+          <div class="cluster" style="gap:2rem;">
+            <span class="doc-size"><label class="switch switch-sm"><input type="checkbox" role="switch" class="switch-input" checked data-doc-sw="The small switch"><span class="switch-track"></span> Small</label><span class="doc-size-tag">switch-sm</span></span>
+            <span class="doc-size"><label class="switch"><input type="checkbox" role="switch" class="switch-input" checked data-doc-sw="The default switch"><span class="switch-track"></span> Default</label><span class="doc-size-tag doc-size-default">default</span></span>
+            <span class="doc-size"><label class="switch switch-lg"><input type="checkbox" role="switch" class="switch-input" checked data-doc-sw="The large switch"><span class="switch-track"></span> Large</label><span class="doc-size-tag">switch-lg</span></span>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="switch-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc"><code>role="switch"</code> is what changes the announcement from "checkbox, checked" to "switch, on", which matches what the control looks like and what flipping it does. It stays a checkbox underneath, so <kbd>Space</kbd> toggles it, the focus ring lands on the track, and it submits with the form if it is in one. In right-to-left text the knob starts on the right and slides left, so "on" is always the end of the line.</p>
+    <p class="doc-section-desc">Do not put the state in the label text, such as "Notifications: On" beside a switch that is already on, because a screen reader then announces the state twice and the two can disagree once someone flips it. Since the position of the knob is the only visual signal, the track colors come from the theme's tokens so they hold up in dark and high contrast, and the knob moves as well as the color changing, which is what makes it readable without color at all.</p>
+    <p class="doc-section-desc">The strongest thing you can do for a switch is make the change visible somewhere other than the switch. Flipping one should produce a result a person can see, such as a list that filters or a toast confirming it saved, because the control promises immediacy and silence breaks that promise.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Classes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;label class="switch"&gt;
+    &lt;input type="checkbox" role="switch" class="switch-input" checked&gt;
+    &lt;span class="switch-track"&gt;&lt;/span&gt;
+    Order status emails
+&lt;/label&gt;
+
+&lt;!-- with an explanation, connected for screen readers --&gt;
+&lt;label class="switch"&gt;
+    &lt;input type="checkbox" role="switch" class="switch-input"
+           aria-describedby="stock-help"&gt;
+    &lt;span class="switch-track"&gt;&lt;/span&gt;
+    Low stock alerts
+&lt;/label&gt;
+&lt;p class="form-help" id="stock-help"&gt;An email when stock falls below five.&lt;/p&gt;
+
+&lt;!-- smaller or larger: on the label --&gt;
+&lt;label class="switch switch-sm"&gt;…&lt;/label&gt;</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* every switch on the page confirms what it changed, as a real
+       setting should */
+    document.querySelectorAll('#switch [data-doc-sw]').forEach(function (input) {
+      input.addEventListener('change', function () {
+        WebziconUI.toast.show(input.getAttribute('data-doc-sw') + ' turned ' + (input.checked ? 'on' : 'off'), { variant: 'success' });
+      });
+    });
+  });
+</script>

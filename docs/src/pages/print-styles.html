@@ -1,0 +1,116 @@
+<section id="print-styles" class="doc-section">
+  <h2 class="doc-section-title">Print Styles</h2>
+  <p class="doc-section-desc">Records get printed, and a page designed only for a screen prints badly: navigation across the top of every sheet, buttons nobody can press, a table whose headings appear once and then vanish for six pages. The library ships a print layer that handles this for you. It removes the screen controls, prints in black on white whatever the theme, repeats table headings on every page, keeps rows whole, opens collapsed sections and prints the address after links in <a href="prose.html">prose</a>.</p>
+  <p class="doc-section-desc">Two classes cover the rest: <code>.no-print</code> hides something on paper, and <code>.print-only</code> shows something that exists only there, such as a letterhead, a reference line or the date it was printed.</p>
+
+  <div id="pr-try" class="doc-subsection">
+    <h2 class="doc-subsection-title">The same invoice on screen and on paper</h2>
+    <p class="doc-section-desc">Turn on the switch to see roughly how this Order Desk invoice prints: the filter and buttons go, the reference line appears, the closed shipping notes open and the colors turn to black on white. It is an approximation drawn on screen, because a page cannot switch itself into print. Your browser's print preview is the real test.</p>
+    <div class="doc-example">
+      <div class="doc-example-header" data-no-source><span class="doc-example-title">Try it: screen or paper</span></div>
+      <div class="doc-example-preview">
+        <div class="stack">
+          <label class="switch"><input type="checkbox" role="switch" class="switch-input" id="doc-pr-toggle"><span class="switch-track"></span> Show the printed version</label>
+          <div class="doc-pr-sheet" id="doc-pr-sheet">
+            <p class="print-only doc-pr-ref" data-pr-only>Order Desk · Invoice for order WZ-2026-0041 · Printed December 5, 2026</p>
+            <div class="card">
+              <div class="card-header doc-pr-head">
+                <h3 class="card-title">Invoice WZ-2026-0041</h3>
+                <div class="cluster-sm">
+                  <span class="badge badge-blue">Invoiced</span>
+                  <button type="button" class="btn btn-outline btn-sm">Email</button>
+                  <button type="button" class="btn btn-primary btn-sm">Record payment</button>
+                </div>
+              </div>
+              <div class="card-body stack-sm">
+                <div class="filter-bar no-print doc-pr-filter">
+                  <input type="search" class="form-input form-input-sm" placeholder="Find a line" aria-label="Find a line">
+                </div>
+                <p>Thomas Brennan, due December 15, 2026. Payment terms are on <a href="https://example.com/terms">our terms page</a>.</p>
+                <div class="table-container">
+                  <table class="table">
+                    <thead><tr><th scope="col">Item</th><th scope="col" class="table-num">Qty</th><th scope="col" class="table-num">Total</th></tr></thead>
+                    <tbody>
+                      <tr><td>Walnut desk organizer</td><td class="table-num">1</td><td class="table-num">$1,118.00</td></tr>
+                      <tr><td>Cable tray</td><td class="table-num">2</td><td class="table-num">$166.00</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="accordion">
+                  <details class="accordion-item" id="doc-pr-notes">
+                    <summary class="accordion-trigger">Shipping notes</summary>
+                    <div class="accordion-body">Deliver to the loading dock on Market Street between 8 and 11 in the morning. Ask for Dana Mitchell.</div>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pr-auto" class="doc-subsection">
+    <h2 class="doc-subsection-title">What the print layer does for you</h2>
+    <p class="doc-section-desc">All of this happens inside <code>@media print</code>, so the screen never changes. Anything not listed prints as it looks.</p>
+    <div class="table-container doc-pr-table">
+      <table class="table">
+        <thead><tr><th scope="col">On paper</th><th scope="col">What</th></tr></thead>
+        <tbody>
+          <tr><td>Hidden</td><td>The sidebar, top bar, navbar and footer; buttons and icon buttons; pagination and filter bars; banners, toasts, tooltips and dialog backdrops; the skip link, the back-to-top button and Exit This Page; anything with <code>.no-print</code>.</td></tr>
+          <tr><td>Shown</td><td>Anything with <code>.print-only</code>, which is hidden on screen.</td></tr>
+          <tr><td>Black on white</td><td>The page prints with a white background and black text. A page in the dark theme prints with the light theme's colors and accent, so nothing prints pale on white paper. High contrast prints as it is.</td></tr>
+          <tr><td>Flattened</td><td>Cards, table containers and accordions lose their shadows and keep a gray border.</td></tr>
+          <tr><td>Kept together</td><td>Table headings repeat at the top of every page, and a row never splits across two pages.</td></tr>
+          <tr><td>Opened</td><td>Closed accordions and <code>&lt;details&gt;</code> print open in Chrome, Edge and Safari 18.4 or later. Other browsers print them as they are on screen.</td></tr>
+          <tr><td>Spelled out</td><td>A link inside <code>.prose</code> prints its address after its words. Elsewhere it does not, so a printed table is not littered with addresses.</td></tr>
+          <tr><td>Framed</td><td>A confirmation panel prints as black text in a black frame, because its reference number is why people print it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="pr-what" class="doc-subsection">
+    <h2 class="doc-subsection-title">What to add and what to remove</h2>
+    <p class="doc-section-desc">Remove what cannot be used on paper: sort controls, view switches and anything that only makes sense with a pointer. The library already hides the shared chrome, so <code>.no-print</code> is for the controls only your page knows about. Then add what paper needs: what the sheet is, which record, and when it was printed, because a sheet on a desk has no address bar.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Classes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;div class="view-switch no-print"&gt;…&lt;/div&gt;   &lt;!-- hidden on paper --&gt;
+
+&lt;p class="print-only"&gt;
+    Order Desk · Invoice for order WZ-2026-0041 · Printed December 5, 2026
+&lt;/p&gt;
+
+&lt;!-- already removed on paper: sidebar, top bar, navbar, footer, buttons,
+     pagination, filter bars, banners, toasts and the back-to-top button --&gt;</pre></div>
+    </div>
+  </div>
+
+  <div id="pr-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Paper has no color guarantee, no hover, no scrolling and no assistive technology. Anything that carries meaning through color alone, such as a status dot, a chart segment or a colored row, loses it on a black and white printer, which is the same failure a color-blind reader meets on screen. A page that prints well is usually a page that was accessible already.</p>
+    <p class="doc-section-desc">Test by printing, not by trusting the stylesheet. One browser's print preview catches the common faults: content cut at the right margin, a table splitting a row, or a dark page printing pale.</p>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var toggle = document.getElementById('doc-pr-toggle');
+    var sheet = document.getElementById('doc-pr-sheet');
+    var notes = document.getElementById('doc-pr-notes');
+    var wasOpen = notes.open;
+    toggle.addEventListener('change', function () {
+      var on = toggle.checked;
+      sheet.classList.toggle('doc-pr-paper', on);
+      /* paper is light whatever the page's theme */
+      if (on) sheet.setAttribute('data-theme', 'light');
+      else sheet.removeAttribute('data-theme');
+      /* collapsed sections print open */
+      if (on) { wasOpen = notes.open; notes.open = true; } else notes.open = wasOpen;
+      /* the library hides .print-only on screen with !important in its layer,
+         which no page style can outrank, so the class comes off while the
+         paper version shows */
+      sheet.querySelectorAll('[data-pr-only]').forEach(function (el) { el.classList.toggle('print-only', !on); });
+    });
+  });
+</script>

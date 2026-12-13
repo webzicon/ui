@@ -1,0 +1,756 @@
+<div class="doc-content" data-slug="themes" data-title="Themes">
+  <h1 class="sr-only" tabindex="-1">Themes — Webzicon UI documentation</h1>
+<section id="dark-mode" class="doc-section">
+  <h2 class="doc-section-title">Themes</h2>
+  <p class="doc-section-desc">Three themes, light, dark and high contrast, chosen with <code>data-theme</code> on the <code>&lt;html&gt;</code> element. Each one is a token swap: components read the semantic variables, so nothing has a per-theme rule, and a new component is themed the moment it uses the tokens instead of raw colors.</p>
+  <p class="doc-section-desc">That is the rule the whole system rests on. A component that hard-codes <code>#fff</code> works in one theme and breaks in the other two, and nobody notices until somebody switches. Use the semantic tokens, such as <code>--surface</code>, <code>--text</code> and <code>--border</code>, instead of the palette they are built from.</p>
+
+  <div id="th-compare" class="doc-subsection">
+    <h2 class="doc-subsection-title">The three side by side</h2>
+    <p class="doc-section-desc">A theme works on any element, not only on <code>&lt;html&gt;</code>, so the same Order Desk card can sit in all three at once. Each box below carries its own <code>data-theme</code> and paints its own surface, whatever the page is set to. Change the accent in the header or further down this page and all three follow, because the accent is a separate setting. Look at what high contrast does: the alert gives up its soft tint and keeps its border and words, and every control gets a firm outline.</p>
+    <div class="doc-example">
+      <div class="doc-example-header" data-no-source><span class="doc-example-title">One card, three themes</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-theme-compare" id="doc-theme-compare">
+          <div class="doc-theme-box" data-theme="light">
+            <span class="doc-variant-label">Light <code>data-theme="light"</code></span>
+            <div class="card">
+              <div class="card-body stack-sm">
+                <div class="doc-theme-head"><h3 class="card-title">Order WZ-2026-0041</h3><span class="badge badge-amber">Invoiced</span></div>
+                <p class="doc-theme-meta">Thomas Brennan, $1,284.00, due December 15. <a href="#th-compare">View invoice</a></p>
+                <div class="alert alert-info"><div>The payment reminder goes out on December 10.</div></div>
+                <div class="form-group">
+                  <label class="form-label" for="doc-th-ref-light">Payment reference</label>
+                  <input type="text" class="form-input form-input-sm" id="doc-th-ref-light" placeholder="Check number">
+                </div>
+                <div class="cluster"><button type="button" class="btn btn-primary btn-sm">Record payment</button><button type="button" class="btn btn-outline btn-sm">Print invoice</button></div>
+              </div>
+            </div>
+          </div>
+          <div class="doc-theme-box" data-theme="dark">
+            <span class="doc-variant-label">Dark <code>data-theme="dark"</code></span>
+            <div class="card">
+              <div class="card-body stack-sm">
+                <div class="doc-theme-head"><h3 class="card-title">Order WZ-2026-0041</h3><span class="badge badge-amber">Invoiced</span></div>
+                <p class="doc-theme-meta">Thomas Brennan, $1,284.00, due December 15. <a href="#th-compare">View invoice</a></p>
+                <div class="alert alert-info"><div>The payment reminder goes out on December 10.</div></div>
+                <div class="form-group">
+                  <label class="form-label" for="doc-th-ref-dark">Payment reference</label>
+                  <input type="text" class="form-input form-input-sm" id="doc-th-ref-dark" placeholder="Check number">
+                </div>
+                <div class="cluster"><button type="button" class="btn btn-primary btn-sm">Record payment</button><button type="button" class="btn btn-outline btn-sm">Print invoice</button></div>
+              </div>
+            </div>
+          </div>
+          <div class="doc-theme-box" data-theme="high-contrast">
+            <span class="doc-variant-label">High contrast <code>data-theme="high-contrast"</code></span>
+            <div class="card">
+              <div class="card-body stack-sm">
+                <div class="doc-theme-head"><h3 class="card-title">Order WZ-2026-0041</h3><span class="badge badge-amber">Invoiced</span></div>
+                <p class="doc-theme-meta">Thomas Brennan, $1,284.00, due December 15. <a href="#th-compare">View invoice</a></p>
+                <div class="alert alert-info"><div>The payment reminder goes out on December 10.</div></div>
+                <div class="form-group">
+                  <label class="form-label" for="doc-th-ref-hc">Payment reference</label>
+                  <input type="text" class="form-input form-input-sm" id="doc-th-ref-hc" placeholder="Check number">
+                </div>
+                <div class="cluster"><button type="button" class="btn btn-primary btn-sm">Record payment</button><button type="button" class="btn btn-outline btn-sm">Print invoice</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="doc-section-desc">Use a theme on a container for a preview like this one, a print sample, or a dark panel inside a light page. The container takes the theme's surface and text color on its own. To carry the accent into it as well, give it the same <code>data-accent</code> as the page.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">A theme on a container</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;div data-theme="dark" data-accent="teal" class="card"&gt;
+    …dark, in the teal accent, inside whatever the page is…
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="th-setup" class="doc-subsection">
+    <h2 class="doc-subsection-title">Setting it up</h2>
+    <p class="doc-section-desc">Load <code>theme.js</code> in the <code>&lt;head&gt;</code>, right after the stylesheet. It applies the saved theme before the first paint, so there is no flash of the wrong one, and it keeps the choice for the next visit. Without it, the page still follows the system: with no <code>data-theme</code> on <code>&lt;html&gt;</code>, the stylesheet alone shows the dark theme when the operating system is set to dark, and light otherwise. To fix one theme without the script, set the attribute yourself, <code>data-theme="light"</code> included. High contrast is never chosen for you; only the attribute or <code>theme.js</code> turns it on.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Loading theme.js</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;link rel="stylesheet" href="webzicon-ui.css"&gt;
+&lt;script src="theme.js"&gt;&lt;/script&gt;
+
+&lt;script&gt;
+    WebziconTheme.set('dark');            // choose and remember
+    WebziconTheme.current();              // 'light' | 'dark' | 'high-contrast'
+
+    // without theme.js: no attribute follows the system,
+    // and an attribute fixes the theme
+    document.documentElement.setAttribute('data-theme', 'dark');
+&lt;/script&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="th-switch" class="doc-subsection">
+    <h2 class="doc-subsection-title">Theme switch: System, Light, Dark</h2>
+    <p class="doc-section-desc">The theme switch is the control I recommend for every app's top bar. It is the radio-based <a href="?page=button-group#bg-choosing">segmented control</a> given a single job, so for any other one-of-a-few choice, use that page's controls instead. It offers three choices rather than a two-state toggle, because a toggle gives you no way back to following your operating system once you have touched it. System is the default and follows <code>prefers-color-scheme</code> live, so the page changes the moment you switch your OS to dark. Light or Dark is remembered only when you pick it, and picking System again forgets the choice.</p>
+    <p class="doc-section-desc">The control is a radio group built from native radio buttons, so the browser supplies the semantics and the keyboard model: Tab reaches the group once, the arrow keys move and select, and a screen reader announces "Theme, radio group, Light, selected, 2 of 3". The selected pill slides between options on the motion tokens and moves at once under reduced motion. In Windows High Contrast the pill is drawn in the system highlight color.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it: this changes the whole page</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="theme-switch" role="radiogroup" aria-label="Theme" data-theme-switch>
+          <label class="theme-switch-option"><input type="radio" value="system"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25" /></svg><span class="theme-switch-label">System</span></label>
+          <label class="theme-switch-option"><input type="radio" value="light"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" /></svg><span class="theme-switch-label">Light</span></label>
+          <label class="theme-switch-option"><input type="radio" value="dark"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" /></svg><span class="theme-switch-label">Dark</span></label>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="theme-switch" role="radiogroup" aria-label="Theme" data-theme-switch&gt;
+  &lt;label class="theme-switch-option"&gt;&lt;input type="radio" value="system"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25" /&gt;&lt;/svg&gt;&lt;span class="theme-switch-label"&gt;System&lt;/span&gt;&lt;/label&gt;
+  &lt;label class="theme-switch-option"&gt;&lt;input type="radio" value="light"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" /&gt;&lt;/svg&gt;&lt;span class="theme-switch-label"&gt;Light&lt;/span&gt;&lt;/label&gt;
+  &lt;label class="theme-switch-option"&gt;&lt;input type="radio" value="dark"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" /&gt;&lt;/svg&gt;&lt;span class="theme-switch-label"&gt;Dark&lt;/span&gt;&lt;/label&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-theme-switch]');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="th-compact" class="doc-subsection">
+      <h2 class="doc-subsection-title">Icons only</h2>
+      <p class="doc-section-desc">On a phone the labels collapse to icons below 40rem, and <code>.theme-switch-compact</code> forces that anywhere. The words stay in the accessibility tree, so each option is still announced by name. If a phone layout has no room for three icons, use the <a href="#th-cycle">cycle button</a> below, one icon that steps through the themes.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Compact switch</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="theme-switch theme-switch-compact" role="radiogroup" aria-label="Theme" data-theme-switch>
+            <label class="theme-switch-option"><input type="radio" value="system"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25" /></svg><span class="theme-switch-label">System</span></label>
+            <label class="theme-switch-option"><input type="radio" value="light"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" /></svg><span class="theme-switch-label">Light</span></label>
+            <label class="theme-switch-option"><input type="radio" value="dark"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" /></svg><span class="theme-switch-label">Dark</span></label>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="theme-switch theme-switch-compact" role="radiogroup" aria-label="Theme" data-theme-switch&gt;
+  &lt;label class="theme-switch-option"&gt;&lt;input type="radio" value="system"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25" /&gt;&lt;/svg&gt;&lt;span class="theme-switch-label"&gt;System&lt;/span&gt;&lt;/label&gt;
+  &lt;label class="theme-switch-option"&gt;&lt;input type="radio" value="light"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" /&gt;&lt;/svg&gt;&lt;span class="theme-switch-label"&gt;Light&lt;/span&gt;&lt;/label&gt;
+  &lt;label class="theme-switch-option"&gt;&lt;input type="radio" value="dark"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" /&gt;&lt;/svg&gt;&lt;span class="theme-switch-label"&gt;Dark&lt;/span&gt;&lt;/label&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-theme-switch]');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="th-more" class="doc-subsection">
+      <h2 class="doc-subsection-title">More than three</h2>
+      <p class="doc-section-desc">Add an option for high contrast, or for a brand theme you define with <code>[data-theme="…"]</code>, by giving its radio that theme's name as its value. The pill sizes itself to the number of options, two to eight, and follows the checked one in CSS alone.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Four options</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="theme-switch" role="radiogroup" aria-label="Theme" data-theme-switch>
+            <label class="theme-switch-option"><input type="radio" value="system"><span class="theme-switch-label">System</span></label>
+            <label class="theme-switch-option"><input type="radio" value="light"><span class="theme-switch-label">Light</span></label>
+            <label class="theme-switch-option"><input type="radio" value="dark"><span class="theme-switch-label">Dark</span></label>
+            <label class="theme-switch-option"><input type="radio" value="high-contrast"><span class="theme-switch-label">High contrast</span></label>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="theme-switch" role="radiogroup" aria-label="Theme" data-theme-switch&gt;
+  &lt;label class="theme-switch-option"&gt;&lt;input type="radio" value="system"&gt;&lt;span class="theme-switch-label"&gt;System&lt;/span&gt;&lt;/label&gt;
+  &lt;label class="theme-switch-option"&gt;&lt;input type="radio" value="light"&gt;&lt;span class="theme-switch-label"&gt;Light&lt;/span&gt;&lt;/label&gt;
+  &lt;label class="theme-switch-option"&gt;&lt;input type="radio" value="dark"&gt;&lt;span class="theme-switch-label"&gt;Dark&lt;/span&gt;&lt;/label&gt;
+  &lt;label class="theme-switch-option"&gt;&lt;input type="radio" value="high-contrast"&gt;&lt;span class="theme-switch-label"&gt;High contrast&lt;/span&gt;&lt;/label&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-theme-switch]');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="th-cycle" class="doc-subsection">
+      <h2 class="doc-subsection-title">One button that cycles</h2>
+      <p class="doc-section-desc">When a header has no room for the switch, one button can step through the themes instead. Each press moves to the next theme and wraps around, and nothing drops down. Give a <code>.btn</code> the class <code>.theme-cycle</code> and <code>data-theme-cycle</code>, and put one <code>.theme-cycle-state</code> in it per theme, with the theme's name in <code>data-value</code>. The order you write them in is the order a press moves through them.</p>
+      <p class="doc-section-desc">Only the current theme shows, and the new one fades and rises into place. The states share one spot, so the button keeps the width of its longest label and never jumps as it cycles. It is named "Theme: Dark" for a screen reader, its tooltip names the theme that comes next, and a press is announced. Include a <code>system</code> state to offer a way back to following the operating system.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: System, Light, Dark</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <button type="button" class="btn btn-outline theme-cycle" data-theme-cycle>
+            <span class="theme-cycle-state" data-value="system"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25" /></svg><span class="theme-cycle-label">System</span></span>
+            <span class="theme-cycle-state" data-value="light"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" /></svg><span class="theme-cycle-label">Light</span></span>
+            <span class="theme-cycle-state" data-value="dark"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" /></svg><span class="theme-cycle-label">Dark</span></span>
+          </button>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;button type="button" class="btn btn-outline theme-cycle" data-theme-cycle&gt;
+  &lt;span class="theme-cycle-state" data-value="system"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25" /&gt;&lt;/svg&gt;&lt;span class="theme-cycle-label"&gt;System&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="theme-cycle-state" data-value="light"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" /&gt;&lt;/svg&gt;&lt;span class="theme-cycle-label"&gt;Light&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="theme-cycle-state" data-value="dark"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" /&gt;&lt;/svg&gt;&lt;span class="theme-cycle-label"&gt;Dark&lt;/span&gt;&lt;/span&gt;
+&lt;/button&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-theme-cycle]');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);
+
+const el = document.querySelector('.rating-readonly[data-value]');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="th-cycle-icon" class="doc-subsection">
+      <h2 class="doc-subsection-title">Icon only, light and dark</h2>
+      <p class="doc-section-desc">On an icon button, or with <code>.theme-cycle-compact</code> on any button, the labels are hidden from sight but still name the button. Leave out the <code>system</code> state for a plain light and dark toggle, which starts on the operating system's theme until the first press. I still recommend keeping System, for the reason the switch above gives. To call it something other than Theme, give the name as the value, such as <code>data-theme-cycle="Appearance"</code>.</p>
+      <p class="doc-section-desc">By default the button shows the current theme, which reads best with a label and with three or more states. Most icon-only light and dark toggles instead show where a press takes you: the moon while the page is light, the sun while it is dark. Add <code>data-theme-cycle-show="next"</code> for that. The button is then named for the action ("Theme: switch to Dark"), and its tooltip says which theme is on now. The example below uses it.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: an icon button</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <button type="button" class="btn-icon theme-cycle theme-cycle-compact" data-theme-cycle data-theme-cycle-show="next">
+            <span class="theme-cycle-state" data-value="light"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" /></svg><span class="theme-cycle-label">Light</span></span>
+            <span class="theme-cycle-state" data-value="dark"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" /></svg><span class="theme-cycle-label">Dark</span></span>
+          </button>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;button type="button" class="btn-icon theme-cycle theme-cycle-compact" data-theme-cycle data-theme-cycle-show="next"&gt;
+  &lt;span class="theme-cycle-state" data-value="light"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" /&gt;&lt;/svg&gt;&lt;span class="theme-cycle-label"&gt;Light&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="theme-cycle-state" data-value="dark"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" /&gt;&lt;/svg&gt;&lt;span class="theme-cycle-label"&gt;Dark&lt;/span&gt;&lt;/span&gt;
+&lt;/button&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-theme-cycle]');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);
+
+const el = document.querySelector('.rating-readonly[data-value]');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="th-picker" class="doc-subsection">
+      <h2 class="doc-subsection-title">A select, for many themes</h2>
+      <p class="doc-section-desc">When there are more themes than a switch can hold, such as several brand themes on a settings page, use a labeled select with <code>data-theme-picker</code>. Choosing an option applies and remembers it. Give it a <code>system</code> option and it shows System while the page follows the operating system; it also follows the switch above and any call from code.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: this changes the whole page</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="form-group doc-th-picker">
+            <label class="form-label" for="doc-themepick">Theme</label>
+            <select id="doc-themepick" class="form-select" data-theme-picker>
+              <option value="system">System</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+              <option value="high-contrast">High contrast</option>
+            </select>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="form-group doc-th-picker"&gt;
+  &lt;label class="form-label" for="doc-themepick"&gt;Theme&lt;/label&gt;
+  &lt;select id="doc-themepick" class="form-select" data-theme-picker&gt;
+    &lt;option value="system"&gt;System&lt;/option&gt;
+    &lt;option value="light"&gt;Light&lt;/option&gt;
+    &lt;option value="dark"&gt;Dark&lt;/option&gt;
+    &lt;option value="high-contrast"&gt;High contrast&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('#doc-themepick');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="th-script" class="doc-subsection">
+      <h2 class="doc-subsection-title">The preference from script</h2>
+      <p class="doc-section-desc">The switch needs both scripts: <code>theme.js</code> stores the preference and applies it before the first paint, and <code>webzicon-ui.js</code> wires the radios. <code>preference()</code> tells you what the person chose, while <code>current()</code> tells you which theme is on screen, which is what you need to draw a canvas or chart in matching colors. Every change fires <code>webzicon:theme-change</code> on <code>document</code>, so your own controls stay in step without polling.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Reading and following it</span>
+      </div>
+        <div class="doc-example-code visible"><pre data-code-language="js">WebziconTheme.set('system');    // forget the choice, follow the OS again
+WebziconTheme.preference();     // 'system' | 'light' | 'dark' | …
+WebziconTheme.current();        // the theme on screen: 'light' or 'dark'
+
+document.addEventListener('webzicon:theme-change', (e) =&gt; {
+    redrawChart(e.detail.theme);
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="th-fade" class="doc-subsection">
+    <h2 class="doc-subsection-title">How a theme change looks</h2>
+    <p class="doc-section-desc">When someone picks a theme, the page cross-fades from the old colors to the new ones over 300ms through the browser's View Transitions API, while the switch's pill slides to the new option. Anything already moving at that moment, such as a pill or a tab indicator, keeps moving instead of jumping to where it was going. Under reduced motion, or in a browser without view transitions, the theme changes at once.</p>
+    <p class="doc-section-desc"><code>set()</code> fades only when it runs inside a click, key press or change event the person made. A call from your own code applies at once, so code that reads colors straight afterward sees the new theme. A second argument chooses either way, and <code>set()</code> returns a promise that resolves once the new theme is on the page. To change the fade's length, set <code>--theme-fade-duration</code> on <code>:root</code>; <code>0ms</code> turns the fade off everywhere.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Fading from code, or never</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="js">await WebziconTheme.set('dark', { transition: true });   // fade, then carry on
+WebziconTheme.set('light', { transition: false });       // at once, even from a click</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="th-motion" class="doc-subsection">
+    <h2 class="doc-subsection-title">Motion: System, Full, Reduced</h2>
+    <p class="doc-section-desc">Motion follows the same pattern. Every duration and easing curve in the library is a token (<code>--duration-fast</code>, <code>--duration-base</code>, <code>--duration-slow</code>, <code>--duration-page</code>, <code>--ease-in-out</code>, <code>--ease-out</code>, <code>--transition-fast</code>, <code>--transition-base</code>), so motion is tuned in one place. Under reduced motion the stylesheet sets every one of them to zero, which turns slides into instant changes without removing any information.</p>
+    <p class="doc-section-desc">System honors <code>prefers-reduced-motion</code>. Reduced sets <code>data-motion="reduced"</code> on <code>&lt;html&gt;</code> for someone who wants calm without changing their whole operating system, and Full sets <code>data-motion="full"</code> to opt back in. The control is the theme switch markup with <code>data-motion-switch</code> and the values <code>system</code>, <code>full</code> and <code>reduced</code>. Its icons are <code>icon-theme-system</code>, <code>icon-motion-full</code> and <code>icon-motion-reduced</code>, all in <a href="?page=icons"><code>webzicon-icons.css</code></a>.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it: this changes the whole page</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="theme-switch" role="radiogroup" aria-label="Motion" data-motion-switch>
+          <label class="theme-switch-option"><input type="radio" value="system"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25" /></svg><span class="theme-switch-label">System</span></label>
+          <label class="theme-switch-option"><input type="radio" value="full"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z" /></svg><span class="theme-switch-label">Full</span></label>
+          <label class="theme-switch-option"><input type="radio" value="reduced"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25v13.5m-7.5-13.5v13.5" /></svg><span class="theme-switch-label">Reduced</span></label>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="theme-switch" role="radiogroup" aria-label="Motion" data-motion-switch&gt;
+  &lt;label class="theme-switch-option"&gt;&lt;input type="radio" value="system"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25" /&gt;&lt;/svg&gt;&lt;span class="theme-switch-label"&gt;System&lt;/span&gt;&lt;/label&gt;
+  &lt;label class="theme-switch-option"&gt;&lt;input type="radio" value="full"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z" /&gt;&lt;/svg&gt;&lt;span class="theme-switch-label"&gt;Full&lt;/span&gt;&lt;/label&gt;
+  &lt;label class="theme-switch-option"&gt;&lt;input type="radio" value="reduced"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25v13.5m-7.5-13.5v13.5" /&gt;&lt;/svg&gt;&lt;span class="theme-switch-label"&gt;Reduced&lt;/span&gt;&lt;/label&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-motion-switch]');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="th-motion-css" class="doc-subsection">
+      <h2 class="doc-subsection-title">Motion tokens in your own CSS</h2>
+      <p class="doc-section-desc">When you write your own transitions, use the tokens instead of literal times, so your motion obeys the same switch. The rule below slides a panel in on the gentle ease-out curve. Under reduced motion both tokens resolve to zero and the panel simply appears.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">A panel that slides in</span>
+      </div>
+        <div class="doc-example-code visible"><pre data-code-language="css" data-sample="keep">.my-panel {
+    transition: transform var(--duration-base) var(--ease-out),
+                opacity var(--duration-base) var(--ease-out);
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+      <p class="doc-section-desc">For page changes, the library times the View Transitions API's root cross-fade with <code>--duration-page</code>, so an app that calls <code>document.startViewTransition()</code> around its route change (React Router's <code>viewTransition</code> option does this) gets a gentle cross-fade with no CSS of its own.</p>
+    </div>
+
+    <div id="th-enter" class="doc-subsection">
+      <h2 class="doc-subsection-title">Things that appear</h2>
+      <p class="doc-section-desc">Add <code>.enter</code> to anything that appears, such as cards loading into a grid or a row added to a list, and it fades in with a small rise. Set <code>--enter-delay</code> on each item (0ms, 60ms, 120ms and so on) to stagger a list. Press Replay to see the three new orders arrive again; under reduced motion they appear at once.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: a staggered entry</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="stack-sm">
+            <div class="doc-enter-list" id="doc-enter-list">
+              <div class="card enter doc-enter-0"><div class="card-body"><strong>WZ-2026-0047</strong><span class="doc-enter-meta">Leila Ahmed, $214.00</span></div></div>
+              <div class="card enter doc-enter-1"><div class="card-body"><strong>WZ-2026-0046</strong><span class="doc-enter-meta">Daniel Bishop, $86.50</span></div></div>
+              <div class="card enter doc-enter-2"><div class="card-body"><strong>WZ-2026-0045</strong><span class="doc-enter-meta">Sana Chowdhury, $412.75</span></div></div>
+            </div>
+            <div><button type="button" class="btn btn-outline btn-sm" id="doc-enter-replay">Replay</button></div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-sample="keep" data-panel="html">&lt;div class="card enter" style="--enter-delay: 0ms"&gt;…&lt;/div&gt;
+&lt;div class="card enter" style="--enter-delay: 60ms"&gt;…&lt;/div&gt;
+&lt;div class="card enter" style="--enter-delay: 120ms"&gt;…&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+if (compare) {
+  /* the boxes carry the page's accent, since an accent only reaches a
+     themed container that names it too */
+  var boxes = compare.querySelectorAll('[data-theme]');
+  var syncAccent = function () {
+    var accent = window.WebziconTheme ? window.WebziconTheme.currentAccent() : 'blue';
+    boxes.forEach(function (box) {
+      if (accent &amp;&amp; accent !== 'blue') box.setAttribute('data-accent', accent);
+      else box.removeAttribute('data-accent');
+    });
+  };
+  syncAccent();
+  var watch = new MutationObserver(syncAccent);
+  watch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-accent'] });
+  WebziconDocs.leave(function () { watch.disconnect(); });
+}
+
+/* the demo pills: a click moves the current mark */
+['doc-accent-pills'].forEach(function (id) {
+  var nav = document.getElementById(id);
+  if (!nav) return;
+  nav.addEventListener('click', function (e) {
+    var btn = e.target.closest('.pill-btn');
+    if (!btn) return;
+    nav.querySelectorAll('.pill-btn').forEach(function (b) {
+      if (b === btn) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
+    });
+  });
+});
+
+var list = document.getElementById('doc-enter-list');
+var replay = document.getElementById('doc-enter-replay');
+if (list &amp;&amp; replay) {
+  replay.addEventListener('click', function () {
+    /* take the class off, let the browser see the change, put it back */
+    var cards = list.querySelectorAll('.card');
+    cards.forEach(function (c) { c.classList.remove('enter'); });
+    void list.offsetWidth;
+    cards.forEach(function (c) { c.classList.add('enter'); });
+  });
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="th-accents" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accents</h2>
+    <p class="doc-section-desc">An accent is a second, independent setting. Where <code>data-theme</code> decides surfaces, text and borders, <code>data-accent</code> on the same <code>&lt;html&gt;</code> element changes the primary color and nothing else. The two combine, so six accents across three themes give eighteen combinations without eighteen themes to maintain.</p>
+    <p class="doc-section-desc">It splits this way because only seven of the semantic tokens depend on the accent hue. The rest are the neutral system, identical whichever accent is showing, so an accent is a short override block instead of another full theme. Danger, success and warning are untouched: they are their own tokens, and a status must not change meaning because somebody picked a different brand color.</p>
+    <div class="doc-example">
+      <div class="doc-example-header" data-no-source><span class="doc-example-title">Try it: this changes the whole site</span></div>
+      <div class="doc-example-preview">
+        <div class="stack">
+          <div class="doc-gen-swatches" role="group" aria-label="Accent">
+            <button type="button" class="doc-gen-swatch" aria-pressed="false" data-doc-accent="blue"><span class="doc-accent-swatch" data-accent-swatch="blue" aria-hidden="true"></span>Blue</button>
+            <button type="button" class="doc-gen-swatch" aria-pressed="false" data-doc-accent="indigo"><span class="doc-accent-swatch" data-accent-swatch="indigo" aria-hidden="true"></span>Indigo</button>
+            <button type="button" class="doc-gen-swatch" aria-pressed="false" data-doc-accent="violet"><span class="doc-accent-swatch" data-accent-swatch="violet" aria-hidden="true"></span>Violet</button>
+            <button type="button" class="doc-gen-swatch" aria-pressed="false" data-doc-accent="teal"><span class="doc-accent-swatch" data-accent-swatch="teal" aria-hidden="true"></span>Teal</button>
+            <button type="button" class="doc-gen-swatch" aria-pressed="false" data-doc-accent="green"><span class="doc-accent-swatch" data-accent-swatch="green" aria-hidden="true"></span>Green</button>
+            <button type="button" class="doc-gen-swatch" aria-pressed="false" data-doc-accent="rose"><span class="doc-accent-swatch" data-accent-swatch="rose" aria-hidden="true"></span>Rose</button>
+          </div>
+          <div class="doc-accent-demo">
+            <nav class="pill-nav" aria-label="Orders" id="doc-accent-pills">
+                  <button type="button" class="pill-btn" aria-current="true">Open</button>
+                  <button type="button" class="pill-btn">Shipped</button>
+                  <button type="button" class="pill-btn">Returns</button>
+                </nav>
+            <div class="cluster">
+              <button type="button" class="btn btn-primary">Record payment</button>
+              <button type="button" class="btn btn-outline-primary">Print invoice</button>
+              <span class="badge badge-red">Overdue</span>
+            </div>
+            <p class="doc-accent-line"><a href="#th-accents">Order WZ-2026-0041</a> for Thomas Brennan is overdue. The link and buttons take the accent; the red badge stays red.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="doc-callout doc-callout-info">
+      <div>Every accent is checked in every theme. The steps are chosen for contrast rather than looks, which is why teal and green sit one step darker than the rest: their 600 shade cannot carry white text at 4.5:1, so they use 700. <code>tests/a11y.spec.mjs</code> checks each ratio, so an accent that stops conforming fails the build instead of shipping.</div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="th-accent-caveats" class="doc-subsection">
+      <h2 class="doc-subsection-title">Choosing one</h2>
+      <p class="doc-section-desc">Pick the accent that matches the service, then check it against the states it will sit beside. Rose is the one to think hardest about, because a rose primary button and a red danger button are close enough that somebody scanning quickly may not tell them apart, and the same goes for green beside a success state. Neither is forbidden, but both want the destructive action to show more than color.</p>
+      <p class="doc-section-desc">Set it once, on the <code>&lt;html&gt;</code> element, and leave it. An accent that varies between sections of one application teaches people that color means nothing. To go past the six, the <a href="?page=theme-generator">theme generator</a> derives a conforming accent from one brand color and shows the contrast it reached before you copy it.</p>
+    </div>
+
+    <div id="th-accent-api" class="doc-subsection">
+      <h2 class="doc-subsection-title">Setting an accent</h2>
+      <p class="doc-section-desc">Any accent combines with any theme, and no attribute means blue. Themes and accents are stored apart, so changing one never resets the other.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Attribute and script</span>
+      </div>
+        <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// &lt;html data-theme="dark" data-accent="teal"&gt;
+// built in: blue (default), indigo, violet, teal, green, rose
+
+WebziconTheme.setAccent('teal');   // choose and remember
+WebziconTheme.currentAccent();     // 'teal'
+WebziconTheme.set('high-contrast');
+WebziconTheme.currentAccent();     // still 'teal'</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="th-contrast" class="doc-subsection">
+      <h2 class="doc-subsection-title">High contrast is not "dark, but more"</h2>
+      <p class="doc-section-desc">The high-contrast theme exists for readers who need stronger separation between text and background than the default palette gives. It raises contrast ratios, strengthens borders, and drops the soft tints that carry meaning in the other two themes, which is why a component that leans on a faint background to signal something loses that signal here. If the state is not also in the text, it is gone.</p>
+      <p class="doc-section-desc">Test in all three. The quickest check is the comparison at the top of this page: put your own component in the three boxes and look for anything that disappears, anything that suddenly has no border, and any text that got harder to read.</p>
+    </div>
+
+    <div id="th-colorscheme" class="doc-subsection">
+      <h2 class="doc-subsection-title">The parts the browser paints</h2>
+      <p class="doc-section-desc">Scrollbars, form control spinners, the native date and color pickers and the canvas behind the page are painted by the browser, not by our CSS. Each theme declares a <code>color-scheme</code>, which tells the browser to paint those in matching colors. Without it, a dark page keeps light scrollbars and the seam is obvious.</p>
+      <p class="doc-section-desc">The same is true inside a themed container: a dark box in a light page gets dark scrollbars and dark native pickers. If a host page sets its own <code>color-scheme</code> around the library, those parts follow the host instead.</p>
+    </div>
+  </div>
+
+  <div id="th-api" class="doc-subsection">
+    <h2 class="doc-subsection-title">WebziconTheme reference</h2>
+    <p class="doc-section-desc"><code>theme.js</code> puts one object on <code>window</code>. Each setting is applied as an attribute on <code>&lt;html&gt;</code> and remembered in <code>localStorage</code> under the key shown, so it survives a reload; nothing is sent anywhere. The <a href="?page=install">install page</a> lists every key and how to clear them.</p>
+    <div class="doc-table-scroll" tabindex="0" role="region" aria-label="WebziconTheme methods">
+      <table class="doc-prop-table">
+        <thead><tr><th>Call</th><th>What it does</th><th>Stored as</th></tr></thead>
+        <tbody>
+          <tr><td><code>set(name, { transition })</code></td><td class="desc">Chooses a theme, built in or your own, and returns a promise that resolves once it is applied. <code>'system'</code> forgets the choice and follows the operating system.</td><td><code>webzicon-ui-theme</code></td></tr>
+          <tr><td><code>toggle(options)</code></td><td class="desc">Switches between light and dark, the same way.</td><td><code>webzicon-ui-theme</code></td></tr>
+          <tr><td><code>current()</code></td><td class="desc">The theme on screen, such as <code>'dark'</code>, even while System is chosen.</td><td></td></tr>
+          <tr><td><code>preference()</code></td><td class="desc"><code>'system'</code> or the theme the person chose.</td><td></td></tr>
+          <tr><td><code>themes</code></td><td class="desc">The built-in theme names.</td><td></td></tr>
+          <tr><td><code>setMotion(name)</code>, <code>currentMotion()</code>, <code>motions</code></td><td class="desc"><code>'system'</code>, <code>'full'</code> or <code>'reduced'</code>, applied as <code>data-motion</code>.</td><td><code>webzicon-ui-motion</code></td></tr>
+          <tr><td><code>setAccent(name)</code>, <code>currentAccent()</code>, <code>accents</code></td><td class="desc">The accent, applied as <code>data-accent</code>.</td><td><code>webzicon-ui-accent</code></td></tr>
+          <tr><td><code>setStyle(name)</code>, <code>currentStyle()</code>, <code>styles</code></td><td class="desc">The <a href="?page=styles">style</a>, applied as <code>data-style</code>.</td><td><code>webzicon-ui-style</code></td></tr>
+          <tr><td><code>setRecipe(name)</code>, <code>currentRecipe()</code>, <code>recipes</code></td><td class="desc">The <a href="?page=buttons">button recipe</a>, applied as <code>data-recipe</code>.</td><td><code>webzicon-ui-recipe</code></td></tr>
+          <tr><td><code>setFontSize(name)</code>, <code>currentFontSize()</code>, <code>fontSizes</code></td><td class="desc">The <a href="?page=font-size">text size</a>, applied as <code>data-font-size</code>.</td><td><code>webzicon-ui-font-size</code></td></tr>
+          <tr><td><code>setFont(name)</code>, <code>currentFont()</code>, <code>fonts</code>, <code>loadFont(name)</code></td><td class="desc">The <a href="?page=typography#typ-choose">reading font</a>, applied as <code>data-font</code>: <code>'system'</code>, <code>'serif'</code>, <code>'hyperlegible'</code> or your own.</td><td><code>webzicon-ui-font</code></td></tr>
+          <tr><td><code>setDensity(name)</code>, <code>currentDensity()</code>, <code>densities</code></td><td class="desc">The <a href="?page=density">density</a>, applied as <code>data-density</code>: <code>'comfortable'</code> or <code>'compact'</code>.</td><td><code>webzicon-ui-density</code></td></tr>
+          <tr><td><code>webzicon:theme-change</code></td><td class="desc">Fires on <code>document</code> after a theme, motion, reading font, text size or density change, with <code>detail.theme</code>, <code>detail.preference</code>, <code>detail.motion</code>, <code>detail.font</code>, <code>detail.fontSize</code> and <code>detail.density</code>.</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="th-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Every theme is checked against WCAG contrast ratios, and the tokens are where that guarantee lives, which is the practical argument for using them instead of picking colors by eye. One pair worth naming: <code>--text-secondary</code> does not reach 4.5:1 on the muted and sunken surfaces, so use <code>--text-softer</code> there.</p>
+    <p class="doc-section-desc">Respect the operating system's preference on the first visit and remember an explicit choice after that. Somebody who has set their system to dark has already told you something; somebody who then picks light on your site has told you something more specific, and it should survive a reload. <code>theme.js</code> does both, and applies the theme before the first paint so there is no flash of the wrong one.</p>
+    <p class="doc-section-desc">Never use the theme alone to convey meaning, and do not assume dark mode is a kindness for everyone: for some readers, particularly with astigmatism, light text on dark is harder to read. Offering the choice is the answer; imposing either is not.</p>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var compare = document.getElementById('doc-theme-compare');
+    if (compare) {
+      /* the boxes carry the page's accent, since an accent only reaches a
+         themed container that names it too */
+      var boxes = compare.querySelectorAll('[data-theme]');
+      var syncAccent = function () {
+        var accent = window.WebziconTheme ? window.WebziconTheme.currentAccent() : 'blue';
+        boxes.forEach(function (box) {
+          if (accent && accent !== 'blue') box.setAttribute('data-accent', accent);
+          else box.removeAttribute('data-accent');
+        });
+      };
+      syncAccent();
+      var watch = new MutationObserver(syncAccent);
+      watch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-accent'] });
+      WebziconDocs.leave(function () { watch.disconnect(); });
+    }
+
+    /* the demo pills: a click moves the current mark */
+    ['doc-accent-pills'].forEach(function (id) {
+      var nav = document.getElementById(id);
+      if (!nav) return;
+      nav.addEventListener('click', function (e) {
+        var btn = e.target.closest('.pill-btn');
+        if (!btn) return;
+        nav.querySelectorAll('.pill-btn').forEach(function (b) {
+          if (b === btn) b.setAttribute('aria-current', 'true');
+          else b.removeAttribute('aria-current');
+        });
+      });
+    });
+
+    var list = document.getElementById('doc-enter-list');
+    var replay = document.getElementById('doc-enter-replay');
+    if (list && replay) {
+      replay.addEventListener('click', function () {
+        /* take the class off, let the browser see the change, put it back */
+        var cards = list.querySelectorAll('.card');
+        cards.forEach(function (c) { c.classList.remove('enter'); });
+        void list.offsetWidth;
+        cards.forEach(function (c) { c.classList.add('enter'); });
+      });
+    }
+  });
+</script>
+
+<section id="themes-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Themes classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.enter</code></td><td>Component</td><td class="desc">Fades an element in with a small rise when it appears. Set --enter-delay on each item to stagger a list; under reduced motion it appears at once.</td></tr>
+        <tr><td><code>.theme-cycle</code></td><td>Component</td><td class="desc">One button that steps through the themes. Its states share one spot, so it keeps the width of its longest label. Give it data-theme-cycle.</td></tr>
+        <tr><td><code>.theme-switch</code></td><td>Component</td><td class="desc">The System, Light and Dark switch: a radio group with a pill that slides to the checked option. Give it data-theme-switch, or data-motion-switch for motion.</td></tr>
+        <tr><td><code>.theme-cycle-label</code></td><td>Part, inside <code>.theme-cycle</code></td><td class="desc">The words of a state. They name the button, and hide from sight with the compact modifier.</td></tr>
+        <tr><td><code>.theme-cycle-state</code></td><td>Part, inside <code>.theme-cycle</code></td><td class="desc">One theme in the cycle: data-value names the theme, and it holds an icon, a label or both. Only one shows: the current theme, or the next one with data-theme-cycle-show=&quot;next&quot;.</td></tr>
+        <tr><td><code>.theme-switch-label</code></td><td>Part, inside <code>.theme-switch</code></td><td class="desc">The words of an option. They hide below 40rem or with the compact modifier, and stay in the accessibility tree.</td></tr>
+        <tr><td><code>.theme-switch-option</code></td><td>Part, inside <code>.theme-switch</code></td><td class="desc">One choice in the switch: a label holding a native radio, an optional icon and the label text.</td></tr>
+        <tr><td><code>.theme-cycle-compact</code></td><td>Modifier, with <code>.theme-cycle</code></td><td class="desc">Shows the icons only; each state is still named by its label.</td></tr>
+        <tr><td><code>.theme-switch-compact</code></td><td>Modifier, with <code>.theme-switch</code></td><td class="desc">Shows the icons only, at any width; each option is still announced by its label.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="themes-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;theme-switch&quot; data-theme-switch></code>
+          <span class="anatomy-role">The System, Light and Dark switch: a radio group with a pill that slides to the checked option. Give it data-theme-switch, or data-motion-switch for motion.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;label class=&quot;theme-switch-option&quot;></code>
+            <span class="anatomy-count">×3</span>
+            <span class="anatomy-role">One choice in the switch: a label holding a native radio, an optional icon and the label text.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;input type=&quot;radio&quot;></code>
+              <span class="anatomy-role">A native input — the library styles it rather than replacing it.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;theme-switch-label&quot;></code>
+              <span class="anatomy-role">The words of an option. They hide below 40rem or with the compact modifier, and stay in the accessibility tree.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="themes-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="themes-js-data-motion-switch" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>data-motion-switch</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-motion-switch]');</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-motion-switch</code></td><td>Option</td><td class="desc">Turns a radio group into the System, Full and Reduced motion switch.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div id="themes-js-data-theme-cycle" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>data-theme-cycle</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-theme-cycle]');</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-theme-cycle</code></td><td>Option</td><td class="desc">Turns a button into the theme cycle: each press moves to the next .theme-cycle-state and wraps. A value renames the prefix of its accessible name (Theme by default).</td></tr>
+        <tr><td><code>data-theme-cycle-show</code></td><td>Option</td><td class="desc">Set to next on a theme cycle to show the theme a press switches to rather than the current one, as most icon-only light and dark toggles do. The button is then named for that action.</td></tr>
+        <tr><td><code>data-value</code></td><td>Option</td><td class="desc">The value an item stands for when it differs from its text: a menu item's choice (such as a text size), a tree item, a filter chip, or a rating's current score.</td></tr>
+        <tr><td><code>data-tooltip</code></td><td>State</td><td class="desc">Written by the library — style or assert against it.</td></tr>
+        <tr><td><code>data-tooltip-title</code></td><td>State</td><td class="desc">Written by the library — style or assert against it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div id="themes-js-data-theme-picker" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>data-theme-picker</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-theme-picker]');</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-theme-picker</code></td><td>Option</td><td class="desc">Turns a select into the theme picker: choosing an option applies and remembers it, a system option follows the operating system, and the select follows changes made elsewhere.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div id="themes-js-data-theme-switch" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>data-theme-switch</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-theme-switch]');</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-theme-switch</code></td><td>Option</td><td class="desc">Turns a radio group into the System, Light and Dark theme switch, kept in sync with the stored preference.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/themes.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Themes&amp;body=Page%3A%20Themes%20(%3Fpage%3Dthemes)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fthemes.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=changelog">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Changelog</span>
+      <span class="doc-pager-group">Getting Started</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=theme-generator">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Theme Generator</span>
+      <span class="doc-pager-group">Theming &amp; Customization</span>
+    </a>
+</nav>
+</div>

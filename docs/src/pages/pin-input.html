@@ -1,0 +1,146 @@
+<section id="pin-input" class="doc-section">
+  <h2 class="doc-section-title">PIN Input</h2>
+  <p class="doc-section-desc">A row of single-character boxes for a verification code, a one-time password, or a short PIN. Put <code>data-pin</code> with the number of characters on an empty <code>&lt;div class="pin-input"&gt;</code> and the library builds the boxes, moves focus as you type or delete, spreads a pasted code across all of them, and keeps the whole value in a hidden field so the form still submits one string. A code reads left to right in every language, so the boxes do too, even in right-to-left text.</p>
+
+  <div id="pin-input-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use the PIN input for a short code people copy from somewhere else, such as a sign-in code from an email, or a short PIN they chose. The split boxes show the length at a glance and accept a pasted code. For anything longer, use an ordinary <a href="inputs.html">text input</a>, because split boxes are harder for anyone typing with a switch or a screen reader.</p>
+    <p class="doc-section-desc">A password belongs in the <a href="password.html">password input</a>. A reference number with fixed punctuation suits an <a href="input-mask.html">input mask</a>.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="pin-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">The first box carries <code>autocomplete="one-time-code"</code>, which lets a phone offer the code straight from the message. Paste anywhere in the row and the characters spread out from that box; <kbd>Backspace</kbd> in an empty box clears the one before it and steps back. <code>data-pin-labelledby</code> names the row by its visible label, and <code>data-pin-group="3"</code> leaves a gap after every third box, which makes a six-digit code easier to read and copy.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: type or paste 482913</span></div>
+        <div class="doc-example-preview">
+          <div>
+            <p class="form-label" id="doc-pin-label">Sign-in code</p>
+            <div class="pin-input" data-pin="6" data-pin-group="3" data-pin-name="code" data-pin-labelledby="doc-pin-label" id="doc-pin-basic" aria-describedby="doc-pin-help"></div>
+            <p class="form-help" id="doc-pin-help">We emailed a six-digit code to dana.mitchell@example.com. Value: <code id="doc-pin-out">(empty)</code></p>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="pin-length" class="doc-subsection">
+      <h2 class="doc-subsection-title">Length, letters and hidden PINs</h2>
+      <p class="doc-section-desc">Change <code>data-pin</code> for a different length. Digits are the default and the boxes ask for the number pad on a phone; add <code>data-pin-type="text"</code> when the code can contain letters. A PIN someone chose is a secret, unlike a code sent to them, so add <code>data-pin-mask</code> to show dots instead of the characters; typing, pasting and the keys work the same.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: a hidden PIN and a letter code</span></div>
+        <div class="doc-example-preview">
+          <div class="stack">
+            <div>
+              <p class="form-label" id="doc-pin-station">Packing station PIN</p>
+              <div class="pin-input" data-pin="4" data-pin-mask data-pin-labelledby="doc-pin-station"></div>
+            </div>
+            <div>
+              <p class="form-label" id="doc-pin-gift">Gift card code</p>
+              <div class="pin-input" data-pin="5" data-pin-type="text" data-pin-labelledby="doc-pin-gift"></div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="pin-complete" class="doc-subsection">
+      <h2 class="doc-subsection-title">Reacting to a completed code</h2>
+      <p class="doc-section-desc">Every keystroke fires <code>webzicon:pin-change</code>, and the moment the last box fills the component also fires <code>webzicon:pin-complete</code>. That second event is where a submit belongs, so the person never has to reach for a button after typing the last digit, but keep the button as well, because the code can be corrected after it is complete. Try 0000 to see a wrong code: <code>data-pin-invalid</code> marks every box, and the message is linked to the row.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: fill all four boxes</span></div>
+        <div class="doc-example-preview">
+          <div>
+            <p class="form-label" id="doc-pin-auto-label">Code from your receipt</p>
+            <div class="pin-input" data-pin="4" data-pin-labelledby="doc-pin-auto-label" id="doc-pin-auto" aria-describedby="doc-pin-status"></div>
+            <p class="form-help" id="doc-pin-status" aria-live="polite">Waiting for four digits.</p>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="pin-states" class="doc-subsection">
+      <h2 class="doc-subsection-title">Sizes and states</h2>
+      <p class="doc-section-desc"><code>.pin-input-sm</code> and <code>.pin-input-lg</code> step the boxes down or up. <code>data-pin-disabled</code> disables every box with the disabled field colors, and <code>disable()</code> and <code>enable()</code> do the same from script; both <code>data-pin-disabled</code> and <code>data-pin-invalid</code> are followed if they change later.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: each size, and a disabled row</span></div>
+        <div class="doc-example-preview">
+          <div class="stack">
+            <span class="doc-size doc-size-block"><span class="pin-input pin-input-sm" data-pin="4" data-pin-label="Code, small"></span><span class="doc-size-tag">pin-input-sm</span></span>
+            <span class="doc-size doc-size-block"><span class="pin-input" data-pin="4" data-pin-label="Code, default"></span><span class="doc-size-tag doc-size-default">default</span></span>
+            <span class="doc-size doc-size-block"><span class="pin-input pin-input-lg" data-pin="4" data-pin-label="Code, large"></span><span class="doc-size-tag">pin-input-lg</span></span>
+            <div>
+              <p class="form-label" id="doc-pin-dis-label">Approval code</p>
+              <div class="pin-input" data-pin="4" data-pin-disabled data-pin-labelledby="doc-pin-dis-label" aria-describedby="doc-pin-dis-help"></div>
+              <p class="form-help" id="doc-pin-dis-help">Alex Morgan sends the code once the refund is approved.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pin-api" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility &amp; API</h2>
+    <p class="doc-section-desc">The row is a labeled group and each box announces its own position, "Character 3 of 6", so a screen-reader user always knows where they are. Name the group through <code>data-pin-labelledby</code> pointing at the visible label, or <code>data-pin-label</code> when there is none. A wrong code sets <code>aria-invalid</code> on every box, where it belongs, rather than on the group. Split boxes are harder to use than one plain field for anyone typing with a switch or a screen reader, so reserve this pattern for short codes, and keep an ordinary text input for anything longer.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Attributes &amp; API</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;p class="form-label" id="code-label"&gt;Sign-in code&lt;/p&gt;
+&lt;div class="pin-input" data-pin="6"
+     data-pin-name="code"
+     data-pin-group="3"
+     data-pin-labelledby="code-label"&gt;&lt;/div&gt;
+
+&lt;!-- data-pin-type="text" allows letters; data-pin-mask hides the characters;
+     data-pin-disabled and data-pin-invalid set the states --&gt;
+
+const pin = WebziconUI.pinInput.init(el);
+pin.get();            // "482913"
+pin.set('482913');    // fill from script
+pin.clear();          // empty and focus the first box
+pin.invalid(true);    // mark every box; pin.invalid(false) clears it
+pin.disable();        // and pin.enable()
+
+el.addEventListener('webzicon:pin-complete', e =&gt; {
+    e.detail.value;   // "482913"
+});</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var out = document.getElementById('doc-pin-out');
+    var basic = document.getElementById('doc-pin-basic');
+    if (out && basic) {
+      basic.addEventListener('webzicon:pin-change', function (e) {
+        out.textContent = e.detail.value || '(empty)';
+      });
+    }
+    var status = document.getElementById('doc-pin-status');
+    var auto = document.getElementById('doc-pin-auto');
+    if (status && auto) {
+      auto.addEventListener('webzicon:pin-change', function (e) {
+        if (e.detail.complete) return;
+        auto.removeAttribute('data-pin-invalid');
+        status.className = 'form-help';
+        status.textContent = 'Waiting for four digits.';
+      });
+      auto.addEventListener('webzicon:pin-complete', function (e) {
+        if (e.detail.value === '0000') {
+          auto.setAttribute('data-pin-invalid', '');
+          status.className = 'form-error';
+          status.textContent = 'That code does not match. Check the receipt and try again.';
+        } else {
+          status.textContent = 'Complete: ' + e.detail.value + ' would be submitted now.';
+        }
+      });
+    }
+  });
+</script>

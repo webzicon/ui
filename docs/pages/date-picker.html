@@ -1,0 +1,529 @@
+<div class="doc-content" data-slug="date-picker" data-title="Date Picker">
+  <h1 class="sr-only" tabindex="-1">Date Picker — Webzicon UI documentation</h1>
+<section id="date-picker" class="doc-section">
+  <h2 class="doc-section-title">Date Picker</h2>
+  <p class="doc-requires"><span class="badge badge-blue">Requires webzicon-ui.js</span><span>Needs <code>webzicon-ui.js</code> for <code>data-date-picker</code>.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In the <a href="?page=packages#pkg-forms">Advanced form controls</a> (<code>webzicon-forms</code>) package. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A calendar dialog for choosing a date: a ship date, a deadline, the two ends of a promotion. The calendar earns its place when the day of the week matters, when a date is picked relative to today, or when someone is scanning for a free day. For a date people already know, use the <a href="?page=date-input">date input</a>. The field always accepts a typed date, so the calendar is the alternative rather than the only way in.</p>
+
+  <div id="date-picker-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use the date picker when someone is choosing a date rather than recalling one. The calendar helps when the day of the week matters, when the date is picked relative to today, or when some days are not on offer.</p>
+    <p class="doc-section-desc">For a date they already know, such as the day they bought something, use the <a href="?page=date-input">date input</a>. For a time, pair it with the <a href="?page=time-picker">time picker</a>. To show what is scheduled across a month rather than collect a date, use the <a href="?page=calendar">calendar</a>.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="dp-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">Put <code>data-date-picker</code> on a wrapper holding the field and an empty <code>.date-picker-toggle</code> button, which draws its own calendar icon. The value is written as <code>mm/dd/yyyy</code> unless you choose another format (below), and typing one directly works whether or not the calendar is ever opened. Inside the calendar, the arrows beside the month change it, and Today and Clear sit underneath.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: open it and go forward two months</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-dp-ship">Ship on</label>
+              <div class="date-picker" data-date-picker>
+                <input type="text" id="doc-dp-ship" class="form-input" placeholder="mm/dd/yyyy" aria-describedby="doc-dp-ship-help">
+                <button type="button" class="btn-icon btn-sm date-picker-toggle" aria-label="Choose the ship date"></button>
+              </div>
+              <p class="form-help" id="doc-dp-ship-help">For example, 12/14/2026.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-dp-ship"&gt;Ship on&lt;/label&gt;
+    &lt;div class="date-picker" data-date-picker&gt;
+      &lt;input type="text" id="doc-dp-ship" class="form-input" placeholder="mm/dd/yyyy" aria-describedby="doc-dp-ship-help"&gt;
+      &lt;button type="button" class="btn-icon btn-sm date-picker-toggle" aria-label="Choose the ship date"&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p class="form-help" id="doc-dp-ship-help"&gt;For example, 12/14/2026.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-date-picker]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.datePicker.init(el);
+
+el.addEventListener('webzicon:date-change', (event) =&gt; {
+    event.detail.value;
+    event.detail.iso;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="dp-format" class="doc-subsection">
+      <h2 class="doc-subsection-title">Other date formats and week starts</h2>
+      <p class="doc-section-desc"><code>data-date-format</code> sets how the field writes and reads a date: <code>mm</code>, <code>dd</code> and <code>yyyy</code> once each, in any order, with your own separators, such as <code>dd/mm/yyyy</code>, <code>dd.mm.yyyy</code> or <code>yyyy-mm-dd</code>. <code>data-date-week-start</code> sets the first day of the week, from <code>0</code> for Sunday (the default) to <code>6</code> for Saturday, so <code>1</code> starts it on Monday. The minimum, maximum and unavailable dates take the same format, or <code>yyyy-mm-dd</code> in any picker, and <code>webzicon:date-change</code> reports the date both ways: <code>detail.value</code> as written and <code>detail.iso</code> as <code>yyyy-mm-dd</code>.</p>
+      <p class="doc-section-desc">The month and day names, and the Today, Clear and month buttons, are in English in every format. Name the format in the field's hint, as below, because a date such as 03/04/2027 reads differently in different countries.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: a day-first date in a week that starts on Monday</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-dp-eu">Delivery date</label>
+              <div class="date-picker" data-date-picker data-date-format="dd/mm/yyyy" data-date-week-start="1" id="doc-dp-eu-picker">
+                <input type="text" id="doc-dp-eu" class="form-input" placeholder="dd/mm/yyyy" aria-describedby="doc-dp-eu-help">
+                <button type="button" class="btn-icon btn-sm date-picker-toggle" aria-label="Choose the delivery date"></button>
+              </div>
+              <p class="form-help" id="doc-dp-eu-help" role="status">Day first, for example 14/12/2026.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-dp-eu"&gt;Delivery date&lt;/label&gt;
+    &lt;div class="date-picker" data-date-picker data-date-format="dd/mm/yyyy" data-date-week-start="1" id="doc-dp-eu-picker"&gt;
+      &lt;input type="text" id="doc-dp-eu" class="form-input" placeholder="dd/mm/yyyy" aria-describedby="doc-dp-eu-help"&gt;
+      &lt;button type="button" class="btn-icon btn-sm date-picker-toggle" aria-label="Choose the delivery date"&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p class="form-help" id="doc-dp-eu-help" role="status"&gt;Day first, for example 14/12/2026.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* the app's side of webzicon:date-change: the value both ways */
+document.getElementById('doc-dp-eu-picker').addEventListener('webzicon:date-change', function (e) {
+  document.getElementById('doc-dp-eu-help').textContent = e.detail.value
+    ? 'Chosen: ' + e.detail.value + ' (sent to the server as ' + e.detail.iso + ').'
+    : 'Day first, for example 14/12/2026.';
+});
+var from = document.getElementById('doc-dp-from');
+var to = document.getElementById('doc-dp-to');
+var said = document.getElementById('doc-dp-promo-said');
+if (!from || !to || !said) return;
+var parse = function (t) {
+  var m = (t || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  return m ? new Date(+m[3], +m[1] - 1, +m[2]) : null;
+};
+function check() {
+  var a = parse(from.value);
+  var b = parse(to.value);
+  var bad = a &amp;&amp; b &amp;&amp; b &lt; a;
+  if (bad) to.setAttribute('aria-invalid', 'true');
+  else to.removeAttribute('aria-invalid');
+  said.className = bad ? 'form-error' : 'form-help';
+  said.textContent = bad ? 'The promotion must end on or after ' + from.value + '.'
+    : (a &amp;&amp; b ? 'Runs ' + from.value + ' to ' + to.value + '.' : 'Choose when the promotion ends.');
+}
+[from, to].forEach(function (f) {
+  f.addEventListener('change', check);
+  f.closest('.date-picker').addEventListener('webzicon:date-change', check);
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="dp-limits" class="doc-subsection">
+      <h2 class="doc-subsection-title">Days that are not on offer</h2>
+      <p class="doc-section-desc"><code>data-date-min</code> and <code>data-date-max</code> (as <code>mm/dd/yyyy</code> or <code>yyyy-mm-dd</code>) bound the dates, and <code>data-date-disabled</code> takes <code>weekends</code> and a list of single days. Unavailable days are dimmed and struck through, announced as unavailable, ignored by a click or <kbd>Enter</kbd>, and skipped by the arrow keys. Say the rule in help text too, because a typed date is still accepted and should be checked when the form is sent.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: weekdays in the next 60 days</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-dp-pickup">Pick up from the Portland warehouse</label>
+              <div class="date-picker" data-date-picker data-date-disabled="weekends" id="doc-dp-limits">
+                <input type="text" id="doc-dp-pickup" class="form-input" placeholder="mm/dd/yyyy" aria-describedby="doc-dp-pickup-help">
+                <button type="button" class="btn-icon btn-sm date-picker-toggle" aria-label="Choose the pickup date"></button>
+              </div>
+              <p class="form-help" id="doc-dp-pickup-help">Weekdays only, within the next 60 days.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-dp-pickup"&gt;Pick up from the Portland warehouse&lt;/label&gt;
+    &lt;div class="date-picker" data-date-picker data-date-disabled="weekends" id="doc-dp-limits"&gt;
+      &lt;input type="text" id="doc-dp-pickup" class="form-input" placeholder="mm/dd/yyyy" aria-describedby="doc-dp-pickup-help"&gt;
+      &lt;button type="button" class="btn-icon btn-sm date-picker-toggle" aria-label="Choose the pickup date"&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p class="form-help" id="doc-dp-pickup-help"&gt;Weekdays only, within the next 60 days.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('#doc-dp-limits');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.datePicker.init(el);
+
+el.addEventListener('webzicon:date-change', (event) =&gt; {
+    event.detail.value;
+    event.detail.iso;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="dp-range" class="doc-subsection">
+      <h2 class="doc-subsection-title">A range</h2>
+      <p class="doc-section-desc">Two pickers side by side is the honest way to collect a range: each end is a separate answer with its own label, and either can be corrected without disturbing the other. Say which is which, "Starts" and "Ends" rather than two fields called Date, and check the pair, because an end before the start is the mistake people actually make.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: an end before the start is caught</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <fieldset class="form-fieldset" id="doc-dp-promo" aria-describedby="doc-dp-promo-said">
+            <legend class="form-legend">Holiday promotion</legend>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="doc-dp-from">Starts</label>
+                <div class="date-picker" data-date-picker>
+                  <input type="text" id="doc-dp-from" class="form-input" placeholder="mm/dd/yyyy" value="12/01/2026">
+                  <button type="button" class="btn-icon btn-sm date-picker-toggle" aria-label="Choose the start date"></button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="doc-dp-to">Ends</label>
+                <div class="date-picker" data-date-picker>
+                  <input type="text" id="doc-dp-to" class="form-input" placeholder="mm/dd/yyyy">
+                  <button type="button" class="btn-icon btn-sm date-picker-toggle" aria-label="Choose the end date"></button>
+                </div>
+              </div>
+            </div>
+            <p class="form-help" id="doc-dp-promo-said" aria-live="polite">Choose when the promotion ends.</p>
+          </fieldset>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;fieldset class="form-fieldset" id="doc-dp-promo" aria-describedby="doc-dp-promo-said"&gt;
+  &lt;legend class="form-legend"&gt;Holiday promotion&lt;/legend&gt;
+  &lt;div class="form-grid"&gt;
+    &lt;div class="form-group"&gt;
+      &lt;label class="form-label" for="doc-dp-from"&gt;Starts&lt;/label&gt;
+      &lt;div class="date-picker" data-date-picker&gt;
+        &lt;input type="text" id="doc-dp-from" class="form-input" placeholder="mm/dd/yyyy" value="12/01/2026"&gt;
+        &lt;button type="button" class="btn-icon btn-sm date-picker-toggle" aria-label="Choose the start date"&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="form-group"&gt;
+      &lt;label class="form-label" for="doc-dp-to"&gt;Ends&lt;/label&gt;
+      &lt;div class="date-picker" data-date-picker&gt;
+        &lt;input type="text" id="doc-dp-to" class="form-input" placeholder="mm/dd/yyyy"&gt;
+        &lt;button type="button" class="btn-icon btn-sm date-picker-toggle" aria-label="Choose the end date"&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="form-help" id="doc-dp-promo-said" aria-live="polite"&gt;Choose when the promotion ends.&lt;/p&gt;
+&lt;/fieldset&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* the app's side of webzicon:date-change: the value both ways */
+document.getElementById('doc-dp-eu-picker').addEventListener('webzicon:date-change', function (e) {
+  document.getElementById('doc-dp-eu-help').textContent = e.detail.value
+    ? 'Chosen: ' + e.detail.value + ' (sent to the server as ' + e.detail.iso + ').'
+    : 'Day first, for example 14/12/2026.';
+});
+var from = document.getElementById('doc-dp-from');
+var to = document.getElementById('doc-dp-to');
+var said = document.getElementById('doc-dp-promo-said');
+if (!from || !to || !said) return;
+var parse = function (t) {
+  var m = (t || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  return m ? new Date(+m[3], +m[1] - 1, +m[2]) : null;
+};
+function check() {
+  var a = parse(from.value);
+  var b = parse(to.value);
+  var bad = a &amp;&amp; b &amp;&amp; b &lt; a;
+  if (bad) to.setAttribute('aria-invalid', 'true');
+  else to.removeAttribute('aria-invalid');
+  said.className = bad ? 'form-error' : 'form-help';
+  said.textContent = bad ? 'The promotion must end on or after ' + from.value + '.'
+    : (a &amp;&amp; b ? 'Runs ' + from.value + ' to ' + to.value + '.' : 'Choose when the promotion ends.');
+}
+[from, to].forEach(function (f) {
+  f.addEventListener('change', check);
+  f.closest('.date-picker').addEventListener('webzicon:date-change', check);
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="dp-states" class="doc-subsection">
+      <h2 class="doc-subsection-title">Sizes and states</h2>
+      <p class="doc-section-desc">Put <code>.form-input-sm</code> or <code>.form-input-lg</code> on the field and the calendar button follows it. A disabled or read-only field disables the button too, so the calendar cannot change a value the field will not take, and the button follows the field if that changes later. The button stays at the field's end edge, which is the left in right-to-left text, and the month arrows turn to match.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: each size, and a fixed date</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields stack">
+            <span class="doc-size doc-size-block"><span class="date-picker" data-date-picker><input type="text" class="form-input form-input-sm" value="12/14/2026" aria-label="Ship date, small"><button type="button" class="btn-icon btn-sm date-picker-toggle" aria-label="Choose the ship date, small"></button></span><span class="doc-size-tag">form-input-sm</span></span>
+            <span class="doc-size doc-size-block"><span class="date-picker" data-date-picker><input type="text" class="form-input" value="12/14/2026" aria-label="Ship date, default"><button type="button" class="btn-icon btn-sm date-picker-toggle" aria-label="Choose the ship date, default"></button></span><span class="doc-size-tag doc-size-default">default</span></span>
+            <span class="doc-size doc-size-block"><span class="date-picker" data-date-picker><input type="text" class="form-input form-input-lg" value="12/14/2026" aria-label="Ship date, large"><button type="button" class="btn-icon btn-sm date-picker-toggle" aria-label="Choose the ship date, large"></button></span><span class="doc-size-tag">form-input-lg</span></span>
+            <div class="form-group">
+              <label class="form-label" for="doc-dp-fixed">Shipped on</label>
+              <div class="date-picker" data-date-picker>
+                <input type="text" id="doc-dp-fixed" class="form-input" value="11/24/2026" readonly aria-describedby="doc-dp-fixed-help">
+                <button type="button" class="btn-icon btn-sm date-picker-toggle" aria-label="Choose the shipped date"></button>
+              </div>
+              <p class="form-help" id="doc-dp-fixed-help">Recorded by the carrier.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields stack"&gt;
+  &lt;span class="date-picker" data-date-picker&gt;&lt;input type="text" class="form-input form-input-sm" value="12/14/2026" aria-label="Ship date, small"&gt;&lt;button type="button" class="btn-icon btn-sm date-picker-toggle" aria-label="Choose the ship date, small"&gt;&lt;/button&gt;&lt;/span&gt;
+  &lt;span class="date-picker" data-date-picker&gt;&lt;input type="text" class="form-input" value="12/14/2026" aria-label="Ship date, default"&gt;&lt;button type="button" class="btn-icon btn-sm date-picker-toggle" aria-label="Choose the ship date, default"&gt;&lt;/button&gt;&lt;/span&gt;
+  &lt;span class="date-picker" data-date-picker&gt;&lt;input type="text" class="form-input form-input-lg" value="12/14/2026" aria-label="Ship date, large"&gt;&lt;button type="button" class="btn-icon btn-sm date-picker-toggle" aria-label="Choose the ship date, large"&gt;&lt;/button&gt;&lt;/span&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-dp-fixed"&gt;Shipped on&lt;/label&gt;
+    &lt;div class="date-picker" data-date-picker&gt;
+      &lt;input type="text" id="doc-dp-fixed" class="form-input" value="11/24/2026" readonly aria-describedby="doc-dp-fixed-help"&gt;
+      &lt;button type="button" class="btn-icon btn-sm date-picker-toggle" aria-label="Choose the shipped date"&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p class="form-help" id="doc-dp-fixed-help"&gt;Recorded by the carrier.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-date-picker]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.datePicker.init(el);
+
+el.addEventListener('webzicon:date-change', (event) =&gt; {
+    event.detail.value;
+    event.detail.iso;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="dp-keyboard" class="doc-subsection">
+    <h2 class="doc-subsection-title">How the keys work</h2>
+    <p class="doc-section-desc">Inside the calendar the left and right arrows move a day and the up and down arrows a week (passing over days that are not on offer), <kbd>Page Up</kbd> and <kbd>Page Down</kbd> move a month, <kbd>Home</kbd> and <kbd>End</kbd> jump to the start and end of the week, <kbd>Enter</kbd> or <kbd>Space</kbd> selects, and <kbd>Escape</kbd> closes and returns focus to the button it came from. In right-to-left text the left and right arrows follow what the eye sees, since the week runs from the right.</p>
+    <div class="doc-callout doc-callout-info">
+      <div>A calendar grid is a lot of tab stops if it is built wrong. This one is a single stop with arrow-key movement inside it, the same as a <a href="?page=tables">table</a> with row navigation, so someone tabbing past a date field passes one control, not forty-two. The month arrows, Today and Clear are ordinary buttons around it.</div>
+    </div>
+  </div>
+
+  <div id="dp-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The text field is the accessible route and the calendar is the convenience. Someone can type the date and never open the dialog, which is why the field is a real input with a real label rather than a read-only box that only the calendar can fill. Say the expected format in help text, since <code>mm/dd/yyyy</code> is a convention rather than something anyone can infer.</p>
+    <p class="doc-section-desc">The calendar button has its own label naming which date it chooses, so two pickers on one page are distinguishable, and the dialog takes the same name. Choosing a date fires <code>webzicon:date-change</code>, and the field updates so the change shows where people are looking. If a typed date is out of range, say so in a <code>.form-error</code> under the field, as the promotion example does for an end before the start.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Attributes &amp; API</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;label class="form-label" for="ship"&gt;Ship on&lt;/label&gt;
+&lt;div class="date-picker" data-date-picker
+     data-date-min="2026-12-01" data-date-max="2027-01-31"
+     data-date-disabled="weekends,12/25/2026"&gt;
+    &lt;input type="text" id="ship" class="form-input" placeholder="mm/dd/yyyy"&gt;
+    &lt;button type="button" class="btn-icon btn-sm date-picker-toggle"
+            aria-label="Choose the ship date"&gt;&lt;/button&gt;
+&lt;/div&gt;
+
+el.addEventListener('webzicon:date-change', (event) =&gt; {
+    event.detail.value;   // as written ('mm/dd/yyyy' unless data-date-format), or '' after Clear
+    event.detail.iso;     // always 'yyyy-mm-dd', or ''
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  /* runs before the library sets the picker up, so the limits are always
+     today and the next 60 days */
+  (function () {
+    var limits = document.getElementById('doc-dp-limits');
+    if (!limits) return;
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+    var iso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+    var today = new Date();
+    var last = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 60);
+    limits.setAttribute('data-date-min', iso(today));
+    limits.setAttribute('data-date-max', iso(last));
+  })();
+
+  WebziconDocs.ready(function () {
+    /* the app's side of webzicon:date-change: the value both ways */
+    document.getElementById('doc-dp-eu-picker').addEventListener('webzicon:date-change', function (e) {
+      document.getElementById('doc-dp-eu-help').textContent = e.detail.value
+        ? 'Chosen: ' + e.detail.value + ' (sent to the server as ' + e.detail.iso + ').'
+        : 'Day first, for example 14/12/2026.';
+    });
+    var from = document.getElementById('doc-dp-from');
+    var to = document.getElementById('doc-dp-to');
+    var said = document.getElementById('doc-dp-promo-said');
+    if (!from || !to || !said) return;
+    var parse = function (t) {
+      var m = (t || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      return m ? new Date(+m[3], +m[1] - 1, +m[2]) : null;
+    };
+    function check() {
+      var a = parse(from.value);
+      var b = parse(to.value);
+      var bad = a && b && b < a;
+      if (bad) to.setAttribute('aria-invalid', 'true');
+      else to.removeAttribute('aria-invalid');
+      said.className = bad ? 'form-error' : 'form-help';
+      said.textContent = bad ? 'The promotion must end on or after ' + from.value + '.'
+        : (a && b ? 'Runs ' + from.value + ' to ' + to.value + '.' : 'Choose when the promotion ends.');
+    }
+    [from, to].forEach(function (f) {
+      f.addEventListener('change', check);
+      f.closest('.date-picker').addEventListener('webzicon:date-change', check);
+    });
+  });
+</script>
+
+<section id="date-picker-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">The calendar grid is a single tab stop, and the month arrows, Today and Clear are ordinary buttons around it. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Date Picker keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">On the calendar button, opens the calendar with focus on the chosen date, or on today when the field is empty.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd></th><td class="desc">Moves to the previous or next day that is on offer, passing over unavailable days. In right-to-left text the two keys swap so they follow the week as drawn.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></th><td class="desc">Moves to the same weekday in the previous or next week, passing over weeks where that day is unavailable.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>PageUp</kbd> <span class="doc-kb-or">or</span> <kbd>PageDown</kbd></th><td class="desc">Moves to the previous or next month on the same day number, or to that month's last day when it is shorter.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Home</kbd> <span class="doc-kb-or">or</span> <kbd>End</kbd></th><td class="desc">Moves to the Sunday or the Saturday of the current week.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">Chooses the focused day, closes the calendar and returns focus to the calendar button. An unavailable day is ignored.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Escape</kbd></th><td class="desc">Closes the calendar and returns focus to the calendar button.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="date-picker-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Date Picker classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.date-picker</code></td><td>Component</td><td class="desc">Wrapper around the field and its calendar dialog.</td></tr>
+        <tr><td><code>.date-picker-toggle</code></td><td>Part, inside <code>.date-picker</code></td><td class="desc"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="date-picker-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;form-group&quot;></code>
+          <span class="anatomy-role">One field and everything belonging to it: label, control, help, error.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;label class=&quot;form-label&quot;></code>
+            <span class="anatomy-role">The label; connect it to its control with <code>for</code>.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;date-picker&quot; data-date-picker></code>
+            <span class="anatomy-role">Wrapper around the field and its calendar dialog.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;input class=&quot;form-input&quot;></code>
+              <span class="anatomy-role">A text-like input.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;button class=&quot;btn-icon btn-sm date-picker-toggle&quot;></code>
+              <span class="anatomy-role">Square icon-only button — it needs its own accessible name.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;p class=&quot;form-help&quot;></code>
+            <span class="anatomy-role">Guidance shown under the control.</span>
+          </div>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="date-picker-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="date-picker-js-datePicker" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.datePicker</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-date-picker]');
+
+// call it yourself — after adding markup, or to drive it
+WebziconUI.datePicker.init(el);
+
+el.addEventListener('webzicon:date-change', (event) => {
+    event.detail.value;
+    event.detail.iso;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-date</code></td><td>Option</td><td class="desc">The day's date (mm/dd/yyyy), on each day button in the calendar grid.</td></tr>
+        <tr><td><code>data-date-disabled</code></td><td>Option</td><td class="desc">Days that cannot be chosen: weekends and/or a comma list of dates.</td></tr>
+        <tr><td><code>data-date-format</code></td><td>Option</td><td class="desc">How the field writes and reads a date: mm, dd and yyyy once each, in any order, with any separators (mm/dd/yyyy when not set).</td></tr>
+        <tr><td><code>data-date-max</code></td><td>Option</td><td class="desc">The latest date that can be chosen, as yyyy-mm-dd or in the field's format.</td></tr>
+        <tr><td><code>data-date-min</code></td><td>Option</td><td class="desc">The earliest date that can be chosen, as yyyy-mm-dd or in the field's format.</td></tr>
+        <tr><td><code>data-date-picker</code></td><td>Option</td><td class="desc">Attaches the calendar dialog to the date field.</td></tr>
+        <tr><td><code>data-date-week-start</code></td><td>Option</td><td class="desc">The first day of the week, 0 (Sunday, the default) to 6 (Saturday).</td></tr>
+        <tr><td><code>data-placement</code></td><td>State</td><td class="desc">Written by the library — style or assert against it.</td></tr>
+      </tbody>
+    </table>
+    <table class="doc-prop-table">
+      <thead><tr><th>Event</th><th>event.detail</th><th class="desc">When it fires</th></tr></thead>
+      <tbody>
+        <tr><td><code>webzicon:date-change</code></td><td><code>value</code>, <code>iso</code></td><td class="desc">A date was chosen from the calendar dialog; detail.value is as written in the field's format and detail.iso is yyyy-mm-dd (both empty after Clear).</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/date-picker.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Date%20Picker&amp;body=Page%3A%20Date%20Picker%20(%3Fpage%3Ddate-picker)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fdate-picker.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=date-input">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Date Input</span>
+      <span class="doc-pager-group">Pickers &amp; Rich Inputs</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=input-mask">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Input Masking</span>
+      <span class="doc-pager-group">Pickers &amp; Rich Inputs</span>
+    </a>
+</nav>
+</div>

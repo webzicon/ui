@@ -1,0 +1,448 @@
+<section id="board" class="doc-section">
+  <h2 class="doc-section-title">Board</h2>
+  <p class="doc-section-desc">A task board lays work out in columns by stage, such as To do, In progress and Done, and each column is a list of task cards. The board itself is pure layout. The columns share the width on a desktop and become a strip you swipe through on a phone. Once a column is wide enough, its cards sit side by side, so the whole board fits on one screen at every size. With the <a href="drag-and-drop.html">drag and drop</a> package, people can also drag cards from one column to another.</p>
+
+  <div id="board-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a board when people move a modest number of items through a few stages and want to see at a glance where everything stands: fulfillment tasks, support requests, a content calendar. Four or five columns of a few dozen cards each is the comfortable range.</p>
+    <p class="doc-section-desc">For hundreds of records, or work people sort and filter by many fields, use a <a href="tables.html">table</a> with a status column instead: a board cannot sort, and a long column is harder to scan than a table. For the stages of one item, use a <a href="stepper.html">stepper</a> or a <a href="timeline.html">timeline</a>.</p>
+  </div>
+
+  <div id="bd-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Basic</h2>
+    <p class="doc-section-desc">A <code>.board</code> holds a <code>.board-lanes</code> row of <code>.board-lane</code> sections. Each lane has a <code>.board-lane-header</code> with a <code>.board-lane-title</code> heading and a count, then a <code>.board-cards</code> list. Each card is a <a href="cards.html#card-interactive">clickable card</a> (<code>.card.card-interactive.board-card</code>) whose title is the stretched link, so a click anywhere on the card opens the task. A <code>.board-card-meta</code> row below the title holds a badge and the <code>.board-card-owner</code>, which is an <a href="avatar.html">avatar</a> with the person's first name.</p>
+    <p class="doc-section-desc">A column with nothing in it shows a <code>.board-empty</code> note after its list, as Done does here, so an empty column reads as finished business rather than a broken page. Your script shows and hides the note as cards come and go.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Preview</span></div>
+      <div class="doc-example-preview">
+        <div class="board" style="width:100%;">
+          <div class="board-lanes">
+          <section class="board-lane" data-lane="todo" aria-labelledby="bd-todo">
+            <div class="board-lane-header">
+              <h3 id="bd-todo" class="board-lane-title">To do</h3>
+              <span class="badge badge-gray" data-count>2<span class="sr-only"> tasks</span></span>
+            </div>
+            <ul class="board-cards">
+              <li class="card card-interactive board-card" data-owner="dana">
+                <a class="stretched-link board-card-title" href="#bd-basic">Confirm delivery window for WZ-2026-0041</a>
+                <div class="board-card-meta">
+                  <span class="badge badge-amber">Due today</span>
+                  <span class="board-card-owner"><span class="avatar avatar-sm" aria-hidden="true"><img src="/images/people/dana-mitchell.webp" alt=""></span><span><span class="sr-only">Assigned to </span>Dana<span class="sr-only"> Mitchell</span></span></span>
+                </div>
+              </li>
+              <li class="card card-interactive board-card" data-owner="kim">
+                <a class="stretched-link board-card-title" href="#bd-basic">Chase missing proof of address</a>
+                <div class="board-card-meta">
+                  <span class="badge badge-gray">Accounts</span>
+                  <span class="board-card-owner"><span class="avatar avatar-sm" aria-hidden="true"><img src="/images/people/kim-lee.webp" alt=""></span><span><span class="sr-only">Assigned to </span>Kim<span class="sr-only"> Lee</span></span></span>
+                </div>
+              </li>
+            </ul>
+            <p class="board-empty hidden">Nothing to start.</p>
+          </section>
+          <section class="board-lane" data-lane="doing" aria-labelledby="bd-doing">
+            <div class="board-lane-header">
+              <h3 id="bd-doing" class="board-lane-title">In progress</h3>
+              <span class="badge badge-gray" data-count>1<span class="sr-only"> task</span></span>
+            </div>
+            <ul class="board-cards">
+              <li class="card card-interactive board-card" data-owner="thomas">
+                <a class="stretched-link board-card-title" href="#bd-basic">Pack and label WZ-2026-0039</a>
+                <div class="board-card-meta">
+                  <span class="badge badge-gray">Shipping</span>
+                  <span class="board-card-owner"><span class="avatar avatar-sm" aria-hidden="true">TB</span><span><span class="sr-only">Assigned to </span>Thomas<span class="sr-only"> Brennan</span></span></span>
+                </div>
+              </li>
+            </ul>
+            <p class="board-empty hidden">Nothing under way.</p>
+          </section>
+          <section class="board-lane" data-lane="done" aria-labelledby="bd-done">
+            <div class="board-lane-header">
+              <h3 id="bd-done" class="board-lane-title">Done</h3>
+              <span class="badge badge-gray" data-count>0<span class="sr-only"> tasks</span></span>
+            </div>
+            <ul class="board-cards">
+            </ul>
+            <p class="board-empty">Nothing finished yet today.</p>
+          </section>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="bd-sizes" class="doc-subsection">
+    <h2 class="doc-subsection-title">From a phone to a 4K screen</h2>
+    <p class="doc-section-desc">The board measures its own width rather than the window's, so it behaves the same beside a sidebar as on its own. Each column is at least <code>--board-lane-min</code> wide (13rem). Below 52rem the columns become a strip that snaps column by column. Each column takes most of the width, so the next one peeks in to show there is more, and only the strip scrolls sideways, never the page. Once a column is wider than two cards of <code>--board-card-min</code> (15rem), its cards sit side by side, two or three across on a large monitor. <code>--board-lane-bg</code> sets the column background, which differs from the cards so they stand out, and <code>--board-gap</code> sets the space between columns.</p>
+    <p class="doc-section-desc">A <code>.board-toolbar</code> above the columns holds filters. Here each person is a <code>.board-person</code> button with an avatar, a <code>.board-person-text</code> name and a <code>.board-person-role</code> job title. Below a 56rem board the text shrinks away and only the avatars show, while screen readers still read the names, and a <a href="tooltip.html">tooltip</a> shows them to everyone else. Pick a width below to see each stage, then pick a person: the columns with nothing for them show their empty note.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Resize the board</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-board-demo">
+        <div class="doc-board-controls">
+          <div class="btn-group" role="group" aria-label="Board width" data-segmented id="bs-width">
+            <button type="button" class="btn btn-outline" aria-pressed="false" value="23.4375rem">Phone</button>
+            <button type="button" class="btn btn-outline" aria-pressed="false" value="48rem">Tablet</button>
+            <button type="button" class="btn btn-outline" aria-pressed="true" value="">Full width</button>
+          </div>
+          <p class="doc-board-readout" id="bs-readout" aria-live="polite"></p>
+        </div>
+        <div class="doc-board-frame" id="bs-frame">
+          <div class="board" id="bs-board">
+            <div class="board-toolbar">
+              <div class="btn-group" role="group" aria-label="Show tasks for" data-segmented id="bs-people">
+                <button type="button" class="btn btn-outline" aria-pressed="true" value="all">Everyone</button>
+            <button type="button" class="btn btn-outline board-person" aria-pressed="false" value="dana" data-tooltip-title="Dana Mitchell" data-tooltip="Team lead. Shows only Dana's tasks." data-tooltip-pos="bottom">
+              <span class="avatar avatar-sm" aria-hidden="true"><img src="/images/people/dana-mitchell.webp" alt=""></span>
+              <span class="board-person-text"><span>Dana Mitchell</span><span class="board-person-role">Team lead</span></span>
+            </button>
+            <button type="button" class="btn btn-outline board-person" aria-pressed="false" value="kim" data-tooltip-title="Kim Lee" data-tooltip="Finance specialist. Shows only Kim's tasks." data-tooltip-pos="bottom">
+              <span class="avatar avatar-sm" aria-hidden="true"><img src="/images/people/kim-lee.webp" alt=""></span>
+              <span class="board-person-text"><span>Kim Lee</span><span class="board-person-role">Finance specialist</span></span>
+            </button>
+            <button type="button" class="btn btn-outline board-person" aria-pressed="false" value="maria" data-tooltip-title="Maria Alvarez" data-tooltip="Catalog manager. Shows only Maria's tasks." data-tooltip-pos="bottom">
+              <span class="avatar avatar-sm" aria-hidden="true"><img src="/images/people/maria-alvarez.webp" alt=""></span>
+              <span class="board-person-text"><span>Maria Alvarez</span><span class="board-person-role">Catalog manager</span></span>
+            </button>
+            <button type="button" class="btn btn-outline board-person" aria-pressed="false" value="thomas" data-tooltip-title="Thomas Brennan" data-tooltip="Operations coordinator. Shows only Thomas's tasks." data-tooltip-pos="bottom">
+              <span class="avatar avatar-sm" aria-hidden="true">TB</span>
+              <span class="board-person-text"><span>Thomas Brennan</span><span class="board-person-role">Operations coordinator</span></span>
+            </button>
+              </div>
+            </div>
+            <div class="board-lanes">
+            <section class="board-lane" data-lane="todo" aria-labelledby="bs-todo">
+              <div class="board-lane-header">
+                <h3 id="bs-todo" class="board-lane-title">To do</h3>
+                <span class="badge badge-gray" data-count>3<span class="sr-only"> tasks</span></span>
+              </div>
+              <ul class="board-cards">
+                <li class="card card-interactive board-card" data-owner="dana">
+                  <a class="stretched-link board-card-title" href="#bd-sizes">Confirm delivery window for WZ-2026-0041</a>
+                  <div class="board-card-meta">
+                    <span class="badge badge-amber">Due today</span>
+                    <span class="board-card-owner"><span class="avatar avatar-sm" aria-hidden="true"><img src="/images/people/dana-mitchell.webp" alt=""></span><span><span class="sr-only">Assigned to </span>Dana<span class="sr-only"> Mitchell</span></span></span>
+                  </div>
+                </li>
+                <li class="card card-interactive board-card" data-owner="kim">
+                  <a class="stretched-link board-card-title" href="#bd-sizes">Chase missing proof of address</a>
+                  <div class="board-card-meta">
+                    <span class="badge badge-gray">Accounts</span>
+                    <span class="board-card-owner"><span class="avatar avatar-sm" aria-hidden="true"><img src="/images/people/kim-lee.webp" alt=""></span><span><span class="sr-only">Assigned to </span>Kim<span class="sr-only"> Lee</span></span></span>
+                  </div>
+                </li>
+                <li class="card card-interactive board-card" data-owner="maria">
+                  <a class="stretched-link board-card-title" href="#bd-sizes">Reprice standing desks after supplier change</a>
+                  <div class="board-card-meta">
+                    <span class="badge badge-gray">Catalog</span>
+                    <span class="board-card-owner"><span class="avatar avatar-sm" aria-hidden="true"><img src="/images/people/maria-alvarez.webp" alt=""></span><span><span class="sr-only">Assigned to </span>Maria<span class="sr-only"> Alvarez</span></span></span>
+                  </div>
+                </li>
+              </ul>
+              <p class="board-empty hidden">Nothing here for this person.</p>
+            </section>
+            <section class="board-lane" data-lane="doing" aria-labelledby="bs-doing">
+              <div class="board-lane-header">
+                <h3 id="bs-doing" class="board-lane-title">In progress</h3>
+                <span class="badge badge-gray" data-count>2<span class="sr-only"> tasks</span></span>
+              </div>
+              <ul class="board-cards">
+                <li class="card card-interactive board-card" data-owner="thomas">
+                  <a class="stretched-link board-card-title" href="#bd-sizes">Pack and label WZ-2026-0039</a>
+                  <div class="board-card-meta">
+                    <span class="badge badge-gray">Shipping</span>
+                    <span class="board-card-owner"><span class="avatar avatar-sm" aria-hidden="true">TB</span><span><span class="sr-only">Assigned to </span>Thomas<span class="sr-only"> Brennan</span></span></span>
+                  </div>
+                </li>
+                <li class="card card-interactive board-card" data-owner="kim">
+                  <a class="stretched-link board-card-title" href="#bd-sizes">Credit review for Delgado, Rosa</a>
+                  <div class="board-card-meta">
+                    <span class="badge badge-red">Blocked</span>
+                    <span class="board-card-owner"><span class="avatar avatar-sm" aria-hidden="true"><img src="/images/people/kim-lee.webp" alt=""></span><span><span class="sr-only">Assigned to </span>Kim<span class="sr-only"> Lee</span></span></span>
+                  </div>
+                </li>
+              </ul>
+              <p class="board-empty hidden">Nothing here for this person.</p>
+            </section>
+            <section class="board-lane" data-lane="done" aria-labelledby="bs-done">
+              <div class="board-lane-header">
+                <h3 id="bs-done" class="board-lane-title">Done</h3>
+                <span class="badge badge-gray" data-count>2<span class="sr-only"> tasks</span></span>
+              </div>
+              <ul class="board-cards">
+                <li class="card card-interactive board-card" data-owner="dana">
+                  <a class="stretched-link board-card-title" href="#bd-sizes">Ship WZ-2026-0042</a>
+                  <div class="board-card-meta">
+                    <span class="badge badge-gray">Shipping</span>
+                    <span class="board-card-owner"><span class="avatar avatar-sm" aria-hidden="true"><img src="/images/people/dana-mitchell.webp" alt=""></span><span><span class="sr-only">Assigned to </span>Dana<span class="sr-only"> Mitchell</span></span></span>
+                  </div>
+                </li>
+                <li class="card card-interactive board-card" data-owner="maria">
+                  <a class="stretched-link board-card-title" href="#bd-sizes">Update the returns policy page</a>
+                  <div class="board-card-meta">
+                    <span class="badge badge-gray">Catalog</span>
+                    <span class="board-card-owner"><span class="avatar avatar-sm" aria-hidden="true"><img src="/images/people/maria-alvarez.webp" alt=""></span><span><span class="sr-only">Assigned to </span>Maria<span class="sr-only"> Alvarez</span></span></span>
+                  </div>
+                </li>
+              </ul>
+              <p class="board-empty hidden">Nothing here for this person.</p>
+            </section>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="bd-move" class="doc-subsection">
+    <h2 class="doc-subsection-title">Moving cards</h2>
+    <p class="doc-section-desc">People move cards in two ways, and a board needs both. The <a href="drag-and-drop.html">drag and drop</a> package (<code>webzicon-drag</code>) does the dragging: put <code>data-drag-list</code> with one shared name on every <code>.board-cards</code>, and people can drag a card to another column or to a new place in its own. A mouse starts dragging after a few pixels, so a plain click still opens the card. A finger presses and holds for a moment, so a swipe still scrolls the columns. The other cards slide aside, the column under the card is outlined, and screen readers hear where the card landed.</p>
+    <p class="doc-section-desc">Dragging alone shuts out keyboard and switch users and is fiddly on a small phone (WCAG 2.5.7), so each card also keeps a <a href="menu.html">menu</a> that moves it to another column. Try both on the board below.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Drag a card, or use its menu</span></div>
+      <div class="doc-example-preview">
+        <div class="board" id="bm-board" style="width:100%;">
+          <div class="board-lanes">
+          <section class="board-lane" data-lane="todo" aria-labelledby="bm-todo">
+            <div class="board-lane-header">
+              <h3 id="bm-todo" class="board-lane-title">To do</h3>
+              <span class="badge badge-gray" data-count>2<span class="sr-only"> tasks</span></span>
+            </div>
+            <ul class="board-cards" data-drag-list="bm">
+              <li class="card card-interactive board-card" data-owner="dana">
+                <div class="board-card-head">
+                  <a class="stretched-link board-card-title" href="#bd-move">Confirm delivery window for WZ-2026-0041</a>
+                  <div class="menu" data-menu>
+                    <button type="button" class="btn-icon btn-sm menu-trigger" aria-label="Move Confirm delivery window for WZ-2026-0041"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM12.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM18.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" /></svg></button>
+                    <div class="menu-list hidden">
+                      <div class="menu-header">Move to</div>
+                      <button type="button" class="menu-item" data-move="todo">To do</button>
+                      <button type="button" class="menu-item" data-move="doing">In progress</button>
+                      <button type="button" class="menu-item" data-move="done">Done</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="board-card-meta">
+                  <span class="badge badge-amber">Due today</span>
+                  <span class="board-card-owner"><span class="avatar avatar-sm" aria-hidden="true"><img src="/images/people/dana-mitchell.webp" alt=""></span><span><span class="sr-only">Assigned to </span>Dana<span class="sr-only"> Mitchell</span></span></span>
+                </div>
+              </li>
+              <li class="card card-interactive board-card" data-owner="kim">
+                <div class="board-card-head">
+                  <a class="stretched-link board-card-title" href="#bd-move">Chase missing proof of address</a>
+                  <div class="menu" data-menu>
+                    <button type="button" class="btn-icon btn-sm menu-trigger" aria-label="Move Chase missing proof of address"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM12.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM18.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" /></svg></button>
+                    <div class="menu-list hidden">
+                      <div class="menu-header">Move to</div>
+                      <button type="button" class="menu-item" data-move="todo">To do</button>
+                      <button type="button" class="menu-item" data-move="doing">In progress</button>
+                      <button type="button" class="menu-item" data-move="done">Done</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="board-card-meta">
+                  <span class="badge badge-gray">Accounts</span>
+                  <span class="board-card-owner"><span class="avatar avatar-sm" aria-hidden="true"><img src="/images/people/kim-lee.webp" alt=""></span><span><span class="sr-only">Assigned to </span>Kim<span class="sr-only"> Lee</span></span></span>
+                </div>
+              </li>
+            </ul>
+            <p class="board-empty hidden">Nothing to start.</p>
+          </section>
+          <section class="board-lane" data-lane="doing" aria-labelledby="bm-doing">
+            <div class="board-lane-header">
+              <h3 id="bm-doing" class="board-lane-title">In progress</h3>
+              <span class="badge badge-gray" data-count>1<span class="sr-only"> task</span></span>
+            </div>
+            <ul class="board-cards" data-drag-list="bm">
+              <li class="card card-interactive board-card" data-owner="thomas">
+                <div class="board-card-head">
+                  <a class="stretched-link board-card-title" href="#bd-move">Pack and label WZ-2026-0039</a>
+                  <div class="menu" data-menu>
+                    <button type="button" class="btn-icon btn-sm menu-trigger" aria-label="Move Pack and label WZ-2026-0039"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM12.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM18.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" /></svg></button>
+                    <div class="menu-list hidden">
+                      <div class="menu-header">Move to</div>
+                      <button type="button" class="menu-item" data-move="todo">To do</button>
+                      <button type="button" class="menu-item" data-move="doing">In progress</button>
+                      <button type="button" class="menu-item" data-move="done">Done</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="board-card-meta">
+                  <span class="badge badge-gray">Shipping</span>
+                  <span class="board-card-owner"><span class="avatar avatar-sm" aria-hidden="true">TB</span><span><span class="sr-only">Assigned to </span>Thomas<span class="sr-only"> Brennan</span></span></span>
+                </div>
+              </li>
+            </ul>
+            <p class="board-empty hidden">Nothing under way.</p>
+          </section>
+          <section class="board-lane" data-lane="done" aria-labelledby="bm-done">
+            <div class="board-lane-header">
+              <h3 id="bm-done" class="board-lane-title">Done</h3>
+              <span class="badge badge-gray" data-count>1<span class="sr-only"> task</span></span>
+            </div>
+            <ul class="board-cards" data-drag-list="bm">
+              <li class="card card-interactive board-card" data-owner="dana">
+                <div class="board-card-head">
+                  <a class="stretched-link board-card-title" href="#bd-move">Ship WZ-2026-0042</a>
+                  <div class="menu" data-menu>
+                    <button type="button" class="btn-icon btn-sm menu-trigger" aria-label="Move Ship WZ-2026-0042"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM12.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM18.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" /></svg></button>
+                    <div class="menu-list hidden">
+                      <div class="menu-header">Move to</div>
+                      <button type="button" class="menu-item" data-move="todo">To do</button>
+                      <button type="button" class="menu-item" data-move="doing">In progress</button>
+                      <button type="button" class="menu-item" data-move="done">Done</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="board-card-meta">
+                  <span class="badge badge-gray">Shipping</span>
+                  <span class="board-card-owner"><span class="avatar avatar-sm" aria-hidden="true"><img src="/images/people/dana-mitchell.webp" alt=""></span><span><span class="sr-only">Assigned to </span>Dana<span class="sr-only"> Mitchell</span></span></span>
+                </div>
+              </li>
+            </ul>
+            <p class="board-empty hidden">Nothing finished yet today.</p>
+          </section>
+          </div>
+          <p id="bm-status" class="sr-only" role="status"></p>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <p class="doc-section-desc">The library moves the card; your script keeps everything around it up to date. When a card lands somewhere new, the item fires <code>webzicon:drag-drop</code>, carrying the card, the list it left, the list it landed in and its new position. The listener below updates both columns' counts and saves the move. If your application refuses a move (a task that may not skip review, say), call <code>event.preventDefault()</code> inside the listener and the card slides back. That call has to happen right away, so when you must ask a server first, accept the drop and move the card back yourself if the answer is no.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">After a drop</span></div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">const board = document.querySelector('.board');
+board.addEventListener('webzicon:drag-drop', (event) =&gt; {
+  const { item, to, index } = event.detail;
+  if (to.closest('[data-lane="done"]') &amp;&amp; !item.dataset.reviewed) {
+    event.preventDefault(); // not reviewed yet: the card goes back
+    return;
+  }
+  updateCounts();
+  saveMove(item.dataset.id, to.closest('.board-lane').dataset.lane, index);
+});</pre></div>
+    </div>
+    <p class="doc-section-desc">The menu's script moves the card into the other list, updates both counts and tells screen reader users what happened through a status message. Moving an element takes focus away with it, so give focus back to the card's menu button afterwards. The <a href="../templates/task-board.html">Task board template</a> shows both ways working, with the person filter from the previous section.</p>
+  </div>
+
+  <div id="bd-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Make each column a <code>&lt;section&gt;</code> named by its heading and each set of cards a <code>&lt;ul&gt;</code>, so a screen reader user hears "To do, list, 2 items" and can jump between columns by heading. Write the count as a number with hidden words ("2<code>&lt;span class="sr-only"&gt; tasks&lt;/span&gt;</code>"), because a bare "2" means nothing read aloud. Name the person on every card in text, as the first name beside the avatar with the rest hidden, since initials or a photo alone identify nobody to someone who cannot see them.</p>
+    <p class="doc-section-desc">Every drag has a menu that does the same, so nobody needs a mouse or a steady finger. The drag package announces each drop through its own status message, using the column's heading and the card's title. Badges should mean one thing each across the board: keep the colors for state, such as amber for due soon and red for blocked, and leave topic labels gray. A column's color never stands in for a word; the heading says which column it is.</p>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    function reduced() {
+      var m = document.documentElement.getAttribute('data-motion');
+      if (m) return m === 'reduced';
+      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    /* counts and empty notes for every column of a board, and each card's
+       menu without the column the card is already in */
+    function tally(board, who) {
+      var shownAll = 0;
+      board.querySelectorAll('.board-lane').forEach(function (lane) {
+        var cards = lane.querySelectorAll('.board-card:not(.hidden)');
+        var count = lane.querySelector('[data-count]');
+        count.firstChild.nodeValue = cards.length;
+        count.lastChild.textContent = cards.length === 1 ? ' task' : ' tasks';
+        var empty = lane.querySelector('.board-empty');
+        if (empty) {
+          if (who) empty.textContent = 'Nothing here for ' + who + '.';
+          empty.classList.toggle('hidden', cards.length > 0);
+        }
+        lane.querySelectorAll('[data-move]').forEach(function (item) {
+          var same = item.getAttribute('data-move') === lane.getAttribute('data-lane');
+          item.classList.toggle('hidden', same);
+          item.disabled = same;
+        });
+        shownAll += cards.length;
+      });
+      return shownAll;
+    }
+
+    /* make a change and slide the cards from where they were */
+    function slide(board, change) {
+      var still = reduced();
+      var was = new Map();
+      if (!still) board.querySelectorAll('.board-card:not(.hidden)').forEach(function (c) { was.set(c, c.getBoundingClientRect()); });
+      change();
+      if (still) return;
+      var style = getComputedStyle(document.documentElement);
+      var timing = { duration: parseFloat(style.getPropertyValue('--duration-base')) || 200, easing: style.getPropertyValue('--ease-out').trim() || 'ease-out' };
+      board.querySelectorAll('.board-card:not(.hidden)').forEach(function (c) {
+        var r = was.get(c);
+        var now = c.getBoundingClientRect();
+        if (!r) c.animate([{ opacity: 0 }, { opacity: 1 }], timing);
+        else if (r.left !== now.left || r.top !== now.top) {
+          c.animate([{ transform: 'translate(' + (r.left - now.left) + 'px, ' + (r.top - now.top) + 'px)' }, { transform: 'none' }], timing);
+        }
+      });
+    }
+
+    /* ----------  the width and person demo  ---------- */
+    var frame = document.getElementById('bs-frame');
+    var sized = document.getElementById('bs-board');
+    var readout = document.getElementById('bs-readout');
+    function describe() {
+      var px = Math.round(sized.getBoundingClientRect().width);
+      var rem = px / parseFloat(getComputedStyle(document.documentElement).fontSize);
+      var side = Array.prototype.some.call(sized.querySelectorAll('.board-cards'), function (list) {
+        var shown = list.querySelectorAll('.board-card:not(.hidden)');
+        return shown.length > 1 && Math.abs(shown[0].getBoundingClientRect().top - shown[1].getBoundingClientRect().top) < 2;
+      });
+      var how = rem < 52 ? 'the columns are a strip you swipe through'
+        : side ? 'the columns share the width and set cards side by side'
+          : 'the columns share the width';
+      readout.textContent = px + ' px wide: ' + how + (rem < 56 ? ', and the people show as avatars.' : '.');
+    }
+    if (window.ResizeObserver) new ResizeObserver(describe).observe(sized);
+    describe();
+    document.getElementById('bs-width').addEventListener('webzicon:segment-change', function (e) {
+      frame.style.width = e.detail.button.value;
+      if (!reduced()) frame.animate([{ opacity: 0.4 }, { opacity: 1 }], 200);
+    });
+    document.getElementById('bs-people').addEventListener('webzicon:segment-change', function (e) {
+      var who = e.detail.button.value;
+      var name = who === 'all' ? '' : e.detail.button.getAttribute('data-tooltip-title').split(' ')[0];
+      slide(sized, function () {
+        sized.querySelectorAll('.board-card').forEach(function (c) {
+          c.classList.toggle('hidden', who !== 'all' && c.getAttribute('data-owner') !== who);
+        });
+        tally(sized, name || 'this person');
+      });
+      describe();
+    });
+
+    /* ----------  the moving demo  ---------- */
+    var board = document.getElementById('bm-board');
+    var status = document.getElementById('bm-status');
+    tally(board);
+    board.addEventListener('webzicon:drag-drop', function () {
+      /* after the library has finished moving the card */
+      setTimeout(function () { tally(board); }, 0);
+    });
+    board.addEventListener('click', function (e) {
+      var item = e.target.closest('[data-move]');
+      if (!item) return;
+      var card = item.closest('.board-card');
+      var lane = board.querySelector('.board-lane[data-lane="' + item.getAttribute('data-move') + '"]');
+      slide(board, function () {
+        var list = lane.querySelector('.board-cards');
+        list.insertBefore(card, list.firstChild);
+        tally(board);
+      });
+      status.textContent = 'Moved ' + card.querySelector('.board-card-title').textContent + ' to ' + lane.querySelector('.board-lane-title').textContent + '.';
+      setTimeout(function () {
+        card.querySelector('.menu-trigger').focus({ preventScroll: true });
+        card.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }, 0);
+    });
+  });
+</script>

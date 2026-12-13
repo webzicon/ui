@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-template-page>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports — Webzicon UI template</title>
+  <meta name="description" content="Figures compared with the last period, charts, and a breakdown table with totals, for a chosen period.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../webzicon-ui.css">
+  <link rel="stylesheet" href="../site.css">
+  <script src="../theme.js"></script>
+  <style>
+    /* On a phone the drawer would squeeze the page into a sliver, so
+       .app-shell-collapse hides it and shows the menu button, which opens the
+       same links in an off-canvas drawer, as the app shell documentation
+       recommends. */
+    @media (max-width: 47.99rem) {
+      .tpl-badge { display: none; }
+      /* tighter gaps keep the theme switch on the same row at 375 px */
+      .shell-header.navbar { gap: var(--space-2); }
+    }
+  </style>
+</head>
+<body class="app-shell app-shell-collapse" data-expand-left="bottom">
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="shell-header navbar">
+    <button type="button" class="btn-icon shell-menu-button" data-modal-open="tpl-menu" aria-label="Templates menu"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg></button>
+    <a class="navbar-brand" href="../index.html">Webzicon UI</a>
+    <span class="badge badge-gray badge-sm tpl-badge">Template — Reports</span>
+    <a class="btn btn-outline btn-sm tpl-back" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" /></svg><span class="tpl-back-label">Back to templates</span></a>
+    <span data-accent-picker style="margin-left:auto;"></span>
+    <div class="theme-switch theme-switch-compact" role="radiogroup" aria-label="Theme" data-theme-switch>
+      <label class="theme-switch-option"><input type="radio" value="system"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25" /></svg><span class="theme-switch-label">System</span></label>
+      <label class="theme-switch-option"><input type="radio" value="light"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" /></svg><span class="theme-switch-label">Light</span></label>
+      <label class="theme-switch-option"><input type="radio" value="dark"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" /></svg><span class="theme-switch-label">Dark</span></label>
+    </div>
+  </header>
+
+  <aside class="shell-left sidebar" aria-label="Templates">
+    <div class="sidebar-header">
+      <div class="sidebar-title">Templates</div>
+      <div class="sidebar-subtitle">v1.0.0</div>
+    </div>
+    <div class="sidebar-body">
+      <nav class="sidebar-section" aria-label="Template pages">
+        <a class="sidebar-link" href="dashboard.html">Dashboard</a>
+        <a class="sidebar-link" href="records.html">Record list</a>
+        <a class="sidebar-link" href="application-form.html">Application form</a>
+        <a class="sidebar-link" href="record-detail.html">Record detail</a>
+        <a class="sidebar-link" href="settings.html">Settings</a>
+        <a class="sidebar-link" href="task-board.html">Task board</a>
+        <a class="sidebar-link" href="states.html">Empty and error states</a>
+        <a class="sidebar-link" href="documents.html">Document library</a>
+        <a class="sidebar-link" href="users.html">Users and permissions</a>
+        <a class="sidebar-link" href="approvals.html">Approvals</a>
+        <a class="sidebar-link" href="help-desk.html">Help desk ticket</a>
+        <a class="sidebar-link" href="reports.html" aria-current="page">Reports</a>
+        <a class="sidebar-link" href="grant-application.html">Guided application</a>
+        <a class="sidebar-link" href="sign-in.html">Sign in</a>
+      </nav>
+      <nav class="sidebar-section" aria-label="Library">
+        <a class="sidebar-link" href="index.html">All templates</a>
+        <a class="sidebar-link" href="../docs/index.html?page=templates">About these templates</a>
+        <a class="sidebar-link" href="../docs/index.html">Documentation</a>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="shell-workspace" id="main" tabindex="-1">
+    <div style="padding:var(--space-6) clamp(var(--space-4), 3vw, var(--space-12));">
+      <div class="page-header">
+        <div>
+          <h1 class="page-header-title">Reports</h1>
+          <div class="page-header-meta">
+            <span>Grant program · figures compared with the previous period</span>
+          </div>
+        </div>
+        <div class="page-header-actions">
+          <select class="form-select" aria-label="Reporting period" style="width:12rem;">
+            <option>Last 30 days</option>
+            <option selected>This quarter</option>
+            <option>This year</option>
+            <option>Custom range…</option>
+          </select>
+          <button type="button" class="btn btn-outline">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="stack-lg">
+        <section aria-labelledby="rep-figures">
+          <h2 id="rep-figures" class="sr-only">Key figures</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:var(--space-4);">
+            <div class="stat-card card-body">
+              <div class="stat-label">Applications received</div>
+              <div class="stat-value" data-count-up>1,486</div>
+              <div class="stat-change up">+18% on last quarter</div>
+            </div>
+            <div class="stat-card card-body">
+              <div class="stat-label">Approved</div>
+              <div class="stat-value" data-count-up>612</div>
+              <div class="stat-change up">+9%</div>
+            </div>
+            <div class="stat-card card-body">
+              <div class="stat-label">Funds awarded</div>
+              <div class="stat-value" data-count-up>$2.84M</div>
+              <div class="stat-change up">+$310K</div>
+            </div>
+            <div class="stat-card card-body">
+              <div class="stat-label">Median days to decide</div>
+              <div class="stat-value" data-count-up>19</div>
+              <div class="stat-change down">-3 days</div>
+            </div>
+          </div>
+        </section>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:var(--space-6);">
+          <section class="card" aria-labelledby="rep-trend">
+            <div class="card-header"><h2 class="card-title" id="rep-trend">Applications per week</h2></div>
+            <div class="card-body">
+              <div id="rep-trend-chart"></div>
+              <p class="form-help" style="margin:var(--space-2) 0 0;">From 84 in the first week of the quarter to 141 in the last.</p>
+            </div>
+          </section>
+          <section class="card" aria-labelledby="rep-region">
+            <div class="card-header"><h2 class="card-title" id="rep-region">Awards by region</h2></div>
+            <div class="card-body"><div id="rep-region-chart"></div></div>
+          </section>
+          <section class="card" aria-labelledby="rep-outcome">
+            <div class="card-header"><h2 class="card-title" id="rep-outcome">Outcomes of decided applications</h2></div>
+            <div class="card-body"><div id="rep-outcome-chart"></div></div>
+          </section>
+        </div>
+
+        <section class="card" aria-labelledby="rep-breakdown">
+          <div class="card-header"><h2 class="card-title" id="rep-breakdown">Breakdown by program</h2></div>
+          <div class="table-container">
+            <table class="table">
+              <caption class="sr-only">Applications and awards by program this quarter</caption>
+              <thead><tr><th scope="col">Program</th><th scope="col" class="table-num">Applications</th><th scope="col" class="table-num">Approved</th><th scope="col" class="table-num">Approval rate</th><th scope="col" class="table-num">Awarded</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Community facilities</th><td class="table-num">402</td><td class="table-num">171</td><td class="table-num">43%</td><td class="table-num">$1,120,000</td></tr>
+                <tr><th scope="row">Arts and culture</th><td class="table-num">318</td><td class="table-num">142</td><td class="table-num">45%</td><td class="table-num">$486,000</td></tr>
+                <tr><th scope="row">Youth programs</th><td class="table-num">296</td><td class="table-num">131</td><td class="table-num">44%</td><td class="table-num">$604,000</td></tr>
+                <tr><th scope="row">Small business</th><td class="table-num">470</td><td class="table-num">168</td><td class="table-num">36%</td><td class="table-num">$630,000</td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row">Total</th><td class="table-num">1,486</td><td class="table-num">612</td><td class="table-num">41%</td><td class="table-num">$2,840,000</td></tr></tfoot>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <script>
+        /* The charts are drawn by webzicon-ui.js once the page has loaded; the
+           exact figures are in the text and the table beside them. */
+        document.addEventListener('DOMContentLoaded', function () {
+          var chart = window.WebziconUI && window.WebziconUI.chart;
+          if (!chart) return;
+          chart.area(document.getElementById('rep-trend-chart'), {
+            height: 120,
+            data: [84, 92, 88, 101, 97, 110, 116, 109, 124, 131, 128, 141],
+            label: 'Applications per week this quarter, rising from 84 to 141',
+          });
+          chart.bar(document.getElementById('rep-region-chart'), {
+            label: 'Funds awarded by region, in thousands of dollars',
+            data: [
+              { label: 'North', value: 910 },
+              { label: 'South', value: 740 },
+              { label: 'East', value: 655 },
+              { label: 'West', value: 535 },
+            ],
+          });
+          chart.donut(document.getElementById('rep-outcome-chart'), {
+            label: 'Outcomes of the 1,302 decided applications',
+            centerText: '1,302',
+            data: [
+              { label: 'Approved', value: 612 },
+              { label: 'Declined', value: 538 },
+              { label: 'Withdrawn', value: 152 },
+            ],
+          });
+        });
+      </script>
+    </div>
+    <button type="button" class="back-to-top hidden" data-back-to-top data-back-to-top-after="200">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" /></svg>
+      Back to top
+    </button>
+  </main>
+
+  <div id="tpl-menu" class="drawer-backdrop hidden">
+    <div class="drawer drawer-left sidebar">
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="tpl-menu-title">Templates</h2>
+        <button type="button" class="btn-icon btn-sm" aria-label="Close the menu" data-modal-close>&times;</button>
+      </div>
+      <div class="drawer-body">
+        <nav class="sidebar-section" aria-label="Template pages">
+          <a class="sidebar-link" href="dashboard.html">Dashboard</a>
+          <a class="sidebar-link" href="records.html">Record list</a>
+          <a class="sidebar-link" href="application-form.html">Application form</a>
+          <a class="sidebar-link" href="record-detail.html">Record detail</a>
+          <a class="sidebar-link" href="settings.html">Settings</a>
+          <a class="sidebar-link" href="task-board.html">Task board</a>
+          <a class="sidebar-link" href="states.html">Empty and error states</a>
+          <a class="sidebar-link" href="documents.html">Document library</a>
+          <a class="sidebar-link" href="users.html">Users and permissions</a>
+          <a class="sidebar-link" href="approvals.html">Approvals</a>
+          <a class="sidebar-link" href="help-desk.html">Help desk ticket</a>
+          <a class="sidebar-link" href="reports.html" aria-current="page">Reports</a>
+          <a class="sidebar-link" href="grant-application.html">Guided application</a>
+          <a class="sidebar-link" href="sign-in.html">Sign in</a>
+        </nav>
+        <nav class="sidebar-section" aria-label="Library">
+          <a class="sidebar-link" href="index.html">All templates</a>
+          <a class="sidebar-link" href="../docs/index.html?page=templates">About these templates</a>
+          <a class="sidebar-link" href="../docs/index.html">Documentation</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <script src="../webzicon-ui.js"></script>
+  <script src="../site.js"></script>
+</body>
+</html>

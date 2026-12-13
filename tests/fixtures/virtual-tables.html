@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual tables fixture</title>
+  <link rel="stylesheet" href="../../webzicon-ui.css">
+  <style>
+    body { margin: 2rem; font-family: system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <h1>Virtual tables fixture</h1>
+  <p>External sorting on an ordinary table, and selection in a virtual table, as a framework would render them.</p>
+
+  <table class="table" id="t-external" data-sortable="external" aria-label="External sort">
+    <thead>
+      <tr><th data-sort="name">Name</th><th data-sort="qty">Quantity</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Charlie</td><td>3</td></tr>
+      <tr><td>Alpha</td><td>10</td></tr>
+      <tr><td>Bravo</td><td>2</td></tr>
+    </tbody>
+  </table>
+
+  <table class="table" id="t-virtual-select" data-virtual data-selectable aria-label="Virtual selection" aria-rowcount="1001">
+    <thead>
+      <tr aria-rowindex="1">
+        <th><input type="checkbox" class="form-checkbox table-select-all" aria-label="Select all orders"></th>
+        <th>Order</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr aria-hidden="true" style="height: 370px; flex-shrink: 0;"></tr>
+      <tr aria-rowindex="12"><td><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select WZ-100010"></td><td>WZ-100010</td></tr>
+      <tr aria-rowindex="13"><td><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select WZ-100011"></td><td>WZ-100011</td></tr>
+      <tr aria-rowindex="14"><td><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select WZ-100012"></td><td>WZ-100012</td></tr>
+      <tr aria-hidden="true" style="height: 36500px; flex-shrink: 0;"></tr>
+    </tbody>
+  </table>
+
+  <script src="../../webzicon-ui.js"></script>
+</body>
+</html>

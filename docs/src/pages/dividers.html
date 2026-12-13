@@ -1,0 +1,201 @@
+<section id="dividers" class="doc-section">
+  <h2 class="doc-section-title">Dividers</h2>
+  <p class="doc-section-desc">A divider is a line between two runs of content: <code>&lt;hr class="divider"&gt;</code>. Use it sparingly, because space and headings separate content well on their own, and a page that rules off every section looks like a form. The line earns its place when two things sit close together, look alike, and are not related.</p>
+
+  <div id="divider-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Basic</h2>
+    <p class="doc-section-desc">Use the native <code>&lt;hr&gt;</code> rather than a styled empty <code>div</code>. The element already means a change of topic to assistive technology, so the meaning and the line come from the same tag. The library draws it with the border color and gives it even space above and below.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">An order summary</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-divider-demo">
+          <p><strong>Ship to</strong><br>Daniel Bishop, 48 Harbor Road, Portland, ME 04101</p>
+          <hr class="divider">
+          <p><strong>Payment</strong><br>Visa ending 4242, charged $1,240.00 on November 12</p>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="divider-spacing" class="doc-subsection">
+    <h2 class="doc-subsection-title">Spacing</h2>
+    <p class="doc-section-desc">The default space suits a break between sections of a page. Inside something tighter, such as a card or a panel, a line with too much air around it reads as a bigger break than you meant, so <code>.divider-tight</code> uses a small gap and <code>.divider-flush</code> none at all, for a divider inside a layout that already spaces its children. For any other amount, set <code>--divider-space</code>, and <code>--divider-color</code> changes the line itself.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Default, tight and flush</span></div>
+      <div class="doc-example-preview">
+        <div class="auto-grid doc-divider-grid">
+          <div class="card"><div class="card-body">
+            <strong>Default</strong>
+            <hr class="divider">
+            <p>238 orders this quarter</p>
+          </div></div>
+          <div class="card"><div class="card-body">
+            <strong>Tight</strong>
+            <hr class="divider divider-tight">
+            <p>238 orders this quarter</p>
+          </div></div>
+          <div class="card"><div class="card-body stack-sm">
+            <strong>Flush, in a stack</strong>
+            <hr class="divider divider-flush">
+            <p>238 orders this quarter</p>
+          </div></div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="divider-label" class="doc-subsection">
+    <h2 class="doc-subsection-title">With a label</h2>
+    <p class="doc-section-desc"><code>.divider-label</code> draws a line on each side of a short word, such as "or" between two ways to sign in, or a date between groups of messages. The word is read out like any text, so it takes no separator role.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Between two ways to do one thing</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-divider-demo stack">
+          <button type="button" class="btn btn-primary">Sign in with a passkey</button>
+          <div class="divider-label">or</div>
+          <button type="button" class="btn btn-outline">Use a password</button>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="divider-vertical" class="doc-subsection">
+    <h2 class="doc-subsection-title">Vertical</h2>
+    <p class="doc-section-desc"><code>.divider-vertical</code> is a short upright line between items in a row, such as the facts under a page title. It takes its height from the text beside it, and the row's gap spaces it. It is decoration between items that already read as separate, so mark it <code>aria-hidden="true"</code>.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Facts in a row</span></div>
+      <div class="doc-example-preview">
+        <div class="cluster text-softer">
+          <span>Order WZ-2026-0046</span>
+          <span class="divider-vertical" aria-hidden="true"></span>
+          <span>Placed November 12</span>
+          <span class="divider-vertical" aria-hidden="true"></span>
+          <span>Three items</span>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="divider-beam" class="doc-subsection">
+    <h2 class="doc-subsection-title">A divider with a beam</h2>
+    <p class="doc-section-desc">Add <code>.divider-beam</code> and a light moves slowly back and forth along the line, the divider's version of the <a href="border-beam.html">border beam</a>. It comes from the flair package and is decoration only, so keep it to one place on a page, such as under a hero or above a key figure. Under reduced motion every beam shows its still look.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Back and forth, and out from the middle</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-divider-demo">
+          <p>The light travels from end to end and back.</p>
+          <hr class="divider divider-beam">
+          <p><code>.divider-beam-spread</code> grows it out from the middle and back in.</p>
+          <hr class="divider divider-beam divider-beam-spread">
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <p class="doc-section-desc">The beam takes the border beam's settings. <code>--beam-color</code> and <code>--beam-color-end</code> make it a gradient, <code>--beam-width</code> sets its thickness, <code>--beam-size</code> the length of the light, and <code>--beam-duration</code> how long one pass takes. <code>.divider-beam-glow</code> adds a soft bloom of the same colors above and below the line, and <code>.divider-beam-static</code> holds it still, with the whole line lit in its colors.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">A gradient, a glow, and a still beam</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-divider-demo doc-divider-gradient">
+          <p>A gradient with a glow</p>
+          <hr class="divider divider-beam divider-beam-glow">
+          <p>The same, held still</p>
+          <hr class="divider divider-beam divider-beam-glow divider-beam-static">
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Code: a gradient beam</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;hr class="divider divider-beam divider-beam-glow" style="
+     --beam-color: var(--color-primary);
+     --beam-color-end: var(--violet-500);
+     --beam-width: 2px;      /* thickness of the light   */
+     --beam-size: 30%;       /* length of the light      */
+     --beam-duration: 3s;    /* one pass, end to end     */
+"&gt;</pre></div>
+    </div>
+    <p class="doc-section-desc">With <code>data-beam-follow</code> and the flair package's script, the light leaves its path and sits under the pointer, easing along the line as the pointer moves and brightening as it comes near. The value sets how far away it starts to react, 160 pixels by default. On a touch screen, which has no pointer to follow, it rests in the middle at full strength.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: move the pointer along the line</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-divider-demo doc-divider-gradient">
+          <p>Point anywhere above or below the line.</p>
+          <hr class="divider divider-beam divider-beam-glow" data-beam-follow>
+          <p>The light follows across it.</p>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="divider-alternatives" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use something else</h2>
+    <p class="doc-section-desc">A line is one of three ways to break up content, and usually not the first choice. Below, the same two facts are split each way. Use space when the gap alone tells the groups apart, a heading when the break deserves a name, and a line only when two related runs sit close together and a heading would be too heavy. Several components also carry their own separator, so reach for theirs inside them: an <a href="menu.html">action menu</a> groups its commands with <code>.menu-separator</code>, and a <a href="toolbar.html">toolbar</a> divides its groups with <code>.toolbar-separator</code>.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">The same two facts, split three ways</span></div>
+      <div class="doc-example-preview">
+        <div class="auto-grid doc-divider-grid">
+          <figure class="doc-divider-way">
+            <figcaption><strong>Space alone</strong>The gap is enough when each group is short and plainly about one thing.</figcaption>
+            <div class="doc-divider-sample stack-lg">
+              <p>Shipped November 14<br>Arrives November 18</p>
+              <p>Paid November 12<br>Visa ending 4242</p>
+            </div>
+          </figure>
+          <figure class="doc-divider-way">
+            <figcaption><strong>Headings</strong>Name the break when a reader needs to know what each group is.</figcaption>
+            <div class="doc-divider-sample stack">
+              <div class="stack-sm">
+                <h3 class="doc-divider-heading">Shipping</h3>
+                <p>Shipped November 14<br>Arrives November 18</p>
+              </div>
+              <div class="stack-sm">
+                <h3 class="doc-divider-heading">Payment</h3>
+                <p>Paid November 12<br>Visa ending 4242</p>
+              </div>
+            </div>
+          </figure>
+          <figure class="doc-divider-way">
+            <figcaption><strong>A line</strong>Two runs that sit close and look alike, where a heading would be too heavy.</figcaption>
+            <div class="doc-divider-sample">
+              <p>Shipped November 14<br>Arrives November 18</p>
+              <hr class="divider divider-tight">
+              <p>Paid November 12<br>Visa ending 4242</p>
+            </div>
+          </figure>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="divider-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">An <code>&lt;hr&gt;</code> has the implicit <code>separator</code> role, so a screen reader announces the break the way a sighted reader sees it. Used for decoration, that turns into noise, since ten rules announce ten breaks that mean nothing; put <code>role="presentation"</code> on a line that is only decoration. The line uses the border color, so it follows the theme and stays visible in high contrast. Don't fade it to make it quieter: if a divider is too loud, use fewer of them. A beam is decoration on top of the line and never the only sign of a break.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Classes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;hr class="divider"&gt;
+
+&lt;!-- less space, or none, inside a card or a stack --&gt;
+&lt;hr class="divider divider-tight"&gt;
+&lt;hr class="divider divider-flush"&gt;
+
+&lt;!-- decoration only: keep it out of the accessibility tree --&gt;
+&lt;hr class="divider" role="presentation"&gt;
+
+&lt;!-- a word between two lines, and a line between items in a row --&gt;
+&lt;div class="divider-label"&gt;or&lt;/div&gt;
+&lt;span class="divider-vertical" aria-hidden="true"&gt;&lt;/span&gt;
+
+&lt;!-- a beam (flair package): sweep, spread, glow, still, follow --&gt;
+&lt;hr class="divider divider-beam"&gt;
+&lt;hr class="divider divider-beam divider-beam-spread"&gt;
+&lt;hr class="divider divider-beam divider-beam-glow divider-beam-static"&gt;
+&lt;hr class="divider divider-beam" data-beam-follow&gt;</pre></div>
+    </div>
+  </div>
+</section>

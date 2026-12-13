@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- The policy the Content Security Policy page recommends, plus Trusted
+       Types. A meta policy cannot carry frame-ancestors, which does not
+       affect what runs, so it is left out here. No inline script, no inline
+       style, no style attribute: everything below runs from the library's
+       own files and csp-strict.js. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strict CSP fixture</title>
+  <link rel="stylesheet" href="../../webzicon-ui.css">
+  <link rel="stylesheet" href="../../webzicon-icons.css">
+  <script src="../../theme.js"></script>
+  <script src="../../webzicon-ui.js" defer></script>
+  <script src="csp-strict.js" defer></script>
+</head>
+<body>
+  <main class="container stack">
+    <h1>Strict CSP fixture</h1>
+
+    <div class="theme-switch" role="radiogroup" aria-label="Theme" data-theme-switch>
+      <label class="theme-switch-option"><input type="radio" value="system"><span class="theme-switch-label">System</span></label>
+      <label class="theme-switch-option"><input type="radio" value="light"><span class="theme-switch-label">Light</span></label>
+      <label class="theme-switch-option"><input type="radio" value="dark"><span class="theme-switch-label">Dark</span></label>
+    </div>
+
+    <div>
+      <div class="tab-bar">
+        <nav class="tab-nav" aria-label="Order" id="csp-tabs">
+          <button type="button" class="tab-btn" aria-selected="true" data-tab-target="csp-p1">Overview</button>
+          <button type="button" class="tab-btn" data-tab-target="csp-p2">Items</button>
+        </nav>
+      </div>
+      <div id="csp-p1" class="tab-panel">Placed and paid.</div>
+      <div id="csp-p2" class="tab-panel hidden">Three items.</div>
+    </div>
+
+    <button type="button" class="btn btn-primary" data-modal-open="csp-modal" id="csp-open">Add a note</button>
+    <div id="csp-modal" class="modal-backdrop hidden">
+      <div class="modal modal-sm">
+        <div class="modal-header">
+          <h2 class="modal-title">Add a note</h2>
+          <button type="button" class="btn-icon btn-sm" aria-label="Close" data-modal-close><span class="icon icon-close" aria-hidden="true"></span></button>
+        </div>
+        <div class="modal-body"><p>A note.</p></div>
+      </div>
+    </div>
+
+    <label class="form-label" id="csp-dd-label">Status</label>
+    <div class="dropdown" data-dropdown id="csp-dd">
+      <button type="button" class="dropdown-trigger" id="csp-dd-trigger" aria-labelledby="csp-dd-label csp-dd-trigger"><span class="placeholder">Choose</span></button>
+      <div class="dropdown-menu hidden">
+        <div class="dropdown-items">
+          <div class="dropdown-item" data-value="paid">Paid</div>
+          <div class="dropdown-item" data-value="shipped">Shipped</div>
+        </div>
+      </div>
+    </div>
+
+    <label class="form-label" for="csp-date">Ship on</label>
+    <div class="date-picker" data-date-picker id="csp-dp">
+      <input type="text" id="csp-date" class="form-input" placeholder="mm/dd/yyyy">
+      <button type="button" class="btn-icon btn-sm date-picker-toggle" aria-label="Choose the ship date"></button>
+    </div>
+
+    <label class="form-label" for="csp-ac">Fruit</label>
+    <div class="autocomplete" data-autocomplete data-options="Apple,Apricot,Banana">
+      <input type="text" id="csp-ac" class="form-input">
+    </div>
+
+    <ul class="tree" data-tree aria-label="Files">
+      <li><button type="button" class="tree-item">Documents</button>
+        <ul class="is-open"><li><button type="button" class="tree-item" data-value="a">Report</button></li></ul>
+      </li>
+    </ul>
+
+    <button type="button" class="btn btn-outline" data-tooltip="Copies the order number" id="csp-tip">Copy</button>
+    <button type="button" class="btn btn-outline" id="csp-toast">Show a toast</button>
+  </main>
+</body>
+</html>

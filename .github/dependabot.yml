@@ -1,0 +1,42 @@
+# Dependabot: weekly update pull requests for the build and test tooling and
+# for the GitHub Actions the workflows use. The library has no runtime
+# dependencies, so every npm update here is a maintainer tool.
+#
+# Minor and patch updates arrive grouped in one pull request a week, so CI
+# (which rebuilds and fails on any change to the committed output) checks
+# them together. Major updates come one per pull request, since each may
+# need code or test changes, except for packages that only install together:
+# stylelint with its standard config, and ESLint with its rule set. Those
+# arrive as one pull request per family whatever the update type.
+#
+# The icon sets (heroicons, lucide-static, simple-icons) are not updated
+# here. They are pinned in icons/icons.json as well as package.json, and an
+# update changes the shipped icon CSS, so a maintainer updates the pin and
+# package.json together on purpose (maintainer guide, "Upgrading an icon
+# source").
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: heroicons
+      - dependency-name: lucide-static
+      - dependency-name: simple-icons
+    groups:
+      stylelint:
+        patterns: ['stylelint', 'stylelint-*']
+      eslint:
+        patterns: ['eslint', '@eslint/*', 'globals']
+      tooling-minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']

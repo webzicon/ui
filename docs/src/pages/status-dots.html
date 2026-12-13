@@ -1,0 +1,180 @@
+<section id="status-dots" class="doc-section">
+  <h2 class="doc-section-title">Status Indicators</h2>
+  <p class="doc-section-desc">A small colored dot beside a word. The dot is the quick signal and the word is the meaning: always both, never the dot alone. A dot suits something that is true right now and changes on its own, such as a service being up or a person being available. Where the status belongs to a record, a <a href="badges.html">badge</a> is usually the better shape.</p>
+
+  <div class="doc-example">
+    <div class="doc-example-header"><span class="doc-example-title">Order Desk: system status and who's on shift</span></div>
+    <div class="doc-example-preview">
+      <div class="doc-sd-scene">
+        <section class="card doc-sd-system" aria-labelledby="doc-sd-system-title">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title" id="doc-sd-system-title">System status</h3>
+              <p class="card-subtitle">Updated <span id="doc-sd-updated">9:42 AM</span></p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="doc-sd-outage">Simulate an outage</button>
+          </div>
+          <div class="card-body">
+            <ul class="doc-sd-services">
+              <li><span>Orders</span><span class="status"><span class="status-dot dot-online" aria-hidden="true"></span>Operational</span></li>
+              <li><span>Payments</span><span class="status" id="doc-sd-payments"><span class="status-dot dot-online" aria-hidden="true"></span><span>Operational</span></span></li>
+              <li><span>UPS labels</span><span class="status"><span class="status-dot dot-online" aria-hidden="true"></span>Operational</span></li>
+              <li><span>FedEx labels</span><span class="status"><span class="status-dot dot-warning" aria-hidden="true"></span>Slow: about a minute a label</span></li>
+              <li><span>Order emails</span><span class="status"><span class="status-dot dot-online" aria-hidden="true"></span>Operational</span></li>
+              <li><span>Customer import</span><span class="status"><span class="status-dot dot-running" aria-hidden="true"></span>Running: 1,240 of 3,000</span></li>
+              <li><span>Northeast label printer</span><span class="status"><span class="status-dot dot-offline" aria-hidden="true"></span>Offline since 8:15 AM</span></li>
+            </ul>
+            <p class="sr-only" role="status" id="doc-sd-announce"></p>
+          </div>
+        </section>
+        <section class="card doc-sd-shift" aria-labelledby="doc-sd-shift-title">
+          <div class="card-header"><h3 class="card-title" id="doc-sd-shift-title">Who's on shift</h3></div>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item doc-sd-person">
+              <span class="avatar-wrap"><span class="avatar" aria-hidden="true">DM<img src="/images/people/dana-mitchell.webp" alt=""></span><span class="status-dot dot-online" aria-hidden="true"></span></span>
+              <span><span class="list-group-title">Dana Mitchell</span><span class="status doc-sd-presence"><span class="status-dot dot-online" aria-hidden="true"></span>Available</span></span>
+            </li>
+            <li class="list-group-item doc-sd-person">
+              <span class="avatar-wrap"><span class="avatar" aria-hidden="true">KL<img src="/images/people/kim-lee.webp" alt=""></span><span class="status-dot dot-busy" aria-hidden="true"></span></span>
+              <span><span class="list-group-title">Kim Lee</span><span class="status doc-sd-presence"><span class="status-dot dot-busy" aria-hidden="true"></span>In a meeting until 10:30</span></span>
+            </li>
+            <li class="list-group-item doc-sd-person">
+              <span class="avatar-wrap"><span class="avatar" aria-hidden="true">MA<img src="/images/people/maria-alvarez.webp" alt=""></span><span class="status-dot dot-away" aria-hidden="true"></span></span>
+              <span><span class="list-group-title">Maria Alvarez</span><span class="status doc-sd-presence"><span class="status-dot dot-away" aria-hidden="true"></span>Away</span></span>
+            </li>
+            <li class="list-group-item doc-sd-person">
+              <span class="avatar-wrap"><span class="avatar" aria-hidden="true">OW<img src="/images/people/owen-walsh.webp" alt=""></span><span class="status-dot dot-offline" aria-hidden="true"></span></span>
+              <span><span class="list-group-title">Owen Walsh</span><span class="status doc-sd-presence"><span class="status-dot dot-offline" aria-hidden="true"></span>Off until 2:00 PM</span></span>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+    <div class="doc-example-code"><pre></pre></div>
+  </div>
+
+  <div id="status-dots-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a status dot for something that is true right now, such as a service being up or a person being available, always beside a word that names the state. It suits live states that change on their own rather than because someone edited a record.</p>
+    <p class="doc-section-desc">When the status belongs to a record, such as Draft or Shipped, a <a href="badges.html">badge</a> is the better shape. To show the stages something has passed through, use a <a href="timeline.html">timeline</a>. When something has gone wrong and the person needs to read about it, use an <a href="alerts.html">alert</a>.</p>
+  </div>
+
+  <div id="sd-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">A dot and its word</h2>
+    <p class="doc-section-desc">Put the dot and its word in a <code>.status</code>: it keeps them together with a small gap, and holds the dot on the middle of the first line, so it stays beside the start of a label that wraps. Mark the dot <code>aria-hidden</code> and let the word be the announcement. A screen reader reading "Operational" needs nothing else.</p>
+    <p class="doc-section-desc">Each state's color is a theme token at least 3:1 against the page: <code>--dot-online</code>, <code>--dot-warning</code>, <code>--dot-error</code>, <code>--dot-info</code> and <code>--dot-offline</code>. Offline is a hollow ring rather than a fill, so it differs from online by shape as well as color.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Service states</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-sd-row">
+          <span class="status"><span class="status-dot dot-online" aria-hidden="true"></span>Operational</span>
+          <span class="status"><span class="status-dot dot-warning" aria-hidden="true"></span>Degraded</span>
+          <span class="status"><span class="status-dot dot-error" aria-hidden="true"></span>Down</span>
+          <span class="status"><span class="status-dot dot-info" aria-hidden="true"></span>Maintenance at 11:00 PM</span>
+          <span class="status"><span class="status-dot dot-offline" aria-hidden="true"></span>Offline</span>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="sd-presence" class="doc-subsection">
+    <h2 class="doc-subsection-title">People: available, away, busy and offline</h2>
+    <p class="doc-section-desc">For a person, use <code>.dot-online</code> for available, <code>.dot-away</code> for away and <code>.dot-busy</code> for busy, which adds a bar across the dot so "do not disturb" reads by shape as well as color. Offline is the same ring as a service's. Say what the state means for the people looking, such as "In a meeting until 10:30" rather than just "Busy", since that tells them when to try again.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Presence</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-sd-row">
+          <span class="status"><span class="status-dot dot-online" aria-hidden="true"></span>Available</span>
+          <span class="status"><span class="status-dot dot-away" aria-hidden="true"></span>Away</span>
+          <span class="status"><span class="status-dot dot-busy" aria-hidden="true"></span>In a meeting</span>
+          <span class="status"><span class="status-dot dot-offline" aria-hidden="true"></span>Offline</span>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="sd-live" class="doc-subsection">
+    <h2 class="doc-subsection-title">Live states and colors</h2>
+    <p class="doc-section-desc"><code>.dot-running</code> is info with a pulse: a ring grows from the dot and fades, for something happening right now, such as an import or a print run. Add <code>.dot-pulse</code> to any other dot to make it live. The pulse uses only <code>transform</code> and <code>opacity</code>, and stops under reduced motion, leaving a still dot that says the same thing. Where color encodes data rather than health, such as an order's priority, use <code>.dot-</code> with a palette hue (<code>dot-red</code>, <code>dot-amber</code>, <code>dot-sky</code>); the <a href="badges.html#badge-tint">badges page</a> explains how dots, badges and tints divide the work.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Work in progress and priorities</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-sd-pair">
+          <ul class="doc-sd-list" aria-label="Background work">
+            <li><span class="status"><span class="status-dot dot-running" aria-hidden="true"></span>Customer import running</span></li>
+            <li><span class="status"><span class="status-dot dot-running" aria-hidden="true"></span>Printing 14 labels</span></li>
+            <li><span class="status"><span class="status-dot dot-info" aria-hidden="true"></span>Nightly backup queued for 2:00 AM</span></li>
+          </ul>
+          <ul class="doc-sd-list" aria-label="Orders by priority">
+            <li><span class="status"><span class="status-dot dot-red" aria-hidden="true"></span>WZ-2026-0041 · Rush</span></li>
+            <li><span class="status"><span class="status-dot dot-amber" aria-hidden="true"></span>WZ-2026-0044 · High</span></li>
+            <li><span class="status"><span class="status-dot dot-sky" aria-hidden="true"></span>WZ-2026-0045 · Normal</span></li>
+            <li><span class="status"><span class="status-dot dot-slate" aria-hidden="true"></span>WZ-2026-0048 · Low</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="sd-standalone" class="doc-subsection">
+    <h2 class="doc-subsection-title">Where there is no room for a word</h2>
+    <p class="doc-section-desc">Sometimes the layout cannot carry a label: a dot on an <a href="avatar.html">avatar</a>, or a marker beside a carrier's name in a dense queue. Then the dot needs a name of its own: <code>role="img"</code> with an <code>aria-label</code>, so the state is still there for somebody who cannot see the color. That is when the 3:1 contrast matters most, because the dot is the only sign.</p>
+    <p class="doc-section-desc">Treat that as the exception. Color is the least reliable channel in any interface: it fails for color-blind readers, in high-contrast mode, in print and on a projector. A labeled dot is a workaround rather than a good outcome.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">An avatar and a dense queue</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-sd-pair">
+          <span class="avatar-wrap">
+            <span class="avatar avatar-lg" aria-hidden="true">PS<img src="/images/people/priya-shah.webp" alt=""></span>
+            <span class="status-dot dot-away" role="img" aria-label="Priya Shah: away"></span>
+          </span>
+          <div class="table-container doc-sd-queue">
+            <table class="table table-compact">
+              <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Carrier</th></tr></thead>
+              <tbody>
+                <tr><td>WZ-2026-0041</td><td>Leila Ahmed</td><td><span class="status"><span class="status-dot dot-online" role="img" aria-label="Labels working"></span>UPS</span></td></tr>
+                <tr><td>WZ-2026-0042</td><td>Daniel Bishop</td><td><span class="status"><span class="status-dot dot-warning" role="img" aria-label="Labels slow"></span>FedEx</span></td></tr>
+                <tr><td>WZ-2026-0045</td><td>Kate Evans</td><td><span class="status"><span class="status-dot dot-online" role="img" aria-label="Labels working"></span>USPS</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="sd-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The component is one decision, made twice. When a word is beside the dot, hide the dot: two announcements of one fact is noise. When the dot stands alone, name it: an unlabeled colored circle tells a screen reader nothing, and the same color differences are lost on a good share of sighted readers too.</p>
+    <p class="doc-section-desc">Green and amber are the pair people most often cannot tell apart, and they are exactly the pair used for "up" and "degraded". That is why the word comes first and the dot is the accent, and why offline is a ring and busy carries a bar: shape survives where color does not. Every dot is at least 3:1 against the page in each theme.</p>
+    <p class="doc-section-desc">When a status changes while the page is open, announce it in a polite live region, as the system status card does: pressing "Simulate an outage" turns Payments to Degraded and a <code>role="status"</code> region says "Payments is now degraded". A dot silently turning amber is a change nobody hears.</p>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* the app's side: a status changes, its dot and word change together,
+       the time updates, and the change is announced */
+    var button = document.getElementById('doc-sd-outage');
+    if (!button) return;
+    var payments = document.getElementById('doc-sd-payments');
+    var dot = payments.querySelector('.status-dot');
+    var word = payments.lastElementChild;
+    var updated = document.getElementById('doc-sd-updated');
+    var announce = document.getElementById('doc-sd-announce');
+    var down = false;
+    button.addEventListener('click', function () {
+      down = !down;
+      dot.classList.toggle('dot-online', !down);
+      dot.classList.toggle('dot-warning', down);
+      word.textContent = down ? 'Degraded: card payments are slow' : 'Operational';
+      updated.textContent = down ? '9:47 AM' : '9:52 AM';
+      button.textContent = down ? 'Resolve the outage' : 'Simulate an outage';
+      announce.textContent = down ? 'Payments is now degraded.' : 'Payments is operational again.';
+    });
+  });
+</script>

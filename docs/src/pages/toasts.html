@@ -1,0 +1,271 @@
+<section id="toasts" class="doc-section">
+  <h2 class="doc-section-title">Toasts</h2>
+  <p class="doc-section-desc">A toast confirms that something happened without interrupting what the person is doing. It suits the small, expected outcomes, such as saved, sent, copied or queued, where an acknowledgement is welcome but a dialog would be an obstruction. It is the wrong choice for anything the person must read: a toast disappears on its own, sits away from where they are looking, and can be missed entirely by someone using a magnifier. There is no markup to write: <code>WebziconUI.toast.show</code> builds the toast and the region that holds it, unless you want the toasts somewhere other than the bottom-right corner.</p>
+
+  <div id="toasts-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a toast to acknowledge a small, expected outcome without interrupting what the person is doing. It disappears on its own, so never put anything in it that the person must read or act on, apart from an undo they can also do another way.</p>
+    <p class="doc-section-desc">If the message needs an answer, ask with a <a href="confirm.html">confirm dialog</a>. If it needs to stay until it is dealt with, show an <a href="alerts.html">alert</a> in the page. For advice about the content it sits beside, use a <a href="callout.html">callout</a>, and for a notice that applies to the whole site, a <a href="site-banner.html">site banner</a>.</p>
+  </div>
+
+  <div id="toasts-variants" class="doc-subsection">
+    <h2 class="doc-subsection-title">Tones</h2>
+    <p class="doc-section-desc">Four tones, set with <code>variant</code>: info is the default, then success, warning and danger. Each draws its own icon and a colored edge, so the tone is a shape as well as a color, and <code>icon: false</code> leaves the icon out. The tone is a second signal rather than the message itself, so write the text so it still makes sense read aloud with no color at all: "Order WZ-2026-0042 saved" needs no green to be understood.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: show each tone</span></div>
+      <div class="doc-example-preview">
+        <div class="cluster" id="doc-toast-tones">
+          <button type="button" class="btn btn-outline" data-variant="info">Info</button>
+          <button type="button" class="btn btn-outline" data-variant="success">Success</button>
+          <button type="button" class="btn btn-outline" data-variant="warning">Warning</button>
+          <button type="button" class="btn btn-outline" data-variant="danger">Danger</button>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="toasts-title" class="doc-subsection">
+      <h2 class="doc-subsection-title">Titles and how long they stay</h2>
+      <p class="doc-section-desc">A <code>title</code> gives the toast a bold first line, worth it when the message needs a moment of context and not otherwise. Every toast clears itself after five seconds by default; <code>duration: 0</code> keeps one until it is dismissed, which suits a failure someone may need to act on. The countdown pauses whenever the pointer or the keyboard is on the toast and picks up where it left off, so it never vanishes from under a person reading it.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: point at the one that stays</span></div>
+        <div class="doc-example-preview">
+          <div class="cluster">
+            <button type="button" class="btn btn-outline" id="doc-toast-titled">With a title</button>
+            <button type="button" class="btn btn-outline" id="doc-toast-sticky">Stays until dismissed</button>
+            <button type="button" class="btn btn-outline" id="doc-toast-brief">Brief, no close</button>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="toasts-action" class="doc-subsection">
+      <h2 class="doc-subsection-title">An action, such as Undo</h2>
+      <p class="doc-section-desc"><code>action: { label, onClick }</code> puts one button beside the message, which runs <code>onClick</code> and closes the toast. A toast with an action stays ten seconds rather than five, since it takes time to read the message and reach the button. Offer only an action that can also be done another way, such as restoring an archived order from the archive, because a toast can always be missed.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: archive the order, then undo</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-toast-order" id="doc-toast-order">
+            <span><strong>WZ-2026-0045</strong> <span class="text-softer">Sana Chowdhury · On hold</span></span>
+            <button type="button" class="btn btn-outline btn-sm" id="doc-toast-archive">Archive</button>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="toasts-timer" class="doc-subsection">
+      <h2 class="doc-subsection-title">Showing the time left</h2>
+      <p class="doc-section-desc"><code>timer: true</code> draws a thin bar along the bottom in the tone's color that runs out with the countdown, so the toast says how long it will stay. It pauses with the countdown when the pointer or the keyboard is on the toast. Under reduced motion it shortens in tenths, each an instant step, rather than sliding.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: watch the bar, then point at it</span></div>
+        <div class="doc-example-preview">
+          <button type="button" class="btn btn-outline" id="doc-toast-timer">Mark as packed</button>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="toasts-pile" class="doc-subsection">
+      <h2 class="doc-subsection-title">When toasts pile up</h2>
+      <p class="doc-section-desc">A region holds at most four toasts, so when a fifth arrives the oldest leaves; <code>data-toast-max</code> on the region changes the number. The same message shown again while the first is still up does not stack a copy: the first counts up, "×2", and starts its time over, and a screen reader hears "shown 2 times".</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: copy twice, or send five</span></div>
+        <div class="doc-example-preview">
+          <div class="cluster">
+            <button type="button" class="btn btn-outline" id="doc-toast-copy">Copy order number</button>
+            <button type="button" class="btn btn-outline" id="doc-toast-five">Send five reminders</button>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toasts-update" class="doc-subsection">
+    <h2 class="doc-subsection-title">Changing a toast in place</h2>
+    <p class="doc-section-desc"><code>show</code> hands back the toast it made, with <code>dismiss()</code>, <code>update()</code> and the element itself. <code>update(message, opts)</code> changes the toast where it is: its message, and any of <code>variant</code>, <code>title</code>, <code>action</code>, <code>dismissible</code> and <code>duration</code>. That is how a toast says a job has started and then how it went, as one message that changes rather than one closing and another opening, and a screen reader hears each change once.</p>
+    <p class="doc-section-desc"><code>WebziconUI.toast.promise(work, { loading, success, error })</code> does the whole pattern for a piece of work: it shows the loading message, then turns it into the success or the error. The error stays until it is dismissed. <code>success</code> and <code>error</code> can be functions that write the message from the result or the error.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: send the invoices, or try one that fails</span></div>
+      <div class="doc-example-preview">
+        <div class="cluster">
+          <button type="button" class="btn btn-primary" id="doc-toast-send">Send 24 invoices</button>
+          <button type="button" class="btn btn-outline" id="doc-toast-fail">Charge card ending 4242</button>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="toasts-position" class="doc-subsection">
+      <h2 class="doc-subsection-title">Position</h2>
+      <p class="doc-section-desc">Toasts gather in the bottom-right corner of the window by default. To put them somewhere else, place the region in the page yourself with one of six position classes: <code>.toast-top-left</code>, <code>.toast-top-center</code>, <code>.toast-top-right</code>, <code>.toast-bottom-left</code>, <code>.toast-bottom-center</code> or <code>.toast-bottom-right</code>. The library finds your region and uses it instead of making its own. Each toast slides in from the edge it sits against, and the newest lands nearest that edge.</p>
+      <p class="doc-section-desc">Top-right is common, but it is also where most headers keep the user menu, so toasts there can cover the very buttons someone is reaching for. Set <code>--toast-offset-top</code> to your sticky header's height plus a little space and the toasts start below it; <code>--toast-offset-bottom</code> does the same for a bottom bar.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Placing the page's region</span></div>
+        <div class="doc-example-code visible"><pre data-sample="keep">&lt;!-- anywhere in the page, usually just before &lt;/body&gt; --&gt;
+&lt;div class="toast-region toast-top-right" data-toast-max="3"&gt;&lt;/div&gt;
+
+&lt;style&gt;
+  /* start below a 4rem sticky header */
+  :root { --toast-offset-top: 5rem; }
+&lt;/style&gt;</pre></div>
+      </div>
+    </div>
+
+    <div id="toasts-contained" class="doc-subsection">
+      <h2 class="doc-subsection-title">Toasts inside a panel</h2>
+      <p class="doc-section-desc">Add <code>.toast-region-contained</code> and the region pins to a corner of its parent instead of the window, for a message that belongs to one panel, card or dialog. Give the parent <code>position: relative</code>, then send a toast there with the <code>region</code> option, as an element or a selector. Toasts without that option still go to the page's region, so a panel's messages and the page's never mix. Put the region on a parent that does not scroll itself, or it scrolls its toasts out of view.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: pick a corner of the panel</span></div>
+        <div class="doc-example-preview">
+          <div class="stack doc-toast-wide">
+            <div class="btn-group" role="group" aria-label="Corner" data-segmented id="doc-toast-positions">
+              <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="top-left">Top left</button>
+              <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="top-right">Top right</button>
+              <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="bottom-left">Bottom left</button>
+              <button type="button" class="btn btn-outline btn-sm" aria-pressed="true" value="bottom-right">Bottom right</button>
+            </div>
+            <div class="doc-toast-panel">
+              <div class="toast-region toast-region-contained toast-bottom-right" id="doc-toast-panel"></div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toasts-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Each toast is its own live region in a region the library keeps in the page, which matters because a live region added at the same moment as its message is often missed. Info, success and warning toasts take <code>role="status"</code> and wait their turn, so they never cut across whatever a screen reader is already saying. Danger takes <code>role="alert"</code> and interrupts, the right trade only when something has genuinely gone wrong; using it for a save confirmation trains people to ignore it.</p>
+    <p class="doc-section-desc">The close and action buttons are real buttons with their own names, and focus stays where it was: moving focus into a toast would tear someone out of the field they were filling in. Keeping focus put is also why the countdown pauses on <code>focusin</code>, since somebody who does tab to the toast is reading it.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">API</span></div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">WebziconUI.toast.show('Order WZ-2026-0042 saved.', { variant: 'success' });
+
+const toast = WebziconUI.toast.show('Sending 24 invoices…', {
+    variant: 'info',
+    duration: 0,              // ms; 0 stays until dismissed (default 5000, 10000 with an action)
+    title: 'In progress',     // optional bold first line
+    dismissible: false,       // no close button
+    icon: false,              // no tone icon
+    timer: true,              // a bar showing the time left
+    action: { label: 'Undo', onClick: restore },
+    region: '#panel-toasts',  // another region, such as a contained one
+});
+toast.update('24 invoices sent.', { variant: 'success', duration: 5000, dismissible: true });
+toast.dismiss();
+toast.element;                // the toast itself
+
+// the loading, success and error messages around one piece of work
+WebziconUI.toast.promise(sendInvoices(), {
+    loading: 'Sending 24 invoices…',
+    success: (sent) => `${sent} invoices sent.`,
+    error: (err) => `Sending failed: ${err.message}`,
+});</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var tones = document.getElementById('doc-toast-tones');
+    if (!tones) return;
+    var TONES = {
+      info: 'Order WZ-2026-0048 is queued for packing.',
+      success: 'Order WZ-2026-0042 saved.',
+      warning: 'Two items in this order are low on stock.',
+      danger: 'Could not reach the payment service.',
+    };
+    tones.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-variant]');
+      if (b) WebziconUI.toast.show(TONES[b.dataset.variant], { variant: b.dataset.variant });
+    });
+
+    /* titles and how long they stay */
+    document.getElementById('doc-toast-titled').addEventListener('click', function () {
+      WebziconUI.toast.show('Packing starts at 2:00 PM in the Portland warehouse.', { title: 'Scheduled' });
+    });
+    document.getElementById('doc-toast-sticky').addEventListener('click', function () {
+      WebziconUI.toast.show('Check the card details and try again.', { title: 'Payment declined', variant: 'danger', duration: 0 });
+    });
+    document.getElementById('doc-toast-brief').addEventListener('click', function () {
+      WebziconUI.toast.show('Copied.', { duration: 1500, dismissible: false });
+    });
+
+    /* an action: archive, then undo */
+    var order = document.getElementById('doc-toast-order');
+    var archive = document.getElementById('doc-toast-archive');
+    archive.addEventListener('click', function () {
+      order.classList.add('is-archived');
+      archive.disabled = true;
+      WebziconUI.toast.show('Order WZ-2026-0045 archived.', {
+        variant: 'success',
+        action: { label: 'Undo', onClick: function () {
+          order.classList.remove('is-archived');
+          archive.disabled = false;
+          archive.focus();
+          WebziconUI.toast.show('Order WZ-2026-0045 restored.');
+        } },
+      });
+    });
+
+    /* the time left */
+    document.getElementById('doc-toast-timer').addEventListener('click', function () {
+      WebziconUI.toast.show('Order WZ-2026-0046 marked as packed.', { variant: 'success', timer: true, duration: 8000 });
+    });
+
+    /* a repeated message counts up; a fifth toast sends the oldest away */
+    document.getElementById('doc-toast-copy').addEventListener('click', function () {
+      WebziconUI.toast.show('Copied WZ-2026-0042.', { duration: 4000 });
+    });
+    document.getElementById('doc-toast-five').addEventListener('click', function () {
+      ['Leila Ahmed', 'Daniel Bishop', 'Sana Chowdhury', 'Rosa Delgado', 'Kate Evans'].forEach(function (name, i) {
+        setTimeout(function () {
+          WebziconUI.toast.show('Payment reminder sent to ' + name + '.', { duration: 8000 });
+        }, i * 300);
+      });
+    });
+
+    /* changing a toast in place */
+    document.getElementById('doc-toast-send').addEventListener('click', function () {
+      var sent = 0;
+      var t = WebziconUI.toast.show('Sending invoice 1 of 24…', { title: 'In progress', duration: 0, dismissible: false });
+      var tick = setInterval(function () {
+        sent += 4;
+        if (sent < 24) { t.update('Sending invoice ' + (sent + 1) + ' of 24…'); return; }
+        clearInterval(tick);
+        t.update('24 invoices sent to customers.', { title: null, variant: 'success', duration: 5000, dismissible: true });
+      }, 400);
+    });
+    document.getElementById('doc-toast-fail').addEventListener('click', function () {
+      WebziconUI.toast.promise(new Promise(function (resolve, reject) {
+        setTimeout(function () { reject(new Error('the card was declined')); }, 1500);
+      }), {
+        loading: 'Charging the card ending 4242…',
+        success: 'Card charged.',
+        error: function (err) { return 'Charge failed: ' + err.message + '.'; },
+      });
+    });
+
+    /* a corner of the panel */
+    var panel = document.getElementById('doc-toast-panel');
+    var all = ['top-left', 'top-right', 'bottom-left', 'bottom-right'];
+    document.getElementById('doc-toast-positions').addEventListener('webzicon:segment-change', function (e) {
+      var pos = e.detail.button.value;
+      /* a toast already showing should not jump corners, so clear them first */
+      panel.querySelectorAll('.toast').forEach(function (t) { t.remove(); });
+      all.forEach(function (p) { panel.classList.remove('toast-' + p); });
+      panel.classList.add('toast-' + pos);
+      WebziconUI.toast.show('Notes saved for WZ-2026-0042.', { region: panel, title: e.detail.button.textContent });
+    });
+  });
+</script>

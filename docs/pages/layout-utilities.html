@@ -1,0 +1,398 @@
+<div class="doc-content" data-slug="layout-utilities" data-title="Layout Utilities">
+  <h1 class="sr-only" tabindex="-1">Layout Utilities — Webzicon UI documentation</h1>
+<section id="layout-utilities" class="doc-section">
+  <h2 class="doc-section-title">Layout Utilities</h2>
+  <p class="doc-requires"><span class="badge badge-green">CSS only</span><span>Link <code>webzicon-ui.css</code> — no JavaScript involved.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A deliberately small set of helpers, so pages need fewer one-off inline styles. It is not a utility framework and is not trying to become one: there is no <code>.mt-4</code>, no <code>.w-1/2</code>, and no intention of adding them. Seven layout patterns cover most of what a page needs to arrange, a few text and overflow helpers cover the behavior every application needs, and every gap comes from the spacing tokens rather than a number somebody picked.</p>
+  <p class="doc-section-desc">The reasoning: a utility for every value moves the layout into the class attribute, where it cannot be reviewed, cannot be themed, and has to be relearned by whoever reads the markup next. A handful of named patterns is easier to read and impossible to drift.</p>
+
+  <div id="layout-utilities-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use these helpers to arrange components on a page: a column of sections, a row of buttons or chips, a title with its actions, a grid of cards. They replace the one-off inline styles that otherwise collect around a layout. A component that already lays itself out, such as a card, a form layout or the app shell, needs none of them inside it.</p>
+    <p class="doc-section-desc">They are not for spacing or sizing a single element. For that, write a class of your own on the spacing and sizing tokens, as the section below on reaching past them explains.</p>
+  </div>
+
+  <div id="lu-glance" class="doc-subsection">
+    <h2 class="doc-subsection-title">At a glance</h2>
+    <p class="doc-section-desc">Every helper on this page, grouped by what it does. The sections below show each one working.</p>
+    <table class="doc-prop-table">
+      <thead><tr><th>Class</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>.stack</code>, <code>.stack-sm</code>, <code>.stack-lg</code></td><td class="desc">A column with a token gap between its children.</td></tr>
+        <tr><td><code>.cluster</code>, <code>.cluster-sm</code></td><td class="desc">A row that wraps, for toolbars, chips and button rows.</td></tr>
+        <tr><td><code>.split</code></td><td class="desc">A row with the first child at one end and the last at the other, for a title and its actions.</td></tr>
+        <tr><td><code>.container-fluid</code></td><td class="desc">The full width, with side gutters that grow from 1rem to 4rem. For an app's main layout.</td></tr>
+        <tr><td><code>.container</code>, <code>.container-narrow</code></td><td class="desc">A centered column of 72rem or 42rem, for documents and marketing pages.</td></tr>
+        <tr><td><code>.auto-grid</code> (<code>-sm</code>, <code>-lg</code>, <code>-fit</code>)</td><td class="desc">A grid of cards that adds a column whenever the row has room for one; <code>-fit</code> lets a few cards share the whole row.</td></tr>
+        <tr><td><code>.auto-columns</code> (<code>-sm</code>, <code>-lg</code>)</td><td class="desc">Cards of different heights flowing down columns, each keeping its own height.</td></tr>
+        <tr><td><code>.with-aside</code></td><td class="desc">A reading column with an aside beside it from 64rem.</td></tr>
+        <tr><td><code>.truncate</code>, <code>.line-clamp</code></td><td class="desc">Cut text to one line, or to a few, with an ellipsis.</td></tr>
+        <tr><td><code>.text-break</code>, <code>.text-nowrap</code></td><td class="desc">Let a long value wrap anywhere, or keep a short one on one line.</td></tr>
+        <tr><td><code>.scroll-area</code></td><td class="desc">A panel or list that scrolls once its content passes a height.</td></tr>
+        <tr><td><code>.text-soft</code>, <code>.text-softer</code>, <code>.text-accent</code>, <code>.text-success</code>, <code>.text-warning</code>, <code>.text-danger</code>, <code>.text-info</code>, <code>.text-mono</code></td><td class="desc">Text color roles that meet WCAG AA in every theme, plus monospace.</td></tr>
+        <tr><td><code>.hidden</code></td><td class="desc">Removes an element until a script shows it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="lu-patterns" class="doc-subsection">
+    <h2 class="doc-subsection-title">Stack, cluster and split</h2>
+    <p class="doc-section-desc"><code>.stack</code> is a vertical column with a token gap, in three sizes. It is the most useful of the set, because most content is a column of things with space between them. <code>.cluster</code> is a wrapping horizontal group, for toolbars, chips and button rows; it wraps rather than overflowing, which is what makes it safe on a narrow screen. <code>.split</code> is a row with the first thing at one end and the last at the other, for a title with actions beside it.</p>
+    <p class="doc-section-desc">The gap does all the spacing, so the browser's margins never add to it. Each direct child of <code>.stack</code>, <code>.cluster</code>, <code>.split</code>, <code>.auto-grid</code> or <code>.with-aside</code> starts with no margin, so a <code>&lt;p&gt;</code>, a heading or a <code>&lt;pre&gt;</code> sits exactly one gap from its neighbor. Written on a <code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code> or <code>&lt;dl&gt;</code>, a primitive also drops the list's own margin, indent and bullets, and every <code>&lt;dd&gt;</code> inside a <code>dl</code> primitive loses its indent, so <code>&lt;dl class="auto-grid"&gt;</code> makes a plain field grid. These rules have no specificity: a margin your own CSS or a component sets still applies. Text outside a primitive keeps the browser's spacing.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">A title with its action, a row of statuses and two notes</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack">
+          <div class="split">
+            <strong>Orders</strong>
+            <button type="button" class="btn btn-primary btn-sm">New order</button>
+          </div>
+          <div class="cluster">
+            <span class="badge badge-blue">In review: 7</span>
+            <span class="badge badge-green">Approved: 62</span>
+            <span class="badge badge-gray">Draft: 3</span>
+          </div>
+          <div class="stack-sm">
+            <p>A stack inside a stack, at the smaller gap.</p>
+            <p>Both gaps come from the spacing tokens, and neither paragraph needs its margin removed.</p>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack"&gt;
+  &lt;div class="split"&gt;
+    &lt;strong&gt;Orders&lt;/strong&gt;
+    &lt;button type="button" class="btn btn-primary btn-sm"&gt;New order&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="cluster"&gt;
+    &lt;span class="badge badge-blue"&gt;In review: 7&lt;/span&gt;
+    &lt;span class="badge badge-green"&gt;Approved: 62&lt;/span&gt;
+    &lt;span class="badge badge-gray"&gt;Draft: 3&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="stack-sm"&gt;
+    &lt;p&gt;A stack inside a stack, at the smaller gap.&lt;/p&gt;
+    &lt;p&gt;Both gaps come from the spacing tokens, and neither paragraph needs its margin removed.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="lu-containers" class="doc-subsection">
+    <h2 class="doc-subsection-title">Containers</h2>
+    <p class="doc-section-desc">Most people use either a phone or a large desktop monitor, so I treat wasted side space on a big screen as a defect, just like horizontal scrolling on a phone. That is why the app shell and main layout should use <code>.container-fluid</code>, which has no maximum width at all. Its side gutters grow with the viewport through <code>clamp()</code>, from 1rem on a phone to 4rem on a 4K screen, and you can set your own with <code>--container-gutter</code>.</p>
+    <p class="doc-section-desc">Keep <code>.container</code> for documents and marketing pages, where a centered column is the point: it stops at 72rem and centers. Add <code>.container-narrow</code> to it for a single form or an article, and it stops at 42rem. On a phone all three are the same width; widen the window and the difference shows. The example gives <code>.container-fluid</code> the same 1rem gutter as <code>.container</code>, so only the widths differ.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Three widths: widen the window</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack-sm">
+          <div class="container container-narrow"><div class="doc-lu-band">.container-narrow: stops at 42rem, for a form or an article</div></div>
+          <div class="container"><div class="doc-lu-band">.container: stops at 72rem, for a document or a marketing page</div></div>
+          <div class="container-fluid" style="--container-gutter: var(--space-4);"><div class="doc-lu-band">.container-fluid: the full width, for an application</div></div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack-sm"&gt;
+  &lt;div class="container container-narrow"&gt;&lt;div class="doc-lu-band"&gt;.container-narrow: stops at 42rem, for a form or an article&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="container"&gt;&lt;div class="doc-lu-band"&gt;.container: stops at 72rem, for a document or a marketing page&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="container-fluid" style="--container-gutter: var(--space-4);"&gt;&lt;div class="doc-lu-band"&gt;.container-fluid: the full width, for an application&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="lu-large" class="doc-subsection">
+    <h2 class="doc-subsection-title">Grids that scale up</h2>
+    <p class="doc-section-desc">Use the extra width to reduce scrolling rather than to add margin. <code>.auto-grid</code> adds a column every time the row gains room for another one, so cards that stack on a phone sit side by side on a desktop; <code>.auto-grid-sm</code> and <code>.auto-grid-lg</code> set the narrowest column to 12rem or 24rem, and <code>--auto-grid-min</code> sets anything in between.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Eight summary cards: widen the window to add columns</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="auto-grid auto-grid-sm">
+          <div class="card"><div class="card-body">Open: 12</div></div>
+          <div class="card"><div class="card-body">In review: 7</div></div>
+          <div class="card"><div class="card-body">Approved: 62</div></div>
+          <div class="card"><div class="card-body">Shipped: 41</div></div>
+          <div class="card"><div class="card-body">On hold: 5</div></div>
+          <div class="card"><div class="card-body">Returned: 3</div></div>
+          <div class="card"><div class="card-body">Canceled: 2</div></div>
+          <div class="card"><div class="card-body">Closed: 8</div></div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="auto-grid auto-grid-sm"&gt;
+  &lt;div class="card"&gt;&lt;div class="card-body"&gt;Open: 12&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="card"&gt;&lt;div class="card-body"&gt;In review: 7&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="card"&gt;&lt;div class="card-body"&gt;Approved: 62&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="card"&gt;&lt;div class="card-body"&gt;Shipped: 41&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="card"&gt;&lt;div class="card-body"&gt;On hold: 5&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="card"&gt;&lt;div class="card-body"&gt;Returned: 3&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="card"&gt;&lt;div class="card-body"&gt;Canceled: 2&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="card"&gt;&lt;div class="card-body"&gt;Closed: 8&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <p class="doc-section-desc">Two knobs give you more control without leaving the grid. <code>--auto-grid-max-columns</code> caps how many columns it adds, so a row of four summary cards stays four wide on a 4K screen instead of spreading into a long thin strip. Set <code>--auto-grid-min: 0px</code> as well and the grid shows exactly that many columns (write it with the unit: a bare <code>0</code> is a number rather than a length inside the grid's calculation, and the browser would drop the whole rule), which lets your own stylesheet choose a count per breakpoint. The library's breakpoint tokens run from <code>--breakpoint-sm</code> (640px) to <code>--breakpoint-3xl</code> (2560px), and media queries repeat their values because CSS cannot read a custom property there. <code>--auto-grid-gap</code> changes the spacing, and the column cap allows for it.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Your stylesheet: a catalog that grows to seven columns</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep" data-code-language="css">.catalog { --auto-grid-min: 0px; --auto-grid-max-columns: 1; }
+@media (min-width: 640px)  { .catalog { --auto-grid-max-columns: 2; } }
+@media (min-width: 1024px) { .catalog { --auto-grid-max-columns: 3; } }
+@media (min-width: 1280px) { .catalog { --auto-grid-max-columns: 4; } }
+@media (min-width: 1920px) { .catalog { --auto-grid-max-columns: 5; } }
+@media (min-width: 2560px) { .catalog { --auto-grid-max-columns: 7; } }</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <p class="doc-section-desc">The markup stays <code>&lt;div class="auto-grid catalog"&gt;</code>, a library layout plus an app class that tunes it, so the page reads the same on every screen and only your stylesheet knows the steps.</p>
+    <p class="doc-section-desc">A grid with only a few items keeps the columns it has no items for, so three cards on a wide screen take its left half and leave the rest empty. Add <code>.auto-grid-fit</code> and those empty columns collapse, so the items share the whole row. Once there are more items than fit, it wraps exactly as <code>.auto-grid</code> does.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Three cards: .auto-grid above, .auto-grid-fit below</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack">
+          <div class="auto-grid auto-grid-sm">
+            <div class="card"><div class="card-body">Open: 12</div></div>
+            <div class="card"><div class="card-body">Shipped: 41</div></div>
+            <div class="card"><div class="card-body">Returned: 3</div></div>
+          </div>
+          <div class="auto-grid auto-grid-sm auto-grid-fit">
+            <div class="card"><div class="card-body">Open: 12</div></div>
+            <div class="card"><div class="card-body">Shipped: 41</div></div>
+            <div class="card"><div class="card-body">Returned: 3</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack"&gt;
+  &lt;div class="auto-grid auto-grid-sm"&gt;
+    &lt;div class="card"&gt;&lt;div class="card-body"&gt;Open: 12&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="card"&gt;&lt;div class="card-body"&gt;Shipped: 41&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="card"&gt;&lt;div class="card-body"&gt;Returned: 3&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="auto-grid auto-grid-sm auto-grid-fit"&gt;
+    &lt;div class="card"&gt;&lt;div class="card-body"&gt;Open: 12&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="card"&gt;&lt;div class="card-body"&gt;Shipped: 41&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="card"&gt;&lt;div class="card-body"&gt;Returned: 3&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <p class="doc-section-desc">A grid lines its items up in rows, so every card in a row is as tall as the tallest one. That is right for summary cards of about the same size, but a settings page or a dashboard of panels can mix a 300px card with a 1,500px one, and the short card beside it is then drawn mostly empty. <code>.auto-columns</code> is for that case. The cards run down the first column, then the second, in source order, and each keeps its own height. It adds columns the same way <code>.auto-grid</code> does, with <code>--auto-columns-min</code> (16rem by default, 12rem and 24rem for <code>-sm</code> and <code>-lg</code>), <code>--auto-columns-max-columns</code> and <code>--auto-columns-gap</code>. The example caps it at four columns, so the eight cards always share columns and you can see them flow.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Eight settings cards of different heights, at most four columns</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="auto-columns auto-columns-sm" style="--auto-columns-max-columns: 4;">
+          <div class="card"><div class="card-body stack-sm"><strong>1. Profile</strong><span class="text-soft">Name, email and photo.</span></div></div>
+          <div class="card"><div class="card-body stack-sm"><strong>2. Integrations</strong><ul class="stack-sm text-soft"><li>GitHub</li><li>Azure DevOps</li><li>Jira</li><li>Slack</li><li>Email digests</li></ul></div></div>
+          <div class="card"><div class="card-body stack-sm"><strong>3. Theme</strong><span class="text-soft">System, light or dark.</span></div></div>
+          <div class="card"><div class="card-body stack-sm"><strong>4. Notifications</strong><ul class="stack-sm text-soft"><li>New orders</li><li>Reviews</li><li>Weekly summary</li></ul></div></div>
+          <div class="card"><div class="card-body stack-sm"><strong>5. Security</strong><ul class="stack-sm text-soft"><li>Password</li><li>Two-step sign-in</li><li>Signed-in devices</li><li>Recent activity</li></ul></div></div>
+          <div class="card"><div class="card-body stack-sm"><strong>6. Language</strong><span class="text-soft">English (United States).</span></div></div>
+          <div class="card"><div class="card-body stack-sm"><strong>7. Billing</strong><ul class="stack-sm text-soft"><li>Plan</li><li>Invoices</li><li>Payment method</li></ul></div></div>
+          <div class="card"><div class="card-body stack-sm"><strong>8. Data export</strong><span class="text-soft">Download every order as a CSV file.</span></div></div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="auto-columns auto-columns-sm" style="--auto-columns-max-columns: 4;"&gt;
+  &lt;div class="card"&gt;&lt;div class="card-body stack-sm"&gt;&lt;strong&gt;1. Profile&lt;/strong&gt;&lt;span class="text-soft"&gt;Name, email and photo.&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="card"&gt;&lt;div class="card-body stack-sm"&gt;&lt;strong&gt;2. Integrations&lt;/strong&gt;&lt;ul class="stack-sm text-soft"&gt;&lt;li&gt;GitHub&lt;/li&gt;&lt;li&gt;Azure DevOps&lt;/li&gt;&lt;li&gt;Jira&lt;/li&gt;&lt;li&gt;Slack&lt;/li&gt;&lt;li&gt;Email digests&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="card"&gt;&lt;div class="card-body stack-sm"&gt;&lt;strong&gt;3. Theme&lt;/strong&gt;&lt;span class="text-soft"&gt;System, light or dark.&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="card"&gt;&lt;div class="card-body stack-sm"&gt;&lt;strong&gt;4. Notifications&lt;/strong&gt;&lt;ul class="stack-sm text-soft"&gt;&lt;li&gt;New orders&lt;/li&gt;&lt;li&gt;Reviews&lt;/li&gt;&lt;li&gt;Weekly summary&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="card"&gt;&lt;div class="card-body stack-sm"&gt;&lt;strong&gt;5. Security&lt;/strong&gt;&lt;ul class="stack-sm text-soft"&gt;&lt;li&gt;Password&lt;/li&gt;&lt;li&gt;Two-step sign-in&lt;/li&gt;&lt;li&gt;Signed-in devices&lt;/li&gt;&lt;li&gt;Recent activity&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="card"&gt;&lt;div class="card-body stack-sm"&gt;&lt;strong&gt;6. Language&lt;/strong&gt;&lt;span class="text-soft"&gt;English (United States).&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="card"&gt;&lt;div class="card-body stack-sm"&gt;&lt;strong&gt;7. Billing&lt;/strong&gt;&lt;ul class="stack-sm text-soft"&gt;&lt;li&gt;Plan&lt;/li&gt;&lt;li&gt;Invoices&lt;/li&gt;&lt;li&gt;Payment method&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="card"&gt;&lt;div class="card-body stack-sm"&gt;&lt;strong&gt;8. Data export&lt;/strong&gt;&lt;span class="text-soft"&gt;Download every order as a CSV file.&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <p class="doc-section-desc">Choose between them by how the content is read. Use <code>.auto-grid</code> when the items are about the same height or the rows should line up, as in a catalog someone scans across. Use <code>.auto-columns</code> when heights vary a lot and each item stands alone. Keyboard focus follows the source order, which runs down each column, so put the cards in the order you want them read. A card is never split across two columns.</p>
+    <p class="doc-section-desc">Long prose is the one thing that should not stretch, because lines longer than about 75 characters are tiring to read. <code>.with-aside</code> handles that without narrowing the page: the main column stops at <code>--with-aside-main</code> (75ch by default) and an aside beside it takes the rest of the width. Below 64rem the two stack, main column first.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">A policy that stops at a comfortable line length, with an aside</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="with-aside">
+          <div class="stack-sm">
+            <strong>Returning an order</strong>
+            <p>You can return most items within 30 days of delivery. Start a return from the order's page, choose the items and the reason, and we email a prepaid label within the hour. Pack the items in their original packaging if you still have it, attach the label, and drop the parcel at any carrier location.</p>
+            <p>We refund the original payment method once the parcel reaches the warehouse, usually within five business days. Shipping costs are refunded only when the item arrived damaged or was not what you ordered.</p>
+          </div>
+          <div class="card"><div class="card-body stack-sm"><strong>Order WZ-2026-0044</strong><span class="text-soft">Delivered November 18. Return by December 18.</span><div class="cluster"><button type="button" class="btn btn-outline btn-sm">Start a return</button></div></div></div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="with-aside"&gt;
+  &lt;div class="stack-sm"&gt;
+    &lt;strong&gt;Returning an order&lt;/strong&gt;
+    &lt;p&gt;You can return most items within 30 days of delivery. Start a return from the order's page, choose the items and the reason, and we email a prepaid label within the hour. Pack the items in their original packaging if you still have it, attach the label, and drop the parcel at any carrier location.&lt;/p&gt;
+    &lt;p&gt;We refund the original payment method once the parcel reaches the warehouse, usually within five business days. Shipping costs are refunded only when the item arrived damaged or was not what you ordered.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="card"&gt;&lt;div class="card-body stack-sm"&gt;&lt;strong&gt;Order WZ-2026-0044&lt;/strong&gt;&lt;span class="text-soft"&gt;Delivered November 18. Return by December 18.&lt;/span&gt;&lt;div class="cluster"&gt;&lt;button type="button" class="btn btn-outline btn-sm"&gt;Start a return&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="lu-text" class="doc-subsection">
+    <h2 class="doc-subsection-title">Text and overflow helpers</h2>
+    <p class="doc-section-desc">A few things every application needs are behavior rather than design, so the library names them once. <code>.truncate</code> keeps text to one line and ends it with an ellipsis; it also sets <code>min-width: 0</code>, which is what lets it shrink inside a flex row. <code>.line-clamp</code> allows a few lines instead, two by default or as many as <code>--line-clamp</code> says. <code>.text-break</code> goes the other way: a long value with nowhere to break, such as a file path, a URL or a hash, wraps at any character instead of widening its dialog or card. Help text under a field (<code>.form-help</code>) already wraps this way. <code>.text-nowrap</code> does the opposite for a short value that reads wrongly when split, such as a reference number or a date in a table column: it stays on one line, and the table scrolls sideways on a phone instead. <code>.scroll-area</code> makes a panel, list or dropdown scroll once its content passes <code>--scroll-area-max-height</code> (20rem by default), with thin scrollbars in the theme's colors. When a scroll area holds nothing focusable, give it <code>tabindex="0"</code> and an accessible name so keyboard users can scroll it.</p>
+    <p class="doc-section-desc">The text color roles are <code>.text-soft</code>, <code>.text-softer</code>, <code>.text-accent</code>, <code>.text-success</code>, <code>.text-warning</code>, <code>.text-danger</code> and <code>.text-info</code>, plus <code>.text-mono</code> for monospace. Each reads a semantic token that meets WCAG AA in every theme, which is why there is no class for the faint tertiary text color. There are no size, weight, spacing or flex classes: the components set those, and where your design differs, a class in your own stylesheet does (see <a href="?page=install#install-customizing">Customizing</a>).</p>
+    <p class="doc-section-desc">Last, <code>.hidden</code> removes an element from the page until a script shows it. The library's own components use it for closed dialogs, inactive tab panels and the like, and it sits in the last layer, so it beats any component's display. To hide something visually while screen readers still announce it, use <code>.sr-only</code> instead (see <a href="?page=accessibility">Accessibility</a>).</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Each helper beside its class name</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="auto-grid auto-grid-lg">
+          <div class="stack-sm doc-lu-cell"><code>.truncate</code><div class="truncate">Order WZ-2026-0044 for Rosa Delgado, express shipping to the northeast regional warehouse</div></div>
+          <div class="stack-sm doc-lu-cell"><code>.line-clamp</code><div class="line-clamp">The customer asked for the invoice to be split across two cost centers, with the freight charge on the second one and a copy sent to their accounts team.</div></div>
+          <div class="stack-sm doc-lu-cell"><code>.text-break .text-mono</code><div class="text-break text-mono">C:\Exports\OrderDesk\2026\Invoices\WZ-2026-0044-freight-split-cost-centers.csv</div></div>
+          <div class="stack-sm doc-lu-cell"><code>.scroll-area</code><div class="scroll-area card" tabindex="0" aria-label="Recent invoices" style="--scroll-area-max-height:7rem;"><ul class="card-body stack-sm"><li>INV-10442 · Leila Ahmed</li><li>INV-10441 · Daniel Bishop</li><li>INV-10440 · Sana Chowdhury</li><li>INV-10439 · Rosa Delgado</li><li>INV-10438 · Leila Ahmed</li><li>INV-10437 · Daniel Bishop</li></ul></div></div>
+          <div class="stack-sm doc-lu-cell">
+            <code>.text-*</code>
+            <ul class="stack-sm">
+              <li class="split"><span class="text-soft">Updated 2 hours ago</span><code>.text-soft</code></li>
+              <li class="split"><span class="text-softer">Optional</span><code>.text-softer</code></li>
+              <li class="split"><span class="text-accent">3 new</span><code>.text-accent</code></li>
+              <li class="split"><span class="text-success">Paid</span><code>.text-success</code></li>
+              <li class="split"><span class="text-warning">Due in 3 days</span><code>.text-warning</code></li>
+              <li class="split"><span class="text-danger">Overdue</span><code>.text-danger</code></li>
+              <li class="split"><span class="text-info">Scheduled</span><code>.text-info</code></li>
+              <li class="split"><span class="text-mono">INV-10442</span><code>.text-mono</code></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="auto-grid auto-grid-lg"&gt;
+  &lt;div class="stack-sm doc-lu-cell"&gt;&lt;code&gt;.truncate&lt;/code&gt;&lt;div class="truncate"&gt;Order WZ-2026-0044 for Rosa Delgado, express shipping to the northeast regional warehouse&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="stack-sm doc-lu-cell"&gt;&lt;code&gt;.line-clamp&lt;/code&gt;&lt;div class="line-clamp"&gt;The customer asked for the invoice to be split across two cost centers, with the freight charge on the second one and a copy sent to their accounts team.&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="stack-sm doc-lu-cell"&gt;&lt;code&gt;.text-break .text-mono&lt;/code&gt;&lt;div class="text-break text-mono"&gt;C:\Exports\OrderDesk\2026\Invoices\WZ-2026-0044-freight-split-cost-centers.csv&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="stack-sm doc-lu-cell"&gt;&lt;code&gt;.scroll-area&lt;/code&gt;&lt;div class="scroll-area card" tabindex="0" aria-label="Recent invoices" style="--scroll-area-max-height:7rem;"&gt;&lt;ul class="card-body stack-sm"&gt;&lt;li&gt;INV-10442 · Leila Ahmed&lt;/li&gt;&lt;li&gt;INV-10441 · Daniel Bishop&lt;/li&gt;&lt;li&gt;INV-10440 · Sana Chowdhury&lt;/li&gt;&lt;li&gt;INV-10439 · Rosa Delgado&lt;/li&gt;&lt;li&gt;INV-10438 · Leila Ahmed&lt;/li&gt;&lt;li&gt;INV-10437 · Daniel Bishop&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="stack-sm doc-lu-cell"&gt;
+    &lt;code&gt;.text-*&lt;/code&gt;
+    &lt;ul class="stack-sm"&gt;
+      &lt;li class="split"&gt;&lt;span class="text-soft"&gt;Updated 2 hours ago&lt;/span&gt;&lt;code&gt;.text-soft&lt;/code&gt;&lt;/li&gt;
+      &lt;li class="split"&gt;&lt;span class="text-softer"&gt;Optional&lt;/span&gt;&lt;code&gt;.text-softer&lt;/code&gt;&lt;/li&gt;
+      &lt;li class="split"&gt;&lt;span class="text-accent"&gt;3 new&lt;/span&gt;&lt;code&gt;.text-accent&lt;/code&gt;&lt;/li&gt;
+      &lt;li class="split"&gt;&lt;span class="text-success"&gt;Paid&lt;/span&gt;&lt;code&gt;.text-success&lt;/code&gt;&lt;/li&gt;
+      &lt;li class="split"&gt;&lt;span class="text-warning"&gt;Due in 3 days&lt;/span&gt;&lt;code&gt;.text-warning&lt;/code&gt;&lt;/li&gt;
+      &lt;li class="split"&gt;&lt;span class="text-danger"&gt;Overdue&lt;/span&gt;&lt;code&gt;.text-danger&lt;/code&gt;&lt;/li&gt;
+      &lt;li class="split"&gt;&lt;span class="text-info"&gt;Scheduled&lt;/span&gt;&lt;code&gt;.text-info&lt;/code&gt;&lt;/li&gt;
+      &lt;li class="split"&gt;&lt;span class="text-mono"&gt;INV-10442&lt;/span&gt;&lt;code&gt;.text-mono&lt;/code&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="lu-limits" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to reach past them</h2>
+    <p class="doc-section-desc">These cover arrangement, not design. A layout with its own proportions, such as a dashboard, a two-column form or a page with a sidebar, wants real CSS grid in a stylesheet, where it can be read as a whole and can respond to a breakpoint. Nesting six clusters to approximate a grid produces markup nobody can follow.</p>
+    <p class="doc-section-desc">And for the frame of an application, use the <a href="?page=app-shell">app shell</a>, which already solves the header, drawers, workspace and their scrolling.</p>
+    <div class="doc-callout doc-callout-info">
+      <div>These utilities set <code>gap</code>, not margins. That is why they compose cleanly: nesting a stack inside a cluster produces no collapsing-margin surprises, and removing a child never leaves an orphaned space behind it.</div>
+    </div>
+  </div>
+
+  <div id="lu-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">These are flex and grid containers, so CSS could change the visual order of their children while the DOM order stays as written. Do not. Reading order and tab order follow the DOM, so reversing something visually creates a page where the keyboard moves in an order nobody can see: invisible in review and immediately obvious to anyone using it.</p>
+    <p class="doc-section-desc">The same applies to <code>.split</code>. Put the thing that should be read and reached first, usually the title or the primary action, first in the markup, and let the layout place it.</p>
+  </div>
+</section>
+
+<section id="layout-utilities-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Layout Utilities classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.auto-columns</code></td><td>Utility</td><td class="desc">Cards of different heights flowing down columns, each keeping its height.</td></tr>
+        <tr><td><code>.auto-grid</code></td><td>Utility</td><td class="desc">A grid that adds a column whenever the row has room for one.</td></tr>
+        <tr><td><code>.cluster</code></td><td>Utility</td><td class="desc">A row that wraps, for buttons, chips and badges.</td></tr>
+        <tr><td><code>.cluster-sm</code></td><td>Utility</td><td class="desc">A wrapping row with a tighter gap.</td></tr>
+        <tr><td><code>.container</code></td><td>Utility</td><td class="desc">A centered 72rem column for documents and marketing pages.</td></tr>
+        <tr><td><code>.container-fluid</code></td><td>Utility</td><td class="desc">Full-width content with side gutters that grow with the screen.</td></tr>
+        <tr><td><code>.hidden</code></td><td>Utility</td><td class="desc">Hidden until something reveals it; the library's own scripts use it.</td></tr>
+        <tr><td><code>.line-clamp</code></td><td>Utility</td><td class="desc">A few lines (two by default), cut with an ellipsis.</td></tr>
+        <tr><td><code>.scroll-area</code></td><td>Utility</td><td class="desc">Scrolls once its content passes 20rem, with thin themed scrollbars.</td></tr>
+        <tr><td><code>.split</code></td><td>Utility</td><td class="desc">A row with the first child at one end and the last at the other.</td></tr>
+        <tr><td><code>.stack</code></td><td>Utility</td><td class="desc">A column with a 1rem gap between its children.</td></tr>
+        <tr><td><code>.stack-lg</code></td><td>Utility</td><td class="desc">A column with a 1.5rem gap.</td></tr>
+        <tr><td><code>.stack-sm</code></td><td>Utility</td><td class="desc">A column with a 0.5rem gap.</td></tr>
+        <tr><td><code>.text-accent</code></td><td>Utility</td><td class="desc">Text in the accent color.</td></tr>
+        <tr><td><code>.text-break</code></td><td>Utility</td><td class="desc">Lets a long path, URL or hash wrap at any character.</td></tr>
+        <tr><td><code>.text-danger</code></td><td>Utility</td><td class="desc">Danger text, such as Overdue.</td></tr>
+        <tr><td><code>.text-info</code></td><td>Utility</td><td class="desc">Informational text, such as Scheduled.</td></tr>
+        <tr><td><code>.text-mono</code></td><td>Utility</td><td class="desc">Monospace, for codes, numbers and paths.</td></tr>
+        <tr><td><code>.text-nowrap</code></td><td>Utility</td><td class="desc">Keeps a short value such as a reference number or date on one line.</td></tr>
+        <tr><td><code>.text-soft</code></td><td>Utility</td><td class="desc">Secondary text.</td></tr>
+        <tr><td><code>.text-softer</code></td><td>Utility</td><td class="desc">The quieter of the two secondary text colors.</td></tr>
+        <tr><td><code>.text-success</code></td><td>Utility</td><td class="desc">Success text, such as Paid.</td></tr>
+        <tr><td><code>.text-warning</code></td><td>Utility</td><td class="desc">Warning text, such as Due soon.</td></tr>
+        <tr><td><code>.truncate</code></td><td>Utility</td><td class="desc">One line, cut with an ellipsis.</td></tr>
+        <tr><td><code>.with-aside</code></td><td>Utility</td><td class="desc">A reading column with an aside beside it from 64rem.</td></tr>
+        <tr><td><code>.text-size-glyph</code></td><td>Part, inside <code>.stack</code></td><td class="desc">The icon-only text size button's mark: two spans, a small A beside a large A, inside a .btn-icon with a label and a tooltip.</td></tr>
+        <tr><td><code>.text-size-sample</code></td><td>Part, inside <code>.hidden</code></td><td class="desc">One size's A in the text size menu, drawn at that size beside the size's name.</td></tr>
+        <tr><td><code>.auto-columns-sm</code></td><td>Modifier, with <code>.auto-columns</code></td><td class="desc">Columns from 12rem.</td></tr>
+        <tr><td><code>.auto-grid-fit</code></td><td>Modifier, with <code>.auto-grid</code></td><td class="desc">Lets a few items share the whole row instead of leaving empty columns beside them.</td></tr>
+        <tr><td><code>.auto-grid-lg</code></td><td>Modifier, with <code>.auto-grid</code></td><td class="desc">Columns from 24rem.</td></tr>
+        <tr><td><code>.auto-grid-sm</code></td><td>Modifier, with <code>.auto-grid</code></td><td class="desc">Columns from 12rem.</td></tr>
+        <tr><td><code>.container-narrow</code></td><td>Modifier, with <code>.container</code></td><td class="desc">Narrows a container to 42rem, for a form or an article.</td></tr>
+        <tr><td><code>.text-size-sample-extra-large</code></td><td>Modifier, with <code>.text-size-sample</code></td><td class="desc">The A for Extra large.</td></tr>
+        <tr><td><code>.text-size-sample-large</code></td><td>Modifier, with <code>.text-size-sample</code></td><td class="desc">The A for Large.</td></tr>
+        <tr><td><code>.text-size-sample-normal</code></td><td>Modifier, with <code>.text-size-sample</code></td><td class="desc">The A for Normal.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/layout-utilities.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Layout%20Utilities&amp;body=Page%3A%20Layout%20Utilities%20(%3Fpage%3Dlayout-utilities)%0ASource%3A%20docs%2Fsrc%2Fpages%2Flayout-utilities.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=footer">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Footer</span>
+      <span class="doc-pager-group">Layout</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=page-header">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Page Header</span>
+      <span class="doc-pager-group">Layout</span>
+    </a>
+</nav>
+</div>

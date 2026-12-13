@@ -1,0 +1,128 @@
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="dashboard.html">Overview</a></li>
+          <li><a href="records.html">Orders</a></li>
+          <li aria-current="page">WZ-2026-0042</li>
+        </ol>
+      </nav>
+
+      <div class="page-header">
+        <div>
+          <h1 class="page-header-title">Credit account application</h1>
+          <div class="page-header-meta">
+            <span>Reference WZ-2026-0042</span>
+            <span class="badge badge-gray">Draft</span>
+          </div>
+        </div>
+        <div class="page-header-actions">
+          <button type="button" class="btn btn-outline">Save and exit</button>
+        </div>
+      </div>
+
+      <!-- The progress column comes first in the source, so on a phone or a
+           tablet it sits above the form and you see which step you are on
+           before you start. row-reverse shows it on the right when both fit.
+           The form stops at 48rem so the fields stay a comfortable length;
+           the side column takes the room left over, up to 36rem. When the
+           form would drop below 60% of the row (or 48rem), the side column moves above
+           it at full width. -->
+      <div style="display:flex;flex-direction:row-reverse;flex-wrap:wrap;justify-content:flex-end;gap:var(--space-8);align-items:flex-start;">
+
+        <aside class="stack" aria-label="Progress and help" style="flex:1 1 clamp(18rem, 22vw, 28rem);max-width:36rem;">
+          <div class="card">
+            <div class="card-body">
+              <ol class="stepper">
+                <li class="stepper-step is-complete"><span class="stepper-marker" aria-hidden="true">1</span><span class="stepper-label">Eligibility</span></li>
+                <li class="stepper-step is-current" aria-current="step"><span class="stepper-marker" aria-hidden="true">2</span><span class="stepper-label">Your details</span></li>
+                <li class="stepper-step"><span class="stepper-marker" aria-hidden="true">3</span><span class="stepper-label">Evidence</span></li>
+                <li class="stepper-step"><span class="stepper-marker" aria-hidden="true">4</span><span class="stepper-label">Check and submit</span></li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="callout callout-info">
+            <span class="callout-title">Saving as you go</span>
+            Your answers are saved when you leave a field, so you can come back to this
+            later without losing anything.
+          </div>
+        </aside>
+
+        <form class="stack-lg" novalidate style="flex:999 1 0;min-width:min(60%, 48rem);max-width:48rem;">
+
+          <div class="error-summary" role="alert" tabindex="-1">
+            <h2 class="error-summary-title">There is a problem</h2>
+            <ul>
+              <li><a href="#af-dob">Enter a date of birth</a></li>
+              <li><a href="#af-region">Select the region that serves the billing address</a></li>
+            </ul>
+          </div>
+
+          <fieldset class="form-fieldset">
+            <legend class="form-legend form-legend-lg">Applicant</legend>
+            <div class="stack">
+
+            <div class="form-group">
+              <label class="form-label" for="af-name">Full name <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" id="af-name" class="form-input" value="Leila Ahmed" autocomplete="name" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="af-dob">Date of birth <span class="required" aria-hidden="true">*</span></label>
+              <p class="form-help" id="af-dob-help">For example, 27 3 1961</p>
+              <input type="text" id="af-dob" class="form-input is-error" aria-describedby="af-dob-help af-dob-error" inputmode="numeric" required>
+              <p class="form-error" id="af-dob-error">Enter a date of birth</p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="af-email">Email address</label>
+              <p class="form-help" id="af-email-help">We will only use this to tell you about this application.</p>
+              <input type="email" id="af-email" class="form-input" aria-describedby="af-email-help" autocomplete="email">
+            </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-fieldset">
+            <legend class="form-legend form-legend-lg">Property</legend>
+            <div class="stack">
+
+            <div class="form-group">
+              <label class="form-label" for="af-address">Address <span class="required" aria-hidden="true">*</span></label>
+              <textarea id="af-address" class="form-textarea" rows="3" autocomplete="street-address" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="af-region">Region <span class="required" aria-hidden="true">*</span></label>
+              <select id="af-region" class="form-select is-error" aria-describedby="af-region-error" required>
+                <option value="">Select a region</option>
+                <option>Southwest</option>
+                <option>Northeast</option>
+                <option>Central</option>
+              </select>
+              <p class="form-error" id="af-region-error">Select the region that serves the billing address</p>
+            </div>
+
+            <fieldset class="form-fieldset">
+              <legend class="form-legend">Is this your primary residence?</legend>
+              <div class="stack-sm">
+                <label class="form-checkbox-label"><input type="radio" name="af-primary" class="form-radio" checked> Yes</label>
+                <label class="form-checkbox-label"><input type="radio" name="af-primary" class="form-radio"> No</label>
+              </div>
+            </fieldset>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-fieldset">
+            <legend class="form-legend form-legend-lg">Declaration</legend>
+            <label class="form-checkbox-label">
+              <input type="checkbox" class="form-checkbox">
+              I confirm the information given is true and complete to the best of my knowledge.
+            </label>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Submit application</button>
+            <button type="button" class="btn btn-outline">Save as draft</button>
+          </div>
+        </form>
+
+      </div>

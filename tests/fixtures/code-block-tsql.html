@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>T-SQL code block fixture</title>
+  <link rel="stylesheet" href="../../webzicon-ui.css">
+  <style>
+    body { margin: 2rem; font-family: system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <h1>T-SQL code block fixture</h1>
+  <p>A stored procedure of the kind a SQL Server tool shows, covering the T-SQL constructs the SQL rules must handle.</p>
+
+  <pre class="code-block" id="t-tsql" data-code-block="sql">/* Monthly close /* nested note */ still a comment */
+CREATE OR ALTER PROCEDURE [dbo].[usp_CloseMonth]
+    @AsOf date,
+    @Region nvarchar(50) = N'Northeast'
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DECLARE @Rows int = 0;
+    SELECT o.[Order Id], o.[Key], c.Name AS "Date"
+    INTO #Open
+    FROM dbo.Orders AS o WITH (NOLOCK)
+    INNER JOIN dbo.Customers c ON c.Id = o.CustomerId
+    WHERE o.ClosedOn IS NULL AND o.Region = @Region AND o.Note &lt;&gt; 'It''s -- not a comment';
+    SET @Rows = @@ROWCOUNT;
+    BEGIN TRY
+        MERGE dbo.Ledger AS t USING #Open AS s ON t.OrderId = s.[Order Id]
+        WHEN NOT MATCHED THEN INSERT (OrderId) VALUES (s.[Order Id])
+        OUTPUT inserted.OrderId INTO ##Audit;
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH
+END
+GO</pre>
+
+  <pre class="code-block" id="t-tsql-alias" data-code-block="tsql">SELECT TOP (10) [Key] FROM #Recent;</pre>
+
+  <script src="../../webzicon-ui.js"></script>
+</body>
+</html>

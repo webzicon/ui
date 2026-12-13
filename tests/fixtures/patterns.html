@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Application patterns fixture</title>
+  <link rel="stylesheet" href="../../webzicon-ui.css">
+  <link rel="stylesheet" href="../../webzicon-icons.css">
+  <style>body { margin: 2rem; }</style>
+</head>
+<body>
+  <h1>Application patterns fixture</h1>
+
+  <span class="icon-tile tint-sky" id="tile"><span class="icon icon-database" aria-hidden="true"></span></span>
+  <span id="sky-bg" style="background: var(--tint-sky-bg); color: var(--tint-sky-text)">ref</span>
+
+  <div class="card card-interactive reveal-host" id="card" style="width:20rem">
+    <div class="card-body">
+      <div class="reveal" id="reveal"><button type="button" class="btn-icon btn-sm" id="card-edit" aria-label="Edit">E</button></div>
+      <h3 class="card-title"><a class="stretched-link" id="card-link" href="#target">Order portal</a></h3>
+      <p>Description text that is not a link.</p>
+    </div>
+  </div>
+  <p id="target">target</p>
+
+  <div class="card" style="width:16rem">
+    <div class="dropdown-item" id="dd-swatch"><span class="swatch tint-emerald" id="swatch"></span>Emerald</div>
+  </div>
+
+  <aside class="sidebar sidebar-strip" id="strip" aria-label="Sections">
+    <nav aria-label="Sections"><a class="sidebar-link active" href="#a">Overview</a><a class="sidebar-link" href="#a">Docs <span class="sidebar-count">12</span></a></nav>
+  </aside>
+
+  <button type="button" class="chip-toggle tint-red" id="chip" data-wz-toggle aria-pressed="false">P1</button>
+  <span id="red-ref" style="background: var(--tint-red-bg)">ref</span>
+
+  <section class="expander" data-expander id="exp">
+    <div class="expander-header">
+      <button type="button" class="expander-toggle" id="exp-toggle" aria-expanded="false" aria-controls="exp-body">Section</button>
+      <div class="expander-actions"><button type="button" class="btn btn-sm" id="exp-action">Act</button></div>
+    </div>
+    <div class="expander-body" id="exp-body">Body</div>
+  </section>
+
+  <input type="checkbox" id="all" data-select-all="g" aria-label="All">
+  <input type="checkbox" id="g1" data-select-group="g" aria-label="One">
+  <input type="checkbox" id="g2" data-select-group="g" aria-label="Two">
+  <input type="checkbox" id="g3" data-select-group="g" aria-label="Three">
+
+  <table class="table"><tbody><tr class="is-changed" id="changed"><td>Priority</td><td>P1</td></tr></tbody></table>
+  <span id="amber-ref" style="background: var(--tint-amber-bg)">ref</span>
+
+  <dl class="kv-tiles" id="kv" style="width:40rem"><div class="kv-tile"><dt>A</dt><dd>1</dd></div><div class="kv-tile"><dt>B</dt><dd>2</dd></div><div class="kv-tile"><dt>C</dt><dd>3</dd></div><div class="kv-tile"><dt>D</dt><dd>4</dd></div></dl>
+
+  <header class="top-bar top-bar-zoned" id="zoned" style="width:60rem">
+    <div class="zone-start"><strong>A much longer brand name here</strong></div>
+    <div class="zone-center" id="zone-center"><input class="form-input" aria-label="Search"></div>
+    <div class="zone-end"><button type="button" class="btn">Go</button></div>
+  </header>
+
+  <div class="card enter" id="entering"><div class="card-body">Enter</div></div>
+
+  <script src="../../webzicon-ui.js"></script>
+</body>
+</html>

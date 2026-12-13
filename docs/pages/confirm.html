@@ -1,0 +1,829 @@
+<div class="doc-content" data-slug="confirm" data-title="Confirm Dialog">
+  <h1 class="sr-only" tabindex="-1">Confirm Dialog — Webzicon UI documentation</h1>
+<!-- ============================================================ -->
+<!--  CONFIRM DIALOG                                              -->
+<!-- ============================================================ -->
+<section id="confirm" class="doc-section">
+  <h2 class="doc-section-title">Confirm Dialog</h2>
+  <p class="doc-requires"><span class="badge badge-blue">Requires webzicon-ui.js</span><span>Needs <code>webzicon-ui.js</code> for <code>WebziconUI.confirm</code>.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A yes-or-no question in a dialog, returned as a promise. It exists so that confirming something destructive is one line rather than twenty of markup, and so every confirmation in an application behaves identically — <code>role="alertdialog"</code>, focus trapped, <kbd>Escape</kbd> cancels, and a static backdrop so the choice has to be explicit.</p>
+<p class="doc-section-desc">Ask only when the answer matters. A confirmation on something reversible trains people to dismiss dialogs without reading them, which is exactly the habit you do not want when a real one appears. Where an undo is possible, prefer it: doing the thing and offering to put it back is faster and safer than asking first.</p>
+
+  <div id="confirm-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a confirm dialog before an action that cannot be undone, or that is costly to reverse, when you need a yes-or-no answer before going ahead. One call returns a promise, so asking takes a single line of script.</p>
+    <p class="doc-section-desc">When the action can be reversed, do it and offer a way to put it back rather than asking, as in <a href="#cf-undo">Undo instead of asking</a> below. When the dialog needs more than a question and two buttons, such as a short form, build a <a href="?page=modals">modal</a>. To tell people that something they submitted worked, use a <a href="?page=confirmation-panel">confirmation panel</a>, and for a small outcome that needs no answer, a <a href="?page=toasts">toast</a>.</p>
+  </div>
+
+  <div class="doc-example">
+    <div class="doc-example-header">
+        <span class="doc-example-title">Cancel an order</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+    <div class="doc-example-preview">
+      <div class="stack doc-cf-work">
+        <ul class="list-group" id="doc-cf-orders" aria-label="Open orders">
+          <li class="list-group-item doc-cf-row"><span class="doc-cf-num">WZ-2026-0041</span><span class="doc-cf-who">Leila Ahmed · $1,240.00</span><span class="badge badge-blue badge-dot" data-doc-cf-status>Paid</span><button type="button" class="btn btn-sm btn-outline" data-doc-cf-cancel="WZ-2026-0041" data-who="Leila Ahmed" data-total="$1,240.00" aria-label="Cancel order WZ-2026-0041…">Cancel…</button></li>
+          <li class="list-group-item doc-cf-row"><span class="doc-cf-num">WZ-2026-0042</span><span class="doc-cf-who">Daniel Bishop · $86.50</span><span class="badge badge-amber badge-dot" data-doc-cf-status>Packing</span><button type="button" class="btn btn-sm btn-outline" data-doc-cf-cancel="WZ-2026-0042" data-who="Daniel Bishop" data-total="$86.50" aria-label="Cancel order WZ-2026-0042…">Cancel…</button></li>
+          <li class="list-group-item doc-cf-row"><span class="doc-cf-num">WZ-2026-0043</span><span class="doc-cf-who">Sana Chowdhury · $412.99</span><span class="badge badge-blue badge-dot" data-doc-cf-status>Paid</span><button type="button" class="btn btn-sm btn-outline" data-doc-cf-cancel="WZ-2026-0043" data-who="Sana Chowdhury" data-total="$412.99" aria-label="Cancel order WZ-2026-0043…">Cancel…</button></li>
+        </ul>
+        <button type="button" class="btn btn-ghost btn-sm doc-cf-reset" id="doc-cf-orders-reset" hidden>Put the orders back</button>
+      </div>
+    </div>
+    <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack doc-cf-work"&gt;
+  &lt;ul class="list-group" id="doc-cf-orders" aria-label="Open orders"&gt;
+    &lt;li class="list-group-item doc-cf-row"&gt;&lt;span class="doc-cf-num"&gt;WZ-2026-0041&lt;/span&gt;&lt;span class="doc-cf-who"&gt;Leila Ahmed · $1,240.00&lt;/span&gt;&lt;span class="badge badge-blue badge-dot" data-doc-cf-status&gt;Paid&lt;/span&gt;&lt;button type="button" class="btn btn-sm btn-outline" data-doc-cf-cancel="WZ-2026-0041" data-who="Leila Ahmed" data-total="$1,240.00" aria-label="Cancel order WZ-2026-0041…"&gt;Cancel…&lt;/button&gt;&lt;/li&gt;
+    &lt;li class="list-group-item doc-cf-row"&gt;&lt;span class="doc-cf-num"&gt;WZ-2026-0042&lt;/span&gt;&lt;span class="doc-cf-who"&gt;Daniel Bishop · $86.50&lt;/span&gt;&lt;span class="badge badge-amber badge-dot" data-doc-cf-status&gt;Packing&lt;/span&gt;&lt;button type="button" class="btn btn-sm btn-outline" data-doc-cf-cancel="WZ-2026-0042" data-who="Daniel Bishop" data-total="$86.50" aria-label="Cancel order WZ-2026-0042…"&gt;Cancel…&lt;/button&gt;&lt;/li&gt;
+    &lt;li class="list-group-item doc-cf-row"&gt;&lt;span class="doc-cf-num"&gt;WZ-2026-0043&lt;/span&gt;&lt;span class="doc-cf-who"&gt;Sana Chowdhury · $412.99&lt;/span&gt;&lt;span class="badge badge-blue badge-dot" data-doc-cf-status&gt;Paid&lt;/span&gt;&lt;button type="button" class="btn btn-sm btn-outline" data-doc-cf-cancel="WZ-2026-0043" data-who="Sana Chowdhury" data-total="$412.99" aria-label="Cancel order WZ-2026-0043…"&gt;Cancel…&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;button type="button" class="btn btn-ghost btn-sm doc-cf-reset" id="doc-cf-orders-reset" hidden&gt;Put the orders back&lt;/button&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* Cancel an order: a danger confirm that names both choices */
+var orders = document.getElementById('doc-cf-orders');
+var ordersReset = document.getElementById('doc-cf-orders-reset');
+orders.addEventListener('click', function (event) {
+  var btn = event.target.closest('[data-doc-cf-cancel]');
+  if (!btn) return;
+  var id = btn.getAttribute('data-doc-cf-cancel');
+  WebziconUI.confirm({
+    title: 'Cancel order ' + id + '?',
+    message: btn.getAttribute('data-who') + ' gets an email and a refund of ' + btn.getAttribute('data-total') + '. A canceled order can’t be reopened.',
+    confirmLabel: 'Cancel order',
+    cancelLabel: 'Keep order',
+    variant: 'danger',
+  }).then(function (ok) {
+    if (!ok) return;
+    var status = btn.parentNode.querySelector('[data-doc-cf-status]');
+    status.className = 'badge badge-gray badge-dot';
+    status.textContent = 'Canceled';
+    btn.disabled = true;
+    ordersReset.hidden = false;
+    WebziconUI.toast.show('Order ' + id + ' canceled and refunded', { variant: 'success' });
+  });
+});
+var ordersStart = orders.innerHTML;
+ordersReset.addEventListener('click', function () {
+  orders.innerHTML = ordersStart;
+  ordersReset.hidden = true;
+  orders.querySelector('button').focus();
+});
+/* Restore an address: a warning with work that has to finish first */
+var versions = document.getElementById('doc-cf-versions');
+versions.addEventListener('click', function (event) {
+  var btn = event.target.closest('[data-doc-cf-restore]');
+  if (!btn) return;
+  var row = btn.closest('li');
+  var v = btn.getAttribute('data-doc-cf-restore');
+  var address = row.querySelector('.doc-cf-who').textContent;
+  WebziconUI.confirm({
+    title: 'Restore version ' + v + '?',
+    message: 'The order ships to ' + address + ' again. The current address stays in the history.',
+    confirmLabel: 'Restore',
+    variant: 'warning',
+    onConfirm: function () {
+      tries += 1;
+      return new Promise(function (resolve, reject) {
+        setTimeout(function () {
+          if (tries % 2 === 0) reject(new Error('The server did not answer. Try again.'));
+          else resolve();
+        }, 2000);
+      });
+    },
+  }).then(function (ok) {
+    if (!ok) return;
+    versions.querySelectorAll('li').forEach(function (li) {
+      var current = li === row;
+      li.querySelector('[data-doc-cf-current]').hidden = !current;
+      li.querySelector('[data-doc-cf-restore]').hidden = current;
+    });
+    WebziconUI.toast.show('Version ' + v + ' restored. The order ships to ' + address + '.', { variant: 'success' });
+    versions.querySelector('[data-doc-cf-restore]:not([hidden])').focus();
+  });
+});
+del.addEventListener('click', function () {
+  WebziconUI.confirm({
+    title: 'Delete customer Daniel Bishop?',
+    message: 'Their contact details, addresses and 4 orders are removed for good. This can’t be undone.',
+    confirmLabel: 'Delete customer',
+    variant: 'danger',
+    requireText: 'Daniel Bishop',
+  }).then(function (ok) {
+    if (!ok) return;
+    customer.hidden = true;
+    gone.hidden = false;
+    document.getElementById('doc-cf-customer-reset').focus();
+    WebziconUI.toast.show('Daniel Bishop deleted', { variant: 'success' });
+  });
+});
+function syncArchive() {
+  archiveEmpty.hidden = !!archive.querySelector('li:not([hidden])');
+  archive.hidden = !archiveEmpty.hidden;
+}
+archive.addEventListener('click', function (event) {
+  var btn = event.target.closest('[data-doc-cf-archive]');
+  if (!btn) return;
+  var row = btn.closest('li');
+  var id = btn.getAttribute('data-doc-cf-archive');
+  var next = row.nextElementSibling;
+  while (next &amp;&amp; next.hidden) next = next.nextElementSibling;
+  var prev = row.previousElementSibling;
+  while (prev &amp;&amp; prev.hidden) prev = prev.previousElementSibling;
+  row.hidden = true;
+  syncArchive();
+  var land = next || prev;
+  if (land) land.querySelector('button').focus();
+  else archiveEmpty.focus();
+  WebziconUI.toast.show('Order ' + id + ' archived', {
+    action: {
+      label: 'Undo',
+      onClick: function () {
+        row.hidden = false;
+        syncArchive();
+        btn.focus();
+      },
+    },
+  });
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+  </div>
+
+  <div id="cf-writing" class="doc-subsection">
+    <h2 class="doc-subsection-title">Writing the question</h2>
+    <p class="doc-section-desc">The title asks; the message says what will happen; the buttons name the actions. "Cancel order WZ-2026-0041?" with "Leila Ahmed gets an email and a refund of $1,240.00. A canceled order can't be reopened." and buttons reading "Keep order" and "Cancel order" is unambiguous at every step. Avoid "Are you sure?" as a title — it asks about the person's confidence rather than about the consequence, and it is the same title for every dialog in the system.</p>
+    <p class="doc-section-desc">Label the confirm button with the verb, never "OK" or "Yes", and name the other choice too with <code>cancelLabel</code> when "Cancel" would be confusing, as it is beside "Cancel order". Somebody who reached the dialog by muscle memory reads the buttons and nothing else, so the verbs are what stop the wrong outcome. Say what cannot be undone, in the message, in plain words.</p>
+    <p class="doc-section-desc">A plain question, with no <code>variant</code>, starts focus on the confirm button, because going ahead is the expected answer and it does no harm. In the example above, focus starts on Keep order instead.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">A plain question</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="card doc-cf-card">
+          <div class="card-body stack">
+            <div class="doc-cf-row"><span class="doc-cf-num">WZ-2026-0045</span><span class="doc-cf-who">Kate Evans · 2 items</span><span class="badge badge-amber badge-dot">Ready to pack</span></div>
+            <div class="cluster">
+              <button type="button" class="btn btn-outline btn-sm" id="doc-cf-slip">Send packing slip…</button>
+              <p class="form-help doc-cf-said" id="doc-cf-slip-said" role="status">No packing slip sent yet.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="card doc-cf-card"&gt;
+  &lt;div class="card-body stack"&gt;
+    &lt;div class="doc-cf-row"&gt;&lt;span class="doc-cf-num"&gt;WZ-2026-0045&lt;/span&gt;&lt;span class="doc-cf-who"&gt;Kate Evans · 2 items&lt;/span&gt;&lt;span class="badge badge-amber badge-dot"&gt;Ready to pack&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="cluster"&gt;
+      &lt;button type="button" class="btn btn-outline btn-sm" id="doc-cf-slip"&gt;Send packing slip…&lt;/button&gt;
+      &lt;p class="form-help doc-cf-said" id="doc-cf-slip-said" role="status"&gt;No packing slip sent yet.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* A plain question: focus starts on the confirm button */
+var slipSaid = document.getElementById('doc-cf-slip-said');
+document.getElementById('doc-cf-slip').addEventListener('click', function () {
+  WebziconUI.confirm({
+    title: 'Send the packing slip for WZ-2026-0045?',
+    message: 'The warehouse prints it and packs the order today.',
+    confirmLabel: 'Send slip',
+  }).then(function (ok) {
+    if (!ok) return;
+    var time = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    slipSaid.textContent = 'Packing slip sent to the warehouse at ' + time + '.';
+  });
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="cf-variants" class="doc-subsection">
+    <h2 class="doc-subsection-title">Warnings, and work that has to finish first</h2>
+    <p class="doc-section-desc"><code>variant: 'danger'</code> (the same as <code>danger: true</code>) and <code>variant: 'warning'</code> add an icon beside the title, color the confirm button, and start focus on Cancel. Use warning for something cautionary but recoverable, like going back to an older shipping address, and danger for something that cannot be undone.</p>
+    <p class="doc-section-desc">When the action has to reach the server before the dialog can honestly close, pass it as <code>onConfirm</code>, a function that returns a promise. While it runs, the confirm button shows the loading state, Cancel is disabled, and <kbd>Escape</kbd> and the backdrop are ignored, so nobody closes a dialog whose outcome is still unknown. If the promise resolves, the dialog closes and <code>confirm</code> resolves <code>true</code>. If it rejects, the dialog stays open with the error under the message, so the person can try again or cancel. The dialog keeps the room for that error and for the spinner from the moment it opens, so nothing in it moves when the work starts or fails.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Restore an address</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack doc-cf-work">
+          <p class="doc-cf-caption">Shipping address for WZ-2026-0044, Rosa Delgado. A restore takes two seconds, and every second try fails.</p>
+          <ul class="list-group" id="doc-cf-versions" aria-label="Address history">
+            <li class="list-group-item doc-cf-row" data-version="3"><span class="doc-cf-num">Version 3</span><span class="doc-cf-who">48 Maple Avenue, Springfield</span><span class="badge badge-green badge-dot" data-doc-cf-current>Current</span><button type="button" class="btn btn-sm btn-outline" data-doc-cf-restore="3" aria-label="Restore version 3…" hidden>Restore…</button></li>
+            <li class="list-group-item doc-cf-row" data-version="2"><span class="doc-cf-num">Version 2</span><span class="doc-cf-who">12 Oak Street, Eugene</span><span class="badge badge-green badge-dot" data-doc-cf-current hidden>Current</span><button type="button" class="btn btn-sm btn-outline" data-doc-cf-restore="2" aria-label="Restore version 2…">Restore…</button></li>
+            <li class="list-group-item doc-cf-row" data-version="1"><span class="doc-cf-num">Version 1</span><span class="doc-cf-who">905 River Road, Salem</span><span class="badge badge-green badge-dot" data-doc-cf-current hidden>Current</span><button type="button" class="btn btn-sm btn-outline" data-doc-cf-restore="1" aria-label="Restore version 1…">Restore…</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack doc-cf-work"&gt;
+  &lt;p class="doc-cf-caption"&gt;Shipping address for WZ-2026-0044, Rosa Delgado. A restore takes two seconds, and every second try fails.&lt;/p&gt;
+  &lt;ul class="list-group" id="doc-cf-versions" aria-label="Address history"&gt;
+    &lt;li class="list-group-item doc-cf-row" data-version="3"&gt;&lt;span class="doc-cf-num"&gt;Version 3&lt;/span&gt;&lt;span class="doc-cf-who"&gt;48 Maple Avenue, Springfield&lt;/span&gt;&lt;span class="badge badge-green badge-dot" data-doc-cf-current&gt;Current&lt;/span&gt;&lt;button type="button" class="btn btn-sm btn-outline" data-doc-cf-restore="3" aria-label="Restore version 3…" hidden&gt;Restore…&lt;/button&gt;&lt;/li&gt;
+    &lt;li class="list-group-item doc-cf-row" data-version="2"&gt;&lt;span class="doc-cf-num"&gt;Version 2&lt;/span&gt;&lt;span class="doc-cf-who"&gt;12 Oak Street, Eugene&lt;/span&gt;&lt;span class="badge badge-green badge-dot" data-doc-cf-current hidden&gt;Current&lt;/span&gt;&lt;button type="button" class="btn btn-sm btn-outline" data-doc-cf-restore="2" aria-label="Restore version 2…"&gt;Restore…&lt;/button&gt;&lt;/li&gt;
+    &lt;li class="list-group-item doc-cf-row" data-version="1"&gt;&lt;span class="doc-cf-num"&gt;Version 1&lt;/span&gt;&lt;span class="doc-cf-who"&gt;905 River Road, Salem&lt;/span&gt;&lt;span class="badge badge-green badge-dot" data-doc-cf-current hidden&gt;Current&lt;/span&gt;&lt;button type="button" class="btn btn-sm btn-outline" data-doc-cf-restore="1" aria-label="Restore version 1…"&gt;Restore…&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+orders.addEventListener('click', function (event) {
+  var btn = event.target.closest('[data-doc-cf-cancel]');
+  if (!btn) return;
+  var id = btn.getAttribute('data-doc-cf-cancel');
+  WebziconUI.confirm({
+    title: 'Cancel order ' + id + '?',
+    message: btn.getAttribute('data-who') + ' gets an email and a refund of ' + btn.getAttribute('data-total') + '. A canceled order can’t be reopened.',
+    confirmLabel: 'Cancel order',
+    cancelLabel: 'Keep order',
+    variant: 'danger',
+  }).then(function (ok) {
+    if (!ok) return;
+    var status = btn.parentNode.querySelector('[data-doc-cf-status]');
+    status.className = 'badge badge-gray badge-dot';
+    status.textContent = 'Canceled';
+    btn.disabled = true;
+    ordersReset.hidden = false;
+    WebziconUI.toast.show('Order ' + id + ' canceled and refunded', { variant: 'success' });
+  });
+});
+/* Restore an address: a warning with work that has to finish first */
+var versions = document.getElementById('doc-cf-versions');
+versions.addEventListener('click', function (event) {
+  var btn = event.target.closest('[data-doc-cf-restore]');
+  if (!btn) return;
+  var row = btn.closest('li');
+  var v = btn.getAttribute('data-doc-cf-restore');
+  var address = row.querySelector('.doc-cf-who').textContent;
+  WebziconUI.confirm({
+    title: 'Restore version ' + v + '?',
+    message: 'The order ships to ' + address + ' again. The current address stays in the history.',
+    confirmLabel: 'Restore',
+    variant: 'warning',
+    onConfirm: function () {
+      tries += 1;
+      return new Promise(function (resolve, reject) {
+        setTimeout(function () {
+          if (tries % 2 === 0) reject(new Error('The server did not answer. Try again.'));
+          else resolve();
+        }, 2000);
+      });
+    },
+  }).then(function (ok) {
+    if (!ok) return;
+    versions.querySelectorAll('li').forEach(function (li) {
+      var current = li === row;
+      li.querySelector('[data-doc-cf-current]').hidden = !current;
+      li.querySelector('[data-doc-cf-restore]').hidden = current;
+    });
+    WebziconUI.toast.show('Version ' + v + ' restored. The order ships to ' + address + '.', { variant: 'success' });
+    versions.querySelector('[data-doc-cf-restore]:not([hidden])').focus();
+  });
+});
+function syncArchive() {
+  archiveEmpty.hidden = !!archive.querySelector('li:not([hidden])');
+  archive.hidden = !archiveEmpty.hidden;
+}
+archive.addEventListener('click', function (event) {
+  var btn = event.target.closest('[data-doc-cf-archive]');
+  if (!btn) return;
+  var row = btn.closest('li');
+  var id = btn.getAttribute('data-doc-cf-archive');
+  var next = row.nextElementSibling;
+  while (next &amp;&amp; next.hidden) next = next.nextElementSibling;
+  var prev = row.previousElementSibling;
+  while (prev &amp;&amp; prev.hidden) prev = prev.previousElementSibling;
+  row.hidden = true;
+  syncArchive();
+  var land = next || prev;
+  if (land) land.querySelector('button').focus();
+  else archiveEmpty.focus();
+  WebziconUI.toast.show('Order ' + id + ' archived', {
+    action: {
+      label: 'Undo',
+      onClick: function () {
+        row.hidden = false;
+        syncArchive();
+        btn.focus();
+      },
+    },
+  });
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="cf-require" class="doc-subsection">
+    <h2 class="doc-subsection-title">Asking for the name</h2>
+    <p class="doc-section-desc">For the few actions that are both permanent and far-reaching, such as deleting a customer with all their orders, pass <code>requireText</code>. The dialog adds a field, focus starts in it, and the confirm button stays unavailable until the text typed there matches. Typing the name makes the person read which record they are about to lose, which a click on a habitual button never does.</p>
+    <p class="doc-section-desc">Keep it rare. Asking people to type for everyday actions turns it into one more chore to get past, and it stops working as a warning.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Delete a customer</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="card doc-cf-card" id="doc-cf-customer">
+          <div class="card-body stack">
+            <div class="doc-cf-row"><span class="doc-cf-who"><strong>Daniel Bishop</strong> · 4 orders · customer since 2024</span></div>
+            <div class="cluster">
+              <button type="button" class="btn btn-outline btn-sm" id="doc-cf-delete">Delete customer…</button>
+            </div>
+          </div>
+        </div>
+        <div class="stack doc-cf-gone" id="doc-cf-gone" hidden>
+          <p class="form-help" style="margin:0;">Daniel Bishop and all 4 orders were deleted.</p>
+          <button type="button" class="btn btn-ghost btn-sm doc-cf-reset" id="doc-cf-customer-reset">Bring the example back</button>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="card doc-cf-card" id="doc-cf-customer"&gt;
+  &lt;div class="card-body stack"&gt;
+    &lt;div class="doc-cf-row"&gt;&lt;span class="doc-cf-who"&gt;&lt;strong&gt;Daniel Bishop&lt;/strong&gt; · 4 orders · customer since 2024&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="cluster"&gt;
+      &lt;button type="button" class="btn btn-outline btn-sm" id="doc-cf-delete"&gt;Delete customer…&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="stack doc-cf-gone" id="doc-cf-gone" hidden&gt;
+  &lt;p class="form-help" style="margin:0;"&gt;Daniel Bishop and all 4 orders were deleted.&lt;/p&gt;
+  &lt;button type="button" class="btn btn-ghost btn-sm doc-cf-reset" id="doc-cf-customer-reset"&gt;Bring the example back&lt;/button&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* Delete a customer: the name has to be typed first */
+var customer = document.getElementById('doc-cf-customer');
+var gone = document.getElementById('doc-cf-gone');
+var del = document.getElementById('doc-cf-delete');
+del.addEventListener('click', function () {
+  WebziconUI.confirm({
+    title: 'Delete customer Daniel Bishop?',
+    message: 'Their contact details, addresses and 4 orders are removed for good. This can’t be undone.',
+    confirmLabel: 'Delete customer',
+    variant: 'danger',
+    requireText: 'Daniel Bishop',
+  }).then(function (ok) {
+    if (!ok) return;
+    customer.hidden = true;
+    gone.hidden = false;
+    document.getElementById('doc-cf-customer-reset').focus();
+    WebziconUI.toast.show('Daniel Bishop deleted', { variant: 'success' });
+  });
+});
+document.getElementById('doc-cf-customer-reset').addEventListener('click', function () {
+  gone.hidden = true;
+  customer.hidden = false;
+  del.focus();
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="cf-undo" class="doc-subsection">
+    <h2 class="doc-subsection-title">Undo instead of asking</h2>
+    <p class="doc-section-desc">Archiving an order can be put back, so it needs no question at all. Do it at once and show a toast whose <code>action</code> option adds an Undo button, <code>{ label: 'Undo', onClick }</code>, which runs <code>onClick</code> and closes the toast. A toast with an action stays for ten seconds rather than five, and like every toast it waits while the pointer or focus is on it.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Archive with Undo</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack doc-cf-work">
+          <ul class="list-group" id="doc-cf-archive" aria-label="Shipped orders">
+            <li class="list-group-item doc-cf-row"><span class="doc-cf-num">WZ-2026-0046</span><span class="doc-cf-who">Lena Fischer · $318.40</span><span class="badge badge-green badge-dot">Delivered</span><button type="button" class="btn btn-sm btn-ghost" data-doc-cf-archive="WZ-2026-0046" aria-label="Archive order WZ-2026-0046">Archive</button></li>
+            <li class="list-group-item doc-cf-row"><span class="doc-cf-num">WZ-2026-0047</span><span class="doc-cf-who">Luis Garcia · $59.00</span><span class="badge badge-green badge-dot">Delivered</span><button type="button" class="btn btn-sm btn-ghost" data-doc-cf-archive="WZ-2026-0047" aria-label="Archive order WZ-2026-0047">Archive</button></li>
+            <li class="list-group-item doc-cf-row"><span class="doc-cf-num">WZ-2026-0048</span><span class="doc-cf-who">Amara Hughes · $2,075.00</span><span class="badge badge-green badge-dot">Delivered</span><button type="button" class="btn btn-sm btn-ghost" data-doc-cf-archive="WZ-2026-0048" aria-label="Archive order WZ-2026-0048">Archive</button></li>
+          </ul>
+          <p class="form-help" style="margin:0;" id="doc-cf-archive-empty" tabindex="-1" hidden>Every delivered order is archived. Use Undo on a toast to bring one back.</p>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack doc-cf-work"&gt;
+  &lt;ul class="list-group" id="doc-cf-archive" aria-label="Shipped orders"&gt;
+    &lt;li class="list-group-item doc-cf-row"&gt;&lt;span class="doc-cf-num"&gt;WZ-2026-0046&lt;/span&gt;&lt;span class="doc-cf-who"&gt;Lena Fischer · $318.40&lt;/span&gt;&lt;span class="badge badge-green badge-dot"&gt;Delivered&lt;/span&gt;&lt;button type="button" class="btn btn-sm btn-ghost" data-doc-cf-archive="WZ-2026-0046" aria-label="Archive order WZ-2026-0046"&gt;Archive&lt;/button&gt;&lt;/li&gt;
+    &lt;li class="list-group-item doc-cf-row"&gt;&lt;span class="doc-cf-num"&gt;WZ-2026-0047&lt;/span&gt;&lt;span class="doc-cf-who"&gt;Luis Garcia · $59.00&lt;/span&gt;&lt;span class="badge badge-green badge-dot"&gt;Delivered&lt;/span&gt;&lt;button type="button" class="btn btn-sm btn-ghost" data-doc-cf-archive="WZ-2026-0047" aria-label="Archive order WZ-2026-0047"&gt;Archive&lt;/button&gt;&lt;/li&gt;
+    &lt;li class="list-group-item doc-cf-row"&gt;&lt;span class="doc-cf-num"&gt;WZ-2026-0048&lt;/span&gt;&lt;span class="doc-cf-who"&gt;Amara Hughes · $2,075.00&lt;/span&gt;&lt;span class="badge badge-green badge-dot"&gt;Delivered&lt;/span&gt;&lt;button type="button" class="btn btn-sm btn-ghost" data-doc-cf-archive="WZ-2026-0048" aria-label="Archive order WZ-2026-0048"&gt;Archive&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;p class="form-help" style="margin:0;" id="doc-cf-archive-empty" tabindex="-1" hidden&gt;Every delivered order is archived. Use Undo on a toast to bring one back.&lt;/p&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+orders.addEventListener('click', function (event) {
+  var btn = event.target.closest('[data-doc-cf-cancel]');
+  if (!btn) return;
+  var id = btn.getAttribute('data-doc-cf-cancel');
+  WebziconUI.confirm({
+    title: 'Cancel order ' + id + '?',
+    message: btn.getAttribute('data-who') + ' gets an email and a refund of ' + btn.getAttribute('data-total') + '. A canceled order can’t be reopened.',
+    confirmLabel: 'Cancel order',
+    cancelLabel: 'Keep order',
+    variant: 'danger',
+  }).then(function (ok) {
+    if (!ok) return;
+    var status = btn.parentNode.querySelector('[data-doc-cf-status]');
+    status.className = 'badge badge-gray badge-dot';
+    status.textContent = 'Canceled';
+    btn.disabled = true;
+    ordersReset.hidden = false;
+    WebziconUI.toast.show('Order ' + id + ' canceled and refunded', { variant: 'success' });
+  });
+});
+/* Restore an address: a warning with work that has to finish first */
+var versions = document.getElementById('doc-cf-versions');
+versions.addEventListener('click', function (event) {
+  var btn = event.target.closest('[data-doc-cf-restore]');
+  if (!btn) return;
+  var row = btn.closest('li');
+  var v = btn.getAttribute('data-doc-cf-restore');
+  var address = row.querySelector('.doc-cf-who').textContent;
+  WebziconUI.confirm({
+    title: 'Restore version ' + v + '?',
+    message: 'The order ships to ' + address + ' again. The current address stays in the history.',
+    confirmLabel: 'Restore',
+    variant: 'warning',
+    onConfirm: function () {
+      tries += 1;
+      return new Promise(function (resolve, reject) {
+        setTimeout(function () {
+          if (tries % 2 === 0) reject(new Error('The server did not answer. Try again.'));
+          else resolve();
+        }, 2000);
+      });
+    },
+  }).then(function (ok) {
+    if (!ok) return;
+    versions.querySelectorAll('li').forEach(function (li) {
+      var current = li === row;
+      li.querySelector('[data-doc-cf-current]').hidden = !current;
+      li.querySelector('[data-doc-cf-restore]').hidden = current;
+    });
+    WebziconUI.toast.show('Version ' + v + ' restored. The order ships to ' + address + '.', { variant: 'success' });
+    versions.querySelector('[data-doc-cf-restore]:not([hidden])').focus();
+  });
+});
+/* Archive with Undo: no question, a toast that puts it back */
+var archive = document.getElementById('doc-cf-archive');
+var archiveEmpty = document.getElementById('doc-cf-archive-empty');
+function syncArchive() {
+  archiveEmpty.hidden = !!archive.querySelector('li:not([hidden])');
+  archive.hidden = !archiveEmpty.hidden;
+}
+archive.addEventListener('click', function (event) {
+  var btn = event.target.closest('[data-doc-cf-archive]');
+  if (!btn) return;
+  var row = btn.closest('li');
+  var id = btn.getAttribute('data-doc-cf-archive');
+  var next = row.nextElementSibling;
+  while (next &amp;&amp; next.hidden) next = next.nextElementSibling;
+  var prev = row.previousElementSibling;
+  while (prev &amp;&amp; prev.hidden) prev = prev.previousElementSibling;
+  row.hidden = true;
+  syncArchive();
+  var land = next || prev;
+  if (land) land.querySelector('button').focus();
+  else archiveEmpty.focus();
+  WebziconUI.toast.show('Order ' + id + ' archived', {
+    action: {
+      label: 'Undo',
+      onClick: function () {
+        row.hidden = false;
+        syncArchive();
+        btn.focus();
+      },
+    },
+  });
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="cf-lines" class="doc-subsection">
+    <h2 class="doc-subsection-title">Lines between the parts</h2>
+    <p class="doc-section-desc">A confirm dialog, like every <a href="?page=modals">modal</a>, puts its title, message and buttons on one surface with no lines between them. Pass <code>divided: true</code> (the <code>.modal-divided</code> class on a modal of your own) to draw a line under the header and over the footer, which helps when a long body scrolls between them.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Hold an order</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack doc-cf-work">
+          <div class="cluster">
+            <button type="button" class="btn btn-outline btn-sm" id="doc-cf-hold">Put WZ-2026-0049 on hold…</button>
+            <button type="button" class="btn btn-outline btn-sm" id="doc-cf-hold-lines">The same, with lines…</button>
+          </div>
+          <p class="form-help doc-cf-said" id="doc-cf-hold-said" role="status">Ken Ito's order is ready to ship.</p>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack doc-cf-work"&gt;
+  &lt;div class="cluster"&gt;
+    &lt;button type="button" class="btn btn-outline btn-sm" id="doc-cf-hold"&gt;Put WZ-2026-0049 on hold…&lt;/button&gt;
+    &lt;button type="button" class="btn btn-outline btn-sm" id="doc-cf-hold-lines"&gt;The same, with lines…&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p class="form-help doc-cf-said" id="doc-cf-hold-said" role="status"&gt;Ken Ito's order is ready to ship.&lt;/p&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* Hold an order: the same dialog without and with lines */
+var holdSaid = document.getElementById('doc-cf-hold-said');
+function askHold(divided) {
+  WebziconUI.confirm({
+    title: 'Put WZ-2026-0049 on hold?',
+    message: 'Ken Ito’s order stays at the warehouse until someone releases it.',
+    confirmLabel: 'Hold order',
+    variant: 'warning',
+    divided: divided,
+  }).then(function (ok) {
+    if (ok) holdSaid.textContent = 'WZ-2026-0049 is on hold.';
+  });
+}
+document.getElementById('doc-cf-hold').addEventListener('click', function () { askHold(false); });
+document.getElementById('doc-cf-hold-lines').addEventListener('click', function () { askHold(true); });</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="cf-options" class="doc-subsection">
+    <h2 class="doc-subsection-title">Options</h2>
+    <p class="doc-section-desc"><code>WebziconUI.confirm(options)</code> returns a promise that resolves <code>true</code> when the person confirms and <code>false</code> when they cancel or press <kbd>Escape</kbd>. Every option is optional.</p>
+    <table class="doc-prop-table">
+      <thead><tr><th>Option</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>title</code></td><td class="desc">The heading, which names the dialog. Ask about the consequence ("Cancel order WZ-2026-0041?"); the default is "Are you sure?".</td></tr>
+        <tr><td><code>message</code></td><td class="desc">What will happen, read out as the dialog's description.</td></tr>
+        <tr><td><code>confirmLabel</code></td><td class="desc">The confirm button, named with the verb (default "Confirm").</td></tr>
+        <tr><td><code>cancelLabel</code></td><td class="desc">The other button (default "Cancel"), such as "Keep order".</td></tr>
+        <tr><td><code>variant</code></td><td class="desc"><code>'danger'</code> or <code>'warning'</code>: an icon beside the title, a matching confirm button, and focus on the cancel button.</td></tr>
+        <tr><td><code>danger</code></td><td class="desc">The older spelling of <code>variant: 'danger'</code>.</td></tr>
+        <tr><td><code>onConfirm</code></td><td class="desc">Work to finish before the dialog closes, as a function that returns a promise. The dialog stays busy while it runs and shows the error if it rejects.</td></tr>
+        <tr><td><code>pendingMessage</code></td><td class="desc">Announced to screen readers while <code>onConfirm</code> runs (default "Working…").</td></tr>
+        <tr><td><code>errorMessage</code></td><td class="desc">Shown when <code>onConfirm</code> rejects (default: the error's own message).</td></tr>
+        <tr><td><code>requireText</code></td><td class="desc">Text the person must type, such as a name, before the confirm button works.</td></tr>
+        <tr><td><code>requireLabel</code></td><td class="desc">The prompt above that field (default "Type <em>the text</em> to confirm.").</td></tr>
+        <tr><td><code>divided</code></td><td class="desc">Lines between the header, body and footer (default <code>false</code>).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="cf-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc"><code>role="alertdialog"</code> rather than <code>dialog</code> is the right choice here: it tells assistive technology this is an interruption requiring a decision, and the message is announced along with the title when it opens.</p>
+    <p class="doc-section-desc">Where a variant is set, initial focus goes to the cancel button rather than to the confirm button. That is deliberate and worth keeping: someone who pressed <kbd>Enter</kbd> out of habit, or whose switch device fires on the focused control, gets the safe outcome. It costs a keystroke for everyone else and prevents a class of irreversible mistake. With <code>requireText</code>, focus starts in the field, which has a visible label, and the confirm button carries <code>aria-disabled</code> until the text matches, so it stays in the tab order and can say why it does nothing.</p>
+    <p class="doc-section-desc">An error from <code>onConfirm</code> is an alert, announced as soon as it appears, and shown with an icon so it does not rely on color alone. The backdrop is static so the dialog cannot be dismissed by a stray click — but <kbd>Escape</kbd> still cancels, because there always has to be a keyboard way out. Focus returns to whatever opened the dialog once it closes, so the person carries on from where they were rather than at the top of the page.</p>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* Cancel an order: a danger confirm that names both choices */
+    var orders = document.getElementById('doc-cf-orders');
+    var ordersReset = document.getElementById('doc-cf-orders-reset');
+    orders.addEventListener('click', function (event) {
+      var btn = event.target.closest('[data-doc-cf-cancel]');
+      if (!btn) return;
+      var id = btn.getAttribute('data-doc-cf-cancel');
+      WebziconUI.confirm({
+        title: 'Cancel order ' + id + '?',
+        message: btn.getAttribute('data-who') + ' gets an email and a refund of ' + btn.getAttribute('data-total') + '. A canceled order can’t be reopened.',
+        confirmLabel: 'Cancel order',
+        cancelLabel: 'Keep order',
+        variant: 'danger',
+      }).then(function (ok) {
+        if (!ok) return;
+        var status = btn.parentNode.querySelector('[data-doc-cf-status]');
+        status.className = 'badge badge-gray badge-dot';
+        status.textContent = 'Canceled';
+        btn.disabled = true;
+        ordersReset.hidden = false;
+        WebziconUI.toast.show('Order ' + id + ' canceled and refunded', { variant: 'success' });
+      });
+    });
+    var ordersStart = orders.innerHTML;
+    ordersReset.addEventListener('click', function () {
+      orders.innerHTML = ordersStart;
+      ordersReset.hidden = true;
+      orders.querySelector('button').focus();
+    });
+
+    /* A plain question: focus starts on the confirm button */
+    var slipSaid = document.getElementById('doc-cf-slip-said');
+    document.getElementById('doc-cf-slip').addEventListener('click', function () {
+      WebziconUI.confirm({
+        title: 'Send the packing slip for WZ-2026-0045?',
+        message: 'The warehouse prints it and packs the order today.',
+        confirmLabel: 'Send slip',
+      }).then(function (ok) {
+        if (!ok) return;
+        var time = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+        slipSaid.textContent = 'Packing slip sent to the warehouse at ' + time + '.';
+      });
+    });
+
+    /* Restore an address: a warning with work that has to finish first */
+    var versions = document.getElementById('doc-cf-versions');
+    var tries = 0;
+    versions.addEventListener('click', function (event) {
+      var btn = event.target.closest('[data-doc-cf-restore]');
+      if (!btn) return;
+      var row = btn.closest('li');
+      var v = btn.getAttribute('data-doc-cf-restore');
+      var address = row.querySelector('.doc-cf-who').textContent;
+      WebziconUI.confirm({
+        title: 'Restore version ' + v + '?',
+        message: 'The order ships to ' + address + ' again. The current address stays in the history.',
+        confirmLabel: 'Restore',
+        variant: 'warning',
+        onConfirm: function () {
+          tries += 1;
+          return new Promise(function (resolve, reject) {
+            setTimeout(function () {
+              if (tries % 2 === 0) reject(new Error('The server did not answer. Try again.'));
+              else resolve();
+            }, 2000);
+          });
+        },
+      }).then(function (ok) {
+        if (!ok) return;
+        versions.querySelectorAll('li').forEach(function (li) {
+          var current = li === row;
+          li.querySelector('[data-doc-cf-current]').hidden = !current;
+          li.querySelector('[data-doc-cf-restore]').hidden = current;
+        });
+        WebziconUI.toast.show('Version ' + v + ' restored. The order ships to ' + address + '.', { variant: 'success' });
+        versions.querySelector('[data-doc-cf-restore]:not([hidden])').focus();
+      });
+    });
+
+    /* Delete a customer: the name has to be typed first */
+    var customer = document.getElementById('doc-cf-customer');
+    var gone = document.getElementById('doc-cf-gone');
+    var del = document.getElementById('doc-cf-delete');
+    del.addEventListener('click', function () {
+      WebziconUI.confirm({
+        title: 'Delete customer Daniel Bishop?',
+        message: 'Their contact details, addresses and 4 orders are removed for good. This can’t be undone.',
+        confirmLabel: 'Delete customer',
+        variant: 'danger',
+        requireText: 'Daniel Bishop',
+      }).then(function (ok) {
+        if (!ok) return;
+        customer.hidden = true;
+        gone.hidden = false;
+        document.getElementById('doc-cf-customer-reset').focus();
+        WebziconUI.toast.show('Daniel Bishop deleted', { variant: 'success' });
+      });
+    });
+    document.getElementById('doc-cf-customer-reset').addEventListener('click', function () {
+      gone.hidden = true;
+      customer.hidden = false;
+      del.focus();
+    });
+
+    /* Archive with Undo: no question, a toast that puts it back */
+    var archive = document.getElementById('doc-cf-archive');
+    var archiveEmpty = document.getElementById('doc-cf-archive-empty');
+    function syncArchive() {
+      archiveEmpty.hidden = !!archive.querySelector('li:not([hidden])');
+      archive.hidden = !archiveEmpty.hidden;
+    }
+    archive.addEventListener('click', function (event) {
+      var btn = event.target.closest('[data-doc-cf-archive]');
+      if (!btn) return;
+      var row = btn.closest('li');
+      var id = btn.getAttribute('data-doc-cf-archive');
+      var next = row.nextElementSibling;
+      while (next && next.hidden) next = next.nextElementSibling;
+      var prev = row.previousElementSibling;
+      while (prev && prev.hidden) prev = prev.previousElementSibling;
+      row.hidden = true;
+      syncArchive();
+      var land = next || prev;
+      if (land) land.querySelector('button').focus();
+      else archiveEmpty.focus();
+      WebziconUI.toast.show('Order ' + id + ' archived', {
+        action: {
+          label: 'Undo',
+          onClick: function () {
+            row.hidden = false;
+            syncArchive();
+            btn.focus();
+          },
+        },
+      });
+    });
+
+    /* Hold an order: the same dialog without and with lines */
+    var holdSaid = document.getElementById('doc-cf-hold-said');
+    function askHold(divided) {
+      WebziconUI.confirm({
+        title: 'Put WZ-2026-0049 on hold?',
+        message: 'Ken Ito’s order stays at the warehouse until someone releases it.',
+        confirmLabel: 'Hold order',
+        variant: 'warning',
+        divided: divided,
+      }).then(function (ok) {
+        if (ok) holdSaid.textContent = 'WZ-2026-0049 is on hold.';
+      });
+    }
+    document.getElementById('doc-cf-hold').addEventListener('click', function () { askHold(false); });
+    document.getElementById('doc-cf-hold-lines').addEventListener('click', function () { askHold(true); });
+  });
+</script>
+
+<section id="confirm-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">The dialog opens with focus on the confirm button, on Cancel for the danger and warning variants, or in the field when requireText is set. A row marked Browser comes from the native element itself. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Confirm keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></th><td class="desc">Moves focus through the dialog's controls and wraps at the ends, so focus never leaves the dialog.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Escape</kbd></th><td class="desc">Cancels, so the promise resolves false, and returns focus to the control that opened the dialog. It is ignored while onConfirm work is running.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">On Cancel, resolves false and closes the dialog. On the confirm button, resolves true, or first runs onConfirm and keeps the dialog open until it finishes. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd></th><td class="desc">In the requireText field, presses the confirm button, which does nothing until the typed text matches.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="confirm-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;ul class=&quot;list-group&quot;></code>
+          <span class="anatomy-role">A stack of rows, written as a &lt;ul>; the dividers and corners work whether the rows are the items or the &lt;li>s around them.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;li class=&quot;list-group-item&quot;></code>
+            <span class="anatomy-count">×3</span>
+            <span class="anatomy-role">One row: an anchor or button inside an &lt;li> when it leads somewhere (it highlights on hover), or the &lt;li> itself when it is just content.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;badge badge-blue badge-dot&quot;></code>
+              <span class="anatomy-role">The badge: a short label riding along with something else. A color class sets its tint.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;button class=&quot;btn btn-sm btn-outline&quot; data-total></code>
+              <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="confirm-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="confirm-js-confirm" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.confirm</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">WebziconUI.confirm(opts);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-autofocus</code></td><td>State</td><td class="desc">Marks the control inside a dialog or panel that receives focus when it opens.</td></tr>
+        <tr><td><code>data-static</code></td><td>State</td><td class="desc">The backdrop does not dismiss the dialog, forcing an explicit choice.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/confirm.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Confirm%20Dialog&amp;body=Page%3A%20Confirm%20Dialog%20(%3Fpage%3Dconfirm)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fconfirm.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=toolbar">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Toolbar</span>
+      <span class="doc-pager-group">Actions</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=drawer">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Drawer</span>
+      <span class="doc-pager-group">Overlays</span>
+    </a>
+</nav>
+</div>

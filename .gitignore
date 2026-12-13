@@ -1,0 +1,29 @@
+# OS artifacts
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editor state
+.vscode/
+.idea/
+
+# Build output (webzicon-ui.css is committed; intermediates are not)
+build/out/
+# dist/ is committed (standalone component builds)
+node_modules/
+
+# Test artifacts
+test-results/
+playwright-report/
+
+# Staged site for deployment
+_site/
+
+# Local secrets (the library needs none; this is a safety net)
+.env
+.env.*
+
+# changelog.md is NOT ignored here: it is the published release changelog the docs build reads.
+# Maintainer working files, kept local
+todo.md
+session_log.md

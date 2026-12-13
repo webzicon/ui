@@ -1,0 +1,367 @@
+<section id="tree-view" class="doc-section">
+  <h2 class="doc-section-title">Tree View</h2>
+  <p class="doc-section-desc">A hierarchy you can expand and collapse, such as a product catalog, a folder of documents or a database schema. It suits data that genuinely nests and that people explore rather than read through.</p>
+  <p class="doc-section-desc">It follows the APG (ARIA Authoring Practices Guide) tree pattern, which is the reason to use the component rather than nesting some buttons: the keyboard model is specific, and getting it wrong makes a tree unusable rather than merely awkward.</p>
+
+  <div id="tree-view-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a tree view for data that nests several levels deep and that people explore, such as the categories of a catalog or a folder of order documents. It brings the APG tree keyboard model with it, which nested buttons do not.</p>
+    <p class="doc-section-desc">When the nesting is only two levels, a <a href="list-group.html">list group</a> under headings is easier to scan and needs no interaction. When people mostly want to find one known item, an <a href="autocomplete.html">autocomplete</a> search is faster. For collapsible sections of content rather than a hierarchy of items, use an <a href="accordion.html">accordion</a>.</p>
+  </div>
+
+  <div id="tv-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Basic</h2>
+    <p class="doc-section-desc">Nested lists of <code>.tree-item</code> buttons, with <code>data-tree</code> on the outer list. Clicking a category opens or closes it, and choosing a product line (a leaf) fires <code>webzicon:tree-activate</code>, which this example answers by marking the item <code>aria-selected="true"</code> and showing its details beside the tree. Start groups open with <code>.is-open</code> on the nested list (or <code>aria-expanded="true"</code> on its item): a tree that arrives fully collapsed shows nothing but a column of arrows, and people cannot tell whether it holds three items or three hundred.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: open a category and choose a product line</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-tv-split">
+          <div class="stack">
+            <ul class="tree" data-tree aria-label="Catalog" id="doc-tv-catalog">
+              <li>
+                <button type="button" class="tree-item" data-value="furniture">Furniture</button>
+                <ul class="is-open">
+                  <li>
+                    <button type="button" class="tree-item" data-value="chairs">Chairs</button>
+                    <ul class="is-open">
+                      <li><button type="button" class="tree-item" data-value="office-chairs">Office chairs</button></li>
+                      <li><button type="button" class="tree-item" data-value="stools">Stools</button></li>
+                    </ul>
+                  </li>
+                  <li>
+                    <button type="button" class="tree-item" data-value="desks">Desks</button>
+                    <ul>
+                      <li><button type="button" class="tree-item" data-value="standing-desks">Standing desks</button></li>
+                      <li><button type="button" class="tree-item" data-value="writing-desks">Writing desks</button></li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <button type="button" class="tree-item" data-value="lighting">Lighting</button>
+                <ul>
+                  <li><button type="button" class="tree-item" data-value="desk-lamps">Desk lamps</button></li>
+                  <li><button type="button" class="tree-item" data-value="floor-lamps">Floor lamps</button></li>
+                </ul>
+              </li>
+              <li>
+                <button type="button" class="tree-item" data-value="storage">Storage</button>
+                <ul>
+                  <li><button type="button" class="tree-item" data-value="filing-cabinets">Filing cabinets</button></li>
+                  <li><button type="button" class="tree-item" data-value="shelving">Shelving</button></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="cluster-sm">
+              <button type="button" class="btn btn-outline btn-sm" id="doc-tv-expand">Expand all</button>
+              <button type="button" class="btn btn-outline btn-sm" id="doc-tv-collapse">Collapse all</button>
+            </div>
+          </div>
+          <div class="card doc-tv-detail" id="doc-tv-detail" aria-live="polite">
+            <p class="doc-tv-detail-title">No product line chosen</p>
+            <p class="form-help">Choose a product line in the catalog to see its stock and best seller.</p>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="tv-keyboard" class="doc-subsection">
+      <h2 class="doc-subsection-title">The keyboard model</h2>
+      <p class="doc-section-desc">The whole tree is one tab stop. <kbd>Up</kbd> and <kbd>Down</kbd> move between the visible items, ignoring anything inside a closed group. <kbd>Right</kbd> opens a closed group and then steps into it; <kbd>Left</kbd> closes an open one and then climbs to its parent. That pairing of open-then-enter is what makes a deep tree usable without a pointer, and it is the part hand-rolled trees almost always miss.</p>
+      <p class="doc-section-desc"><kbd>Home</kbd> and <kbd>End</kbd> jump to the ends, and <kbd>*</kbd> opens every group beside the current one. Typing a letter jumps to the next visible item that starts with it, and typing quickly matches a longer start, so <kbd>s</kbd> <kbd>t</kbd> finds Standing desks once Desks is open.</p>
+    </div>
+
+    <div id="tv-rtl" class="doc-subsection">
+      <h2 class="doc-subsection-title">Right-to-left</h2>
+      <p class="doc-section-desc">In right-to-left text the tree indents from the right, a closed arrow points left, and <kbd>Left</kbd> and <kbd>Right</kbd> trade places, so the key that opens a group still points the way it opens. Nothing needs to be set beyond the page's <code>dir</code>. The labels stay in English so the example reads in this guide.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: press Left to open Lighting</span></div>
+        <div class="doc-example-preview">
+          <div dir="rtl">
+            <ul class="tree" data-tree aria-label="Catalog, right to left">
+              <li>
+                <button type="button" class="tree-item">Furniture</button>
+                <ul class="is-open">
+                  <li><button type="button" class="tree-item">Chairs</button></li>
+                  <li><button type="button" class="tree-item">Desks</button></li>
+                </ul>
+              </li>
+              <li>
+                <button type="button" class="tree-item">Lighting</button>
+                <ul>
+                  <li><button type="button" class="tree-item">Desk lamps</button></li>
+                  <li><button type="button" class="tree-item">Floor lamps</button></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="tv-lines" class="doc-subsection">
+      <h2 class="doc-subsection-title">Icons, guides and long names</h2>
+      <p class="doc-section-desc">An <code>.icon</code> inside an item sits between the arrow and the label, and a closed <code>.icon-folder</code> draws open by itself while its group is open, with no second icon in the markup. On a deeper tree, <code>.tree-lines</code> draws a guide down from each open item's arrow beside its children, so people can see which group a row belongs to without counting the indent.</p>
+      <p class="doc-section-desc">In a narrow sidebar, wrap each label in a <code>.tree-label</code> span: it keeps to one line and ends in an ellipsis when it does not fit, and the whole name shows in a tooltip on hover or keyboard focus, only for a label that is actually cut. <code>data-tree-persist="key"</code> keeps which groups are open on the device, so this tree comes back as you left it when you reload the page.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: open Contracts and point at a long name, then reload</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-tv-pane">
+          <ul class="tree tree-lines" data-tree data-tree-persist="docs-order-documents" aria-label="Order documents">
+            <li>
+              <button type="button" class="tree-item"><span class="icon icon-folder" aria-hidden="true"></span><span class="tree-label">Orders 2026</span></button>
+              <ul class="is-open">
+                <li>
+                  <button type="button" class="tree-item"><span class="icon icon-folder" aria-hidden="true"></span><span class="tree-label">Q3</span></button>
+                  <ul>
+                    <li>
+                      <button type="button" class="tree-item"><span class="icon icon-folder" aria-hidden="true"></span><span class="tree-label">July</span></button>
+                      <ul>
+                        <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">OD-20101.pdf</span></button></li>
+                        <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">OD-20114.pdf</span></button></li>
+                      </ul>
+                    </li>
+                    <li>
+                      <button type="button" class="tree-item"><span class="icon icon-folder" aria-hidden="true"></span><span class="tree-label">August</span></button>
+                      <ul>
+                        <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">OD-20188.pdf</span></button></li>
+                      </ul>
+                    </li>
+                    <li>
+                      <button type="button" class="tree-item"><span class="icon icon-folder" aria-hidden="true"></span><span class="tree-label">September</span></button>
+                      <ul>
+                        <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">OD-20240.pdf</span></button></li>
+                        <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">OD-20251.pdf</span></button></li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <button type="button" class="tree-item"><span class="icon icon-folder" aria-hidden="true"></span><span class="tree-label">Q4</span></button>
+                  <ul class="is-open">
+                    <li>
+                      <button type="button" class="tree-item"><span class="icon icon-folder" aria-hidden="true"></span><span class="tree-label">October</span></button>
+                      <ul>
+                        <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">OD-20388.pdf</span></button></li>
+                        <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">OD-20402.pdf</span></button></li>
+                      </ul>
+                    </li>
+                    <li>
+                      <button type="button" class="tree-item"><span class="icon icon-folder" aria-hidden="true"></span><span class="tree-label">November</span></button>
+                      <ul class="is-open">
+                        <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">OD-20417.pdf</span></button></li>
+                        <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">OD-20421.pdf</span></button></li>
+                        <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">OD-20433.pdf</span></button></li>
+                        <li>
+                          <button type="button" class="tree-item"><span class="icon icon-folder" aria-hidden="true"></span><span class="tree-label">Packing slips</span></button>
+                          <ul>
+                            <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">PS-20417.pdf</span></button></li>
+                            <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">PS-20421.pdf</span></button></li>
+                          </ul>
+                        </li>
+                      </ul>
+                    </li>
+                    <li>
+                      <button type="button" class="tree-item"><span class="icon icon-folder" aria-hidden="true"></span><span class="tree-label">December</span></button>
+                      <ul>
+                        <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">OD-20455.pdf</span></button></li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>
+              <button type="button" class="tree-item"><span class="icon icon-folder" aria-hidden="true"></span><span class="tree-label">Invoices</span></button>
+              <ul>
+                <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">INV-1042.pdf</span></button></li>
+                <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">INV-1043.pdf</span></button></li>
+                <li>
+                  <button type="button" class="tree-item"><span class="icon icon-folder" aria-hidden="true"></span><span class="tree-label">Credit notes</span></button>
+                  <ul>
+                    <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">CN-0071.pdf</span></button></li>
+                    <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">CN-0072.pdf</span></button></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>
+              <button type="button" class="tree-item"><span class="icon icon-folder" aria-hidden="true"></span><span class="tree-label">Contracts</span></button>
+              <ul>
+                <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">Supplier agreement, Northeast Office Furniture Wholesale, 2026 to 2028.pdf</span></button></li>
+                <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">Warehouse lease, Building C, renewal signed November 2026.pdf</span></button></li>
+              </ul>
+            </li>
+            <li>
+              <button type="button" class="tree-item"><span class="icon icon-folder" aria-hidden="true"></span><span class="tree-label">Templates</span></button>
+              <ul>
+                <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">Invoice.docx</span></button></li>
+                <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">Packing slip.docx</span></button></li>
+                <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">Return label.docx</span></button></li>
+              </ul>
+            </li>
+            <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">Price list.pdf</span></button></li>
+            <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">Returns policy.pdf</span></button></li>
+          </ul>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="tv-lazy" class="doc-subsection">
+      <h2 class="doc-subsection-title">Loading children on demand</h2>
+      <p class="doc-section-desc">A large catalog or a file tree usually loads a group's children only when somebody opens it. Mark such an item with <code>aria-expanded="false"</code> and leave out its group: the item shows an arrow and can be opened, although nothing is inside it yet. Opening it fires <code>webzicon:tree-toggle</code> with <code>detail.expanded</code> set to <code>true</code>, and that is your cue to fetch the children and render them as a nested <code>&lt;ul&gt;</code>. While they load, put <code>aria-busy="true"</code> on the item; its arrow pulses gently until you remove it.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: open a warehouse</span></div>
+        <div class="doc-example-preview">
+          <ul class="tree" data-tree aria-label="Warehouses" id="doc-tv-lazy">
+            <li><button type="button" class="tree-item" data-value="east" aria-expanded="false">East warehouse</button></li>
+            <li><button type="button" class="tree-item" data-value="west" aria-expanded="false">West warehouse</button></li>
+          </ul>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tv-controlled" class="doc-subsection">
+    <h2 class="doc-subsection-title">Trees a framework renders</h2>
+    <p class="doc-section-desc">The library watches the tree, so items and groups you add or remove later get their roles and keyboard behavior without a call to <code>refresh</code>. It writes nothing inside an item and no classes on your elements. The arrow is drawn in CSS, and if you render your own <code>&lt;span class="tree-arrow"&gt;</code> inside an item, that is used instead. Leaves are simply items without <code>aria-expanded</code>.</p>
+    <p class="doc-section-desc">By default the library opens and closes items itself, writing <code>aria-expanded</code>, and you can stop a change by calling <code>preventDefault()</code> on the toggle event. A framework that renders <code>aria-expanded</code> from its own state should add <code>data-tree-controlled</code> to the tree instead. The library then never changes <code>aria-expanded</code>: the toggle event only reports the state the user asked for, and your app renders it. This matters for Blazor, whose .NET handlers run too late to cancel an event, and which writes an attribute only when its own value changes, so a value the script had changed behind its back would drift.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">A controlled, lazily loaded tree</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;ul class="tree" data-tree data-tree-controlled aria-label="Warehouses"&gt;
+    &lt;li&gt;
+        &lt;button type="button" class="tree-item" data-value="east"
+                aria-expanded="false"&gt;East warehouse&lt;/button&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;
+
+tree.addEventListener('webzicon:tree-toggle', async (event) =&gt; {
+    const { item, value, expanded } = event.detail;
+    if (expanded &amp;&amp; !item.nextElementSibling) {
+        item.setAttribute('aria-busy', 'true');
+        item.insertAdjacentHTML('afterend', await loadChildren(value));
+        item.removeAttribute('aria-busy');
+    }
+    item.setAttribute('aria-expanded', String(expanded));
+});</pre></div>
+    </div>
+    <p class="doc-section-desc">In that sample the handler stands in for your framework: it renders the new children and the new <code>aria-expanded</code> itself. <code>loadChildren</code> is your own function, returning the markup of the nested list.</p>
+  </div>
+
+  <div id="tv-depth" class="doc-subsection">
+    <h2 class="doc-subsection-title">How deep</h2>
+    <p class="doc-section-desc">Past three or four levels the indentation runs out of width and people lose track of where they are. If the data is deeper than that, give the tree a companion: a <a href="breadcrumb.html">breadcrumb</a> showing the path to the selected item, or a search that jumps straight to a match and reveals it with <code>WebziconUI.tree.reveal</code>. Expanding one's way down eight levels is not navigation, it is archaeology.</p>
+    <div class="doc-callout doc-callout-info">
+      <div>Remember which groups were open. Somebody who opens four levels, chooses an item and comes back to a fully collapsed tree has lost real work, and it is the difference between a tree people use and one they avoid.</div>
+    </div>
+  </div>
+
+  <div id="tv-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The library applies the tree roles and keeps <code>aria-expanded</code> in step as groups open and close. Screen readers work out how deep an item sits from the nested groups, so the markup's nesting is the level information and no <code>aria-level</code> is needed. That depth announcement is the substitute for the indentation, which is invisible to anyone not seeing it, so the roles matter rather than being decoration on top of working markup.</p>
+    <p class="doc-section-desc">One tab stop for the whole tree is the other half. A tree of sixty items rendered as sixty tab stops is a barrier across the page for every keyboard user, whether or not they wanted the tree at all. The library keeps exactly one: if your app removes the item that holds it, the stop moves to that item's parent, and focus follows when it was there.</p>
+    <p class="doc-section-desc">Choosing a leaf fires <code>webzicon:tree-activate</code>. Opening a group is not activation, because opening a folder and choosing it are different intentions, and conflating them means somebody cannot look inside without also selecting. Opening and closing fire <code>webzicon:tree-toggle</code> instead. Both events carry the item, its <code>data-value</code> and its label, so an app that cannot hold an element (Blazor's .NET side, for one) can use the value.</p>
+    <p class="doc-section-desc">Selection is yours. The library styles <code>aria-selected="true"</code> on an item but never sets it, because which item is current (the open document, the chosen product line) is app state. Set it on one item, and set <code>aria-selected="false"</code> on the others if the tree allows selection at all.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Attributes &amp; API</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;ul class="tree" data-tree aria-label="Catalog"&gt;
+    &lt;li&gt;
+        &lt;button type="button" class="tree-item" data-value="furniture"&gt;Furniture&lt;/button&gt;
+        &lt;ul class="is-open"&gt;
+            &lt;li&gt;&lt;button type="button" class="tree-item" data-value="chairs"&gt;Chairs&lt;/button&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;
+
+tree.addEventListener('webzicon:tree-activate', (event) =&gt; {
+    event.detail.value;   // data-value of the chosen leaf, or null
+    event.detail.label;   // its text
+    event.detail.item;    // the .tree-item element
+});
+tree.addEventListener('webzicon:tree-toggle', (event) =&gt; {
+    event.detail.expanded; // the state being asked for
+    event.preventDefault(); // keep the current state (uncontrolled mode)
+});
+
+WebziconUI.tree.expand(item);    // open without asking
+WebziconUI.tree.collapse(item);  // close without asking
+WebziconUI.tree.reveal(item);    // open its ancestors, scroll to it, make it the tab stop</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var tree = document.getElementById('doc-tv-catalog');
+    var detail = document.getElementById('doc-tv-detail');
+    if (tree && detail) {
+      var lines = {
+        'office-chairs': ['Office chairs', 64, 'Mesh task chair'],
+        'stools': ['Stools', 18, 'Drafting stool'],
+        'standing-desks': ['Standing desks', 23, 'Two-motor standing desk'],
+        'writing-desks': ['Writing desks', 11, 'Oak writing desk'],
+        'desk-lamps': ['Desk lamps', 37, 'Swing-arm LED lamp'],
+        'floor-lamps': ['Floor lamps', 9, 'Arc floor lamp'],
+        'filing-cabinets': ['Filing cabinets', 15, 'Three-drawer cabinet'],
+        'shelving': ['Shelving', 21, 'Five-shelf bookcase'],
+      };
+      var show = function (value) {
+        var line = lines[value];
+        if (!line) return;
+        var title = document.createElement('p');
+        title.className = 'doc-tv-detail-title';
+        title.textContent = line[0];
+        var stock = document.createElement('p');
+        stock.textContent = line[1] + ' products in stock.';
+        var best = document.createElement('p');
+        best.className = 'form-help';
+        best.textContent = 'Best seller this month: ' + line[2] + '.';
+        detail.replaceChildren(title, stock, best);
+      };
+      tree.addEventListener('webzicon:tree-activate', function (e) {
+        tree.querySelectorAll('.tree-item[aria-selected]').forEach(function (i) { i.setAttribute('aria-selected', 'false'); });
+        e.detail.item.setAttribute('aria-selected', 'true');
+        show(e.detail.value);
+      });
+      document.getElementById('doc-tv-expand').addEventListener('click', function () {
+        tree.querySelectorAll('.tree-item[aria-expanded]').forEach(WebziconUI.tree.expand);
+      });
+      document.getElementById('doc-tv-collapse').addEventListener('click', function () {
+        tree.querySelectorAll('.tree-item[aria-expanded]').forEach(WebziconUI.tree.collapse);
+      });
+    }
+
+    var lazy = document.getElementById('doc-tv-lazy');
+    if (lazy) {
+      var aisles = { east: ['Aisle 1: Chairs', 'Aisle 2: Desks', 'Aisle 3: Lighting'], west: ['Aisle 1: Storage', 'Aisle 2: Returns'] };
+      lazy.addEventListener('webzicon:tree-toggle', function (e) {
+        var item = e.detail.item;
+        if (!e.detail.expanded || item.nextElementSibling) return;
+        item.setAttribute('aria-busy', 'true');
+        setTimeout(function () {
+          var group = document.createElement('ul');
+          (aisles[e.detail.value] || []).forEach(function (name) {
+            var li = document.createElement('li');
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'tree-item';
+            b.textContent = name;
+            li.appendChild(b);
+            group.appendChild(li);
+          });
+          item.after(group);
+          item.removeAttribute('aria-busy');
+        }, 1200);
+      });
+    }
+  });
+</script>

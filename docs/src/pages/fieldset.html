@@ -1,0 +1,134 @@
+<section id="fieldset" class="doc-section">
+  <h2 class="doc-section-title">Fieldset &amp; Legend</h2>
+  <p class="doc-section-desc">A fieldset groups controls that answer one question, and its legend is that question. It matters most where a label alone is not enough: a set of radios where "Email" means nothing without "How should we reach you about this order?", or a date split across three fields that are meaningless apart. A screen reader reads the legend with every control inside, so the group's question travels with each option instead of being announced once and forgotten.</p>
+
+  <div id="fieldset-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a fieldset when several controls answer one question: a set of radios or checkboxes, or one answer split across fields, such as a date as month, day and year. A single field with a good label needs no fieldset, and wrapping every field in one makes the legend repeat before every announcement.</p>
+    <p class="doc-section-desc">For the visual arrangement of fields, use <a href="form-layout.html">form layout</a>. For a remembered date, the <a href="date-input.html">date input</a> already builds on a fieldset. For a long set of options, a <a href="multi-select.html">multi-select</a> keeps the form compact.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="fs-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">The legend must be the first child of the fieldset: that is what connects them. Help text belongs after the legend and before the controls, so it reads as part of the question, and the fieldset points <code>aria-describedby</code> at it so a screen reader reads it with the legend rather than leaving it for someone to find.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: choose how to be reached</span></div>
+        <div class="doc-example-preview">
+          <fieldset class="form-fieldset" aria-describedby="doc-fs-contact-help">
+            <legend class="form-legend">Contact preference</legend>
+            <p class="form-help" id="doc-fs-contact-help">How should we reach you about this order?</p>
+            <div class="stack-sm">
+              <label class="form-checkbox-label"><input type="radio" name="doc-fs-contact" class="form-radio"> Email</label>
+              <label class="form-checkbox-label"><input type="radio" name="doc-fs-contact" class="form-radio"> Text message</label>
+              <label class="form-checkbox-label"><input type="radio" name="doc-fs-contact" class="form-radio"> Phone call</label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="fs-multipart" class="doc-subsection">
+      <h2 class="doc-subsection-title">Multi-part answers</h2>
+      <p class="doc-section-desc">The other case for a fieldset is one answer split across several fields: a date as month, day and year, or a name across two boxes. Each field still needs its own label, and the legend supplies what they have in common. Without it, someone hears "Month" with no idea which date is being asked for on a form with three of them.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: a requested delivery date</span></div>
+        <div class="doc-example-preview">
+          <fieldset class="form-fieldset" aria-describedby="doc-fs-date-help">
+            <legend class="form-legend">Requested delivery date</legend>
+            <p class="form-help" id="doc-fs-date-help">For example, 12 5 2026.</p>
+            <div class="date-input">
+              <div class="date-input-2">
+                <label class="form-label" for="doc-fs-m">Month</label>
+                <input class="form-input" id="doc-fs-m" inputmode="numeric" maxlength="2">
+              </div>
+              <div class="date-input-2">
+                <label class="form-label" for="doc-fs-d">Day</label>
+                <input class="form-input" id="doc-fs-d" inputmode="numeric" maxlength="2">
+              </div>
+              <div class="date-input-4">
+                <label class="form-label" for="doc-fs-y">Year</label>
+                <input class="form-input" id="doc-fs-y" inputmode="numeric" maxlength="4">
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="fs-heading" class="doc-subsection">
+      <h2 class="doc-subsection-title">When the question is the page</h2>
+      <p class="doc-section-desc">On a one-question-per-page form, the question is also the page heading, and repeating it as a heading and a legend says it twice. <code>.form-legend-lg</code> sizes the legend as that heading so it can be the only copy; put the <code>&lt;h1&gt;</code> inside the legend when the page has nothing else to be titled by.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">A one-question page, with its class</span></div>
+        <div class="doc-example-preview">
+          <fieldset class="form-fieldset" aria-describedby="doc-fs-us-help">
+            <legend class="form-legend form-legend-lg">Is the shipping address in the United States?</legend>
+            <p class="form-help" id="doc-fs-us-help">We ask because it decides which carriers can deliver the order.</p>
+            <div class="stack-sm">
+              <label class="form-checkbox-label"><input type="radio" name="doc-fs-us" class="form-radio"> Yes</label>
+              <label class="form-checkbox-label"><input type="radio" name="doc-fs-us" class="form-radio"> No</label>
+              <label class="form-checkbox-label"><input type="radio" name="doc-fs-us" class="form-radio"> I am not sure</label>
+            </div>
+            <span class="doc-size-tag">form-legend-lg</span>
+          </fieldset>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="fs-error" class="doc-subsection">
+      <h2 class="doc-subsection-title">A group that failed</h2>
+      <p class="doc-section-desc">When the group fails as a whole, such as a required choice left unanswered, the error belongs to the question rather than to any one option. Put the <code>.form-error</code> inside the fieldset after the help text, add it to the fieldset's <code>aria-describedby</code>, and the fieldset takes a red bar along its start edge. <code>.is-error</code> on the fieldset draws the same bar where the message lives elsewhere.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">A required choice, left unanswered</span></div>
+        <div class="doc-example-preview">
+          <fieldset class="form-fieldset" aria-describedby="doc-fs-speed-help doc-fs-speed-err">
+            <legend class="form-legend">Shipping speed <span class="required" aria-hidden="true">*</span></legend>
+            <p class="form-help" id="doc-fs-speed-help">Every option is tracked.</p>
+            <p class="form-error" id="doc-fs-speed-err">Choose a shipping speed.</p>
+            <div class="stack-sm">
+              <label class="form-checkbox-label"><input type="radio" name="doc-fs-speed" class="form-radio" required> Standard, 5 to 7 business days</label>
+              <label class="form-checkbox-label"><input type="radio" name="doc-fs-speed" class="form-radio" required> Two-day</label>
+              <label class="form-checkbox-label"><input type="radio" name="doc-fs-speed" class="form-radio" required> Overnight</label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="fs-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Use a fieldset when controls need a shared question, and not otherwise. Wrapping every field on a form in one means the legend is repeated before every single announcement, which is exhausting to listen to and makes the groups that do matter harder to notice. A single text input with a good label needs no group at all.</p>
+    <p class="doc-section-desc">Keep legends short for the same reason: they are read many times over. If the question needs explanation, put it in help text after the legend and point the fieldset's <code>aria-describedby</code> at it, rather than lengthening the legend. When a group fails validation, put the error message inside the fieldset after the help text and add it to <code>aria-describedby</code> too, so it is announced with the question rather than beside an option that may not be the one at fault.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Classes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;fieldset class="form-fieldset" aria-describedby="contact-help"&gt;
+    &lt;legend class="form-legend"&gt;Contact preference&lt;/legend&gt;
+    &lt;p class="form-help" id="contact-help"&gt;How should we reach you?&lt;/p&gt;
+    &lt;label class="form-checkbox-label"&gt;
+        &lt;input type="radio" name="contact" class="form-radio"&gt; Email
+    &lt;/label&gt;
+&lt;/fieldset&gt;
+
+&lt;!-- the whole group failed: the error inside it, after the help --&gt;
+&lt;fieldset class="form-fieldset" aria-describedby="speed-help speed-error"&gt;
+    &lt;legend class="form-legend"&gt;Shipping speed&lt;/legend&gt;
+    &lt;p class="form-help" id="speed-help"&gt;Every option is tracked.&lt;/p&gt;
+    &lt;p class="form-error" id="speed-error"&gt;Choose a shipping speed.&lt;/p&gt;
+    …radios…
+&lt;/fieldset&gt;
+
+&lt;!-- the question is the page: size the legend as the heading --&gt;
+&lt;legend class="form-legend form-legend-lg"&gt;
+    Is the shipping address in the United States?
+&lt;/legend&gt;</pre></div>
+    </div>
+  </div>
+</section>

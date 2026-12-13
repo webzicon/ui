@@ -1,0 +1,171 @@
+<section id="breadcrumb-nav" class="doc-section">
+  <h2 class="doc-section-title">Breadcrumb</h2>
+  <p class="doc-section-desc">A breadcrumb answers two questions at once: where am I, and how do I get back up. It earns its place when a site nests deeply enough that a person can arrive somewhere from a search result and have no idea what sits above them. On a flat site, with three or four top-level areas and no hierarchy underneath, it is decoration, and a clear page heading does the same job with less on screen. It is a trail, not a history: it shows the path through the structure, never the sequence of pages someone happened to visit.</p>
+
+  <div id="breadcrumb-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a breadcrumb when your site nests several levels deep and people can land on an inner page from a search or a shared link. It shows the path up through the structure, so it suits a detail page inside a section inside an area. On a flat site, a clear page heading does the job with less on screen.</p>
+    <p class="doc-section-desc">For a single step back in a journey, use a <a href="links.html">back link</a> instead. For progress through a fixed set of steps, use a <a href="stepper.html">stepper</a>, and for the main destinations of the site, a <a href="navbar.html">navbar</a> or a <a href="sidebar.html">sidebar</a>.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="breadcrumb-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">The markup is a labeled <code>&lt;nav&gt;</code> around an ordered list, because the order is the meaning. Every step except the last is a link; the last is plain text carrying <code>aria-current="page"</code>, since linking a page to itself is a dead end for anyone who follows it. The separators are drawn in CSS rather than typed into the markup, so a screen reader reads a clean list of names instead of "Home slash Customers slash".</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Preview</span></div>
+        <div class="doc-example-preview">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="#breadcrumb-basic">Home</a></li>
+              <li><a href="#breadcrumb-basic">Customers</a></li>
+              <li><a href="#breadcrumb-basic">Rosa Delgado</a></li>
+              <li aria-current="page">Order WZ-2026-0042</li>
+            </ol>
+          </nav>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="breadcrumb-chevron" class="doc-subsection">
+      <h2 class="doc-subsection-title">Chevrons and a home icon</h2>
+      <p class="doc-section-desc">Add <code>.breadcrumb-chevron</code> for a chevron between the steps instead of a slash, which suits a path through folders. The chevron points along the reading direction, so it turns around in right-to-left text. To use another character, set <code>--breadcrumb-separator</code>, for example <code>--breadcrumb-separator: "›"</code>; either way screen readers skip it. Home can be the library's house icon, with the word in hidden text so it is still announced.</p>
+      <p class="doc-section-desc">A step that changes what is on screen without changing the address, such as a folder in a file panel, should be a <code>&lt;button type="button"&gt;</code> rather than a link with nowhere to go. It takes the same color, hover and focus ring as a link.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Preview</span></div>
+        <div class="doc-example-preview">
+          <nav class="breadcrumb breadcrumb-chevron" aria-label="Folder path">
+            <ol>
+              <li><a href="#breadcrumb-chevron"><span class="icon icon-home" aria-hidden="true"></span><span class="sr-only">Home</span></a></li>
+              <li><a href="#breadcrumb-chevron">Shared files</a></li>
+              <li><a href="#breadcrumb-chevron">Suppliers</a></li>
+              <li aria-current="page">price-list-2026.pdf</li>
+            </ol>
+          </nav>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="breadcrumb-length" class="doc-subsection">
+      <h2 class="doc-subsection-title">How long is too long</h2>
+      <p class="doc-section-desc">Two levels is usually enough to orient someone; four is where a trail starts to wrap on a phone and stops being scannable. When a hierarchy runs deeper than that, shorten the names rather than dropping levels, "Q3 summary" instead of "Third quarter order summary report", because a missing level is worse than a terse one. The list wraps rather than scrolling sideways, so a long trail in a narrow space costs a second line instead of hiding its start.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Preview</span></div>
+        <div class="doc-example-preview">
+          <div style="max-width:22rem;">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <ol>
+                <li><a href="#breadcrumb-length">Home</a></li>
+                <li><a href="#breadcrumb-length">Reports</a></li>
+                <li><a href="#breadcrumb-length">2026</a></li>
+                <li><a href="#breadcrumb-length">Quarter 3</a></li>
+                <li aria-current="page">Order summary</li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="breadcrumb-collapse" class="doc-subsection">
+      <h2 class="doc-subsection-title">A back step on a phone</h2>
+      <p class="doc-section-desc">Add <code>.breadcrumb-collapse</code> and, when the trail itself is narrower than 30rem, it becomes a single back step to the parent: "‹ Rosa Delgado". The page's heading already names where you are, and the step above is what someone on a phone usually wants. The trail measures its own width, so give it a full-width home rather than a box that shrinks to fit its content. The other crumbs leave the page rather than hide visually, so no invisible link takes keyboard focus; on a wide screen the whole trail is back.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: drag the frame's corner narrower</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-resize">
+            <nav class="breadcrumb breadcrumb-collapse" aria-label="Breadcrumb">
+              <ol>
+                <li><a href="#breadcrumb-collapse">Home</a></li>
+                <li><a href="#breadcrumb-collapse">Customers</a></li>
+                <li><a href="#breadcrumb-collapse">Rosa Delgado</a></li>
+                <li aria-current="page">Order WZ-2026-0042</li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-callout doc-callout-info">
+    <div>A breadcrumb is not a substitute for a back link. Someone who arrived at an order from a filtered list wants that list back, with its filters intact, and a breadcrumb sends them to the unfiltered parent instead. Offer both when the difference matters.</div>
+  </div>
+
+  <div id="breadcrumb-truncate" class="doc-subsection">
+    <h2 class="doc-subsection-title">On one line, in a tight space</h2>
+    <p class="doc-section-desc">When the trail lives in a top bar or a toolbar, where it must not wrap, add <code>.breadcrumb-truncate</code> to the <code>&lt;nav&gt;</code>. The trail stays on one line. The ancestors give way first, each cut with an ellipsis down to <code>--breadcrumb-crumb-min</code> (3.5em, separator included), and the current crumb shrinks only after all of them have, so the place you are in is the last thing to go. It works inside a flex row with no script, and it sets <code>min-width: 0</code> on itself so the row can squeeze it.</p>
+    <p class="doc-section-desc">Give the trail at least as much room as its crumbs at their minimum: the number of crumbs times <code>--breadcrumb-crumb-min</code>, so 14em for four crumbs at the default minimum. Below that every crumb is already at its minimum, and the trail overflows its box onto whatever comes next. A <code>min-width</code> on the area that holds it, or a smaller <code>--breadcrumb-crumb-min</code>, keeps it whole.</p>
+    <p class="doc-section-desc">The full names stay in the page, so a screen reader still reads every crumb in full. For sighted readers, add <code>data-tooltip-overflow</code> to each <code>&lt;li&gt;</code>: the crumb then shows its name in a tooltip on hover or focus, and only while it is cut short. A crumb that is a <code>&lt;button&gt;</code> truncates itself, so put the attribute on the button instead. A crumb in plain text cannot take keyboard focus, so a keyboard user never sees its tooltip; when the full names matter, make the ancestors links or buttons.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: drag the frame's corner narrower, then hover a cut crumb</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-resize" style="width:25rem;display:flex;">
+          <nav class="breadcrumb breadcrumb-chevron breadcrumb-truncate" aria-label="Folder path">
+            <ol>
+              <li data-tooltip-overflow><a href="#breadcrumb-truncate">Shared files</a></li>
+              <li data-tooltip-overflow><a href="#breadcrumb-truncate">Suppliers</a></li>
+              <li data-tooltip-overflow><a href="#breadcrumb-truncate">Harbor Candle Company</a></li>
+              <li aria-current="page" data-tooltip-overflow>price-list-autumn-2026.pdf</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="breadcrumb-context" class="doc-subsection">
+    <h2 class="doc-subsection-title">In a page header</h2>
+    <p class="doc-section-desc">A breadcrumb usually belongs immediately above the page title, inside the <a href="page-header.html">page header</a>, where it reads as a line of context rather than a piece of navigation competing with the heading. Put it in the header's title block, above the heading, where the header spaces it from the title by itself. Do not make it a direct child of <code>.page-header</code>, which is a row with the title at one end and the actions at the other, and would set the trail beside the title. Keep it in the same place on every page: a trail that moves is one more thing to find each time.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Preview</span></div>
+      <div class="doc-example-preview">
+        <div class="page-header" style="margin-bottom:0;">
+          <div>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <ol>
+                <li><a href="#breadcrumb-context">Home</a></li>
+                <li><a href="#breadcrumb-context">Orders</a></li>
+                <li aria-current="page">WZ-2026-0042</li>
+              </ol>
+            </nav>
+            <h3 class="page-header-title">Order WZ-2026-0042</h3>
+            <div class="page-header-meta"><span class="badge badge-blue">Packing</span><span>Placed Aug 14, 2026 by Rosa Delgado</span></div>
+          </div>
+          <div class="page-header-actions">
+            <button type="button" class="btn btn-outline">Print packing slip</button>
+            <button type="button" class="btn btn-primary">Mark as shipped</button>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="breadcrumb-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The <code>aria-label</code> on the <code>&lt;nav&gt;</code> is what distinguishes this landmark from the main navigation when someone lists the landmarks on a page, so it is not optional; two unlabeled navs are indistinguishable. The ordered list tells a screen reader how many steps there are and which one it is on, which is why the separators stay in CSS and out of the markup. <code>aria-current="page"</code> marks the end of the trail; the heavier weight is the visual half of the same statement and means nothing on its own.</p>
+    <p class="doc-section-desc">Every link takes a visible focus ring, and because the trail is a plain list of links there is nothing else to learn: <kbd>Tab</kbd> moves along it and <kbd>Enter</kbd> follows a step. That is the whole keyboard contract, and it is why this component needs no JavaScript at all.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Classes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;nav class="breadcrumb" aria-label="Breadcrumb"&gt;
+    &lt;ol&gt;
+        &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/customers"&gt;Customers&lt;/a&gt;&lt;/li&gt;
+        &lt;li aria-current="page"&gt;Rosa Delgado&lt;/li&gt;
+    &lt;/ol&gt;
+&lt;/nav&gt;
+
+&lt;!-- class="breadcrumb breadcrumb-chevron": chevrons between steps
+     class="breadcrumb breadcrumb-collapse": a back step when narrow
+     class="breadcrumb breadcrumb-truncate": one line, ancestors cut first --&gt;</pre></div>
+    </div>
+  </div>
+</section>

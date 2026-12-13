@@ -1,0 +1,601 @@
+<div class="doc-content" data-slug="wizard" data-title="Wizard">
+  <h1 class="sr-only" tabindex="-1">Wizard — Webzicon UI documentation</h1>
+<section id="wizard" class="doc-section">
+  <h2 class="doc-section-title">Wizard</h2>
+  <p class="doc-requires"><span class="badge badge-green">CSS only</span><span>Link <code>webzicon-ui.css</code> — no JavaScript involved.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. Some variants on this page come from <a href="?page=packages#pkg-forms">Advanced form controls</a> (<code>webzicon-forms</code>). The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A wizard breaks one long task into steps, so somebody faces a few questions at a time instead of a page of forty. It is worth it when the task is long, when later questions depend on earlier answers, or when people will leave and come back. It is not worth it for six fields: splitting those across three screens adds clicks and hides the shape of what is being asked.</p>
+  <p class="doc-section-desc">There is no wizard component. It is composed from parts you already have: a <a href="?page=stepper">stepper</a> for progress, a <a href="?page=fieldset">fieldset</a> or form per step, <a href="?page=validation">validation with an error summary</a> before each advance, a <a href="?page=summary-list">summary list</a> to review, and a <a href="?page=confirmation-panel">confirmation panel</a> at the end. <code>WebziconUI.stepper.set</code> keeps the stepper in step. This page shows how they fit together.</p>
+
+  <div id="wizard-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a wizard when a task is long, when later questions depend on earlier answers, or when people will leave and come back. For a form of a handful of fields, a single page built with <a href="?page=form-layout">form layout</a> is faster and shows the whole task at once.</p>
+    <p class="doc-section-desc">If the parts can be done in any order, a <a href="?page=task-list">task list</a> fits better than fixed steps. For a single question before an action, a <a href="?page=confirm">confirm dialog</a> is enough. A long flow filled in once by the public works best as real pages, one step per URL, as the section on pages or panels explains.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="wiz-live" class="doc-subsection">
+      <h2 class="doc-subsection-title">A four-step order</h2>
+      <p class="doc-section-desc">Try continuing with a field empty: the advance is refused, the error summary takes focus, and the step does not change. That order is the whole pattern: validate, then move, never the other way round. Each move fades the new step in, sends focus to its heading, and updates the stepper.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: place an order</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div id="doc-wizard" class="stack">
+            <ol class="stepper" id="doc-wiz-stepper">
+              <li class="stepper-step is-current" aria-current="step"><span class="stepper-marker" aria-hidden="true">1</span><span class="stepper-label">Customer</span></li>
+              <li class="stepper-step"><span class="stepper-marker" aria-hidden="true">2</span><span class="stepper-label">Delivery</span></li>
+              <li class="stepper-step"><span class="stepper-marker" aria-hidden="true">3</span><span class="stepper-label">Review</span></li>
+              <li class="stepper-step"><span class="stepper-marker" aria-hidden="true">4</span><span class="stepper-label">Done</span></li>
+            </ol>
+
+            <form id="doc-wiz-s1" class="stack-sm" novalidate onsubmit="event.preventDefault(); docWizard.next(1);">
+              <div>
+                <p class="form-help doc-wiz-count">Step 1 of 4</p>
+                <h3 class="doc-wiz-title" tabindex="-1">Customer</h3>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="doc-wiz-name">Full name <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="doc-wiz-name" class="form-input" autocomplete="name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="doc-wiz-email">Email for order updates <span class="required" aria-hidden="true">*</span></label>
+                <input type="email" id="doc-wiz-email" class="form-input" autocomplete="email" required>
+              </div>
+              <div class="form-actions"><button type="submit" class="btn btn-primary doc-wiz-go">Continue</button></div>
+            </form>
+
+            <form id="doc-wiz-s2" class="stack-sm hidden" novalidate onsubmit="event.preventDefault(); docWizard.next(2);">
+              <div>
+                <p class="form-help doc-wiz-count">Step 2 of 4</p>
+                <h3 class="doc-wiz-title" tabindex="-1">Delivery</h3>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="doc-wiz-address">Delivery address <span class="required" aria-hidden="true">*</span></label>
+                <textarea id="doc-wiz-address" class="form-textarea" rows="2" autocomplete="street-address" required></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="doc-wiz-speed">Shipping speed <span class="required" aria-hidden="true">*</span></label>
+                <select id="doc-wiz-speed" class="form-select" required>
+                  <option value="">Select a speed</option>
+                  <option>Standard, 5 to 7 business days</option>
+                  <option>Two-day</option>
+                  <option>Overnight</option>
+                </select>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary doc-wiz-go">Continue</button>
+                <button type="button" class="btn btn-outline" onclick="docWizard.back(2);">Back</button>
+              </div>
+            </form>
+
+            <div id="doc-wiz-s3" class="stack-sm hidden">
+              <div>
+                <p class="form-help doc-wiz-count">Step 3 of 4</p>
+                <h3 class="doc-wiz-title" tabindex="-1">Review</h3>
+              </div>
+              <dl class="summary-list">
+                <div class="summary-row"><dt>Full name</dt><dd id="doc-wiz-r-name"></dd><dd class="summary-action"><a href="#doc-wiz-name" onclick="event.preventDefault(); docWizard.change(1, 'doc-wiz-name');">Change<span class="sr-only"> full name</span></a></dd></div>
+                <div class="summary-row"><dt>Email</dt><dd id="doc-wiz-r-email"></dd><dd class="summary-action"><a href="#doc-wiz-email" onclick="event.preventDefault(); docWizard.change(1, 'doc-wiz-email');">Change<span class="sr-only"> email</span></a></dd></div>
+                <div class="summary-row"><dt>Address</dt><dd id="doc-wiz-r-address"></dd><dd class="summary-action"><a href="#doc-wiz-address" onclick="event.preventDefault(); docWizard.change(2, 'doc-wiz-address');">Change<span class="sr-only"> delivery address</span></a></dd></div>
+                <div class="summary-row"><dt>Shipping</dt><dd id="doc-wiz-r-speed"></dd><dd class="summary-action"><a href="#doc-wiz-speed" onclick="event.preventDefault(); docWizard.change(2, 'doc-wiz-speed');">Change<span class="sr-only"> shipping speed</span></a></dd></div>
+              </dl>
+              <div class="form-actions">
+                <button type="button" class="btn btn-primary" onclick="docWizard.show(4);">Place order</button>
+                <button type="button" class="btn btn-outline" onclick="docWizard.show(2);">Back</button>
+              </div>
+            </div>
+
+            <div id="doc-wiz-s4" class="stack-sm hidden">
+              <h3 class="sr-only doc-wiz-title" tabindex="-1">Done</h3>
+              <div class="confirm-panel">
+                <h3 class="confirm-panel-title">Order placed</h3>
+                <div class="confirm-panel-body">Your reference number<br><strong>WZ-2026-0099</strong></div>
+              </div>
+              <div class="form-actions"><button type="button" class="btn btn-outline" onclick="docWizard.restart();">Start another order</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div id="doc-wizard" class="stack"&gt;
+  &lt;ol class="stepper" id="doc-wiz-stepper"&gt;
+    &lt;li class="stepper-step is-current" aria-current="step"&gt;&lt;span class="stepper-marker" aria-hidden="true"&gt;1&lt;/span&gt;&lt;span class="stepper-label"&gt;Customer&lt;/span&gt;&lt;/li&gt;
+    &lt;li class="stepper-step"&gt;&lt;span class="stepper-marker" aria-hidden="true"&gt;2&lt;/span&gt;&lt;span class="stepper-label"&gt;Delivery&lt;/span&gt;&lt;/li&gt;
+    &lt;li class="stepper-step"&gt;&lt;span class="stepper-marker" aria-hidden="true"&gt;3&lt;/span&gt;&lt;span class="stepper-label"&gt;Review&lt;/span&gt;&lt;/li&gt;
+    &lt;li class="stepper-step"&gt;&lt;span class="stepper-marker" aria-hidden="true"&gt;4&lt;/span&gt;&lt;span class="stepper-label"&gt;Done&lt;/span&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+
+  &lt;form id="doc-wiz-s1" class="stack-sm" novalidate onsubmit="event.preventDefault(); docWizard.next(1);"&gt;
+    &lt;div&gt;
+      &lt;p class="form-help doc-wiz-count"&gt;Step 1 of 4&lt;/p&gt;
+      &lt;h3 class="doc-wiz-title" tabindex="-1"&gt;Customer&lt;/h3&gt;
+    &lt;/div&gt;
+    &lt;div class="form-group"&gt;
+      &lt;label class="form-label" for="doc-wiz-name"&gt;Full name &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+      &lt;input type="text" id="doc-wiz-name" class="form-input" autocomplete="name" required&gt;
+    &lt;/div&gt;
+    &lt;div class="form-group"&gt;
+      &lt;label class="form-label" for="doc-wiz-email"&gt;Email for order updates &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+      &lt;input type="email" id="doc-wiz-email" class="form-input" autocomplete="email" required&gt;
+    &lt;/div&gt;
+    &lt;div class="form-actions"&gt;&lt;button type="submit" class="btn btn-primary doc-wiz-go"&gt;Continue&lt;/button&gt;&lt;/div&gt;
+  &lt;/form&gt;
+
+  &lt;form id="doc-wiz-s2" class="stack-sm hidden" novalidate onsubmit="event.preventDefault(); docWizard.next(2);"&gt;
+    &lt;div&gt;
+      &lt;p class="form-help doc-wiz-count"&gt;Step 2 of 4&lt;/p&gt;
+      &lt;h3 class="doc-wiz-title" tabindex="-1"&gt;Delivery&lt;/h3&gt;
+    &lt;/div&gt;
+    &lt;div class="form-group"&gt;
+      &lt;label class="form-label" for="doc-wiz-address"&gt;Delivery address &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+      &lt;textarea id="doc-wiz-address" class="form-textarea" rows="2" autocomplete="street-address" required&gt;&lt;/textarea&gt;
+    &lt;/div&gt;
+    &lt;div class="form-group"&gt;
+      &lt;label class="form-label" for="doc-wiz-speed"&gt;Shipping speed &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+      &lt;select id="doc-wiz-speed" class="form-select" required&gt;
+        &lt;option value=""&gt;Select a speed&lt;/option&gt;
+        &lt;option&gt;Standard, 5 to 7 business days&lt;/option&gt;
+        &lt;option&gt;Two-day&lt;/option&gt;
+        &lt;option&gt;Overnight&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/div&gt;
+    &lt;div class="form-actions"&gt;
+      &lt;button type="submit" class="btn btn-primary doc-wiz-go"&gt;Continue&lt;/button&gt;
+      &lt;button type="button" class="btn btn-outline" onclick="docWizard.back(2);"&gt;Back&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/form&gt;
+
+  &lt;div id="doc-wiz-s3" class="stack-sm hidden"&gt;
+    &lt;div&gt;
+      &lt;p class="form-help doc-wiz-count"&gt;Step 3 of 4&lt;/p&gt;
+      &lt;h3 class="doc-wiz-title" tabindex="-1"&gt;Review&lt;/h3&gt;
+    &lt;/div&gt;
+    &lt;dl class="summary-list"&gt;
+      &lt;div class="summary-row"&gt;&lt;dt&gt;Full name&lt;/dt&gt;&lt;dd id="doc-wiz-r-name"&gt;&lt;/dd&gt;&lt;dd class="summary-action"&gt;&lt;a href="#doc-wiz-name" onclick="event.preventDefault(); docWizard.change(1, 'doc-wiz-name');"&gt;Change&lt;span class="sr-only"&gt; full name&lt;/span&gt;&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+      &lt;div class="summary-row"&gt;&lt;dt&gt;Email&lt;/dt&gt;&lt;dd id="doc-wiz-r-email"&gt;&lt;/dd&gt;&lt;dd class="summary-action"&gt;&lt;a href="#doc-wiz-email" onclick="event.preventDefault(); docWizard.change(1, 'doc-wiz-email');"&gt;Change&lt;span class="sr-only"&gt; email&lt;/span&gt;&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+      &lt;div class="summary-row"&gt;&lt;dt&gt;Address&lt;/dt&gt;&lt;dd id="doc-wiz-r-address"&gt;&lt;/dd&gt;&lt;dd class="summary-action"&gt;&lt;a href="#doc-wiz-address" onclick="event.preventDefault(); docWizard.change(2, 'doc-wiz-address');"&gt;Change&lt;span class="sr-only"&gt; delivery address&lt;/span&gt;&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+      &lt;div class="summary-row"&gt;&lt;dt&gt;Shipping&lt;/dt&gt;&lt;dd id="doc-wiz-r-speed"&gt;&lt;/dd&gt;&lt;dd class="summary-action"&gt;&lt;a href="#doc-wiz-speed" onclick="event.preventDefault(); docWizard.change(2, 'doc-wiz-speed');"&gt;Change&lt;span class="sr-only"&gt; shipping speed&lt;/span&gt;&lt;/a&gt;&lt;/dd&gt;&lt;/div&gt;
+    &lt;/dl&gt;
+    &lt;div class="form-actions"&gt;
+      &lt;button type="button" class="btn btn-primary" onclick="docWizard.show(4);"&gt;Place order&lt;/button&gt;
+      &lt;button type="button" class="btn btn-outline" onclick="docWizard.show(2);"&gt;Back&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div id="doc-wiz-s4" class="stack-sm hidden"&gt;
+    &lt;h3 class="sr-only doc-wiz-title" tabindex="-1"&gt;Done&lt;/h3&gt;
+    &lt;div class="confirm-panel"&gt;
+      &lt;h3 class="confirm-panel-title"&gt;Order placed&lt;/h3&gt;
+      &lt;div class="confirm-panel-body"&gt;Your reference number&lt;br&gt;&lt;strong&gt;WZ-2026-0099&lt;/strong&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="form-actions"&gt;&lt;button type="button" class="btn btn-outline" onclick="docWizard.restart();"&gt;Start another order&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+var stepper = document.getElementById('doc-wiz-stepper');
+if (!stepper || !style || !icons) return;
+style.addEventListener('webzicon:segment-change', function (e) {
+  stepper.classList.remove('stepper-rail', 'stepper-segmented');
+  if (e.detail.button.value) stepper.classList.add(e.detail.button.value);
+});
+icons.addEventListener('change', function () {
+  stepper.querySelectorAll('.stepper-marker').forEach(function (marker, i) {
+    marker.textContent = '';
+    if (icons.checked) {
+      var icon = document.createElement('span');
+      icon.className = 'icon icon-' + glyphs[i];
+      marker.appendChild(icon);
+    } else {
+      marker.textContent = String(i + 1);
+    }
+  });
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="wiz-pages" class="doc-subsection">
+      <h2 class="doc-subsection-title">Pages or panels</h2>
+      <p class="doc-section-desc">A long journey should be real pages, one question or one small group per page. Each step gets a URL, so the back button works, a half-finished order can be resumed from a link, and the browser's own history does what people expect. That is the GOV.UK model, and it is the right default for anything a member of the public fills in once.</p>
+      <p class="doc-section-desc">Steps swapped inside one page, as the demo does, suit short internal flows finished in a sitting. The cost is that the browser's back button now leaves the flow entirely rather than going back a step, so give a visible Back button on every step after the first, and warn before a navigation that would discard progress.</p>
+      <div class="doc-callout doc-callout-info">
+        <div>Do not make the stepper the navigation. A step someone has not reached should not be clickable, because jumping to step four skips the answers step three depends on. Let the stepper report progress and let the buttons move between steps.</div>
+      </div>
+      <h3 class="doc-subsection-title">Stepper styles</h3>
+      <p class="doc-section-desc">The stepper has three looks for the same markup. The default sets the numbers on a line that joins each step to the next and fills as steps are reached. <code>.stepper-rail</code> runs one thick line from edge to edge and colors it halfway to each side of the current step. <code>.stepper-segmented</code> puts a bar above each step. Any marker can hold an icon instead of its number. Try them on the order with these controls; the markup for each is on the <a href="?page=stepper#st-styles">stepper</a> page.</p>
+      <div class="doc-wiz-restyle">
+          <div class="cluster" style="align-items:center;">
+            <div class="btn-group" role="group" aria-label="Stepper style" data-segmented id="doc-wiz-style">
+              <button type="button" class="btn btn-outline btn-sm" aria-pressed="true" value="">Line</button>
+              <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="stepper-rail">Rail</button>
+              <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="stepper-segmented">Segmented</button>
+            </div>
+            <label class="switch"><input type="checkbox" role="switch" class="switch-input" id="doc-wiz-icons"><span class="switch-track"></span> Icons</label>
+          </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="wiz-review" class="doc-subsection">
+      <h2 class="doc-subsection-title">The review step</h2>
+      <p class="doc-section-desc">Every wizard that submits something consequential needs a review before it does. A <a href="?page=summary-list">summary list</a> shows each answer with a Change link beside it, and each link has to say what it changes. "Change" repeated eight times is useless to anyone hearing the links out of context, which is why the demo puts the field name in a <code>.sr-only</code> span.</p>
+      <p class="doc-section-desc">Returning from a change should come back to the review rather than continuing forward through every remaining step. In the demo, a Change link opens its step with the cursor in that field, and the step's button reads "Save and return to review".</p>
+    </div>
+
+    <div id="wiz-a11y" class="doc-subsection">
+      <h2 class="doc-subsection-title">Accessibility</h2>
+      <p class="doc-section-desc">Changing step changes the page as far as the person is concerned, but not as far as the browser is concerned, so focus has to be moved deliberately. Send it to the new step's heading, or to the error summary when the advance was refused. Without that, a screen-reader user presses Continue and is left on a button that is no longer visible, with no announcement that anything happened. The heading takes <code>tabindex="-1"</code> so it can receive focus without joining the tab order.</p>
+      <p class="doc-section-desc">The stepper carries <code>aria-current="step"</code> on the current item and a hidden "Completed:" before each finished label, and <code>WebziconUI.stepper.set</code> moves both. The "Step 2 of 4" line above each heading tells everyone where they are, and it must stay honest: a flow that says "Step 2 of 3" and then grows a fourth step is worse than one that never promised a number.</p>
+    </div>
+  </div>
+
+  <div class="doc-code-block">
+    <div class="doc-code-block-header"><span class="doc-code-block-label">moving between steps (JavaScript)</span></div>
+    <pre data-code-language="js">function showStep(n) {
+    steps.forEach((step, i) =&gt; step.classList.toggle('hidden', i !== n - 1));
+    const current = steps[n - 1];
+    current.classList.remove('enter');
+    void current.offsetWidth;            // restart the fade
+    current.classList.add('enter');      // fades in; none with reduced motion
+    WebziconUI.stepper.set(stepper, n);  // current, completed, aria-current
+    current.querySelector('h3').focus(); // the new step's heading
+}
+
+// on Continue: validate, then move
+if (problems.length) {
+    WebziconUI.errorSummary.show(form, problems);   // focuses the summary
+    return;
+}
+WebziconUI.errorSummary.clear(form);
+showStep(n + 1);</pre>
+  </div>
+</section>
+
+<script>
+  window.docWizard = (function () {
+    var returning = false;
+    function step(n) { return document.getElementById('doc-wiz-s' + n); }
+    function show(n, focusId) {
+      for (var i = 1; i <= 4; i++) step(i).classList.toggle('hidden', i !== n);
+      var current = step(n);
+      current.classList.remove('enter');
+      void current.offsetWidth;
+      current.classList.add('enter');
+      WebziconUI.stepper.set(document.getElementById('doc-wiz-stepper'), n);
+      if (n === 3) {
+        returning = false;
+        document.getElementById('doc-wiz-r-name').textContent = document.getElementById('doc-wiz-name').value;
+        document.getElementById('doc-wiz-r-email').textContent = document.getElementById('doc-wiz-email').value;
+        document.getElementById('doc-wiz-r-address').textContent = document.getElementById('doc-wiz-address').value;
+        document.getElementById('doc-wiz-r-speed').textContent = document.getElementById('doc-wiz-speed').value;
+      }
+      document.querySelectorAll('#doc-wizard .doc-wiz-go').forEach(function (b) {
+        b.textContent = returning ? 'Save and return to review' : 'Continue';
+      });
+      var target = focusId ? document.getElementById(focusId) : current.querySelector('.doc-wiz-title');
+      if (target) target.focus();
+    }
+    function problemsFor(n) {
+      var p = [];
+      function need(id, message, check) {
+        var f = document.getElementById(id);
+        if (!f.value.trim() || (check && !f.validity.valid)) p.push({ id: id, message: message });
+      }
+      if (n === 1) {
+        need('doc-wiz-name', 'Enter your full name');
+        need('doc-wiz-email', 'Enter an email address, like dana@example.com', true);
+      } else {
+        need('doc-wiz-address', 'Enter a delivery address');
+        need('doc-wiz-speed', 'Select a shipping speed');
+      }
+      return p;
+    }
+    function next(n) {
+      var form = step(n);
+      var problems = problemsFor(n);
+      if (problems.length) { WebziconUI.errorSummary.show(form, problems); return; }
+      WebziconUI.errorSummary.clear(form);
+      show(returning ? 3 : n + 1);
+    }
+    function back(n) { show(returning ? 3 : n - 1); }
+    function change(n, id) { returning = true; show(n, id); }
+    function restart() {
+      returning = false;
+      step(1).reset();
+      step(2).reset();
+      show(1);
+    }
+    return { show: show, next: next, back: back, change: change, restart: restart };
+  })();
+
+  WebziconDocs.ready(function () {
+    var stepper = document.getElementById('doc-wiz-stepper');
+    var style = document.getElementById('doc-wiz-style');
+    var icons = document.getElementById('doc-wiz-icons');
+    if (!stepper || !style || !icons) return;
+    var glyphs = ['user', 'shipping', 'clipboard', 'check'];
+    style.addEventListener('webzicon:segment-change', function (e) {
+      stepper.classList.remove('stepper-rail', 'stepper-segmented');
+      if (e.detail.button.value) stepper.classList.add(e.detail.button.value);
+    });
+    icons.addEventListener('change', function () {
+      stepper.querySelectorAll('.stepper-marker').forEach(function (marker, i) {
+        marker.textContent = '';
+        if (icons.checked) {
+          var icon = document.createElement('span');
+          icon.className = 'icon icon-' + glyphs[i];
+          marker.appendChild(icon);
+        } else {
+          marker.textContent = String(i + 1);
+        }
+      });
+    });
+  });
+</script>
+
+<section id="wizard-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Wizard classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.form-actions</code></td><td>Component</td><td class="desc">The button row at the end of a form.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="wizard-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;ol class=&quot;stepper&quot;></code>
+          <span class="anatomy-role">The progress track through a multi-step task.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;li class=&quot;stepper-step is-current&quot;></code>
+            <span class="anatomy-role">One step.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;stepper-marker&quot;></code>
+              <span class="anatomy-role">The step's number, the check on a finished step, or an icon.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;stepper-label&quot;></code>
+              <span class="anatomy-role">The step's name; on a finished step it can be a link back (a.stepper-label).</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;li class=&quot;stepper-step&quot;></code>
+            <span class="anatomy-count">×3</span>
+            <span class="anatomy-role">One step.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;stepper-marker&quot;></code>
+              <span class="anatomy-role">The step's number, the check on a finished step, or an icon.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;stepper-label&quot;></code>
+              <span class="anatomy-role">The step's name; on a finished step it can be a link back (a.stepper-label).</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;form-group&quot;></code>
+          <span class="anatomy-count">×2</span>
+          <span class="anatomy-role">One field and everything belonging to it: label, control, help, error.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;label class=&quot;form-label&quot;></code>
+            <span class="anatomy-role">The label; connect it to its control with <code>for</code>.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;required&quot;></code>
+              <span class="anatomy-role">Marks a required field in its label.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;input class=&quot;form-input&quot;></code>
+            <span class="anatomy-role">A text-like input.</span>
+          </div>
+        </li>
+        </ul>
+      </li>
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;form-actions&quot;></code>
+          <span class="anatomy-role">The button row at the end of a form.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;button class=&quot;btn btn-primary&quot;></code>
+            <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+          </div>
+        </li>
+        </ul>
+      </li>
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;form class=&quot;hidden&quot;></code>
+          <span class="anatomy-role">Hidden until something reveals it; the library's own scripts use it.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;p class=&quot;form-help&quot;></code>
+            <span class="anatomy-role">Guidance shown under the control.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;form-group&quot;></code>
+            <span class="anatomy-count">×2</span>
+            <span class="anatomy-role">One field and everything belonging to it: label, control, help, error.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;label class=&quot;form-label&quot;></code>
+              <span class="anatomy-role">The label; connect it to its control with <code>for</code>.</span>
+            </div>
+            <ul class="anatomy-tree">
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;span class=&quot;required&quot;></code>
+                <span class="anatomy-role">Marks a required field in its label.</span>
+              </div>
+            </li>
+            </ul>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;textarea class=&quot;form-textarea&quot;></code>
+              <span class="anatomy-role">A multi-line input.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;form-actions&quot;></code>
+            <span class="anatomy-role">The button row at the end of a form.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;button class=&quot;btn btn-primary&quot;></code>
+              <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;button class=&quot;btn btn-outline&quot;></code>
+              <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;hidden&quot;></code>
+          <span class="anatomy-count">×2</span>
+          <span class="anatomy-role">Hidden until something reveals it; the library's own scripts use it.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;p class=&quot;form-help&quot;></code>
+            <span class="anatomy-role">Guidance shown under the control.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;dl class=&quot;summary-list&quot;></code>
+            <span class="anatomy-role">Key and value pairs for reviewing an answer or reading a record. It measures its own width: under 20rem each value moves under its key.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;div class=&quot;summary-row&quot;></code>
+              <span class="anatomy-count">×4</span>
+              <span class="anatomy-role">One key, its value, and the change link; the key column is --summary-key-width (14rem) or a third of a narrower list.</span>
+            </div>
+            <ul class="anatomy-tree">
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;dd class=&quot;summary-action&quot;></code>
+                <span class="anatomy-role">The link back to the question, at the end of the row; name the field in a hidden span.</span>
+              </div>
+              <ul class="anatomy-tree">
+              <li>
+                <div class="anatomy-part">
+                  <code>&lt;span class=&quot;sr-only&quot;></code>
+                  <span class="anatomy-role">Text for screen readers only — it carries the name the visual design leaves implicit.</span>
+                </div>
+              </li>
+              </ul>
+            </li>
+            </ul>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;form-actions&quot;></code>
+            <span class="anatomy-role">The button row at the end of a form.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;button class=&quot;btn btn-primary&quot;></code>
+              <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;button class=&quot;btn btn-outline&quot;></code>
+              <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/wizard.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Wizard&amp;body=Page%3A%20Wizard%20(%3Fpage%3Dwizard)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fwizard.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=validation">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Validation</span>
+      <span class="doc-pager-group">Forms</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=autocomplete">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Autocomplete</span>
+      <span class="doc-pager-group">Pickers &amp; Rich Inputs</span>
+    </a>
+</nav>
+</div>

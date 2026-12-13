@@ -1,0 +1,452 @@
+<div class="doc-content" data-slug="links" data-title="Links">
+  <h1 class="sr-only" tabindex="-1">Links — Webzicon UI documentation</h1>
+<section id="links" class="doc-section">
+  <h2 class="doc-section-title">Back, External and Download Links</h2>
+  <p class="doc-requires"><span class="badge badge-gray">JS optional</span><span>Works with the stylesheet alone; <code>webzicon-ui.js</code> adds <code>WebziconUI.init</code>, <code>data-external-links</code>. The links are CSS; only marking external links automatically (data-external-links) needs it.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">Three small conventions that carry more weight than their size suggests. A back link at the top of a page returns to the previous step in a journey. An external link says, before it is followed, that it leaves the site, and says so again when it opens a new tab. A download link says it hands over a file, and what kind and how big. All three exist because the browser cannot say any of this on the page's behalf.</p>
+
+  <div id="links-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a back link at the top of a step in a journey, where people need a way back to the previous page. Mark a link as external whenever it leaves the site, and as a download whenever it gives a file rather than a page.</p>
+    <p class="doc-section-desc">To show the full path up through a nested site, use a <a href="?page=breadcrumb">breadcrumb</a> rather than a back link. To show progress through a fixed sequence of steps, use a <a href="?page=stepper">stepper</a>. When the control performs an action instead of going somewhere, it is a <a href="?page=buttons">button</a>, not a link.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="lk-back" class="doc-subsection">
+      <h2 class="doc-subsection-title">Back link</h2>
+      <p class="doc-section-desc">It belongs at the top of the page, above the heading, where somebody looks for a way out of a step they have landed in. Point it at a real URL or use real history, never a dead <code>#</code> with a click handler, which breaks middle-click and open-in-new-tab and leaves nothing in the status bar.</p>
+      <p class="doc-section-desc">Say where it goes. "Back" alone is fine when the previous page is obvious; "Back to your orders" is better in a list-and-detail flow, because someone arriving from a search wants to know they are returning to the search rather than to the start.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: open an order, then go back</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-lk-app" id="doc-lk-app">
+            <div id="doc-lk-list">
+              <h3 class="doc-lk-title">Your orders</h3>
+              <div class="list-group">
+                <a class="list-group-item" href="#lk-back" data-order="WZ-2026-0042"><span><span class="list-group-title">WZ-2026-0042</span><span class="list-group-desc">Placed Aug 14, 2026 · Shipped</span></span><span class="list-group-end">$184.50</span></a>
+                <a class="list-group-item" href="#lk-back" data-order="WZ-2026-0039"><span><span class="list-group-title">WZ-2026-0039</span><span class="list-group-desc">Placed Jul 2, 2026 · Delivered</span></span><span class="list-group-end">$62.00</span></a>
+              </div>
+            </div>
+            <div id="doc-lk-order" hidden>
+              <a class="back-link" href="#lk-back" id="doc-lk-back">Back to your orders</a>
+              <h3 class="doc-lk-title" id="doc-lk-order-title" tabindex="-1">Order WZ-2026-0042</h3>
+              <p class="doc-lk-text" id="doc-lk-order-text">Two Harbor candles and a gift box, shipped Aug 15, 2026.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-lk-app" id="doc-lk-app"&gt;
+  &lt;div id="doc-lk-list"&gt;
+    &lt;h3 class="doc-lk-title"&gt;Your orders&lt;/h3&gt;
+    &lt;div class="list-group"&gt;
+      &lt;a class="list-group-item" href="#lk-back" data-order="WZ-2026-0042"&gt;&lt;span&gt;&lt;span class="list-group-title"&gt;WZ-2026-0042&lt;/span&gt;&lt;span class="list-group-desc"&gt;Placed Aug 14, 2026 · Shipped&lt;/span&gt;&lt;/span&gt;&lt;span class="list-group-end"&gt;$184.50&lt;/span&gt;&lt;/a&gt;
+      &lt;a class="list-group-item" href="#lk-back" data-order="WZ-2026-0039"&gt;&lt;span&gt;&lt;span class="list-group-title"&gt;WZ-2026-0039&lt;/span&gt;&lt;span class="list-group-desc"&gt;Placed Jul 2, 2026 · Delivered&lt;/span&gt;&lt;/span&gt;&lt;span class="list-group-end"&gt;$62.00&lt;/span&gt;&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div id="doc-lk-order" hidden&gt;
+    &lt;a class="back-link" href="#lk-back" id="doc-lk-back"&gt;Back to your orders&lt;/a&gt;
+    &lt;h3 class="doc-lk-title" id="doc-lk-order-title" tabindex="-1"&gt;Order WZ-2026-0042&lt;/h3&gt;
+    &lt;p class="doc-lk-text" id="doc-lk-order-text"&gt;Two Harbor candles and a gift box, shipped Aug 15, 2026.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* the back link: the list and the order are two views of one example */
+var app = document.getElementById('doc-lk-app');
+if (app) {
+  var listView = document.getElementById('doc-lk-list');
+  var orderView = document.getElementById('doc-lk-order');
+  var DETAIL = {
+    'WZ-2026-0042': 'Two Harbor candles and a gift box, shipped Aug 15, 2026.',
+    'WZ-2026-0039': 'One linen-scented candle, delivered Jul 6, 2026.',
+  };
+  var opened = null;
+  app.querySelectorAll('[data-order]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      opened = a;
+      document.getElementById('doc-lk-order-title').textContent = 'Order ' + a.dataset.order;
+      document.getElementById('doc-lk-order-text').textContent = DETAIL[a.dataset.order];
+      listView.hidden = true;
+      orderView.hidden = false;
+      document.getElementById('doc-lk-order-title').focus();
+    });
+  });
+  document.getElementById('doc-lk-back').addEventListener('click', function (e) {
+    e.preventDefault();
+    orderView.hidden = true;
+    listView.hidden = false;
+    if (opened) opened.focus();
+  });
+}
+
+/* the article: a link added later is marked once the script runs again */
+var article = document.getElementById('doc-lk-article');
+if (article &amp;&amp; add) {
+  add.addEventListener('click', function () {
+    var p = document.createElement('p');
+    p.className = 'doc-lk-text';
+    p.append('To have the parcel collected instead, book a ');
+    var a = document.createElement('a');
+    a.href = 'https://tools.usps.com/schedule-pickup-steps.htm';
+    a.textContent = 'USPS package pickup';
+    p.append(a, ' for the next working day.');
+    article.appendChild(p);
+    WebziconUI.init(article);
+    add.disabled = true;
+  });
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="lk-back-rtl" class="doc-subsection">
+      <h2 class="doc-subsection-title">In right-to-left text</h2>
+      <p class="doc-section-desc">The chevron is drawn, not typed, so it turns to point the way back in a right-to-left page, where the previous step lies to the right. The underline on hover runs under the words only, and keyboard focus shows the ring around the link alone, as it does in a left-to-right page.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">An Arabic page's back link</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div dir="rtl" lang="ar">
+            <a class="back-link" href="#lk-back-rtl">العودة إلى طلباتك</a>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div dir="rtl" lang="ar"&gt;
+  &lt;a class="back-link" href="#lk-back-rtl"&gt;العودة إلى طلباتك&lt;/a&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="lk-external" class="doc-subsection">
+      <h2 class="doc-subsection-title">External links</h2>
+      <p class="doc-section-desc"><code>.link-external</code> adds the mark, and the mark follows what the link does. A link that leaves the site in the same tab gets an arrow pointing up and away; one with <code>target="_blank"</code> gets the arrow leaving a box, the sign most people read as "opens in a new window", so the two never look alike. The mark is drawn, so it says nothing to a screen reader: the hidden text carries the warning, and it is not optional. Say "(external site)" for a link that leaves in the same tab, and "(opens in new tab)" for one that opens a new tab, with <code>rel="noopener"</code> beside <code>target="_blank"</code> as a security measure.</p>
+      <p class="doc-section-desc">Think twice before opening a new tab at all. It takes the back button away, and someone using a screen reader or a magnifier may not notice the context changed. Keep it for the cases where it saves work, such as a help page opened from a half-finished form.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Leaving in the same tab, and in a new one</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="stack-sm">
+            <p class="doc-lk-text">Contrast minimums come from the <a class="link-external" href="https://www.w3.org/TR/WCAG21/">Web Content Accessibility Guidelines<span class="sr-only"> (external site)</span></a>, success criteria 1.4.3 and 1.4.11.</p>
+            <p class="doc-lk-text">While you fill in the return, keep the <a class="link-external" href="https://www.w3.org/WAI/" target="_blank" rel="noopener">W3C Web Accessibility Initiative<span class="sr-only"> (opens in new tab)</span></a> open beside it.</p>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack-sm"&gt;
+  &lt;p class="doc-lk-text"&gt;Contrast minimums come from the &lt;a class="link-external" href="https://www.w3.org/TR/WCAG21/"&gt;Web Content Accessibility Guidelines&lt;span class="sr-only"&gt; (external site)&lt;/span&gt;&lt;/a&gt;, success criteria 1.4.3 and 1.4.11.&lt;/p&gt;
+  &lt;p class="doc-lk-text"&gt;While you fill in the return, keep the &lt;a class="link-external" href="https://www.w3.org/WAI/" target="_blank" rel="noopener"&gt;W3C Web Accessibility Initiative&lt;span class="sr-only"&gt; (opens in new tab)&lt;/span&gt;&lt;/a&gt; open beside it.&lt;/p&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="lk-download" class="doc-subsection">
+      <h2 class="doc-subsection-title">Download links</h2>
+      <p class="doc-section-desc"><code>.link-download</code> marks a link that hands over a file rather than opening a page, with a tray and an arrow after the words. Put the file's type and size in the link, in a <code>.link-meta</code>, so someone on a phone knows what they are about to get and how long it will take. Add the <code>download</code> attribute when the file should be saved rather than opened in the browser.</p>
+      <p class="doc-section-desc">Name the file by what it is, "Invoice WZ-INV-2026-0042", never by its file name or "Download". The type and size are part of the link's name, so a screen reader reads them too.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: download the order's line items</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="stack-sm">
+            <a class="link-download" href="data:text/csv;charset=utf-8,Item%2CQty%2CPrice%0AHarbor%20candle%2C2%2C62.00%0AGift%20box%2C1%2C12.50%0AShipping%2C1%2C48.00" download="wz-2026-0042-line-items.csv">Line items for WZ-2026-0042 <span class="link-meta">(CSV, 1 KB)</span></a>
+            <a class="link-download" href="data:text/plain;charset=utf-8,Invoice%20WZ-INV-2026-0042%0ATotal%3A%20%24184.50" download="wz-inv-2026-0042.txt">Invoice WZ-INV-2026-0042 <span class="link-meta">(text, 1 KB)</span></a>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack-sm"&gt;
+  &lt;a class="link-download" href="data:text/csv;charset=utf-8,Item%2CQty%2CPrice%0AHarbor%20candle%2C2%2C62.00%0AGift%20box%2C1%2C12.50%0AShipping%2C1%2C48.00" download="wz-2026-0042-line-items.csv"&gt;Line items for WZ-2026-0042 &lt;span class="link-meta"&gt;(CSV, 1 KB)&lt;/span&gt;&lt;/a&gt;
+  &lt;a class="link-download" href="data:text/plain;charset=utf-8,Invoice%20WZ-INV-2026-0042%0ATotal%3A%20%24184.50" download="wz-inv-2026-0042.txt"&gt;Invoice WZ-INV-2026-0042 &lt;span class="link-meta"&gt;(text, 1 KB)&lt;/span&gt;&lt;/a&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="lk-auto" class="doc-subsection">
+    <h2 class="doc-subsection-title">Marking external links automatically</h2>
+    <p class="doc-section-desc">Text written somewhere else, such as an article converted from Markdown or a help page from a content system, arrives with plain links. Put <code>data-external-links</code> on the container and the script marks every link in it that leaves the site: it adds <code>.link-external</code> and the hidden "(external site)" or "(opens in new tab)", and adds <code>rel="noopener"</code> to any link with <code>target="_blank"</code>. <code>data-external-links="new-tab"</code> also opens them all in a new tab. Links to this site, <code>mailto:</code> and <code>tel:</code> links and links you have marked already are left alone. Call <code>WebziconUI.init(container)</code> after adding content, and the new links are marked too.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it: add a link to the article</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack-sm doc-lk-auto">
+          <article class="doc-lk-article" id="doc-lk-article" data-external-links>
+            <h3 class="doc-lk-title">Sending a return</h3>
+            <p class="doc-lk-text">Print the label from <a href="#lk-auto">your order's page</a> and drop the parcel at any post office. You can check the rules for shipping candles on the <a href="https://www.usps.com/ship/shipping-restrictions.htm">USPS shipping restrictions</a> page, or write to <a href="mailto:returns@example.com">returns@example.com</a> with any question.</p>
+          </article>
+          <div class="cluster-sm">
+            <button type="button" class="btn btn-outline btn-sm" id="doc-lk-add">Add a link</button>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack-sm doc-lk-auto"&gt;
+  &lt;article class="doc-lk-article" id="doc-lk-article" data-external-links&gt;
+    &lt;h3 class="doc-lk-title"&gt;Sending a return&lt;/h3&gt;
+    &lt;p class="doc-lk-text"&gt;Print the label from &lt;a href="#lk-auto"&gt;your order's page&lt;/a&gt; and drop the parcel at any post office. You can check the rules for shipping candles on the &lt;a href="https://www.usps.com/ship/shipping-restrictions.htm"&gt;USPS shipping restrictions&lt;/a&gt; page, or write to &lt;a href="mailto:returns@example.com"&gt;returns@example.com&lt;/a&gt; with any question.&lt;/p&gt;
+  &lt;/article&gt;
+  &lt;div class="cluster-sm"&gt;
+    &lt;button type="button" class="btn btn-outline btn-sm" id="doc-lk-add"&gt;Add a link&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+if (app) {
+  var listView = document.getElementById('doc-lk-list');
+  var orderView = document.getElementById('doc-lk-order');
+  var DETAIL = {
+    'WZ-2026-0042': 'Two Harbor candles and a gift box, shipped Aug 15, 2026.',
+    'WZ-2026-0039': 'One linen-scented candle, delivered Jul 6, 2026.',
+  };
+  var opened = null;
+  app.querySelectorAll('[data-order]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      opened = a;
+      document.getElementById('doc-lk-order-title').textContent = 'Order ' + a.dataset.order;
+      document.getElementById('doc-lk-order-text').textContent = DETAIL[a.dataset.order];
+      listView.hidden = true;
+      orderView.hidden = false;
+      document.getElementById('doc-lk-order-title').focus();
+    });
+  });
+  document.getElementById('doc-lk-back').addEventListener('click', function (e) {
+    e.preventDefault();
+    orderView.hidden = true;
+    listView.hidden = false;
+    if (opened) opened.focus();
+  });
+}
+
+/* the article: a link added later is marked once the script runs again */
+var article = document.getElementById('doc-lk-article');
+var add = document.getElementById('doc-lk-add');
+if (article &amp;&amp; add) {
+  add.addEventListener('click', function () {
+    var p = document.createElement('p');
+    p.className = 'doc-lk-text';
+    p.append('To have the parcel collected instead, book a ');
+    var a = document.createElement('a');
+    a.href = 'https://tools.usps.com/schedule-pickup-steps.htm';
+    a.textContent = 'USPS package pickup';
+    p.append(a, ' for the next working day.');
+    article.appendChild(p);
+    WebziconUI.init(article);
+    add.disabled = true;
+  });
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="lk-writing" class="doc-subsection">
+    <h2 class="doc-subsection-title">Writing link text</h2>
+    <p class="doc-section-desc">Link text is read out of context constantly: screen readers list the links on a page, voice control activates them by name, and everyone else scans for them rather than reading around them. So the text has to say where it goes on its own. "Read the return policy" works in a list of links; "click here", "read more" and "this page" do not, and three links called "read more" are indistinguishable.</p>
+    <p class="doc-section-desc">Put the destination in the words rather than around them. A sentence reading "for the rules, <em>click here</em>" is a link whose name is "click here"; "read the <em>return policy</em>" is a link whose name is the thing it leads to.</p>
+    <div class="doc-callout doc-callout-info">
+      <div>A link goes somewhere; a button does something. If pressing it navigates, use an anchor with an <code>href</code>: that is what gives middle-click, open-in-new-tab, the status bar and the back button. If it acts on the page, use a <a href="?page=buttons">button</a>. Styling one as the other is a cosmetic decision with real consequences.</div>
+    </div>
+  </div>
+
+  <div id="lk-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">All three patterns are about saying something the visual design implies. The chevron on a back link and the marks on external and download links are drawn shapes with no text; the hidden span and the file's type and size are the version everybody else gets. Leave the span out and the link is simply "W3C Web Accessibility Initiative", with nothing to suggest that following it leaves the site.</p>
+    <p class="doc-section-desc">Links keep their underline in body text on purpose. Underlining is the only cue that survives for a reader who cannot tell the link color from the text around it, and removing it in prose is one of the most common accessibility regressions in a redesign. Every link takes a visible focus ring, and in Windows high contrast the marks are drawn in the link color.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Classes</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;!-- top of the page, above the heading, pointing at a real URL --&gt;
+&lt;a class="back-link" href="/orders"&gt;Back to your orders&lt;/a&gt;
+
+&lt;!-- leaving the site in the same tab: an arrow alone --&gt;
+&lt;a class="link-external" href="https://www.w3.org/TR/WCAG21/"&gt;
+    Web Content Accessibility Guidelines&lt;span class="sr-only"&gt; (external site)&lt;/span&gt;
+&lt;/a&gt;
+
+&lt;!-- opening a new tab: the arrow leaving a box; the hidden text is the part that speaks --&gt;
+&lt;a class="link-external" href="https://www.w3.org/WAI/"
+   target="_blank" rel="noopener"&gt;
+    W3C Web Accessibility Initiative&lt;span class="sr-only"&gt; (opens in new tab)&lt;/span&gt;
+&lt;/a&gt;
+
+&lt;!-- a file: its type and size in the link --&gt;
+&lt;a class="link-download" href="/invoices/wz-inv-2026-0042.pdf" download&gt;
+    Invoice WZ-INV-2026-0042 &lt;span class="link-meta"&gt;(PDF, 84 KB)&lt;/span&gt;
+&lt;/a&gt;
+
+&lt;!-- every link that leaves the site, marked by the script --&gt;
+&lt;article data-external-links&gt;…&lt;/article&gt;
+&lt;article data-external-links="new-tab"&gt;…&lt;/article&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* the back link: the list and the order are two views of one example */
+    var app = document.getElementById('doc-lk-app');
+    if (app) {
+      var listView = document.getElementById('doc-lk-list');
+      var orderView = document.getElementById('doc-lk-order');
+      var DETAIL = {
+        'WZ-2026-0042': 'Two Harbor candles and a gift box, shipped Aug 15, 2026.',
+        'WZ-2026-0039': 'One linen-scented candle, delivered Jul 6, 2026.',
+      };
+      var opened = null;
+      app.querySelectorAll('[data-order]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          opened = a;
+          document.getElementById('doc-lk-order-title').textContent = 'Order ' + a.dataset.order;
+          document.getElementById('doc-lk-order-text').textContent = DETAIL[a.dataset.order];
+          listView.hidden = true;
+          orderView.hidden = false;
+          document.getElementById('doc-lk-order-title').focus();
+        });
+      });
+      document.getElementById('doc-lk-back').addEventListener('click', function (e) {
+        e.preventDefault();
+        orderView.hidden = true;
+        listView.hidden = false;
+        if (opened) opened.focus();
+      });
+    }
+
+    /* the article: a link added later is marked once the script runs again */
+    var article = document.getElementById('doc-lk-article');
+    var add = document.getElementById('doc-lk-add');
+    if (article && add) {
+      add.addEventListener('click', function () {
+        var p = document.createElement('p');
+        p.className = 'doc-lk-text';
+        p.append('To have the parcel collected instead, book a ');
+        var a = document.createElement('a');
+        a.href = 'https://tools.usps.com/schedule-pickup-steps.htm';
+        a.textContent = 'USPS package pickup';
+        p.append(a, ' for the next working day.');
+        article.appendChild(p);
+        WebziconUI.init(article);
+        add.disabled = true;
+      });
+    }
+  });
+</script>
+
+<section id="links-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Links classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.back-link</code></td><td>Component</td><td class="desc"></td></tr>
+        <tr><td><code>.link-download</code></td><td>Component</td><td class="desc">A link to a file: a tray with an arrow after the words. Put the type and size in a .link-meta.</td></tr>
+        <tr><td><code>.link-external</code></td><td>Component</td><td class="desc">A link that leaves the site: an arrow pointing away when it stays in the same tab, the arrow leaving a box when it has target=&quot;_blank&quot;. Add the hidden (external site) or (opens in new tab).</td></tr>
+        <tr><td><code>.link-meta</code></td><td>Part, inside <code>.link-download</code></td><td class="desc">The file's type and size inside a download link, such as (PDF, 84 KB), quieter than the name.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="links-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;list-group&quot;></code>
+          <span class="anatomy-role">A stack of rows, written as a &lt;ul>; the dividers and corners work whether the rows are the items or the &lt;li>s around them.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;a class=&quot;list-group-item&quot;></code>
+            <span class="anatomy-count">×2</span>
+            <span class="anatomy-role">One row: an anchor or button inside an &lt;li> when it leads somewhere (it highlights on hover), or the &lt;li> itself when it is just content.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;list-group-title&quot;></code>
+              <span class="anatomy-role">The row's main line.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;list-group-desc&quot;></code>
+              <span class="anatomy-role">Supporting line under it; keep it to a few words, since it is read as part of the link's name.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;list-group-end&quot;></code>
+              <span class="anatomy-role">Trailing end of a row for a badge, a count, an amount or a time; it never shrinks, and the text beside it wraps.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="links-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="links-js-data-external-links" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>data-external-links</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-external-links]');</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-external-links</code></td><td>Option</td><td class="desc">Marks every link in the container that leaves the site: .link-external, the hidden (external site) or (opens in new tab), and rel=&quot;noopener&quot; with target=&quot;_blank&quot;. &quot;new-tab&quot; also opens them in a new tab.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/links.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Links&amp;body=Page%3A%20Links%20(%3Fpage%3Dlinks)%0ASource%3A%20docs%2Fsrc%2Fpages%2Flinks.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=shortcuts">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Keyboard Shortcuts</span>
+      <span class="doc-pager-group">Navigation</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=mega-menu">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Mega Menu</span>
+      <span class="doc-pager-group">Navigation</span>
+    </a>
+</nav>
+</div>

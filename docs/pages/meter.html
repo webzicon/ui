@@ -1,0 +1,568 @@
+<div class="doc-content" data-slug="meter" data-title="Meter">
+  <h1 class="sr-only" tabindex="-1">Meter — Webzicon UI documentation</h1>
+<section id="meter" class="doc-section">
+  <h2 class="doc-section-title">Meter</h2>
+  <p class="doc-requires"><span class="badge badge-green">CSS only</span><span>Link <code>webzicon-ui.css</code> — no JavaScript involved.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In the <a href="?page=packages#pkg-patterns">Application patterns</a> (<code>webzicon-patterns</code>) package. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A measurement within a known range: storage used, seats taken, labels printed this month. It styles the browser's own <code>&lt;meter&gt;</code> element, which already knows what counts as good, what needs attention and what is a problem, and colors the bar to match. A note under the bar says what to do about it.</p>
+
+  <div class="doc-example">
+    <div class="doc-example-header">
+        <span class="doc-example-title">Order Desk: plan usage</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+    <div class="doc-example-preview">
+      <article class="card doc-mt-plan" id="mt-plan" aria-labelledby="doc-mt-plan-title">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title" id="doc-mt-plan-title">Plan usage</h3>
+            <p class="card-subtitle">Business plan, renews 12/15/2026</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="doc-mt-upload">Upload 1 GB of files</button>
+        </div>
+        <div class="card-body">
+          <div class="doc-mt-grid">
+            <div class="meter-field">
+              <div class="meter-label"><span id="doc-mt-storage">Storage</span><span id="doc-mt-storage-v">6.2 GB of 10 GB</span></div>
+              <meter class="meter" id="doc-mt-storage-m" aria-labelledby="doc-mt-storage" aria-describedby="doc-mt-storage-v doc-mt-storage-n" min="0" max="10" low="7" high="9" optimum="2" value="6.2">6.2 GB of 10 GB</meter>
+              <p class="meter-note" id="doc-mt-storage-n">3.8 GB free.</p>
+            </div>
+            <div class="meter-field">
+              <div class="meter-label"><span id="doc-mt-seats">Staff seats</span><span id="doc-mt-seats-v">8 of 10</span></div>
+              <meter class="meter" id="doc-mt-seats-m" aria-labelledby="doc-mt-seats" aria-describedby="doc-mt-seats-v doc-mt-seats-n" min="0" max="10" low="7" high="9" optimum="2" value="8">8 of 10</meter>
+              <p class="meter-note meter-note-warning" id="doc-mt-seats-n">2 seats left. <a href="#mt-plan" id="doc-mt-add-seats">Add 5 seats</a></p>
+            </div>
+            <div class="meter-field">
+              <div class="meter-label"><span id="doc-mt-labels">Shipping labels</span><span id="doc-mt-labels-v">212 of 500</span></div>
+              <meter class="meter" aria-labelledby="doc-mt-labels" aria-describedby="doc-mt-labels-v doc-mt-labels-n" min="0" max="500" low="400" high="475" optimum="100" value="212">212 of 500</meter>
+              <p class="meter-note" id="doc-mt-labels-n">Resets on 12/01/2026.</p>
+            </div>
+            <div class="meter-field">
+              <div class="meter-label"><span id="doc-mt-imports">Imports</span><span id="doc-mt-imports-v">3 of 20</span></div>
+              <meter class="meter" aria-labelledby="doc-mt-imports" aria-describedby="doc-mt-imports-v doc-mt-imports-n" min="0" max="20" low="15" high="18" optimum="4" value="3">3 of 20</meter>
+              <p class="meter-note" id="doc-mt-imports-n">17 left this month.</p>
+            </div>
+          </div>
+          <p class="sr-only" role="status" id="doc-mt-status"></p>
+        </div>
+      </article>
+    </div>
+    <div class="doc-example-code"><pre data-panel="html">&lt;article class="card doc-mt-plan" id="mt-plan" aria-labelledby="doc-mt-plan-title"&gt;
+  &lt;div class="card-header"&gt;
+    &lt;div&gt;
+      &lt;h3 class="card-title" id="doc-mt-plan-title"&gt;Plan usage&lt;/h3&gt;
+      &lt;p class="card-subtitle"&gt;Business plan, renews 12/15/2026&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;button type="button" class="btn btn-secondary btn-sm" id="doc-mt-upload"&gt;Upload 1 GB of files&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="card-body"&gt;
+    &lt;div class="doc-mt-grid"&gt;
+      &lt;div class="meter-field"&gt;
+        &lt;div class="meter-label"&gt;&lt;span id="doc-mt-storage"&gt;Storage&lt;/span&gt;&lt;span id="doc-mt-storage-v"&gt;6.2 GB of 10 GB&lt;/span&gt;&lt;/div&gt;
+        &lt;meter class="meter" id="doc-mt-storage-m" aria-labelledby="doc-mt-storage" aria-describedby="doc-mt-storage-v doc-mt-storage-n" min="0" max="10" low="7" high="9" optimum="2" value="6.2"&gt;6.2 GB of 10 GB&lt;/meter&gt;
+        &lt;p class="meter-note" id="doc-mt-storage-n"&gt;3.8 GB free.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="meter-field"&gt;
+        &lt;div class="meter-label"&gt;&lt;span id="doc-mt-seats"&gt;Staff seats&lt;/span&gt;&lt;span id="doc-mt-seats-v"&gt;8 of 10&lt;/span&gt;&lt;/div&gt;
+        &lt;meter class="meter" id="doc-mt-seats-m" aria-labelledby="doc-mt-seats" aria-describedby="doc-mt-seats-v doc-mt-seats-n" min="0" max="10" low="7" high="9" optimum="2" value="8"&gt;8 of 10&lt;/meter&gt;
+        &lt;p class="meter-note meter-note-warning" id="doc-mt-seats-n"&gt;2 seats left. &lt;a href="#mt-plan" id="doc-mt-add-seats"&gt;Add 5 seats&lt;/a&gt;&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="meter-field"&gt;
+        &lt;div class="meter-label"&gt;&lt;span id="doc-mt-labels"&gt;Shipping labels&lt;/span&gt;&lt;span id="doc-mt-labels-v"&gt;212 of 500&lt;/span&gt;&lt;/div&gt;
+        &lt;meter class="meter" aria-labelledby="doc-mt-labels" aria-describedby="doc-mt-labels-v doc-mt-labels-n" min="0" max="500" low="400" high="475" optimum="100" value="212"&gt;212 of 500&lt;/meter&gt;
+        &lt;p class="meter-note" id="doc-mt-labels-n"&gt;Resets on 12/01/2026.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="meter-field"&gt;
+        &lt;div class="meter-label"&gt;&lt;span id="doc-mt-imports"&gt;Imports&lt;/span&gt;&lt;span id="doc-mt-imports-v"&gt;3 of 20&lt;/span&gt;&lt;/div&gt;
+        &lt;meter class="meter" aria-labelledby="doc-mt-imports" aria-describedby="doc-mt-imports-v doc-mt-imports-n" min="0" max="20" low="15" high="18" optimum="4" value="3"&gt;3 of 20&lt;/meter&gt;
+        &lt;p class="meter-note" id="doc-mt-imports-n"&gt;17 left this month.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;p class="sr-only" role="status" id="doc-mt-status"&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* plan usage: uploading fills storage and archiving empties it;
+adding
+   seats raises the maximum. The app sets each meter's value and rewrites
+   its value text and note to match, then announces the change. */
+var plan = document.getElementById('mt-plan');
+if (!plan) return;
+var status = document.getElementById('doc-mt-status');
+var upload = document.getElementById('doc-mt-upload');
+var storage = { m: document.getElementById('doc-mt-storage-m'), v: document.getElementById('doc-mt-storage-v'), n: document.getElementById('doc-mt-storage-n') };
+var seats = { m: document.getElementById('doc-mt-seats-m'), v: document.getElementById('doc-mt-seats-v'), n: document.getElementById('doc-mt-seats-n') };
+
+function setNote(note, level, text, action) {
+  note.className = 'meter-note' + (level ? ' meter-note-' + level : '');
+  note.textContent = text;
+  if (action) {
+    var a = document.createElement('a');
+    a.href = '#mt-plan';
+    a.setAttribute('data-doc-mt-action', action.name);
+    a.textContent = action.label;
+    note.append(' ', a);
+  }
+}
+
+function showStorage() {
+  var used = Number(storage.m.value);
+  var text = used.toFixed(1) + ' GB of 10 GB';
+  storage.v.textContent = text;
+  if (used &gt;= 10) setNote(storage.n, 'danger', 'Full. Uploads are paused.', { name: 'archive', label: 'Archive old files' });
+  else if (used &gt; 9) setNote(storage.n, 'danger', 'Almost full. Uploads stop at 10 GB.', { name: 'archive', label: 'Archive old files' });
+  else if (used &gt; 7) setNote(storage.n, 'warning', 'Getting full.', { name: 'archive', label: 'Archive old files' });
+  else setNote(storage.n, '', (10 - used).toFixed(1) + ' GB free.');
+  return 'Storage ' + text + '. ' + storage.n.firstChild.textContent;
+}
+
+function showSeats() {
+  var max = Number(seats.m.max);
+  var used = Number(seats.m.value);
+  seats.v.textContent = used + ' of ' + max;
+  var left = max - used;
+  if (left &lt;= 2) setNote(seats.n, 'warning', left + ' seats left.', { name: 'seats', label: 'Add 5 seats' });
+  else setNote(seats.n, '', left + ' seats free.');
+  return 'Staff seats ' + used + ' of ' + max + '. ' + seats.n.firstChild.textContent;
+}
+
+/* the button stays enabled when storage is full, so focus is never
+   lost; pressing it then says why nothing happened */
+upload.addEventListener('click', function () {
+  if (Number(storage.m.value) &gt;= 10) {
+    status.textContent = 'Storage is full. Archive old files before uploading more.';
+    return;
+  }
+  storage.m.value = Math.min(10, Math.round((Number(storage.m.value) + 1) * 10) / 10);
+  status.textContent = showStorage();
+});
+
+plan.addEventListener('click', function (e) {
+  var link = e.target.closest('#doc-mt-add-seats, [data-doc-mt-action]');
+  if (!link) return;
+  e.preventDefault();
+  var action = link.id === 'doc-mt-add-seats' ? 'seats' : link.getAttribute('data-doc-mt-action');
+  if (action === 'archive') {
+    storage.m.value = 6.2;
+    status.textContent = showStorage();
+    upload.focus();
+  } else if (action === 'seats') {
+    /* the meter's maximum grows, and its ranges grow with it */
+    seats.m.max = 15;
+seats.m.low = 12;
+seats.m.high = 14;
+seats.m.optimum = 3;
+status.textContent = showSeats();
+upload.focus();</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+  </div>
+
+  <div id="meter-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a meter for a quantity that has a fixed maximum and a sense of how full is too full, such as a storage quota, seats on a plan or a monthly allowance. The color warns people before they reach the limit, and the note tells them what to do about it.</p>
+    <p class="doc-section-desc">For the progress of a task toward completion, such as an upload or an import, use a <a href="?page=spinner-progress">progress bar</a>: progress moves toward done, while a meter only measures. For a single headline figure on a dashboard, a <a href="?page=cards">stat card</a> or a <a href="?page=charts">gauge</a> may say more. In a table, a <a href="#mt-table">small meter beside its value</a> lets people compare rows at a glance.</p>
+  </div>
+
+  <div id="mt-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Label, value and note</h2>
+    <p class="doc-section-desc">Wrap a <code>&lt;meter class="meter"&gt;</code> in a <code>.meter-field</code> with a <code>.meter-label</code> above it, holding the name and the value in words. Give the meter <code>min</code>, <code>max</code> and <code>value</code>, then <code>low</code>, <code>high</code> and <code>optimum</code> to say where each range ends. Here, under 70 bins is fine, 70 to 90 needs attention, and over 90 is a problem.</p>
+    <p class="doc-section-desc">Once a meter leaves its good range, add a <code>.meter-note</code> under it with a status word and an action: <code>.meter-note-warning</code> or <code>.meter-note-danger</code> colors it and adds an icon. Your app picks the modifier, because CSS cannot read which range a native meter is in on every browser.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Warehouse bins in use</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-mt-grid doc-mt-grid-3">
+          <div class="meter-field">
+            <div class="meter-label"><span id="doc-mt-ne">Northeast</span><span id="doc-mt-ne-v">31 of 100 bins</span></div>
+            <meter class="meter" aria-labelledby="doc-mt-ne" aria-describedby="doc-mt-ne-v" min="0" max="100" low="70" high="90" optimum="20" value="31">31 of 100 bins</meter>
+          </div>
+          <div class="meter-field">
+            <div class="meter-label"><span id="doc-mt-ce">Central</span><span id="doc-mt-ce-v">78 of 100 bins</span></div>
+            <meter class="meter" aria-labelledby="doc-mt-ce" aria-describedby="doc-mt-ce-v doc-mt-ce-n" min="0" max="100" low="70" high="90" optimum="20" value="78">78 of 100 bins</meter>
+            <p class="meter-note meter-note-warning" id="doc-mt-ce-n">Filling up. <a href="#mt-basic">Plan a transfer</a></p>
+          </div>
+          <div class="meter-field">
+            <div class="meter-label"><span id="doc-mt-sw">Southwest</span><span id="doc-mt-sw-v">96 of 100 bins</span></div>
+            <meter class="meter" aria-labelledby="doc-mt-sw" aria-describedby="doc-mt-sw-v doc-mt-sw-n" min="0" max="100" low="70" high="90" optimum="20" value="96">96 of 100 bins</meter>
+            <p class="meter-note meter-note-danger" id="doc-mt-sw-n">Almost full. <a href="#mt-basic">Move stock to Northeast</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-mt-grid doc-mt-grid-3"&gt;
+  &lt;div class="meter-field"&gt;
+    &lt;div class="meter-label"&gt;&lt;span id="doc-mt-ne"&gt;Northeast&lt;/span&gt;&lt;span id="doc-mt-ne-v"&gt;31 of 100 bins&lt;/span&gt;&lt;/div&gt;
+    &lt;meter class="meter" aria-labelledby="doc-mt-ne" aria-describedby="doc-mt-ne-v" min="0" max="100" low="70" high="90" optimum="20" value="31"&gt;31 of 100 bins&lt;/meter&gt;
+  &lt;/div&gt;
+  &lt;div class="meter-field"&gt;
+    &lt;div class="meter-label"&gt;&lt;span id="doc-mt-ce"&gt;Central&lt;/span&gt;&lt;span id="doc-mt-ce-v"&gt;78 of 100 bins&lt;/span&gt;&lt;/div&gt;
+    &lt;meter class="meter" aria-labelledby="doc-mt-ce" aria-describedby="doc-mt-ce-v doc-mt-ce-n" min="0" max="100" low="70" high="90" optimum="20" value="78"&gt;78 of 100 bins&lt;/meter&gt;
+    &lt;p class="meter-note meter-note-warning" id="doc-mt-ce-n"&gt;Filling up. &lt;a href="#mt-basic"&gt;Plan a transfer&lt;/a&gt;&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="meter-field"&gt;
+    &lt;div class="meter-label"&gt;&lt;span id="doc-mt-sw"&gt;Southwest&lt;/span&gt;&lt;span id="doc-mt-sw-v"&gt;96 of 100 bins&lt;/span&gt;&lt;/div&gt;
+    &lt;meter class="meter" aria-labelledby="doc-mt-sw" aria-describedby="doc-mt-sw-v doc-mt-sw-n" min="0" max="100" low="70" high="90" optimum="20" value="96"&gt;96 of 100 bins&lt;/meter&gt;
+    &lt;p class="meter-note meter-note-danger" id="doc-mt-sw-n"&gt;Almost full. &lt;a href="#mt-basic"&gt;Move stock to Northeast&lt;/a&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <p class="doc-section-desc">To change a meter from script, set its <code>value</code> and rewrite the value text and the note with it, as the plan usage card above does. Browsers draw a meter's fill themselves and none of them animates it, so the new length shows at once.</p>
+  </div>
+
+  <div id="mt-direction" class="doc-subsection">
+    <h2 class="doc-subsection-title">Which way is good</h2>
+    <p class="doc-section-desc">Where you put <code>optimum</code> decides which direction is healthy, and it is the part people most often get wrong. The meter compares it with <code>low</code> and <code>high</code>.</p>
+    <div class="table-container doc-mt-rules">
+      <table class="table table-compact">
+        <thead><tr><th scope="col">Put optimum</th><th scope="col">Good when the value is</th><th scope="col">Order Desk example</th></tr></thead>
+        <tbody>
+          <tr><td>Below <code>low</code></td><td>Low; it turns amber past <code>low</code> and red past <code>high</code></td><td>Storage used</td></tr>
+          <tr><td>Above <code>high</code></td><td>High; it turns amber under <code>high</code> and red under <code>low</code></td><td>Orders shipped on time</td></tr>
+          <tr><td>Between <code>low</code> and <code>high</code></td><td>In the middle; it turns amber outside that range on either side, and never red</td><td>Days of stock on hand</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Three directions</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-mt-grid doc-mt-grid-3">
+          <div class="meter-field">
+            <div class="meter-label"><span id="doc-mt-d1">Storage used</span><span id="doc-mt-d1-v">9.4 GB of 10 GB</span></div>
+            <meter class="meter" aria-labelledby="doc-mt-d1" aria-describedby="doc-mt-d1-v doc-mt-d1-n" min="0" max="10" low="7" high="9" optimum="2" value="9.4">9.4 GB of 10 GB</meter>
+            <p class="meter-note meter-note-danger" id="doc-mt-d1-n">Lower is better. Almost full.</p>
+          </div>
+          <div class="meter-field">
+            <div class="meter-label"><span id="doc-mt-d2">Shipped on time</span><span id="doc-mt-d2-v">91% this week</span></div>
+            <meter class="meter" aria-labelledby="doc-mt-d2" aria-describedby="doc-mt-d2-v doc-mt-d2-n" min="0" max="100" low="90" high="97" optimum="100" value="91">91%</meter>
+            <p class="meter-note meter-note-warning" id="doc-mt-d2-n">Higher is better. Below the 97% target.</p>
+          </div>
+          <div class="meter-field">
+            <div class="meter-label"><span id="doc-mt-d3">Days of stock on hand</span><span id="doc-mt-d3-v">18 days</span></div>
+            <meter class="meter" aria-labelledby="doc-mt-d3" aria-describedby="doc-mt-d3-v doc-mt-d3-n" min="0" max="60" low="7" high="30" optimum="18" value="18">18 days</meter>
+            <p class="meter-note" id="doc-mt-d3-n">The middle is best: under 7 days risks running out, over 30 ties up cash.</p>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-mt-grid doc-mt-grid-3"&gt;
+  &lt;div class="meter-field"&gt;
+    &lt;div class="meter-label"&gt;&lt;span id="doc-mt-d1"&gt;Storage used&lt;/span&gt;&lt;span id="doc-mt-d1-v"&gt;9.4 GB of 10 GB&lt;/span&gt;&lt;/div&gt;
+    &lt;meter class="meter" aria-labelledby="doc-mt-d1" aria-describedby="doc-mt-d1-v doc-mt-d1-n" min="0" max="10" low="7" high="9" optimum="2" value="9.4"&gt;9.4 GB of 10 GB&lt;/meter&gt;
+    &lt;p class="meter-note meter-note-danger" id="doc-mt-d1-n"&gt;Lower is better. Almost full.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="meter-field"&gt;
+    &lt;div class="meter-label"&gt;&lt;span id="doc-mt-d2"&gt;Shipped on time&lt;/span&gt;&lt;span id="doc-mt-d2-v"&gt;91% this week&lt;/span&gt;&lt;/div&gt;
+    &lt;meter class="meter" aria-labelledby="doc-mt-d2" aria-describedby="doc-mt-d2-v doc-mt-d2-n" min="0" max="100" low="90" high="97" optimum="100" value="91"&gt;91%&lt;/meter&gt;
+    &lt;p class="meter-note meter-note-warning" id="doc-mt-d2-n"&gt;Higher is better. Below the 97% target.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="meter-field"&gt;
+    &lt;div class="meter-label"&gt;&lt;span id="doc-mt-d3"&gt;Days of stock on hand&lt;/span&gt;&lt;span id="doc-mt-d3-v"&gt;18 days&lt;/span&gt;&lt;/div&gt;
+    &lt;meter class="meter" aria-labelledby="doc-mt-d3" aria-describedby="doc-mt-d3-v doc-mt-d3-n" min="0" max="60" low="7" high="30" optimum="18" value="18"&gt;18 days&lt;/meter&gt;
+    &lt;p class="meter-note" id="doc-mt-d3-n"&gt;The middle is best: under 7 days risks running out, over 30 ties up cash.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="mt-sizes" class="doc-subsection">
+    <h2 class="doc-subsection-title">Sizes</h2>
+    <p class="doc-section-desc">The default bar is 0.5rem tall, the same as a <a href="?page=spinner-progress">progress bar</a>. <code>.meter-sm</code> is a hairline for tables and dense lists, and <code>.meter-lg</code> suits a meter that is the main thing in its card. For any other height, set <code>--meter-height</code> on the meter.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Small, default and large</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-mt-grid doc-mt-grid-3">
+          <div class="meter-field">
+            <div class="meter-label"><span id="doc-mt-s1">.meter-sm</span><span id="doc-mt-s1-v">212 of 500</span></div>
+            <meter class="meter meter-sm" aria-labelledby="doc-mt-s1" aria-describedby="doc-mt-s1-v" min="0" max="500" low="400" high="475" optimum="100" value="212">212 of 500</meter>
+          </div>
+          <div class="meter-field">
+            <div class="meter-label"><span id="doc-mt-s2">.meter</span><span id="doc-mt-s2-v">212 of 500</span></div>
+            <meter class="meter" aria-labelledby="doc-mt-s2" aria-describedby="doc-mt-s2-v" min="0" max="500" low="400" high="475" optimum="100" value="212">212 of 500</meter>
+          </div>
+          <div class="meter-field">
+            <div class="meter-label"><span id="doc-mt-s3">.meter-lg</span><span id="doc-mt-s3-v">212 of 500</span></div>
+            <meter class="meter meter-lg" aria-labelledby="doc-mt-s3" aria-describedby="doc-mt-s3-v" min="0" max="500" low="400" high="475" optimum="100" value="212">212 of 500</meter>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-mt-grid doc-mt-grid-3"&gt;
+  &lt;div class="meter-field"&gt;
+    &lt;div class="meter-label"&gt;&lt;span id="doc-mt-s1"&gt;.meter-sm&lt;/span&gt;&lt;span id="doc-mt-s1-v"&gt;212 of 500&lt;/span&gt;&lt;/div&gt;
+    &lt;meter class="meter meter-sm" aria-labelledby="doc-mt-s1" aria-describedby="doc-mt-s1-v" min="0" max="500" low="400" high="475" optimum="100" value="212"&gt;212 of 500&lt;/meter&gt;
+  &lt;/div&gt;
+  &lt;div class="meter-field"&gt;
+    &lt;div class="meter-label"&gt;&lt;span id="doc-mt-s2"&gt;.meter&lt;/span&gt;&lt;span id="doc-mt-s2-v"&gt;212 of 500&lt;/span&gt;&lt;/div&gt;
+    &lt;meter class="meter" aria-labelledby="doc-mt-s2" aria-describedby="doc-mt-s2-v" min="0" max="500" low="400" high="475" optimum="100" value="212"&gt;212 of 500&lt;/meter&gt;
+  &lt;/div&gt;
+  &lt;div class="meter-field"&gt;
+    &lt;div class="meter-label"&gt;&lt;span id="doc-mt-s3"&gt;.meter-lg&lt;/span&gt;&lt;span id="doc-mt-s3-v"&gt;212 of 500&lt;/span&gt;&lt;/div&gt;
+    &lt;meter class="meter meter-lg" aria-labelledby="doc-mt-s3" aria-describedby="doc-mt-s3-v" min="0" max="500" low="400" high="475" optimum="100" value="212"&gt;212 of 500&lt;/meter&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="mt-table" class="doc-subsection">
+    <h2 class="doc-subsection-title">In a table</h2>
+    <p class="doc-section-desc">In a table cell the column header already names the meter, so <code>.meter-field-inline</code> drops the label row and puts a small meter beside its value on one line. Name each meter from its column header and its row, so a screen reader hears "Credit used, Rosa Delgado" rather than five meters called the same thing.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Customers' credit used</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="table-container doc-mt-table">
+          <table class="table table-compact">
+            <thead><tr><th scope="col" id="doc-mt-cust">Customer</th><th scope="col">Open orders</th><th scope="col" id="doc-mt-credit">Credit used</th></tr></thead>
+            <tbody>
+              <tr><td id="doc-mt-c1">Leila Ahmed</td><td>2</td><td><div class="meter-field meter-field-inline"><meter class="meter meter-sm" aria-labelledby="doc-mt-credit doc-mt-c1" aria-describedby="doc-mt-c1-v" min="0" max="5000" low="3500" high="4500" optimum="1000" value="1240">$1,240 of $5,000</meter><span id="doc-mt-c1-v">$1,240 of $5,000</span></div></td></tr>
+              <tr><td id="doc-mt-c2">Daniel Bishop</td><td>3</td><td><div class="meter-field meter-field-inline"><meter class="meter meter-sm" aria-labelledby="doc-mt-credit doc-mt-c2" aria-describedby="doc-mt-c2-v" min="0" max="5000" low="3500" high="4500" optimum="1000" value="3980">$3,980 of $5,000</meter><span id="doc-mt-c2-v">$3,980 of $5,000</span></div></td></tr>
+              <tr><td id="doc-mt-c3">Sana Chowdhury</td><td>1</td><td><div class="meter-field meter-field-inline"><meter class="meter meter-sm" aria-labelledby="doc-mt-credit doc-mt-c3" aria-describedby="doc-mt-c3-v" min="0" max="2500" low="1750" high="2250" optimum="500" value="650">$650 of $2,500</meter><span id="doc-mt-c3-v">$650 of $2,500</span></div></td></tr>
+              <tr><td id="doc-mt-c4">Rosa Delgado</td><td>5</td><td><div class="meter-field meter-field-inline"><meter class="meter meter-sm" aria-labelledby="doc-mt-credit doc-mt-c4" aria-describedby="doc-mt-c4-v" min="0" max="5000" low="3500" high="4500" optimum="1000" value="4820">$4,820 of $5,000</meter><span id="doc-mt-c4-v">$4,820 of $5,000</span></div></td></tr>
+              <tr><td id="doc-mt-c5">Kate Evans</td><td>2</td><td><div class="meter-field meter-field-inline"><meter class="meter meter-sm" aria-labelledby="doc-mt-credit doc-mt-c5" aria-describedby="doc-mt-c5-v" min="0" max="2500" low="1750" high="2250" optimum="500" value="0">$0 of $2,500</meter><span id="doc-mt-c5-v">$0 of $2,500</span></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="table-container doc-mt-table"&gt;
+  &lt;table class="table table-compact"&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th scope="col" id="doc-mt-cust"&gt;Customer&lt;/th&gt;&lt;th scope="col"&gt;Open orders&lt;/th&gt;&lt;th scope="col" id="doc-mt-credit"&gt;Credit used&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td id="doc-mt-c1"&gt;Leila Ahmed&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;&lt;div class="meter-field meter-field-inline"&gt;&lt;meter class="meter meter-sm" aria-labelledby="doc-mt-credit doc-mt-c1" aria-describedby="doc-mt-c1-v" min="0" max="5000" low="3500" high="4500" optimum="1000" value="1240"&gt;$1,240 of $5,000&lt;/meter&gt;&lt;span id="doc-mt-c1-v"&gt;$1,240 of $5,000&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td id="doc-mt-c2"&gt;Daniel Bishop&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;&lt;div class="meter-field meter-field-inline"&gt;&lt;meter class="meter meter-sm" aria-labelledby="doc-mt-credit doc-mt-c2" aria-describedby="doc-mt-c2-v" min="0" max="5000" low="3500" high="4500" optimum="1000" value="3980"&gt;$3,980 of $5,000&lt;/meter&gt;&lt;span id="doc-mt-c2-v"&gt;$3,980 of $5,000&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td id="doc-mt-c3"&gt;Sana Chowdhury&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;&lt;div class="meter-field meter-field-inline"&gt;&lt;meter class="meter meter-sm" aria-labelledby="doc-mt-credit doc-mt-c3" aria-describedby="doc-mt-c3-v" min="0" max="2500" low="1750" high="2250" optimum="500" value="650"&gt;$650 of $2,500&lt;/meter&gt;&lt;span id="doc-mt-c3-v"&gt;$650 of $2,500&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td id="doc-mt-c4"&gt;Rosa Delgado&lt;/td&gt;&lt;td&gt;5&lt;/td&gt;&lt;td&gt;&lt;div class="meter-field meter-field-inline"&gt;&lt;meter class="meter meter-sm" aria-labelledby="doc-mt-credit doc-mt-c4" aria-describedby="doc-mt-c4-v" min="0" max="5000" low="3500" high="4500" optimum="1000" value="4820"&gt;$4,820 of $5,000&lt;/meter&gt;&lt;span id="doc-mt-c4-v"&gt;$4,820 of $5,000&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td id="doc-mt-c5"&gt;Kate Evans&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;&lt;div class="meter-field meter-field-inline"&gt;&lt;meter class="meter meter-sm" aria-labelledby="doc-mt-credit doc-mt-c5" aria-describedby="doc-mt-c5-v" min="0" max="2500" low="1750" high="2250" optimum="500" value="0"&gt;$0 of $2,500&lt;/meter&gt;&lt;span id="doc-mt-c5-v"&gt;$0 of $2,500&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="mt-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">A native <code>&lt;meter&gt;</code> is announced as a meter with its value, so it needs no role. Name it with <code>aria-labelledby</code> pointing at the visible name. On its own, though, a screen reader announces the bare number or a percentage, such as "78 percent", not "7.8 GB of 10 GB". Point <code>aria-describedby</code> at the value text and the note, so people hear what you wrote. Don't rely on <code>aria-valuetext</code>: Chromium ignores it on a native meter.</p>
+    <p class="doc-section-desc">The color says how worried to be, but only the words say how much is left, and color alone tells some people nothing. So always write the value, and give a meter outside its good range a note that says what to do, such as a link to archive old files. A red bar on its own is an alarm with no instructions. When someone's own action moves a meter, as uploading does in the plan usage card, tell them in a polite <code>role="status"</code> region too.</p>
+    <p class="doc-section-desc">Each theme sets the fill colors so they stand at least 3:1 against the track. The high-contrast theme and Windows high contrast also outline the track, so its full length shows when the empty part matches the card.</p>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* plan usage: uploading fills storage and archiving empties it; adding
+       seats raises the maximum. The app sets each meter's value and rewrites
+       its value text and note to match, then announces the change. */
+    var plan = document.getElementById('mt-plan');
+    if (!plan) return;
+    var status = document.getElementById('doc-mt-status');
+    var upload = document.getElementById('doc-mt-upload');
+    var storage = { m: document.getElementById('doc-mt-storage-m'), v: document.getElementById('doc-mt-storage-v'), n: document.getElementById('doc-mt-storage-n') };
+    var seats = { m: document.getElementById('doc-mt-seats-m'), v: document.getElementById('doc-mt-seats-v'), n: document.getElementById('doc-mt-seats-n') };
+
+    function setNote(note, level, text, action) {
+      note.className = 'meter-note' + (level ? ' meter-note-' + level : '');
+      note.textContent = text;
+      if (action) {
+        var a = document.createElement('a');
+        a.href = '#mt-plan';
+        a.setAttribute('data-doc-mt-action', action.name);
+        a.textContent = action.label;
+        note.append(' ', a);
+      }
+    }
+
+    function showStorage() {
+      var used = Number(storage.m.value);
+      var text = used.toFixed(1) + ' GB of 10 GB';
+      storage.v.textContent = text;
+      if (used >= 10) setNote(storage.n, 'danger', 'Full. Uploads are paused.', { name: 'archive', label: 'Archive old files' });
+      else if (used > 9) setNote(storage.n, 'danger', 'Almost full. Uploads stop at 10 GB.', { name: 'archive', label: 'Archive old files' });
+      else if (used > 7) setNote(storage.n, 'warning', 'Getting full.', { name: 'archive', label: 'Archive old files' });
+      else setNote(storage.n, '', (10 - used).toFixed(1) + ' GB free.');
+      return 'Storage ' + text + '. ' + storage.n.firstChild.textContent;
+    }
+
+    function showSeats() {
+      var max = Number(seats.m.max);
+      var used = Number(seats.m.value);
+      seats.v.textContent = used + ' of ' + max;
+      var left = max - used;
+      if (left <= 2) setNote(seats.n, 'warning', left + ' seats left.', { name: 'seats', label: 'Add 5 seats' });
+      else setNote(seats.n, '', left + ' seats free.');
+      return 'Staff seats ' + used + ' of ' + max + '. ' + seats.n.firstChild.textContent;
+    }
+
+    /* the button stays enabled when storage is full, so focus is never
+       lost; pressing it then says why nothing happened */
+    upload.addEventListener('click', function () {
+      if (Number(storage.m.value) >= 10) {
+        status.textContent = 'Storage is full. Archive old files before uploading more.';
+        return;
+      }
+      storage.m.value = Math.min(10, Math.round((Number(storage.m.value) + 1) * 10) / 10);
+      status.textContent = showStorage();
+    });
+
+    plan.addEventListener('click', function (e) {
+      var link = e.target.closest('#doc-mt-add-seats, [data-doc-mt-action]');
+      if (!link) return;
+      e.preventDefault();
+      var action = link.id === 'doc-mt-add-seats' ? 'seats' : link.getAttribute('data-doc-mt-action');
+      if (action === 'archive') {
+        storage.m.value = 6.2;
+        status.textContent = showStorage();
+        upload.focus();
+      } else if (action === 'seats') {
+        /* the meter's maximum grows, and its ranges grow with it */
+        seats.m.max = 15; seats.m.low = 12; seats.m.high = 14; seats.m.optimum = 3;
+        status.textContent = showSeats();
+        upload.focus();
+      }
+    });
+  });
+</script>
+
+<section id="meter-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Meter classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.meter-field</code></td><td>Component</td><td class="desc">The meter with its label and note, stacked.</td></tr>
+        <tr><td><code>.meter</code></td><td>Part, inside <code>.meter-field</code></td><td class="desc">A styled native meter; low, high and optimum choose whether it fills with --meter-good, --meter-fair or --meter-poor.</td></tr>
+        <tr><td><code>.meter-label</code></td><td>Part, inside <code>.meter-field</code></td><td class="desc">The meter's name and its value in words; point the meter's aria-describedby at the value.</td></tr>
+        <tr><td><code>.meter-note</code></td><td>Part, inside <code>.meter-field</code></td><td class="desc">A line under the meter saying what to do about it: a status word and an action.</td></tr>
+        <tr><td><code>.meter-field-inline</code></td><td>Modifier, with <code>.meter</code></td><td class="desc">A small meter beside its value on one line, for a table cell whose column header names it.</td></tr>
+        <tr><td><code>.meter-lg</code></td><td>Modifier, with <code>.meter</code></td><td class="desc">A taller meter, 0.75rem, for a meter that is the main thing in its card.</td></tr>
+        <tr><td><code>.meter-note-danger</code></td><td>Modifier, with <code>.meter</code></td><td class="desc">Colors the note for the worst range and adds an alert icon.</td></tr>
+        <tr><td><code>.meter-note-warning</code></td><td>Modifier, with <code>.meter</code></td><td class="desc">Colors the note for the range that needs attention and adds a warning icon.</td></tr>
+        <tr><td><code>.meter-sm</code></td><td>Modifier, with <code>.meter</code></td><td class="desc">A hairline meter, 0.25rem tall, for tables and dense lists.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="meter-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;article class=&quot;card&quot;></code>
+          <span class="anatomy-role">The card container.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;card-header&quot;></code>
+            <span class="anatomy-role">Top band, usually the title and subtitle.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;h3 class=&quot;card-title&quot;></code>
+              <span class="anatomy-role">Card heading.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;p class=&quot;card-subtitle&quot;></code>
+              <span class="anatomy-role">Supporting line under the title.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;button class=&quot;btn btn-secondary btn-sm&quot;></code>
+              <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;card-body&quot;></code>
+            <span class="anatomy-role">Main content area, and the padding most cards need.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;div class=&quot;meter-field&quot;></code>
+              <span class="anatomy-count">×4</span>
+              <span class="anatomy-role">The meter with its label and note, stacked.</span>
+            </div>
+            <ul class="anatomy-tree">
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;div class=&quot;meter-label&quot;></code>
+                <span class="anatomy-role">The meter's name and its value in words; point the meter's aria-describedby at the value.</span>
+              </div>
+            </li>
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;meter class=&quot;meter&quot;></code>
+                <span class="anatomy-role">A styled native meter; low, high and optimum choose whether it fills with --meter-good, --meter-fair or --meter-poor.</span>
+              </div>
+            </li>
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;p class=&quot;meter-note&quot;></code>
+                <span class="anatomy-role">A line under the meter saying what to do about it: a status word and an action.</span>
+              </div>
+            </li>
+            </ul>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;p class=&quot;sr-only&quot;></code>
+              <span class="anatomy-role">Text for screen readers only — it carries the name the visual design leaves implicit.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/meter.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Meter&amp;body=Page%3A%20Meter%20(%3Fpage%3Dmeter)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fmeter.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=list-group">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">List Group</span>
+      <span class="doc-pager-group">Data Display</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=permission-matrix">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Permission Matrix</span>
+      <span class="doc-pager-group">Data Display</span>
+    </a>
+</nav>
+</div>

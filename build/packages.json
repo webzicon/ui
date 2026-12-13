@@ -1,0 +1,110 @@
+{
+  "$description": "Which sections of src/components.css and webzicon-ui.js make up each optional package. Every section heading not listed here belongs to core. build/packages.mjs slices both sources by these headings into packages/webzicon-<id>.css and .js (and .min versions); webzicon-ui.css and webzicon-ui.js remain the all-in-one bundle. Headings must match exactly; the build fails on a heading that does not exist, on a package that uses another package's code, and on core using a package's code.",
+  "core": {
+    "title": "Core",
+    "description": "Tokens for the light, dark and high-contrast themes, the base reset, layout and text helpers, and the components almost every application uses: buttons, badges, cards, alerts, forms, tables, tabs, dialogs, drawers, dropdowns, tooltips, toasts, the app shell, sidebar and navbar, the theme and motion switches, and the motion rules."
+  },
+  "packages": [
+    {
+      "id": "theming",
+      "title": "Theming extras",
+      "description": "Accents (data-accent), styles (data-style) and button recipes (data-recipe). Core already has the light, dark and high-contrast themes.",
+      "tokens": ["accents", "styles", "recipes"],
+      "css": [],
+      "js": []
+    },
+    {
+      "id": "forms",
+      "title": "Advanced form controls",
+      "description": "Combobox, multi-select, tag input, date and time pickers, calendar, number input, PIN input, input masks, file upload, range slider, rating and stepper.",
+      "css": ["AUTOCOMPLETE (combobox)", "MULTI-SELECT", "TAG INPUT", "DATE PICKER", "TIME PICKER", "CALENDAR (month view)", "NUMBER INPUT", "PIN INPUT (one-time code)", "FILE UPLOAD", "RANGE SLIDER", "RATING", "STEPPER"],
+      "js": ["AUTOCOMPLETE (APG combobox with list popup)", "AUTOCOMPLETE / COMBOBOX", "MULTI-SELECT", "TAG INPUT (chips)", "DATE PICKER (calendar dialog)", "DATE INPUT (three fields)", "TIME PICKER", "CALENDAR (month view)", "NUMBER INPUT", "PIN / ONE-TIME CODE INPUT", "INPUT MASKING", "FILE DROP", "RATING", "RANGE OUTPUT"]
+    },
+    {
+      "id": "navigation",
+      "title": "Advanced navigation",
+      "description": "Action and context menus, split button, mega menu, command palette, tree view, toolbar, the keyboard shortcuts overlay and the pagination script (its styles are in core).",
+      "css": ["ACTION MENU", "SPLIT BUTTON", "MEGA MENU", "COMMAND PALETTE", "TREE VIEW", "TOOLBAR", "KEYBOARD SHORTCUTS OVERLAY"],
+      "js": ["ACTION MENU (APG menu-button)", "MEGA MENU", "COMMAND PALETTE (Ctrl/Cmd+K)", "PAGINATION", "TREE VIEW (APG tree)", "TOOLBAR", "KEYBOARD SHORTCUTS OVERLAY"]
+    },
+    {
+      "id": "data",
+      "title": "Data tables and filters",
+      "description": "Sortable, selectable, expandable and virtual tables, keyboard row navigation, table variants, the bulk action bar, the permission matrix, filter chips and the filter bar, and the timeline.",
+      "css": ["TABLE VARIANTS", "TABLE: SELECTION, EXPANSION, STACKING", "TABLE KEYBOARD ROW NAVIGATION", "FILTER CHIPS & FILTER BAR", "TIMELINE", "BULK ACTION BAR", "PERMISSION MATRIX"],
+      "js": ["TABLE ROW HELPERS AND VIRTUAL TABLES", "TABLE KEYBOARD ROW NAVIGATION", "TABLE ROW SELECTION", "SORTABLE TABLE HEADERS", "EXPANDABLE TABLE ROWS", "BULK ACTION BAR", "PERMISSION MATRIX"]
+    },
+    {
+      "id": "patterns",
+      "title": "Application patterns",
+      "description": "The tint modifier, icon tiles, interactive cards and revealed actions, list rows, expanders, group select-all, filter parts, key/value tiles, compact empty states, the zoned header, the entry animation, the icon picker, the comment thread, the meter, the readiness checklist and the task board.",
+      "css": ["APPLICATION PATTERNS", "COMMENT THREAD", "METER", "READINESS CHECKLIST", "BOARD"],
+      "js": ["EXPANDER", "GROUP SELECT-ALL", "ICON PICKER", "READINESS CHECKLIST"]
+    },
+    {
+      "id": "content",
+      "title": "Content and code",
+      "description": "Long-form prose typography, the code block with syntax highlighting in fourteen languages, line numbers and wrapping, and the media frame for an image, a video or a document.",
+      "css": ["PROSE (long-form typography)", "CODE BLOCK", "MEDIA FRAME"],
+      "js": ["CODE BLOCK SYNTAX HIGHLIGHTING"]
+    },
+    {
+      "id": "property-grid",
+      "title": "Property grid",
+      "description": "The object inspector: grouped, searchable, editable properties. Its date, time and set editors are the forms package's controls, so load webzicon-forms first.",
+      "requires": ["forms"],
+      "css": ["PROPERTY GRID"],
+      "js": ["PROPERTY GRID (object inspector)"]
+    },
+    {
+      "id": "splitter",
+      "title": "Splitter",
+      "description": "Resizable, collapsible split panes. The app shell's resizable drawers are in core.",
+      "css": ["SPLITTER (resizable panes)"],
+      "js": ["SPLITTER (resizable panes)"]
+    },
+    {
+      "id": "color-picker",
+      "title": "Color picker",
+      "description": "The color picker panel with swatches, a saturation area, hue and alpha sliders.",
+      "css": ["COLOR PICKER"],
+      "js": ["COLOR PICKER"]
+    },
+    {
+      "id": "data-viz",
+      "title": "Charts and figures",
+      "description": "The everyday charts: donut and pie, bar, column, line and area, the sparkline, the gauge and count-up figures, in the theme's chart colors.",
+      "css": ["CHARTS", "GAUGE"],
+      "js": ["CHARTS (dependency-free SVG)", "SPARKLINE", "GAUGE", "COUNT-UP (statistics)"]
+    },
+    {
+      "id": "data-viz-extra",
+      "title": "More charts",
+      "description": "The treemap, scatter (and bubble), heatmap and radar charts. They draw on the everyday charts, so load webzicon-data-viz first.",
+      "requires": ["data-viz"],
+      "css": ["MORE CHARTS"],
+      "js": ["MORE CHARTS (treemap, scatter, heatmap, radar)"]
+    },
+    {
+      "id": "flair",
+      "title": "Flair",
+      "description": "Decorative effects: the flip card, the border beam with its glow and pointer following, and the divider beam.",
+      "css": ["FLIP CARD", "BORDER BEAM"],
+      "js": ["FLIP CARD", "BORDER BEAM (pointer following)"]
+    },
+    {
+      "id": "drag",
+      "title": "Drag and drop",
+      "description": "Lists whose items people drag to reorder them or move them between lists, such as the cards of a task board, by mouse, touch or keyboard.",
+      "css": ["DRAG AND DROP (sortable lists)"],
+      "js": ["DRAG AND DROP (sortable lists)"]
+    },
+    {
+      "id": "toc",
+      "title": "In-page navigation",
+      "description": "The scrollspy table of contents with reading progress. dist/webzicon-toc.* remains the standalone build for pages without the library.",
+      "css": ["IN-PAGE NAV (progress-nav scrollspy TOC)"],
+      "js": ["IN-PAGE NAV (progress-nav scrollspy TOC)"]
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+<section id="pagination" class="doc-section">
+  <h2 class="doc-section-title">Pagination</h2>
+  <p class="doc-section-desc">Navigation between pages of results. Paging beats endless scrolling for anything people work through rather than browse: a page has a position somebody can return to, a footer stays reachable, and "page 4 of 12" tells you how much is left where an endless list never does. The <a href="tables.html">table</a>'s built-in bar is made from the same buttons; this is the standalone bar for a list of cards, orders or search results.</p>
+
+  <div id="pagination-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use pagination for a long list of cards or search results that people work through rather than browse, where a position they can return to and a reachable footer matter. If the list is a data <a href="tables.html">table</a>, use the paging bar built into the table instead of adding this beside it.</p>
+    <p class="doc-section-desc">Pagination moves between pages of the same results. To narrow the results down rather than page through them, put a <a href="filter-bar.html">filter bar</a> above the list. To move through the steps of a task, use a <a href="stepper.html">stepper</a>.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="pg-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">A labeled <code>&lt;nav&gt;</code> of <code>.page-btn</code> buttons that join into one bar, square between rounded ends. The current page carries <code>aria-current="page"</code>, which both draws it and announces it. <code>.page-prev</code> and <code>.page-next</code> draw their arrows, with the word in a <code>.page-label</code>. A step with nowhere to go is a real <code>disabled</code> button: the keyboard skips it and a screen reader calls it unavailable, where a gray link is neither.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Preview</span></div>
+        <div class="doc-example-preview">
+          <nav class="pagination" aria-label="Order pages">
+            <button type="button" class="page-btn page-prev" disabled><span class="page-label">Previous</span></button>
+            <button type="button" class="page-btn" aria-current="page" aria-label="Page 1">1</button>
+            <button type="button" class="page-btn" aria-label="Page 2">2</button>
+            <button type="button" class="page-btn" aria-label="Page 3">3</button>
+            <button type="button" class="page-btn page-next"><span class="page-label">Next</span></button>
+          </nav>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="pg-spaced" class="doc-subsection">
+      <h2 class="doc-subsection-title">Spaced</h2>
+      <p class="doc-section-desc">Add <code>.pagination-spaced</code> to keep the buttons apart, each with its own rounded corners. It is lighter on a busy screen, such as under a grid of product cards, where one more bordered strip would compete with the cards. Everything else, including the arrows and the narrow layout, works the same.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Preview</span></div>
+        <div class="doc-example-preview">
+          <nav class="pagination pagination-spaced" aria-label="Product pages">
+            <button type="button" class="page-btn page-prev"><span class="page-label">Previous</span></button>
+            <button type="button" class="page-btn" aria-label="Page 1">1</button>
+            <button type="button" class="page-btn" aria-current="page" aria-label="Page 2">2</button>
+            <button type="button" class="page-btn" aria-label="Page 3">3</button>
+            <button type="button" class="page-btn page-next"><span class="page-label">Next</span></button>
+          </nav>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="pg-long" class="doc-subsection">
+      <h2 class="doc-subsection-title">Long ranges</h2>
+      <p class="doc-section-desc">Show the first page, the last, a window around the current one, and a <code>.page-ellipsis</code> for each gap. The first and last matter more than they look: they are how somebody reaches the oldest or newest orders in one move, which is often exactly what they want. The ellipsis is decoration, so hide it from assistive technology; it is not a page anybody can go to. Digits share one width, so the row never shifts as the numbers change.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Preview</span></div>
+        <div class="doc-example-preview">
+          <nav class="pagination" aria-label="Search result pages">
+            <button type="button" class="page-btn page-prev"><span class="page-label">Previous</span></button>
+            <button type="button" class="page-btn" aria-label="Page 1">1</button>
+            <span class="page-ellipsis" aria-hidden="true">…</span>
+            <button type="button" class="page-btn" aria-label="Page 6">6</button>
+            <button type="button" class="page-btn" aria-current="page" aria-label="Page 7">7</button>
+            <button type="button" class="page-btn" aria-label="Page 8">8</button>
+            <span class="page-ellipsis" aria-hidden="true">…</span>
+            <button type="button" class="page-btn" aria-label="Page 24">24</button>
+            <button type="button" class="page-btn page-next"><span class="page-label">Next</span></button>
+          </nav>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="pg-sizes" class="doc-subsection">
+      <h2 class="doc-subsection-title">Sizes</h2>
+      <p class="doc-section-desc">Page cells are square: 2.25rem by default, 2rem with <code>.pagination-sm</code> for a dense card, and 2.75rem with <code>.pagination-lg</code> where paging is the main way through a list on a touch screen. <code>--pagination-size</code> sets any other size, and <code>--pagination-radius</code> the rounding of the ends.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Preview</span></div>
+        <div class="doc-example-preview">
+          <div class="stack">
+            <span class="doc-size doc-size-block">
+              <nav class="pagination pagination-sm" aria-label="Small example pages">
+                <button type="button" class="page-btn page-prev"><span class="page-label">Previous</span></button>
+                <button type="button" class="page-btn" aria-label="Page 1">1</button>
+                <button type="button" class="page-btn" aria-current="page" aria-label="Page 2">2</button>
+                <button type="button" class="page-btn" aria-label="Page 3">3</button>
+                <button type="button" class="page-btn page-next"><span class="page-label">Next</span></button>
+              </nav>
+              <span class="doc-size-tag">pagination-sm</span>
+            </span>
+            <span class="doc-size doc-size-block">
+              <nav class="pagination" aria-label="Default example pages">
+                <button type="button" class="page-btn page-prev"><span class="page-label">Previous</span></button>
+                <button type="button" class="page-btn" aria-label="Page 1">1</button>
+                <button type="button" class="page-btn" aria-current="page" aria-label="Page 2">2</button>
+                <button type="button" class="page-btn" aria-label="Page 3">3</button>
+                <button type="button" class="page-btn page-next"><span class="page-label">Next</span></button>
+              </nav>
+              <span class="doc-size-tag doc-size-default">default</span>
+            </span>
+            <span class="doc-size doc-size-block">
+              <nav class="pagination pagination-lg" aria-label="Large example pages">
+                <button type="button" class="page-btn page-prev"><span class="page-label">Previous</span></button>
+                <button type="button" class="page-btn" aria-label="Page 1">1</button>
+                <button type="button" class="page-btn" aria-current="page" aria-label="Page 2">2</button>
+                <button type="button" class="page-btn" aria-label="Page 3">3</button>
+                <button type="button" class="page-btn page-next"><span class="page-label">Next</span></button>
+              </nav>
+              <span class="doc-size-tag">pagination-lg</span>
+            </span>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pg-script" class="doc-subsection">
+    <h2 class="doc-subsection-title">Drawn from a page count</h2>
+    <p class="doc-section-desc">Writing the window and the ellipses by hand for every page is tedious and easy to get wrong, so <code>data-pagination</code> draws the bar from <code>data-total</code> and <code>data-current</code>: Previous, the first and last pages, <code>data-window</code> pages (1) each side of the current one, the ellipses, "Page 7" names and Next. Choosing a page moves the bar, keeps focus on what was chosen and fires <code>webzicon:page-change</code> with <code>page</code>, <code>previous</code> and <code>total</code>, for your code to load that page. <code>WebziconUI.pagination.set(nav, page, total)</code> moves it from script, for example after a filter changes the count. The script is in the navigation package; the bar's styles are in core.</p>
+    <p class="doc-section-desc">Pair the bar with a count in a <code>.page-info</code>, "Showing 21 to 40 of 238 orders", which answers what the page numbers cannot: how big the result set is, whether a filter did anything and how far through someone has got. Make it a polite live region, so the change is announced when the page turns. Put <code>.pagination-end</code> on the bar to set its buttons at the end of the row.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: page through recent orders</span></div>
+      <div class="doc-example-preview">
+        <div class="stack-sm">
+          <h3 class="doc-pg-title" id="doc-pg-title">Recent orders</h3>
+          <ul class="list-group" id="doc-pg-list" aria-labelledby="doc-pg-title"></ul>
+          <div class="split">
+            <span class="page-info" id="doc-pg-info" aria-live="polite">Showing 1 to 5 of 48 orders</span>
+            <nav class="pagination pagination-end" aria-label="Recent order pages" id="doc-pg-live" data-pagination data-total="10" data-current="1"></nav>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="pg-links" class="doc-subsection">
+      <h2 class="doc-subsection-title">Pages in the URL</h2>
+      <p class="doc-section-desc">When each page has its own address, the pages are links: an <code>a.page-btn</code> looks the same as the button. A step with nowhere to go is not a link at all but a <code>span</code> with <code>aria-disabled="true"</code>, since a link cannot be disabled. With <code>data-pagination</code>, <code>data-href="/orders/{page}"</code> draws links; the change event can then be canceled to load the page with script instead of following the link.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Preview</span></div>
+        <div class="doc-example-preview">
+          <nav class="pagination" aria-label="Customer pages">
+            <span class="page-btn page-prev" aria-disabled="true"><span class="page-label">Previous</span></span>
+            <a class="page-btn" href="#pg-links" aria-current="page" aria-label="Page 1">1</a>
+            <a class="page-btn" href="#pg-links" aria-label="Page 2">2</a>
+            <a class="page-btn" href="#pg-links" aria-label="Page 3">3</a>
+            <a class="page-btn page-next" href="#pg-links"><span class="page-label">Next</span></a>
+          </nav>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+      <div class="doc-callout doc-callout-info">
+        <div>Put the page number in the URL. A result someone found on page seven should survive a refresh, a bookmark and a shared link, and without it the browser's Back button takes them out of the list entirely rather than back a page.</div>
+      </div>
+    </div>
+
+    <div id="pg-narrow" class="doc-subsection">
+      <h2 class="doc-subsection-title">A narrow space</h2>
+      <p class="doc-section-desc">The bar measures its own width. Under 30rem, as on a phone or in a side panel, Previous and Next keep only their arrows, with the words still there for screen readers, and the numbers narrow, so a long range stays on one row. A bar drawn by <code>data-pagination</code> also drops its window when even that does not fit, leaving the first page, the current one and the last. In right-to-left text the arrows turn around. Because it measures itself, the bar fills the row it sits in rather than shrinking to its buttons.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: drag the corner narrower</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-resize">
+            <nav class="pagination" aria-label="Return pages" id="doc-pg-narrow" data-pagination data-total="24" data-current="7"></nav>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pg-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Turning a page changes the content without moving focus, so a screen reader user gets no sign that anything happened. Make the count beside the bar a polite live region, <code>aria-live="polite"</code>, so the new range is announced. Moving focus to the top of the results solves it more firmly and is worth doing for a long list: <code>data-pagination-focus</code> names the element to focus, usually the list's heading, which the script makes focusable.</p>
+    <p class="doc-section-desc">Label the <code>&lt;nav&gt;</code> after its list, "Order pages" rather than "Pagination", because a page with pagination usually has other navigation on it and the label is what tells the landmarks apart. A bare number is a poor name, since "4" tells somebody nothing, so give each page an <code>aria-label</code> of "Page 4"; the visible number is part of it, which keeps voice control working. The current page needs <code>aria-current="page"</code>: the fill is invisible to anyone who cannot see it, and knowing which page you are on is the whole point of the control.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Classes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;nav class="pagination" aria-label="Order pages"&gt;
+    &lt;button type="button" class="page-btn page-prev" disabled&gt;
+        &lt;span class="page-label"&gt;Previous&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button type="button" class="page-btn"
+            aria-current="page" aria-label="Page 1"&gt;1&lt;/button&gt;
+    &lt;button type="button" class="page-btn" aria-label="Page 2"&gt;2&lt;/button&gt;
+    &lt;span class="page-ellipsis" aria-hidden="true"&gt;…&lt;/span&gt;
+    &lt;button type="button" class="page-btn" aria-label="Page 24"&gt;24&lt;/button&gt;
+    &lt;button type="button" class="page-btn page-next"&gt;
+        &lt;span class="page-label"&gt;Next&lt;/span&gt;
+    &lt;/button&gt;
+&lt;/nav&gt;
+
+&lt;!-- apart: class="pagination pagination-spaced"; sizes: pagination-sm, pagination-lg;
+     placement: pagination-center, pagination-end --&gt;
+
+&lt;!-- drawn by the script (navigation package) --&gt;
+&lt;span class="page-info" aria-live="polite"&gt;Showing 1 to 20 of 238 orders&lt;/span&gt;
+&lt;nav class="pagination" aria-label="Order pages" data-pagination
+     data-total="12" data-current="1"
+     data-pagination-focus="#orders-title"&gt;&lt;/nav&gt;
+
+nav.addEventListener('webzicon:page-change', (e) =&gt; loadOrders(e.detail.page));
+WebziconUI.pagination.set(nav, 1, 9);  // after a filter: page 1 of 9</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var list = document.getElementById('doc-pg-list');
+    var info = document.getElementById('doc-pg-info');
+    var nav = document.getElementById('doc-pg-live');
+    if (!list || !info || !nav) return;
+    var people = ['Rosa Delgado', 'Daniel Bishop', 'Sana Chowdhury', 'Leila Ahmed', 'Kate Evans'];
+    var states = ['Open', 'Packed', 'Shipped', 'Shipped', 'Delivered'];
+    var total = 48;
+    var per = 5;
+    function show(page) {
+      while (list.firstChild) list.removeChild(list.firstChild);
+      var first = (page - 1) * per + 1;
+      var last = Math.min(total, page * per);
+      for (var i = first; i <= last; i++) {
+        var number = 238 - i + 1;
+        var item = document.createElement('li');
+        item.className = 'list-group-item';
+        var name = document.createElement('span');
+        name.className = 'doc-pg-order';
+        name.textContent = 'WZ-2026-0' + number + ', ' + people[i % people.length];
+        var state = document.createElement('span');
+        state.className = 'badge badge-gray badge-sm';
+        state.textContent = states[i % states.length];
+        item.appendChild(name);
+        item.appendChild(state);
+        list.appendChild(item);
+      }
+      info.textContent = 'Showing ' + first + ' to ' + last + ' of ' + total + ' orders';
+    }
+    show(1);
+    nav.addEventListener('webzicon:page-change', function (e) { show(e.detail.page); });
+  });
+</script>

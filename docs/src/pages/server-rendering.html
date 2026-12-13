@@ -1,0 +1,50 @@
+
+<!-- ============================================================ -->
+<!--  SERVER-RENDERED PAGES GUIDE                                 -->
+<!-- ============================================================ -->
+<section id="server-rendering" class="doc-section">
+  <h2 class="doc-section-title">Server-Rendered Pages</h2>
+  <p class="doc-section-desc">A page the server writes and the browser owns is what the library was built for. Razor Pages, MVC, Django, Rails, Laravel, PHP, and static sites from Astro, Eleventy, Hugo or Jekyll all work the same way: link the files, write the markup, and the script initializes every component when the page loads. This guide covers the order the files load in, what a reader sees before the script runs, and the partial-page tools (HTMX, Turbo, Unpoly) that swap markup in after load.</p>
+
+  <div id="server-rendering-order" class="doc-subsection">
+    <h2 class="doc-subsection-title">Load order</h2>
+    <p class="doc-section-desc">The stylesheet goes in the head. So does <code>theme.js</code>, as a plain synchronous script right after the stylesheet: it reads the reader's saved theme, accent, motion, text size, reading font and density and sets them on <code>&lt;html&gt;</code> before the first paint, so the page never flashes light before turning dark. Do not give it <code>defer</code> or <code>async</code>, because that moves it after the paint it exists to precede. It is {{GZ:theme.min.js}} gzipped, so blocking on it costs nothing a reader notices.</p>
+    <p class="doc-section-desc"><code>webzicon-ui.js</code> can go at the end of the body or in the head with <code>defer</code>. Either way it initializes the page once the document has been parsed, and if it arrives later than that, it initializes at once.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">Every page's layout</span></div>
+      <pre data-sample="keep">&lt;head&gt;
+  &lt;link rel="stylesheet" href="/vendor/webzicon/webzicon-ui.min.css"&gt;
+  &lt;script src="/vendor/webzicon/theme.min.js"&gt;&lt;/script&gt;
+  &lt;script src="/vendor/webzicon/webzicon-ui.min.js" defer&gt;&lt;/script&gt;
+  &lt;link rel="stylesheet" href="/css/app.css"&gt;
+&lt;/head&gt;</pre>
+    </div>
+    <p class="doc-section-desc">Your own stylesheet comes after the library's. Every library rule sits in a cascade layer, so your plain rules win regardless of order or specificity, but loading yours last keeps the order obvious to the next person who reads the layout.</p>
+  </div>
+
+  <div id="server-rendering-before-js" class="doc-subsection">
+    <h2 class="doc-subsection-title">Before the script runs</h2>
+    <p class="doc-section-desc">{{CSS_ONLY_COUNT}} of the {{COMPONENT_PAGES}} components are CSS only, and they look and work the same with or without the script: buttons, badges, cards, alerts, plain tables, form controls, the layout primitives, and the native <code>&lt;details&gt;</code> accordion. The pages that need the script say so in a badge under their title, so you can tell at a glance which parts of a page depend on it.</p>
+    <p class="doc-section-desc">The interactive parts are written so the markup is sensible before the script arrives. Lists, menus and panels that open on demand start with the <code>hidden</code> class in your markup, so a slow script never shows a page of open menus, and the script removes it when the user opens one. Tab panels other than the selected one start hidden the same way. If your page has to work with no script at all, link to a separate page from the control rather than relying on a JavaScript-only menu, and keep forms as ordinary forms that submit to the server; the library's validation and masks add to them without replacing them.</p>
+  </div>
+
+  <div id="server-rendering-partial" class="doc-subsection">
+    <h2 class="doc-subsection-title">HTMX, Unpoly and other partial swaps</h2>
+    <p class="doc-section-desc">A tool that swaps fragments of the page after load adds markup the script did not see at startup. Start one observer when the page loads, and the library initializes every fragment that is swapped in and tears down every fragment that is swapped out. Nothing else is needed, and it does not matter which tool did the swapping.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">app.js, once per page load</span></div>
+      <pre data-sample="keep">WebziconUI.observe(document.body);</pre>
+    </div>
+    <p class="doc-section-desc">If you would rather call it yourself, run <code>WebziconUI.init(fragment)</code> on each new fragment, for example from <code>htmx.onLoad</code>, and <code>WebziconUI.destroy(fragment)</code> on a fragment before it goes. <code>init</code> is safe to call twice on the same markup, so an overlap between the two does no harm.</p>
+  </div>
+
+  <div id="server-rendering-turbo" class="doc-subsection">
+    <h2 class="doc-subsection-title">Turbo</h2>
+    <p class="doc-section-desc">Turbo Drive replaces the whole <code>&lt;body&gt;</code> element on every visit, so an observer on the body would be watching an element that has left the page. Observe the document element instead. The new body then arrives as an addition the observer sees, and the old one as a removal, so each visit is initialized and the previous page is cleaned up.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">With Turbo Drive</span></div>
+      <pre data-sample="keep">WebziconUI.observe(document.documentElement);</pre>
+    </div>
+    <p class="doc-section-desc">Turbo Frames and Streams change parts of the body, which the same observer sees as well. Turbo's page cache keeps a snapshot of each page, including any menu that was open when the reader left; close open dialogs and menus from a <code>turbo:before-cache</code> listener if a restored page should start closed.</p>
+  </div>
+</section>

@@ -1,0 +1,372 @@
+<div class="doc-content" data-slug="color-picker" data-title="Color Picker">
+  <h1 class="sr-only" tabindex="-1">Color Picker — Webzicon UI documentation</h1>
+<section id="color-picker" class="doc-section">
+  <h2 class="doc-section-title">Color Picker</h2>
+  <p class="doc-requires"><span class="badge badge-blue">Requires webzicon-ui.js</span><span>Needs <code>webzicon-ui.js</code> for <code>data-color-picker</code>.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In the <a href="?page=packages#pkg-color-picker">Color picker</a> (<code>webzicon-color-picker</code>) package. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A full picker for choosing a color: a saturation and brightness area, a hue slider, optional opacity, a hex field, preset swatches, an optional contrast check, and the screen eyedropper where the browser provides one. Put <code>data-color-picker</code> on a wrapper around an ordinary input; that input keeps the value, so the field submits and validates like any other, and the library joins a swatch button to it as one control. When you only need a single plain control, the native <code>&lt;input type="color"&gt;</code> styled with <code>.form-color</code> is simpler and gets the operating system's own picker.</p>
+
+  <div id="color-picker-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use the color picker when people need more than the operating system offers: preset swatches such as a brand palette, an opacity slider, a hex field for typing a known value, a contrast check, or the same look on every platform. For a single plain color with no presets, the native <code>&lt;input type="color"&gt;</code> with <code>.form-color</code> is simpler and needs no JavaScript.</p>
+    <p class="doc-section-desc">When the choice is really one of a few named colors, such as a label color, a set of <a href="?page=checkbox-radio">radios</a> or a <a href="?page=select">select</a> is clearer than a free picker.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="color-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">The swatch is the field's height and shares its border, so the two read as one control. Click it, or press <kbd>Enter</kbd> on it, to open the panel; type a hex value in the field when you already know it. <code>data-color-contrast</code> names the background the color will sit on, and the panel shows the contrast against it as you choose, which keeps a store's accent color readable.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: open it and drag toward a lighter blue</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-color-basic">Store accent color</label>
+              <div class="color-picker" data-color-picker data-color-contrast="#ffffff" data-color-label="Choose the store accent color">
+                <input type="text" id="doc-color-basic" class="form-input" name="accent" value="#2563eb" aria-describedby="doc-color-basic-help">
+              </div>
+              <p class="form-help" id="doc-color-basic-help">Used for buttons and links on white.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-color-basic"&gt;Store accent color&lt;/label&gt;
+    &lt;div class="color-picker" data-color-picker data-color-contrast="#ffffff" data-color-label="Choose the store accent color"&gt;
+      &lt;input type="text" id="doc-color-basic" class="form-input" name="accent" value="#2563eb" aria-describedby="doc-color-basic-help"&gt;
+    &lt;/div&gt;
+    &lt;p class="form-help" id="doc-color-basic-help"&gt;Used for buttons and links on white.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-color-picker]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.colorPicker.init(el, opts);
+el.wzColor.get();
+el.wzColor.set(value);
+el.wzColor.open();
+el.wzColor.close();
+
+el.addEventListener('webzicon:color-change', (event) =&gt; {
+    event.detail.value;
+    event.detail.rgb;
+    event.detail.alpha;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="color-alpha" class="doc-subsection">
+      <h2 class="doc-subsection-title">Opacity and custom swatches</h2>
+      <p class="doc-section-desc">Add <code>data-color-alpha</code> for an opacity slider. The value then carries an eight-digit hex when it is not fully opaque, and the swatches show a checkerboard behind the color. Pass your own palette with <code>data-color-swatches</code>; a brand's colors belong here.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: a label color with opacity</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-color-alpha">Highlight for "Fragile" orders</label>
+              <div class="color-picker" data-color-picker data-color-alpha
+                   data-color-swatches="#2563eb,#7c3aed,#db2777,#dc2626,#ea580c,#16a34a"
+                   id="doc-color-alpha-root">
+                <input type="text" id="doc-color-alpha" class="form-input" value="#7c3aedcc" aria-describedby="doc-color-out">
+              </div>
+              <p class="form-help" id="doc-color-out">Value: #7c3aedcc</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-color-alpha"&gt;Highlight for "Fragile" orders&lt;/label&gt;
+    &lt;div class="color-picker" data-color-picker data-color-alpha
+         data-color-swatches="#2563eb,#7c3aed,#db2777,#dc2626,#ea580c,#16a34a"
+         id="doc-color-alpha-root"&gt;
+      &lt;input type="text" id="doc-color-alpha" class="form-input" value="#7c3aedcc" aria-describedby="doc-color-out"&gt;
+    &lt;/div&gt;
+    &lt;p class="form-help" id="doc-color-out"&gt;Value: #7c3aedcc&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+var out = document.getElementById('doc-color-out');
+var root = document.getElementById('doc-color-alpha-root');
+if (out &amp;&amp; root) {
+  root.addEventListener('webzicon:color-change', function (e) {
+    out.textContent = 'Value: ' + e.detail.value;
+  });
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="color-states" class="doc-subsection">
+      <h2 class="doc-subsection-title">Sizes and states</h2>
+      <p class="doc-section-desc">Put <code>.form-input-sm</code> or <code>.form-input-lg</code> on the field and the swatch follows it. A color that cannot be read, such as "#zzz", marks the field invalid when it is left, with the red border, and the swatch keeps the last good color until the text is fixed. A disabled or read-only field disables the swatch too.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: type #zzz in the first, then leave it</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields stack">
+            <span class="doc-size doc-size-block"><span class="color-picker" data-color-picker data-color-label="Choose the label color, small"><input type="text" class="form-input form-input-sm" value="#16a34a" aria-label="Label color, small"></span><span class="doc-size-tag">form-input-sm</span></span>
+            <span class="doc-size doc-size-block"><span class="color-picker" data-color-picker data-color-label="Choose the label color, default"><input type="text" class="form-input" value="#16a34a" aria-label="Label color, default"></span><span class="doc-size-tag doc-size-default">default</span></span>
+            <span class="doc-size doc-size-block"><span class="color-picker" data-color-picker data-color-label="Choose the label color, large"><input type="text" class="form-input form-input-lg" value="#16a34a" aria-label="Label color, large"></span><span class="doc-size-tag">form-input-lg</span></span>
+            <div class="form-group">
+              <label class="form-label" for="doc-color-dis">Invoice header color</label>
+              <div class="color-picker" data-color-picker data-color-label="Choose the invoice header color">
+                <input type="text" id="doc-color-dis" class="form-input" value="#111827" disabled aria-describedby="doc-color-dis-help">
+              </div>
+              <p class="form-help" id="doc-color-dis-help">Set by Alex Morgan with the store's branding.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields stack"&gt;
+  &lt;span class="color-picker" data-color-picker data-color-label="Choose the label color, small"&gt;&lt;input type="text" class="form-input form-input-sm" value="#16a34a" aria-label="Label color, small"&gt;&lt;/span&gt;
+  &lt;span class="color-picker" data-color-picker data-color-label="Choose the label color, default"&gt;&lt;input type="text" class="form-input" value="#16a34a" aria-label="Label color, default"&gt;&lt;/span&gt;
+  &lt;span class="color-picker" data-color-picker data-color-label="Choose the label color, large"&gt;&lt;input type="text" class="form-input form-input-lg" value="#16a34a" aria-label="Label color, large"&gt;&lt;/span&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-color-dis"&gt;Invoice header color&lt;/label&gt;
+    &lt;div class="color-picker" data-color-picker data-color-label="Choose the invoice header color"&gt;
+      &lt;input type="text" id="doc-color-dis" class="form-input" value="#111827" disabled aria-describedby="doc-color-dis-help"&gt;
+    &lt;/div&gt;
+    &lt;p class="form-help" id="doc-color-dis-help"&gt;Set by Alex Morgan with the store's branding.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-color-picker]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.colorPicker.init(el, opts);
+el.wzColor.get();
+el.wzColor.set(value);
+el.wzColor.open();
+el.wzColor.close();
+
+el.addEventListener('webzicon:color-change', (event) =&gt; {
+    event.detail.value;
+    event.detail.rgb;
+    event.detail.alpha;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="color-native" class="doc-subsection">
+      <h2 class="doc-subsection-title">The native alternative</h2>
+      <p class="doc-section-desc">For a single color with no presets, <code>.form-color</code> on a native input is one line of markup, needs no JavaScript, and opens the picker the person already knows from their operating system. The Property Grid uses exactly this for its color rows.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: the operating system's picker</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="cluster" style="align-items:center;">
+            <label class="form-label" for="doc-color-native" style="margin:0;">Packing slip accent</label>
+            <input type="color" id="doc-color-native" class="form-color" value="#16a34a">
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="cluster" style="align-items:center;"&gt;
+  &lt;label class="form-label" for="doc-color-native" style="margin:0;"&gt;Packing slip accent&lt;/label&gt;
+  &lt;input type="color" id="doc-color-native" class="form-color" value="#16a34a"&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="color-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Color areas are the hardest part of a picker to use without a mouse, so this one has three ways in. The hue and opacity controls are real range inputs, which arrow keys and screen readers already understand. The hex field accepts <code>#rgb</code>, <code>#rrggbb</code>, <code>#rrggbbaa</code> and <code>rgb()</code> notation, and is the most precise route for anyone typing a known value. The saturation and brightness area is focusable and takes arrow keys, one percent a step, ten with <kbd>Shift</kbd>, <kbd>Home</kbd> and <kbd>End</kbd> for no saturation and full saturation, and every change is announced in a live region with the contrast when it is shown, so a screen-reader user hears the resulting hex as they move. <kbd>Escape</kbd> closes the panel and returns focus to the swatch.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Attributes &amp; API</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;div class="color-picker" data-color-picker
+     data-color-alpha
+     data-color-swatches="#2563eb,#16a34a,#dc2626"
+     data-color-contrast="#ffffff"
+     data-color-label="Choose the store accent color"&gt;
+    &lt;input type="text" class="form-input" name="accent" value="#2563eb"&gt;
+&lt;/div&gt;
+
+const picker = WebziconUI.colorPicker.init(el, { alpha: true, swatches: [...] });
+picker.get();            // "#2563eb"
+picker.set('#16a34a');   // update from script
+picker.open();  picker.close();
+
+el.addEventListener('webzicon:color-change', e =&gt; {
+    e.detail.value;   // "#7c3aedcc"
+    e.detail.rgb;     // { r, g, b, a }
+    e.detail.alpha;   // 0.8
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var out = document.getElementById('doc-color-out');
+    var root = document.getElementById('doc-color-alpha-root');
+    if (out && root) {
+      root.addEventListener('webzicon:color-change', function (e) {
+        out.textContent = 'Value: ' + e.detail.value;
+      });
+    }
+  });
+</script>
+
+<section id="color-picker-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">These keys work once <code>webzicon-ui.js</code> is loaded. A row marked Browser comes from the native element itself. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Color Picker keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">On the swatch, opens the panel and moves focus to the color area.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd></th><td class="desc">In the color area, lowers or raises the saturation by one percent.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></th><td class="desc">In the color area, raises or lowers the brightness by one percent.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><kbd>Shift</kbd><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd></kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd></kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></kbd></th><td class="desc">In the color area, moves ten percent at a time.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Home</kbd> <span class="doc-kb-or">or</span> <kbd>End</kbd></th><td class="desc">In the color area, sets the saturation to none or to full.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd></th><td class="desc">On the hue or opacity slider, steps the slider. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Escape</kbd></th><td class="desc">Closes the panel and returns focus to the swatch.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></th><td class="desc">Moves through the panel's controls. Moving focus out of the picker closes the panel.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="color-picker-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Color Picker classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.color-picker</code></td><td>Component</td><td class="desc"></td></tr>
+        <tr><td><code>.form-color</code></td><td>Component</td><td class="desc"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="color-picker-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;form-group&quot;></code>
+          <span class="anatomy-role">One field and everything belonging to it: label, control, help, error.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;label class=&quot;form-label&quot;></code>
+            <span class="anatomy-role">The label; connect it to its control with <code>for</code>.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;color-picker&quot; data-color-picker data-color-contrast data-color-label></code>
+            <span class="anatomy-role"><span class="doc-api-todo">Not yet described.</span></span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;input class=&quot;form-input&quot;></code>
+              <span class="anatomy-role">A text-like input.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;p class=&quot;form-help&quot;></code>
+            <span class="anatomy-role">Guidance shown under the control.</span>
+          </div>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="color-picker-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="color-picker-js-colorPicker" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.colorPicker</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-color-picker]');
+
+// call it yourself — after adding markup, or to drive it
+WebziconUI.colorPicker.init(el, opts);
+
+// the element carries its own handle once initialized
+el.wzColor.get();
+el.wzColor.set(value);
+el.wzColor.open();
+el.wzColor.close();
+
+el.addEventListener('webzicon:color-change', (event) => {
+    event.detail.value;
+    event.detail.rgb;
+    event.detail.alpha;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-color-alpha</code></td><td>Option</td><td class="desc">Adds the opacity slider; the value then carries an eight-digit hex when not fully opaque.</td></tr>
+        <tr><td><code>data-color-contrast</code></td><td>Option</td><td class="desc">A background color; the panel shows the chosen color's contrast against it, and announces it.</td></tr>
+        <tr><td><code>data-color-label</code></td><td>Option</td><td class="desc">Accessible name for the color picker trigger and panel.</td></tr>
+        <tr><td><code>data-color-picker</code></td><td>Option</td><td class="desc">Wraps an ordinary input in the swatch trigger and picker panel.</td></tr>
+        <tr><td><code>data-color-swatches</code></td><td>Option</td><td class="desc">Comma-separated preset colors, replacing the built-in palette.</td></tr>
+        <tr><td><code>data-dragging</code></td><td>Option</td><td class="desc">Present while the pointer is down on the color area.</td></tr>
+        <tr><td><code>data-placement</code></td><td>State</td><td class="desc">Written by the library — style or assert against it.</td></tr>
+      </tbody>
+    </table>
+    <table class="doc-prop-table">
+      <thead><tr><th>Event</th><th>event.detail</th><th class="desc">When it fires</th></tr></thead>
+      <tbody>
+        <tr><td><code>webzicon:color-change</code></td><td><code>value</code>, <code>rgb</code>, <code>alpha</code></td><td class="desc">The color changed, from the area, a slider, the hex field, a preset or the eyedropper.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/color-picker.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Color%20Picker&amp;body=Page%3A%20Color%20Picker%20(%3Fpage%3Dcolor-picker)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fcolor-picker.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=autocomplete">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Autocomplete</span>
+      <span class="doc-pager-group">Pickers &amp; Rich Inputs</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=date-input">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Date Input</span>
+      <span class="doc-pager-group">Pickers &amp; Rich Inputs</span>
+    </a>
+</nav>
+</div>

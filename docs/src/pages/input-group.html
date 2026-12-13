@@ -1,0 +1,165 @@
+<section id="input-group" class="doc-section">
+  <h2 class="doc-section-title">Input Group</h2>
+  <p class="doc-section-desc">Joins a field to a fixed prefix or suffix so the two read as one control: a currency symbol, a unit, the fixed start of an order number. The addon is there to make the shape of the answer obvious before anyone types, which is why it works best for the parts that never change. When the addon would be a choice rather than a constant, put a <a href="select.html">select</a> in the group instead, and when it is an action, use a button.</p>
+
+  <div id="input-group-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use an input group when a field has a fixed part that never changes, such as a currency symbol or a unit. It also fits when the unit is a choice that belongs with the number, with a <a href="select.html">select</a> inside the group, and when one action button works on what was typed. The label still has to name the unit, because the addon is not part of it.</p>
+    <p class="doc-section-desc">A search icon inside a field is <code>.form-search</code> on the <a href="inputs.html">inputs</a> page, not an input group. For a value with a fixed internal format, such as a phone number, use an <a href="input-mask.html">input mask</a>. For a quantity people step up and down, use the <a href="number-input.html">number input</a>.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="ig-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Prefix and suffix</h2>
+      <p class="doc-section-desc">Put the addon before or after the field inside <code>.input-group</code>. The corners and borders are joined for you, on the right sides in either text direction, and a field with focus draws one ring around the whole group, so it reads as one thing. The addon is decoration as far as assistive technology is concerned, so whatever it says has to appear in the label too: a field labeled "Price" with a dollar sign beside it is "Price in dollars" to someone who cannot see the symbol.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: an Order Desk product</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-ig-price">Price in dollars</label>
+              <div class="input-group">
+                <span class="input-addon">$</span>
+                <input type="text" id="doc-ig-price" class="form-input" inputmode="decimal" value="129.50">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-ig-weight">Package weight in pounds</label>
+              <div class="input-group">
+                <input type="text" id="doc-ig-weight" class="form-input" inputmode="decimal" value="4.2" aria-describedby="doc-ig-weight-help">
+                <span class="input-addon">lb</span>
+              </div>
+              <p class="form-help" id="doc-ig-weight-help">With the box, for the shipping label.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="ig-both" class="doc-subsection">
+      <h2 class="doc-subsection-title">Both ends, and a select</h2>
+      <p class="doc-section-desc">A group can carry an addon at each end, which suits a measurement with a symbol on one side and a unit on the other. A <code>.form-select</code> inside the group is the right answer when the unit is a choice, such as hours against days, because it keeps the number and its unit as one control rather than two fields the person has to associate for themselves.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: a rate, and a handling time</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-ig-rate">Gift wrap, dollars per item</label>
+              <div class="input-group">
+                <span class="input-addon">$</span>
+                <input type="text" id="doc-ig-rate" class="form-input" inputmode="decimal" value="4.00">
+                <span class="input-addon">/item</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-ig-dur">Handling time</label>
+              <div class="input-group">
+                <input type="text" id="doc-ig-dur" class="form-input" inputmode="numeric" value="2">
+                <label class="sr-only" for="doc-ig-unit">Unit</label>
+                <select class="form-select" id="doc-ig-unit" style="inline-size:6.5rem;">
+                  <option>days</option>
+                  <option>hours</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="ig-action" class="doc-subsection">
+      <h2 class="doc-subsection-title">With a button</h2>
+      <p class="doc-section-desc">A button joined to the field is for an action on what was typed: look it up, apply it, copy it. Keep it to one, keep the label a verb, and remember that the button is a separate tab stop after the field, so someone typing and pressing <kbd>Enter</kbd> will submit the form rather than press it. If <kbd>Enter</kbd> should do what the button does, wire that up explicitly, as this example does.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: look up 2026-0042 or 2026-0051</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-ig-ref">Order number</label>
+              <div class="input-group">
+                <span class="input-addon">WZ-</span>
+                <input type="text" id="doc-ig-ref" class="form-input" placeholder="2026-0042" aria-describedby="doc-ig-found">
+                <button type="button" class="btn btn-primary" id="doc-ig-look">Look up</button>
+              </div>
+              <p class="form-help" id="doc-ig-found" role="status">Type the numbers after WZ-.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+      <div class="doc-callout doc-callout-info">
+        <div>Do not use an addon to replace a label. "$" tells someone the field wants money; it does not tell them which amount you are asking for, and it vanishes entirely for anyone using a screen reader. The addon is a hint about format, always on top of a real label.</div>
+      </div>
+    </div>
+
+    <div id="ig-sizes" class="doc-subsection">
+      <h2 class="doc-subsection-title">Sizes</h2>
+      <p class="doc-section-desc">The group takes its size from its field. Give the field <code>.form-input-sm</code> or <code>.form-input-lg</code> (or the select its size) and the addon, the corners and a button in the group follow, so the group stays one even height without a class of its own.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Each size, with its class</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <span class="doc-size doc-size-block"><span class="input-group"><span class="input-addon">$</span><input type="text" class="form-input form-input-sm" value="129.50" aria-label="Price in dollars, small"><button type="button" class="btn btn-outline">Apply</button></span><span class="doc-size-tag">form-input-sm</span></span>
+            <span class="doc-size doc-size-block"><span class="input-group"><span class="input-addon">$</span><input type="text" class="form-input" value="129.50" aria-label="Price in dollars, default"><button type="button" class="btn btn-outline">Apply</button></span><span class="doc-size-tag doc-size-default">default</span></span>
+            <span class="doc-size doc-size-block"><span class="input-group"><span class="input-addon">$</span><input type="text" class="form-input form-input-lg" value="129.50" aria-label="Price in dollars, large"><button type="button" class="btn btn-outline">Apply</button></span><span class="doc-size-tag">form-input-lg</span></span>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ig-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The addon is presentational text beside the input rather than inside it, so it is not part of the field's accessible name and not part of its value. Two consequences follow. The label has to carry the unit, as in "Price in dollars" or "Gift wrap, dollars per item", and the value the field submits does not include the addon, so the code receiving it has to add the currency or the prefix back.</p>
+    <p class="doc-section-desc">Everything else is ordinary. A field or select with focus draws a ring around the group so the joined shape stays visible; a select or a button in the group is a separate tab stop, which is what someone navigating by keyboard expects. If the group holds two controls the person must fill in, such as a number and its unit, give each a label, using <code>.sr-only</code> for the one whose purpose is obvious on screen.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Classes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;label class="form-label" for="rate"&gt;Gift wrap, dollars per item&lt;/label&gt;
+&lt;div class="input-group"&gt;
+    &lt;span class="input-addon"&gt;$&lt;/span&gt;
+    &lt;input type="text" id="rate" class="form-input" inputmode="decimal"&gt;
+    &lt;span class="input-addon"&gt;/item&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- a unit the person chooses, not a constant --&gt;
+&lt;div class="input-group"&gt;
+    &lt;input type="text" class="form-input"&gt;
+    &lt;label class="sr-only" for="unit"&gt;Unit&lt;/label&gt;
+    &lt;select id="unit" class="form-select" style="inline-size:6.5rem;"&gt;…&lt;/select&gt;
+&lt;/div&gt;
+
+&lt;!-- smaller: size the field; the addon and button follow --&gt;
+&lt;div class="input-group"&gt;
+    &lt;span class="input-addon"&gt;$&lt;/span&gt;
+    &lt;input type="text" class="form-input form-input-sm"&gt;
+&lt;/div&gt;</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* the order lookup: the button or Enter in the field looks the number up
+       and says what it found */
+    var field = document.getElementById('doc-ig-ref');
+    var found = document.getElementById('doc-ig-found');
+    var orders = {
+      '2026-0042': 'WZ-2026-0042: Daniel Bishop, 3 items, Packing',
+      '2026-0051': 'WZ-2026-0051: Leila Ahmed, 1 item, Shipped'
+    };
+    function lookUp() {
+      var number = field.value.trim();
+      if (!number) { found.textContent = 'Type the numbers after WZ-.'; return; }
+      found.textContent = orders[number] || 'No order WZ-' + number + '. Check the number and try again.';
+    }
+    document.getElementById('doc-ig-look').addEventListener('click', lookUp);
+    field.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); lookUp(); }
+    });
+  });
+</script>

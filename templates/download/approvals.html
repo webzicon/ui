@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Approvals, a Webzicon UI 1.0.0 page template. Put webzicon-ui.css,
+       theme.js and webzicon-ui.js beside this file, or change the three paths. -->
+  <title>Approvals</title>
+  <meta name="description" content="Requests waiting for a decision, approved or rejected one at a time with a comment or in bulk.">
+  <link rel="stylesheet" href="webzicon-ui.css">
+  <script src="theme.js"></script>
+</head>
+<body class="app-shell">
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="shell-header navbar">
+    <a class="navbar-brand" href="#main">Order Desk</a>
+    <div class="navbar-end">
+      <div class="theme-switch theme-switch-compact" role="radiogroup" aria-label="Theme" data-theme-switch>
+        <label class="theme-switch-option"><input type="radio" value="system"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25" /></svg><span class="theme-switch-label">System</span></label>
+        <label class="theme-switch-option"><input type="radio" value="light"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" /></svg><span class="theme-switch-label">Light</span></label>
+        <label class="theme-switch-option"><input type="radio" value="dark"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" /></svg><span class="theme-switch-label">Dark</span></label>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell-workspace" id="main" tabindex="-1">
+    <div style="padding:var(--space-6) clamp(var(--space-4), 3vw, var(--space-12));">
+      <div class="page-header">
+        <div>
+          <h1 class="page-header-title">Approvals</h1>
+          <div class="page-header-meta">
+            <span class="badge badge-amber">5 waiting for you</span>
+            <span>Oldest waiting 3 days</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="tab-nav" aria-label="Approval lists">
+        <button type="button" class="tab-btn" aria-selected="true" data-tab-target="apv-waiting">Waiting for me</button>
+        <button type="button" class="tab-btn" data-tab-target="apv-decided">Decided</button>
+      </nav>
+
+      <div id="apv-waiting" style="padding-top:var(--space-6);">
+        <div class="with-aside" style="--with-aside-main: 3fr; --with-aside-min: 20rem;">
+
+          <section class="stack" aria-labelledby="apv-list-title">
+            <h2 id="apv-list-title" class="sr-only">Requests waiting for a decision</h2>
+            <div class="bulk-bar hidden" data-bulk-for="#apv-table" data-bulk-label="{n} requests selected" data-bulk-label-one="{n} request selected">
+              <span class="bulk-count">0 requests selected</span>
+              <div class="bulk-actions">
+                <button type="button" class="btn btn-primary btn-sm">Approve</button>
+                <button type="button" class="btn btn-outline btn-sm">Reject</button>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" data-bulk-clear>Clear selection</button>
+            </div>
+            <div class="table-container">
+              <table class="table" id="apv-table" data-selectable>
+                <caption class="sr-only">Requests waiting for a decision</caption>
+                <thead><tr>
+                  <th class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-all" aria-label="Select all requests"></th>
+                  <th scope="col">Request</th><th scope="col">From</th><th scope="col" class="table-num">Amount</th><th scope="col">Waiting</th>
+                </tr></thead>
+                <tbody>
+                  <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select REQ-3107"></td>
+                    <td><a href="#apv-detail" aria-current="true">REQ-3107 · Conference travel</a></td><td>Priya Shah</td><td class="table-num">$1,840.00</td><td><span class="badge badge-red">3 days</span></td></tr>
+                  <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select REQ-3112"></td>
+                    <td><a href="#apv-detail">REQ-3112 · Software license renewal</a></td><td>Dana Mitchell</td><td class="table-num">$4,200.00</td><td><span class="badge badge-amber">2 days</span></td></tr>
+                  <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select REQ-3118"></td>
+                    <td><a href="#apv-detail">REQ-3118 · Office equipment</a></td><td>Thomas Brennan</td><td class="table-num">$612.50</td><td><span class="badge badge-gray">1 day</span></td></tr>
+                  <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select REQ-3120"></td>
+                    <td><a href="#apv-detail">REQ-3120 · Contractor hours, October</a></td><td>Maria Alvarez</td><td class="table-num">$9,350.00</td><td><span class="badge badge-gray">Today</span></td></tr>
+                  <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select REQ-3121"></td>
+                    <td><a href="#apv-detail">REQ-3121 · Training course</a></td><td>Alex Morgan</td><td class="table-num">$950.00</td><td><span class="badge badge-gray">Today</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card" id="apv-detail" aria-labelledby="apv-detail-title">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="apv-detail-title">REQ-3107 · Conference travel</h2>
+                <p class="card-subtitle">Submitted by Priya Shah on Nov 14, 2026</p>
+              </div>
+            </div>
+            <div class="card-body stack">
+              <dl class="summary-list">
+                <div class="summary-row"><dt>Amount</dt><dd>$1,840.00</dd></div>
+                <div class="summary-row"><dt>Cost center</dt><dd>Research, 4410</dd></div>
+                <div class="summary-row"><dt>Dates</dt><dd>Jan 12 to 15, 2027</dd></div>
+                <div class="summary-row"><dt>Budget left</dt><dd>$6,200.00 of $12,000.00</dd></div>
+              </dl>
+
+              <ol class="stepper" aria-label="Approval steps">
+                <li class="stepper-step is-complete"><span class="stepper-marker" aria-hidden="true">1</span><span class="stepper-label"><span class="sr-only">Completed: </span>Team lead</span></li>
+                <li class="stepper-step is-current" aria-current="step"><span class="stepper-marker" aria-hidden="true">2</span><span class="stepper-label">You</span></li>
+                <li class="stepper-step"><span class="stepper-marker" aria-hidden="true">3</span><span class="stepper-label">Finance</span></li>
+              </ol>
+
+              <h3 style="margin:0;font-size:var(--text-sm);">Comments</h3>
+              <ol class="thread">
+                <li><article class="thread-item">
+                  <span class="avatar avatar-sm" aria-hidden="true"><img src="/images/people/dana-mitchell.webp" alt=""></span>
+                  <div class="thread-content">
+                    <header class="thread-head"><span class="thread-author">Dana Mitchell</span><time class="thread-meta" datetime="2026-11-15T09:30">Nov 15 · Team lead approved</time></header>
+                    <div class="thread-body"><p>Approved. Registration closes on Dec 1, so a quick decision would help.</p></div>
+                  </div>
+                </article></li>
+              </ol>
+
+              <form class="thread-composer" onsubmit="event.preventDefault();">
+                <label class="form-label" for="apv-comment">Comment <span class="text-softer">(required to reject)</span></label>
+                <textarea class="form-textarea" id="apv-comment" rows="3"></textarea>
+                <div class="thread-composer-actions">
+                  <button type="button" class="btn btn-outline">Reject</button>
+                  <button type="submit" class="btn btn-primary">Approve</button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div id="apv-decided" style="padding-top:var(--space-6);">
+        <div class="table-container">
+          <table class="table">
+            <caption class="sr-only">Requests you decided</caption>
+            <thead><tr><th scope="col">Request</th><th scope="col">From</th><th scope="col">Decision</th><th scope="col">Decided</th></tr></thead>
+            <tbody>
+              <tr><td>REQ-3098 · Printer lease</td><td>Thomas Brennan</td><td><span class="badge badge-green">Approved</span></td><td>Nov 13, 2026</td></tr>
+              <tr><td>REQ-3093 · Team offsite</td><td>Maria Alvarez</td><td><span class="badge badge-red">Rejected</span></td><td>Nov 11, 2026</td></tr>
+              <tr><td>REQ-3090 · Laptop replacement</td><td>Alex Morgan</td><td><span class="badge badge-green">Approved</span></td><td>Nov 10, 2026</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="webzicon-ui.js"></script>
+</body>
+</html>

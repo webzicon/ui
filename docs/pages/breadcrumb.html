@@ -1,0 +1,333 @@
+<div class="doc-content" data-slug="breadcrumb" data-title="Breadcrumb">
+  <h1 class="sr-only" tabindex="-1">Breadcrumb — Webzicon UI documentation</h1>
+<section id="breadcrumb-nav" class="doc-section">
+  <h2 class="doc-section-title">Breadcrumb</h2>
+  <p class="doc-requires"><span class="badge badge-gray">JS optional</span><span>Works with the stylesheet alone; <code>webzicon-ui.js</code> adds <code>data-tooltip-overflow</code>. Only the tooltip on a shortened crumb needs it.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A breadcrumb answers two questions at once: where am I, and how do I get back up. It earns its place when a site nests deeply enough that a person can arrive somewhere from a search result and have no idea what sits above them. On a flat site, with three or four top-level areas and no hierarchy underneath, it is decoration, and a clear page heading does the same job with less on screen. It is a trail, not a history: it shows the path through the structure, never the sequence of pages someone happened to visit.</p>
+
+  <div id="breadcrumb-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a breadcrumb when your site nests several levels deep and people can land on an inner page from a search or a shared link. It shows the path up through the structure, so it suits a detail page inside a section inside an area. On a flat site, a clear page heading does the job with less on screen.</p>
+    <p class="doc-section-desc">For a single step back in a journey, use a <a href="?page=links">back link</a> instead. For progress through a fixed set of steps, use a <a href="?page=stepper">stepper</a>, and for the main destinations of the site, a <a href="?page=navbar">navbar</a> or a <a href="?page=sidebar">sidebar</a>.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="breadcrumb-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">The markup is a labeled <code>&lt;nav&gt;</code> around an ordered list, because the order is the meaning. Every step except the last is a link; the last is plain text carrying <code>aria-current="page"</code>, since linking a page to itself is a dead end for anyone who follows it. The separators are drawn in CSS rather than typed into the markup, so a screen reader reads a clean list of names instead of "Home slash Customers slash".</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Preview</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="#breadcrumb-basic">Home</a></li>
+              <li><a href="#breadcrumb-basic">Customers</a></li>
+              <li><a href="#breadcrumb-basic">Rosa Delgado</a></li>
+              <li aria-current="page">Order WZ-2026-0042</li>
+            </ol>
+          </nav>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;nav class="breadcrumb" aria-label="Breadcrumb"&gt;
+  &lt;ol&gt;
+    &lt;li&gt;&lt;a href="#breadcrumb-basic"&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#breadcrumb-basic"&gt;Customers&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#breadcrumb-basic"&gt;Rosa Delgado&lt;/a&gt;&lt;/li&gt;
+    &lt;li aria-current="page"&gt;Order WZ-2026-0042&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="breadcrumb-chevron" class="doc-subsection">
+      <h2 class="doc-subsection-title">Chevrons and a home icon</h2>
+      <p class="doc-section-desc">Add <code>.breadcrumb-chevron</code> for a chevron between the steps instead of a slash, which suits a path through folders. The chevron points along the reading direction, so it turns around in right-to-left text. To use another character, set <code>--breadcrumb-separator</code>, for example <code>--breadcrumb-separator: "›"</code>; either way screen readers skip it. Home can be the library's house icon, with the word in hidden text so it is still announced.</p>
+      <p class="doc-section-desc">A step that changes what is on screen without changing the address, such as a folder in a file panel, should be a <code>&lt;button type="button"&gt;</code> rather than a link with nowhere to go. It takes the same color, hover and focus ring as a link.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Preview</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <nav class="breadcrumb breadcrumb-chevron" aria-label="Folder path">
+            <ol>
+              <li><a href="#breadcrumb-chevron"><span class="icon icon-home" aria-hidden="true"></span><span class="sr-only">Home</span></a></li>
+              <li><a href="#breadcrumb-chevron">Shared files</a></li>
+              <li><a href="#breadcrumb-chevron">Suppliers</a></li>
+              <li aria-current="page">price-list-2026.pdf</li>
+            </ol>
+          </nav>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;nav class="breadcrumb breadcrumb-chevron" aria-label="Folder path"&gt;
+  &lt;ol&gt;
+    &lt;li&gt;&lt;a href="#breadcrumb-chevron"&gt;&lt;span class="icon icon-home" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="sr-only"&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#breadcrumb-chevron"&gt;Shared files&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#breadcrumb-chevron"&gt;Suppliers&lt;/a&gt;&lt;/li&gt;
+    &lt;li aria-current="page"&gt;price-list-2026.pdf&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="breadcrumb-length" class="doc-subsection">
+      <h2 class="doc-subsection-title">How long is too long</h2>
+      <p class="doc-section-desc">Two levels is usually enough to orient someone; four is where a trail starts to wrap on a phone and stops being scannable. When a hierarchy runs deeper than that, shorten the names rather than dropping levels, "Q3 summary" instead of "Third quarter order summary report", because a missing level is worse than a terse one. The list wraps rather than scrolling sideways, so a long trail in a narrow space costs a second line instead of hiding its start.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Preview</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div style="max-width:22rem;">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <ol>
+                <li><a href="#breadcrumb-length">Home</a></li>
+                <li><a href="#breadcrumb-length">Reports</a></li>
+                <li><a href="#breadcrumb-length">2026</a></li>
+                <li><a href="#breadcrumb-length">Quarter 3</a></li>
+                <li aria-current="page">Order summary</li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div style="max-width:22rem;"&gt;
+  &lt;nav class="breadcrumb" aria-label="Breadcrumb"&gt;
+    &lt;ol&gt;
+      &lt;li&gt;&lt;a href="#breadcrumb-length"&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#breadcrumb-length"&gt;Reports&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#breadcrumb-length"&gt;2026&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#breadcrumb-length"&gt;Quarter 3&lt;/a&gt;&lt;/li&gt;
+      &lt;li aria-current="page"&gt;Order summary&lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/nav&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="breadcrumb-collapse" class="doc-subsection">
+      <h2 class="doc-subsection-title">A back step on a phone</h2>
+      <p class="doc-section-desc">Add <code>.breadcrumb-collapse</code> and, when the trail itself is narrower than 30rem, it becomes a single back step to the parent: "‹ Rosa Delgado". The page's heading already names where you are, and the step above is what someone on a phone usually wants. The trail measures its own width, so give it a full-width home rather than a box that shrinks to fit its content. The other crumbs leave the page rather than hide visually, so no invisible link takes keyboard focus; on a wide screen the whole trail is back.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: drag the frame's corner narrower</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-resize">
+            <nav class="breadcrumb breadcrumb-collapse" aria-label="Breadcrumb">
+              <ol>
+                <li><a href="#breadcrumb-collapse">Home</a></li>
+                <li><a href="#breadcrumb-collapse">Customers</a></li>
+                <li><a href="#breadcrumb-collapse">Rosa Delgado</a></li>
+                <li aria-current="page">Order WZ-2026-0042</li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-resize"&gt;
+  &lt;nav class="breadcrumb breadcrumb-collapse" aria-label="Breadcrumb"&gt;
+    &lt;ol&gt;
+      &lt;li&gt;&lt;a href="#breadcrumb-collapse"&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#breadcrumb-collapse"&gt;Customers&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#breadcrumb-collapse"&gt;Rosa Delgado&lt;/a&gt;&lt;/li&gt;
+      &lt;li aria-current="page"&gt;Order WZ-2026-0042&lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/nav&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-callout doc-callout-info">
+    <div>A breadcrumb is not a substitute for a back link. Someone who arrived at an order from a filtered list wants that list back, with its filters intact, and a breadcrumb sends them to the unfiltered parent instead. Offer both when the difference matters.</div>
+  </div>
+
+  <div id="breadcrumb-truncate" class="doc-subsection">
+    <h2 class="doc-subsection-title">On one line, in a tight space</h2>
+    <p class="doc-section-desc">When the trail lives in a top bar or a toolbar, where it must not wrap, add <code>.breadcrumb-truncate</code> to the <code>&lt;nav&gt;</code>. The trail stays on one line. The ancestors give way first, each cut with an ellipsis down to <code>--breadcrumb-crumb-min</code> (3.5em, separator included), and the current crumb shrinks only after all of them have, so the place you are in is the last thing to go. It works inside a flex row with no script, and it sets <code>min-width: 0</code> on itself so the row can squeeze it.</p>
+    <p class="doc-section-desc">Give the trail at least as much room as its crumbs at their minimum: the number of crumbs times <code>--breadcrumb-crumb-min</code>, so 14em for four crumbs at the default minimum. Below that every crumb is already at its minimum, and the trail overflows its box onto whatever comes next. A <code>min-width</code> on the area that holds it, or a smaller <code>--breadcrumb-crumb-min</code>, keeps it whole.</p>
+    <p class="doc-section-desc">The full names stay in the page, so a screen reader still reads every crumb in full. For sighted readers, add <code>data-tooltip-overflow</code> to each <code>&lt;li&gt;</code>: the crumb then shows its name in a tooltip on hover or focus, and only while it is cut short. A crumb that is a <code>&lt;button&gt;</code> truncates itself, so put the attribute on the button instead. A crumb in plain text cannot take keyboard focus, so a keyboard user never sees its tooltip; when the full names matter, make the ancestors links or buttons.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it: drag the frame's corner narrower, then hover a cut crumb</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-resize" style="width:25rem;display:flex;">
+          <nav class="breadcrumb breadcrumb-chevron breadcrumb-truncate" aria-label="Folder path">
+            <ol>
+              <li data-tooltip-overflow><a href="#breadcrumb-truncate">Shared files</a></li>
+              <li data-tooltip-overflow><a href="#breadcrumb-truncate">Suppliers</a></li>
+              <li data-tooltip-overflow><a href="#breadcrumb-truncate">Harbor Candle Company</a></li>
+              <li aria-current="page" data-tooltip-overflow>price-list-autumn-2026.pdf</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-resize" style="width:25rem;display:flex;"&gt;
+  &lt;nav class="breadcrumb breadcrumb-chevron breadcrumb-truncate" aria-label="Folder path"&gt;
+    &lt;ol&gt;
+      &lt;li data-tooltip-overflow&gt;&lt;a href="#breadcrumb-truncate"&gt;Shared files&lt;/a&gt;&lt;/li&gt;
+      &lt;li data-tooltip-overflow&gt;&lt;a href="#breadcrumb-truncate"&gt;Suppliers&lt;/a&gt;&lt;/li&gt;
+      &lt;li data-tooltip-overflow&gt;&lt;a href="#breadcrumb-truncate"&gt;Harbor Candle Company&lt;/a&gt;&lt;/li&gt;
+      &lt;li aria-current="page" data-tooltip-overflow&gt;price-list-autumn-2026.pdf&lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/nav&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="breadcrumb-context" class="doc-subsection">
+    <h2 class="doc-subsection-title">In a page header</h2>
+    <p class="doc-section-desc">A breadcrumb usually belongs immediately above the page title, inside the <a href="?page=page-header">page header</a>, where it reads as a line of context rather than a piece of navigation competing with the heading. Put it in the header's title block, above the heading, where the header spaces it from the title by itself. Do not make it a direct child of <code>.page-header</code>, which is a row with the title at one end and the actions at the other, and would set the trail beside the title. Keep it in the same place on every page: a trail that moves is one more thing to find each time.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Preview</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="page-header" style="margin-bottom:0;">
+          <div>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <ol>
+                <li><a href="#breadcrumb-context">Home</a></li>
+                <li><a href="#breadcrumb-context">Orders</a></li>
+                <li aria-current="page">WZ-2026-0042</li>
+              </ol>
+            </nav>
+            <h3 class="page-header-title">Order WZ-2026-0042</h3>
+            <div class="page-header-meta"><span class="badge badge-blue">Packing</span><span>Placed Aug 14, 2026 by Rosa Delgado</span></div>
+          </div>
+          <div class="page-header-actions">
+            <button type="button" class="btn btn-outline">Print packing slip</button>
+            <button type="button" class="btn btn-primary">Mark as shipped</button>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="page-header" style="margin-bottom:0;"&gt;
+  &lt;div&gt;
+    &lt;nav class="breadcrumb" aria-label="Breadcrumb"&gt;
+      &lt;ol&gt;
+        &lt;li&gt;&lt;a href="#breadcrumb-context"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#breadcrumb-context"&gt;Orders&lt;/a&gt;&lt;/li&gt;
+        &lt;li aria-current="page"&gt;WZ-2026-0042&lt;/li&gt;
+      &lt;/ol&gt;
+    &lt;/nav&gt;
+    &lt;h3 class="page-header-title"&gt;Order WZ-2026-0042&lt;/h3&gt;
+    &lt;div class="page-header-meta"&gt;&lt;span class="badge badge-blue"&gt;Packing&lt;/span&gt;&lt;span&gt;Placed Aug 14, 2026 by Rosa Delgado&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="page-header-actions"&gt;
+    &lt;button type="button" class="btn btn-outline"&gt;Print packing slip&lt;/button&gt;
+    &lt;button type="button" class="btn btn-primary"&gt;Mark as shipped&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="breadcrumb-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The <code>aria-label</code> on the <code>&lt;nav&gt;</code> is what distinguishes this landmark from the main navigation when someone lists the landmarks on a page, so it is not optional; two unlabeled navs are indistinguishable. The ordered list tells a screen reader how many steps there are and which one it is on, which is why the separators stay in CSS and out of the markup. <code>aria-current="page"</code> marks the end of the trail; the heavier weight is the visual half of the same statement and means nothing on its own.</p>
+    <p class="doc-section-desc">Every link takes a visible focus ring, and because the trail is a plain list of links there is nothing else to learn: <kbd>Tab</kbd> moves along it and <kbd>Enter</kbd> follows a step. That is the whole keyboard contract, and it is why this component needs no JavaScript at all.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Classes</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;nav class="breadcrumb" aria-label="Breadcrumb"&gt;
+    &lt;ol&gt;
+        &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/customers"&gt;Customers&lt;/a&gt;&lt;/li&gt;
+        &lt;li aria-current="page"&gt;Rosa Delgado&lt;/li&gt;
+    &lt;/ol&gt;
+&lt;/nav&gt;
+
+&lt;!-- class="breadcrumb breadcrumb-chevron": chevrons between steps
+     class="breadcrumb breadcrumb-collapse": a back step when narrow
+     class="breadcrumb breadcrumb-truncate": one line, ancestors cut first --&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<section id="breadcrumb-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Breadcrumb classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.breadcrumb</code></td><td>Component</td><td class="desc"></td></tr>
+        <tr><td><code>.breadcrumb-chevron</code></td><td>Modifier, with <code>.breadcrumb</code></td><td class="desc"></td></tr>
+        <tr><td><code>.breadcrumb-collapse</code></td><td>Modifier, with <code>.breadcrumb</code></td><td class="desc"></td></tr>
+        <tr><td><code>.breadcrumb-truncate</code></td><td>Modifier, with <code>.breadcrumb</code></td><td class="desc"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="breadcrumb-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="breadcrumb-js-tooltip" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.tooltip</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// call it yourself — after adding markup, or to drive it
+WebziconUI.tooltip.hide();</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-tooltip</code></td><td>Option</td><td class="desc"><span class="doc-api-todo">Not yet described.</span></td></tr>
+        <tr><td><code>data-tooltip-expanded</code></td><td>Option</td><td class="desc">Keeps the tooltip while the control is expanded, for a control whose expanded state opens nothing over it, such as a splitter's collapse button.</td></tr>
+        <tr><td><code>data-tooltip-overflow</code></td><td>Option</td><td class="desc"><span class="doc-api-todo">Not yet described.</span></td></tr>
+        <tr><td><code>data-tooltip-pos</code></td><td>Option</td><td class="desc"><span class="doc-api-todo">Not yet described.</span></td></tr>
+        <tr><td><code>data-tooltip-title</code></td><td>Option</td><td class="desc"><span class="doc-api-todo">Not yet described.</span></td></tr>
+        <tr><td><code>data-placement</code></td><td>State</td><td class="desc">Written by the library — style or assert against it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/breadcrumb.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Breadcrumb&amp;body=Page%3A%20Breadcrumb%20(%3Fpage%3Dbreadcrumb)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fbreadcrumb.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=back-to-top">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Back to Top</span>
+      <span class="doc-pager-group">Navigation</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=command-palette">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Command Palette</span>
+      <span class="doc-pager-group">Navigation</span>
+    </a>
+</nav>
+</div>

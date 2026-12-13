@@ -1,0 +1,102 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # pages.yml runs these same gates before it deploys
+  workflow_call:
+
+# read-only: CI checks code and never writes to the repository, so a pull
+# request from a fork gets no token that could change anything
+permissions:
+  contents: read
+
+jobs:
+  build-lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # No path list: it named four things and the build now writes eight,
+      # so the newer ones (the landing page, site.js, the sitemap, robots.txt,
+      # the search index) could drift without CI noticing. Checking the whole
+      # tree cannot fall behind, and the build is deterministic - nothing it
+      # writes depends on the date or the machine.
+      - name: Build and verify the committed output matches a fresh build
+        run: |
+          npm run build
+          git diff --exit-code || {
+            echo "::error::Generated files are out of date - run 'npm run build' and commit the result."
+            exit 1
+          }
+
+      - name: Lint CSS and JavaScript
+        run: npm run lint
+
+  # Windows, because the layout tests measure how text fits, and the library
+  # uses the system font stack: they were written against Segoe UI, and the
+  # wider Linux fonts on an Ubuntu runner wrap text differently. Making the
+  # layouts hold up with wider fonts, and moving back to Ubuntu, is planned.
+  #
+  # One job per engine: the whole suite in one Windows job ran past five
+  # hours and lost its runner. Split, each runner carries a third of the
+  # load, the three run at once, and a stuck engine fails on its own time
+  # limit with its log and report kept.
+  test:
+    needs: build-lint
+    runs-on: windows-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    name: test (${{ matrix.engine }})
+    defaults:
+      run:
+        # bash syntax below; Windows runners default to PowerShell
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # the tests read the built files; the build-lint job has already
+      # proved they match the committed ones
+      - name: Build
+        run: npm run build
+
+      - name: Install Playwright's ${{ matrix.engine }}
+        run: npx playwright install --with-deps ${{ matrix.engine }}
+
+      # --global-timeout stops Playwright itself ten minutes before the job
+      # limit, so the report below is still written and uploaded.
+      - name: Accessibility and keyboard tests (${{ matrix.engine }})
+        run: npx playwright test --project=${{ matrix.engine }} --global-timeout=8400000
+
+      # The report and the traces of retried tests, so a failure that only
+      # happens on the runner can be diagnosed without reproducing it.
+      - name: Upload the test report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report-${{ matrix.engine }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14

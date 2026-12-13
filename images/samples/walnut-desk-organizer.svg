@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">
+  <title>Walnut desk organizer</title>
+  <rect width="360" height="360" fill="#f4efe8"/>
+  <ellipse cx="180" cy="292" rx="132" ry="14" fill="#000" opacity="0.08"/>
+  <!-- pencils and a ruler standing in the tall compartment -->
+  <rect x="86" y="92" width="12" height="96" rx="2" fill="#e0a526"/>
+  <polygon points="86,92 98,92 92,76" fill="#f2d9a8"/>
+  <polygon points="89.5,82 94.5,82 92,76" fill="#3b3b3b"/>
+  <rect x="104" y="104" width="12" height="84" rx="2" fill="#3f7bd9"/>
+  <polygon points="104,104 116,104 110,88" fill="#f2d9a8"/>
+  <polygon points="107.5,94 112.5,94 110,88" fill="#3b3b3b"/>
+  <rect x="122" y="86" width="16" height="102" rx="1" fill="#d9d4cb"/>
+  <path d="M122 98h8M122 110h5M122 122h8M122 134h5M122 146h8M122 158h5M122 170h8" stroke="#8a8478" stroke-width="1.5"/>
+  <!-- notes in the middle slot -->
+  <rect x="160" y="132" width="76" height="60" rx="3" fill="#fff8d6"/>
+  <rect x="166" y="124" width="76" height="60" rx="3" fill="#ffe98f"/>
+  <!-- the organizer: walnut body with three compartments -->
+  <path d="M60 188h240v90a10 10 0 0 1-10 10H70a10 10 0 0 1-10-10z" fill="#7a4b2a"/>
+  <rect x="60" y="180" width="240" height="14" rx="4" fill="#94603a"/>
+  <rect x="148" y="166" width="100" height="22" rx="4" fill="#94603a"/>
+  <rect x="148" y="160" width="100" height="8" rx="3" fill="#a8714a"/>
+  <rect x="72" y="152" width="70" height="36" rx="4" fill="#94603a"/>
+  <rect x="72" y="146" width="70" height="8" rx="3" fill="#a8714a"/>
+  <path d="M70 212c40 6 90-4 130 2s70 0 90-4M68 238c50 8 100-6 150 0s50 2 74-2M70 262c44 4 86-6 126-2s72 6 96 0" stroke="#5f3a20" stroke-width="2" fill="none" opacity="0.5"/>
+  <rect x="254" y="168" width="34" height="20" rx="4" fill="#94603a"/>
+  <circle cx="271" cy="164" r="9" fill="#c9c3b8"/>
+  <circle cx="271" cy="164" r="4" fill="#9a948a"/>
+</svg>

@@ -1,0 +1,159 @@
+<section id="brand-logos" class="doc-section">
+  <h2 class="doc-section-title">Brand Logos</h2>
+  <p class="doc-section-desc">Logos for the services an application links to or integrates with: social networks, developer platforms, languages and databases, cloud and payment services, operating systems and browsers, and AI products. They live in their own optional stylesheet, <code>webzicon-brands.css</code>, apart from the <a href="icons.html">line icons</a>, because a logo is a different thing from an icon: a filled mark that belongs to a company, with rules about how it may be used. Each logo is the same <code>icon</code> element with a <code>brand-</code> class, so it sizes, colors and sits inside buttons and links exactly as the line icons do. The drawings come from <a href="https://simpleicons.org">Simple Icons</a>.</p>
+
+  <div id="brand-logos-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a brand logo when you link to, sign in with, or integrate with a named outside service, and the logo helps someone recognize it: a list of connected accounts, a "View on GitHub" link, a row of social links in a <a href="footer.html">footer</a>. Keep the brand's name beside it as text.</p>
+    <p class="doc-section-desc">For your own interface's actions and status, use the <a href="icons.html">line icons</a> instead. Never use a brand's logo as your own branding or to decorate something unrelated to that brand. When the guidelines are unclear, the brand's name as plain text is always safe.</p>
+    <div class="callout callout-warning"><span class="callout-title">Every logo here is a trademark of its owner</span>The drawings are free to use, but the brands are not: follow each brand's own guidelines, linked under its logo below. They generally allow an unaltered logo that links to the brand's own service, and forbid changing the mark, using it as your own branding, or suggesting the brand endorses you. When in doubt, use the brand's name as text.</div>
+  </div>
+
+  <div id="brand-use" class="doc-subsection">
+    <h2 class="doc-subsection-title">Using a logo</h2>
+    <p class="doc-section-desc">Link <code>webzicon-brands.css</code> after <code>webzicon-ui.css</code>. Beside the brand's name, a logo is decoration: mark it <code>aria-hidden="true"</code>. Order Desk's list of connected services below names each service in words, so every logo there is decoration.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Order Desk connected services</span></div>
+      <div class="doc-example-preview">
+        <ul class="list-rows doc-bl-services">
+          <li class="list-row">
+            <span class="icon brand-stripe brand-color icon-md" aria-hidden="true"></span>
+            <div class="list-row-main">
+              <span class="list-row-title">Stripe</span>
+              <span class="list-row-meta"><span>Card payments</span><span>Connected 11/02/2026 by Alex Morgan</span></span>
+            </div>
+            <div class="list-row-end"><span class="badge badge-green">Connected</span><button type="button" class="btn btn-outline btn-sm" aria-label="Disconnect Stripe">Disconnect</button></div>
+          </li>
+          <li class="list-row">
+            <span class="icon brand-paypal brand-color icon-md" aria-hidden="true"></span>
+            <div class="list-row-main">
+              <span class="list-row-title">PayPal</span>
+              <span class="list-row-meta"><span>PayPal checkout</span><span>Not connected</span></span>
+            </div>
+            <div class="list-row-end"><button type="button" class="btn btn-primary btn-sm" aria-label="Connect PayPal">Connect</button></div>
+          </li>
+          <li class="list-row">
+            <span class="icon brand-gmail brand-color icon-md" aria-hidden="true"></span>
+            <div class="list-row-main">
+              <span class="list-row-title">Gmail</span>
+              <span class="list-row-meta"><span>Order confirmations and shipping emails</span><span>Connected 10/14/2026 by Dana Mitchell</span></span>
+            </div>
+            <div class="list-row-end"><span class="badge badge-green">Connected</span><button type="button" class="btn btn-outline btn-sm" aria-label="Disconnect Gmail">Disconnect</button></div>
+          </li>
+          <li class="list-row">
+            <span class="icon brand-google-drive brand-color icon-md" aria-hidden="true"></span>
+            <div class="list-row-main">
+              <span class="list-row-title">Google Drive</span>
+              <span class="list-row-meta"><span>Invoices saved to the Order Desk folder</span><span>Connected 10/14/2026 by Dana Mitchell</span></span>
+            </div>
+            <div class="list-row-end"><span class="badge badge-green">Connected</span><button type="button" class="btn btn-outline btn-sm" aria-label="Disconnect Google Drive">Disconnect</button></div>
+          </li>
+        </ul>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <p class="doc-section-desc">On its own, as in a row of profile links in a footer, the logo is the only name the link has. Label the <em>link</em> with the brand and what it leads to, and give it a <a href="tooltip.html">tooltip</a> so sighted mouse and keyboard users can read that name too. Hover or tab to the links below.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Order Desk on social media</span></div>
+      <div class="doc-example-preview">
+        <div class="stack" style="gap:1rem;">
+          <div class="cluster">
+            <a class="btn btn-outline" href="#brand-use"><span class="icon brand-github" aria-hidden="true"></span>View on GitHub</a>
+            <a class="btn btn-outline" href="#brand-use"><span class="icon brand-discord" aria-hidden="true"></span>Join the Discord</a>
+          </div>
+          <div class="cluster" style="gap:0.25rem;">
+            <a class="btn-icon" href="#brand-use" aria-label="Order Desk on YouTube" data-tooltip-title="YouTube" data-tooltip="Order Desk's how-to videos"><span class="icon brand-youtube" aria-hidden="true"></span></a>
+            <a class="btn-icon" href="#brand-use" aria-label="Order Desk on Bluesky" data-tooltip-title="Bluesky" data-tooltip="Release news and tips"><span class="icon brand-bluesky" aria-hidden="true"></span></a>
+            <a class="btn-icon" href="#brand-use" aria-label="Order Desk on Mastodon" data-tooltip-title="Mastodon" data-tooltip="Release news and tips"><span class="icon brand-mastodon" aria-hidden="true"></span></a>
+            <a class="btn-icon" href="#brand-use" aria-label="Order Desk on GitHub" data-tooltip-title="GitHub" data-tooltip="Source code and issue tracker"><span class="icon brand-github" aria-hidden="true"></span></a>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <p class="doc-section-desc">A few logos are a <em>wordmark</em>: the brand's name spelled out, such as Zoom's. At icon size the letters are too small to read, so show a wordmark at <code>icon-xl</code> or larger, or write the name instead. Its tile in the set below says so.</p>
+  </div>
+
+  <span id="brand-colour" aria-hidden="true"></span><!-- spelling-allow: the earlier spelling of this anchor, kept so old links still land here -->
+  <div id="brand-color" class="doc-subsection">
+    <h2 class="doc-subsection-title">Official colors</h2>
+    <p class="doc-section-desc">A logo takes the text color by default, which suits most interfaces and every theme. Add <code>brand-color</code> for the brand's official color. The stylesheet applies it only where it stays clearly visible, at least 3:1 against the page in the current theme (the WCAG minimum for meaningful graphics), and uses the text color everywhere else. That is why GitHub's near-black mark turns light in the dark theme instead of disappearing, why Claude's orange gives way on the light page but not the dark one, and why high contrast and Windows High Contrast always show logos in the text color.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Text color, then brand-color</span></div>
+      <div class="doc-example-preview">
+        <dl class="doc-bl-rows">
+          <dt>Text color</dt>
+          <dd class="cluster">
+            <span class="icon brand-github icon-xl" role="img" aria-label="GitHub"></span>
+            <span class="icon brand-youtube icon-xl" role="img" aria-label="YouTube"></span>
+            <span class="icon brand-claude icon-xl" role="img" aria-label="Claude"></span>
+            <span class="icon brand-discord icon-xl" role="img" aria-label="Discord"></span>
+            <span class="icon brand-postgresql icon-xl" role="img" aria-label="PostgreSQL"></span>
+          </dd>
+          <dt><code>brand-color</code></dt>
+          <dd class="cluster">
+            <span class="icon brand-github brand-color icon-xl" role="img" aria-label="GitHub"></span>
+            <span class="icon brand-youtube brand-color icon-xl" role="img" aria-label="YouTube"></span>
+            <span class="icon brand-claude brand-color icon-xl" role="img" aria-label="Claude"></span>
+            <span class="icon brand-discord brand-color icon-xl" role="img" aria-label="Discord"></span>
+            <span class="icon brand-postgresql brand-color icon-xl" role="img" aria-label="PostgreSQL"></span>
+          </dd>
+        </dl>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <p class="doc-section-desc">The second row follows the theme you are reading in. This table shows what <code>brand-color</code> gives the same five logos in each theme, so you can see the fallback without switching:</p>
+    {{BRAND_COLOR_TABLE:github,youtube,claude,discord,postgresql}}
+    <p class="doc-section-desc">"Sign in with…" buttons are a special case. Google, Apple, GitHub and most identity providers publish an official sign-in button and require it, often with exact colors, spacing and wording. Use theirs for sign-in, and these logos for links and integrations.</p>
+  </div>
+
+  <div id="brand-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The same rules as the line icons. A logo beside the brand's name is <code>aria-hidden="true"</code>; a logo standing alone is <code>role="img"</code> with the brand's name as <code>aria-label</code>; inside an icon-only link or button, label the control instead, and add a tooltip. Color is never the only thing that tells two logos apart, because each mark has its own shape, and the official colors are dropped wherever they would fall below 3:1. Logos are never mirrored in right-to-left text, since a trademark is drawn one way.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Classes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;link rel="stylesheet" href="webzicon-ui.css"&gt;
+&lt;link rel="stylesheet" href="webzicon-brands.css"&gt;
+
+&lt;!-- beside the name: decoration --&gt;
+&lt;span class="icon brand-stripe" aria-hidden="true"&gt;&lt;/span&gt; Stripe
+
+&lt;!-- standing alone: the logo carries the name --&gt;
+&lt;span class="icon brand-claude" role="img" aria-label="Claude"&gt;&lt;/span&gt;
+
+&lt;!-- an icon-only link: label the link, and give it a tooltip --&gt;
+&lt;a class="btn-icon" href="…" aria-label="Order Desk on YouTube" data-tooltip-title="YouTube"&gt;
+    &lt;span class="icon brand-youtube" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;/a&gt;
+
+&lt;!-- official color, where it stays visible in the current theme --&gt;
+&lt;span class="icon brand-youtube brand-color" aria-hidden="true"&gt;&lt;/span&gt;
+
+&lt;!-- sizes as for icons: icon-xs to icon-xl, or --icon-size; a wordmark at icon-xl or more --&gt;</pre></div>
+    </div>
+  </div>
+
+  <div id="brand-set" class="doc-subsection">
+    <h2 class="doc-subsection-title">The set</h2>
+    <p class="doc-section-desc">Each tile shows the logo in the text color and with <code>brand-color</code>, the class to use, and a link to the brand's own guidelines where it publishes them; those links leave this site. Search by brand or group, or jump to a group, and select a class name to copy the logo's markup. The set grows the same way as the icons: a line in <code>icons/brands.json</code> and the normal build (see <code>maintainer_guide.md</code>).</p>
+    <div data-doc-gallery="logos">
+    <div class="doc-ic-tools">
+      <div class="form-search">
+        <span class="search-icon" aria-hidden="true"><span class="icon icon-search"></span></span>
+        <input type="search" id="doc-bl-search" class="form-input doc-ic-search" placeholder="Search, such as stripe" aria-label="Search the logos" aria-controls="doc-bl-results">
+      </div>
+      <p class="doc-ic-count" id="doc-bl-count" aria-live="polite">{{BRAND_COUNT}} logos</p>
+    </div>
+    <div class="doc-ic-results" id="doc-bl-results">
+    <p class="doc-ic-empty" hidden>No logos match. The brand may be in the list of logos that are not available, below.</p>
+    {{BRAND_GALLERY}}
+    </div>
+    </div>
+  </div>
+
+  <div id="brand-missing" class="doc-subsection">
+    <h2 class="doc-subsection-title">Not available, and why</h2>
+    <p class="doc-section-desc">Some well-known brands are not here because their owners have asked Simple Icons to remove them, and their own press kits either forbid redistribution or set terms an open-source library cannot pass on. A few that Simple Icons does carry are left out on purpose, because their license cannot travel with this MIT-licensed library. Three are included under a license that asks for credit. This table lists all of them and what to do about each.</p>
+    {{BRANDS_UNAVAILABLE}}
+  </div>
+</section>

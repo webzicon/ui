@@ -1,0 +1,762 @@
+{
+  "groups": [
+    {
+      "title": "Getting Started",
+      "pages": [
+        {
+          "slug": "index",
+          "title": "Introduction"
+        },
+        {
+          "slug": "install",
+          "title": "Installation",
+          "jsApi": [
+            "destroy",
+            "leave",
+            "observe",
+            "refresh",
+            "unobserve"
+          ]
+        },
+        {
+          "slug": "packages",
+          "title": "Packages",
+          "guide": true
+        },
+        {
+          "slug": "starter",
+          "title": "Starter Page",
+          "guide": true
+        },
+        {
+          "slug": "accessibility",
+          "title": "Accessibility"
+        },
+        {
+          "slug": "templates",
+          "title": "Page Templates"
+        },
+        {
+          "slug": "changelog",
+          "title": "Changelog",
+          "guide": true
+        }
+      ]
+    },
+    {
+      "title": "Theming & Customization",
+      "pages": [
+        {
+          "slug": "themes",
+          "package": "theming",
+          "title": "Themes"
+        },
+        {
+          "slug": "theme-generator",
+          "package": "theming",
+          "title": "Theme Generator"
+        },
+        {
+          "slug": "styles",
+          "package": "theming",
+          "title": "Styles",
+          "anatomy": false
+        },
+        {
+          "slug": "design-tokens",
+          "title": "Design Tokens",
+          "anatomy": false
+        },
+        {
+          "slug": "typography",
+          "title": "Typography",
+          "anatomy": false
+        },
+        {
+          "slug": "density",
+          "title": "Density"
+        },
+        {
+          "slug": "sizing",
+          "title": "Sizing"
+        },
+        {
+          "slug": "font-size",
+          "title": "Font-Size Control"
+        },
+        {
+          "slug": "print-styles",
+          "title": "Print Styles"
+        }
+      ]
+    },
+    {
+      "title": "Guides",
+      "pages": [
+        {
+          "slug": "react",
+          "title": "React and Other Frameworks",
+          "jsReference": false
+        },
+        {
+          "slug": "blazor",
+          "title": "Blazor",
+          "jsReference": false
+        },
+        {
+          "slug": "server-rendering",
+          "title": "Server-Rendered Pages",
+          "jsReference": false
+        },
+        {
+          "slug": "browser-support",
+          "title": "Browser Support",
+          "jsReference": false
+        },
+        {
+          "slug": "content-security-policy",
+          "title": "Content Security Policy",
+          "jsReference": false
+        },
+        {
+          "slug": "troubleshooting",
+          "title": "Troubleshooting",
+          "jsReference": false
+        },
+        {
+          "slug": "api-index",
+          "title": "API and Events Index",
+          "jsReference": false
+        }
+      ]
+    },
+    {
+      "title": "Layout",
+      "pages": [
+        {
+          "slug": "app-shell",
+          "alsoUses": [
+            "data"
+          ],
+          "title": "App Shell",
+          "js": "optional",
+          "jsNote": "The layout is pure CSS; only resizable drawers (data-resizable) need it."
+        },
+        {
+          "slug": "layout-utilities",
+          "title": "Layout Utilities",
+          "anatomy": false
+        },
+        {
+          "slug": "board",
+          "package": "patterns",
+          "alsoUses": [
+            "drag"
+          ],
+          "title": "Board",
+          "js": "optional",
+          "jsNote": "The board is CSS; only dragging cards between columns needs it."
+        },
+        {
+          "slug": "splitter",
+          "package": "splitter",
+          "title": "Splitter"
+        },
+        {
+          "slug": "cards",
+          "alsoUses": [
+            "patterns",
+            "data-viz",
+            "flair"
+          ],
+          "title": "Cards",
+          "js": "optional",
+          "jsNote": "Only the count-up value and the flip card need it."
+        },
+        {
+          "slug": "accordion",
+          "alsoUses": [
+            "patterns"
+          ],
+          "title": "Accordion",
+          "js": "optional",
+          "jsNote": "A plain accordion needs none of it; keeping one section always open, the expander toggle and select-all need it."
+        },
+        {
+          "slug": "page-header",
+          "title": "Page Header",
+          "jsReference": false
+        },
+        {
+          "slug": "footer",
+          "title": "Footer"
+        },
+        {
+          "slug": "dividers",
+          "alsoUses": [
+            "flair"
+          ],
+          "title": "Dividers",
+          "js": "optional",
+          "jsNote": "Only a beam that follows the pointer needs it.",
+          "anatomy": false
+        },
+        {
+          "slug": "border-beam",
+          "package": "flair",
+          "title": "Border Beam"
+        }
+      ]
+    },
+    {
+      "title": "Actions",
+      "pages": [
+        {
+          "slug": "buttons",
+          "alsoUses": [
+            "theming"
+          ],
+          "title": "Buttons",
+          "js": "optional",
+          "jsNote": "Only the toggle variant (data-wz-toggle) needs it.",
+          "anatomy": false
+        },
+        {
+          "slug": "button-group",
+          "title": "Button Group",
+          "js": "optional",
+          "jsNote": "A plain group and the radio-group segmented control are CSS; only <code>data-segmented</code> on a button group needs it."
+        },
+        {
+          "slug": "menu",
+          "package": "navigation",
+          "title": "Action Menu"
+        },
+        {
+          "slug": "dropdowns",
+          "alsoUses": [
+            "forms",
+            "patterns"
+          ],
+          "title": "Dropdowns"
+        },
+        {
+          "slug": "toolbar",
+          "package": "navigation",
+          "title": "Toolbar"
+        },
+        {
+          "slug": "copy-button",
+          "title": "Copy Button",
+          "js": "js",
+          "jsNote": "Without it the button does nothing; the copy action is the JavaScript."
+        },
+        {
+          "slug": "bulk-action-bar",
+          "package": "data",
+          "title": "Bulk Action Bar"
+        },
+        {
+          "slug": "drag-and-drop",
+          "package": "drag",
+          "title": "Drag and Drop"
+        }
+      ]
+    },
+    {
+      "title": "Overlays",
+      "pages": [
+        {
+          "slug": "modals",
+          "title": "Modals",
+          "jsApi": [
+            "modal"
+          ]
+        },
+        {
+          "slug": "drawer",
+          "title": "Drawer",
+          "jsApi": [
+            "drawer"
+          ],
+          "js": "js",
+          "jsUses": [
+            "WebziconUI.modal"
+          ],
+          "jsNote": "A drawer opens and closes through the same script as a modal."
+        },
+        {
+          "slug": "popover",
+          "title": "Popover"
+        },
+        {
+          "slug": "tooltip",
+          "title": "Tooltip",
+          "jsApi": [
+            "tooltip"
+          ],
+          "js": "js",
+          "jsUses": [
+            "data-tooltip"
+          ],
+          "jsNote": "The script creates, places and dismisses every tooltip."
+        },
+        {
+          "slug": "confirm",
+          "title": "Confirm Dialog",
+          "jsUses": [
+            "WebziconUI.confirm"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Data Display",
+      "pages": [
+        {
+          "slug": "tables",
+          "package": "data",
+          "title": "Tables",
+          "js": "optional",
+          "jsNote": "Plain tables are CSS; sorting, selection, expandable rows, and row navigation need it."
+        },
+        {
+          "slug": "property-grid",
+          "package": "property-grid",
+          "title": "Property Grid"
+        },
+        {
+          "slug": "charts",
+          "package": "data-viz",
+          "alsoUses": [
+            "data-viz-extra"
+          ],
+          "title": "Charts"
+        },
+        {
+          "slug": "calendar",
+          "package": "forms",
+          "alsoUses": [
+            "patterns"
+          ],
+          "title": "Calendar"
+        },
+        {
+          "slug": "timeline",
+          "package": "data",
+          "title": "Timeline"
+        },
+        {
+          "slug": "summary-list",
+          "alsoUses": [
+            "patterns"
+          ],
+          "title": "Summary List"
+        },
+        {
+          "slug": "list-group",
+          "alsoUses": [
+            "patterns"
+          ],
+          "title": "List Group"
+        },
+        {
+          "slug": "badges",
+          "alsoUses": [
+            "patterns",
+            "data",
+            "forms"
+          ],
+          "title": "Badges",
+          "jsReference": false
+        },
+        {
+          "slug": "avatar",
+          "alsoUses": [
+            "patterns"
+          ],
+          "title": "Avatar",
+          "jsReference": false
+        },
+        {
+          "slug": "status-dots",
+          "title": "Status Indicators"
+        },
+        {
+          "slug": "code-block",
+          "package": "content",
+          "title": "Code Block & Kbd",
+          "js": "optional",
+          "jsNote": "Syntax highlighting is the JavaScript; the plain block is CSS."
+        },
+        {
+          "slug": "filter-bar",
+          "package": "data",
+          "alsoUses": [
+            "patterns"
+          ],
+          "title": "Filter Bar & Chips",
+          "js": "optional",
+          "jsNote": "Only the chips that toggle, dismiss and clear need it."
+        },
+        {
+          "slug": "comment-thread",
+          "package": "patterns",
+          "title": "Comment Thread"
+        },
+        {
+          "slug": "permission-matrix",
+          "package": "data",
+          "title": "Permission Matrix"
+        },
+        {
+          "slug": "meter",
+          "package": "patterns",
+          "title": "Meter"
+        }
+      ]
+    },
+    {
+      "title": "Content",
+      "pages": [
+        {
+          "slug": "alerts",
+          "title": "Alerts",
+          "js": "optional",
+          "jsNote": "Dismissible alerts need it for the close button."
+        },
+        {
+          "slug": "callout",
+          "title": "Callout",
+          "js": "optional",
+          "jsNote": "Only dismissible callouts need it."
+        },
+        {
+          "slug": "site-banner",
+          "title": "Site Banner",
+          "js": "optional",
+          "jsNote": "Only the dismiss button and the offline banner need it.",
+          "jsApi": [
+            "offlineBanner"
+          ]
+        },
+        {
+          "slug": "confirmation-panel",
+          "title": "Confirmation Panel"
+        },
+        {
+          "slug": "prose",
+          "package": "content",
+          "title": "Prose"
+        },
+        {
+          "slug": "media-frame",
+          "package": "content",
+          "title": "Media Frame"
+        },
+        {
+          "slug": "icons",
+          "alsoUses": [
+            "patterns"
+          ],
+          "title": "Icons",
+          "jsNote": "Also link <code>webzicon-icons.css</code>, the optional icon stylesheet."
+        },
+        {
+          "slug": "brand-logos",
+          "title": "Brand Logos",
+          "jsNote": "Also link <code>webzicon-brands.css</code>, the optional brand stylesheet."
+        }
+      ]
+    },
+    {
+      "title": "Forms",
+      "pages": [
+        {
+          "slug": "inputs",
+          "title": "Inputs"
+        },
+        {
+          "slug": "select",
+          "title": "Select"
+        },
+        {
+          "slug": "textarea",
+          "title": "Textarea"
+        },
+        {
+          "slug": "checkbox-radio",
+          "title": "Checkbox & Radio"
+        },
+        {
+          "slug": "switch",
+          "title": "Switch"
+        },
+        {
+          "slug": "input-group",
+          "title": "Input Group"
+        },
+        {
+          "slug": "fieldset",
+          "title": "Fieldset & Legend"
+        },
+        {
+          "slug": "form-layout",
+          "title": "Form Layout"
+        },
+        {
+          "slug": "validation",
+          "title": "Validation"
+        },
+        {
+          "slug": "char-counter",
+          "title": "Character Counter"
+        },
+        {
+          "slug": "password",
+          "title": "Password Input"
+        },
+        {
+          "slug": "file-upload",
+          "package": "forms",
+          "title": "File Upload"
+        },
+        {
+          "slug": "wizard",
+          "alsoUses": [
+            "forms"
+          ],
+          "title": "Wizard"
+        }
+      ]
+    },
+    {
+      "title": "Pickers & Rich Inputs",
+      "pages": [
+        {
+          "slug": "autocomplete",
+          "package": "forms",
+          "title": "Autocomplete"
+        },
+        {
+          "slug": "multi-select",
+          "package": "forms",
+          "title": "Multi-Select"
+        },
+        {
+          "slug": "tag-input",
+          "package": "forms",
+          "alsoUses": [
+            "patterns"
+          ],
+          "title": "Tag Input"
+        },
+        {
+          "slug": "number-input",
+          "package": "forms",
+          "title": "Number Input"
+        },
+        {
+          "slug": "input-mask",
+          "package": "forms",
+          "title": "Input Masking"
+        },
+        {
+          "slug": "range",
+          "package": "forms",
+          "title": "Range Slider",
+          "jsApi": [
+            ".form-range"
+          ]
+        },
+        {
+          "slug": "rating",
+          "package": "forms",
+          "title": "Rating"
+        },
+        {
+          "slug": "pin-input",
+          "package": "forms",
+          "title": "PIN Input"
+        },
+        {
+          "slug": "date-input",
+          "title": "Date Input"
+        },
+        {
+          "slug": "date-picker",
+          "package": "forms",
+          "title": "Date Picker"
+        },
+        {
+          "slug": "time-picker",
+          "package": "forms",
+          "title": "Time Picker"
+        },
+        {
+          "slug": "color-picker",
+          "package": "color-picker",
+          "title": "Color Picker"
+        }
+      ]
+    },
+    {
+      "title": "Navigation",
+      "pages": [
+        {
+          "slug": "sidebar",
+          "alsoUses": [
+            "patterns"
+          ],
+          "title": "Sidebar",
+          "js": "optional",
+          "jsApi": [
+            ".sidebar-group"
+          ]
+        },
+        {
+          "slug": "top-bar",
+          "alsoUses": [
+            "patterns"
+          ],
+          "title": "Top Bar"
+        },
+        {
+          "slug": "navbar",
+          "alsoUses": [
+            "navigation"
+          ],
+          "title": "Navbar",
+          "js": "optional",
+          "jsNote": "Only the mobile toggle needs it."
+        },
+        {
+          "slug": "mega-menu",
+          "package": "navigation",
+          "title": "Mega Menu"
+        },
+        {
+          "slug": "breadcrumb",
+          "title": "Breadcrumb",
+          "js": "optional",
+          "jsUses": [
+            "data-tooltip-overflow"
+          ],
+          "jsNote": "Only the tooltip on a shortened crumb needs it."
+        },
+        {
+          "slug": "tabs",
+          "title": "Tabs"
+        },
+        {
+          "slug": "pagination",
+          "title": "Pagination",
+          "js": "optional",
+          "jsApi": [
+            "pagination"
+          ],
+          "jsNote": "The bar itself is CSS in core; data-pagination, which draws it from a page count, is in the navigation package's script."
+        },
+        {
+          "slug": "stepper",
+          "package": "forms",
+          "title": "Stepper"
+        },
+        {
+          "slug": "task-list",
+          "title": "Task List"
+        },
+        {
+          "slug": "in-page-nav",
+          "package": "toc",
+          "title": "In-Page Nav"
+        },
+        {
+          "slug": "tree-view",
+          "package": "navigation",
+          "title": "Tree View"
+        },
+        {
+          "slug": "command-palette",
+          "package": "navigation",
+          "title": "Command Palette"
+        },
+        {
+          "slug": "shortcuts",
+          "package": "navigation",
+          "title": "Keyboard Shortcuts"
+        },
+        {
+          "slug": "links",
+          "title": "Links",
+          "js": "optional",
+          "jsNote": "The links are CSS; only marking external links automatically (data-external-links) needs it.",
+          "jsApi": [
+            "data-external-links"
+          ],
+          "jsUses": [
+            "data-external-links"
+          ]
+        },
+        {
+          "slug": "back-to-top",
+          "title": "Back to Top",
+          "js": "js",
+          "jsNote": "Without it the button stays hidden; reveal on scroll and focus return are the JavaScript.",
+          "jsApi": [
+            "data-back-to-top"
+          ],
+          "jsUses": [
+            "data-back-to-top"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Feedback",
+      "pages": [
+        {
+          "slug": "toasts",
+          "title": "Toasts"
+        },
+        {
+          "slug": "spinner-progress",
+          "title": "Spinner & Progress"
+        },
+        {
+          "slug": "loading-overlay",
+          "title": "Loading Overlay"
+        },
+        {
+          "slug": "skeletons",
+          "title": "Skeleton Loading"
+        },
+        {
+          "slug": "empty-states",
+          "alsoUses": [
+            "patterns"
+          ],
+          "title": "Empty States"
+        },
+        {
+          "slug": "session-timeout",
+          "title": "Session Timeout"
+        },
+        {
+          "slug": "exit-page",
+          "title": "Exit This Page",
+          "js": "optional",
+          "jsNote": "The link works on its own; <code>data-exit-page</code> adds the instant blanking and the triple-Shift shortcut.",
+          "jsApi": [
+            "data-exit-page"
+          ]
+        },
+        {
+          "slug": "readiness-checklist",
+          "package": "patterns",
+          "title": "Readiness Checklist"
+        }
+      ]
+    }
+  ]
+}

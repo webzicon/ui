@@ -1,0 +1,1260 @@
+<div class="doc-content" data-slug="modals" data-title="Modals">
+  <h1 class="sr-only" tabindex="-1">Modals — Webzicon UI documentation</h1>
+<section id="modals" class="doc-section">
+  <h2 class="doc-section-title">Modals</h2>
+  <p class="doc-requires"><span class="badge badge-blue">Requires webzicon-ui.js</span><span>Needs <code>webzicon-ui.js</code> for <code>WebziconUI.modal</code>.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A dialog over the page that has to be dealt with before anything else. That interruption is the whole cost of a modal, and it is a real one: it takes the page away, it does not survive a link being shared, and on a small screen it is the page. Use one when the task is short and genuinely blocking — a confirmation, a single decision, a small form. When the task has any length to it, or when someone may want to refer to what is underneath, use a <a href="?page=drawer">drawer</a> or a page.</p>
+
+  <div id="modals-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a modal for a short task that must be finished or abandoned before the person goes on: one decision, a small form, a detail that cannot wait. If all you need is a yes or no answer, the <a href="?page=confirm">confirm dialog</a> gives you that dialog in one line of script.</p>
+    <p class="doc-section-desc">Use a <a href="?page=drawer">drawer</a> when the task has more to it but still belongs to the page underneath, and a real page when it is long or worth linking to. For extra detail that should not block anything, use a <a href="?page=popover">popover</a>. To report an outcome, use a <a href="?page=toasts">toast</a> or an <a href="?page=alerts">alert</a> rather than a dialog.</p>
+  </div>
+
+  <div id="md-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Basic</h2>
+    <p class="doc-section-desc">A <code>.modal-backdrop</code> holding a <code>.modal</code>, hidden until opened by a button carrying <code>data-modal-open="id"</code> or by <code>WebziconUI.modal.open(id)</code>. Inside, a <code>.modal-header</code> with the <code>.modal-title</code> and a close button, a <code>.modal-body</code> that scrolls when the content is long, and a <code>.modal-footer</code> whose buttons stay in reach. The library traps focus inside while it is open, closes on <kbd>Escape</kbd> and on a backdrop click, and returns focus to whatever opened it — that last part is the one hand-rolled dialogs almost always miss, and it leaves keyboard users back at the top of the document with no idea where they are.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Add a note</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack doc-md-work">
+          <div class="doc-md-row"><span class="doc-md-num">WZ-2026-0042</span><span class="doc-md-who">Daniel Bishop · $86.50</span><button type="button" class="btn btn-outline btn-sm" data-modal-open="doc-md-basic" id="doc-md-basic-open">Add a note</button></div>
+          <ul class="list-group doc-md-notes" id="doc-md-notes" aria-label="Notes on WZ-2026-0042">
+            <li class="list-group-item"><span class="doc-md-by">Kim Lee · yesterday</span>Customer asked for the notebooks to be gift wrapped.</li>
+          </ul>
+        </div>
+        <div id="doc-md-basic" class="modal-backdrop hidden">
+          <div class="modal modal-md">
+            <div class="modal-header">
+              <h2 class="modal-title" id="doc-md-basic-title">Add a note</h2>
+              <button type="button" class="btn-icon btn-sm" aria-label="Close the note" data-modal-close><span class="icon icon-close" aria-hidden="true"></span></button>
+            </div>
+            <form id="doc-md-note-form" novalidate>
+              <div class="modal-body">
+                <label class="form-label" for="doc-md-note">Note for WZ-2026-0042</label>
+                <textarea id="doc-md-note" name="note" class="form-textarea" rows="3" data-autofocus aria-describedby="doc-md-note-error"></textarea>
+                <p class="form-error doc-md-error" id="doc-md-note-error"></p>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-modal-close>Cancel</button>
+                <button type="submit" class="btn btn-primary">Save note</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack doc-md-work"&gt;
+  &lt;div class="doc-md-row"&gt;&lt;span class="doc-md-num"&gt;WZ-2026-0042&lt;/span&gt;&lt;span class="doc-md-who"&gt;Daniel Bishop · $86.50&lt;/span&gt;&lt;button type="button" class="btn btn-outline btn-sm" data-modal-open="doc-md-basic" id="doc-md-basic-open"&gt;Add a note&lt;/button&gt;&lt;/div&gt;
+  &lt;ul class="list-group doc-md-notes" id="doc-md-notes" aria-label="Notes on WZ-2026-0042"&gt;
+    &lt;li class="list-group-item"&gt;&lt;span class="doc-md-by"&gt;Kim Lee · yesterday&lt;/span&gt;Customer asked for the notebooks to be gift wrapped.&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;div id="doc-md-basic" class="modal-backdrop hidden"&gt;
+  &lt;div class="modal modal-md"&gt;
+    &lt;div class="modal-header"&gt;
+      &lt;h2 class="modal-title" id="doc-md-basic-title"&gt;Add a note&lt;/h2&gt;
+      &lt;button type="button" class="btn-icon btn-sm" aria-label="Close the note" data-modal-close&gt;&lt;span class="icon icon-close" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;form id="doc-md-note-form" novalidate&gt;
+      &lt;div class="modal-body"&gt;
+        &lt;label class="form-label" for="doc-md-note"&gt;Note for WZ-2026-0042&lt;/label&gt;
+        &lt;textarea id="doc-md-note" name="note" class="form-textarea" rows="3" data-autofocus aria-describedby="doc-md-note-error"&gt;&lt;/textarea&gt;
+        &lt;p class="form-error doc-md-error" id="doc-md-note-error"&gt;&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="modal-footer"&gt;
+        &lt;button type="button" class="btn btn-outline" data-modal-close&gt;Cancel&lt;/button&gt;
+        &lt;button type="submit" class="btn btn-primary"&gt;Save note&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+function toast(text) { WebziconUI.toast.show(text, { variant: 'success' }); }
+/* a field's error line keeps its space, so showing it moves nothing */
+function fieldError(input, line, text) {
+  line.textContent = text;
+  input.classList.toggle('is-error', !!text);
+  if (text) input.setAttribute('aria-invalid', 'true');
+  else input.removeAttribute('aria-invalid');
+}
+
+/* Add a note: the saved note joins the order's notes */
+var noteForm = document.getElementById('doc-md-note-form');
+var note = document.getElementById('doc-md-note');
+var noteError = document.getElementById('doc-md-note-error');
+document.getElementById('doc-md-basic-open').addEventListener('click', function () {
+  note.value = '';
+  fieldError(note, noteError, '');
+});
+noteForm.addEventListener('submit', function (event) {
+  event.preventDefault();
+  var text = note.value.trim();
+  if (!text) { fieldError(note, noteError, 'Write the note first.'); note.focus(); return; }
+  var li = document.createElement('li');
+  li.className = 'list-group-item';
+  var by = document.createElement('span');
+  by.className = 'doc-md-by';
+  by.textContent = 'Alex Morgan · just now';
+  li.append(by, text);
+  document.getElementById('doc-md-notes').append(li);
+  WebziconUI.modal.close('doc-md-basic');
+});
+note.addEventListener('input', function () { if (note.value.trim()) fieldError(note, noteError, ''); });
+/* Sizes: the main buttons report what they did */
+document.querySelectorAll('[data-doc-md-toast]').forEach(function (btn) {
+  btn.addEventListener('click', function () { toast(btn.getAttribute('data-doc-md-toast')); });
+});
+document.querySelectorAll('[data-doc-md-choice]').forEach(function (btn) {
+  btn.addEventListener('click', function () { choice = btn.getAttribute('data-doc-md-choice'); });
+});
+var nameInput = document.getElementById('doc-md-rename-name');
+var rows = document.querySelectorAll('#doc-md-products li');
+document.getElementById('doc-md-products').addEventListener('click', function (event) {
+  var btn = event.target.closest('[data-product]');
+  if (!btn) return;
+  renaming = Number(btn.getAttribute('data-product'));
+  nameInput.value = products[renaming];
+  fieldError(nameInput, nameError, '');
+});
+renameForm.addEventListener('submit', function (event) {
+  event.preventDefault();
+  var name = nameInput.value.trim();
+  var other = products[1 - renaming];
+  var problem = !name ? 'Enter a name.'
+    : name.toLowerCase() === other.toLowerCase() ? 'Another product is already called ' + other + '.' : '';
+  fieldError(nameInput, nameError, problem);
+  if (problem) { nameInput.focus(); return; }
+  products[renaming] = name;
+  var row = rows[renaming];
+  row.querySelector('[data-product-name]').textContent = name;
+  row.querySelector('[data-product]').setAttribute('aria-label', 'Rename ' + name);
+  WebziconUI.modal.close('doc-md-rename');
+  toast('Renamed to ' + name);
+});
+var replyText = document.getElementById('doc-md-reply-text');
+document.getElementById('doc-md-reply-open').addEventListener('click', function () { replyText.value = ''; });
+reply.addEventListener('webzicon:modal-before-close', function (event) {
+  if (!replyText.value.trim()) return;
+  event.preventDefault();
+  WebziconUI.confirm({
+    title: 'Discard this reply?',
+    message: 'What you wrote to Leila Ahmed isn’t sent.',
+    confirmLabel: 'Discard reply',
+    cancelLabel: 'Keep writing',
+    variant: 'warning',
+  }).then(function (discard) {
+    if (!discard) return;
+    replyText.value = '';
+    WebziconUI.modal.close('doc-md-reply');
+  });
+});
+replyForm.addEventListener('submit', function (event) {
+  event.preventDefault();
+  if (!replyText.value.trim()) { replyText.focus(); return; }
+  replyText.value = '';
+  document.getElementById('doc-md-reply-said').textContent = 'Replied to Leila Ahmed just now.';
+  WebziconUI.modal.close('doc-md-reply');
+  toast('Reply sent to Leila Ahmed');
+});
+var money = function (n) { return '$' + n.toFixed(2); };
+function busy(on) {
+  [refundPanel, go].forEach(function (n) {
+    if (on) n.setAttribute('aria-busy', 'true');
+    else n.removeAttribute('aria-busy');
+  });
+  closers.forEach(function (b) { b.disabled = on; });
+  amount.readOnly = on;
+  /* the field's message line says what is happening, so the dialog keeps its size */
+  amountError.classList.toggle('is-working', on);
+  amountError.textContent = on ? 'Refunding ' + money(Number(amount.value.replace(/[$,\s]/g, ''))) + '…' : '';
+}
+refundForm.addEventListener('submit', function (event) {
+  event.preventDefault();
+  if (refundPanel.getAttribute('aria-busy') === 'true') return;
+  var n = Number(amount.value.replace(/[$,\s]/g, ''));
+  var problem = !(n &gt; 0) || n &gt; left || Math.round(n * 100) !== n * 100 ? 'Enter an amount up to ' + money(left) + '.' : '';
+  fieldError(amount, amountError, problem);
+  if (problem) { amount.focus(); return; }
+  busy(true);
+  setTimeout(function () {
+    busy(false);
+    left = Math.round((left - n) * 100) / 100;
+    document.getElementById('doc-md-refund-left').textContent = money(left);
+    refundOpen.disabled = left &lt;= 0;
+    WebziconUI.modal.close('doc-md-refund');
+    toast('Refunded ' + money(n) + ' to Rosa Delgado');
+  }, 2000);
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="md-sizes" class="doc-subsection">
+    <h2 class="doc-subsection-title">Sizes and lines</h2>
+    <p class="doc-section-desc">Four widths: <code>.modal-sm</code> (28rem) for a question and two buttons, <code>.modal-md</code> (32rem) for a short form, <code>.modal-lg</code> (42rem) for a small table, and <code>.modal-xl</code> (56rem) for content that genuinely needs the room. On a phone every size fills the width. Reach for the smallest that fits: a large modal with a little content in it reads as more important than it is, and an extra-large one is usually a page that has not admitted what it is yet.</p>
+    <p class="doc-section-desc">The header, body and footer share one surface with no lines between them. Add <code>.modal-divided</code> to the <code>.modal</code> for a line under the header and over the footer, which helps when a long body scrolls between them, as the extra-large pick list's table can.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Four widths</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="cluster">
+          <span class="doc-size"><button type="button" class="btn btn-outline" data-modal-open="doc-md-sm">Small</button><span class="doc-size-tag">modal-sm</span></span>
+          <span class="doc-size"><button type="button" class="btn btn-outline" data-modal-open="doc-md-md">Medium</button><span class="doc-size-tag">modal-md</span></span>
+          <span class="doc-size"><button type="button" class="btn btn-outline" data-modal-open="doc-md-lg">Large</button><span class="doc-size-tag">modal-lg</span></span>
+          <span class="doc-size"><button type="button" class="btn btn-outline" data-modal-open="doc-md-xl">Extra large, with lines</button><span class="doc-size-tag">modal-xl modal-divided</span></span>
+        </div>
+        <div id="doc-md-sm" class="modal-backdrop hidden">
+          <div class="modal modal-sm">
+            <div class="modal-header">
+              <h2 class="modal-title" id="doc-md-sm-title">Mark as shipped?</h2>
+            </div>
+            <div class="modal-body">WZ-2026-0043 will show as shipped, and Sana Chowdhury gets the tracking email.</div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline" data-modal-close>Cancel</button>
+              <button type="button" class="btn btn-primary" data-autofocus data-modal-close data-doc-md-toast="WZ-2026-0043 marked as shipped">Mark as shipped</button>
+            </div>
+          </div>
+        </div>
+        <div id="doc-md-md" class="modal-backdrop hidden">
+          <div class="modal modal-md">
+            <div class="modal-header">
+              <h2 class="modal-title" id="doc-md-md-title">Add tracking</h2>
+              <button type="button" class="btn-icon btn-sm" aria-label="Close tracking" data-modal-close><span class="icon icon-close" aria-hidden="true"></span></button>
+            </div>
+            <div class="modal-body stack">
+              <div class="form-group">
+                <label class="form-label" for="doc-md-carrier">Carrier</label>
+                <select id="doc-md-carrier" class="form-select">
+                  <option>UPS</option>
+                  <option>FedEx</option>
+                  <option>USPS</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="doc-md-tracking">Tracking number</label>
+                <input type="text" id="doc-md-tracking" class="form-input" autocomplete="off" data-autofocus>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline" data-modal-close>Cancel</button>
+              <button type="button" class="btn btn-primary" data-modal-close data-doc-md-toast="Tracking added to WZ-2026-0043">Save tracking</button>
+            </div>
+          </div>
+        </div>
+        <div id="doc-md-lg" class="modal-backdrop hidden">
+          <div class="modal modal-lg">
+            <div class="modal-header">
+              <h2 class="modal-title" id="doc-md-lg-title">Items in WZ-2026-0041</h2>
+              <button type="button" class="btn-icon btn-sm" aria-label="Close the items" data-modal-close><span class="icon icon-close" aria-hidden="true"></span></button>
+            </div>
+            <div class="modal-body">
+              <div class="table-container">
+                <table class="table">
+                  <thead>
+                    <tr><th scope="col">Item</th><th scope="col" class="table-num">Qty</th><th scope="col" class="table-num">Price</th><th scope="col" class="table-num">Total</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Walnut desk organizer</td><td class="table-num">2</td><td class="table-num">$420.00</td><td class="table-num">$840.00</td></tr>
+                    <tr><td>Brass lamp</td><td class="table-num">1</td><td class="table-num">$365.00</td><td class="table-num">$365.00</td></tr>
+                    <tr><td>Shipping</td><td class="table-num"></td><td class="table-num"></td><td class="table-num">$35.00</td></tr>
+                  </tbody>
+                  <tfoot>
+                    <tr><th scope="row" colspan="3">Order total</th><td class="table-num">$1,240.00</td></tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline" data-modal-close>Close</button>
+              <button type="button" class="btn btn-primary" data-autofocus data-modal-close data-doc-md-toast="Packing slip for WZ-2026-0041 sent to the printer">Print packing slip</button>
+            </div>
+          </div>
+        </div>
+        <div id="doc-md-xl" class="modal-backdrop hidden">
+          <div class="modal modal-xl modal-divided">
+            <div class="modal-header">
+              <h2 class="modal-title" id="doc-md-xl-title">Today’s pick list</h2>
+              <button type="button" class="btn-icon btn-sm" aria-label="Close the pick list" data-modal-close><span class="icon icon-close" aria-hidden="true"></span></button>
+            </div>
+            <div class="modal-body">
+              <div class="table-container">
+                <table class="table text-nowrap">
+                  <thead>
+                    <tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Item</th><th scope="col" class="table-num">Qty</th><th scope="col">Bin</th><th scope="col">Carrier</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>WZ-2026-0041</td><td>Leila Ahmed</td><td>Walnut desk organizer</td><td class="table-num">2</td><td>A-14</td><td>UPS</td></tr>
+                    <tr><td>WZ-2026-0041</td><td>Leila Ahmed</td><td>Brass lamp</td><td class="table-num">1</td><td>C-03</td><td>UPS</td></tr>
+                    <tr><td>WZ-2026-0042</td><td>Daniel Bishop</td><td>Linen notebook set</td><td class="table-num">1</td><td>B-07</td><td>USPS</td></tr>
+                    <tr><td>WZ-2026-0043</td><td>Sana Chowdhury</td><td>Ceramic mug</td><td class="table-num">3</td><td>D-22</td><td>FedEx</td></tr>
+                    <tr><td>WZ-2026-0043</td><td>Sana Chowdhury</td><td>Pour-over kettle</td><td class="table-num">1</td><td>D-09</td><td>FedEx</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline" data-modal-close>Close</button>
+              <button type="button" class="btn btn-primary" data-autofocus data-modal-close data-doc-md-toast="Pick list sent to the warehouse printer">Print pick list</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="cluster"&gt;
+  &lt;button type="button" class="btn btn-outline" data-modal-open="doc-md-sm"&gt;Small&lt;/button&gt;
+  &lt;button type="button" class="btn btn-outline" data-modal-open="doc-md-md"&gt;Medium&lt;/button&gt;
+  &lt;button type="button" class="btn btn-outline" data-modal-open="doc-md-lg"&gt;Large&lt;/button&gt;
+  &lt;button type="button" class="btn btn-outline" data-modal-open="doc-md-xl"&gt;Extra large, with lines&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id="doc-md-sm" class="modal-backdrop hidden"&gt;
+  &lt;div class="modal modal-sm"&gt;
+    &lt;div class="modal-header"&gt;
+      &lt;h2 class="modal-title" id="doc-md-sm-title"&gt;Mark as shipped?&lt;/h2&gt;
+    &lt;/div&gt;
+    &lt;div class="modal-body"&gt;WZ-2026-0043 will show as shipped, and Sana Chowdhury gets the tracking email.&lt;/div&gt;
+    &lt;div class="modal-footer"&gt;
+      &lt;button type="button" class="btn btn-outline" data-modal-close&gt;Cancel&lt;/button&gt;
+      &lt;button type="button" class="btn btn-primary" data-autofocus data-modal-close data-doc-md-toast="WZ-2026-0043 marked as shipped"&gt;Mark as shipped&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div id="doc-md-md" class="modal-backdrop hidden"&gt;
+  &lt;div class="modal modal-md"&gt;
+    &lt;div class="modal-header"&gt;
+      &lt;h2 class="modal-title" id="doc-md-md-title"&gt;Add tracking&lt;/h2&gt;
+      &lt;button type="button" class="btn-icon btn-sm" aria-label="Close tracking" data-modal-close&gt;&lt;span class="icon icon-close" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="modal-body stack"&gt;
+      &lt;div class="form-group"&gt;
+        &lt;label class="form-label" for="doc-md-carrier"&gt;Carrier&lt;/label&gt;
+        &lt;select id="doc-md-carrier" class="form-select"&gt;
+          &lt;option&gt;UPS&lt;/option&gt;
+          &lt;option&gt;FedEx&lt;/option&gt;
+          &lt;option&gt;USPS&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/div&gt;
+      &lt;div class="form-group"&gt;
+        &lt;label class="form-label" for="doc-md-tracking"&gt;Tracking number&lt;/label&gt;
+        &lt;input type="text" id="doc-md-tracking" class="form-input" autocomplete="off" data-autofocus&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="modal-footer"&gt;
+      &lt;button type="button" class="btn btn-outline" data-modal-close&gt;Cancel&lt;/button&gt;
+      &lt;button type="button" class="btn btn-primary" data-modal-close data-doc-md-toast="Tracking added to WZ-2026-0043"&gt;Save tracking&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div id="doc-md-lg" class="modal-backdrop hidden"&gt;
+  &lt;div class="modal modal-lg"&gt;
+    &lt;div class="modal-header"&gt;
+      &lt;h2 class="modal-title" id="doc-md-lg-title"&gt;Items in WZ-2026-0041&lt;/h2&gt;
+      &lt;button type="button" class="btn-icon btn-sm" aria-label="Close the items" data-modal-close&gt;&lt;span class="icon icon-close" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="modal-body"&gt;
+      &lt;div class="table-container"&gt;
+        &lt;table class="table"&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;&lt;th scope="col"&gt;Item&lt;/th&gt;&lt;th scope="col" class="table-num"&gt;Qty&lt;/th&gt;&lt;th scope="col" class="table-num"&gt;Price&lt;/th&gt;&lt;th scope="col" class="table-num"&gt;Total&lt;/th&gt;&lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr&gt;&lt;td&gt;Walnut desk organizer&lt;/td&gt;&lt;td class="table-num"&gt;2&lt;/td&gt;&lt;td class="table-num"&gt;$420.00&lt;/td&gt;&lt;td class="table-num"&gt;$840.00&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Brass lamp&lt;/td&gt;&lt;td class="table-num"&gt;1&lt;/td&gt;&lt;td class="table-num"&gt;$365.00&lt;/td&gt;&lt;td class="table-num"&gt;$365.00&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Shipping&lt;/td&gt;&lt;td class="table-num"&gt;&lt;/td&gt;&lt;td class="table-num"&gt;&lt;/td&gt;&lt;td class="table-num"&gt;$35.00&lt;/td&gt;&lt;/tr&gt;
+          &lt;/tbody&gt;
+          &lt;tfoot&gt;
+            &lt;tr&gt;&lt;th scope="row" colspan="3"&gt;Order total&lt;/th&gt;&lt;td class="table-num"&gt;$1,240.00&lt;/td&gt;&lt;/tr&gt;
+          &lt;/tfoot&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="modal-footer"&gt;
+      &lt;button type="button" class="btn btn-outline" data-modal-close&gt;Close&lt;/button&gt;
+      &lt;button type="button" class="btn btn-primary" data-autofocus data-modal-close data-doc-md-toast="Packing slip for WZ-2026-0041 sent to the printer"&gt;Print packing slip&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div id="doc-md-xl" class="modal-backdrop hidden"&gt;
+  &lt;div class="modal modal-xl modal-divided"&gt;
+    &lt;div class="modal-header"&gt;
+      &lt;h2 class="modal-title" id="doc-md-xl-title"&gt;Today’s pick list&lt;/h2&gt;
+      &lt;button type="button" class="btn-icon btn-sm" aria-label="Close the pick list" data-modal-close&gt;&lt;span class="icon icon-close" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="modal-body"&gt;
+      &lt;div class="table-container"&gt;
+        &lt;table class="table text-nowrap"&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;&lt;th scope="col"&gt;Order&lt;/th&gt;&lt;th scope="col"&gt;Customer&lt;/th&gt;&lt;th scope="col"&gt;Item&lt;/th&gt;&lt;th scope="col" class="table-num"&gt;Qty&lt;/th&gt;&lt;th scope="col"&gt;Bin&lt;/th&gt;&lt;th scope="col"&gt;Carrier&lt;/th&gt;&lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr&gt;&lt;td&gt;WZ-2026-0041&lt;/td&gt;&lt;td&gt;Leila Ahmed&lt;/td&gt;&lt;td&gt;Walnut desk organizer&lt;/td&gt;&lt;td class="table-num"&gt;2&lt;/td&gt;&lt;td&gt;A-14&lt;/td&gt;&lt;td&gt;UPS&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;WZ-2026-0041&lt;/td&gt;&lt;td&gt;Leila Ahmed&lt;/td&gt;&lt;td&gt;Brass lamp&lt;/td&gt;&lt;td class="table-num"&gt;1&lt;/td&gt;&lt;td&gt;C-03&lt;/td&gt;&lt;td&gt;UPS&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;WZ-2026-0042&lt;/td&gt;&lt;td&gt;Daniel Bishop&lt;/td&gt;&lt;td&gt;Linen notebook set&lt;/td&gt;&lt;td class="table-num"&gt;1&lt;/td&gt;&lt;td&gt;B-07&lt;/td&gt;&lt;td&gt;USPS&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;WZ-2026-0043&lt;/td&gt;&lt;td&gt;Sana Chowdhury&lt;/td&gt;&lt;td&gt;Ceramic mug&lt;/td&gt;&lt;td class="table-num"&gt;3&lt;/td&gt;&lt;td&gt;D-22&lt;/td&gt;&lt;td&gt;FedEx&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;WZ-2026-0043&lt;/td&gt;&lt;td&gt;Sana Chowdhury&lt;/td&gt;&lt;td&gt;Pour-over kettle&lt;/td&gt;&lt;td class="table-num"&gt;1&lt;/td&gt;&lt;td&gt;D-09&lt;/td&gt;&lt;td&gt;FedEx&lt;/td&gt;&lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="modal-footer"&gt;
+      &lt;button type="button" class="btn btn-outline" data-modal-close&gt;Close&lt;/button&gt;
+      &lt;button type="button" class="btn btn-primary" data-autofocus data-modal-close data-doc-md-toast="Pick list sent to the warehouse printer"&gt;Print pick list&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="md-static" class="doc-subsection">
+    <h2 class="doc-subsection-title">Forcing a choice</h2>
+    <p class="doc-section-desc">Add <code>data-static</code> to the backdrop and a click outside no longer closes it, so the person has to use one of the buttons. Keep that for a decision the system genuinely needs an answer to, like the one below. It is not a way to make something feel important, and for a form with unsaved changes it is the wrong tool: <a href="#md-ask">asking only when something would be lost</a> is kinder than blocking every click.</p>
+    <p class="doc-section-desc"><kbd>Escape</kbd> still closes a static modal, which is deliberate: there always has to be a keyboard way out, so the app must cope with no answer.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Ship a heavy order</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack doc-md-work">
+          <div class="doc-md-row"><span class="doc-md-num">WZ-2026-0045</span><span class="doc-md-who">Kate Evans · 68 lb</span><button type="button" class="btn btn-outline btn-sm" data-modal-open="doc-md-static">Ship</button></div>
+          <p class="form-help doc-md-said" id="doc-md-static-said" role="status">Waiting to ship.</p>
+        </div>
+        <div id="doc-md-static" class="modal-backdrop hidden" data-static>
+          <div class="modal modal-sm">
+            <div class="modal-header">
+              <h2 class="modal-title" id="doc-md-static-title">Too heavy for one parcel</h2>
+            </div>
+            <div class="modal-body">WZ-2026-0045 weighs 68 lb, over the 50 lb parcel limit. Split it into two parcels, or send it by freight?</div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline" data-modal-close data-doc-md-choice="by freight">Ship by freight</button>
+              <button type="button" class="btn btn-primary" data-autofocus data-modal-close data-doc-md-choice="in two parcels">Split in two</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack doc-md-work"&gt;
+  &lt;div class="doc-md-row"&gt;&lt;span class="doc-md-num"&gt;WZ-2026-0045&lt;/span&gt;&lt;span class="doc-md-who"&gt;Kate Evans · 68 lb&lt;/span&gt;&lt;button type="button" class="btn btn-outline btn-sm" data-modal-open="doc-md-static"&gt;Ship&lt;/button&gt;&lt;/div&gt;
+  &lt;p class="form-help doc-md-said" id="doc-md-static-said" role="status"&gt;Waiting to ship.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div id="doc-md-static" class="modal-backdrop hidden" data-static&gt;
+  &lt;div class="modal modal-sm"&gt;
+    &lt;div class="modal-header"&gt;
+      &lt;h2 class="modal-title" id="doc-md-static-title"&gt;Too heavy for one parcel&lt;/h2&gt;
+    &lt;/div&gt;
+    &lt;div class="modal-body"&gt;WZ-2026-0045 weighs 68 lb, over the 50 lb parcel limit. Split it into two parcels, or send it by freight?&lt;/div&gt;
+    &lt;div class="modal-footer"&gt;
+      &lt;button type="button" class="btn btn-outline" data-modal-close data-doc-md-choice="by freight"&gt;Ship by freight&lt;/button&gt;
+      &lt;button type="button" class="btn btn-primary" data-autofocus data-modal-close data-doc-md-choice="in two parcels"&gt;Split in two&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* Forcing a choice: Escape is the one way out without an answer */
+var staticSaid = document.getElementById('doc-md-static-said');
+document.getElementById('doc-md-static').addEventListener('webzicon:modal-close', function () {
+  staticSaid.textContent = choice ? 'Shipping WZ-2026-0045 ' + choice + '.' : 'Not shipped: closed without a choice.';
+  choice = null;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="md-description" class="doc-subsection">
+    <h2 class="doc-subsection-title">A title and a description</h2>
+    <p class="doc-section-desc">A line under the title can say what the dialog is for or what its change will touch. Group the <code>.modal-title</code> and a <code>.modal-description</code> in a <code>&lt;div&gt;</code> beside the close button, and the library links the description with <code>aria-describedby</code> when the dialog opens, so it is read out with the title.</p>
+    <p class="doc-section-desc">A field error appears under its field, and the dialog keeps its size while it does: the error line's space is there from the start, so nothing below it moves. Try saving an empty name, or the name of the other product.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Rename a product</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview" data-anatomy>
+        <ul class="list-group" id="doc-md-products" aria-label="Products">
+          <li class="list-group-item doc-md-row"><span class="doc-md-num">WD-100</span><span class="doc-md-who" data-product-name>Walnut desk organizer</span><button type="button" class="btn btn-outline btn-sm" data-modal-open="doc-md-rename" data-product="0" aria-label="Rename Walnut desk organizer">Rename</button></li>
+          <li class="list-group-item doc-md-row"><span class="doc-md-num">BL-200</span><span class="doc-md-who" data-product-name>Brass lamp</span><button type="button" class="btn btn-outline btn-sm" data-modal-open="doc-md-rename" data-product="1" aria-label="Rename Brass lamp">Rename</button></li>
+        </ul>
+        <div id="doc-md-rename" class="modal-backdrop hidden">
+          <div class="modal modal-md">
+            <div class="modal-header">
+              <div>
+                <h2 class="modal-title" id="doc-md-rename-title">Rename product</h2>
+                <p class="modal-description">The new name shows on the storefront and on new invoices. Past invoices keep the old one.</p>
+              </div>
+              <button type="button" class="btn-icon btn-sm" aria-label="Close without renaming" data-modal-close><span class="icon icon-close" aria-hidden="true"></span></button>
+            </div>
+            <form id="doc-md-rename-form" novalidate>
+              <div class="modal-body">
+                <label class="form-label" for="doc-md-rename-name">Name</label>
+                <input type="text" id="doc-md-rename-name" name="name" class="form-input" autocomplete="off" data-autofocus aria-describedby="doc-md-rename-error">
+                <p class="form-error doc-md-error" id="doc-md-rename-error"></p>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-modal-close>Cancel</button>
+                <button type="submit" class="btn btn-primary">Rename</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;ul class="list-group" id="doc-md-products" aria-label="Products"&gt;
+  &lt;li class="list-group-item doc-md-row"&gt;&lt;span class="doc-md-num"&gt;WD-100&lt;/span&gt;&lt;span class="doc-md-who" data-product-name&gt;Walnut desk organizer&lt;/span&gt;&lt;button type="button" class="btn btn-outline btn-sm" data-modal-open="doc-md-rename" data-product="0" aria-label="Rename Walnut desk organizer"&gt;Rename&lt;/button&gt;&lt;/li&gt;
+  &lt;li class="list-group-item doc-md-row"&gt;&lt;span class="doc-md-num"&gt;BL-200&lt;/span&gt;&lt;span class="doc-md-who" data-product-name&gt;Brass lamp&lt;/span&gt;&lt;button type="button" class="btn btn-outline btn-sm" data-modal-open="doc-md-rename" data-product="1" aria-label="Rename Brass lamp"&gt;Rename&lt;/button&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div id="doc-md-rename" class="modal-backdrop hidden"&gt;
+  &lt;div class="modal modal-md"&gt;
+    &lt;div class="modal-header"&gt;
+      &lt;div&gt;
+        &lt;h2 class="modal-title" id="doc-md-rename-title"&gt;Rename product&lt;/h2&gt;
+        &lt;p class="modal-description"&gt;The new name shows on the storefront and on new invoices. Past invoices keep the old one.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;button type="button" class="btn-icon btn-sm" aria-label="Close without renaming" data-modal-close&gt;&lt;span class="icon icon-close" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;form id="doc-md-rename-form" novalidate&gt;
+      &lt;div class="modal-body"&gt;
+        &lt;label class="form-label" for="doc-md-rename-name"&gt;Name&lt;/label&gt;
+        &lt;input type="text" id="doc-md-rename-name" name="name" class="form-input" autocomplete="off" data-autofocus aria-describedby="doc-md-rename-error"&gt;
+        &lt;p class="form-error doc-md-error" id="doc-md-rename-error"&gt;&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="modal-footer"&gt;
+        &lt;button type="button" class="btn btn-outline" data-modal-close&gt;Cancel&lt;/button&gt;
+        &lt;button type="submit" class="btn btn-primary"&gt;Rename&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* Sizes: the main buttons report what they did */
+document.querySelectorAll('[data-doc-md-toast]').forEach(function (btn) {
+  btn.addEventListener('click', function () { toast(btn.getAttribute('data-doc-md-toast')); });
+});
+document.querySelectorAll('[data-doc-md-choice]').forEach(function (btn) {
+  btn.addEventListener('click', function () { choice = btn.getAttribute('data-doc-md-choice'); });
+});
+var renameForm = document.getElementById('doc-md-rename-form');
+var nameInput = document.getElementById('doc-md-rename-name');
+var nameError = document.getElementById('doc-md-rename-error');
+var rows = document.querySelectorAll('#doc-md-products li');
+document.getElementById('doc-md-products').addEventListener('click', function (event) {
+  var btn = event.target.closest('[data-product]');
+  if (!btn) return;
+  renaming = Number(btn.getAttribute('data-product'));
+  nameInput.value = products[renaming];
+  fieldError(nameInput, nameError, '');
+});
+renameForm.addEventListener('submit', function (event) {
+  event.preventDefault();
+  var name = nameInput.value.trim();
+  var other = products[1 - renaming];
+  var problem = !name ? 'Enter a name.'
+    : name.toLowerCase() === other.toLowerCase() ? 'Another product is already called ' + other + '.' : '';
+  fieldError(nameInput, nameError, problem);
+  if (problem) { nameInput.focus(); return; }
+  products[renaming] = name;
+  var row = rows[renaming];
+  row.querySelector('[data-product-name]').textContent = name;
+  row.querySelector('[data-product]').setAttribute('aria-label', 'Rename ' + name);
+  WebziconUI.modal.close('doc-md-rename');
+  toast('Renamed to ' + name);
+});
+var money = function (n) { return '$' + n.toFixed(2); };
+function busy(on) {
+  [refundPanel, go].forEach(function (n) {
+    if (on) n.setAttribute('aria-busy', 'true');
+    else n.removeAttribute('aria-busy');
+  });
+  closers.forEach(function (b) { b.disabled = on; });
+  amount.readOnly = on;
+  /* the field's message line says what is happening, so the dialog keeps its size */
+  amountError.classList.toggle('is-working', on);
+  amountError.textContent = on ? 'Refunding ' + money(Number(amount.value.replace(/[$,\s]/g, ''))) + '…' : '';
+}
+refundForm.addEventListener('submit', function (event) {
+  event.preventDefault();
+  if (refundPanel.getAttribute('aria-busy') === 'true') return;
+  var n = Number(amount.value.replace(/[$,\s]/g, ''));
+  var problem = !(n &gt; 0) || n &gt; left || Math.round(n * 100) !== n * 100 ? 'Enter an amount up to ' + money(left) + '.' : '';
+  fieldError(amount, amountError, problem);
+  if (problem) { amount.focus(); return; }
+  busy(true);
+  setTimeout(function () {
+    busy(false);
+    left = Math.round((left - n) * 100) / 100;
+    document.getElementById('doc-md-refund-left').textContent = money(left);
+    refundOpen.disabled = left &lt;= 0;
+    WebziconUI.modal.close('doc-md-refund');
+    toast('Refunded ' + money(n) + ' to Rosa Delgado');
+  }, 2000);
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="md-ask" class="doc-subsection">
+    <h2 class="doc-subsection-title">Asking before losing changes</h2>
+    <p class="doc-section-desc">When the person closes a modal with <kbd>Escape</kbd>, the backdrop or a <code>data-modal-close</code> button, it first fires <code>webzicon:modal-before-close</code>, which you can cancel. Call <code>preventDefault()</code> when something typed would be lost, ask with a <a href="?page=confirm">confirm dialog</a>, and close it yourself with <code>WebziconUI.modal.close</code> if the answer is to discard; that call does not ask again. <code>event.detail.reason</code> says how the person tried to close it: <code>'escape'</code>, <code>'backdrop'</code> or <code>'button'</code>.</p>
+    <p class="doc-section-desc">Write a few words of the reply below and press <kbd>Escape</kbd> to see the question. Close it with nothing written and it simply closes.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Reply to a customer</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack doc-md-work">
+          <div class="doc-md-row"><span class="doc-md-who">Leila Ahmed asked: “Can WZ-2026-0041 ship before Friday?”</span><button type="button" class="btn btn-outline btn-sm" data-modal-open="doc-md-reply" id="doc-md-reply-open">Reply</button></div>
+          <p class="form-help doc-md-said" id="doc-md-reply-said" role="status">No reply yet.</p>
+        </div>
+        <div id="doc-md-reply" class="modal-backdrop hidden">
+          <div class="modal modal-md">
+            <div class="modal-header">
+              <h2 class="modal-title" id="doc-md-reply-title">Reply to Leila Ahmed</h2>
+              <button type="button" class="btn-icon btn-sm" aria-label="Close the reply" data-modal-close><span class="icon icon-close" aria-hidden="true"></span></button>
+            </div>
+            <form id="doc-md-reply-form">
+              <div class="modal-body">
+                <label class="form-label" for="doc-md-reply-text">Message</label>
+                <textarea id="doc-md-reply-text" name="message" class="form-textarea" rows="4" data-autofocus></textarea>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-modal-close>Cancel</button>
+                <button type="submit" class="btn btn-primary">Send reply</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack doc-md-work"&gt;
+  &lt;div class="doc-md-row"&gt;&lt;span class="doc-md-who"&gt;Leila Ahmed asked: “Can WZ-2026-0041 ship before Friday?”&lt;/span&gt;&lt;button type="button" class="btn btn-outline btn-sm" data-modal-open="doc-md-reply" id="doc-md-reply-open"&gt;Reply&lt;/button&gt;&lt;/div&gt;
+  &lt;p class="form-help doc-md-said" id="doc-md-reply-said" role="status"&gt;No reply yet.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div id="doc-md-reply" class="modal-backdrop hidden"&gt;
+  &lt;div class="modal modal-md"&gt;
+    &lt;div class="modal-header"&gt;
+      &lt;h2 class="modal-title" id="doc-md-reply-title"&gt;Reply to Leila Ahmed&lt;/h2&gt;
+      &lt;button type="button" class="btn-icon btn-sm" aria-label="Close the reply" data-modal-close&gt;&lt;span class="icon icon-close" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;form id="doc-md-reply-form"&gt;
+      &lt;div class="modal-body"&gt;
+        &lt;label class="form-label" for="doc-md-reply-text"&gt;Message&lt;/label&gt;
+        &lt;textarea id="doc-md-reply-text" name="message" class="form-textarea" rows="4" data-autofocus&gt;&lt;/textarea&gt;
+      &lt;/div&gt;
+      &lt;div class="modal-footer"&gt;
+        &lt;button type="button" class="btn btn-outline" data-modal-close&gt;Cancel&lt;/button&gt;
+        &lt;button type="submit" class="btn btn-primary"&gt;Send reply&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* Reply: ask before throwing away what was written */
+var reply = document.getElementById('doc-md-reply');
+var replyForm = document.getElementById('doc-md-reply-form');
+var replyText = document.getElementById('doc-md-reply-text');
+document.getElementById('doc-md-reply-open').addEventListener('click', function () { replyText.value = ''; });
+reply.addEventListener('webzicon:modal-before-close', function (event) {
+  if (!replyText.value.trim()) return;
+  event.preventDefault();
+  WebziconUI.confirm({
+    title: 'Discard this reply?',
+    message: 'What you wrote to Leila Ahmed isn’t sent.',
+    confirmLabel: 'Discard reply',
+    cancelLabel: 'Keep writing',
+    variant: 'warning',
+  }).then(function (discard) {
+    if (!discard) return;
+    replyText.value = '';
+    WebziconUI.modal.close('doc-md-reply');
+  });
+});
+replyForm.addEventListener('submit', function (event) {
+  event.preventDefault();
+  if (!replyText.value.trim()) { replyText.focus(); return; }
+  replyText.value = '';
+  document.getElementById('doc-md-reply-said').textContent = 'Replied to Leila Ahmed just now.';
+  WebziconUI.modal.close('doc-md-reply');
+  toast('Reply sent to Leila Ahmed');
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="md-busy" class="doc-subsection">
+    <h2 class="doc-subsection-title">While it works, and closing from a framework</h2>
+    <p class="doc-section-desc">While the dialog waits on something it must finish, such as a refund, set <code>aria-busy="true"</code> on the <code>.modal</code>. <kbd>Escape</kbd> and a backdrop click are then ignored until you remove it. Disable the buttons that would close it too, mark the working button with <code>aria-busy</code> so it shows a spinner, and say what is happening in a status line.</p>
+    <p class="doc-section-desc">When a framework renders the dialog, close it with <code>await WebziconUI.modal.close(id)</code> before you unmount it: the promise resolves once the closing fade has played, so the dialog leaves smoothly instead of vanishing mid-frame.</p>
+    <p class="doc-section-desc">Opening fires <code>webzicon:modal-open</code> on the backdrop once the dialog shows and focus is inside it, with the element that opened it in <code>detail.opener</code>; use it to load what the dialog needs or to record that it was seen. While a dialog is open the page behind it does not scroll, and its scrollbar's space is kept, so the page does not shift sideways. Closing gives back whatever overflow you had set on <code>&lt;body&gt;</code> yourself.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Refund an order</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack doc-md-work">
+          <div class="doc-md-row"><span class="doc-md-num">WZ-2026-0044</span><span class="doc-md-who">Rosa Delgado · <span id="doc-md-refund-left">$212.00</span> refundable</span><button type="button" class="btn btn-outline btn-sm" data-modal-open="doc-md-refund" id="doc-md-refund-open">Refund</button></div>
+        </div>
+        <div id="doc-md-refund" class="modal-backdrop hidden">
+          <div class="modal modal-sm" id="doc-md-refund-panel">
+            <div class="modal-header">
+              <h2 class="modal-title" id="doc-md-refund-title">Refund WZ-2026-0044</h2>
+              <button type="button" class="btn-icon btn-sm" aria-label="Close without refunding" data-modal-close><span class="icon icon-close" aria-hidden="true"></span></button>
+            </div>
+            <form id="doc-md-refund-form" novalidate>
+              <div class="modal-body">
+                <label class="form-label" for="doc-md-refund-amount">Amount</label>
+                <div class="input-group">
+                  <span class="input-addon">$</span>
+                  <input type="text" inputmode="decimal" id="doc-md-refund-amount" name="amount" class="form-input" autocomplete="off" data-autofocus aria-describedby="doc-md-refund-error">
+                </div>
+                <p class="form-error doc-md-error" id="doc-md-refund-error" role="status"></p>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-modal-close>Cancel</button>
+                <button type="submit" class="btn btn-primary" id="doc-md-refund-go">Issue refund</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack doc-md-work"&gt;
+  &lt;div class="doc-md-row"&gt;&lt;span class="doc-md-num"&gt;WZ-2026-0044&lt;/span&gt;&lt;span class="doc-md-who"&gt;Rosa Delgado · &lt;span id="doc-md-refund-left"&gt;$212.00&lt;/span&gt; refundable&lt;/span&gt;&lt;button type="button" class="btn btn-outline btn-sm" data-modal-open="doc-md-refund" id="doc-md-refund-open"&gt;Refund&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div id="doc-md-refund" class="modal-backdrop hidden"&gt;
+  &lt;div class="modal modal-sm" id="doc-md-refund-panel"&gt;
+    &lt;div class="modal-header"&gt;
+      &lt;h2 class="modal-title" id="doc-md-refund-title"&gt;Refund WZ-2026-0044&lt;/h2&gt;
+      &lt;button type="button" class="btn-icon btn-sm" aria-label="Close without refunding" data-modal-close&gt;&lt;span class="icon icon-close" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;form id="doc-md-refund-form" novalidate&gt;
+      &lt;div class="modal-body"&gt;
+        &lt;label class="form-label" for="doc-md-refund-amount"&gt;Amount&lt;/label&gt;
+        &lt;div class="input-group"&gt;
+          &lt;span class="input-addon"&gt;$&lt;/span&gt;
+          &lt;input type="text" inputmode="decimal" id="doc-md-refund-amount" name="amount" class="form-input" autocomplete="off" data-autofocus aria-describedby="doc-md-refund-error"&gt;
+        &lt;/div&gt;
+        &lt;p class="form-error doc-md-error" id="doc-md-refund-error" role="status"&gt;&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="modal-footer"&gt;
+        &lt;button type="button" class="btn btn-outline" data-modal-close&gt;Cancel&lt;/button&gt;
+        &lt;button type="submit" class="btn btn-primary" id="doc-md-refund-go"&gt;Issue refund&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* Sizes: the main buttons report what they did */
+document.querySelectorAll('[data-doc-md-toast]').forEach(function (btn) {
+  btn.addEventListener('click', function () { toast(btn.getAttribute('data-doc-md-toast')); });
+});
+document.querySelectorAll('[data-doc-md-choice]').forEach(function (btn) {
+  btn.addEventListener('click', function () { choice = btn.getAttribute('data-doc-md-choice'); });
+});
+var nameInput = document.getElementById('doc-md-rename-name');
+document.getElementById('doc-md-products').addEventListener('click', function (event) {
+  var btn = event.target.closest('[data-product]');
+  if (!btn) return;
+  renaming = Number(btn.getAttribute('data-product'));
+  nameInput.value = products[renaming];
+  fieldError(nameInput, nameError, '');
+});
+renameForm.addEventListener('submit', function (event) {
+  event.preventDefault();
+  var name = nameInput.value.trim();
+  var other = products[1 - renaming];
+  var problem = !name ? 'Enter a name.'
+    : name.toLowerCase() === other.toLowerCase() ? 'Another product is already called ' + other + '.' : '';
+  fieldError(nameInput, nameError, problem);
+  if (problem) { nameInput.focus(); return; }
+  products[renaming] = name;
+  var row = rows[renaming];
+  row.querySelector('[data-product-name]').textContent = name;
+  row.querySelector('[data-product]').setAttribute('aria-label', 'Rename ' + name);
+  WebziconUI.modal.close('doc-md-rename');
+  toast('Renamed to ' + name);
+});
+var money = function (n) { return '$' + n.toFixed(2); };
+var refundPanel = document.getElementById('doc-md-refund-panel');
+var refundForm = document.getElementById('doc-md-refund-form');
+var amount = document.getElementById('doc-md-refund-amount');
+var amountError = document.getElementById('doc-md-refund-error');
+var go = document.getElementById('doc-md-refund-go');
+var closers = refundPanel.querySelectorAll('[data-modal-close]');
+var refundOpen = document.getElementById('doc-md-refund-open');
+refundOpen.addEventListener('click', function () {
+  amount.value = left.toFixed(2);
+  fieldError(amount, amountError, '');
+});
+function busy(on) {
+  [refundPanel, go].forEach(function (n) {
+    if (on) n.setAttribute('aria-busy', 'true');
+    else n.removeAttribute('aria-busy');
+  });
+  closers.forEach(function (b) { b.disabled = on; });
+  amount.readOnly = on;
+  /* the field's message line says what is happening, so the dialog keeps its size */
+  amountError.classList.toggle('is-working', on);
+  amountError.textContent = on ? 'Refunding ' + money(Number(amount.value.replace(/[$,\s]/g, ''))) + '…' : '';
+}
+refundForm.addEventListener('submit', function (event) {
+  event.preventDefault();
+  if (refundPanel.getAttribute('aria-busy') === 'true') return;
+  var n = Number(amount.value.replace(/[$,\s]/g, ''));
+  var problem = !(n &gt; 0) || n &gt; left || Math.round(n * 100) !== n * 100 ? 'Enter an amount up to ' + money(left) + '.' : '';
+  fieldError(amount, amountError, problem);
+  if (problem) { amount.focus(); return; }
+  busy(true);
+  setTimeout(function () {
+    busy(false);
+    left = Math.round((left - n) * 100) / 100;
+    document.getElementById('doc-md-refund-left').textContent = money(left);
+    refundOpen.disabled = left &lt;= 0;
+    WebziconUI.modal.close('doc-md-refund');
+    toast('Refunded ' + money(n) + ' to Rosa Delgado');
+  }, 2000);
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="md-server" class="doc-subsection">
+    <h2 class="doc-subsection-title">Server-rendered pages: no script and real forms</h2>
+    <p class="doc-section-desc">A page rendered on the server (Razor Pages, Django, Rails, PHP) does not need a line of its own script to use a dialog. Put <code>data-modal-open="id"</code> on the button that opens it and <code>data-modal-close</code> on the buttons that close it; a close button with no value closes the dialog it sits in, and one with an id closes that dialog. If the id matches nothing, the button closes the dialog it sits in, so a stale id or the value React writes for a bare attribute still works. The same attributes open and close a <a href="?page=drawer">drawer</a>.</p>
+    <p class="doc-section-desc">To post the fields, wrap the body and the footer in a <code>&lt;form&gt;</code> inside the <code>.modal</code>, as the examples above do. The library gives that form <code>display: contents</code>, so it takes no box of its own: the header, body and footer stay laid out as before, the body still scrolls between them, and the footer's submit button posts the form the ordinary way. A server that finds an error renders the page again with the dialog's <code>hidden</code> class removed and an <a href="?page=validation">error summary</a> at the top of the body.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">A form that posts</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;button type="button" class="btn btn-outline" data-modal-open="rename"&gt;Rename&lt;/button&gt;
+
+&lt;div id="rename" class="modal-backdrop hidden"&gt;
+    &lt;div class="modal modal-md"&gt;
+        &lt;div class="modal-header"&gt;
+            &lt;h2 class="modal-title"&gt;Rename product&lt;/h2&gt;
+            &lt;button type="button" class="btn-icon btn-sm" aria-label="Close" data-modal-close&gt;
+                &lt;span class="icon icon-close" aria-hidden="true"&gt;&lt;/span&gt;
+            &lt;/button&gt;
+        &lt;/div&gt;
+        &lt;form method="post" action="/products/100/rename"&gt;
+            &lt;div class="modal-body"&gt;
+                &lt;label class="form-label" for="rename-name"&gt;Name&lt;/label&gt;
+                &lt;input id="rename-name" name="name" class="form-input" required data-autofocus&gt;
+            &lt;/div&gt;
+            &lt;div class="modal-footer"&gt;
+                &lt;button type="button" class="btn btn-outline" data-modal-close&gt;Cancel&lt;/button&gt;
+                &lt;button type="submit" class="btn btn-primary"&gt;Rename&lt;/button&gt;
+            &lt;/div&gt;
+        &lt;/form&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="md-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Four things make a dialog usable, and the library does all four. Focus moves into the modal when it opens, so the next thing a screen reader reads is the dialog rather than the page behind it. Focus is trapped while it is open, so <kbd>Tab</kbd> cannot wander into content nobody can see. <kbd>Escape</kbd> always closes. And focus returns to the control that opened it, which is what lets somebody carry on from where they were.</p>
+    <p class="doc-section-desc">What is left to you is the title and the focus target. Give the modal a <code>.modal-title</code> heading; the library points the dialog's <code>aria-labelledby</code> at it when it opens, so that heading becomes the dialog's name and is the first thing announced. Use <code>data-autofocus</code> to say which control should receive focus — the first field in a form, or the safer of two buttons in a destructive confirmation. Defaulting to the dangerous button is how people delete things by pressing <kbd>Enter</kbd>.</p>
+    <p class="doc-section-desc">The close button needs a label naming what it closes, and it belongs in the header where people look for it. Put the main action last in the footer, after Cancel, as a confirm dialog and a drawer do, and keep its label a verb that says what happens: Save note, Issue refund, not OK.</p>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    function toast(text) { WebziconUI.toast.show(text, { variant: 'success' }); }
+    /* a field's error line keeps its space, so showing it moves nothing */
+    function fieldError(input, line, text) {
+      line.textContent = text;
+      input.classList.toggle('is-error', !!text);
+      if (text) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+    }
+
+    /* Add a note: the saved note joins the order's notes */
+    var noteForm = document.getElementById('doc-md-note-form');
+    var note = document.getElementById('doc-md-note');
+    var noteError = document.getElementById('doc-md-note-error');
+    document.getElementById('doc-md-basic-open').addEventListener('click', function () {
+      note.value = '';
+      fieldError(note, noteError, '');
+    });
+    noteForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var text = note.value.trim();
+      if (!text) { fieldError(note, noteError, 'Write the note first.'); note.focus(); return; }
+      var li = document.createElement('li');
+      li.className = 'list-group-item';
+      var by = document.createElement('span');
+      by.className = 'doc-md-by';
+      by.textContent = 'Alex Morgan · just now';
+      li.append(by, text);
+      document.getElementById('doc-md-notes').append(li);
+      WebziconUI.modal.close('doc-md-basic');
+    });
+    note.addEventListener('input', function () { if (note.value.trim()) fieldError(note, noteError, ''); });
+
+    /* Sizes: the main buttons report what they did */
+    document.querySelectorAll('[data-doc-md-toast]').forEach(function (btn) {
+      btn.addEventListener('click', function () { toast(btn.getAttribute('data-doc-md-toast')); });
+    });
+
+    /* Forcing a choice: Escape is the one way out without an answer */
+    var staticSaid = document.getElementById('doc-md-static-said');
+    var choice = null;
+    document.querySelectorAll('[data-doc-md-choice]').forEach(function (btn) {
+      btn.addEventListener('click', function () { choice = btn.getAttribute('data-doc-md-choice'); });
+    });
+    document.getElementById('doc-md-static').addEventListener('webzicon:modal-close', function () {
+      staticSaid.textContent = choice ? 'Shipping WZ-2026-0045 ' + choice + '.' : 'Not shipped: closed without a choice.';
+      choice = null;
+    });
+
+    /* Rename a product: the field explains what is wrong */
+    var products = ['Walnut desk organizer', 'Brass lamp'];
+    var renaming = 0;
+    var renameForm = document.getElementById('doc-md-rename-form');
+    var nameInput = document.getElementById('doc-md-rename-name');
+    var nameError = document.getElementById('doc-md-rename-error');
+    var rows = document.querySelectorAll('#doc-md-products li');
+    document.getElementById('doc-md-products').addEventListener('click', function (event) {
+      var btn = event.target.closest('[data-product]');
+      if (!btn) return;
+      renaming = Number(btn.getAttribute('data-product'));
+      nameInput.value = products[renaming];
+      fieldError(nameInput, nameError, '');
+    });
+    renameForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var name = nameInput.value.trim();
+      var other = products[1 - renaming];
+      var problem = !name ? 'Enter a name.'
+        : name.toLowerCase() === other.toLowerCase() ? 'Another product is already called ' + other + '.' : '';
+      fieldError(nameInput, nameError, problem);
+      if (problem) { nameInput.focus(); return; }
+      products[renaming] = name;
+      var row = rows[renaming];
+      row.querySelector('[data-product-name]').textContent = name;
+      row.querySelector('[data-product]').setAttribute('aria-label', 'Rename ' + name);
+      WebziconUI.modal.close('doc-md-rename');
+      toast('Renamed to ' + name);
+    });
+
+    /* Reply: ask before throwing away what was written */
+    var reply = document.getElementById('doc-md-reply');
+    var replyForm = document.getElementById('doc-md-reply-form');
+    var replyText = document.getElementById('doc-md-reply-text');
+    document.getElementById('doc-md-reply-open').addEventListener('click', function () { replyText.value = ''; });
+    reply.addEventListener('webzicon:modal-before-close', function (event) {
+      if (!replyText.value.trim()) return;
+      event.preventDefault();
+      WebziconUI.confirm({
+        title: 'Discard this reply?',
+        message: 'What you wrote to Leila Ahmed isn’t sent.',
+        confirmLabel: 'Discard reply',
+        cancelLabel: 'Keep writing',
+        variant: 'warning',
+      }).then(function (discard) {
+        if (!discard) return;
+        replyText.value = '';
+        WebziconUI.modal.close('doc-md-reply');
+      });
+    });
+    replyForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!replyText.value.trim()) { replyText.focus(); return; }
+      replyText.value = '';
+      document.getElementById('doc-md-reply-said').textContent = 'Replied to Leila Ahmed just now.';
+      WebziconUI.modal.close('doc-md-reply');
+      toast('Reply sent to Leila Ahmed');
+    });
+
+    /* Refund: busy while it works, so nothing closes it halfway */
+    var left = 212;
+    var money = function (n) { return '$' + n.toFixed(2); };
+    var refundPanel = document.getElementById('doc-md-refund-panel');
+    var refundForm = document.getElementById('doc-md-refund-form');
+    var amount = document.getElementById('doc-md-refund-amount');
+    var amountError = document.getElementById('doc-md-refund-error');
+    var go = document.getElementById('doc-md-refund-go');
+    var closers = refundPanel.querySelectorAll('[data-modal-close]');
+    var refundOpen = document.getElementById('doc-md-refund-open');
+    refundOpen.addEventListener('click', function () {
+      amount.value = left.toFixed(2);
+      fieldError(amount, amountError, '');
+    });
+    function busy(on) {
+      [refundPanel, go].forEach(function (n) {
+        if (on) n.setAttribute('aria-busy', 'true');
+        else n.removeAttribute('aria-busy');
+      });
+      closers.forEach(function (b) { b.disabled = on; });
+      amount.readOnly = on;
+      /* the field's message line says what is happening, so the dialog keeps its size */
+      amountError.classList.toggle('is-working', on);
+      amountError.textContent = on ? 'Refunding ' + money(Number(amount.value.replace(/[$,\s]/g, ''))) + '…' : '';
+    }
+    refundForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (refundPanel.getAttribute('aria-busy') === 'true') return;
+      var n = Number(amount.value.replace(/[$,\s]/g, ''));
+      var problem = !(n > 0) || n > left || Math.round(n * 100) !== n * 100 ? 'Enter an amount up to ' + money(left) + '.' : '';
+      fieldError(amount, amountError, problem);
+      if (problem) { amount.focus(); return; }
+      busy(true);
+      setTimeout(function () {
+        busy(false);
+        left = Math.round((left - n) * 100) / 100;
+        document.getElementById('doc-md-refund-left').textContent = money(left);
+        refundOpen.disabled = left <= 0;
+        WebziconUI.modal.close('doc-md-refund');
+        toast('Refunded ' + money(n) + ' to Rosa Delgado');
+      }, 2000);
+    });
+  });
+</script>
+
+<section id="modals-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">Opening a modal moves focus to the control marked <code>data-autofocus</code>, or else to the first focusable control, or else to the dialog itself. A row marked Browser comes from the native element itself. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Modal keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></th><td class="desc">Moves focus through the dialog's controls and wraps at the ends, so focus never leaves the dialog.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Escape</kbd></th><td class="desc">Closes the top dialog and returns focus to the control that opened it. It is ignored while the dialog has <code>aria-busy=&quot;true&quot;</code>, and the app can cancel it from <code>webzicon:modal-before-close</code>.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">On a control with <code>data-modal-open</code>, opens that dialog. On a control with <code>data-modal-close</code>, closes the dialog and returns focus to its opener. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="modals-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Modals classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.modal-backdrop</code></td><td>Component</td><td class="desc">The full-screen layer that holds a modal and dims the page. Its id is what opens and closes the dialog; add <code>.hidden</code> to start closed.</td></tr>
+        <tr><td><code>.modal</code></td><td>Part, inside <code>.modal-backdrop</code></td><td class="desc">The dialog panel. Gets <code>role=&quot;dialog&quot;</code>, <code>aria-modal</code> and its name from the title when it opens.</td></tr>
+        <tr><td><code>.modal-body</code></td><td>Part, inside <code>.modal</code></td><td class="desc">The content. It scrolls between the header and footer when it is taller than the screen.</td></tr>
+        <tr><td><code>.modal-description</code></td><td>Part, inside <code>.modal</code></td><td class="desc">A line under the title; linked with <code>aria-describedby</code> so it is read with the title.</td></tr>
+        <tr><td><code>.modal-footer</code></td><td>Part, inside <code>.modal</code></td><td class="desc">The actions, aligned to the end, main action last. Wraps on a narrow screen.</td></tr>
+        <tr><td><code>.modal-header</code></td><td>Part, inside <code>.modal</code></td><td class="desc">The top row: the title (or a title and description in a <code>&lt;div></code>) and the close button.</td></tr>
+        <tr><td><code>.modal-title</code></td><td>Part, inside <code>.modal</code></td><td class="desc">The dialog's heading; the library makes it the dialog's accessible name.</td></tr>
+        <tr><td><code>.modal-divided</code></td><td>Modifier, with <code>.modal</code></td><td class="desc">Draws a line under the header and over the footer; without it the parts share one surface.</td></tr>
+        <tr><td><code>.modal-lg</code></td><td>Modifier, with <code>.modal</code></td><td class="desc">42rem, for a small table or a longer form.</td></tr>
+        <tr><td><code>.modal-md</code></td><td>Modifier, with <code>.modal</code></td><td class="desc">32rem, for a short form.</td></tr>
+        <tr><td><code>.modal-sm</code></td><td>Modifier, with <code>.modal</code></td><td class="desc">28rem, for a question and two buttons.</td></tr>
+        <tr><td><code>.modal-xl</code></td><td>Modifier, with <code>.modal</code></td><td class="desc">56rem, for wide content such as a table with many columns.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="modals-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;ul class=&quot;list-group&quot;></code>
+          <span class="anatomy-role">A stack of rows, written as a &lt;ul>; the dividers and corners work whether the rows are the items or the &lt;li>s around them.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;li class=&quot;list-group-item&quot;></code>
+            <span class="anatomy-count">×2</span>
+            <span class="anatomy-role">One row: an anchor or button inside an &lt;li> when it leads somewhere (it highlights on hover), or the &lt;li> itself when it is just content.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;button class=&quot;btn btn-outline btn-sm&quot; data-modal-open></code>
+              <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;modal-backdrop hidden&quot;></code>
+          <span class="anatomy-role">The full-screen layer that holds a modal and dims the page. Its id is what opens and closes the dialog; add <code>.hidden</code> to start closed.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;modal modal-md&quot;></code>
+            <span class="anatomy-role">The dialog panel. Gets <code>role=&quot;dialog&quot;</code>, <code>aria-modal</code> and its name from the title when it opens.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;div class=&quot;modal-header&quot;></code>
+              <span class="anatomy-role">The top row: the title (or a title and description in a <code>&lt;div></code>) and the close button.</span>
+            </div>
+            <ul class="anatomy-tree">
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;h2 class=&quot;modal-title&quot;></code>
+                <span class="anatomy-role">The dialog's heading; the library makes it the dialog's accessible name.</span>
+              </div>
+            </li>
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;p class=&quot;modal-description&quot;></code>
+                <span class="anatomy-role">A line under the title; linked with <code>aria-describedby</code> so it is read with the title.</span>
+              </div>
+            </li>
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;button class=&quot;btn-icon btn-sm&quot; data-modal-close></code>
+                <span class="anatomy-role">Square icon-only button — it needs its own accessible name.</span>
+              </div>
+              <ul class="anatomy-tree">
+              <li>
+                <div class="anatomy-part">
+                  <code>&lt;span class=&quot;icon&quot;></code>
+                  <span class="anatomy-role">An icon from webzicon-icons.css; one icon-&lt;name> class beside it picks which.</span>
+                </div>
+              </li>
+              </ul>
+            </li>
+            </ul>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;div class=&quot;modal-body&quot;></code>
+              <span class="anatomy-role">The content. It scrolls between the header and footer when it is taller than the screen.</span>
+            </div>
+            <ul class="anatomy-tree">
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;label class=&quot;form-label&quot;></code>
+                <span class="anatomy-role">The label; connect it to its control with <code>for</code>.</span>
+              </div>
+            </li>
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;input class=&quot;form-input&quot; data-autofocus></code>
+                <span class="anatomy-role">A text-like input.</span>
+              </div>
+            </li>
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;p class=&quot;form-error&quot;></code>
+                <span class="anatomy-role">The message under a field that says what to fix. Put <code>.is-error</code> on the field and link the two with <code>aria-describedby</code>.</span>
+              </div>
+            </li>
+            </ul>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;div class=&quot;modal-footer&quot;></code>
+              <span class="anatomy-role">The actions, aligned to the end, main action last. Wraps on a narrow screen.</span>
+            </div>
+            <ul class="anatomy-tree">
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;button class=&quot;btn btn-outline&quot; data-modal-close></code>
+                <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+              </div>
+            </li>
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;button class=&quot;btn btn-primary&quot;></code>
+                <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+              </div>
+            </li>
+            </ul>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="modals-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="modals-js-modal" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.modal</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// call it yourself — after adding markup, or to drive it
+WebziconUI.modal.open(idOrEl, opener);
+WebziconUI.modal.close(idOrEl);
+
+el.addEventListener('webzicon:modal-open', (event) => {
+    event.detail.backdrop;
+    event.detail.opener;
+});
+
+el.addEventListener('webzicon:modal-before-close', (event) => {
+    event.detail.backdrop;
+    event.detail.reason;
+    event.detail.trigger;
+});
+
+el.addEventListener('webzicon:modal-close', (event) => {
+    event.detail.backdrop;
+    event.detail.exited;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-autofocus</code></td><td>Option</td><td class="desc">Marks the control inside a dialog or panel that receives focus when it opens.</td></tr>
+        <tr><td><code>data-modal-close</code></td><td>Option</td><td class="desc">On a button inside a dialog: closes it. Empty closes the dialog the button sits in; an id closes that dialog. Fires the before-close event first.</td></tr>
+        <tr><td><code>data-modal-open</code></td><td>Option</td><td class="desc">On a button: opens the modal or drawer whose backdrop has this id, with no script of your own. Focus returns to the button when it closes.</td></tr>
+        <tr><td><code>data-static</code></td><td>Option</td><td class="desc">The backdrop does not dismiss the dialog, forcing an explicit choice.</td></tr>
+      </tbody>
+    </table>
+    <table class="doc-prop-table">
+      <thead><tr><th>Event</th><th>event.detail</th><th class="desc">When it fires</th></tr></thead>
+      <tbody>
+        <tr><td><code>webzicon:modal-open</code></td><td><code>backdrop</code>, <code>opener</code></td><td class="desc">The modal opened and focus is inside it; detail.opener is the element that opened it.</td></tr>
+        <tr><td><code>webzicon:modal-before-close</code></td><td><code>backdrop</code>, <code>reason</code>, <code>trigger</code></td><td class="desc">Fires before the person closes the modal with Escape, a backdrop click or a <code>data-modal-close</code> control. Call <code>preventDefault()</code> to keep it open, for example to ask about unsaved changes, then close it with <code>WebziconUI.modal.close</code>. <code>detail.reason</code> is <code>'escape'</code>, <code>'backdrop'</code> or <code>'button'</code>, and <code>detail.trigger</code> is the control.</td></tr>
+        <tr><td><code>webzicon:modal-close</code></td><td><code>backdrop</code>, <code>exited</code></td><td class="desc">The modal began to close, by any route (Escape, a backdrop click, <code>data-modal-close</code> or <code>close()</code>); await <code>detail.exited</code> before removing it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/modals.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Modals&amp;body=Page%3A%20Modals%20(%3Fpage%3Dmodals)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fmodals.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=drawer">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Drawer</span>
+      <span class="doc-pager-group">Overlays</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=popover">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Popover</span>
+      <span class="doc-pager-group">Overlays</span>
+    </a>
+</nav>
+</div>

@@ -1,0 +1,724 @@
+<div class="doc-content" data-slug="menu" data-title="Action Menu">
+  <h1 class="sr-only" tabindex="-1">Action Menu — Webzicon UI documentation</h1>
+<section id="action-menu" class="doc-section">
+  <h2 class="doc-section-title">Action Menu</h2>
+  <p class="doc-requires"><span class="badge badge-blue">Requires webzicon-ui.js</span><span>Needs <code>webzicon-ui.js</code> for <code>data-menu</code>.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In the <a href="?page=packages#pkg-navigation">Advanced navigation</a> (<code>webzicon-navigation</code>) package. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">An action menu holds the commands for one thing, such as an order: edit it, duplicate it, cancel it. It opens from a button, a split button or a right-click, and it renders in the top layer, so a card, an accordion or a scrolling panel never clips it.</p>
+
+  <div id="menu-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use an action menu when a button would otherwise become a row of buttons: the secondary actions on an order, a toolbar's overflow, or the view options of a table. Use the split button below when one action is the usual choice and the others are variations of it, and a context menu when the actions belong to whatever was right-clicked.</p>
+    <p class="doc-section-desc">A menu does something; it never holds a value. To pick a value for a form, use a <a href="?page=dropdowns">dropdown</a> or a <a href="?page=select">select</a> instead. For site navigation with many links grouped into columns, use a <a href="?page=mega-menu">mega menu</a>. When there are only two or three actions and room to show them, plain <a href="?page=buttons">buttons</a> are easier to find.</p>
+  </div>
+
+  <div id="menu-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Basic</h2>
+    <p class="doc-section-desc">A <code>.menu-trigger</code> button and a <code>.menu-list</code> of <code>.menu-item</code> buttons, inside a wrapper with <code>data-menu</code>. A <code>.chevron</code> in the trigger turns while the menu is open, and <code>.menu-item-danger</code> marks the action that can't be undone.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">The actions for one order</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview doc-menu-preview">
+        <div class="menu" data-menu>
+          <button class="btn btn-outline menu-trigger">Order actions
+            <svg class="chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+          </button>
+          <div class="menu-list hidden">
+            <button class="menu-item" onclick="WebziconUI.toast.show('Editing order WZ-2026-0044')">Edit order</button>
+            <button class="menu-item" onclick="WebziconUI.toast.show('Order WZ-2026-0044 duplicated')">Duplicate order</button>
+            <div class="menu-separator"></div>
+            <button class="menu-item menu-item-danger" onclick="WebziconUI.toast.show('Order WZ-2026-0044 canceled', {variant:'danger'})">Cancel order</button>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="menu" data-menu&gt;
+  &lt;button class="btn btn-outline menu-trigger"&gt;Order actions
+    &lt;svg class="chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /&gt;&lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;div class="menu-list hidden"&gt;
+    &lt;button class="menu-item" onclick="WebziconUI.toast.show('Editing order WZ-2026-0044')"&gt;Edit order&lt;/button&gt;
+    &lt;button class="menu-item" onclick="WebziconUI.toast.show('Order WZ-2026-0044 duplicated')"&gt;Duplicate order&lt;/button&gt;
+    &lt;div class="menu-separator"&gt;&lt;/div&gt;
+    &lt;button class="menu-item menu-item-danger" onclick="WebziconUI.toast.show('Order WZ-2026-0044 canceled', {variant:'danger'})"&gt;Cancel order&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-menu]');
+WebziconUI.menu.open(menu, focusLast);
+WebziconUI.menu.close(menu, refocus);
+
+el.addEventListener('webzicon:menu-context', (event) =&gt; {
+    event.detail.target;
+});
+
+el.addEventListener('webzicon:menu-change', (event) =&gt; {
+    event.detail.item;
+    event.detail.checked;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="menu-icons" class="doc-subsection">
+    <h2 class="doc-subsection-title">Icons, shortcuts and descriptions</h2>
+    <p class="doc-section-desc">Add an <code>svg.menu-icon</code> before the label, a <code>.menu-hint</code> for a keyboard shortcut, and a <code>.menu-description</code> inside <code>.menu-label</code> for a second line. Wrap the text in <code>.menu-label</code> whenever an item has more than a bare string.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Sending an order, with icons and descriptions</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview doc-menu-preview">
+        <div class="menu" data-menu>
+          <button class="btn btn-outline menu-trigger">Send
+            <svg class="chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+          </button>
+          <div class="menu-list hidden">
+            <button class="menu-item">
+              <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0 1 10.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0 .229 2.523a1.125 1.125 0 0 1-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0 0 21 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 0 0-1.913-.247M6.34 18H5.25A2.25 2.25 0 0 1 3 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 0 1 1.913-.247m10.5 0a48.536 48.536 0 0 0-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5Zm-3 0h.008v.008H15V10.5Z" /></svg>
+              <span class="menu-label">Print</span>
+              <span class="menu-hint">Ctrl+P</span>
+            </button>
+            <button class="menu-item">
+              <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
+              <span class="menu-label">Download PDF<span class="menu-description">The order with its lines and totals</span></span>
+            </button>
+            <button class="menu-item">
+              <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" /></svg>
+              <span class="menu-label">Email to customer<span class="menu-description">Sends it to Rosa Delgado</span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="menu" data-menu&gt;
+  &lt;button class="btn btn-outline menu-trigger"&gt;Send
+    &lt;svg class="chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /&gt;&lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;div class="menu-list hidden"&gt;
+    &lt;button class="menu-item"&gt;
+      &lt;svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0 1 10.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0 .229 2.523a1.125 1.125 0 0 1-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0 0 21 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 0 0-1.913-.247M6.34 18H5.25A2.25 2.25 0 0 1 3 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 0 1 1.913-.247m10.5 0a48.536 48.536 0 0 0-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5Zm-3 0h.008v.008H15V10.5Z" /&gt;&lt;/svg&gt;
+      &lt;span class="menu-label"&gt;Print&lt;/span&gt;
+      &lt;span class="menu-hint"&gt;Ctrl+P&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button class="menu-item"&gt;
+      &lt;svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /&gt;&lt;/svg&gt;
+      &lt;span class="menu-label"&gt;Download PDF&lt;span class="menu-description"&gt;The order with its lines and totals&lt;/span&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button class="menu-item"&gt;
+      &lt;svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" /&gt;&lt;/svg&gt;
+      &lt;span class="menu-label"&gt;Email to customer&lt;span class="menu-description"&gt;Sends it to Rosa Delgado&lt;/span&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-menu]');
+WebziconUI.menu.open(menu, focusLast);
+WebziconUI.menu.close(menu, refocus);
+
+el.addEventListener('webzicon:menu-context', (event) =&gt; {
+    event.detail.target;
+});
+
+el.addEventListener('webzicon:menu-change', (event) =&gt; {
+    event.detail.item;
+    event.detail.checked;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="menu-checkable" class="doc-subsection">
+    <h2 class="doc-subsection-title">Checkboxes and radios</h2>
+    <p class="doc-section-desc"><code>data-menu-checkbox</code> makes an item a <code>menuitemcheckbox</code>, and <code>data-menu-radio="group"</code> makes it a <code>menuitemradio</code>, with one checked per group. Both report their state with <code>aria-checked</code> and fire <code>webzicon:menu-change</code>. They keep the menu open, so you can change several at once; <code>data-menu-close</code> closes it instead, as the sort choices here do. Indicators lead by default, and <code>.menu-check-end</code> on the list moves them to the trailing edge.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Columns, density and sort for the orders</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview doc-menu-preview">
+        <div class="cluster">
+          <div class="menu" data-menu id="doc-menu-check">
+            <button class="btn btn-outline menu-trigger">View
+              <svg class="chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+            </button>
+            <div class="menu-list hidden">
+              <div class="menu-header">Columns</div>
+              <button class="menu-item" data-menu-checkbox aria-checked="true">Customer</button>
+              <button class="menu-item" data-menu-checkbox aria-checked="true">Placed</button>
+              <button class="menu-item" data-menu-checkbox>Total</button>
+              <div class="menu-separator"></div>
+              <div class="menu-group">
+                <div class="menu-header">Density</div>
+                <button class="menu-item" data-menu-radio="density" aria-checked="true">Comfortable</button>
+                <button class="menu-item" data-menu-radio="density">Compact</button>
+              </div>
+            </div>
+          </div>
+          <div class="menu" data-menu id="doc-menu-sort">
+            <button class="btn btn-outline menu-trigger">Sort
+              <svg class="chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+            </button>
+            <div class="menu-list menu-check-end hidden">
+              <button class="menu-item" data-menu-radio="sort" data-menu-close aria-checked="true">Newest first</button>
+              <button class="menu-item" data-menu-radio="sort" data-menu-close>Oldest first</button>
+              <button class="menu-item" data-menu-radio="sort" data-menu-close>Highest total</button>
+              <div class="menu-separator"></div>
+              <button class="menu-item" data-menu-checkbox>Group by status</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="cluster"&gt;
+  &lt;div class="menu" data-menu id="doc-menu-check"&gt;
+    &lt;button class="btn btn-outline menu-trigger"&gt;View
+      &lt;svg class="chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;div class="menu-list hidden"&gt;
+      &lt;div class="menu-header"&gt;Columns&lt;/div&gt;
+      &lt;button class="menu-item" data-menu-checkbox aria-checked="true"&gt;Customer&lt;/button&gt;
+      &lt;button class="menu-item" data-menu-checkbox aria-checked="true"&gt;Placed&lt;/button&gt;
+      &lt;button class="menu-item" data-menu-checkbox&gt;Total&lt;/button&gt;
+      &lt;div class="menu-separator"&gt;&lt;/div&gt;
+      &lt;div class="menu-group"&gt;
+        &lt;div class="menu-header"&gt;Density&lt;/div&gt;
+        &lt;button class="menu-item" data-menu-radio="density" aria-checked="true"&gt;Comfortable&lt;/button&gt;
+        &lt;button class="menu-item" data-menu-radio="density"&gt;Compact&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="menu" data-menu id="doc-menu-sort"&gt;
+    &lt;button class="btn btn-outline menu-trigger"&gt;Sort
+      &lt;svg class="chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;div class="menu-list menu-check-end hidden"&gt;
+      &lt;button class="menu-item" data-menu-radio="sort" data-menu-close aria-checked="true"&gt;Newest first&lt;/button&gt;
+      &lt;button class="menu-item" data-menu-radio="sort" data-menu-close&gt;Oldest first&lt;/button&gt;
+      &lt;button class="menu-item" data-menu-radio="sort" data-menu-close&gt;Highest total&lt;/button&gt;
+      &lt;div class="menu-separator"&gt;&lt;/div&gt;
+      &lt;button class="menu-item" data-menu-checkbox&gt;Group by status&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('#doc-menu-check');
+WebziconUI.menu.open(menu, focusLast);
+WebziconUI.menu.close(menu, refocus);
+
+el.addEventListener('webzicon:menu-context', (event) =&gt; {
+    event.detail.target;
+});
+
+el.addEventListener('webzicon:menu-change', (event) =&gt; {
+    event.detail.item;
+    event.detail.checked;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="menu-structure" class="doc-subsection">
+    <h2 class="doc-subsection-title">Groups, headers, dividers, disabled and compact</h2>
+    <p class="doc-section-desc">A <code>.menu-header</code> labels a section; wrap items in <code>.menu-group</code> and the header becomes its accessible name. <code>.menu-separator</code> draws a divider. A <code>disabled</code> item is dimmed, skipped by the arrow keys and reported as <code>aria-disabled</code>; a hint can say why. <code>.menu-list-sm</code> tightens the whole menu.</p>
+    <p class="doc-section-desc">Items can change after the page loads. A framework that re-renders the list, such as a history menu that grows with each navigation, needs to do nothing: every time a menu opens, the library gives each item its role and takes it out of the tab order, and <code>WebziconUI.refresh(root)</code> does the same at once if a screen reader might reach the list before it is opened.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">One order's menu, grouped and compact</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview doc-menu-preview">
+        <div class="menu" data-menu id="doc-menu-structure">
+          <button class="btn btn-outline menu-trigger">Order WZ-2026-0044
+            <svg class="chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+          </button>
+          <div class="menu-list menu-list-sm hidden">
+            <div class="menu-group">
+              <div class="menu-header">Status</div>
+              <button class="menu-item">Approve</button>
+              <button class="menu-item" disabled>Merge orders<span class="menu-hint">select 2</span></button>
+            </div>
+            <div class="menu-separator"></div>
+            <div class="menu-group">
+              <div class="menu-header">Export</div>
+              <button class="menu-item">CSV</button>
+              <button class="menu-item">PDF</button>
+            </div>
+            <div class="menu-separator"></div>
+            <button class="menu-item menu-item-danger">Delete order</button>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="menu" data-menu id="doc-menu-structure"&gt;
+  &lt;button class="btn btn-outline menu-trigger"&gt;Order WZ-2026-0044
+    &lt;svg class="chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /&gt;&lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;div class="menu-list menu-list-sm hidden"&gt;
+    &lt;div class="menu-group"&gt;
+      &lt;div class="menu-header"&gt;Status&lt;/div&gt;
+      &lt;button class="menu-item"&gt;Approve&lt;/button&gt;
+      &lt;button class="menu-item" disabled&gt;Merge orders&lt;span class="menu-hint"&gt;select 2&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="menu-separator"&gt;&lt;/div&gt;
+    &lt;div class="menu-group"&gt;
+      &lt;div class="menu-header"&gt;Export&lt;/div&gt;
+      &lt;button class="menu-item"&gt;CSV&lt;/button&gt;
+      &lt;button class="menu-item"&gt;PDF&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="menu-separator"&gt;&lt;/div&gt;
+    &lt;button class="menu-item menu-item-danger"&gt;Delete order&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('#doc-menu-structure');
+WebziconUI.menu.open(menu, focusLast);
+WebziconUI.menu.close(menu, refocus);
+
+el.addEventListener('webzicon:menu-context', (event) =&gt; {
+    event.detail.target;
+});
+
+el.addEventListener('webzicon:menu-change', (event) =&gt; {
+    event.detail.item;
+    event.detail.checked;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="menu-submenu" class="doc-subsection">
+    <h2 class="doc-subsection-title">Submenus</h2>
+    <p class="doc-section-desc">Wrap an item and a nested <code>.menu-list</code> in <code>.menu-sub</code>. The parent gets a chevron and <code>aria-haspopup</code>; hovering or ArrowRight opens the panel beside it, ArrowLeft or Escape closes it and returns focus, and only one submenu stays open per level. Nest as deep as you need. Each level opens beside its parent, flips to the other side when it runs out of room, and on a phone, with no room on either side, drops below its parent item so that item stays in view.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Assigning an order, two levels deep</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview doc-menu-preview">
+        <div class="menu" data-menu id="doc-menu-sub">
+          <button class="btn btn-outline menu-trigger">Assign
+            <svg class="chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+          </button>
+          <div class="menu-list hidden">
+            <button class="menu-item">Assign to me</button>
+            <div class="menu-sub">
+              <button class="menu-item">Assign to</button>
+              <div class="menu-list hidden">
+                <button class="menu-item">Alex Morgan</button>
+                <button class="menu-item">Dana Mitchell</button>
+                <button class="menu-item">Kim Lee</button>
+                <div class="menu-sub">
+                  <button class="menu-item">A team</button>
+                  <div class="menu-list hidden">
+                    <button class="menu-item">Fulfillment</button>
+                    <button class="menu-item">Billing</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="menu-separator"></div>
+            <button class="menu-item">Unassign</button>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="menu" data-menu id="doc-menu-sub"&gt;
+  &lt;button class="btn btn-outline menu-trigger"&gt;Assign
+    &lt;svg class="chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /&gt;&lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;div class="menu-list hidden"&gt;
+    &lt;button class="menu-item"&gt;Assign to me&lt;/button&gt;
+    &lt;div class="menu-sub"&gt;
+      &lt;button class="menu-item"&gt;Assign to&lt;/button&gt;
+      &lt;div class="menu-list hidden"&gt;
+        &lt;button class="menu-item"&gt;Alex Morgan&lt;/button&gt;
+        &lt;button class="menu-item"&gt;Dana Mitchell&lt;/button&gt;
+        &lt;button class="menu-item"&gt;Kim Lee&lt;/button&gt;
+        &lt;div class="menu-sub"&gt;
+          &lt;button class="menu-item"&gt;A team&lt;/button&gt;
+          &lt;div class="menu-list hidden"&gt;
+            &lt;button class="menu-item"&gt;Fulfillment&lt;/button&gt;
+            &lt;button class="menu-item"&gt;Billing&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="menu-separator"&gt;&lt;/div&gt;
+    &lt;button class="menu-item"&gt;Unassign&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('#doc-menu-sub');
+WebziconUI.menu.open(menu, focusLast);
+WebziconUI.menu.close(menu, refocus);
+
+el.addEventListener('webzicon:menu-context', (event) =&gt; {
+    event.detail.target;
+});
+
+el.addEventListener('webzicon:menu-change', (event) =&gt; {
+    event.detail.item;
+    event.detail.checked;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="menu-context" class="doc-subsection">
+    <h2 class="doc-subsection-title">Context menu</h2>
+    <p class="doc-section-desc">Point <code>data-menu-context</code> at a selector, and the menu opens at the pointer when an element matching it is right-clicked, with no trigger button. On a touch screen, which has no right-click, pressing and holding for half a second opens it. The Context Menu key and Shift+F10 open it from the keyboard for whatever is focused, and Escape returns focus there. However it opens, <code>webzicon:menu-context</code> reports which element it is for, so you act on the right row.</p>
+    <p class="doc-section-desc">A context menu is hidden until someone thinks to look for it, so offer the same actions somewhere visible too, such as an actions button on each row. It has no button to sit beside, so put it anywhere, once, such as after your app shell. With no <code>.menu-trigger</code> inside it, it takes no space in the layout.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Right-click or press and hold an order</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview doc-menu-preview">
+        <ul class="list-group doc-ctx-list">
+          <li class="list-group-item doc-ctx-row" tabindex="0" data-order="WZ-2026-0046">WZ-2026-0046 · Daniel Bishop</li>
+          <li class="list-group-item doc-ctx-row" tabindex="0" data-order="WZ-2026-0045">WZ-2026-0045 · Sana Chowdhury</li>
+          <li class="list-group-item doc-ctx-row" tabindex="0" data-order="WZ-2026-0044">WZ-2026-0044 · Rosa Delgado</li>
+        </ul>
+        <div class="menu" data-menu data-menu-context=".doc-ctx-row" id="doc-menu-context">
+          <div class="menu-list menu-list-sm hidden">
+            <div class="menu-header">Order</div>
+            <button class="menu-item">Open</button>
+            <button class="menu-item">Duplicate</button>
+            <div class="menu-separator"></div>
+            <button class="menu-item menu-item-danger">Cancel order</button>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;ul class="list-group doc-ctx-list"&gt;
+  &lt;li class="list-group-item doc-ctx-row" tabindex="0" data-order="WZ-2026-0046"&gt;WZ-2026-0046 · Daniel Bishop&lt;/li&gt;
+  &lt;li class="list-group-item doc-ctx-row" tabindex="0" data-order="WZ-2026-0045"&gt;WZ-2026-0045 · Sana Chowdhury&lt;/li&gt;
+  &lt;li class="list-group-item doc-ctx-row" tabindex="0" data-order="WZ-2026-0044"&gt;WZ-2026-0044 · Rosa Delgado&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="menu" data-menu data-menu-context=".doc-ctx-row" id="doc-menu-context"&gt;
+  &lt;div class="menu-list menu-list-sm hidden"&gt;
+    &lt;div class="menu-header"&gt;Order&lt;/div&gt;
+    &lt;button class="menu-item"&gt;Open&lt;/button&gt;
+    &lt;button class="menu-item"&gt;Duplicate&lt;/button&gt;
+    &lt;div class="menu-separator"&gt;&lt;/div&gt;
+    &lt;button class="menu-item menu-item-danger"&gt;Cancel order&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* the context menu acts on the order it was opened for */
+var ctx = document.getElementById('doc-menu-context');
+ctx.addEventListener('webzicon:menu-context', function (event) {
+  ctx.dataset.order = event.detail.target.dataset.order;
+});
+ctx.addEventListener('click', function (event) {
+  var item = event.target.closest('.menu-item');
+  if (item) WebziconUI.toast.show(item.textContent.trim() + ': ' + ctx.dataset.order);
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="menu-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The menu follows the APG (ARIA Authoring Practices Guide) menu-button pattern. The script gives the trigger <code>aria-haspopup</code>, <code>aria-expanded</code> and <code>aria-controls</code>, the list <code>role="menu"</code>, and each item <code>menuitem</code>, <code>menuitemcheckbox</code> or <code>menuitemradio</code> with a current <code>aria-checked</code>. A disabled item is marked <code>aria-disabled="true"</code>, a <code>.menu-group</code> gets <code>role="group"</code> labeled by its header, and a separator gets <code>role="separator"</code>.</p>
+    <p class="doc-section-desc">On the trigger, ArrowDown and ArrowUp open the menu on the first or last item, and a menu of radio items opens on the checked one. Inside it, ArrowDown and ArrowUp move between items and wrap, Home and End jump, and typing a letter moves to the next item that starts with it. ArrowRight opens a submenu and ArrowLeft closes it, and Enter or Space activates the item. A plain item closes the menu and returns focus to the trigger, while a checkbox or radio item keeps it open. Escape closes the menu (or just the submenu) and returns focus, and Tab closes it. A context menu also opens with Shift+F10 or the Context Menu key.</p>
+    <p class="doc-section-desc">You supply the names: visible text on each item, and an <code>aria-label</code> on an icon-only trigger that says what the menu holds. See the keyboard table on the <a href="?page=accessibility">accessibility</a> page.</p>
+  </div>
+</section>
+
+
+<section id="split-button" class="doc-section">
+  <h2 class="doc-section-title">Split Button</h2>
+  <p class="doc-section-desc">A primary action with its alternatives attached. The menu half is the same action menu, so the keyboard model is identical, and the menu lines up under the whole button. The corners follow the button's own, so pill buttons make a pill split button. Filled halves part with a thin gap, and outlined halves share one border. Label the arrow for what it opens ("More approval options").</p>
+  <div class="doc-example">
+    <div class="doc-example-header">
+        <span class="doc-example-title">Approving an order, filled and outlined</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+    <div class="doc-example-preview doc-menu-preview">
+      <div class="cluster">
+        <div class="split-btn" data-menu id="doc-split-approve">
+          <button class="btn btn-primary" onclick="WebziconUI.toast.show('Order WZ-2026-0044 approved')">Approve</button>
+          <button class="btn btn-primary menu-trigger" aria-label="More approval options">
+            <svg class="chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+          </button>
+          <div class="menu-list hidden">
+            <button class="menu-item" onclick="WebziconUI.toast.show('Approved and Rosa Delgado notified')">Approve and notify customer</button>
+            <button class="menu-item" onclick="WebziconUI.toast.show('Three orders approved')">Approve all on this page</button>
+          </div>
+        </div>
+        <div class="split-btn" data-menu id="doc-split-outline">
+          <button class="btn btn-outline" onclick="WebziconUI.toast.show('Draft saved')">Save draft</button>
+          <button class="btn btn-outline menu-trigger" aria-label="More save options">
+            <svg class="chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+          </button>
+          <div class="menu-list hidden">
+            <button class="menu-item" onclick="WebziconUI.toast.show('Draft saved and closed')">Save and close</button>
+            <button class="menu-item" onclick="WebziconUI.toast.show('Saved as a template')">Save as template</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="doc-example-code"><pre data-panel="html">&lt;div class="cluster"&gt;
+  &lt;div class="split-btn" data-menu id="doc-split-approve"&gt;
+    &lt;button class="btn btn-primary" onclick="WebziconUI.toast.show('Order WZ-2026-0044 approved')"&gt;Approve&lt;/button&gt;
+    &lt;button class="btn btn-primary menu-trigger" aria-label="More approval options"&gt;
+      &lt;svg class="chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;div class="menu-list hidden"&gt;
+      &lt;button class="menu-item" onclick="WebziconUI.toast.show('Approved and Rosa Delgado notified')"&gt;Approve and notify customer&lt;/button&gt;
+      &lt;button class="menu-item" onclick="WebziconUI.toast.show('Three orders approved')"&gt;Approve all on this page&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="split-btn" data-menu id="doc-split-outline"&gt;
+    &lt;button class="btn btn-outline" onclick="WebziconUI.toast.show('Draft saved')"&gt;Save draft&lt;/button&gt;
+    &lt;button class="btn btn-outline menu-trigger" aria-label="More save options"&gt;
+      &lt;svg class="chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;div class="menu-list hidden"&gt;
+      &lt;button class="menu-item" onclick="WebziconUI.toast.show('Draft saved and closed')"&gt;Save and close&lt;/button&gt;
+      &lt;button class="menu-item" onclick="WebziconUI.toast.show('Saved as a template')"&gt;Save as template&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('#doc-split-approve');
+WebziconUI.menu.open(menu, focusLast);
+WebziconUI.menu.close(menu, refocus);
+
+el.addEventListener('webzicon:menu-context', (event) =&gt; {
+    event.detail.target;
+});
+
+el.addEventListener('webzicon:menu-change', (event) =&gt; {
+    event.detail.item;
+    event.detail.checked;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* the context menu acts on the order it was opened for */
+    var ctx = document.getElementById('doc-menu-context');
+    ctx.addEventListener('webzicon:menu-context', function (event) {
+      ctx.dataset.order = event.detail.target.dataset.order;
+    });
+    ctx.addEventListener('click', function (event) {
+      var item = event.target.closest('.menu-item');
+      if (item) WebziconUI.toast.show(item.textContent.trim() + ': ' + ctx.dataset.order);
+    });
+  });
+</script>
+
+<section id="menu-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">These keys work once <code>webzicon-ui.js</code> is loaded. A row marked Browser comes from the native element itself. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <h3 class="doc-kb-name">Menu button</h3>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Menu button keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></th><td class="desc">Opens the menu and focuses the first item. In a menu of radio choices, it focuses the checked item instead.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></th><td class="desc">Opens the menu and focuses the last item.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">Opens the menu, focusing the first item or the checked radio item, or closes it when it is open. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="doc-kb-name">Open menu</h3>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Open menu keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></th><td class="desc">Moves focus to the next item and wraps from the last to the first. Disabled items are skipped.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></th><td class="desc">Moves focus to the previous item and wraps from the first to the last. Disabled items are skipped.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Home</kbd></th><td class="desc">Moves focus to the first item.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>End</kbd></th><td class="desc">Moves focus to the last item.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys">Typing</th><td class="desc">Moves focus to the next item whose label starts with the typed characters. Pressing one letter repeatedly cycles through the items that start with it.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">Activates the focused item. A plain item runs its action, closes the menu and returns focus to the trigger, while a checkbox or radio item changes its checked state and keeps the menu open unless it has <code>data-menu-close</code>. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">On an item that has a submenu, opens the submenu and focuses its first item, or closes it if it is open. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd></th><td class="desc">On an item that has a submenu, opens the submenu and focuses its first item.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd></th><td class="desc">Inside a submenu, closes it and returns focus to the item that opened it.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Escape</kbd></th><td class="desc">Closes the submenu that holds focus, or the whole menu at the top level. Focus returns to the item that opened the submenu, or to the trigger.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></th><td class="desc">Closes the menu and its submenus, and focus moves on to the next or previous control on the page.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="doc-kb-name">Context menu</h3>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Context menu keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Menu</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>F10</kbd></kbd></th><td class="desc">With focus on or inside an element the menu is attached to, opens the menu beside that element and focuses its first item.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Escape</kbd></th><td class="desc">Closes the menu and returns focus to the element it opened for. The other keys work as in an open menu.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="doc-kb-name">Split button</h3>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Split button keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">On the main half, runs the primary action. On the arrow half, opens the menu, which then takes the same keys as any open menu. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></th><td class="desc">On the arrow half, opens the menu on its first or last item, as a menu button does.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="menu-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Action Menu classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.chevron</code></td><td>Utility</td><td class="desc">An arrow icon inside a trigger that turns while what it opens is open.</td></tr>
+        <tr><td><code>.menu</code></td><td>Component</td><td class="desc">Wrapper tying the trigger to its menu; carries data-menu.</td></tr>
+        <tr><td><code>.split-btn</code></td><td>Component</td><td class="desc">A main action with an attached arrow that opens a menu of alternatives; carries data-menu.</td></tr>
+        <tr><td><code>.menu-description</code></td><td>Part, inside <code>.menu</code></td><td class="desc">A second line under the label, inside .menu-label.</td></tr>
+        <tr><td><code>.menu-group</code></td><td>Part, inside <code>.menu</code></td><td class="desc">Wraps items under a .menu-header, which becomes the group's accessible name.</td></tr>
+        <tr><td><code>.menu-header</code></td><td>Part, inside <code>.menu</code></td><td class="desc">A small heading for a section of items.</td></tr>
+        <tr><td><code>.menu-hint</code></td><td>Part, inside <code>.menu</code></td><td class="desc">Trailing text, such as a keyboard shortcut or why an item is disabled.</td></tr>
+        <tr><td><code>.menu-icon</code></td><td>Part, inside <code>.menu</code></td><td class="desc">A leading icon, before the label.</td></tr>
+        <tr><td><code>.menu-item</code></td><td>Part, inside <code>.menu</code></td><td class="desc">One command: a button.</td></tr>
+        <tr><td><code>.menu-label</code></td><td>Part, inside <code>.menu</code></td><td class="desc">The item's text, when the item also has an icon, a hint or a description.</td></tr>
+        <tr><td><code>.menu-list</code></td><td>Part, inside <code>.menu</code></td><td class="desc">The menu itself, rendered in the top layer so nothing clips it.</td></tr>
+        <tr><td><code>.menu-separator</code></td><td>Part, inside <code>.menu</code></td><td class="desc">Rule between groups of commands.</td></tr>
+        <tr><td><code>.menu-sub</code></td><td>Part, inside <code>.menu</code></td><td class="desc">Wraps an item and a nested .menu-list to make a submenu.</td></tr>
+        <tr><td><code>.menu-trigger</code></td><td>Part, inside <code>.menu</code></td><td class="desc">The button that opens the menu; any button variant and size go alongside.</td></tr>
+        <tr><td><code>.menu-check-end</code></td><td>Modifier, with <code>.menu-list</code></td><td class="desc">Moves the check and radio marks to the trailing edge.</td></tr>
+        <tr><td><code>.menu-item-danger</code></td><td>Modifier, with <code>.menu-item</code></td><td class="desc">An action that destroys something, in the danger color.</td></tr>
+        <tr><td><code>.menu-list-sm</code></td><td>Modifier, with <code>.menu-list</code></td><td class="desc">Compact spacing and smaller text, for long or secondary menus.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="menu-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;menu&quot; data-menu></code>
+          <span class="anatomy-role">Wrapper tying the trigger to its menu; carries data-menu.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;button class=&quot;btn btn-outline menu-trigger&quot;></code>
+            <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;svg class=&quot;chevron&quot;></code>
+              <span class="anatomy-role">An arrow icon inside a trigger that turns while what it opens is open.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;menu-list hidden&quot;></code>
+            <span class="anatomy-role">The menu itself, rendered in the top layer so nothing clips it.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;button class=&quot;menu-item&quot;></code>
+              <span class="anatomy-count">×2</span>
+              <span class="anatomy-role">One command: a button.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;div class=&quot;menu-separator&quot;></code>
+              <span class="anatomy-role">Rule between groups of commands.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;button class=&quot;menu-item menu-item-danger&quot;></code>
+              <span class="anatomy-role">One command: a button.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="menu-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="menu-js-menu" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.menu</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-menu]');
+
+// call it yourself — after adding markup, or to drive it
+WebziconUI.menu.open(menu, focusLast);
+WebziconUI.menu.close(menu, refocus);
+
+el.addEventListener('webzicon:menu-context', (event) => {
+    event.detail.target;
+});
+
+el.addEventListener('webzicon:menu-change', (event) => {
+    event.detail.item;
+    event.detail.checked;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-menu</code></td><td>Option</td><td class="desc">Turns the wrapper into an action menu: a .menu-trigger and a .menu-list of .menu-item buttons, following the APG menu-button pattern.</td></tr>
+        <tr><td><code>data-menu-align</code></td><td>Option</td><td class="desc">Set to end to line the menu's list up with the end edge of its trigger, for a menu at the end of a bar.</td></tr>
+        <tr><td><code>data-menu-checkbox</code></td><td>Option</td><td class="desc">Goes on an item: makes it a checkbox that turns on and off, reports the change through webzicon:menu-change and keeps the menu open.</td></tr>
+        <tr><td><code>data-menu-close</code></td><td>Option</td><td class="desc">Goes on a checkbox or radio item: closes the menu once the change is reported, instead of keeping it open.</td></tr>
+        <tr><td><code>data-menu-context</code></td><td>Option</td><td class="desc">Takes a CSS selector: right-clicking an element that matches it (or a long press on touch, or Shift+F10 on it) opens the menu at that spot.</td></tr>
+        <tr><td><code>data-menu-radio</code></td><td>Option</td><td class="desc">Goes on an item: makes it one of a radio set, with one checked per set; the value names the set.</td></tr>
+        <tr><td><code>data-placement</code></td><td>State</td><td class="desc">Written by the library — style or assert against it.</td></tr>
+      </tbody>
+    </table>
+    <table class="doc-prop-table">
+      <thead><tr><th>Event</th><th>event.detail</th><th class="desc">When it fires</th></tr></thead>
+      <tbody>
+        <tr><td><code>webzicon:menu-context</code></td><td><code>target</code></td><td class="desc">A context menu is opening for its target, by right-click, long press or the keyboard.</td></tr>
+        <tr><td><code>webzicon:menu-change</code></td><td><code>item</code>, <code>checked</code></td><td class="desc">A checkbox or radio item was chosen; detail.checked is its new state.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/menu.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Action%20Menu&amp;body=Page%3A%20Action%20Menu%20(%3Fpage%3Dmenu)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fmenu.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=splitter">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Splitter</span>
+      <span class="doc-pager-group">Layout</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=bulk-action-bar">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Bulk Action Bar</span>
+      <span class="doc-pager-group">Actions</span>
+    </a>
+</nav>
+</div>

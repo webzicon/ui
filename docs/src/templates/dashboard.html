@@ -1,0 +1,154 @@
+      <div class="page-header">
+        <div>
+          <h1 class="page-header-title">Orders overview</h1>
+          <div class="page-header-meta">
+            <span>Sales operations</span>
+            <span>Updated 6 minutes ago</span>
+          </div>
+        </div>
+        <div class="page-header-actions">
+          <button type="button" class="btn btn-outline">Export</button>
+          <button type="button" class="btn btn-primary">New order</button>
+        </div>
+      </div>
+
+      <div class="stack-lg">
+
+        <section aria-labelledby="dash-figures">
+          <h2 id="dash-figures" class="sr-only">Key figures</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:var(--space-4);">
+            <div class="stat-card card-body">
+              <div class="stat-label">Open orders</div>
+              <div class="stat-value">1,247</div>
+              <div class="stat-change up">+12.5% this month</div>
+              <div id="dash-spark-open"></div>
+            </div>
+            <div class="stat-card card-body">
+              <div class="stat-label">Awaiting shipment</div>
+              <div class="stat-value">318</div>
+              <div class="stat-change down is-good">-4.1% this month</div>
+              <div id="dash-spark-waiting"></div>
+            </div>
+            <div class="stat-card card-body">
+              <div class="stat-label">Shipped this month</div>
+              <div class="stat-value">906</div>
+              <div class="stat-change up">+3.2%</div>
+              <div id="dash-spark-shipped"></div>
+            </div>
+            <div class="stat-card card-body">
+              <div class="stat-label">Average days to ship</div>
+              <div class="stat-value">2.4</div>
+              <div class="stat-change down is-good">0.6 days faster</div>
+              <div id="dash-spark-days"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Two columns on a wide screen, one on a phone: the chart and the
+             orders table on the left, activity and alerts on the right. On a
+             laptop the right-hand cards sit side by side under the table. -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,36rem),1fr));gap:var(--space-6);align-items:start;">
+
+          <div class="stack-lg">
+            <section class="card" aria-labelledby="dash-trend">
+              <div class="card-header">
+                <h2 id="dash-trend" class="card-title">Orders per week</h2>
+              </div>
+              <div class="card-body">
+                <div id="dash-trend-chart"></div>
+                <p class="form-help" style="margin:var(--space-2) 0 0;">From 212 in the first week of the quarter to 341 in the last.</p>
+              </div>
+            </section>
+
+            <section class="card" aria-labelledby="dash-recent">
+              <div class="card-header">
+                <h2 id="dash-recent" class="card-title">Recent orders</h2>
+              </div>
+              <div class="table-container">
+                <table class="table">
+                  <caption class="sr-only">The six most recent orders</caption>
+                  <thead>
+                    <tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Placed</th><th scope="col" class="table-num">Total</th><th scope="col">Status</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="text-nowrap"><a href="record-detail.html">WZ-2026-0047</a></td><td>Ahmed, L.</td><td class="text-nowrap">Today, 9:12 AM</td><td class="table-num">$1,240.00</td><td><span class="badge badge-blue">Paid</span></td></tr>
+                    <tr><td class="text-nowrap"><a href="record-detail.html">WZ-2026-0046</a></td><td>Bishop, D.</td><td class="text-nowrap">Today, 8:05 AM</td><td class="table-num">$86.50</td><td><span class="badge badge-green">Shipped</span></td></tr>
+                    <tr><td class="text-nowrap"><a href="record-detail.html">WZ-2026-0045</a></td><td>Chowdhury, S.</td><td class="text-nowrap">Yesterday</td><td class="table-num">$412.99</td><td><span class="badge badge-amber">On hold</span></td></tr>
+                    <tr><td class="text-nowrap"><a href="record-detail.html">WZ-2026-0044</a></td><td>Delgado, R.</td><td class="text-nowrap">Yesterday</td><td class="table-num">$2,075.00</td><td><span class="badge badge-green">Shipped</span></td></tr>
+                    <tr><td class="text-nowrap"><a href="record-detail.html">WZ-2026-0043</a></td><td>Evans, K.</td><td class="text-nowrap">Nov 16</td><td class="table-num">$59.00</td><td><span class="badge badge-red">Refunded</span></td></tr>
+                    <tr><td class="text-nowrap"><a href="record-detail.html">WZ-2026-0042</a></td><td>Fischer, L.</td><td class="text-nowrap">Nov 16</td><td class="table-num">$318.40</td><td><span class="badge badge-green">Shipped</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="card-footer">
+                <a href="records.html">All orders</a>
+              </div>
+            </section>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:var(--space-6);align-items:start;">
+
+            <section class="card" aria-labelledby="dash-activity">
+              <div class="card-header">
+                <h2 id="dash-activity" class="card-title">Activity</h2>
+              </div>
+              <div class="card-body">
+                <ol class="timeline">
+                  <li class="timeline-item">
+                    <span class="timeline-marker" aria-hidden="true"></span>
+                    <div class="timeline-title">WZ-2026-0046 shipped</div>
+                    <div class="timeline-meta">Warehouse · 20 minutes ago</div>
+                  </li>
+                  <li class="timeline-item">
+                    <span class="timeline-marker" aria-hidden="true"></span>
+                    <div class="timeline-title">Payment received for WZ-2026-0047</div>
+                    <div class="timeline-meta">Card payment · 1 hour ago</div>
+                  </li>
+                  <li class="timeline-item">
+                    <span class="timeline-marker" aria-hidden="true"></span>
+                    <div class="timeline-title">WZ-2026-0045 put on hold: address check</div>
+                    <div class="timeline-meta">A. Morgan · 3 hours ago</div>
+                  </li>
+                  <li class="timeline-item">
+                    <span class="timeline-marker" aria-hidden="true"></span>
+                    <div class="timeline-title">Refund issued for WZ-2026-0043</div>
+                    <div class="timeline-meta">K. Lee · Yesterday</div>
+                  </li>
+                </ol>
+              </div>
+            </section>
+
+            <section class="card" aria-labelledby="dash-attention">
+              <div class="card-header">
+                <h2 id="dash-attention" class="card-title">Needs attention</h2>
+              </div>
+              <div class="card-body">
+                <div class="empty-state">
+                  <div class="empty-title">Nothing overdue</div>
+                  <p class="empty-description">Every open order is inside its shipping target. Orders appear here when one is more than three days late.</p>
+                </div>
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+
+      <script>
+        /* The charts are drawn by webzicon-ui.js once the page has loaded; the
+           figures they show are in the text beside them. */
+        document.addEventListener('DOMContentLoaded', function () {
+          var chart = window.WebziconUI && window.WebziconUI.chart;
+          if (!chart) return;
+          chart.area(document.getElementById('dash-trend-chart'), {
+            height: 140,
+            labels: ['Sep 7', 'Sep 14', 'Sep 21', 'Sep 28', 'Oct 5', 'Oct 12', 'Oct 19', 'Oct 26', 'Nov 2', 'Nov 9', 'Nov 16', 'Nov 23'],
+            data: [212, 236, 228, 251, 247, 270, 289, 276, 302, 318, 311, 341],
+            label: 'Orders per week this quarter, rising from 212 to 341',
+          });
+          chart.spark(document.getElementById('dash-spark-open'), { data: [980, 1010, 1060, 1105, 1150, 1247] });
+          chart.spark(document.getElementById('dash-spark-waiting'), { data: [372, 360, 351, 340, 332, 318] });
+          chart.spark(document.getElementById('dash-spark-shipped'), { data: [801, 822, 845, 861, 878, 906] });
+          chart.spark(document.getElementById('dash-spark-days'), { data: [3.4, 3.2, 3.1, 2.9, 3.0, 2.4] });
+        });
+      </script>

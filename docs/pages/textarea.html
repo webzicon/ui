@@ -1,0 +1,332 @@
+<div class="doc-content" data-slug="textarea" data-title="Textarea">
+  <h1 class="sr-only" tabindex="-1">Textarea — Webzicon UI documentation</h1>
+<section id="form-textarea" class="doc-section">
+  <h2 class="doc-section-title">Textarea</h2>
+  <p class="doc-requires"><span class="badge badge-green">CSS only</span><span>Link <code>webzicon-ui.css</code> — no JavaScript involved.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A multi-line field, for the answers that run to sentences: a note for the packer, a gift message, the reason for a return. Its size is the instruction: a two-row box asks for a sentence and a ten-row box asks for an essay, and people write to fill whatever they are given. So set <code>rows</code> to the length you actually want, and if the answer is short and structured, use a text input instead: a textarea invites more than a phone number deserves.</p>
+
+  <div id="textarea-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a textarea when the answer runs to sentences: a note, a reason, a message. For anything short or structured, such as a name, a phone number or a date, use a single-line <a href="?page=inputs">text input</a>, because the size of the box tells people how much to write.</p>
+    <p class="doc-section-desc">If the stored text has a hard limit, pair the textarea with a <a href="?page=char-counter">character counter</a> so the limit is visible before anyone reaches it. To show a long stored value that must not change, a <code>readonly</code> textarea works well. For a short read-only record, a <a href="?page=summary-list">summary list</a> reads better.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="textarea-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">Everything that applies to a text input applies here: the label connected with <code>for</code> and <code>id</code>, help text underneath linked with <code>aria-describedby</code>, the same border and focus ring. The one thing to decide is <code>rows</code>. The box can be dragged taller by the person filling it in, so the number you choose is a starting point rather than a limit.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: leave a note for the packer</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-ta-notes">Note for the packer <span class="hint">optional</span></label>
+              <textarea id="doc-ta-notes" class="form-textarea" rows="3" aria-describedby="doc-ta-help" placeholder="For example, wrap the lamp separately"></textarea>
+              <p class="form-help" id="doc-ta-help">Printed on the packing slip for WZ-2026-0051.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-ta-notes"&gt;Note for the packer &lt;span class="hint"&gt;optional&lt;/span&gt;&lt;/label&gt;
+    &lt;textarea id="doc-ta-notes" class="form-textarea" rows="3" aria-describedby="doc-ta-help" placeholder="For example, wrap the lamp separately"&gt;&lt;/textarea&gt;
+    &lt;p class="form-help" id="doc-ta-help"&gt;Printed on the packing slip for WZ-2026-0051.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="textarea-limits" class="doc-subsection">
+      <h2 class="doc-subsection-title">Length limits</h2>
+      <p class="doc-section-desc">If there is a limit, say so before someone hits it. Add <code>maxlength</code> with <code>data-char-counter</code> and the library appends a live count that is announced politely as it changes and turns red as the limit approaches; the <a href="?page=char-counter">character counter</a> page covers it in full. A limit with no counter is the worst of both: people type into a field that silently stops accepting characters, and most will not notice why.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: type past 100</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-ta-count">Gift message <span class="hint">120 characters</span></label>
+              <textarea id="doc-ta-count" class="form-textarea" rows="3" maxlength="120" data-char-counter aria-describedby="doc-ta-count-help"></textarea>
+              <p class="form-help" id="doc-ta-count-help">Printed on a card in the box.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-ta-count"&gt;Gift message &lt;span class="hint"&gt;120 characters&lt;/span&gt;&lt;/label&gt;
+    &lt;textarea id="doc-ta-count" class="form-textarea" rows="3" maxlength="120" data-char-counter aria-describedby="doc-ta-count-help"&gt;&lt;/textarea&gt;
+    &lt;p class="form-help" id="doc-ta-count-help"&gt;Printed on a card in the box.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('#doc-ta-count');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="textarea-grow" class="doc-subsection">
+    <h2 class="doc-subsection-title">Growing with the text</h2>
+    <p class="doc-section-desc">Add <code>.form-textarea-autosize</code> and the box grows as someone types, from three lines to twelve, then scrolls. It suits a reply or a message whose length varies, where a fixed box is either too tall for a short answer or too short for a long one. Set <code>--textarea-min-lines</code> and <code>--textarea-max-lines</code> to change the range. It uses the browser's <code>field-sizing: content</code>, which Chromium supports today; Firefox and Safari keep the <code>rows</code> height and the drag handle, so the field works everywhere and simply does not grow there yet.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it: write a reply of a few lines</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-in-fields">
+          <div class="form-group">
+            <label class="form-label" for="doc-ta-grow">Reply to Leila Ahmed</label>
+            <textarea id="doc-ta-grow" class="form-textarea form-textarea-autosize" rows="3" aria-describedby="doc-ta-grow-help"></textarea>
+            <p class="form-help" id="doc-ta-grow-help">She sees it on the order's page and by email.</p>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-ta-grow"&gt;Reply to Leila Ahmed&lt;/label&gt;
+    &lt;textarea id="doc-ta-grow" class="form-textarea form-textarea-autosize" rows="3" aria-describedby="doc-ta-grow-help"&gt;&lt;/textarea&gt;
+    &lt;p class="form-help" id="doc-ta-grow-help"&gt;She sees it on the order's page and by email.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="textarea-states" class="doc-subsection">
+    <h2 class="doc-subsection-title">States</h2>
+    <p class="doc-section-desc">The states are the same as every other field: <code>aria-invalid="true"</code> (or <code>.is-error</code>) with the reason in a <code>.form-error</code>, <code>disabled</code> for something not yet available with the reason nearby, and <code>readonly</code> for a value that must not change but should still be selectable and copyable. A read-only textarea is a good way to show a long stored value, such as the note a customer left at checkout, without turning it into a wall of prose in the page.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">An Order Desk return, in each state</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-in-states">
+          <div class="form-group">
+            <label class="form-label" for="doc-ta-error">Return reason <span class="required" aria-hidden="true">*</span></label>
+            <textarea id="doc-ta-error" class="form-textarea" rows="3" required aria-invalid="true" aria-describedby="doc-ta-err"></textarea>
+            <p class="form-error" id="doc-ta-err">Say why the item is coming back before you approve the return.</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="doc-ta-ro">Customer's note at checkout</label>
+            <textarea id="doc-ta-ro" class="form-textarea" rows="3" readonly aria-describedby="doc-ta-ro-help">Please leave the box with the front desk; the building is closed on weekends.</textarea>
+            <p class="form-help" id="doc-ta-ro-help">Written by the customer. You can copy it but not change it.</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="doc-ta-dis">Reply to the carrier</label>
+            <textarea id="doc-ta-dis" class="form-textarea" rows="3" disabled aria-describedby="doc-ta-dis-help"></textarea>
+            <p class="form-help" id="doc-ta-dis-help">Available once the order ships.</p>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-states"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-ta-error"&gt;Return reason &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+    &lt;textarea id="doc-ta-error" class="form-textarea" rows="3" required aria-invalid="true" aria-describedby="doc-ta-err"&gt;&lt;/textarea&gt;
+    &lt;p class="form-error" id="doc-ta-err"&gt;Say why the item is coming back before you approve the return.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-ta-ro"&gt;Customer's note at checkout&lt;/label&gt;
+    &lt;textarea id="doc-ta-ro" class="form-textarea" rows="3" readonly aria-describedby="doc-ta-ro-help"&gt;Please leave the box with the front desk; the building is closed on weekends.&lt;/textarea&gt;
+    &lt;p class="form-help" id="doc-ta-ro-help"&gt;Written by the customer. You can copy it but not change it.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-ta-dis"&gt;Reply to the carrier&lt;/label&gt;
+    &lt;textarea id="doc-ta-dis" class="form-textarea" rows="3" disabled aria-describedby="doc-ta-dis-help"&gt;&lt;/textarea&gt;
+    &lt;p class="form-help" id="doc-ta-dis-help"&gt;Available once the order ships.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="textarea-sizing" class="doc-subsection">
+      <h2 class="doc-subsection-title">Size and resizing</h2>
+      <p class="doc-section-desc">The library sets <code>resize: vertical</code>, so the box can be dragged taller but never wider. That is deliberate: a textarea dragged wider breaks out of the form's column and pushes everything beside it out of alignment, and nobody drags a field wider on purpose. Height is the useful axis, and letting someone have more of it costs nothing.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: drag the bottom corner</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-ta-short">Two rows, for a sentence</label>
+              <textarea id="doc-ta-short" class="form-textarea" rows="2"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-ta-long">Six rows, for a paragraph or more</label>
+              <textarea id="doc-ta-long" class="form-textarea" rows="6"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-ta-short"&gt;Two rows, for a sentence&lt;/label&gt;
+    &lt;textarea id="doc-ta-short" class="form-textarea" rows="2"&gt;&lt;/textarea&gt;
+  &lt;/div&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-ta-long"&gt;Six rows, for a paragraph or more&lt;/label&gt;
+    &lt;textarea id="doc-ta-long" class="form-textarea" rows="6"&gt;&lt;/textarea&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="textarea-scale" class="doc-subsection">
+      <h2 class="doc-subsection-title">Sizes</h2>
+      <p class="doc-section-desc"><code>.form-textarea-sm</code> and <code>.form-textarea-lg</code> set the type scale and the padding, the same steps the other form controls use. What they do not set is the overall height, which comes from the <code>rows</code> attribute, so unlike a single-line field, a small textarea is not the height of a small button, and it is not trying to be. Use the small one where a note sits inside a dense list of records, and the large one where the writing is the main task on the page. See <a href="?page=sizing">sizing</a> for what else takes a size, and <a href="?page=density">density</a> for the application-wide alternative.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Each size, with its class</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <span class="doc-size doc-size-block"><textarea class="form-textarea form-textarea-sm" rows="2" aria-label="Note on the order, small"></textarea><span class="doc-size-tag">form-textarea-sm</span></span>
+            <span class="doc-size doc-size-block"><textarea class="form-textarea" rows="2" aria-label="Note on the order, default"></textarea><span class="doc-size-tag doc-size-default">default</span></span>
+            <span class="doc-size doc-size-block"><textarea class="form-textarea form-textarea-lg" rows="2" aria-label="Note on the order, large"></textarea><span class="doc-size-tag">form-textarea-lg</span></span>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;textarea class="form-textarea form-textarea-sm" rows="2" aria-label="Note on the order, small"&gt;&lt;/textarea&gt;
+  &lt;textarea class="form-textarea" rows="2" aria-label="Note on the order, default"&gt;&lt;/textarea&gt;
+  &lt;textarea class="form-textarea form-textarea-lg" rows="2" aria-label="Note on the order, large"&gt;&lt;/textarea&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="textarea-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">A textarea is a native control, so the keyboard behavior is already right and the work is in what surrounds it, the same as any field. Point <code>aria-describedby</code> at the help text and at the error, put <code>required</code> on a required textarea with its asterisk <code>aria-hidden</code>, and set <code>aria-invalid</code> when the answer fails, so the failure is announced rather than only colored.</p>
+    <p class="doc-section-desc">One thing is particular to this control: <kbd>Tab</kbd> moves out of a textarea rather than inserting a tab character, which is what someone navigating by keyboard needs. Do not intercept that key to make the field behave like a code editor unless the field really is one, because the moment you do, a keyboard user is trapped in it with no way out. If you need <kbd>Enter</kbd> to submit rather than start a new line, offer a visible button as well: a form that submits from a textarea and gives no other way is unusable for anyone writing more than one paragraph.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Classes</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="note"&gt;
+        Note for the packer &lt;span class="hint"&gt;optional&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;textarea id="note" class="form-textarea" rows="3"
+              aria-describedby="note-help"&gt;&lt;/textarea&gt;
+    &lt;p class="form-help" id="note-help"&gt;Printed on the packing slip.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- with a live count of what is left --&gt;
+&lt;textarea class="form-textarea" maxlength="120" data-char-counter&gt;&lt;/textarea&gt;
+
+&lt;!-- grows with the text, 3 to 12 lines --&gt;
+&lt;textarea class="form-textarea form-textarea-autosize" rows="3"&gt;&lt;/textarea&gt;
+
+&lt;!-- failing validation: the attribute also draws the error border --&gt;
+&lt;textarea class="form-textarea" aria-invalid="true"&gt;&lt;/textarea&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+</section>
+
+<section id="textarea-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Textarea classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.form-textarea</code></td><td>Component</td><td class="desc">A multi-line input.</td></tr>
+        <tr><td><code>.form-textarea-autosize</code></td><td>Modifier, with <code>.form-textarea</code></td><td class="desc"></td></tr>
+        <tr><td><code>.form-textarea-lg</code></td><td>Modifier, with <code>.form-textarea</code></td><td class="desc"></td></tr>
+        <tr><td><code>.form-textarea-sm</code></td><td>Modifier, with <code>.form-textarea</code></td><td class="desc"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="textarea-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;form-group&quot;></code>
+          <span class="anatomy-role">One field and everything belonging to it: label, control, help, error.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;label class=&quot;form-label&quot;></code>
+            <span class="anatomy-role">The label; connect it to its control with <code>for</code>.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;hint&quot;></code>
+              <span class="anatomy-role">Small supporting text.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;textarea class=&quot;form-textarea&quot;></code>
+            <span class="anatomy-role">A multi-line input.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;p class=&quot;form-help&quot;></code>
+            <span class="anatomy-role">Guidance shown under the control.</span>
+          </div>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/textarea.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Textarea&amp;body=Page%3A%20Textarea%20(%3Fpage%3Dtextarea)%0ASource%3A%20docs%2Fsrc%2Fpages%2Ftextarea.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=switch">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Switch</span>
+      <span class="doc-pager-group">Forms</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=validation">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Validation</span>
+      <span class="doc-pager-group">Forms</span>
+    </a>
+</nav>
+</div>

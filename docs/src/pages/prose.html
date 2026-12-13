@@ -1,0 +1,233 @@
+<section id="prose" class="doc-section">
+  <h2 class="doc-section-title">Prose</h2>
+  <p class="doc-section-desc">Typographic defaults for long-form content: rendered Markdown, help articles, policies and release notes, anything written rather than assembled. Wrap it in <code>.prose</code>, and headings, paragraphs, lists, quotes, code, tables, images and rules all get their spacing and scale without a class on any of them. That is the point, because content that arrives as Markdown has no classes to give it, so the styling has to come from the container.</p>
+  <div class="doc-example">
+    <div class="doc-example-header"><span class="doc-example-title">Order Desk help: returning an item</span></div>
+    <div class="doc-example-preview">
+      <div class="doc-pr-split">
+        <nav class="doc-pr-toc" aria-labelledby="doc-pr-toc-title">
+          <p class="doc-pr-toc-title" id="doc-pr-toc-title">In this article</p>
+          <ul>
+            <li><a href="#doc-pr-start">Starting a return</a></li>
+            <li><a href="#doc-pr-windows">Return windows</a></li>
+            <li><a href="#doc-pr-refunds">Refunds</a></li>
+          </ul>
+          <p class="doc-pr-toc-title">Related articles</p>
+          <ul>
+            <li><a href="#prose">Issuing a partial refund</a></li>
+            <li><a href="#prose">Exchanging an item</a></li>
+          </ul>
+        </nav>
+        <article class="prose">
+          <h3>Returning an item</h3>
+          <p>Customers can return most items within 30 days of delivery. You start the return in Order Desk, the customer sends the item back with the label we email them, and the refund goes to the card they paid with once the warehouse checks it in.</p>
+          <h4 id="doc-pr-start">Starting a return</h4>
+          <ol>
+            <li>Open the order and choose <strong>Start a return</strong>.</li>
+            <li>Pick the items coming back and the reason for each one.</li>
+            <li>Choose a refund or a replacement, then send the return label.</li>
+          </ol>
+          <h4 id="doc-pr-windows">Return windows</h4>
+          <table>
+            <thead><tr><th>Item</th><th>Return within</th></tr></thead>
+            <tbody>
+              <tr><td>Most items</td><td>30 days of delivery</td></tr>
+              <tr><td>Lamps and lighting</td><td>14 days of delivery</td></tr>
+              <tr><td>Gift cards</td><td>Not returnable</td></tr>
+            </tbody>
+          </table>
+          <h4 id="doc-pr-refunds">Refunds</h4>
+          <p>The refund reaches the original card within five business days of the item being checked in. If the order used a discount code, the customer gets back what they paid, not the list price. To refund part of an order without a return, see <a href="#prose">Issuing a partial refund</a>.</p>
+        </article>
+      </div>
+    </div>
+    <div class="doc-example-code"><pre></pre></div>
+  </div>
+
+  <div id="prose-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use <code>.prose</code> around content that is written rather than assembled: rendered Markdown, help articles, policies and release notes. It styles the plain HTML inside, so the content needs no classes of its own.</p>
+    <p class="doc-section-desc">Don't wrap an application screen of forms, tables and cards in it, because those components carry their own styling. Inside prose, a <a href="callout.html">callout</a> still lifts out a warning, and a <a href="code-block.html">code block</a> adds syntax highlighting that a plain <code>&lt;pre&gt;</code> lacks. For a single helper line under a field, use the form's own help text rather than prose. As in the article above, a long piece of prose reads best in a column beside other content, such as its own table of contents, rather than alone in a narrowed page.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="pr-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">Put one class on the wrapper, then write plain HTML inside. The block ends flush, with no margin under its last paragraph or list, so it sits neatly in a card or a panel. Headings that a table of contents links to leave room above them for a sticky top bar, 4.5rem unless you set <code>--prose-scroll-margin</code>.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">A packing guide</span></div>
+        <div class="doc-example-preview">
+          <article class="prose">
+            <h3>Packing an order</h3>
+            <p>Pack orders oldest first. Each one should leave the warehouse within one business day of being placed.</p>
+            <p>Before you seal the box, check that it holds:</p>
+            <ul>
+              <li>every item on the packing slip</li>
+              <li>the packing slip itself, face up</li>
+              <li>a gift note, for an order marked <strong>Gift</strong></li>
+            </ul>
+          </article>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="pr-tasks" class="doc-subsection">
+      <h2 class="doc-subsection-title">Task lists and small type</h2>
+      <p class="doc-section-desc">A list item that starts with a checkbox, which is what Markdown's <code>- [ ]</code> becomes, drops its bullet and lines the box up with the text, so a checklist reads as one. Markdown makes those boxes disabled, and browsers draw a disabled box faint, so prose draws them at full strength. <code>.prose-sm</code> sets the text a step smaller, for side panels and dialogs. Headings go down to <code>h6</code>, and the last two are set apart by weight and color rather than size.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">A checklist in a side panel</span></div>
+        <div class="doc-example-preview">
+          <article class="prose prose-sm">
+            <h5>Before WZ-2026-0054 ships</h5>
+            <ul>
+              <li><input type="checkbox" checked disabled aria-label="Done"> Confirm the delivery address with Leila Ahmed</li>
+              <li><input type="checkbox" checked disabled aria-label="Done"> Add the gift note</li>
+              <li><input type="checkbox" disabled aria-label="Not done"> Print the packing slip</li>
+            </ul>
+            <h6>Notes</h6>
+            <p>Leila asked for the parcel to be left with the building's front desk.</p>
+          </article>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pr-elements" class="doc-subsection">
+    <h2 class="doc-subsection-title">What it covers</h2>
+    <p class="doc-section-desc">Prose covers everything Markdown produces: headings at every level, ordered and unordered lists, blockquotes, inline code and code blocks, tables, images with captions, and horizontal rules. Nothing needs a class, which means a document can be written by someone who has never seen this library and still land correctly on the page. Lists declare their own bullets and numbers, so a CSS reset elsewhere in your app can't remove them, while a component list such as <code>.list-rows</code> inside prose keeps its own look. An image keeps its shape as it shrinks, even with <code>width</code> and <code>height</code> attributes set.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Order Desk release notes</span></div>
+      <div class="doc-example-preview">
+        <article class="prose">
+          <h3>Order Desk 4.2</h3>
+          <p>This release prints product photos on packing slips and finds an order from its tracking number. Kim Lee, who packs orders in the warehouse, tried the new search first:</p>
+          <blockquote>Finding an order from the label on a parcel used to take me five minutes. Now it takes five seconds.</blockquote>
+          <figure>
+            <img src="/images/samples/walnut-desk-organizer.svg" width="120" height="120" alt="A walnut desk organizer holding pencils and a ruler">
+            <figcaption>The walnut desk organizer as it now prints on the packing slip for <span class="text-nowrap">WZ-2026-0047</span>.</figcaption>
+          </figure>
+          <h4>Upgrading</h4>
+          <ol>
+            <li>Back up your data from <strong>Settings</strong>, then <strong>Backups</strong>.</li>
+            <li>Install the update from <strong>Settings</strong>, then <strong>About</strong>, and sign in again.</li>
+          </ol>
+          <h4>For developers</h4>
+          <p>The orders API gains a <code>tracking</code> filter, and each order it returns has a new field:</p>
+          <pre><code>GET /api/orders?tracking=1Z999AA10123456784</code></pre>
+          <table>
+            <thead><tr><th>Field</th><th>Type</th><th>Holds</th></tr></thead>
+            <tbody>
+              <tr><td><code>tracking</code></td><td>string</td><td>The carrier's tracking number, once the order ships</td></tr>
+            </tbody>
+          </table>
+          <hr>
+          <p>Questions about this release go to Owen Walsh in support.</p>
+        </article>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="pr-measure" class="doc-subsection">
+    <h2 class="doc-subsection-title">Reading width</h2>
+    <p class="doc-section-desc">Prose caps its line length, because a line much longer than about 75 characters makes the eye lose its place on the return sweep. The cap is the <code>--measure</code> custom property, 42rem unless you set it. Give it a value on <code>:root</code> to set it once for a whole app, or on a container to change one area. In <code>ch</code> units, the width of a zero in the current font, a line keeps the same number of characters at any text size. This site sets <code>--measure: 100ch</code>, about 120 characters, because its readers are developers used to an editor's 120-column ruler. <code>.prose-full</code> removes the cap, for prose in a column beside other content, where the column already keeps lines a comfortable length. Switch between the three to compare them.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: change the measure</span></div>
+      <div class="doc-example-preview">
+        <div class="stack doc-pr-fill">
+          <div class="segmented" role="radiogroup" aria-label="Reading width">
+            <label class="segmented-option"><input type="radio" name="doc-pr-measure" value="default" checked><span class="segmented-label">Default, 42rem</span></label>
+            <label class="segmented-option"><input type="radio" name="doc-pr-measure" value="site"><span class="segmented-label">This site, 100ch</span></label>
+            <label class="segmented-option"><input type="radio" name="doc-pr-measure" value="full"><span class="segmented-label">Full width</span></label>
+          </div>
+          <article class="prose" id="doc-pr-measured" style="--measure: 42rem;">
+            <h3>Shipping times</h3>
+            <p>Orders placed before 2 p.m. Eastern on a business day leave the warehouse the same day. Orders placed later, or on a weekend or holiday, leave on the next business day. Standard shipping takes three to five business days from there, and express takes one or two.</p>
+            <p>Large items such as floor lamps ship by freight, which adds two business days and needs someone at the address to sign for the delivery. Order Desk marks these orders <strong>Freight</strong> so the customer can be told when they order.</p>
+          </article>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="pr-bordered" class="doc-subsection">
+      <h2 class="doc-subsection-title">Ruled tables</h2>
+      <p class="doc-section-desc"><code>.prose-bordered</code> rules every table cell and fills the header row, for the dense tables of a specification, where bottom rules alone make the rows hard to follow. Its first column holds the ID, so it stays on one line and "REQ-01" never breaks at its hyphen on a phone.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">A requirements table</span></div>
+        <div class="doc-example-preview">
+          <article class="prose prose-sm prose-bordered">
+            <table>
+              <thead><tr><th>ID</th><th>Requirement</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>REQ-01</td><td>An invoice can be split across two cost centers</td><td>Implemented</td></tr>
+                <tr><td>REQ-02</td><td>The customer list exports to CSV</td><td>Planned</td></tr>
+                <tr><td>REQ-03</td><td>Search finds an order by its tracking number</td><td>Implemented</td></tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="pr-mixing" class="doc-subsection">
+      <h2 class="doc-subsection-title">Mixing in components</h2>
+      <p class="doc-section-desc">Library components can sit inside prose and keep their own styling: a <a href="callout.html">callout</a> to lift a warning out of the flow, an <a href="alerts.html">alert</a> for something that happened, a <a href="tables.html">table</a> where the plain one is not enough. Prose styles the elements it recognizes and leaves anything with its own classes alone. Use that sparingly, though. A prose block is valuable because it reads as continuous writing, and every component dropped into it breaks that reading.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">A warning in a help article</span></div>
+        <div class="doc-example-preview">
+          <article class="prose">
+            <h3>Importing products</h3>
+            <p>Order Desk can import your catalog from a spreadsheet of up to 5,000 rows, one product to a row.</p>
+            <div class="callout callout-warning"><span class="callout-title">An import replaces prices</span>Every product in the file takes the file's price, including ones on sale.</div>
+            <p>When the import finishes, Order Desk lists any rows it skipped and why.</p>
+          </article>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pr-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Prose is only as accessible as the document inside it, and the two things that matter most are heading order and link text. People using a screen reader move through a long page by its headings rather than reading straight through, so the levels have to descend without skipping, and each heading has to describe its section rather than decorate it. A page whose headings read as a coherent outline is easy to move through, and one whose headings were chosen for their size is not.</p>
+    <p class="doc-section-desc">Link text has to make sense out of context, because links get listed the same way headings do. "Read the return policy" is useful in that list, while "click here" and "read more" are not, and three links called "read more" can't be told apart. Images need real <code>alt</code> text, or an empty <code>alt</code> when the text around them already says what they show. Task-list boxes need a label that says whether the item is done, and they are drawn at full strength so the state can be seen. In Windows high contrast mode they go back to the system's own checkbox.</p>
+    <p class="doc-section-desc">The capped measure and the generous line height are accessibility features as much as looks. They are what make a long page readable for someone with dyslexia or low vision, and they are the first thing lost when a layout stretches text to fill the width. Prose uses logical properties, so the quote's edge, the list indent and the table headers follow <code>dir="rtl"</code>.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Classes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;article class="prose"&gt;
+    &lt;h1&gt;Returning an item&lt;/h1&gt;
+    &lt;p&gt;Customers can return most items within 30 days.&lt;/p&gt;
+    &lt;ol&gt;
+        &lt;li&gt;Open the order and choose Start a return.&lt;/li&gt;
+    &lt;/ol&gt;
+
+    &lt;!-- components keep their own styling inside prose --&gt;
+    &lt;div class="callout callout-warning"&gt;…&lt;/div&gt;
+&lt;/article&gt;
+
+&lt;!-- nothing inside needs a class: that is the point, since
+     rendered Markdown arrives without any
+     variants: .prose-sm  .prose-full  .prose-bordered
+     settings: --measure (42rem)  --prose-scroll-margin (4.5rem) --&gt;</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* the reading-width demo: the default, this site's 100ch, or no cap */
+    var article = document.getElementById('doc-pr-measured');
+    document.querySelectorAll('input[name="doc-pr-measure"]').forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        article.style.setProperty('--measure', radio.value === 'site' ? '100ch' : '42rem');
+        article.classList.toggle('prose-full', radio.value === 'full');
+      });
+    });
+  });
+</script>

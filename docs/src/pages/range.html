@@ -1,0 +1,123 @@
+<section id="range" class="doc-section">
+  <h2 class="doc-section-title">Range Slider</h2>
+  <p class="doc-section-desc">A styled native <code>type="range"</code> whose track fills up to the thumb. A slider is good at approximate and bad at exact: it suits a rough discount, a threshold, a budget, anything where the person is looking for a feel rather than a figure. When the number itself matters, a <a href="number-input.html">number input</a> is faster to set and far easier to get right, and someone with a tremor or on a phone will thank you for it. Never let a slider be the only place a number appears.</p>
+
+  <div id="range-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a range slider for an approximate value where the feel matters more than the exact figure, and always show the number beside it. When the exact value matters, a <a href="number-input.html">number input</a> is faster and easier to get right, and pairing the two gives people both routes.</p>
+    <p class="doc-section-desc">For a score out of a few stars, the <a href="rating.html">rating</a> is clearer than a slider. For one of a handful of named levels, <a href="checkbox-radio.html">radios</a> show every choice at once.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="range-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Always show the value</h2>
+      <p class="doc-section-desc">A slider with no number beside it asks people to estimate from a thumb position, which nobody can do accurately. Wrap it in <code>[data-range-output]</code> with an <code>&lt;output&gt;</code> and the library keeps the two in step; <code>data-range-prefix</code> and <code>data-range-suffix</code> add the unit, such as <code>$</code> or <code>%</code>. The output is marked <code>aria-hidden</code> on purpose: the slider announces its own value, so an unhidden copy would say the number twice.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: drag, or use the arrow keys</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-rg-discount">Holiday discount (%)</label>
+              <div data-range-output data-range-suffix="%">
+                <input type="range" id="doc-rg-discount" class="form-range" min="0" max="50" step="5" value="15" aria-describedby="doc-rg-discount-help">
+                <output aria-hidden="true">15%</output>
+              </div>
+              <p class="form-help" id="doc-rg-discount-help">In steps of five percent, up to half off.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="range-step" class="doc-subsection">
+      <h2 class="doc-subsection-title">Range and step</h2>
+      <p class="doc-section-desc">The step decides how precise the control can be, and it should match the precision the answer needs. A hundred one-unit steps is a slider nobody can land on; ten steps of ten always gives a usable answer. Keep <code>min</code> and <code>max</code> to the real limits rather than a comfortable round pair, and show them with <code>.form-range-scale</code> under the slider, so people know where the ends are before they drag to one.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: set the restock alert</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-rg-restock">Alert me when stock falls to (units)</label>
+              <div data-range-output>
+                <input type="range" id="doc-rg-restock" class="form-range" min="0" max="200" step="10" value="40">
+                <output aria-hidden="true">40</output>
+              </div>
+              <div class="form-range-scale" aria-hidden="true"><span>0</span><span>200</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="range-alt" class="doc-subsection">
+      <h2 class="doc-subsection-title">Pair it with a number field</h2>
+      <p class="doc-section-desc">WCAG requires that anything operated by dragging has an alternative that is not, and a slider is the textbook case. The arrow keys already satisfy it, but a number field is better still: a precise route for anyone who wants one, and a value you can type, read out and copy. Put an <code>input[type=number]</code> in <code>[data-range-output]</code> instead of the output and the library keeps the two in step both ways; leaving the field puts the nearest value the slider can take back in it.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: drag, or type 1250</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-rg-slider">Free shipping on orders over</label>
+              <div data-range-output>
+                <input type="range" id="doc-rg-slider" class="form-range" min="0" max="2000" step="50" value="750" aria-describedby="doc-rg-scale">
+                <div class="input-group">
+                  <span class="input-addon">$</span>
+                  <input type="number" class="form-input" min="0" max="2000" step="50" value="750" aria-label="Free shipping threshold in dollars">
+                </div>
+              </div>
+              <div class="form-range-scale" id="doc-rg-scale"><span>$0</span><span>$2,000</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="range-states" class="doc-subsection">
+      <h2 class="doc-subsection-title">Disabled</h2>
+      <p class="doc-section-desc">A disabled slider takes the disabled field colors and loses its pointer, so it no longer looks draggable. Say why it is unavailable next to it, as for any disabled field. The fill follows the text direction, starting from the right in right-to-left text.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: the slider does not move</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-rg-dis">Wholesale discount (%)</label>
+              <div data-range-output data-range-suffix="%">
+                <input type="range" id="doc-rg-dis" class="form-range" min="0" max="40" step="5" value="20" disabled aria-describedby="doc-rg-dis-help">
+                <output aria-hidden="true">20%</output>
+              </div>
+              <p class="form-help" id="doc-rg-dis-help">Set by Priya Shah in Accounts for each wholesale customer.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="range-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The native element brings the whole keyboard contract: arrow keys step by one, <kbd>Page Up</kbd> and <kbd>Page Down</kbd> move in larger jumps, <kbd>Home</kbd> and <kbd>End</kbd> go to the ends, and the current value, minimum and maximum are announced without any ARIA of ours. That is why the library styles the track and thumb rather than building a slider out of divs. The thumb is 1.25rem in a 1.5rem control, so it meets the 24-pixel target size.</p>
+    <p class="doc-section-desc">Two things are left to you. Label it, since a slider with no label announces a number and no question. And if the units are not obvious from the number alone, put them in the label, as in "Holiday discount (%)", because the visible unit on the output is hidden from screen readers along with the number.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Classes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;label class="form-label" for="discount"&gt;Holiday discount (%)&lt;/label&gt;
+&lt;div data-range-output data-range-suffix="%"&gt;
+    &lt;input type="range" id="discount" class="form-range"
+           min="0" max="50" step="5" value="15"&gt;
+    &lt;output aria-hidden="true"&gt;15%&lt;/output&gt;
+&lt;/div&gt;
+&lt;div class="form-range-scale" aria-hidden="true"&gt;&lt;span&gt;0&lt;/span&gt;&lt;span&gt;50&lt;/span&gt;&lt;/div&gt;
+
+&lt;!-- a number field instead of the output: the two stay in step --&gt;
+&lt;div data-range-output&gt;
+    &lt;input type="range" class="form-range" …&gt;
+    &lt;input type="number" class="form-input" aria-label="…"&gt;
+&lt;/div&gt;</pre></div>
+    </div>
+  </div>
+</section>

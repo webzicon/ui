@@ -1,0 +1,381 @@
+<section id="drag-and-drop" class="doc-section">
+  <h2 class="doc-section-title">Drag and Drop</h2>
+  <p class="doc-section-desc">Drag and drop lets people put a list in the order they want, or move items from one list to another, with a mouse, a finger or the keyboard. Put <code>data-drag-list</code> on the element whose children move, and the script lifts the item, slides the others aside, outlines the list under the pointer and tells screen readers where the item landed.</p>
+
+  <div id="dd-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use it where the order of a short list is the point, such as which orders ship first, the columns a table shows or the products a storefront features, and to move items between a few groups, such as the columns of a <a href="board.html">board</a>. Dragging is quick when people can see both where an item is and where it should go.</p>
+    <p class="doc-section-desc">Do not make dragging the only way. Some people use a keyboard or a switch, and others cannot hold a finger steady on a small phone, so give every list a way to move items with single clicks too: move up and move down buttons, a "Move to" <a href="menu.html">menu</a>, or a button that sends an item to the other list (WCAG 2.5.7). For long lists, a sort option serves better than dragging an item past fifty others.</p>
+  </div>
+
+  <div id="dd-reorder" class="doc-subsection">
+    <h2 class="doc-subsection-title">Reorder a list</h2>
+    <p class="doc-section-desc">A list without a name only reorders itself. Here each row has a <code>[data-drag-handle]</code>, a button with the drag icon, so only the handle starts a drag and the rest of the row stays free for its own buttons. A handle lifts at once, even under a finger. It also drags from the keyboard: focus a handle, press Space or Enter to pick the row up, use the up and down arrows to move it (Home and End go to the ends), then press Space or Enter to drop it or Escape to put it back. The move up and move down buttons are the single-click way to do the same thing.</p>
+    <p class="doc-section-desc">The first row carries <code>[data-drag-ignore]</code>, so it stays put: it has no handle, nothing can be dragged above it, and the other rows move around it. The packing queue beside the list follows the priorities as you change them.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Shipping priorities</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-dd-beside" id="dd-shipping">
+          <ol class="list-group" id="dd-priorities" data-drag-list aria-label="Shipping priorities">
+          <li class="list-group-item" data-drag-ignore data-kind="held">
+            <span class="doc-dd-pin"><span class="icon icon-locked" aria-hidden="true"></span></span>
+            <span class="doc-dd-text"><span class="list-group-title">Held for review</span><span class="list-group-desc">Always first, so nothing held ships by mistake</span></span>
+          </li>
+          <li class="list-group-item" data-kind="sameday">
+            <button type="button" class="btn-icon btn-sm" data-drag-handle aria-label="Drag Same-day orders"><span class="icon icon-drag-handle" aria-hidden="true"></span></button>
+            <span class="doc-dd-text"><span class="list-group-title">Same-day orders</span><span class="list-group-desc">Placed before noon with same-day shipping</span></span>
+            <span class="doc-dd-moves"><button type="button" class="btn-icon btn-sm" data-step="up" aria-label="Move Same-day orders up"><span class="icon icon-move-up" aria-hidden="true"></span></button><button type="button" class="btn-icon btn-sm" data-step="down" aria-label="Move Same-day orders down"><span class="icon icon-move-down" aria-hidden="true"></span></button></span>
+          </li>
+          <li class="list-group-item" data-kind="large">
+            <button type="button" class="btn-icon btn-sm" data-drag-handle aria-label="Drag Orders over $1,000"><span class="icon icon-drag-handle" aria-hidden="true"></span></button>
+            <span class="doc-dd-text"><span class="list-group-title">Orders over $1,000</span><span class="list-group-desc">Checked by a second person before they leave</span></span>
+            <span class="doc-dd-moves"><button type="button" class="btn-icon btn-sm" data-step="up" aria-label="Move Orders over $1,000 up"><span class="icon icon-move-up" aria-hidden="true"></span></button><button type="button" class="btn-icon btn-sm" data-step="down" aria-label="Move Orders over $1,000 down"><span class="icon icon-move-down" aria-hidden="true"></span></button></span>
+          </li>
+          <li class="list-group-item" data-kind="business">
+            <button type="button" class="btn-icon btn-sm" data-drag-handle aria-label="Drag Business customers"><span class="icon icon-drag-handle" aria-hidden="true"></span></button>
+            <span class="doc-dd-text"><span class="list-group-title">Business customers</span><span class="list-group-desc">Accounts on invoice terms</span></span>
+            <span class="doc-dd-moves"><button type="button" class="btn-icon btn-sm" data-step="up" aria-label="Move Business customers up"><span class="icon icon-move-up" aria-hidden="true"></span></button><button type="button" class="btn-icon btn-sm" data-step="down" aria-label="Move Business customers down"><span class="icon icon-move-down" aria-hidden="true"></span></button></span>
+          </li>
+          <li class="list-group-item" data-kind="standard">
+            <button type="button" class="btn-icon btn-sm" data-drag-handle aria-label="Drag Standard orders"><span class="icon icon-drag-handle" aria-hidden="true"></span></button>
+            <span class="doc-dd-text"><span class="list-group-title">Standard orders</span><span class="list-group-desc">Everything else, oldest first</span></span>
+            <span class="doc-dd-moves"><button type="button" class="btn-icon btn-sm" data-step="up" aria-label="Move Standard orders up"><span class="icon icon-move-up" aria-hidden="true"></span></button><button type="button" class="btn-icon btn-sm" data-step="down" aria-label="Move Standard orders down"><span class="icon icon-move-down" aria-hidden="true"></span></button></span>
+          </li>
+          <li class="list-group-item" data-kind="replacement">
+            <button type="button" class="btn-icon btn-sm" data-drag-handle aria-label="Drag Replacements"><span class="icon icon-drag-handle" aria-hidden="true"></span></button>
+            <span class="doc-dd-text"><span class="list-group-title">Replacements</span><span class="list-group-desc">Parts sent for damaged or missing items</span></span>
+            <span class="doc-dd-moves"><button type="button" class="btn-icon btn-sm" data-step="up" aria-label="Move Replacements up"><span class="icon icon-move-up" aria-hidden="true"></span></button><button type="button" class="btn-icon btn-sm" data-step="down" aria-label="Move Replacements down"><span class="icon icon-move-down" aria-hidden="true"></span></button></span>
+          </li>
+          </ol>
+          <section class="doc-dd-group" aria-labelledby="dd-queue-title">
+            <h3 id="dd-queue-title" class="doc-dd-group-title">Next to pack</h3>
+            <ol class="list-group" id="dd-queue">
+          <li class="list-group-item" data-kind="standard"><span class="doc-dd-text"><span class="list-group-title text-mono">WZ-2026-0052</span><span class="list-group-desc">Ken Ito</span></span><span class="badge badge-gray">Standard</span></li>
+          <li class="list-group-item" data-kind="business"><span class="doc-dd-text"><span class="list-group-title text-mono">WZ-2026-0051</span><span class="list-group-desc">Garcia Supply Co.</span></span><span class="badge badge-violet">Business</span></li>
+          <li class="list-group-item" data-kind="replacement"><span class="doc-dd-text"><span class="list-group-title text-mono">WZ-2026-0050</span><span class="list-group-desc">Amara Hughes</span></span><span class="badge badge-yellow">Replacement</span></li>
+          <li class="list-group-item" data-kind="held"><span class="doc-dd-text"><span class="list-group-title text-mono">WZ-2026-0049</span><span class="list-group-desc">Daniel Bishop</span></span><span class="badge badge-red">Held</span></li>
+          <li class="list-group-item" data-kind="sameday"><span class="doc-dd-text"><span class="list-group-title text-mono">WZ-2026-0047</span><span class="list-group-desc">Leila Ahmed</span></span><span class="badge badge-blue">Same day</span></li>
+          <li class="list-group-item" data-kind="large"><span class="doc-dd-text"><span class="list-group-title text-mono">WZ-2026-0044</span><span class="list-group-desc">Rosa Delgado</span></span><span class="badge badge-green">Over $1,000</span></li>
+            </ol>
+          </section>
+        </div>
+        <p id="dd-priorities-status" class="sr-only" role="status"></p>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="dd-grid" class="doc-subsection">
+    <h2 class="doc-subsection-title">Reorder a grid</h2>
+    <p class="doc-section-desc">The same list works when its items sit side by side and wrap into rows, as cards in an <code>.auto-grid</code> do. The script reads where each item sits, so dropping on the left half of a card puts the dragged one before it and the right half after it. From the keyboard, the left and right arrows move a card one place, the same as up and down. When the list has partner lists, as on a board, left and right move the card to the neighboring list instead. The arrow buttons on each card are the single-click way; the first card is the one the storefront shows largest.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Featured products</span></div>
+      <div class="doc-example-preview">
+        <ol class="auto-grid doc-dd-grid" id="dd-featured" data-drag-list aria-label="Featured on the storefront">
+          <li class="card doc-dd-card">
+            <div class="split">
+              <button type="button" class="btn-icon btn-sm" data-drag-handle aria-label="Drag Desk lamp"><span class="icon icon-drag-handle" aria-hidden="true"></span></button>
+              <span class="doc-dd-moves"><button type="button" class="btn-icon btn-sm" data-step="up" aria-label="Move Desk lamp earlier"><span class="icon icon-back" aria-hidden="true"></span></button><button type="button" class="btn-icon btn-sm" data-step="down" aria-label="Move Desk lamp later"><span class="icon icon-forward" aria-hidden="true"></span></button></span>
+            </div>
+            <h3 class="card-title">Desk lamp</h3>
+            <p class="doc-dd-price">$48.00</p>
+          </li>
+          <li class="card doc-dd-card">
+            <div class="split">
+              <button type="button" class="btn-icon btn-sm" data-drag-handle aria-label="Drag Wall clock"><span class="icon icon-drag-handle" aria-hidden="true"></span></button>
+              <span class="doc-dd-moves"><button type="button" class="btn-icon btn-sm" data-step="up" aria-label="Move Wall clock earlier"><span class="icon icon-back" aria-hidden="true"></span></button><button type="button" class="btn-icon btn-sm" data-step="down" aria-label="Move Wall clock later"><span class="icon icon-forward" aria-hidden="true"></span></button></span>
+            </div>
+            <h3 class="card-title">Wall clock</h3>
+            <p class="doc-dd-price">$36.00</p>
+          </li>
+          <li class="card doc-dd-card">
+            <div class="split">
+              <button type="button" class="btn-icon btn-sm" data-drag-handle aria-label="Drag Ceramic mug set"><span class="icon icon-drag-handle" aria-hidden="true"></span></button>
+              <span class="doc-dd-moves"><button type="button" class="btn-icon btn-sm" data-step="up" aria-label="Move Ceramic mug set earlier"><span class="icon icon-back" aria-hidden="true"></span></button><button type="button" class="btn-icon btn-sm" data-step="down" aria-label="Move Ceramic mug set later"><span class="icon icon-forward" aria-hidden="true"></span></button></span>
+            </div>
+            <h3 class="card-title">Ceramic mug set</h3>
+            <p class="doc-dd-price">$24.00</p>
+          </li>
+          <li class="card doc-dd-card">
+            <div class="split">
+              <button type="button" class="btn-icon btn-sm" data-drag-handle aria-label="Drag Linen notebook"><span class="icon icon-drag-handle" aria-hidden="true"></span></button>
+              <span class="doc-dd-moves"><button type="button" class="btn-icon btn-sm" data-step="up" aria-label="Move Linen notebook earlier"><span class="icon icon-back" aria-hidden="true"></span></button><button type="button" class="btn-icon btn-sm" data-step="down" aria-label="Move Linen notebook later"><span class="icon icon-forward" aria-hidden="true"></span></button></span>
+            </div>
+            <h3 class="card-title">Linen notebook</h3>
+            <p class="doc-dd-price">$14.50</p>
+          </li>
+          <li class="card doc-dd-card">
+            <div class="split">
+              <button type="button" class="btn-icon btn-sm" data-drag-handle aria-label="Drag Plant pot"><span class="icon icon-drag-handle" aria-hidden="true"></span></button>
+              <span class="doc-dd-moves"><button type="button" class="btn-icon btn-sm" data-step="up" aria-label="Move Plant pot earlier"><span class="icon icon-back" aria-hidden="true"></span></button><button type="button" class="btn-icon btn-sm" data-step="down" aria-label="Move Plant pot later"><span class="icon icon-forward" aria-hidden="true"></span></button></span>
+            </div>
+            <h3 class="card-title">Plant pot</h3>
+            <p class="doc-dd-price">$19.00</p>
+          </li>
+          <li class="card doc-dd-card">
+            <div class="split">
+              <button type="button" class="btn-icon btn-sm" data-drag-handle aria-label="Drag Throw blanket"><span class="icon icon-drag-handle" aria-hidden="true"></span></button>
+              <span class="doc-dd-moves"><button type="button" class="btn-icon btn-sm" data-step="up" aria-label="Move Throw blanket earlier"><span class="icon icon-back" aria-hidden="true"></span></button><button type="button" class="btn-icon btn-sm" data-step="down" aria-label="Move Throw blanket later"><span class="icon icon-forward" aria-hidden="true"></span></button></span>
+            </div>
+            <h3 class="card-title">Throw blanket</h3>
+            <p class="doc-dd-price">$62.00</p>
+          </li>
+        </ol>
+        <p id="dd-featured-status" class="sr-only" role="status"></p>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="dd-between" class="doc-subsection">
+    <h2 class="doc-subsection-title">Move between lists</h2>
+    <p class="doc-section-desc">Lists that share a name trade items. These two both carry <code>data-drag-list="columns"</code>, so a column of the orders table can be dragged from Shown to Hidden and back, or to a new place in either list, and the table beside them follows. They have no handles, so the whole row is the grip: a mouse drags it after a few pixels, and a finger presses and holds it for a moment, so a swipe still scrolls the page. An empty list still takes a drop anywhere in the box around it, because the script treats a box that holds just one list of the group as part of that list.</p>
+    <p class="doc-section-desc">The table has room for six columns, and the order number always shows, so the page refuses two moves before they happen: Order never enters Hidden, and once Shown holds six columns nothing more enters it. A refused list is not outlined, the pointer shows that the move is not allowed, and the item stays where it was, so there is nothing to snap back. The matching buttons are refused too, with tooltips that say why. <a href="#dd-events">Responding to a drop</a> shows the listener.</p>
+    <p class="doc-section-desc">Without handles there is no keyboard dragging, so the Hide and Show buttons are the keyboard way here as well as the single-click way. Give the rows handles, as in the lists above, and they drag from the keyboard too.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Table columns</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-dd-beside" id="dd-columns">
+          <div class="doc-dd-pair">
+            <section class="doc-dd-group" aria-labelledby="dd-shown-title">
+              <h3 id="dd-shown-title" class="doc-dd-group-title">Shown</h3>
+              <ul class="list-group" data-drag-list="columns" data-side="shown">
+              <li class="list-group-item" data-column="order"><span class="doc-dd-text">Order</span><button type="button" class="btn btn-ghost btn-sm" data-send data-fixed aria-disabled="true" aria-label="Hide Order" data-tooltip-title="Always shown" data-tooltip="Every view of orders needs the order number.">Hide</button></li>
+              <li class="list-group-item" data-column="customer"><span class="doc-dd-text">Customer</span><button type="button" class="btn btn-ghost btn-sm" data-send aria-label="Hide Customer">Hide</button></li>
+              <li class="list-group-item" data-column="placed"><span class="doc-dd-text">Placed</span><button type="button" class="btn btn-ghost btn-sm" data-send aria-label="Hide Placed">Hide</button></li>
+              <li class="list-group-item" data-column="total"><span class="doc-dd-text">Total</span><button type="button" class="btn btn-ghost btn-sm" data-send aria-label="Hide Total">Hide</button></li>
+              </ul>
+            </section>
+            <section class="doc-dd-group" aria-labelledby="dd-hidden-title">
+              <h3 id="dd-hidden-title" class="doc-dd-group-title">Hidden</h3>
+              <ul class="list-group" data-drag-list="columns" data-side="hidden">
+              <li class="list-group-item" data-column="region"><span class="doc-dd-text">Region</span><button type="button" class="btn btn-ghost btn-sm" data-send aria-label="Show Region">Show</button></li>
+              <li class="list-group-item" data-column="rep"><span class="doc-dd-text">Sales rep</span><button type="button" class="btn btn-ghost btn-sm" data-send aria-label="Show Sales rep">Show</button></li>
+              <li class="list-group-item" data-column="weight"><span class="doc-dd-text">Weight</span><button type="button" class="btn btn-ghost btn-sm" data-send aria-label="Show Weight">Show</button></li>
+              </ul>
+            </section>
+          </div>
+          <div class="stack-sm">
+            <div class="table-container">
+              <table class="table table-stacked" id="dd-table">
+                <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Placed</th><th scope="col" class="table-num">Total</th></tr></thead>
+                <tbody>
+                <tr><td data-label="Order" class="text-nowrap">WZ-2026-0047</td><td data-label="Customer">Leila Ahmed</td><td data-label="Placed">Nov 18</td><td data-label="Total" class="table-num">$1,240.00</td></tr>
+                <tr><td data-label="Order" class="text-nowrap">WZ-2026-0044</td><td data-label="Customer">Rosa Delgado</td><td data-label="Placed">Nov 17</td><td data-label="Total" class="table-num">$2,075.00</td></tr>
+                <tr><td data-label="Order" class="text-nowrap">WZ-2026-0040</td><td data-label="Customer">Luis Garcia</td><td data-label="Placed">Nov 14</td><td data-label="Total" class="table-num">$745.25</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="form-help" style="margin:0;" role="status" id="dd-columns-saved">Saved: Order, Customer, Placed, Total</p>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="dd-events" class="doc-subsection">
+    <h2 class="doc-subsection-title">Responding to a drop</h2>
+    <p class="doc-section-desc">The script moves the item in the page; saving the new order is your application's job. Four events bubble from the item. <code>webzicon:drag-start</code> fires as it lifts. <code>webzicon:drag-enter</code> fires the first time the item would move into a list other than its own, carrying the item, the list it came from and the list it would enter. <code>webzicon:drag-drop</code> fires when it lands somewhere new, and <code>webzicon:drag-end</code> always fires last, with <code>dropped</code> saying whether it moved. The drop's detail carries the item, the list it left, the list it landed in, and its old and new positions among the items that take part. When the drop fires, the item is already in its new place, so the page reads the new order straight from the lists.</p>
+    <p class="doc-section-desc">Each of the first three can be canceled with <code>event.preventDefault()</code>, and when you cancel matters. Refuse a rule you can check before the drop, such as a column that must stay shown or a list that is full, on <code>webzicon:drag-enter</code>: the list is never outlined, the item never moves into it, and the refusal is announced, such as "Order can't go to Hidden." Cancel the drop only when the answer comes after it, and then the item slides back where it came from. Canceling the start stops the drag before it begins. The call has to happen inside the listener, so when a server must approve a move, accept the drop and move the item back yourself if the server says no.</p>
+    <p class="doc-section-desc">This is the listener the table columns above run. It refuses the two moves the table cannot take and saves every other one.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Refuse a list, save the order</span></div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">var columns = document.getElementById('dd-columns');
+var MOST = 6; // the table has room for six columns
+columns.addEventListener('webzicon:drag-enter', function (event) {
+  var item = event.detail.item;
+  var to = event.detail.to;
+  if (to.dataset.side === 'hidden' &amp;&amp; item.dataset.column === 'order') {
+    event.preventDefault(); // the order number always shows
+  } else if (to.dataset.side === 'shown' &amp;&amp; to.children.length &gt;= MOST) {
+    event.preventDefault(); // no room for another column
+  }
+});
+columns.addEventListener('webzicon:drag-drop', function () {
+  saveColumns(); // the item is already in its new place
+});</pre></div>
+    </div>
+    <p class="doc-section-desc">Only the shown items without <code>[data-drag-ignore]</code> take part, and filtered-out items with <code>.hidden</code> keep their places too. After you add items in script, call <code>WebziconUI.init(list)</code> again; it only sets up what is new.</p>
+  </div>
+
+  <div id="dd-look" class="doc-subsection">
+    <h2 class="doc-subsection-title">What it looks like</h2>
+    <p class="doc-section-desc">The script only sets classes, so the look is yours to change. While a drag is on, <code>&lt;html&gt;</code> has <code>.drag-active</code>, which keeps the grabbing cursor and stops text being selected. With a mouse or a finger, the item keeps its place as a faded <code>.drag-source</code>, showing where it will land, while a <code>.drag-ghost</code> copy follows the pointer above everything else, and the list under the pointer has <code>.drag-over</code>, drawn as a dashed outline (a board outlines the whole column instead). An item picked up from the keyboard has no copy; it is <code>.drag-lifted</code>, raised with a shadow and an outline. <code>--drag-source-opacity</code> (0.4) and <code>--drag-shadow</code> tune the two looks. Under reduced motion, nothing slides. Below, the two are held still mid-move; the faded row is <code>inert</code>, because it pictures a moment in a drag rather than a row anyone can use.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Mid-move, held still</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-dd-beside">
+          <section class="doc-dd-group" aria-labelledby="dd-look-mouse">
+            <h3 id="dd-look-mouse" class="doc-dd-group-title">With a mouse or a finger</h3>
+            <ul class="list-group drag-over" data-drag-list="look-mouse" aria-label="Packing queue, mid-drag">
+              <li class="list-group-item" data-drag-ignore><span class="doc-dd-text"><span class="list-group-title text-mono">WZ-2026-0047</span><span class="list-group-desc">Leila Ahmed</span></span></li>
+              <li class="list-group-item drag-source" data-drag-ignore inert><span class="doc-dd-text"><span class="list-group-title text-mono">WZ-2026-0044</span><span class="list-group-desc">The faded .drag-source, where it will land</span></span></li>
+              <li class="list-group-item" data-drag-ignore><span class="doc-dd-text"><span class="list-group-title text-mono">WZ-2026-0040</span><span class="list-group-desc">Luis Garcia</span></span></li>
+            </ul>
+          </section>
+          <section class="doc-dd-group" aria-labelledby="dd-look-keys">
+            <h3 id="dd-look-keys" class="doc-dd-group-title">With the keyboard</h3>
+            <ul class="list-group" data-drag-list="look-keys" aria-label="Packing queue, moving from the keyboard">
+              <li class="list-group-item" data-drag-ignore><span class="doc-dd-text"><span class="list-group-title text-mono">WZ-2026-0047</span><span class="list-group-desc">Leila Ahmed</span></span></li>
+              <li class="list-group-item drag-lifted" data-drag-ignore><span class="doc-dd-text"><span class="list-group-title text-mono">WZ-2026-0044</span><span class="list-group-desc">The .drag-lifted item, raised as it moves</span></span></li>
+              <li class="list-group-item" data-drag-ignore><span class="doc-dd-text"><span class="list-group-title text-mono">WZ-2026-0040</span><span class="list-group-desc">Luis Garcia</span></span></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="dd-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Every drag needs a single-click alternative, as in every example here (WCAG 2.5.7). A handle that is a button adds keyboard dragging: it gets a hidden description of the keys, and each step is announced through the script's own status message, such as "Picked up Business customers, position 3 of 6 in Shipping priorities" and then "position 2 of 6". The list's name comes from its <code>aria-label</code> or from the heading that names it or the section around it; the item's name comes from <code>data-drag-label</code> or its first heading or link. Give each handle a label that names its item ("Drag Business customers"), because a row of identical "Drag" buttons tells a screen reader user nothing.</p>
+    <p class="doc-section-desc">A refused list is announced as soon as the item would enter it, and from the keyboard each time an arrow key tries. A control that refuses, like the Hide button on Order, uses <code>aria-disabled="true"</code> rather than <code>disabled</code>, so it stays focusable and its tooltip can say why. Text inside an item cannot be selected, because a press that starts a drag would otherwise select it. Keep text people need to copy, such as an order number, on the item's own page as well.</p>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    function reduced() {
+      var m = document.documentElement.getAttribute('data-motion');
+      if (m) return m === 'reduced';
+      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+    /* make a change and slide the rows from where they were */
+    function slide(rows, change) {
+      var still = reduced();
+      var was = new Map();
+      if (!still) rows().forEach(function (r) { was.set(r, r.getBoundingClientRect()); });
+      change();
+      if (still) return;
+      var style = getComputedStyle(document.documentElement);
+      var timing = { duration: parseFloat(style.getPropertyValue('--duration-base')) || 200, easing: style.getPropertyValue('--ease-out').trim() || 'ease-out' };
+      rows().forEach(function (r) {
+        var a = was.get(r);
+        var b = r.getBoundingClientRect();
+        if (a && (a.left !== b.left || a.top !== b.top)) {
+          r.animate([{ transform: 'translate(' + (a.left - b.left) + 'px, ' + (a.top - b.top) + 'px)' }, { transform: 'none' }], timing);
+        }
+      });
+    }
+    function children(el) { return function () { return Array.prototype.slice.call(el.children); }; }
+    /* the rows that move: not the pinned one */
+    function movable(el) { return Array.prototype.filter.call(el.children, function (r) { return !r.hasAttribute('data-drag-ignore'); }); }
+
+    /* single-click moves for a list or grid with up / down (earlier / later) buttons */
+    function stepper(list, said, name) {
+      function ends() {
+        var rows = movable(list);
+        rows.forEach(function (row, i) {
+          row.querySelector('[data-step="up"]').disabled = i === 0;
+          row.querySelector('[data-step="down"]').disabled = i === rows.length - 1;
+        });
+      }
+      list.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-step]');
+        if (!btn) return;
+        var row = btn.closest('li');
+        var rows = movable(list);
+        var at = rows.indexOf(row);
+        var up = btn.getAttribute('data-step') === 'up';
+        slide(children(list), function () {
+          list.insertBefore(row, up ? rows[at - 1] : rows[at + 1].nextElementSibling);
+        });
+        ends();
+        said.textContent = name(row) + ', position ' + (movable(list).indexOf(row) + 1) + ' of ' + rows.length + '.';
+        /* the button may now be disabled at the end of the list */
+        (btn.disabled ? row.querySelector('[data-step]:not([disabled])') : btn).focus();
+        list.dispatchEvent(new CustomEvent('doc-dd-moved'));
+      });
+      list.addEventListener('webzicon:drag-end', ends);
+      ends();
+    }
+
+    /* ----------  priorities, and the packing queue that follows them  ---------- */
+    var priorities = document.getElementById('dd-priorities');
+    var queue = document.getElementById('dd-queue');
+    function pack() {
+      var order = Array.prototype.map.call(priorities.children, function (r) { return r.getAttribute('data-kind'); });
+      var rows = Array.prototype.slice.call(queue.children).sort(function (a, b) {
+        return order.indexOf(a.getAttribute('data-kind')) - order.indexOf(b.getAttribute('data-kind'));
+      });
+      slide(children(queue), function () { rows.forEach(function (r) { queue.appendChild(r); }); });
+    }
+    stepper(priorities, document.getElementById('dd-priorities-status'), function (row) { return row.querySelector('.list-group-title').textContent; });
+    priorities.addEventListener('doc-dd-moved', pack);
+    priorities.addEventListener('webzicon:drag-end', function (e) { if (e.detail.dropped) pack(); });
+    pack();
+
+    /* ----------  featured products: a grid  ---------- */
+    stepper(document.getElementById('dd-featured'), document.getElementById('dd-featured-status'), function (row) { return row.querySelector('.card-title').textContent; });
+
+    /* ----------  table columns: Hide and Show, the table, and saving  ---------- */
+    var orders = [{"order": "WZ-2026-0047", "customer": "Leila Ahmed", "placed": "Nov 18", "total": "$1,240.00", "region": "Northeast", "rep": "Dana Mitchell", "weight": "4.2 lb"}, {"order": "WZ-2026-0044", "customer": "Rosa Delgado", "placed": "Nov 17", "total": "$2,075.00", "region": "West", "rep": "Kim Lee", "weight": "11.8 lb"}, {"order": "WZ-2026-0040", "customer": "Luis Garcia", "placed": "Nov 14", "total": "$745.25", "region": "South", "rep": "Owen Walsh", "weight": "2.6 lb"}];
+    var pair = document.getElementById('dd-columns');
+    var shown = pair.querySelector('[data-side="shown"]');
+    var hidden = pair.querySelector('[data-side="hidden"]');
+    var table = document.getElementById('dd-table');
+    var saved = document.getElementById('dd-columns-saved');
+    var columns = document.getElementById('dd-columns');
+    var MOST = 6; // the table has room for six columns
+    columns.addEventListener('webzicon:drag-enter', function (event) {
+      var item = event.detail.item;
+      var to = event.detail.to;
+      if (to.dataset.side === 'hidden' && item.dataset.column === 'order') {
+        event.preventDefault(); // the order number always shows
+      } else if (to.dataset.side === 'shown' && to.children.length >= MOST) {
+        event.preventDefault(); // no room for another column
+      }
+    });
+    columns.addEventListener('webzicon:drag-drop', function () {
+      saveColumns(); // the item is already in its new place
+    });
+    /* the buttons keep the same two rules: Order stays, and a full table takes no more */
+    function label(row) {
+      var btn = row.querySelector('[data-send]');
+      if (btn.hasAttribute('data-fixed')) return;
+      var name = row.querySelector('.doc-dd-text').textContent;
+      var isShown = row.parentNode === shown;
+      btn.textContent = isShown ? 'Hide' : 'Show';
+      btn.setAttribute('aria-label', (isShown ? 'Hide ' : 'Show ') + name);
+      if (!isShown && shown.children.length >= MOST) {
+        btn.setAttribute('aria-disabled', 'true');
+        btn.setAttribute('data-tooltip-title', 'No room');
+        btn.setAttribute('data-tooltip', 'The table shows at most six columns. Hide one first.');
+      } else {
+        btn.removeAttribute('aria-disabled');
+        btn.removeAttribute('data-tooltip-title');
+        btn.removeAttribute('data-tooltip');
+      }
+    }
+    function labels() { all().forEach(label); }
+    function saveColumns() {
+      var rows = Array.prototype.slice.call(shown.querySelectorAll('[data-column]'));
+      var keys = rows.map(function (r) { return r.getAttribute('data-column'); });
+      var cell = { total: ' class="table-num"', order: ' class="text-nowrap"' };
+      var names = {};
+      pair.querySelectorAll('[data-column]').forEach(function (r) { names[r.getAttribute('data-column')] = r.querySelector('.doc-dd-text').textContent; });
+      table.tHead.innerHTML = '<tr>' + rows.map(function (r) {
+        return '<th scope="col"' + (r.getAttribute('data-column') === 'total' ? cell.total : '') + '>' + r.querySelector('.doc-dd-text').textContent + '</th>';
+      }).join('') + '</tr>';
+      table.tBodies[0].innerHTML = orders.map(function (o) {
+        return '<tr>' + keys.map(function (k) { return '<td data-label="' + names[k] + '"' + (cell[k] || '') + '>' + o[k] + '</td>'; }).join('') + '</tr>';
+      }).join('');
+      saved.textContent = ('Saved: ' + rows.map(function (r) { return r.querySelector('.doc-dd-text').textContent; }).join(', '));
+    }
+    function all() { return Array.prototype.slice.call(pair.querySelectorAll('li')); }
+    pair.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-send]');
+      if (!btn || btn.getAttribute('aria-disabled') === 'true') return;
+      var row = btn.closest('li');
+      var to = row.parentNode === shown ? hidden : shown;
+      slide(all, function () { to.appendChild(row); });
+      labels();
+      saveColumns();
+      btn.focus();
+    });
+    pair.addEventListener('webzicon:drag-end', labels);
+    labels();
+  });
+</script>

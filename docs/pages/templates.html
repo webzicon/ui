@@ -1,0 +1,252 @@
+<div class="doc-content" data-slug="templates" data-title="Page Templates">
+  <h1 class="sr-only" tabindex="-1">Page Templates — Webzicon UI documentation</h1>
+<section id="templates" class="doc-section">
+  <h2 class="doc-section-title">Page Templates</h2>
+  <p class="doc-section-desc">Whole screens built only from the documented components, so you can see how they work together: what goes in the header, where the actions belong, and how a filter bar sits above a table. Open one to use it at full size, resize it, tab through it and switch the theme. Download one to start a page of your own from it.</p>
+
+  <div id="tpl-gallery" class="doc-subsection">
+    <h2 class="doc-subsection-title">The templates</h2>
+    <div class="doc-tpl-filter">
+      <span class="form-label" id="doc-tpl-kind-label">Show</span>
+      <div class="segmented" role="radiogroup" aria-labelledby="doc-tpl-kind-label" data-tpl-filter>
+        <label class="segmented-option"><input type="radio" name="doc-tpl-kind" value="all" checked><span class="segmented-label">All</span></label>
+        <label class="segmented-option"><input type="radio" name="doc-tpl-kind" value="start"><span class="segmented-label">Basics</span></label>
+        <label class="segmented-option"><input type="radio" name="doc-tpl-kind" value="overviews"><span class="segmented-label">Overviews</span></label>
+        <label class="segmented-option"><input type="radio" name="doc-tpl-kind" value="records"><span class="segmented-label">Records</span></label>
+        <label class="segmented-option"><input type="radio" name="doc-tpl-kind" value="forms"><span class="segmented-label">Forms</span></label>
+        <label class="segmented-option"><input type="radio" name="doc-tpl-kind" value="work"><span class="segmented-label">Work</span></label>
+        <label class="segmented-option"><input type="radio" name="doc-tpl-kind" value="account"><span class="segmented-label">Account</span></label>
+      </div>
+      <p class="form-help" aria-live="polite" data-tpl-count>15 templates</p>
+    </div>
+    <div class="doc-tpl-grid">
+      <article class="card doc-tpl-card" data-tpl-kind="start">
+        <div class="doc-tpl-preview" data-preview-frame inert>
+          <iframe data-src="../templates/starter-preview.html" title="Starter page preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title"><a href="../templates/starter.html">Starter page</a></h3>
+          <p class="doc-tpl-summary">The smallest complete page: a header with the theme switch, a main region and a footer, ready to copy as a first screen.</p>
+          <p class="doc-tpl-uses"><span class="doc-tpl-uses-label">Built from</span> <a href="?page=navbar">Navbar</a>, <a href="?page=themes">Theme switch</a>, <a href="?page=cards">Cards</a>, <a href="?page=buttons">Buttons</a></p>
+          <p class="doc-tpl-actions"><a href="../templates/starter.html">Open<span class="sr-only"> Starter page</span></a><a class="link-download" href="../templates/download/starter.html" download="starter.html">Download HTML<span class="sr-only"> of Starter page</span></a></p>
+        </div>
+      </article>
+      <article class="card doc-tpl-card" data-tpl-kind="overviews">
+        <div class="doc-tpl-preview" data-preview-frame inert>
+          <iframe data-src="../templates/dashboard.html" title="Dashboard preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title"><a href="../templates/dashboard.html">Dashboard</a></h3>
+          <p class="doc-tpl-summary">An overview screen: figures with their trends at the top, a chart and the latest orders, and a column of activity and things needing attention.</p>
+          <p class="doc-tpl-uses"><span class="doc-tpl-uses-label">Built from</span> <a href="?page=app-shell">App shell</a>, <a href="?page=cards">Stat cards</a>, <a href="?page=charts">Charts</a>, <a href="?page=tables">Tables</a>, <a href="?page=timeline">Timeline</a>, <a href="?page=badges">Badges</a>, <a href="?page=empty-states">Empty states</a></p>
+          <p class="doc-tpl-actions"><a href="../templates/dashboard.html">Open<span class="sr-only"> Dashboard</span></a><a class="link-download" href="../templates/download/dashboard.html" download="dashboard.html">Download HTML<span class="sr-only"> of Dashboard</span></a></p>
+        </div>
+      </article>
+      <article class="card doc-tpl-card" data-tpl-kind="records">
+        <div class="doc-tpl-preview" data-preview-frame inert>
+          <iframe data-src="../templates/records.html" title="Record list preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title"><a href="../templates/records.html">Record list</a></h3>
+          <p class="doc-tpl-summary">The screen most administrative work happens on: search and filter above a sortable table, with pagination beneath it.</p>
+          <p class="doc-tpl-uses"><span class="doc-tpl-uses-label">Built from</span> <a href="?page=app-shell">App shell</a>, <a href="?page=filter-bar">Filter bar</a>, <a href="?page=button-group">Button group</a>, <a href="?page=tables">Tables</a>, <a href="?page=pagination">Pagination</a>, <a href="?page=page-header">Page header</a>, <a href="?page=filter-bar">Chips</a></p>
+          <p class="doc-tpl-actions"><a href="../templates/records.html">Open<span class="sr-only"> Record list</span></a><a class="link-download" href="../templates/download/records.html" download="records.html">Download HTML<span class="sr-only"> of Record list</span></a></p>
+        </div>
+      </article>
+      <article class="card doc-tpl-card" data-tpl-kind="forms">
+        <div class="doc-tpl-preview" data-preview-frame inert>
+          <iframe data-src="../templates/application-form.html" title="Application form preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title"><a href="../templates/application-form.html">Application form</a></h3>
+          <p class="doc-tpl-summary">A long form broken into fieldsets, with an error summary, help text and a save-or-submit footer.</p>
+          <p class="doc-tpl-uses"><span class="doc-tpl-uses-label">Built from</span> <a href="?page=app-shell">App shell</a>, <a href="?page=form-layout">Form layout</a>, <a href="?page=fieldset">Fieldsets</a>, <a href="?page=validation">Validation</a>, <a href="?page=validation">Error summary</a>, <a href="?page=stepper">Stepper</a></p>
+          <p class="doc-tpl-actions"><a href="../templates/application-form.html">Open<span class="sr-only"> Application form</span></a><a class="link-download" href="../templates/download/application-form.html" download="application-form.html">Download HTML<span class="sr-only"> of Application form</span></a></p>
+        </div>
+      </article>
+      <article class="card doc-tpl-card" data-tpl-kind="records">
+        <div class="doc-tpl-preview" data-preview-frame inert>
+          <iframe data-src="../templates/record-detail.html" title="Record detail preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title"><a href="../templates/record-detail.html">Record detail</a></h3>
+          <p class="doc-tpl-summary">One record in full: its status and main action in the header, details in tabs, and its history beside them.</p>
+          <p class="doc-tpl-uses"><span class="doc-tpl-uses-label">Built from</span> <a href="?page=breadcrumb">Breadcrumb</a>, <a href="?page=page-header">Page header</a>, <a href="?page=menu">Menu</a>, <a href="?page=tabs">Tabs</a>, <a href="?page=summary-list">Summary list</a>, <a href="?page=timeline">Timeline</a>, <a href="?page=avatar">Avatar</a></p>
+          <p class="doc-tpl-actions"><a href="../templates/record-detail.html">Open<span class="sr-only"> Record detail</span></a><a class="link-download" href="../templates/download/record-detail.html" download="record-detail.html">Download HTML<span class="sr-only"> of Record detail</span></a></p>
+        </div>
+      </article>
+      <article class="card doc-tpl-card" data-tpl-kind="forms">
+        <div class="doc-tpl-preview" data-preview-frame inert>
+          <iframe data-src="../templates/settings.html" title="Settings preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title"><a href="../templates/settings.html">Settings</a></h3>
+          <p class="doc-tpl-summary">Account settings in tabs that each save on their own, with switches, sign-in details and a closing action kept apart.</p>
+          <p class="doc-tpl-uses"><span class="doc-tpl-uses-label">Built from</span> <a href="?page=tabs">Tabs</a>, <a href="?page=form-layout">Form layout</a>, <a href="?page=switch">Switch</a>, <a href="?page=checkbox-radio">Radio buttons</a>, <a href="?page=summary-list">Summary list</a>, <a href="?page=callout">Callout</a></p>
+          <p class="doc-tpl-actions"><a href="../templates/settings.html">Open<span class="sr-only"> Settings</span></a><a class="link-download" href="../templates/download/settings.html" download="settings.html">Download HTML<span class="sr-only"> of Settings</span></a></p>
+        </div>
+      </article>
+      <article class="card doc-tpl-card" data-tpl-kind="work">
+        <div class="doc-tpl-preview" data-preview-frame inert>
+          <iframe data-src="../templates/task-board.html" title="Task board preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title"><a href="../templates/task-board.html">Task board</a></h3>
+          <p class="doc-tpl-summary">Work in columns by stage: side by side on a desktop, swiped through on a phone, filtered by person, and moved by dragging or from a menu.</p>
+          <p class="doc-tpl-uses"><span class="doc-tpl-uses-label">Built from</span> <a href="?page=board">Board</a>, <a href="?page=drag-and-drop">Drag and drop</a>, <a href="?page=cards">Cards</a>, <a href="?page=avatar">Avatar</a>, <a href="?page=menu">Menu</a>, <a href="?page=button-group">Button group</a>, <a href="?page=tooltip">Tooltip</a>, <a href="?page=badges">Badges</a></p>
+          <p class="doc-tpl-actions"><a href="../templates/task-board.html">Open<span class="sr-only"> Task board</span></a><a class="link-download" href="../templates/download/task-board.html" download="task-board.html">Download HTML<span class="sr-only"> of Task board</span></a></p>
+        </div>
+      </article>
+      <article class="card doc-tpl-card" data-tpl-kind="start">
+        <div class="doc-tpl-preview" data-preview-frame inert>
+          <iframe data-src="../templates/states.html" title="Empty and error states preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title"><a href="../templates/states.html">Empty and error states</a></h3>
+          <p class="doc-tpl-summary">The five ways a panel shows no data — nothing yet, nothing matched, failed to load, still loading, no access — each with an action that works.</p>
+          <p class="doc-tpl-uses"><span class="doc-tpl-uses-label">Built from</span> <a href="?page=empty-states">Empty states</a>, <a href="?page=alerts">Alerts</a>, <a href="?page=skeletons">Skeletons</a>, <a href="?page=copy-button">Copy button</a>, <a href="?page=list-group">List group</a>, <a href="?page=avatar">Avatar</a>, <a href="?page=tables">Tables</a>, <a href="?page=layout-utilities">Auto grid</a>, <a href="?page=cards">Cards</a></p>
+          <p class="doc-tpl-actions"><a href="../templates/states.html">Open<span class="sr-only"> Empty and error states</span></a><a class="link-download" href="../templates/download/states.html" download="states.html">Download HTML<span class="sr-only"> of Empty and error states</span></a></p>
+        </div>
+      </article>
+      <article class="card doc-tpl-card" data-tpl-kind="records">
+        <div class="doc-tpl-preview" data-preview-frame inert>
+          <iframe data-src="../templates/documents.html" title="Document library preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title"><a href="../templates/documents.html">Document library</a></h3>
+          <p class="doc-tpl-summary">Folders, a file list or grid with bulk actions, upload, and a file's details and version history beside it.</p>
+          <p class="doc-tpl-uses"><span class="doc-tpl-uses-label">Built from</span> <a href="?page=tree-view">Tree view</a>, <a href="?page=breadcrumb">Breadcrumb</a>, <a href="?page=tables">Tables</a>, <a href="?page=bulk-action-bar">Bulk action bar</a>, <a href="?page=file-upload">File upload</a>, <a href="?page=meter">Meter</a>, <a href="?page=timeline">Timeline</a></p>
+          <p class="doc-tpl-actions"><a href="../templates/documents.html">Open<span class="sr-only"> Document library</span></a><a class="link-download" href="../templates/download/documents.html" download="documents.html">Download HTML<span class="sr-only"> of Document library</span></a></p>
+        </div>
+      </article>
+      <article class="card doc-tpl-card" data-tpl-kind="account">
+        <div class="doc-tpl-preview" data-preview-frame inert>
+          <iframe data-src="../templates/users.html" title="Users and permissions preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title"><a href="../templates/users.html">Users and permissions</a></h3>
+          <p class="doc-tpl-summary">The people with access and their roles, an invitation dialog, and what each role may do.</p>
+          <p class="doc-tpl-uses"><span class="doc-tpl-uses-label">Built from</span> <a href="?page=tabs">Tabs</a>, <a href="?page=tables">Tables</a>, <a href="?page=bulk-action-bar">Bulk action bar</a>, <a href="?page=permission-matrix">Permission matrix</a>, <a href="?page=avatar">Avatar</a>, <a href="?page=modals">Modals</a></p>
+          <p class="doc-tpl-actions"><a href="../templates/users.html">Open<span class="sr-only"> Users and permissions</span></a><a class="link-download" href="../templates/download/users.html" download="users.html">Download HTML<span class="sr-only"> of Users and permissions</span></a></p>
+        </div>
+      </article>
+      <article class="card doc-tpl-card" data-tpl-kind="work">
+        <div class="doc-tpl-preview" data-preview-frame inert>
+          <iframe data-src="../templates/approvals.html" title="Approvals preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title"><a href="../templates/approvals.html">Approvals</a></h3>
+          <p class="doc-tpl-summary">Requests waiting for a decision, approved or rejected one at a time with a comment or in bulk.</p>
+          <p class="doc-tpl-uses"><span class="doc-tpl-uses-label">Built from</span> <a href="?page=tables">Tables</a>, <a href="?page=bulk-action-bar">Bulk action bar</a>, <a href="?page=summary-list">Summary list</a>, <a href="?page=stepper">Stepper</a>, <a href="?page=comment-thread">Comment thread</a></p>
+          <p class="doc-tpl-actions"><a href="../templates/approvals.html">Open<span class="sr-only"> Approvals</span></a><a class="link-download" href="../templates/download/approvals.html" download="approvals.html">Download HTML<span class="sr-only"> of Approvals</span></a></p>
+        </div>
+      </article>
+      <article class="card doc-tpl-card" data-tpl-kind="work">
+        <div class="doc-tpl-preview" data-preview-frame inert>
+          <iframe data-src="../templates/help-desk.html" title="Help desk ticket preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title"><a href="../templates/help-desk.html">Help desk ticket</a></h3>
+          <p class="doc-tpl-summary">A support ticket's conversation with internal notes, its details and service-level clock, and the queue beside it.</p>
+          <p class="doc-tpl-uses"><span class="doc-tpl-uses-label">Built from</span> <a href="?page=comment-thread">Comment thread</a>, <a href="?page=page-header">Page header</a>, <a href="?page=select">Select</a>, <a href="?page=meter">Meter</a>, <a href="?page=list-group">List group</a>, <a href="?page=badges">Badges</a></p>
+          <p class="doc-tpl-actions"><a href="../templates/help-desk.html">Open<span class="sr-only"> Help desk ticket</span></a><a class="link-download" href="../templates/download/help-desk.html" download="help-desk.html">Download HTML<span class="sr-only"> of Help desk ticket</span></a></p>
+        </div>
+      </article>
+      <article class="card doc-tpl-card" data-tpl-kind="overviews">
+        <div class="doc-tpl-preview" data-preview-frame inert>
+          <iframe data-src="../templates/reports.html" title="Reports preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title"><a href="../templates/reports.html">Reports</a></h3>
+          <p class="doc-tpl-summary">Figures compared with the last period, charts, and a breakdown table with totals, for a chosen period.</p>
+          <p class="doc-tpl-uses"><span class="doc-tpl-uses-label">Built from</span> <a href="?page=cards">Stat cards</a>, <a href="?page=charts">Charts</a>, <a href="?page=tables">Tables</a>, <a href="?page=layout-utilities">Auto grid</a>, <a href="?page=select">Select</a></p>
+          <p class="doc-tpl-actions"><a href="../templates/reports.html">Open<span class="sr-only"> Reports</span></a><a class="link-download" href="../templates/download/reports.html" download="reports.html">Download HTML<span class="sr-only"> of Reports</span></a></p>
+        </div>
+      </article>
+      <article class="card doc-tpl-card" data-tpl-kind="forms">
+        <div class="doc-tpl-preview" data-preview-frame inert>
+          <iframe data-src="../templates/grant-application.html" title="Guided application preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title"><a href="../templates/grant-application.html">Guided application</a></h3>
+          <p class="doc-tpl-summary">A step-by-step application with required documents, a readiness check before submitting, and tracking afterward.</p>
+          <p class="doc-tpl-uses"><span class="doc-tpl-uses-label">Built from</span> <a href="?page=stepper">Stepper</a>, <a href="?page=wizard">Wizard</a>, <a href="?page=readiness-checklist">Readiness checklist</a>, <a href="?page=file-upload">File upload</a>, <a href="?page=summary-list">Summary list</a>, <a href="?page=timeline">Timeline</a></p>
+          <p class="doc-tpl-actions"><a href="../templates/grant-application.html">Open<span class="sr-only"> Guided application</span></a><a class="link-download" href="../templates/download/grant-application.html" download="grant-application.html">Download HTML<span class="sr-only"> of Guided application</span></a></p>
+        </div>
+      </article>
+      <article class="card doc-tpl-card" data-tpl-kind="account">
+        <div class="doc-tpl-preview" data-preview-frame inert>
+          <iframe data-src="../templates/sign-in.html" title="Sign in preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title"><a href="../templates/sign-in.html">Sign in</a></h3>
+          <p class="doc-tpl-summary">A sign-in page with a panel about the app beside the form: field errors, a failure and a password reset that reveal no account, a signed-out notice and a Caps Lock warning.</p>
+          <p class="doc-tpl-uses"><span class="doc-tpl-uses-label">Built from</span> <a href="?page=cards">Cards</a>, <a href="?page=password">Password input</a>, <a href="?page=validation">Validation</a>, <a href="?page=buttons">Buttons</a>, <a href="?page=alerts">Alerts</a>, <a href="?page=checkbox-radio">Checkbox</a>, <a href="?page=modals">Modals</a></p>
+          <p class="doc-tpl-actions"><a href="../templates/sign-in.html">Open<span class="sr-only"> Sign in</span></a><a class="link-download" href="../templates/download/sign-in.html" download="sign-in.html">Download HTML<span class="sr-only"> of Sign in</span></a></p>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div id="tpl-using" class="doc-subsection">
+    <h2 class="doc-subsection-title">Using one</h2>
+    <p class="doc-section-desc">Download HTML gives you the screen as a page of its own: a plain <a href="?page=app-shell">app shell</a> with a header, the theme switch and the template's content, linking <code>webzicon-ui.css</code>, <code>theme.js</code> and <code>webzicon-ui.js</code> from the same folder. Put those three files beside it (they are on the <a href="?page=install#install-download">Installation</a> page), or change the three paths to where yours are. There is no template engine and nothing to install, so you can also copy one section out of a template and paste it into a page you already have.</p>
+    <p class="doc-section-desc">Treat the content as placeholder and the structure as the point. The Order Desk names, order numbers and amounts are invented and should all be replaced, but the heading levels, the landmarks, the labels and the order things come in are deliberate and worth keeping.</p>
+    <p class="doc-section-desc">On this site the templates share one frame, with a drawer that links them all, so moving between them feels like moving around one application. The downloaded copy leaves that frame out, because the drawer would only link to pages you do not have.</p>
+    <div class="doc-callout doc-callout-info">
+      <div>These are compositions, not components. Nothing in <code>webzicon-ui.css</code> is specific to them, so a template you copy creates no dependency, and you can restructure the page however you need.</div>
+    </div>
+  </div>
+
+  <div id="tpl-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Each template is checked by the same automated tests as every other page here, in the light, dark and high contrast themes, so what you copy starts from a page that passes.</p>
+    <p class="doc-section-desc">Two things in them are easy to lose while adapting one. Each page has exactly one <code>h1</code> and its headings never skip a level, which is how someone using a screen reader moves around a page they have not seen. And every region has a label, <code>aria-label</code> on each <code>nav</code> and <code>aside</code>, because four unlabeled navigation landmarks are harder to move between than none.</p>
+    <p class="doc-section-desc">The record list also shows a table done right: a caption naming what is in it, and <code>scope</code> on every header cell. That costs one line and is the difference between a table that reads as data and one that reads as a wall of values. The <a href="?page=accessibility#a11y-app">Accessibility</a> page lists the rest of what your own pages need.</p>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* The kind filter: a card shows when its kind is the one chosen, or All. */
+    var filter = document.querySelector('[data-tpl-filter]');
+    var count = document.querySelector('[data-tpl-count]');
+    if (!filter) return;
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.doc-tpl-card'));
+    filter.addEventListener('change', function (e) {
+      var kind = e.target.value;
+      var shown = 0;
+      cards.forEach(function (card) {
+        var match = kind === 'all' || card.getAttribute('data-tpl-kind') === kind;
+        card.hidden = !match;
+        if (match) shown++;
+      });
+      count.textContent = shown + (shown === 1 ? ' template' : ' templates');
+    });
+  });
+</script>
+
+
+
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/templates.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Page%20Templates&amp;body=Page%3A%20Page%20Templates%20(%3Fpage%3Dtemplates)%0ASource%3A%20docs%2Fsrc%2Fpages%2Ftemplates.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=accessibility">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Accessibility</span>
+      <span class="doc-pager-group">Getting Started</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=changelog">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Changelog</span>
+      <span class="doc-pager-group">Getting Started</span>
+    </a>
+</nav>
+</div>

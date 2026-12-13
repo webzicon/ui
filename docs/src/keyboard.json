@@ -1,0 +1,2039 @@
+{
+  "app-shell": {
+    "name": "App Shell",
+    "intro": "With `data-resizable` on a drawer, webzicon-ui.js adds a splitter on its inner edge that takes one Tab stop.",
+    "keys": [
+      {
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "action": "Moves the drawer's edge 16 pixels in the direction pressed, within the drawer's minimum and maximum width."
+      },
+      {
+        "keys": [
+          "Home"
+        ],
+        "action": "Shrinks the drawer to its narrowest width (`data-min-width`, 160 pixels by default)."
+      },
+      {
+        "keys": [
+          "End"
+        ],
+        "action": "Widens the drawer to its widest width (`data-max-width`, 560 pixels by default)."
+      },
+      {
+        "keys": [
+          "Enter"
+        ],
+        "action": "Puts the drawer back to the width it started at."
+      },
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Reaches the workspace itself while it overflows and holds nothing focusable, so it can be scrolled from the keyboard. The script removes it from the tab order again once it no longer needs it."
+      },
+      {
+        "keys": [
+          "ArrowUp",
+          "ArrowDown",
+          "PageUp",
+          "PageDown"
+        ],
+        "action": "With focus on the workspace, scrolls it.",
+        "browser": true
+      }
+    ]
+  },
+  "splitter": {
+    "name": "Splitter",
+    "intro": "The handle between the panes is one Tab stop. It leaves the tab order while the splitter is disabled or stacked.",
+    "keys": [
+      {
+        "keys": [
+          "ArrowRight",
+          "ArrowDown"
+        ],
+        "action": "Moves the handle 16 pixels toward the second pane, so the first pane grows. ArrowRight applies to side-by-side panes and ArrowDown to a vertical splitter. A collapsed pane comes back from its collapsed edge."
+      },
+      {
+        "keys": [
+          "ArrowLeft",
+          "ArrowUp"
+        ],
+        "action": "Moves the handle 16 pixels toward the first pane, so the first pane shrinks. ArrowLeft applies to side-by-side panes and ArrowUp to a vertical splitter. A collapsed pane comes back from its collapsed edge."
+      },
+      {
+        "keys": [
+          "Home"
+        ],
+        "action": "Shrinks the first pane to its minimum size (`data-min`)."
+      },
+      {
+        "keys": [
+          "End"
+        ],
+        "action": "Grows the first pane to its largest size, set by its `data-max` or by the room the second pane needs."
+      },
+      {
+        "keys": [
+          "Enter"
+        ],
+        "action": "Restores the starting size and expands a collapsed pane."
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "On a collapse button, collapses its pane or expands it again.",
+        "browser": true
+      }
+    ]
+  },
+  "cards": {
+    "name": "Card",
+    "sections": [
+      {
+        "name": "Flip card",
+        "keys": [
+          {
+            "keys": [
+              "Enter",
+              "Space"
+            ],
+            "action": "On the turn button, turns the card to its other face. Focus stays on the button, and the face turned away can no longer be reached with Tab.",
+            "browser": true
+          }
+        ]
+      }
+    ]
+  },
+  "accordion": {
+    "name": "Accordion",
+    "sections": [
+      {
+        "name": "Accordion",
+        "keys": [
+          {
+            "keys": [
+              "Enter",
+              "Space"
+            ],
+            "action": "On a section's summary, opens or closes that section. Items that share a name close the others when one opens, and with `data-accordion-always-open` the last open section cannot be closed.",
+            "browser": true
+          }
+        ]
+      },
+      {
+        "name": "Expander",
+        "keys": [
+          {
+            "keys": [
+              "Enter",
+              "Space"
+            ],
+            "action": "On the expander toggle button, opens or closes the expander's body. With `data-expander`, the script updates the button's `aria-expanded`.",
+            "browser": true
+          },
+          {
+            "keys": [
+              "Space"
+            ],
+            "action": "On a select-all checkbox, checks or clears every checkbox in its group.",
+            "browser": true
+          }
+        ]
+      }
+    ]
+  },
+  "buttons": {
+    "name": "Button",
+    "keys": [
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "Activates the focused button. A button with `aria-disabled=\"true\"` stays focusable, and the app ignores its press.",
+        "browser": true
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "On a toggle button (`data-wz-toggle`), switches it between pressed and not pressed and updates `aria-pressed`.",
+        "browser": true
+      }
+    ]
+  },
+  "button-group": {
+    "name": "Button Group",
+    "sections": [
+      {
+        "name": "Segmented control (buttons)",
+        "keys": [
+          {
+            "keys": [
+              "Enter",
+              "Space"
+            ],
+            "action": "Presses the focused button and releases the others in the group. Each button stays its own Tab stop.",
+            "browser": true
+          }
+        ]
+      },
+      {
+        "name": "Segmented control (radio group)",
+        "keys": [
+          {
+            "keys": [
+              "Tab",
+              "Shift+Tab"
+            ],
+            "action": "Moves into the group at the checked option, and out of it again, as one Tab stop.",
+            "browser": true
+          },
+          {
+            "keys": [
+              "ArrowRight",
+              "ArrowDown"
+            ],
+            "action": "Checks the next option and moves focus to it, wrapping from the last to the first.",
+            "browser": true
+          },
+          {
+            "keys": [
+              "ArrowLeft",
+              "ArrowUp"
+            ],
+            "action": "Checks the previous option and moves focus to it, wrapping from the first to the last.",
+            "browser": true
+          }
+        ]
+      }
+    ]
+  },
+  "menu": {
+    "name": "Menu",
+    "sections": [
+      {
+        "name": "Menu button",
+        "keys": [
+          {
+            "keys": [
+              "ArrowDown"
+            ],
+            "action": "Opens the menu and focuses the first item. In a menu of radio choices, it focuses the checked item instead."
+          },
+          {
+            "keys": [
+              "ArrowUp"
+            ],
+            "action": "Opens the menu and focuses the last item."
+          },
+          {
+            "keys": [
+              "Enter",
+              "Space"
+            ],
+            "action": "Opens the menu, focusing the first item or the checked radio item, or closes it when it is open.",
+            "browser": true
+          }
+        ]
+      },
+      {
+        "name": "Open menu",
+        "keys": [
+          {
+            "keys": [
+              "ArrowDown"
+            ],
+            "action": "Moves focus to the next item and wraps from the last to the first. Disabled items are skipped."
+          },
+          {
+            "keys": [
+              "ArrowUp"
+            ],
+            "action": "Moves focus to the previous item and wraps from the first to the last. Disabled items are skipped."
+          },
+          {
+            "keys": [
+              "Home"
+            ],
+            "action": "Moves focus to the first item."
+          },
+          {
+            "keys": [
+              "End"
+            ],
+            "action": "Moves focus to the last item."
+          },
+          {
+            "keys": [
+              "Printable characters"
+            ],
+            "action": "Moves focus to the next item whose label starts with the typed characters. Pressing one letter repeatedly cycles through the items that start with it."
+          },
+          {
+            "keys": [
+              "Enter",
+              "Space"
+            ],
+            "action": "Activates the focused item. A plain item runs its action, closes the menu and returns focus to the trigger, while a checkbox or radio item changes its checked state and keeps the menu open unless it has `data-menu-close`.",
+            "browser": true
+          },
+          {
+            "keys": [
+              "Enter",
+              "Space"
+            ],
+            "action": "On an item that has a submenu, opens the submenu and focuses its first item, or closes it if it is open.",
+            "browser": true
+          },
+          {
+            "keys": [
+              "ArrowRight"
+            ],
+            "action": "On an item that has a submenu, opens the submenu and focuses its first item."
+          },
+          {
+            "keys": [
+              "ArrowLeft"
+            ],
+            "action": "Inside a submenu, closes it and returns focus to the item that opened it."
+          },
+          {
+            "keys": [
+              "Escape"
+            ],
+            "action": "Closes the submenu that holds focus, or the whole menu at the top level. Focus returns to the item that opened the submenu, or to the trigger."
+          },
+          {
+            "keys": [
+              "Tab",
+              "Shift+Tab"
+            ],
+            "action": "Closes the menu and its submenus, and focus moves on to the next or previous control on the page."
+          }
+        ]
+      },
+      {
+        "name": "Context menu",
+        "keys": [
+          {
+            "keys": [
+              "ContextMenu",
+              "Shift+F10"
+            ],
+            "action": "With focus on or inside an element the menu is attached to, opens the menu beside that element and focuses its first item."
+          },
+          {
+            "keys": [
+              "Escape"
+            ],
+            "action": "Closes the menu and returns focus to the element it opened for. The other keys work as in an open menu."
+          }
+        ]
+      },
+      {
+        "name": "Split button",
+        "keys": [
+          {
+            "keys": [
+              "Enter",
+              "Space"
+            ],
+            "action": "On the main half, runs the primary action. On the arrow half, opens the menu, which then takes the same keys as any open menu.",
+            "browser": true
+          },
+          {
+            "keys": [
+              "ArrowDown",
+              "ArrowUp"
+            ],
+            "action": "On the arrow half, opens the menu on its first or last item, as a menu button does."
+          }
+        ]
+      }
+    ]
+  },
+  "dropdowns": {
+    "name": "Dropdown",
+    "keys": [
+      {
+        "keys": [
+          "ArrowDown",
+          "ArrowUp"
+        ],
+        "action": "On the trigger, opens the list and focuses the selected option, or the first option when none is selected. A list with a search field focuses the field instead."
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "On the trigger, opens the list the same way, or closes it when it is open.",
+        "browser": true
+      },
+      {
+        "keys": [
+          "ArrowDown"
+        ],
+        "action": "Moves focus to the next option and stops at the last one. From the search field, it moves to the first option still shown."
+      },
+      {
+        "keys": [
+          "ArrowUp"
+        ],
+        "action": "Moves focus to the previous option and stops at the first one."
+      },
+      {
+        "keys": [
+          "Home"
+        ],
+        "action": "Moves focus to the first option."
+      },
+      {
+        "keys": [
+          "End"
+        ],
+        "action": "Moves focus to the last option."
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "Chooses the focused option, shows it on the trigger, closes the list and returns focus to the trigger."
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Closes the list without changing the value and returns focus to the trigger. It does not also close a modal the dropdown sits in."
+      },
+      {
+        "keys": [
+          "Tab",
+          "Shift+Tab"
+        ],
+        "action": "Closes the list, and focus moves on to the next or previous control on the page."
+      },
+      {
+        "keys": [
+          "Printable characters"
+        ],
+        "action": "In a list's search field, shows only the options that contain the typed text."
+      },
+      {
+        "keys": [
+          "Printable characters"
+        ],
+        "action": "In a list with no search field, moves to the next option that starts with the typed letters (type quickly to match more than one letter; the same letter again steps through the options that start with it). On the closed trigger, opens the list at that option."
+      }
+    ]
+  },
+  "toolbar": {
+    "name": "Toolbar",
+    "intro": "With `data-toolbar`, the whole strip is one Tab stop and the arrow keys move between its controls. Disabled and hidden controls are skipped.",
+    "keys": [
+      {
+        "keys": [
+          "Tab",
+          "Shift+Tab"
+        ],
+        "action": "Moves focus into the toolbar at the control used last (the first control at the start), and out of it to the next or previous control on the page."
+      },
+      {
+        "keys": [
+          "ArrowRight",
+          "ArrowDown"
+        ],
+        "action": "Moves focus to the next control and wraps from the last to the first. ArrowRight applies in a horizontal toolbar and ArrowDown in a vertical one (`data-toolbar=\"vertical\"`)."
+      },
+      {
+        "keys": [
+          "ArrowLeft",
+          "ArrowUp"
+        ],
+        "action": "Moves focus to the previous control and wraps from the first to the last. ArrowLeft applies in a horizontal toolbar and ArrowUp in a vertical one."
+      },
+      {
+        "keys": [
+          "Home"
+        ],
+        "action": "Moves focus to the first control."
+      },
+      {
+        "keys": [
+          "End"
+        ],
+        "action": "Moves focus to the last control."
+      },
+      {
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight",
+          "Home",
+          "End"
+        ],
+        "action": "In a text field, these keys move the caret as usual instead of moving between controls. In a vertical toolbar, ArrowUp and ArrowDown still move focus out of the field."
+      }
+    ]
+  },
+  "copy-button": {
+    "name": "Copy Button",
+    "keys": [
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "Copies the value and announces the result, or shows it as a toast with `data-copy-toast`. Focus stays on the button.",
+        "browser": true
+      }
+    ]
+  },
+  "bulk-action-bar": {
+    "name": "Bulk Action Bar",
+    "keys": [
+      {
+        "keys": [
+          "Space"
+        ],
+        "action": "On a row's checkbox, selects or clears that row. The bar appears while any row is selected and announces the new count.",
+        "browser": true
+      },
+      {
+        "keys": [
+          "Space"
+        ],
+        "action": "On the select-all checkbox, selects or clears every row.",
+        "browser": true
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "On the clear selection button (`data-bulk-clear`), clears every row and moves focus to the select-all checkbox. Any action that empties the selection while focus is in the bar moves focus there too.",
+        "browser": true
+      }
+    ]
+  },
+  "drag-and-drop": {
+    "name": "Drag and Drop",
+    "intro": "Keyboard dragging works from a [data-drag-handle] that is a button. A list without handles needs another way to move items, such as buttons or a menu.",
+    "keys": [
+      {
+        "keys": [
+          "Space",
+          "Enter"
+        ],
+        "action": "On a handle, picks up its item and announces where it is. While the item is lifted, drops it in its new place."
+      },
+      {
+        "keys": [
+          "ArrowUp",
+          "ArrowDown"
+        ],
+        "action": "Moves the lifted item one place up or down in its list and announces the new position."
+      },
+      {
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "action": "Moves the lifted item into the previous or next list that shares its `data-drag-list` name, at the same position, unless that list refuses it. In a list that stands alone, moves the item one place back or forward instead."
+      },
+      {
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "action": "Moves the lifted item to the start or the end of its list."
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Puts the lifted item back where it was picked up and ends the drag. It does not also close a modal the list sits in."
+      },
+      {
+        "keys": [
+          "Tab",
+          "Shift+Tab"
+        ],
+        "action": "Moving focus away from the handle while the item is lifted puts the item back where it was picked up."
+      }
+    ]
+  },
+  "modals": {
+    "name": "Modal",
+    "intro": "Opening a modal moves focus to the control marked `data-autofocus`, or else to the first focusable control, or else to the dialog itself.",
+    "keys": [
+      {
+        "keys": [
+          "Tab",
+          "Shift+Tab"
+        ],
+        "action": "Moves focus through the dialog's controls and wraps at the ends, so focus never leaves the dialog."
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Closes the top dialog and returns focus to the control that opened it. It is ignored while the dialog has `aria-busy=\"true\"`, and the app can cancel it from `webzicon:modal-before-close`."
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "On a control with `data-modal-open`, opens that dialog. On a control with `data-modal-close`, closes the dialog and returns focus to its opener.",
+        "browser": true
+      }
+    ]
+  },
+  "drawer": {
+    "name": "Drawer",
+    "intro": "A drawer is a dialog, so opening it moves focus to the control marked `data-autofocus`, or else to the first focusable control, or else to the drawer itself.",
+    "keys": [
+      {
+        "keys": [
+          "Tab",
+          "Shift+Tab"
+        ],
+        "action": "Moves focus through the drawer's controls and wraps at the ends, so focus never leaves the drawer."
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Closes the drawer and returns focus to the control that opened it. It is ignored while the drawer has `aria-busy=\"true\"`, and the app can cancel it from `webzicon:drawer-before-close`."
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "On a control with `data-modal-open`, opens that drawer. On a control with `data-modal-close`, closes the drawer and returns focus to its opener.",
+        "browser": true
+      }
+    ]
+  },
+  "popover": {
+    "name": "Popover",
+    "sections": [
+      {
+        "name": "Popover and info tip",
+        "keys": [
+          {
+            "keys": [
+              "Enter",
+              "Space"
+            ],
+            "action": "On the trigger, opens the panel and moves focus to its first focusable control, or to the panel itself. Pressed again while the panel is open, it closes the panel.",
+            "browser": true
+          },
+          {
+            "keys": [
+              "Escape"
+            ],
+            "action": "Closes the panel and returns focus to the trigger. It does not also close a modal the popover sits in."
+          },
+          {
+            "keys": [
+              "Tab",
+              "Shift+Tab"
+            ],
+            "action": "Moving focus out of the trigger and panel closes the panel."
+          },
+          {
+            "keys": [
+              "Enter",
+              "Space"
+            ],
+            "action": "On a button with `data-popover-close`, closes the panel and returns focus to the trigger.",
+            "browser": true
+          }
+        ]
+      },
+      {
+        "name": "Hover card",
+        "keys": [
+          {
+            "keys": [
+              "Tab"
+            ],
+            "action": "Focusing the trigger shows the card without moving focus, and the next Tab moves into the card. Moving focus out of the trigger and card closes it."
+          },
+          {
+            "keys": [
+              "Enter",
+              "Space"
+            ],
+            "action": "On the trigger, opens the card and moves focus into it when the card is not showing. It does not close the card.",
+            "browser": true
+          },
+          {
+            "keys": [
+              "Escape"
+            ],
+            "action": "Closes the card and returns focus to the trigger."
+          }
+        ]
+      }
+    ]
+  },
+  "tooltip": {
+    "name": "Tooltip",
+    "keys": [
+      {
+        "keys": [
+          "Tab",
+          "Shift+Tab"
+        ],
+        "action": "Keyboard focus on a control shows its tooltip at once, and the tooltip stays until focus moves on. Focus from a mouse click does not show it."
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Hides the tooltip without moving focus. Inside a dialog, the same press leaves the dialog open."
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "Activates the control and hides its tooltip, which stays hidden until focus leaves the control.",
+        "browser": true
+      }
+    ]
+  },
+  "confirm": {
+    "name": "Confirm",
+    "intro": "The dialog opens with focus on the confirm button, on Cancel for the danger and warning variants, or in the field when requireText is set.",
+    "keys": [
+      {
+        "keys": [
+          "Tab",
+          "Shift+Tab"
+        ],
+        "action": "Moves focus through the dialog's controls and wraps at the ends, so focus never leaves the dialog."
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Cancels, so the promise resolves false, and returns focus to the control that opened the dialog. It is ignored while onConfirm work is running."
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "On Cancel, resolves false and closes the dialog. On the confirm button, resolves true, or first runs onConfirm and keeps the dialog open until it finishes.",
+        "browser": true
+      },
+      {
+        "keys": [
+          "Enter"
+        ],
+        "action": "In the requireText field, presses the confirm button, which does nothing until the typed text matches."
+      }
+    ]
+  },
+  "tables": {
+    "name": "Table",
+    "sections": [
+      {
+        "name": "Sorting",
+        "intro": "These keys work on a header of a table with data-sortable. Each sortable header holds a button.",
+        "keys": [
+          {
+            "keys": [
+              "Enter",
+              "Space"
+            ],
+            "action": "Sorts by that column, ascending the first time and reversing the order on each press after that. Focus stays on the header button."
+          }
+        ]
+      },
+      {
+        "name": "Row navigation",
+        "intro": "These keys work when the table has data-row-nav and a row itself has focus, not a control inside one of its cells.",
+        "keys": [
+          {
+            "keys": [
+              "Tab"
+            ],
+            "action": "Moves focus into the rows as one tab stop, landing on the row that last had focus. The next Tab leaves the rows."
+          },
+          {
+            "keys": [
+              "ArrowUp",
+              "ArrowDown"
+            ],
+            "action": "Moves focus to the previous or next row and scrolls it into view below a sticky header. In a virtual table it scrolls to rows that are not rendered yet."
+          },
+          {
+            "keys": [
+              "Home",
+              "End"
+            ],
+            "action": "Moves focus to the first or last row. In a virtual table it scrolls to the very start or end of the list first."
+          },
+          {
+            "keys": [
+              "Enter",
+              "Space"
+            ],
+            "action": "Activates the focused row and fires `webzicon:row-activate`."
+          }
+        ]
+      },
+      {
+        "name": "Scrolling container",
+        "intro": "A .table-container that scrolls and holds nothing focusable joins the tab order as a named region.",
+        "keys": [
+          {
+            "keys": [
+              "ArrowUp",
+              "ArrowDown",
+              "ArrowLeft",
+              "ArrowRight"
+            ],
+            "action": "Scrolls the focused container up, down or sideways.",
+            "browser": true
+          }
+        ]
+      }
+    ]
+  },
+  "property-grid": {
+    "name": "Property Grid",
+    "intro": "Every value is an ordinary control in the Tab order, so Tab and Shift+Tab reach each one and the Reset of a changed row.",
+    "keys": [
+      {
+        "keys": [
+          "ArrowUp",
+          "ArrowDown"
+        ],
+        "action": "In a text field, a checkbox or a color, moves focus to the editor in the row above or below. In a number they step the value, and in a select, a time or a set they work the control's own list."
+      },
+      {
+        "keys": [
+          "Ctrl+ArrowUp",
+          "Ctrl+ArrowDown"
+        ],
+        "action": "Moves focus to the editor in the row above or below from any editor, including a number, a select, a time or a set. The code accepts Ctrl only, not Cmd on a Mac."
+      },
+      {
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "action": "On the divider, narrows or widens the name column by 16 pixels. In right-to-left text the arrows are mirrored, so the arrow pointing away from the names widens them."
+      },
+      {
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "action": "On the divider, makes the name column as narrow or as wide as it can be."
+      },
+      {
+        "keys": [
+          "Enter"
+        ],
+        "action": "On the divider, puts the name column back to its starting width."
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "In the search field, clears the search and shows every property again. When the field is already empty, the key passes on, for example to a dialog the grid sits in."
+      }
+    ]
+  },
+  "charts": {
+    "name": "Charts",
+    "intro": "Each chart is one tab stop. Tab lands on the mark that last had focus, and the focused mark shows its tooltip.",
+    "keys": [
+      {
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "action": "Moves focus to the previous or next mark, such as a bar, a slice, a point or a cell. It stops at the first and last mark."
+      },
+      {
+        "keys": [
+          "ArrowUp",
+          "ArrowDown"
+        ],
+        "action": "Moves focus to the previous or next mark. In a heatmap they move to the cell above or below in the same column."
+      },
+      {
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "action": "Moves focus to the first or last mark."
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Hides the focused mark's tooltip. Focus stays on the mark."
+      }
+    ]
+  },
+  "calendar": {
+    "name": "Calendar",
+    "intro": "The grid of days is one tab stop. Tab lands on the day that last had focus, which starts as the chosen day, today, or the first of the month.",
+    "keys": [
+      {
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "action": "Moves focus to the previous or next day. Moving out of the month shows that month."
+      },
+      {
+        "keys": [
+          "ArrowUp",
+          "ArrowDown"
+        ],
+        "action": "Moves focus to the same day of the previous or next week. Moving out of the month shows that month."
+      },
+      {
+        "keys": [
+          "PageUp",
+          "PageDown"
+        ],
+        "action": "Shows the previous or next month and moves focus to the same day of the month, or its last day when the month is shorter."
+      },
+      {
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "action": "Moves focus to the first or last day of the week as the calendar draws it, so a calendar with firstDay: 1 goes to Monday and Sunday."
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "Chooses the focused day, marks it selected and fires `webzicon:calendar-select`. Focus stays on the day."
+      }
+    ]
+  },
+  "avatar": {
+    "name": "Avatar contact card",
+    "intro": "These keys work on an avatar that is the trigger of a hover card (`data-popover` with `data-popover-hover`).",
+    "keys": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moving focus onto the avatar shows its card without moving focus into it. The next Tab moves into the card, and tabbing out of the card closes it."
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Closes the card and returns focus to the avatar."
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "On the avatar, opens the card again after Escape closed it and moves focus to the card's first control."
+      }
+    ]
+  },
+  "code-block": {
+    "name": "Code Block",
+    "intro": "With `data-code-block` the sample becomes a focusable region named after its label or language, so Tab reaches it even when it holds nothing else to focus.",
+    "keys": [
+      {
+        "keys": [
+          "ArrowUp",
+          "ArrowDown",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "action": "Scrolls the focused sample up, down or sideways.",
+        "browser": true
+      }
+    ]
+  },
+  "filter-bar": {
+    "name": "Filter Bar & Chips",
+    "keys": [
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "On a chip's remove button, takes the chip off and fires `webzicon:chip-remove`. Focus moves to the next chip's remove button, or the one before, or to the search in the filter bar when no chip is left."
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "On a clear-all button (`data-wz-clear-chips`), takes every chip off, fires `webzicon:chips-clear` and moves focus to the search in the filter bar or to the `data-chips-return` target."
+      }
+    ]
+  },
+  "comment-thread": {
+    "name": "Comment Thread",
+    "intro": "The thread relies on native elements for its keyboard behavior.",
+    "keys": [
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "On the earlier-messages control, shows or hides the earlier messages.",
+        "browser": true
+      },
+      {
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowUp",
+          "ArrowDown"
+        ],
+        "action": "In the reply or note choice, moves between the two options and selects as it goes. The choice is one tab stop.",
+        "browser": true
+      }
+    ]
+  },
+  "permission-matrix": {
+    "name": "Permission Matrix",
+    "intro": "These keys work on a checkbox in the body of a table with `data-matrix`. Tab still visits every checkbox, and the arrow keys are a shortcut on top.",
+    "keys": [
+      {
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "action": "Moves focus to the nearest enabled checkbox before or after it in the same row. In right-to-left text the arrows are mirrored."
+      },
+      {
+        "keys": [
+          "ArrowUp",
+          "ArrowDown"
+        ],
+        "action": "Moves focus to the nearest enabled checkbox above or below it in the same column."
+      },
+      {
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "action": "Moves focus to the first or last enabled checkbox in the row, which may be the role's all checkbox."
+      },
+      {
+        "keys": [
+          "Space"
+        ],
+        "action": "Toggles the focused checkbox. On a `data-matrix-all` checkbox it sets every checkbox it heads.",
+        "browser": true
+      }
+    ]
+  },
+  "alerts": {
+    "name": "Alerts",
+    "keys": [
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "On a dismiss button (`data-wz-dismiss`), closes the alert and fires `webzicon:alert-dismiss`. Focus moves to the `data-dismiss-return` target, or else to the next focusable element after the alert, or the one before it."
+      }
+    ]
+  },
+  "callout": {
+    "name": "Callout",
+    "keys": [
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "On a dismiss button (`data-wz-dismiss`), closes the callout and fires `webzicon:callout-dismiss`. Focus moves to the `data-dismiss-return` target, or else to the next focusable element after the callout, or the one before it."
+      }
+    ]
+  },
+  "site-banner": {
+    "name": "Site Banner",
+    "keys": [
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "On a dismiss button (`data-wz-dismiss`), closes the banner and fires `webzicon:site-banner-dismiss`. Focus moves to the `data-dismiss-return` target, or else to the next focusable element after the banner, or the one before it."
+      }
+    ]
+  },
+  "icons": {
+    "name": "Icon Picker",
+    "intro": "These keys work in a picker with `data-icon-picker`. The grid of icons is one native radio group, so it is one tab stop.",
+    "keys": [
+      {
+        "keys": [
+          "Printable characters"
+        ],
+        "action": "In the search field, filters the grid to icons whose name or keywords contain every word typed."
+      },
+      {
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "action": "Moves to the previous or next icon and selects it.",
+        "browser": true
+      },
+      {
+        "keys": [
+          "ArrowUp",
+          "ArrowDown"
+        ],
+        "action": "Moves to the icon one row up or down among the icons shown and selects it. On the first or last row the key does nothing."
+      }
+    ]
+  },
+  "select": {
+    "name": "Select",
+    "intro": "A select stays a native select, so its keys are the browser's and differ a little between browsers and platforms.",
+    "keys": [
+      {
+        "keys": [
+          "ArrowUp",
+          "ArrowDown"
+        ],
+        "action": "Moves to the previous or next option. While the list is open they move the highlight instead.",
+        "browser": true
+      },
+      {
+        "keys": [
+          "Alt+ArrowDown",
+          "Alt+ArrowUp"
+        ],
+        "action": "Opens or closes the list.",
+        "browser": true
+      },
+      {
+        "keys": [
+          "Printable characters"
+        ],
+        "action": "Jumps to the first option that starts with the letters typed.",
+        "browser": true
+      },
+      {
+        "keys": [
+          "Enter"
+        ],
+        "action": "While the list is open, chooses the highlighted option and closes the list.",
+        "browser": true
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Closes the open list without changing the choice.",
+        "browser": true
+      }
+    ]
+  },
+  "checkbox-radio": {
+    "name": "Checkbox & Radio",
+    "intro": "These are native inputs, so the keyboard behavior is the browser's.",
+    "keys": [
+      {
+        "keys": [
+          "Space"
+        ],
+        "action": "Toggles the focused checkbox.",
+        "browser": true
+      },
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Reaches each checkbox in turn. A radio group is one tab stop, so Tab lands on the selected radio, or the first one when none is selected.",
+        "browser": true
+      },
+      {
+        "keys": [
+          "ArrowUp",
+          "ArrowDown",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "action": "In a radio group, moves to the previous or next radio and selects it.",
+        "browser": true
+      }
+    ]
+  },
+  "switch": {
+    "name": "Switch",
+    "intro": "A switch is a native checkbox with `role=\"switch\"`, so the keyboard behavior is the browser's.",
+    "keys": [
+      {
+        "keys": [
+          "Space"
+        ],
+        "action": "Turns the focused switch on or off.",
+        "browser": true
+      }
+    ]
+  },
+  "validation": {
+    "name": "Validation",
+    "intro": "When `WebziconUI.errorSummary.show` runs, focus moves to the summary, or to the first failed field with focus: 'field'.",
+    "keys": [
+      {
+        "keys": [
+          "Enter"
+        ],
+        "action": "On a link in the error summary, moves focus to the field that link names."
+      }
+    ]
+  },
+  "password": {
+    "name": "Password",
+    "keys": [
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "On the show and hide button, shows or masks the password and updates the button's pressed state and name. Focus stays on the button."
+      },
+      {
+        "keys": [
+          "CapsLock"
+        ],
+        "action": "While Caps Lock is on, any key pressed in the field shows \"Caps Lock is on.\" under it. The line clears when Caps Lock is turned off or focus leaves the field."
+      }
+    ]
+  },
+  "file-upload": {
+    "name": "File Upload",
+    "intro": "The drop zone wraps a real file input, which is the control the keyboard reaches.",
+    "keys": [
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "Opens the system file picker. Files chosen there fire `webzicon:files-change`, the same as dropped files.",
+        "browser": true
+      }
+    ]
+  },
+  "autocomplete": {
+    "name": "Autocomplete",
+    "intro": "Focus stays in the field while the list is open, and the highlighted option is reported with `aria-activedescendant`.",
+    "keys": [
+      {
+        "keys": [
+          "ArrowDown"
+        ],
+        "action": "Opens the list when it is closed. In an open list it moves to the next option, wrapping from the last to the first and passing over disabled options. In a textarea the up and down arrows move the caret until the list is open."
+      },
+      {
+        "keys": [
+          "ArrowUp"
+        ],
+        "action": "Moves to the previous option in an open list, wrapping from the first to the last."
+      },
+      {
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "action": "Moves to the first or last option while the list is open. With the list closed they move the caret as usual."
+      },
+      {
+        "keys": [
+          "Enter"
+        ],
+        "action": "Chooses the highlighted option and closes the list. In a textarea it takes the option instead of starting a new line."
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Closes the list and keeps what was typed."
+      },
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Closes the list and moves on. In a strict field, text that matches no option is put back to the last chosen value."
+      },
+      {
+        "keys": [
+          "Ctrl+Space"
+        ],
+        "action": "Shows suggestions for what has been typed, which is the way to open the list in a textarea that does not suggest as you type. Cmd+Space works on a Mac."
+      }
+    ]
+  },
+  "multi-select": {
+    "name": "Multi-Select",
+    "keys": [
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "On the trigger, opens the panel and moves focus to its search box, or to the first option when there is no search box."
+      },
+      {
+        "keys": [
+          "ArrowDown"
+        ],
+        "action": "Moves to the next option that is showing, passing over disabled ones. From the search box it moves to the first option, and it stops at the last."
+      },
+      {
+        "keys": [
+          "ArrowUp"
+        ],
+        "action": "Moves to the previous option. From the first option it goes back to the search box."
+      },
+      {
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "action": "Moves to the first or last option that is showing. In the search box they move the caret instead."
+      },
+      {
+        "keys": [
+          "Space"
+        ],
+        "action": "Checks or unchecks the focused option.",
+        "browser": true
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Closes the panel and returns focus to the trigger."
+      }
+    ]
+  },
+  "tag-input": {
+    "name": "Tag Input",
+    "keys": [
+      {
+        "keys": [
+          "Enter",
+          ","
+        ],
+        "action": "Adds what has been typed as a tag and empties the field. A blank entry or a duplicate is ignored."
+      },
+      {
+        "keys": [
+          "Backspace"
+        ],
+        "action": "In an empty field, removes the last tag and announces it."
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "On a tag's remove button, removes that tag and moves focus back to the field."
+      },
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Leaving the field adds what was typed as a tag, unless the input carries `data-tag-commit=\"enter\"`."
+      }
+    ]
+  },
+  "number-input": {
+    "name": "Number Input",
+    "keys": [
+      {
+        "keys": [
+          "ArrowUp",
+          "ArrowDown"
+        ],
+        "action": "Steps the value up or down by the field's step.",
+        "browser": true
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "On the minus or plus button, steps the value once. Holding the key repeats through the keyboard's own repeat until the button reaches its limit."
+      }
+    ]
+  },
+  "range": {
+    "name": "Range",
+    "intro": "The slider is a native range input, so its keys come from the browser.",
+    "keys": [
+      {
+        "keys": [
+          "ArrowRight",
+          "ArrowUp"
+        ],
+        "action": "Increases the value by one step.",
+        "browser": true
+      },
+      {
+        "keys": [
+          "ArrowLeft",
+          "ArrowDown"
+        ],
+        "action": "Decreases the value by one step.",
+        "browser": true
+      },
+      {
+        "keys": [
+          "PageUp",
+          "PageDown"
+        ],
+        "action": "Moves the value in larger jumps.",
+        "browser": true
+      },
+      {
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "action": "Moves the value to the minimum or the maximum.",
+        "browser": true
+      }
+    ]
+  },
+  "rating": {
+    "name": "Rating",
+    "intro": "The stars are a native radio group, so moving between them comes from the browser.",
+    "keys": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves into the group on the chosen star, or on the first star when none is chosen. The whole group is one tab stop.",
+        "browser": true
+      },
+      {
+        "keys": [
+          "ArrowRight",
+          "ArrowDown"
+        ],
+        "action": "Chooses the next star and fills the stars up to it.",
+        "browser": true
+      },
+      {
+        "keys": [
+          "ArrowLeft",
+          "ArrowUp"
+        ],
+        "action": "Chooses the previous star.",
+        "browser": true
+      },
+      {
+        "keys": [
+          "Delete",
+          "Backspace"
+        ],
+        "action": "Clears the rating and announces it, when the rating carries `data-rating-clearable`."
+      }
+    ]
+  },
+  "pin-input": {
+    "name": "PIN Input",
+    "keys": [
+      {
+        "keys": [
+          "Printable characters"
+        ],
+        "action": "Fills the box and moves focus to the next one. A numeric code ignores anything but digits."
+      },
+      {
+        "keys": [
+          "Backspace"
+        ],
+        "action": "In an empty box, clears the box before it and moves focus there. In a filled box it deletes that character."
+      },
+      {
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "action": "Moves focus to the previous or next box."
+      },
+      {
+        "keys": [
+          "Ctrl+V"
+        ],
+        "action": "Pastes a code and spreads its characters across the boxes from the focused one onward. Cmd+V works on a Mac."
+      }
+    ]
+  },
+  "date-picker": {
+    "name": "Date Picker",
+    "intro": "The calendar grid is a single tab stop, and the month arrows, Today and Clear are ordinary buttons around it.",
+    "keys": [
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "On the calendar button, opens the calendar with focus on the chosen date, or on today when the field is empty."
+      },
+      {
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "action": "Moves to the previous or next day that is on offer, passing over unavailable days. In right-to-left text the two keys swap so they follow the week as drawn."
+      },
+      {
+        "keys": [
+          "ArrowUp",
+          "ArrowDown"
+        ],
+        "action": "Moves to the same weekday in the previous or next week, passing over weeks where that day is unavailable."
+      },
+      {
+        "keys": [
+          "PageUp",
+          "PageDown"
+        ],
+        "action": "Moves to the previous or next month on the same day number, or to that month's last day when it is shorter."
+      },
+      {
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "action": "Moves to the Sunday or the Saturday of the current week."
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "Chooses the focused day, closes the calendar and returns focus to the calendar button. An unavailable day is ignored."
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Closes the calendar and returns focus to the calendar button."
+      }
+    ]
+  },
+  "time-picker": {
+    "name": "Time Picker",
+    "intro": "The time picker is built on the autocomplete, so it shares its keys.",
+    "keys": [
+      {
+        "keys": [
+          "ArrowDown"
+        ],
+        "action": "Opens the list when it is closed. In an open list it moves to the next time, wrapping at the end and passing over times marked unavailable."
+      },
+      {
+        "keys": [
+          "ArrowUp"
+        ],
+        "action": "Moves to the previous time in an open list, wrapping at the start."
+      },
+      {
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "action": "Moves to the first or last time while the list is open."
+      },
+      {
+        "keys": [
+          "Enter"
+        ],
+        "action": "Chooses the highlighted time and closes the list."
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Closes the list and keeps what was typed."
+      },
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Closes the list and moves on. A typed time is rewritten in the list's format as the field loses focus."
+      }
+    ]
+  },
+  "color-picker": {
+    "name": "Color Picker",
+    "keys": [
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "On the swatch, opens the panel and moves focus to the color area."
+      },
+      {
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "action": "In the color area, lowers or raises the saturation by one percent."
+      },
+      {
+        "keys": [
+          "ArrowUp",
+          "ArrowDown"
+        ],
+        "action": "In the color area, raises or lowers the brightness by one percent."
+      },
+      {
+        "keys": [
+          "Shift+ArrowLeft",
+          "Shift+ArrowRight",
+          "Shift+ArrowUp",
+          "Shift+ArrowDown"
+        ],
+        "action": "In the color area, moves ten percent at a time."
+      },
+      {
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "action": "In the color area, sets the saturation to none or to full."
+      },
+      {
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "action": "On the hue or opacity slider, steps the slider.",
+        "browser": true
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Closes the panel and returns focus to the swatch."
+      },
+      {
+        "keys": [
+          "Tab",
+          "Shift+Tab"
+        ],
+        "action": "Moves through the panel's controls. Moving focus out of the picker closes the panel."
+      }
+    ]
+  },
+  "sidebar": {
+    "name": "Sidebar",
+    "keys": [
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "On a group's heading, opens or closes the group. The group is a native disclosure, so this works without the script.",
+        "browser": true
+      }
+    ]
+  },
+  "navbar": {
+    "name": "Navbar",
+    "sections": [
+      {
+        "name": "Menu toggle",
+        "keys": [
+          {
+            "keys": [
+              "Enter",
+              "Space"
+            ],
+            "action": "On the Menu toggle, shows or hides the links. The links follow the toggle in the tab order."
+          },
+          {
+            "keys": [
+              "Escape"
+            ],
+            "action": "Closes the open menu and returns focus to the toggle. When a submenu is open, the first Escape closes only the submenu."
+          },
+          {
+            "keys": [
+              "Tab",
+              "Shift+Tab"
+            ],
+            "action": "Moving focus out of the navbar closes the open menu."
+          }
+        ]
+      },
+      {
+        "name": "Submenus",
+        "keys": [
+          {
+            "keys": [
+              "Enter",
+              "Space",
+              "ArrowDown"
+            ],
+            "action": "On a section's trigger, opens its submenu and moves focus to the first item."
+          },
+          {
+            "keys": [
+              "ArrowUp"
+            ],
+            "action": "On a section's trigger, opens its submenu and moves focus to the last item."
+          },
+          {
+            "keys": [
+              "ArrowDown",
+              "ArrowUp"
+            ],
+            "action": "Moves to the next or previous item, wrapping at the ends."
+          },
+          {
+            "keys": [
+              "Home",
+              "End"
+            ],
+            "action": "Moves to the first or last item."
+          },
+          {
+            "keys": [
+              "Printable characters"
+            ],
+            "action": "Moves to the next item whose name starts with the typed letters."
+          },
+          {
+            "keys": [
+              "Escape"
+            ],
+            "action": "Closes the submenu and returns focus to its trigger."
+          },
+          {
+            "keys": [
+              "Tab"
+            ],
+            "action": "Closes the submenu and moves focus on."
+          }
+        ]
+      }
+    ]
+  },
+  "mega-menu": {
+    "name": "Mega Menu",
+    "intro": "The panel holds links, so it follows the disclosure pattern and Tab walks the links in order.",
+    "keys": [
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "On the trigger, opens or closes the panel without moving focus."
+      },
+      {
+        "keys": [
+          "ArrowDown"
+        ],
+        "action": "On the trigger, opens the panel and moves focus to its first link."
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Closes the panel and returns focus to the trigger."
+      },
+      {
+        "keys": [
+          "Tab",
+          "Shift+Tab"
+        ],
+        "action": "Moves through the links in the panel. Moving focus out of the menu closes the panel."
+      }
+    ]
+  },
+  "tabs": {
+    "name": "Tabs",
+    "keys": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves into the strip on the selected tab, then on to any controls at the end of the bar and into the panel. The strip is a single tab stop."
+      },
+      {
+        "keys": [
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "action": "Moves to the previous or next tab and shows its panel, wrapping at the ends and passing over disabled tabs. In right-to-left text Left moves to the next tab and Right to the previous one."
+      },
+      {
+        "keys": [
+          "ArrowUp",
+          "ArrowDown"
+        ],
+        "action": "Moves to the previous or next tab instead of Left and Right while a vertical strip stands in a column."
+      },
+      {
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "action": "Moves to the first or last tab that can be chosen and shows its panel."
+      }
+    ]
+  },
+  "pagination": {
+    "name": "Pagination",
+    "keys": [
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "On a page or on Previous or Next, shows that page. Focus stays on what was chosen, or moves to the element named by `data-pagination-focus`."
+      }
+    ]
+  },
+  "in-page-nav": {
+    "name": "In-Page Nav",
+    "keys": [
+      {
+        "keys": [
+          "Enter"
+        ],
+        "action": "On a link, scrolls to the section and moves focus to its heading. A folded list folds again as the page moves."
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "On the On this page button of a folded nav, opens or folds the list."
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Folds the open list and returns focus to the On this page button."
+      }
+    ]
+  },
+  "tree-view": {
+    "name": "Tree View",
+    "intro": "The whole tree is one tab stop.",
+    "keys": [
+      {
+        "keys": [
+          "ArrowDown",
+          "ArrowUp"
+        ],
+        "action": "Moves to the next or previous visible item, skipping anything inside a closed group. Movement stops at the ends."
+      },
+      {
+        "keys": [
+          "ArrowRight"
+        ],
+        "action": "Opens a closed group. On an open group it moves to the first child. In right-to-left text Left and Right trade places."
+      },
+      {
+        "keys": [
+          "ArrowLeft"
+        ],
+        "action": "Closes an open group. On a child or a closed group it moves to the parent item."
+      },
+      {
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "action": "Moves to the first or last visible item."
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "Opens or closes a group, or activates an item that has no children."
+      },
+      {
+        "keys": [
+          "*"
+        ],
+        "action": "Opens every group at the same level as the focused item."
+      },
+      {
+        "keys": [
+          "Printable characters"
+        ],
+        "action": "Moves to the next visible item that starts with the letter. Letters typed quickly match a longer start."
+      }
+    ]
+  },
+  "command-palette": {
+    "name": "Command Palette",
+    "intro": "Focus stays in the search field, and the highlighted command is reported with `aria-activedescendant`.",
+    "keys": [
+      {
+        "keys": [
+          "Ctrl+K"
+        ],
+        "action": "Opens the palette from anywhere on the page, or closes it when it is open. Cmd+K works on a Mac. It does nothing while another dialog is open."
+      },
+      {
+        "keys": [
+          "ArrowDown",
+          "ArrowUp"
+        ],
+        "action": "Moves to the next or previous result, wrapping at the ends. The first result is highlighted as the list draws."
+      },
+      {
+        "keys": [
+          "Enter"
+        ],
+        "action": "Runs the highlighted command and closes the palette."
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Closes the palette and returns focus to where it was. Over another dialog, only the palette closes."
+      },
+      {
+        "keys": [
+          "Tab",
+          "Shift+Tab"
+        ],
+        "action": "Keeps focus on the search field, the only stop in the dialog."
+      }
+    ]
+  },
+  "shortcuts": {
+    "name": "Keyboard Shortcuts Overlay",
+    "intro": "The keys that open the reference can be changed with the hotkeys option. The shortcuts the app defines are its own.",
+    "keys": [
+      {
+        "keys": [
+          "?"
+        ],
+        "action": "Opens the reference from anywhere outside a text field, or closes it when it is open. It is ignored while Ctrl, Alt or Cmd is held, while another dialog is open, and while single-key shortcuts are turned off."
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Closes the reference and returns focus to where it was."
+      },
+      {
+        "keys": [
+          "Tab",
+          "Shift+Tab"
+        ],
+        "action": "Moves through the controls in the reference and stays inside it while it is open."
+      }
+    ]
+  },
+  "back-to-top": {
+    "name": "Back to Top",
+    "keys": [
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "Scrolls to the top and moves focus to the main content, so the next Tab starts from the top of the page."
+      }
+    ]
+  },
+  "loading-overlay": {
+    "name": "Loading Overlay",
+    "keys": [
+      {
+        "keys": [
+          "Tab",
+          "Shift+Tab"
+        ],
+        "action": "Passes over everything the overlay covers, which is inert while it shows. Focus that was inside moves to the Cancel button or the overlay, and goes back when the overlay lifts."
+      },
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "On the Cancel button, cancels the work and lifts the overlay."
+      }
+    ]
+  },
+  "session-timeout": {
+    "name": "Session Timeout",
+    "intro": "Any key pressed before the warning counts as activity and restarts the clock. Once the warning shows, only an answer keeps the session.",
+    "keys": [
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "Focus starts on Stay signed in, so either key keeps the session. On Sign out now they end it."
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Keeps the session, the same as Stay signed in. It is ignored while a slow extension is still being checked."
+      },
+      {
+        "keys": [
+          "Tab",
+          "Shift+Tab"
+        ],
+        "action": "Moves between the warning's buttons and stays inside the warning."
+      }
+    ]
+  },
+  "exit-page": {
+    "name": "Exit This Page",
+    "keys": [
+      {
+        "keys": [
+          "Shift"
+        ],
+        "action": "Pressed three times, each within two seconds of the last, leaves the page at once from anywhere, even a text field. A held Shift counts once, and any other key starts the count over."
+      },
+      {
+        "keys": [
+          "Enter"
+        ],
+        "action": "On the button, leaves the page at once and replaces the history entry."
+      }
+    ]
+  }
+}

@@ -1,0 +1,706 @@
+<div class="doc-content" data-slug="file-upload" data-title="File Upload">
+  <h1 class="sr-only" tabindex="-1">File Upload — Webzicon UI documentation</h1>
+<section id="file-upload" class="doc-section">
+  <h2 class="doc-section-title">File Upload</h2>
+  <p class="doc-requires"><span class="badge badge-blue">Requires webzicon-ui.js</span><span>Needs <code>webzicon-ui.js</code> for <code>data-file-drop</code>.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In the <a href="?page=packages#pkg-forms">Advanced form controls</a> (<code>webzicon-forms</code>) package. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A drop zone wrapped around a real file input. Dragging is the convenience and the input is the control. That order matters, because dragging is unavailable to anyone using a keyboard, hard on a touch screen, and impossible with several assistive technologies, so the native input stays in the markup, keeps its label, and opens the picker with <kbd>Enter</kbd> or <kbd>Space</kbd>. Choosing files and dropping them both fire <code>webzicon:files-change</code>, after the library has checked them against the input's <code>accept</code> and <code>multiple</code> and put the accepted ones in the input. Listing them and uploading them are your application's job.</p>
+
+  <div id="file-upload-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use the file upload when people attach files to a form and dropping them from the desktop would save a step. The native input stays inside the zone, so choosing a file without dragging still works. If you need neither a drop target nor its events, a labeled native <code>&lt;input type="file"&gt;</code> on its own is enough.</p>
+    <p class="doc-section-desc">The component stops at choosing. Listing the files, showing progress and uploading them are yours to build from <code>webzicon:files-change</code>, and the library's <code>.file-list</code> rows give that list a ready look.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="fu-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">Put <code>data-file-drop</code> on the zone with the input inside it. Say what is accepted and how large a file may be, in the zone itself: those are the two facts people otherwise discover by failing, and printing them costs a line. Add <code>accept</code> so the picker filters to the right types, and <code>multiple</code> only if you can genuinely take more than one. An icon such as <code>.icon-upload</code> in <code>.file-drop-icon</code> makes the zone read as a drop target at a glance.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: drop photos, or press Enter on the zone</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <label class="form-label" for="doc-fu-input">Product photos</label>
+            <div class="file-drop" data-file-drop id="doc-fu-zone">
+              <input type="file" id="doc-fu-input" class="file-drop-input" multiple accept=".png,.jpg,.jpeg" aria-describedby="doc-fu-said">
+              <span class="icon icon-upload file-drop-icon" aria-hidden="true"></span>
+              <p class="file-drop-text">Drag photos here or <strong>browse</strong></p>
+              <p class="file-drop-hint">PNG or JPG, up to 10 MB each</p>
+            </div>
+            <p class="form-help" id="doc-fu-said" role="status">No photos chosen yet. This demo does not upload anything.</p>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;label class="form-label" for="doc-fu-input"&gt;Product photos&lt;/label&gt;
+  &lt;div class="file-drop" data-file-drop id="doc-fu-zone"&gt;
+    &lt;input type="file" id="doc-fu-input" class="file-drop-input" multiple accept=".png,.jpg,.jpeg" aria-describedby="doc-fu-said"&gt;
+    &lt;span class="icon icon-upload file-drop-icon" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;p class="file-drop-text"&gt;Drag photos here or &lt;strong&gt;browse&lt;/strong&gt;&lt;/p&gt;
+    &lt;p class="file-drop-hint"&gt;PNG or JPG, up to 10 MB each&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="form-help" id="doc-fu-said" role="status"&gt;No photos chosen yet. This demo does not upload anything.&lt;/p&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+function kb(file) { return Math.max(1, Math.round(file.size / 1024)) + ' KB'; }
+function names(list) { return list.map(function (f) { return f.name; }).join(', '); }
+
+var one = document.getElementById('doc-fu-zone');
+var oneSaid = document.getElementById('doc-fu-said');
+if (one &amp;&amp; oneSaid) {
+  one.addEventListener('webzicon:files-change', function (e) {
+    var n = e.detail.files.length;
+    var text = n ? n + (n === 1 ? ' photo chosen: ' : ' photos chosen: ') + names(e.detail.files) + '.' : 'No photos chosen.';
+    if (e.detail.rejected.length) {
+      text += ' Not a PNG or JPG: ' + names(e.detail.rejected.map(function (r) { return r.file; })) + '.';
+    }
+    oneSaid.textContent = text;
+  });
+}
+
+var many = document.getElementById('doc-fu2-zone');
+function keepInput() {
+  try {
+    var dt = new DataTransfer();
+    chosen.forEach(function (f) { dt.items.add(f); });
+    input.files = dt.files;
+  } catch (err) { /* an old browser keeps the input as it was */ }
+}
+function render() {
+  list.textContent = '';
+  chosen.forEach(function (file, i) {
+    var row = document.createElement('li');
+    row.className = 'file-item';
+    var name = document.createElement('span');
+    name.className = 'file-item-name';
+    name.textContent = file.name;
+    var size = document.createElement('span');
+    size.className = 'file-item-size';
+    size.textContent = kb(file);
+    var remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'btn btn-ghost btn-sm';
+    remove.textContent = 'Remove';
+    var hidden = document.createElement('span');
+    hidden.className = 'sr-only';
+    hidden.textContent = ' ' + file.name;
+    remove.appendChild(hidden);
+    remove.addEventListener('click', function () {
+      chosen.splice(i, 1);
+      keepInput();
+      render();
+      said.textContent = 'Removed ' + file.name + '. ' + chosen.length + (chosen.length === 1 ? ' file' : ' files') + ' chosen.';
+      var buttons = list.querySelectorAll('button');
+      if (buttons.length) buttons[Math.min(i, buttons.length - 1)].focus();
+      else input.focus();
+    });
+    row.appendChild(name);
+    row.appendChild(size);
+    row.appendChild(remove);
+    list.appendChild(row);
+  });
+}
+if (many &amp;&amp; input &amp;&amp; list &amp;&amp; said) {
+  many.addEventListener('webzicon:files-change', function (e) {
+    chosen = e.detail.files.slice();
+    render();
+    said.textContent = chosen.length + (chosen.length === 1 ? ' file' : ' files') + ' chosen.';
+  });
+}
+
+var po = document.getElementById('doc-fu3-zone');
+if (po &amp;&amp; poInput &amp;&amp; poSaid) {
+  po.addEventListener('webzicon:files-change', function (e) {
+    var problems = e.detail.rejected.map(function (r) {
+      return r.reason === 'type'
+        ? r.file.name + ' is not a PDF. Choose a PDF file.'
+        : r.file.name + ' was left out: only one purchase order can be attached.';
+    });
+    if (e.detail.files.length) problems.unshift('Attached ' + e.detail.files[0].name + '.');
+    var failed = !e.detail.files.length;
+    if (failed) poInput.setAttribute('aria-invalid', 'true');
+    else poInput.removeAttribute('aria-invalid');
+    poSaid.className = failed ? 'form-error' : 'form-help';
+    poSaid.textContent = problems.join(' ');
+  });
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="fu-list" class="doc-subsection">
+      <h2 class="doc-subsection-title">Showing what was chosen</h2>
+      <p class="doc-section-desc">The component does not render a file list itself, because what a list should show differs everywhere: a size, a thumbnail, upload progress, a virus scan result. Listen for <code>webzicon:files-change</code> and build rows with <code>.file-list</code> and <code>.file-item</code>. Give each row a Remove button, because choosing the wrong file is the most common thing that happens here, and keep the input's own files in step when one is removed, so a plain form post sends what the list shows.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: choose two or three files, then remove one</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <label class="form-label" for="doc-fu2-input">Packing slips for WZ-2026-0051</label>
+            <div class="file-drop" data-file-drop id="doc-fu2-zone">
+              <input type="file" id="doc-fu2-input" class="file-drop-input" multiple>
+              <p class="file-drop-text">Drag files here or <strong>browse</strong></p>
+            </div>
+            <ul class="file-list" id="doc-fu2-list" aria-label="Chosen files"></ul>
+            <p class="sr-only" id="doc-fu2-said" role="status"></p>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;label class="form-label" for="doc-fu2-input"&gt;Packing slips for WZ-2026-0051&lt;/label&gt;
+  &lt;div class="file-drop" data-file-drop id="doc-fu2-zone"&gt;
+    &lt;input type="file" id="doc-fu2-input" class="file-drop-input" multiple&gt;
+    &lt;p class="file-drop-text"&gt;Drag files here or &lt;strong&gt;browse&lt;/strong&gt;&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;ul class="file-list" id="doc-fu2-list" aria-label="Chosen files"&gt;&lt;/ul&gt;
+  &lt;p class="sr-only" id="doc-fu2-said" role="status"&gt;&lt;/p&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+function kb(file) { return Math.max(1, Math.round(file.size / 1024)) + ' KB'; }
+function names(list) { return list.map(function (f) { return f.name; }).join(', '); }
+
+var one = document.getElementById('doc-fu-zone');
+var oneSaid = document.getElementById('doc-fu-said');
+if (one &amp;&amp; oneSaid) {
+  one.addEventListener('webzicon:files-change', function (e) {
+    var n = e.detail.files.length;
+    var text = n ? n + (n === 1 ? ' photo chosen: ' : ' photos chosen: ') + names(e.detail.files) + '.' : 'No photos chosen.';
+    if (e.detail.rejected.length) {
+      text += ' Not a PNG or JPG: ' + names(e.detail.rejected.map(function (r) { return r.file; })) + '.';
+    }
+    oneSaid.textContent = text;
+  });
+}
+
+var many = document.getElementById('doc-fu2-zone');
+var input = document.getElementById('doc-fu2-input');
+var list = document.getElementById('doc-fu2-list');
+var said = document.getElementById('doc-fu2-said');
+function keepInput() {
+  try {
+    var dt = new DataTransfer();
+    chosen.forEach(function (f) { dt.items.add(f); });
+    input.files = dt.files;
+  } catch (err) { /* an old browser keeps the input as it was */ }
+}
+function render() {
+  list.textContent = '';
+  chosen.forEach(function (file, i) {
+    var row = document.createElement('li');
+    row.className = 'file-item';
+    var name = document.createElement('span');
+    name.className = 'file-item-name';
+    name.textContent = file.name;
+    var size = document.createElement('span');
+    size.className = 'file-item-size';
+    size.textContent = kb(file);
+    var remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'btn btn-ghost btn-sm';
+    remove.textContent = 'Remove';
+    var hidden = document.createElement('span');
+    hidden.className = 'sr-only';
+    hidden.textContent = ' ' + file.name;
+    remove.appendChild(hidden);
+    remove.addEventListener('click', function () {
+      chosen.splice(i, 1);
+      keepInput();
+      render();
+      said.textContent = 'Removed ' + file.name + '. ' + chosen.length + (chosen.length === 1 ? ' file' : ' files') + ' chosen.';
+      var buttons = list.querySelectorAll('button');
+      if (buttons.length) buttons[Math.min(i, buttons.length - 1)].focus();
+      else input.focus();
+    });
+    row.appendChild(name);
+    row.appendChild(size);
+    row.appendChild(remove);
+    list.appendChild(row);
+  });
+}
+if (many &amp;&amp; input &amp;&amp; list &amp;&amp; said) {
+  many.addEventListener('webzicon:files-change', function (e) {
+    chosen = e.detail.files.slice();
+    render();
+    said.textContent = chosen.length + (chosen.length === 1 ? ' file' : ' files') + ' chosen.';
+  });
+}
+
+var po = document.getElementById('doc-fu3-zone');
+var poInput = document.getElementById('doc-fu3-input');
+var poSaid = document.getElementById('doc-fu3-said');
+if (po &amp;&amp; poInput &amp;&amp; poSaid) {
+  po.addEventListener('webzicon:files-change', function (e) {
+    var problems = e.detail.rejected.map(function (r) {
+      return r.reason === 'type'
+        ? r.file.name + ' is not a PDF. Choose a PDF file.'
+        : r.file.name + ' was left out: only one purchase order can be attached.';
+    });
+    if (e.detail.files.length) problems.unshift('Attached ' + e.detail.files[0].name + '.');
+    var failed = !e.detail.files.length;
+    if (failed) poInput.setAttribute('aria-invalid', 'true');
+    else poInput.removeAttribute('aria-invalid');
+    poSaid.className = failed ? 'form-error' : 'form-help';
+    poSaid.textContent = problems.join(' ');
+  });
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="fu-limits" class="doc-subsection">
+      <h2 class="doc-subsection-title">Limits and failures</h2>
+      <p class="doc-section-desc"><code>accept</code> filters the picker but a browser does not stop a drop, so the library checks every file against it and against <code>multiple</code>. Files that fail come back in <code>event.detail.rejected</code>, each with a <code>reason</code> of <code>'type'</code> or <code>'count'</code>, and are left out of the input. Say which file failed and why in the page, linked to the input, and set <code>aria-invalid</code>, which turns the zone's border red. Nothing on the client stops a determined upload, so check type and size on the server as well.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: drop an image, or two PDFs</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <label class="form-label" for="doc-fu3-input">Purchase order</label>
+            <div class="file-drop" data-file-drop id="doc-fu3-zone">
+              <input type="file" id="doc-fu3-input" class="file-drop-input" accept=".pdf" aria-describedby="doc-fu3-said">
+              <span class="icon icon-upload file-drop-icon" aria-hidden="true"></span>
+              <p class="file-drop-text">Drag a file here or <strong>browse</strong></p>
+              <p class="file-drop-hint">PDF only, up to 10 MB</p>
+            </div>
+            <p class="form-help" id="doc-fu3-said" role="status">No purchase order attached yet.</p>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;label class="form-label" for="doc-fu3-input"&gt;Purchase order&lt;/label&gt;
+  &lt;div class="file-drop" data-file-drop id="doc-fu3-zone"&gt;
+    &lt;input type="file" id="doc-fu3-input" class="file-drop-input" accept=".pdf" aria-describedby="doc-fu3-said"&gt;
+    &lt;span class="icon icon-upload file-drop-icon" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;p class="file-drop-text"&gt;Drag a file here or &lt;strong&gt;browse&lt;/strong&gt;&lt;/p&gt;
+    &lt;p class="file-drop-hint"&gt;PDF only, up to 10 MB&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="form-help" id="doc-fu3-said" role="status"&gt;No purchase order attached yet.&lt;/p&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+function kb(file) { return Math.max(1, Math.round(file.size / 1024)) + ' KB'; }
+function names(list) { return list.map(function (f) { return f.name; }).join(', '); }
+
+var one = document.getElementById('doc-fu-zone');
+if (one &amp;&amp; oneSaid) {
+  one.addEventListener('webzicon:files-change', function (e) {
+    var n = e.detail.files.length;
+    var text = n ? n + (n === 1 ? ' photo chosen: ' : ' photos chosen: ') + names(e.detail.files) + '.' : 'No photos chosen.';
+    if (e.detail.rejected.length) {
+      text += ' Not a PNG or JPG: ' + names(e.detail.rejected.map(function (r) { return r.file; })) + '.';
+    }
+    oneSaid.textContent = text;
+  });
+}
+
+var many = document.getElementById('doc-fu2-zone');
+function keepInput() {
+  try {
+    var dt = new DataTransfer();
+    chosen.forEach(function (f) { dt.items.add(f); });
+    input.files = dt.files;
+  } catch (err) { /* an old browser keeps the input as it was */ }
+}
+function render() {
+  list.textContent = '';
+  chosen.forEach(function (file, i) {
+    var row = document.createElement('li');
+    row.className = 'file-item';
+    var name = document.createElement('span');
+    name.className = 'file-item-name';
+    name.textContent = file.name;
+    var size = document.createElement('span');
+    size.className = 'file-item-size';
+    size.textContent = kb(file);
+    var remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'btn btn-ghost btn-sm';
+    remove.textContent = 'Remove';
+    var hidden = document.createElement('span');
+    hidden.className = 'sr-only';
+    hidden.textContent = ' ' + file.name;
+    remove.appendChild(hidden);
+    remove.addEventListener('click', function () {
+      chosen.splice(i, 1);
+      keepInput();
+      render();
+      said.textContent = 'Removed ' + file.name + '. ' + chosen.length + (chosen.length === 1 ? ' file' : ' files') + ' chosen.';
+      var buttons = list.querySelectorAll('button');
+      if (buttons.length) buttons[Math.min(i, buttons.length - 1)].focus();
+      else input.focus();
+    });
+    row.appendChild(name);
+    row.appendChild(size);
+    row.appendChild(remove);
+    list.appendChild(row);
+  });
+}
+if (many &amp;&amp; input &amp;&amp; list &amp;&amp; said) {
+  many.addEventListener('webzicon:files-change', function (e) {
+    chosen = e.detail.files.slice();
+    render();
+    said.textContent = chosen.length + (chosen.length === 1 ? ' file' : ' files') + ' chosen.';
+  });
+}
+
+var po = document.getElementById('doc-fu3-zone');
+var poInput = document.getElementById('doc-fu3-input');
+var poSaid = document.getElementById('doc-fu3-said');
+if (po &amp;&amp; poInput &amp;&amp; poSaid) {
+  po.addEventListener('webzicon:files-change', function (e) {
+    var problems = e.detail.rejected.map(function (r) {
+      return r.reason === 'type'
+        ? r.file.name + ' is not a PDF. Choose a PDF file.'
+        : r.file.name + ' was left out: only one purchase order can be attached.';
+    });
+    if (e.detail.files.length) problems.unshift('Attached ' + e.detail.files[0].name + '.');
+    var failed = !e.detail.files.length;
+    if (failed) poInput.setAttribute('aria-invalid', 'true');
+    else poInput.removeAttribute('aria-invalid');
+    poSaid.className = failed ? 'form-error' : 'form-help';
+    poSaid.textContent = problems.join(' ');
+  });
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="fu-disabled" class="doc-subsection">
+      <h2 class="doc-subsection-title">Disabled</h2>
+      <p class="doc-section-desc">Disable the input and the whole zone goes with it: it takes the disabled field colors, loses its hover, and ignores clicks and drops. A file dropped on it is not opened by the browser in place of the page, either. Say why it is unavailable next to it, as you would for any disabled field.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: the zone does not open or take a drop</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <label class="form-label" for="doc-fu4-input">Invoice</label>
+            <div class="file-drop" data-file-drop>
+              <input type="file" id="doc-fu4-input" class="file-drop-input" accept=".pdf" disabled aria-describedby="doc-fu4-help">
+              <span class="icon icon-upload file-drop-icon" aria-hidden="true"></span>
+              <p class="file-drop-text">Drag a file here or <strong>browse</strong></p>
+              <p class="file-drop-hint">PDF only, up to 10 MB</p>
+            </div>
+            <p class="form-help" id="doc-fu4-help">Priya Shah attaches the invoice once the order ships.</p>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;label class="form-label" for="doc-fu4-input"&gt;Invoice&lt;/label&gt;
+  &lt;div class="file-drop" data-file-drop&gt;
+    &lt;input type="file" id="doc-fu4-input" class="file-drop-input" accept=".pdf" disabled aria-describedby="doc-fu4-help"&gt;
+    &lt;span class="icon icon-upload file-drop-icon" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;p class="file-drop-text"&gt;Drag a file here or &lt;strong&gt;browse&lt;/strong&gt;&lt;/p&gt;
+    &lt;p class="file-drop-hint"&gt;PDF only, up to 10 MB&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p class="form-help" id="doc-fu4-help"&gt;Priya Shah attaches the invoice once the order ships.&lt;/p&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-file-drop]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.fileDrop.init(el);
+
+el.addEventListener('webzicon:files-change', (event) =&gt; {
+    event.detail.files;
+    event.detail.rejected;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="fu-sizes" class="doc-subsection">
+    <h2 class="doc-subsection-title">Sizes</h2>
+    <p class="doc-section-desc"><code>.file-drop-sm</code> puts the icon, the prompt and the hint on one row with less padding, for a form where a tall zone would crowd the fields around it. It wraps onto a second line in a narrow column. The default is the tall zone above.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it: each size</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="form-grid">
+          <span class="doc-size doc-size-block"><span class="file-drop file-drop-sm" data-file-drop><input type="file" class="file-drop-input" aria-label="Gift card artwork, small zone"><span class="icon icon-upload file-drop-icon" aria-hidden="true"></span><span class="file-drop-text">Drag a file here or <strong>browse</strong></span><span class="file-drop-hint">PNG, up to 5 MB</span></span><span class="doc-size-tag">file-drop-sm</span></span>
+          <span class="doc-size doc-size-block"><span class="file-drop" data-file-drop><input type="file" class="file-drop-input" aria-label="Gift card artwork, default zone"><span class="icon icon-upload file-drop-icon" aria-hidden="true"></span><span class="file-drop-text">Drag a file here or <strong>browse</strong></span><span class="file-drop-hint">PNG, up to 5 MB</span></span><span class="doc-size-tag doc-size-default">default</span></span>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="form-grid"&gt;
+  &lt;span class="file-drop file-drop-sm" data-file-drop&gt;&lt;input type="file" class="file-drop-input" aria-label="Gift card artwork, small zone"&gt;&lt;span class="icon icon-upload file-drop-icon" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="file-drop-text"&gt;Drag a file here or &lt;strong&gt;browse&lt;/strong&gt;&lt;/span&gt;&lt;span class="file-drop-hint"&gt;PNG, up to 5 MB&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="file-drop" data-file-drop&gt;&lt;input type="file" class="file-drop-input" aria-label="Gift card artwork, default zone"&gt;&lt;span class="icon icon-upload file-drop-icon" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="file-drop-text"&gt;Drag a file here or &lt;strong&gt;browse&lt;/strong&gt;&lt;/span&gt;&lt;span class="file-drop-hint"&gt;PNG, up to 5 MB&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-file-drop]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.fileDrop.init(el);
+
+el.addEventListener('webzicon:files-change', (event) =&gt; {
+    event.detail.files;
+    event.detail.rejected;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="fu-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The native input is the whole accessibility story. It is a labeled control in the tab order that opens the operating system's own file picker, an interface people already know and that works with every assistive technology. Keep it, label it, and treat dragging as the shortcut it is. A zone built only from a div and drag handlers is unusable for a significant number of people, and it is the most common way this pattern goes wrong.</p>
+    <p class="doc-section-desc">Say what happened after files are chosen or removed. Selection changes something the person may not be looking at, so a short line in a polite live region, such as "2 files chosen" or "Removed slip-0051.pdf", means it is heard rather than only seen. After a Remove, move focus to the next row's Remove button, or back to the zone when the list is empty, so the keyboard does not fall to the top of the page.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Attributes &amp; API</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;label class="form-label" for="photos"&gt;Product photos&lt;/label&gt;
+&lt;div class="file-drop" data-file-drop&gt;
+    &lt;input type="file" id="photos" class="file-drop-input"
+           multiple accept=".png,.jpg,.jpeg"&gt;
+    &lt;span class="icon icon-upload file-drop-icon" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;p class="file-drop-text"&gt;Drag photos here or &lt;strong&gt;browse&lt;/strong&gt;&lt;/p&gt;
+    &lt;p class="file-drop-hint"&gt;PNG or JPG, up to 10 MB each&lt;/p&gt;
+&lt;/div&gt;
+&lt;ul class="file-list"&gt;
+    &lt;li class="file-item"&gt;
+        &lt;span class="file-item-name"&gt;desk-front.jpg&lt;/span&gt;
+        &lt;span class="file-item-size"&gt;412 KB&lt;/span&gt;
+        &lt;button type="button" class="btn btn-ghost btn-sm"&gt;Remove&lt;/button&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;
+
+zone.addEventListener('webzicon:files-change', (event) =&gt; {
+    event.detail.files;      // File[]: accepted, and now in the input
+    event.detail.rejected;   // [{ file, reason: 'type' | 'count' }]
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    function kb(file) { return Math.max(1, Math.round(file.size / 1024)) + ' KB'; }
+    function names(list) { return list.map(function (f) { return f.name; }).join(', '); }
+
+    var one = document.getElementById('doc-fu-zone');
+    var oneSaid = document.getElementById('doc-fu-said');
+    if (one && oneSaid) {
+      one.addEventListener('webzicon:files-change', function (e) {
+        var n = e.detail.files.length;
+        var text = n ? n + (n === 1 ? ' photo chosen: ' : ' photos chosen: ') + names(e.detail.files) + '.' : 'No photos chosen.';
+        if (e.detail.rejected.length) {
+          text += ' Not a PNG or JPG: ' + names(e.detail.rejected.map(function (r) { return r.file; })) + '.';
+        }
+        oneSaid.textContent = text;
+      });
+    }
+
+    var many = document.getElementById('doc-fu2-zone');
+    var input = document.getElementById('doc-fu2-input');
+    var list = document.getElementById('doc-fu2-list');
+    var said = document.getElementById('doc-fu2-said');
+    var chosen = [];
+    function keepInput() {
+      try {
+        var dt = new DataTransfer();
+        chosen.forEach(function (f) { dt.items.add(f); });
+        input.files = dt.files;
+      } catch (err) { /* an old browser keeps the input as it was */ }
+    }
+    function render() {
+      list.textContent = '';
+      chosen.forEach(function (file, i) {
+        var row = document.createElement('li');
+        row.className = 'file-item';
+        var name = document.createElement('span');
+        name.className = 'file-item-name';
+        name.textContent = file.name;
+        var size = document.createElement('span');
+        size.className = 'file-item-size';
+        size.textContent = kb(file);
+        var remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'btn btn-ghost btn-sm';
+        remove.textContent = 'Remove';
+        var hidden = document.createElement('span');
+        hidden.className = 'sr-only';
+        hidden.textContent = ' ' + file.name;
+        remove.appendChild(hidden);
+        remove.addEventListener('click', function () {
+          chosen.splice(i, 1);
+          keepInput();
+          render();
+          said.textContent = 'Removed ' + file.name + '. ' + chosen.length + (chosen.length === 1 ? ' file' : ' files') + ' chosen.';
+          var buttons = list.querySelectorAll('button');
+          if (buttons.length) buttons[Math.min(i, buttons.length - 1)].focus();
+          else input.focus();
+        });
+        row.appendChild(name);
+        row.appendChild(size);
+        row.appendChild(remove);
+        list.appendChild(row);
+      });
+    }
+    if (many && input && list && said) {
+      many.addEventListener('webzicon:files-change', function (e) {
+        chosen = e.detail.files.slice();
+        render();
+        said.textContent = chosen.length + (chosen.length === 1 ? ' file' : ' files') + ' chosen.';
+      });
+    }
+
+    var po = document.getElementById('doc-fu3-zone');
+    var poInput = document.getElementById('doc-fu3-input');
+    var poSaid = document.getElementById('doc-fu3-said');
+    if (po && poInput && poSaid) {
+      po.addEventListener('webzicon:files-change', function (e) {
+        var problems = e.detail.rejected.map(function (r) {
+          return r.reason === 'type'
+            ? r.file.name + ' is not a PDF. Choose a PDF file.'
+            : r.file.name + ' was left out: only one purchase order can be attached.';
+        });
+        if (e.detail.files.length) problems.unshift('Attached ' + e.detail.files[0].name + '.');
+        var failed = !e.detail.files.length;
+        if (failed) poInput.setAttribute('aria-invalid', 'true');
+        else poInput.removeAttribute('aria-invalid');
+        poSaid.className = failed ? 'form-error' : 'form-help';
+        poSaid.textContent = problems.join(' ');
+      });
+    }
+  });
+</script>
+
+<section id="file-upload-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">The drop zone wraps a real file input, which is the control the keyboard reaches. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="File Upload keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">Opens the system file picker. Files chosen there fire <code>webzicon:files-change</code>, the same as dropped files. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="file-upload-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="File Upload classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.file-drop</code></td><td>Component</td><td class="desc">The drop target wrapping a real file input.</td></tr>
+        <tr><td><code>.file-list</code></td><td>Component</td><td class="desc"></td></tr>
+        <tr><td><code>.file-drop-hint</code></td><td>Part, inside <code>.file-drop</code></td><td class="desc">Accepted types and size limit.</td></tr>
+        <tr><td><code>.file-drop-icon</code></td><td>Part, inside <code>.file-drop</code></td><td class="desc">Decorative icon inside the target.</td></tr>
+        <tr><td><code>.file-drop-input</code></td><td>Part, inside <code>.file-drop</code></td><td class="desc">The native input — keep it, it is what makes the control usable.</td></tr>
+        <tr><td><code>.file-drop-text</code></td><td>Part, inside <code>.file-drop</code></td><td class="desc">The instruction line.</td></tr>
+        <tr><td><code>.file-drop-sm</code></td><td>Modifier, with <code>.file-drop</code></td><td class="desc"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="file-upload-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;file-drop&quot; data-file-drop></code>
+          <span class="anatomy-role">The drop target wrapping a real file input.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;input class=&quot;file-drop-input&quot;></code>
+            <span class="anatomy-role">The native input — keep it, it is what makes the control usable.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;span class=&quot;icon file-drop-icon&quot;></code>
+            <span class="anatomy-role">An icon from webzicon-icons.css; one icon-&lt;name> class beside it picks which.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;p class=&quot;file-drop-text&quot;></code>
+            <span class="anatomy-role">The instruction line.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;p class=&quot;file-drop-hint&quot;></code>
+            <span class="anatomy-role">Accepted types and size limit.</span>
+          </div>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="file-upload-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="file-upload-js-fileDrop" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.fileDrop</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-file-drop]');
+
+// call it yourself — after adding markup, or to drive it
+WebziconUI.fileDrop.init(el);
+
+el.addEventListener('webzicon:files-change', (event) => {
+    event.detail.files;
+    event.detail.rejected;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-file-drop</code></td><td>Option</td><td class="desc">Turns the area into a drag-and-drop file target for the input inside it.</td></tr>
+      </tbody>
+    </table>
+    <table class="doc-prop-table">
+      <thead><tr><th>Event</th><th>event.detail</th><th class="desc">When it fires</th></tr></thead>
+      <tbody>
+        <tr><td><code>webzicon:files-change</code></td><td><code>files</code>, <code>rejected</code></td><td class="desc">Files were dropped on, or chosen through, the drop area.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/file-upload.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20File%20Upload&amp;body=Page%3A%20File%20Upload%20(%3Fpage%3Dfile-upload)%0ASource%3A%20docs%2Fsrc%2Fpages%2Ffile-upload.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=fieldset">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Fieldset &amp; Legend</span>
+      <span class="doc-pager-group">Forms</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=form-layout">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Form Layout</span>
+      <span class="doc-pager-group">Forms</span>
+    </a>
+</nav>
+</div>

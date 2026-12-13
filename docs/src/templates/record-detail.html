@@ -1,0 +1,143 @@
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="dashboard.html">Overview</a></li>
+          <li><a href="records.html">Orders</a></li>
+          <li aria-current="page">WZ-2026-0041</li>
+        </ol>
+      </nav>
+
+      <div class="page-header">
+        <div>
+          <h1 class="page-header-title">WZ-2026-0041 — Bishop, Daniel</h1>
+          <div class="page-header-meta">
+            <span class="badge badge-gray badge-dot">Invoiced</span>
+            <span>Placed Nov 15, 2026</span>
+            <span>Northeast region</span>
+          </div>
+        </div>
+        <!-- The one action most people take is a button; the rest wait in a
+             menu, so the header never becomes a row of equal-looking choices. -->
+        <div class="page-header-actions">
+          <div class="menu" data-menu>
+            <button type="button" class="btn btn-outline menu-trigger">More actions</button>
+            <div class="menu-list hidden">
+              <button type="button" class="menu-item">Reassign</button>
+              <button type="button" class="menu-item">Print invoice</button>
+              <div class="menu-separator"></div>
+              <button type="button" class="menu-item menu-item-danger">Cancel order</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary">Record payment</button>
+        </div>
+      </div>
+
+      <!-- The order gets two thirds of the width and the side column at least
+           20rem; the default .with-aside keeps its main column to a reading
+           width, which suits prose but leaves a record's details narrow while
+           the side cards stretch across a large monitor. -->
+      <div class="with-aside" style="--with-aside-main: 2fr; --with-aside-min: 20rem;">
+        <div class="stack">
+          <div class="tab-bar">
+            <nav class="tab-nav" aria-label="Order sections">
+              <button type="button" class="tab-btn" aria-selected="true" data-tab-target="rd-details">Details</button>
+              <button type="button" class="tab-btn" data-tab-target="rd-items">Items <span class="badge badge-gray badge-sm" aria-label="3 items">3</span></button>
+              <button type="button" class="tab-btn" data-tab-target="rd-notes">Notes <span class="badge badge-gray badge-sm" aria-label="2 notes">2</span></button>
+            </nav>
+          </div>
+
+          <!-- Customer and order sit side by side once each can have 26rem,
+               and stack below that. The grid is on an inner element: a
+               display set inline on the tab panel itself would override the
+               .hidden class the tabs use to hide it. -->
+          <div id="rd-details">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:var(--space-6) var(--space-8);align-items:start;">
+            <section aria-labelledby="rd-customer" class="stack-sm">
+              <h2 id="rd-customer" class="card-title">Customer</h2>
+              <dl class="summary-list">
+                <div class="summary-row"><dt>Name</dt><dd>Daniel Bishop</dd><dd class="summary-action"><a href="#rd-customer">Change<span class="sr-only"> name</span></a></dd></div>
+                <div class="summary-row"><dt>Email</dt><dd>daniel.bishop@example.com</dd><dd class="summary-action"><a href="#rd-customer">Change<span class="sr-only"> email</span></a></dd></div>
+                <div class="summary-row"><dt>Billing address</dt><dd>14 Harbor Road<br>Portland, ME 04101</dd><dd class="summary-action"><a href="#rd-customer">Change<span class="sr-only"> billing address</span></a></dd></div>
+              </dl>
+            </section>
+            <section aria-labelledby="rd-order" class="stack-sm">
+              <h2 id="rd-order" class="card-title">Order</h2>
+              <dl class="summary-list">
+                <div class="summary-row"><dt>Channel</dt><dd>Online</dd></div>
+                <div class="summary-row"><dt>Payment terms</dt><dd>Invoice, 30 days</dd></div>
+                <div class="summary-row"><dt>Payment due</dt><dd>Dec 15, 2026</dd></div>
+                <div class="summary-row"><dt>Total</dt><dd>$1,284.00</dd></div>
+              </dl>
+            </section>
+          </div>
+          </div>
+
+          <div id="rd-items" class="hidden">
+            <div class="table-container">
+              <table class="table">
+                <caption class="sr-only">Items in this order</caption>
+                <thead>
+                  <tr><th scope="col">Item</th><th scope="col" class="table-num">Quantity</th><th scope="col" class="table-num">Unit price</th><th scope="col" class="table-num">Amount</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Standing desk, oak</td><td class="table-num">2</td><td class="table-num">$490.00</td><td class="table-num">$980.00</td></tr>
+                  <tr><td>Monitor arm</td><td class="table-num">2</td><td class="table-num">$119.00</td><td class="table-num">$238.00</td></tr>
+                  <tr><td>Delivery</td><td class="table-num">1</td><td class="table-num">$66.00</td><td class="table-num">$66.00</td></tr>
+                </tbody>
+                <tfoot>
+                  <tr><th scope="row" colspan="3">Total</th><td class="table-num">$1,284.00</td></tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <div id="rd-notes" class="hidden">
+            <ol class="thread" aria-label="Notes on this order">
+              <li><article class="thread-item">
+                <span class="avatar avatar-sm" aria-hidden="true"><img src="/images/people/dana-mitchell.webp" alt=""></span>
+                <div class="thread-content">
+                  <header class="thread-head"><span class="thread-author">Dana Mitchell</span><time class="thread-meta" datetime="2026-11-16T10:20">Nov 16, 2026</time></header>
+                  <div class="thread-body"><p>Called Daniel to confirm the delivery window: mornings only. The desks ship as soon as the payment arrives.</p></div>
+                </div>
+              </article></li>
+              <li><article class="thread-item">
+                <span class="avatar avatar-sm" aria-hidden="true"><img src="/images/people/kim-lee.webp" alt=""></span>
+                <div class="thread-content">
+                  <header class="thread-head"><span class="thread-author">Kim Lee</span><time class="thread-meta" datetime="2026-11-15T14:05">Nov 15, 2026</time></header>
+                  <div class="thread-body"><p>Credit check passed, so this order goes out on 30-day invoice terms. Invoice sent.</p></div>
+                </div>
+              </article></li>
+            </ol>
+          </div>
+        </div>
+
+        <aside class="stack" aria-label="Status and ownership">
+          <section class="card" aria-labelledby="rd-progress">
+            <div class="card-header"><h2 id="rd-progress" class="card-title">Progress</h2></div>
+            <div class="card-body">
+              <ol class="timeline">
+                <li class="timeline-item">
+                  <span class="timeline-marker timeline-marker-success" aria-hidden="true"></span>
+                  <div class="timeline-title">Placed</div>
+                  <div class="timeline-meta">Nov 15, 2026 · Online</div>
+                </li>
+                <li class="timeline-item">
+                  <span class="timeline-marker timeline-marker-success" aria-hidden="true"></span>
+                  <div class="timeline-title">Invoice sent</div>
+                  <div class="timeline-meta">Nov 15, 2026 · K. Lee</div>
+                </li>
+                <li class="timeline-item">
+                  <span class="timeline-marker timeline-marker-current" aria-hidden="true"></span>
+                  <div class="timeline-title">Awaiting payment</div>
+                  <div class="timeline-meta">Due Dec 15, 2026</div>
+                </li>
+              </ol>
+            </div>
+          </section>
+          <section class="card" aria-labelledby="rd-owner">
+            <div class="card-header"><h2 id="rd-owner" class="card-title">Owner</h2></div>
+            <div class="card-body">
+              <div class="cluster-sm"><span class="avatar" aria-hidden="true"><img src="/images/people/dana-mitchell.webp" alt=""></span><span>Dana Mitchell<br><span class="form-help">Northeast team lead</span></span></div>
+            </div>
+          </section>
+        </aside>
+      </div>

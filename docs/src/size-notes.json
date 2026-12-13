@@ -1,0 +1,132 @@
+{
+  "$description": "One entry per component that takes a size modifier. `sizes` must match src/components.css exactly — build/docs.mjs fails if a modifier appears, disappears or changes without the entry being updated, so a one-sided scale is always a decision somebody wrote down rather than one that crept in.",
+
+  "auto-grid": {
+    "sizes": "sm lg",
+    "note": "The minimum column width, not the item size: small (12rem) fits more, narrower columns on a wide screen; large (24rem) keeps wide cards. Set --auto-grid-min for anything in between."
+  },
+  "auto-columns": {
+    "sizes": "sm lg",
+    "note": "The minimum column width, as on .auto-grid: small (12rem) or large (24rem). Set --auto-columns-min for anything in between."
+  },
+  "form-checkbox": {
+    "sizes": "sm lg",
+    "note": "The box, drawn by the library: 1.25rem by default, to sit beside a field; small is the standard 1rem box for a dense table or list, large (1.5rem) suits a touch screen. --check-size sets anything else."
+  },
+  "form-radio": {
+    "sizes": "sm lg",
+    "note": "The same steps as the checkbox (1rem, 1.25rem, 1.5rem), so a radio and a checkbox of the same size line up in one form."
+  },
+  "pagination": {
+    "sizes": "sm lg",
+    "note": "Square cells of 2rem and 2.75rem around the default 2.25rem, with the type a step smaller or larger. Small suits a dense card; large suits a touch screen where pages are the main way through a list. --pagination-size sets anything else."
+  },
+  "rating": {
+    "sizes": "sm lg",
+    "note": "The stars at 1rem and 2rem around the default 1.5rem (the read-only rating is 1rem by default); --rating-size sets any other size."
+  },
+  "pin-input": {
+    "sizes": "sm lg",
+    "note": "The boxes at 2.25rem by 2.75rem and 3.25rem by 3.75rem around the default 2.75rem by 3.25rem, with the characters scaled to match."
+  },
+  "tag-input": {
+    "sizes": "sm lg",
+    "note": "The box takes a small or large field's height (29px and 46px around the default 43px) and grows a row at a time as tags wrap; the tags, their remove buttons and the typing scale with it."
+  },
+  "multi-select": {
+    "sizes": "sm lg",
+    "note": "The trigger takes .form-input-sm or .form-input-lg's padding, type and corners, so it lines up with a field of the same size; the panel keeps one size."
+  },
+  "file-drop": {
+    "sizes": "sm",
+    "note": "The compact zone puts the icon, prompt and hint on one row with less padding (0.75rem by 1rem around the default 2rem by 1.5rem), for a tight form; it wraps in a narrow column. There is no large zone: the default is already the tall one."
+  },
+  "switch": {
+    "sizes": "sm lg",
+    "note": "The track, knob and text: small (1.75rem by 1rem) and large (2.75rem by 1.5rem) around the default 2.25rem by 1.25rem. --switch-width and --switch-height set any other size; the knob follows the height."
+  },
+  "avatar": {
+    "sizes": "sm lg",
+    "note": "Fixed square dimensions rather than padding, so the initials scale with the circle."
+  },
+  "prose": {
+    "sizes": "sm",
+    "note": "Small type for prose in a side panel or a dialog. There is no large: long-form reading at body size is the point of prose, and a bigger heading scale belongs to the page, not the text."
+  },
+  "icon-tile": {
+    "sizes": "sm lg",
+    "note": "Small (1.75rem) sits in a list row or a dropdown item, the default (2.25rem) on a card, large (3rem) beside a page title. The icon inside scales with the tile; --icon-tile-size sets anything else."
+  },
+  "timeline": {
+    "sizes": "sm lg",
+    "note": "The marker size (0.75rem and 2rem; the default is 1rem): small for a compact timeline in a narrow panel, large for markers that hold a photo, an icon or initials. The rail, the marker's shape and its centering on the title follow it; --timeline-marker-size sets anything else."
+  },
+  "badge": {
+    "sizes": "sm lg",
+    "note": "Small suits a table cell; large suits a page header beside a title."
+  },
+  "btn": {
+    "sizes": "xs sm lg",
+    "note": "Extra small is the one exception to sm/lg, for actions inside a dense table row. There is deliberately no btn-xl: a button larger than lg is a layout decision, not a size."
+  },
+  "cluster": {
+    "sizes": "sm",
+    "note": "A gap utility. Small is a tighter row; there is no large because .cluster already uses the wide gap and anything wider is a grid."
+  },
+  "form-input": {
+    "sizes": "sm lg",
+    "note": "Matches the button of the same size exactly in height, the default included, with a mouse and on a touch screen, so controls line up in a filter bar."
+  },
+  "form-legend": {
+    "sizes": "lg",
+    "note": "Not a size scale. Large turns a legend into a section heading; a legend smaller than the default would be less prominent than the fields it labels."
+  },
+  "form-select": {
+    "sizes": "sm lg",
+    "note": "A themed select (.form-select-rich) matches the button height exactly; a native one is a few pixels taller because the browser resolves its line height itself."
+  },
+  "form-textarea": {
+    "sizes": "sm lg",
+    "note": "Sets the type scale and padding. Overall height comes from the rows attribute, so it will not match a button."
+  },
+  "menu-list": {
+    "sizes": "sm",
+    "note": "A compact menu for toolbars. There is no large because a menu wider than the default is set with a width, not a size class."
+  },
+  "drawer": {
+    "sizes": "sm lg",
+    "note": "The panel's width: small (20rem) for a short list or a few fields, the default (24rem) for filters, large (36rem) for an order's detail or a longer form. Set --drawer-width for anything else; on a phone every size stops a strip short of full width."
+  },
+  "meter": {
+    "sizes": "sm lg",
+    "note": "Bar thickness, matching the progress bar. Small suits a meter in a table cell, large a meter that is the main thing in its card."
+  },
+  "modal": {
+    "sizes": "sm lg xl",
+    "note": "Widths rather than type sizes. Extra large exists because wide content — a table, a side-by-side diff — genuinely needs it, and is the second exception to sm/lg."
+  },
+  "popover-panel": {
+    "sizes": "sm",
+    "note": "A width constraint for short content. The default already grows to its content, so a large variant would do nothing."
+  },
+  "progress": {
+    "sizes": "sm lg",
+    "note": "Bar thickness. Small suits a bar inside a list row, large a primary indicator."
+  },
+  "progress-ring": {
+    "sizes": "sm lg",
+    "note": "The ring's diameter: small (1.5rem) beside a line of text, with no room for the value, so name it with aria-label; the default (3rem) in a card or a file row; large (4.5rem) as the main figure of a panel."
+  },
+  "empty-state": {
+    "sizes": "sm",
+    "note": "The full empty state suits a page or a large panel; small suits a card, a side panel or an empty table body, where the full one would push the content below out of view."
+  },
+  "spinner": {
+    "sizes": "sm lg",
+    "note": "Small sits inline in a button; large is a page-level loading state."
+  },
+  "stack": {
+    "sizes": "sm lg",
+    "note": "A gap utility, the vertical counterpart to .cluster."
+  }
+}

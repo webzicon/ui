@@ -1,0 +1,29 @@
+{
+  "font": {
+    "sans": {
+      "$value": ["ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
+      "$type": "fontFamily"
+    },
+    "mono": {
+      "$value": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"],
+      "$type": "fontFamily"
+    },
+    "normal":   { "$value": 400, "$type": "fontWeight" },
+    "medium":   { "$value": 500, "$type": "fontWeight" },
+    "semibold": { "$value": 600, "$type": "fontWeight" },
+    "bold":     { "$value": 700, "$type": "fontWeight" }
+  },
+  "text": {
+    "xs":   { "$value": "0.75rem",  "$type": "dimension", "$description": "12px" },
+    "sm":   { "$value": "0.875rem", "$type": "dimension", "$description": "14px" },
+    "base": { "$value": "1rem",     "$type": "dimension", "$description": "16px" },
+    "lg":   { "$value": "1.125rem", "$type": "dimension", "$description": "18px" },
+    "xl":   { "$value": "1.25rem",  "$type": "dimension", "$description": "20px" },
+    "2xl":  { "$value": "1.5rem",   "$type": "dimension", "$description": "24px" },
+    "3xl":  { "$value": "1.875rem", "$type": "dimension", "$description": "30px" }
+  },
+  "leading": {
+    "tight":  { "$value": 1.25, "$type": "number" },
+    "normal": { "$value": 1.5,  "$type": "number" }
+  }
+}

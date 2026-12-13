@@ -1,0 +1,74 @@
+name: Deploy site
+
+# Publishes the landing page, the documentation, the showcase and the
+# templates to Cloudflare Pages at https://ui.webzicon.com. Deliberately a
+# separate workflow from CI so that a deploy is a deliberate act on main
+# rather than something a pull request can trigger, and it runs the full test
+# suite again before publishing rather than trusting that CI passed on the
+# same commit.
+#
+# Before the first run (once, by the maintainer; see "Deploying the site" in
+# maintainer_guide.md): create the Pages project "webzicon-ui" (Direct
+# Upload) in Cloudflare, add the custom domain ui.webzicon.com to it, and add
+# two repository secrets: CLOUDFLARE_API_TOKEN (a token limited to
+# "Cloudflare Pages: Edit") and CLOUDFLARE_ACCOUNT_ID.
+#
+# The site is built with absolute URLs from "homepage" in package.json.
+# sitemap.xml, robots.txt, the canonical links and the og: tags are all built
+# from it, and build/stage.mjs writes the security headers to _site/_headers.
+
+# Manual only (Actions -> Deploy site -> Run workflow).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time; a queued run supersedes an older one rather than
+# racing it. In-progress runs are allowed to finish so a deploy is never
+# cut off halfway through its upload.
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+jobs:
+  # The same gates as every push: build, drift check and lint on Ubuntu, then
+  # the tests on Windows, one job per engine (ci.yml says why).
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  # The upload builds again rather than passing files between jobs: the build
+  # is deterministic, and the drift check below proves it for this commit.
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build and verify the committed output matches it
+        run: |
+          npm run build
+          git diff --exit-code || {
+            echo "::error::Generated files are out of date - run 'npm run build' and commit the result."
+            exit 1
+          }
+
+      - name: Stage the publishable files
+        run: npm run stage
+
+      # --branch=main makes it the production deployment, served at the custom
+      # domain; any other branch name would become a preview address.
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy _site --project-name=webzicon-ui --branch=main

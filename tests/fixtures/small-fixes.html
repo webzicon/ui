@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shipped component fixes fixture</title>
+  <link rel="stylesheet" href="../../webzicon-ui.css">
+  <link rel="stylesheet" href="../../webzicon-icons.css">
+  <style>body { margin: 2rem; }</style>
+</head>
+<body>
+  <h1>Shipped component fixes fixture</h1>
+
+  <button type="button" id="spin-btn" class="btn btn-primary"><span class="spinner" aria-hidden="true"></span>Saving</button>
+  <button type="button" id="busy-btn" class="btn btn-primary" aria-busy="true" aria-disabled="true"><span class="icon icon-save" aria-hidden="true"></span>Save</button>
+
+  <div class="progress" role="progressbar" aria-label="Upload" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width:200px">
+    <div class="progress-fill" id="fill" style="--progress: 60"></div>
+  </div>
+
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="#a">Home</a></li><li id="slash" aria-current="page">Orders</li></ol></nav>
+  <nav class="breadcrumb breadcrumb-chevron" aria-label="Path"><ol><li><a href="#a">src</a></li><li id="chev" aria-current="page">app.ts</li></ol></nav>
+
+  <span class="status-dot dot-running" id="run" aria-hidden="true"></span>
+  <span class="status-dot dot-sky" id="sky" aria-hidden="true"></span>
+  <span id="sky-ref" style="color: var(--tint-sky-text)">ref</span>
+
+  <button type="button" id="title-only" class="btn" data-tooltip-title="Refresh">R</button>
+  <button type="button" id="touch-target" class="btn" data-tooltip="Copies the order" data-tooltip-title="Copy">Copy</button>
+
+  <button type="button" id="opener" class="btn">Open</button>
+  <div class="modal-backdrop hidden" id="m">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">Add a note</h2>
+          <p class="modal-description" id="m-desc">Notes are visible to everyone.</p>
+        </div>
+      </div>
+      <div class="modal-body"><button type="button" class="btn" id="m-btn">Inside</button></div>
+    </div>
+  </div>
+
+  <div class="card" id="leaving"><div class="card-body">Leaving card</div></div>
+
+  <script src="../../webzicon-ui.js"></script>
+</body>
+</html>

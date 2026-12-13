@@ -1,0 +1,251 @@
+<section id="calendar-page" class="doc-section">
+  <h2 class="doc-section-title">Calendar</h2>
+  <p class="doc-section-desc">A month grid for showing what is scheduled: shipments, deliveries, deadlines and closures. It displays; it does not collect. Choosing a date as the answer to a question is the <a href="date-picker.html">date picker</a>'s job, and the two look alike enough that the difference is worth stating: this one is a view of a month, and the picker is a control attached to a field.</p>
+  <p class="doc-section-desc">You hand it events keyed by date. Each day shows up to three of them and then a count of the rest, every day's spoken name includes what is on it, and choosing a day marks it and fires <code>webzicon:calendar-select</code> with the date and its events, so you can show whatever detail belongs behind it. Every demo on this page pins today to September 14, 2026, so the page looks the same whenever you read it.</p>
+  <div class="doc-example">
+    <div class="doc-example-header"><span class="doc-example-title">Order Desk's shipping schedule</span></div>
+    <div class="doc-example-preview">
+      <div id="doc-calendar" class="calendar" data-calendar aria-label="Shipping schedule"></div>
+    </div>
+    <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">&lt;div id="shipping-calendar" class="calendar" data-calendar
+     aria-label="Shipping schedule"&gt;&lt;/div&gt;
+
+const cal = WebziconUI.calendar.init(document.getElementById('shipping-calendar'), {
+    month: 8, year: 2026,   // September: months count from 0, as in Date
+    events: [
+        { date: '09/14/2026', label: 'Rush orders due out', tint: 'orange' },
+        { date: '09/18/2026', label: 'Inventory count', tint: 'amber' },
+        { date: '09/30/2026', label: 'Month-end close', tint: 'red' },
+    ],
+});
+
+cal.setEvents(updatedEvents);   // draw a new set of events in place
+cal.goTo(2026, 9);              // show October 2026</pre></div>
+  </div>
+
+  <div id="cal-density" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">A month grid is good at "what does this month look like" and poor at "what am I doing next". Thirty cells of three chips each is a lot of text to scan, and on a phone the chips shrink to dots. Where the question is really about the next few things, a <a href="list-group.html">list</a> or a <a href="tables.html">table</a> of upcoming events sorted by date answers it faster and reads everywhere.</p>
+    <p class="doc-section-desc">The strongest arrangement is often both: the grid for the shape of the month, and a list beside or beneath it for the detail of the chosen day. That also solves the phone, since the list is the part that survives the narrow screen. The <a href="#cal-agenda">next example</a> is built that way.</p>
+    <div class="doc-callout doc-callout-info">
+      <div>The "+1 more" note is a cap, not a summary. If days routinely overflow it, the grid is not showing people their schedule; it is hiding most of it behind a number. Filter what goes on the calendar, or move to a list.</div>
+    </div>
+  </div>
+
+  <div id="cal-agenda" class="doc-subsection">
+    <h2 class="doc-subsection-title">Calendar and list together</h2>
+    <p class="doc-section-desc">Here the grid shows the month and the list shows the chosen day, with who has each item and when. Choose a day and the list follows it. The list sits beside the grid when there is room for both and beneath it when there is not, which is the arrangement you want on a phone.</p>
+    <p class="doc-section-desc">An event can carry any fields you like beyond its date, label and tint. The calendar ignores them and hands them back in <code>event.detail.events</code>, so the list reads the time and the person from the same objects the grid drew.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">The month, and the day you choose</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-cal-wrap">
+          <div class="doc-cal-agenda">
+            <div id="doc-cal-split" class="calendar" data-calendar aria-label="Shipping schedule with details"></div>
+            <div class="doc-cal-day">
+              <p id="doc-cal-day-title" class="doc-cal-day-title" aria-live="polite">Monday, September 14</p>
+              <ul id="doc-cal-day-list" class="list-group" aria-labelledby="doc-cal-day-title">
+                <li class="list-group-item doc-cal-item"><span class="status-dot dot-orange" aria-hidden="true"></span><span class="doc-cal-what">Rush orders due out</span><span class="doc-cal-meta">9:00 AM · Dana Mitchell</span></li>
+                <li class="list-group-item doc-cal-item"><span class="status-dot dot-blue" aria-hidden="true"></span><span class="doc-cal-what">Supplier delivery</span><span class="doc-cal-meta">10:00 AM · Thomas Brennan</span></li>
+                <li class="list-group-item doc-cal-item"><span class="status-dot dot-purple" aria-hidden="true"></span><span class="doc-cal-what">Returns review</span><span class="doc-cal-meta">1:00 PM · Priya Shah</span></li>
+                <li class="list-group-item doc-cal-item"><span class="status-dot dot-green" aria-hidden="true"></span><span class="doc-cal-what">Refund batch sent</span><span class="doc-cal-meta">4:00 PM · Kim Lee</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">const calendar = document.getElementById('shipping-calendar');
+const cal = WebziconUI.calendar.init(calendar, {
+    selected: '09/14/2026',
+    events: [
+        { date: '09/14/2026', label: 'Rush orders due out', tint: 'orange',
+          time: '9:00 AM', who: 'Dana Mitchell' },
+        // …
+    ],
+});
+
+// a day was chosen: list its events, with when and who, beside the grid
+calendar.addEventListener('webzicon:calendar-select', (event) =&gt; {
+    showDay(event.detail.date, event.detail.events);
+});</pre></div>
+    </div>
+  </div>
+
+  <div id="cal-months" class="doc-subsection">
+    <h2 class="doc-subsection-title">Loading each month's events</h2>
+    <p class="doc-section-desc">Whenever the calendar shows another month, from its buttons, the keyboard or <code>goTo</code>, it fires <code>webzicon:calendar-month</code>. The event carries the <code>year</code>, the <code>month</code> counted from 0, the month's <code>first</code> and <code>last</code> dates, and <code>from</code> and <code>to</code>, the first and last days the grid draws, including the edges of the months on either side. Load the events for that range and hand them to <code>setEvents</code>, which redraws the grid in place without moving focus.</p>
+    <p class="doc-section-desc">The example above works this way. It starts with only the days the grid draws in September, and each month it moves to asks for its own range. Load <code>from</code> to <code>to</code> rather than just the month, or the days at the edges of the grid look empty when they are not.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Ask for the days the grid draws</span></div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">calendar.addEventListener('webzicon:calendar-month', async (event) =&gt; {
+    const { from, to } = event.detail;   // '08/30/2026', '10/10/2026'
+    const query = new URLSearchParams({ from, to });
+    const response = await fetch(`/api/schedule?${query}`);
+    cal.setEvents(await response.json());
+});</pre></div>
+    </div>
+  </div>
+
+  <div id="cal-colors" class="doc-subsection">
+    <h2 class="doc-subsection-title">Event colors</h2>
+    <p class="doc-section-desc">Give an event a <code>tint</code>, the name of any of the twenty-one hues, and its chip takes that hue's <a href="badges.html#badge-tint">tint pair</a>, which holds AA contrast in every theme. An event without one takes the tint of the calendar or anything around it, so a <code>.tint-teal</code> on the calendar colors every plain event teal, and with no tint anywhere events are blue. The older <code>variant</code> names still work and map to green (<code>success</code>), amber (<code>warning</code>) and red (<code>danger</code>). The tint classes come with the patterns package, or the all-in-one bundle.</p>
+    <p class="doc-section-desc">Pick a hue per kind of event and keep it, as Order Desk does: blue for deliveries, red for money deadlines, violet for catalog changes. Then make the label say the kind too. "Labor Day — closed" reads as a closure in gray, in print and to someone who does not see the difference between the hues.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">A hue per kind of event</span></div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">events: [
+    { date: '09/07/2026', label: 'Labor Day — closed', tint: 'gray' },
+    { date: '09/10/2026', label: 'Supplier delivery', tint: 'blue' },
+    { date: '09/22/2026', label: 'Price changes go live', tint: 'violet' },
+    { date: '09/25/2026', label: 'Supplier invoices due', tint: 'red' },
+    { date: '09/18/2026', label: 'Inventory count', variant: 'warning' },   // amber
+]</pre></div>
+    </div>
+  </div>
+
+  <div id="cal-narrow" class="doc-subsection">
+    <h2 class="doc-subsection-title">Narrow spaces and the start of the week</h2>
+    <p class="doc-section-desc">The calendar sizes itself by its own width, not the screen's. Below 30rem, whether that is a phone or a side panel on a wide monitor, each event becomes a dot in its color and the overflow note shrinks to "+1". The names stay in each day's spoken label, and a list beside or beneath the grid shows them in words. On a wide container the cells grow taller and the event text grows with them, so a calendar given a whole screen uses it.</p>
+    <p class="doc-section-desc">Weeks start on Sunday unless you set <code>firstDay</code>: <code>1</code> starts them on Monday, as much of the world expects, and any day from <code>0</code> to <code>6</code> works. The <kbd>Home</kbd> and <kbd>End</kbd> keys follow the week as it is drawn.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Monday first, in a side panel</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-cal-panel">
+          <div id="doc-cal-narrow" class="calendar" data-calendar aria-label="Shipping schedule, weeks from Monday"></div>
+        </div>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">WebziconUI.calendar.init(panelCalendar, {
+    firstDay: 1,   // weeks start on Monday
+    events: schedule,
+});</pre></div>
+    </div>
+  </div>
+
+  <div id="cal-markup" class="doc-subsection">
+    <h2 class="doc-subsection-title">The markup it draws</h2>
+    <p class="doc-section-desc">The script writes all of this for you, so you never write it by hand. It is shown here so you know the parts to style and to find in a test. This week is a picture of that markup, and you cannot press it. The month label names the grid, today's number sits in a filled circle, the chosen day takes <code>.is-selected</code>, and days of the next or previous month take <code>.is-outside</code>, which sets them on a sunken cell in a lighter weight. Hidden text around each number turns it into a full spoken date.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">One week of the grid</span></div>
+      <div class="doc-example-preview" data-anatomy>
+        <div class="calendar" inert>
+          <div class="calendar-head">
+            <div id="doc-cal-static-label" class="calendar-label">September 2026</div>
+            <div class="calendar-nav">
+              <button type="button" class="btn btn-secondary btn-sm">Today</button>
+              <button type="button" class="btn-icon btn-sm" aria-label="Previous month"><svg class="calendar-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15.75 19.5 8.25 12l7.5-7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button type="button" class="btn-icon btn-sm" aria-label="Next month"><svg class="calendar-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m8.25 4.5 7.5 7.5-7.5 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+          </div>
+          <table class="calendar-grid" role="grid" aria-labelledby="doc-cal-static-label">
+            <thead><tr><th scope="col">Su</th><th scope="col">Mo</th><th scope="col">Tu</th><th scope="col">We</th><th scope="col">Th</th><th scope="col">Fr</th><th scope="col">Sa</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><button type="button" class="calendar-day" data-date="09/27/2026" tabindex="-1"><span class="calendar-day-num"><span class="sr-only">September </span>27<span class="sr-only">, 2026</span></span></button></td>
+                <td><button type="button" class="calendar-day" data-date="09/28/2026" tabindex="-1"><span class="calendar-day-num"><span class="sr-only">September </span>28<span class="sr-only">, 2026, 1 event: </span></span><span class="calendar-event tint-blue">Supplier delivery</span></button></td>
+                <td><button type="button" class="calendar-day is-today" data-date="09/29/2026" tabindex="-1"><span class="calendar-day-num"><span class="sr-only">September </span>29<span class="sr-only">, 2026</span></span></button></td>
+                <td aria-selected="true"><button type="button" class="calendar-day is-selected" data-date="09/30/2026" tabindex="0"><span class="calendar-day-num"><span class="sr-only">September </span>30<span class="sr-only">, 2026, 4 events: </span></span><span class="calendar-event tint-red">Month-end close</span><span class="sr-only">, </span><span class="calendar-event tint-teal">Wholesale orders ship</span><span class="sr-only">, </span><span class="calendar-event tint-purple">Returns review</span><span class="sr-only">, </span><span class="calendar-more">+1<span class="calendar-more-word"> more</span></span><span class="sr-only">: Refund batch sent</span></button></td>
+                <td><button type="button" class="calendar-day is-outside" data-date="10/01/2026" tabindex="-1"><span class="calendar-day-num"><span class="sr-only">October </span>1<span class="sr-only">, 2026, 1 event: </span></span><span class="calendar-event tint-blue">Supplier delivery</span></button></td>
+                <td><button type="button" class="calendar-day is-outside" data-date="10/02/2026" tabindex="-1"><span class="calendar-day-num"><span class="sr-only">October </span>2<span class="sr-only">, 2026</span></span></button></td>
+                <td><button type="button" class="calendar-day is-outside" data-date="10/03/2026" tabindex="-1"><span class="calendar-day-num"><span class="sr-only">October </span>3<span class="sr-only">, 2026</span></span></button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="cal-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The grid is one tab stop with arrow-key movement inside it, much as in the date picker: the left and right arrows move a day, the up and down arrows a week, <kbd>Page Up</kbd> and <kbd>Page Down</kbd> a month, and <kbd>Home</kbd> and <kbd>End</kbd> go to the ends of the week. That matters because a month laid out as forty-two separate tab stops is a wall somebody has to cross to reach anything after it. The Today button and the month buttons come before the grid and keep focus when you press them.</p>
+    <p class="doc-section-desc">The month label names the grid and is a polite live region, so moving to October says "October 2026". An <code>aria-label</code> on the calendar itself, such as "Shipping schedule", names the whole calendar: the script gives it a group role, since a plain <code>div</code>'s name is ignored by most screen readers. The chosen day is marked with <code>aria-selected</code> as well as its color.</p>
+    <p class="doc-section-desc">Each day's accessible name carries its date and its events, so somebody arrowing across a week hears "September 14, 2026, 4 events: Rush orders due out, Supplier delivery, Returns review, +1 more: Refund batch sent" rather than "14". The name is built from the cell's own content: visually hidden text adds the month, the year and the event count around the number and the chips you can see, and the events past the third are still spoken. Building it from the content rather than an <code>aria-label</code> keeps the visible text inside the name (WCAG 2.5.3, Label in Name), so someone using voice control can say what they see.</p>
+    <p class="doc-section-desc">Never let color alone mark a day or an event. A closure, a deadline and a delivery must be told apart by their words, because the tint that separates them is invisible to a good many readers, disappears in print, and is all that is left when a narrow calendar draws events as dots.</p>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* Order Desk's schedule: September, with the edges of August and
+       October, so every month the demos reach has something on it */
+    var SCHEDULE = [
+      ['08/27/2026', 'Supplier delivery', 'blue', '10:00 AM', 'Thomas Brennan'],
+      ['08/31/2026', 'Month-end close', 'red', 'All day', 'Kim Lee'],
+      ['09/01/2026', 'Fall catalog goes live', 'violet', '8:00 AM', 'Maria Alvarez'],
+      ['09/03/2026', 'Supplier delivery', 'blue', '10:00 AM', 'Thomas Brennan'],
+      ['09/04/2026', 'Wholesale orders ship', 'teal', '2:00 PM', 'Dana Mitchell'],
+      ['09/07/2026', 'Labor Day — closed', 'gray', 'All day', 'Everyone'],
+      ['09/10/2026', 'Supplier delivery', 'blue', '10:00 AM', 'Thomas Brennan'],
+      ['09/14/2026', 'Rush orders due out', 'orange', '9:00 AM', 'Dana Mitchell'],
+      ['09/14/2026', 'Supplier delivery', 'blue', '10:00 AM', 'Thomas Brennan'],
+      ['09/14/2026', 'Returns review', 'purple', '1:00 PM', 'Priya Shah'],
+      ['09/14/2026', 'Refund batch sent', 'green', '4:00 PM', 'Kim Lee'],
+      ['09/17/2026', 'Supplier delivery', 'blue', '10:00 AM', 'Thomas Brennan'],
+      ['09/18/2026', 'Inventory count', 'amber', '7:00 AM', 'Thomas Brennan'],
+      ['09/22/2026', 'Price changes go live', 'violet', '8:00 AM', 'Maria Alvarez'],
+      ['09/24/2026', 'Supplier delivery', 'blue', '10:00 AM', 'Thomas Brennan'],
+      ['09/25/2026', 'Supplier invoices due', 'red', '5:00 PM', 'Kim Lee'],
+      ['09/30/2026', 'Month-end close', 'red', 'All day', 'Kim Lee'],
+      ['10/01/2026', 'Supplier delivery', 'blue', '10:00 AM', 'Thomas Brennan'],
+      ['10/09/2026', 'Holiday catalog proofs due', 'violet', '3:00 PM', 'Maria Alvarez'],
+      ['10/12/2026', 'Wholesale orders ship', 'teal', '2:00 PM', 'Dana Mitchell'],
+      ['10/16/2026', 'Inventory count', 'amber', '7:00 AM', 'Thomas Brennan'],
+      ['10/30/2026', 'Month-end close', 'red', 'All day', 'Kim Lee'],
+    ].map(function (r) { return { date: r[0], label: r[1], tint: r[2], time: r[3], who: r[4] }; });
+
+    function asDate(text) {
+      var p = text.split('/');
+      return new Date(+p[2], +p[0] - 1, +p[1]);
+    }
+    /* stands in for a request to the server for one range of days */
+    function eventsBetween(from, to) {
+      var a = asDate(from);
+      var b = asDate(to);
+      return SCHEDULE.filter(function (ev) { var d = asDate(ev.date); return d >= a && d <= b; });
+    }
+
+    WebziconUI.calendar.init(document.getElementById('doc-calendar'), {
+      month: 8, year: 2026, today: '09/14/2026', events: SCHEDULE,
+    });
+
+    var split = document.getElementById('doc-cal-split');
+    var title = document.getElementById('doc-cal-day-title');
+    var list = document.getElementById('doc-cal-day-list');
+    var cal = WebziconUI.calendar.init(split, {
+      month: 8, year: 2026, today: '09/14/2026', selected: '09/14/2026',
+      events: eventsBetween('08/30/2026', '10/10/2026'),
+    });
+    function showDay(date, events) {
+      title.textContent = asDate(date).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+      while (list.firstChild) list.removeChild(list.firstChild);
+      if (!events.length) {
+        var empty = document.createElement('li');
+        empty.className = 'list-group-item doc-cal-empty';
+        empty.textContent = 'Nothing scheduled.';
+        list.appendChild(empty);
+        return;
+      }
+      events.forEach(function (ev) {
+        var li = document.createElement('li');
+        li.className = 'list-group-item doc-cal-item';
+        var dot = document.createElement('span');
+        dot.className = 'status-dot dot-' + ev.tint;
+        dot.setAttribute('aria-hidden', 'true');
+        var what = document.createElement('span');
+        what.className = 'doc-cal-what';
+        what.textContent = ev.label;
+        var meta = document.createElement('span');
+        meta.className = 'doc-cal-meta';
+        meta.textContent = ev.time + ' · ' + ev.who;
+        li.appendChild(dot); li.appendChild(what); li.appendChild(meta);
+        list.appendChild(li);
+      });
+    }
+    split.addEventListener('webzicon:calendar-select', function (e) { showDay(e.detail.date, e.detail.events); });
+    split.addEventListener('webzicon:calendar-month', function (e) { cal.setEvents(eventsBetween(e.detail.from, e.detail.to)); });
+
+    WebziconUI.calendar.init(document.getElementById('doc-cal-narrow'), {
+      month: 8, year: 2026, today: '09/14/2026', firstDay: 1, events: SCHEDULE,
+    });
+  });
+</script>

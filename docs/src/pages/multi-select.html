@@ -1,0 +1,253 @@
+<section id="multi-select" class="doc-section">
+  <h2 class="doc-section-title">Multi-Select</h2>
+  <p class="doc-section-desc">Several values from a known list, behind one trigger. It earns its place when the list is long enough that showing every option would swamp the form, a dozen warehouses or twenty product categories, and the answer is genuinely more than one. The panel holds ordinary checkboxes, the trigger reports what is chosen, and a hidden field can carry the values in a form post. Never use a native <code>&lt;select multiple&gt;</code>, which almost nobody knows how to operate without losing their selection.</p>
+
+  <div id="ms-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Three controls collect several values and they are not interchangeable. Plain checkboxes in a <a href="fieldset.html">fieldset</a> show every option at once and need no interaction to read, which is the right default below about seven options. This component hides the options behind a trigger, the trade you make when the list is too long to show. A <a href="tag-input.html">tag input</a> takes values that are not on any list at all. Once people routinely type rather than scan, or the list comes from a server, an <a href="autocomplete.html">autocomplete</a> that filters is the better answer.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Preview: three options, so just show them</span></div>
+      <div class="doc-example-preview">
+        <fieldset class="form-fieldset doc-in-fields">
+          <legend class="form-legend">Send order updates by</legend>
+          <div class="stack-sm">
+            <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" checked> Email</label>
+            <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox"> Text message</label>
+            <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox"> Phone call</label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="ms-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">The panel holds real checkboxes, so <kbd>Space</kbd> checks one the way it does everywhere else. The up and down arrows, <kbd>Home</kbd> and <kbd>End</kbd> move between the options while the panel is open, and <kbd>Tab</kbd> still walks them in order. The trigger names the values while there is room and falls back to a count when there are too many. <kbd>Escape</kbd> closes the panel and returns focus to the trigger.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: pick two or three</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <label class="form-label" id="doc-ms-label">Order status</label>
+            <div class="multi-select" data-multi-select data-name="statuses">
+              <button type="button" class="dropdown-trigger multi-select-trigger" id="doc-ms-trigger" aria-labelledby="doc-ms-label doc-ms-trigger">
+                <span class="placeholder">Any status</span>
+              </button>
+              <div class="dropdown-menu hidden">
+                <div class="multi-select-options">
+                  <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="New"> New</label>
+                  <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="Packing"> Packing</label>
+                  <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="Shipped"> Shipped</label>
+                  <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="Delivered"> Delivered</label>
+                  <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="Returned"> Returned</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="ms-all" class="doc-subsection">
+      <h2 class="doc-subsection-title">Select all and Clear</h2>
+      <p class="doc-section-desc">Add <code>data-select-all</code> and the library puts Select all and Clear above the options. Select all checks every option the search leaves showing, so someone can find "walnut" and take all of those at once; Clear empties the whole selection. Both update the trigger and the hidden field and fire one <code>webzicon:multiselect-change</code>.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: search "walnut", then Select all</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <label class="form-label" id="doc-ms-all-label">Products in the promotion</label>
+            <div class="multi-select" data-multi-select data-select-all data-name="promo">
+              <button type="button" class="dropdown-trigger multi-select-trigger" id="doc-ms-all-trigger" aria-labelledby="doc-ms-all-label doc-ms-all-trigger">
+                <span class="placeholder">No products</span>
+              </button>
+              <div class="dropdown-menu hidden">
+                <div class="dropdown-search"><input type="search" placeholder="Find a product" aria-label="Find a product"></div>
+                <div class="multi-select-options">
+                  <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="Walnut desk organizer"> Walnut desk organizer</label>
+                  <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="Walnut monitor stand"> Walnut monitor stand</label>
+                  <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="Walnut pen tray"> Walnut pen tray</label>
+                  <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="Brass desk lamp"> Brass desk lamp</label>
+                  <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="Brass pen cup"> Brass pen cup</label>
+                  <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="Linen notebook set"> Linen notebook set</label>
+                  <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="Leather desk mat"> Leather desk mat</label>
+                  <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="Felt cable tray"> Felt cable tray</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="ms-filter" class="doc-subsection">
+      <h2 class="doc-subsection-title">In a filter bar, and with a search box</h2>
+      <p class="doc-section-desc">The panel is at least as wide as its trigger and grows to fit its labels, up to 20rem (set <code>--multi-select-max-width</code> on the wrapper to change that), so a short trigger reading "Any" does not squeeze every option onto three lines. Inside a <a href="filter-bar.html"><code>.filter-field</code></a> the trigger takes the same compact height as a select beside it. Past a dozen or so options, put a <code>.dropdown-search</code> with a labeled input at the top of the panel: typing hides the options that do not match, and checked options stay checked while hidden.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: filter the order list</span></div>
+        <div class="doc-example-preview">
+          <div class="filter-bar">
+            <div class="filter-field"><span id="doc-ms-wh">Warehouse</span>
+              <div class="multi-select" data-multi-select>
+                <button type="button" class="dropdown-trigger multi-select-trigger" id="doc-ms-wh-trigger" aria-labelledby="doc-ms-wh doc-ms-wh-trigger">
+                  <span class="placeholder">Any</span>
+                </button>
+                <div class="dropdown-menu hidden">
+                  <div class="dropdown-search"><input type="search" placeholder="Find a warehouse" aria-label="Find a warehouse"></div>
+                  <div class="multi-select-options">
+                    <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="portland"> Portland</label>
+                    <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="sacramento"> Sacramento</label>
+                    <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="denver"> Denver</label>
+                    <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="chicago"> Chicago</label>
+                    <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="atlanta"> Atlanta</label>
+                    <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="boston"> Boston</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <label class="filter-field">Shipping
+              <select class="form-select"><option>Any</option><option>Standard</option><option>Two-day</option><option>Overnight</option></select>
+            </label>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="ms-form" class="doc-subsection">
+      <h2 class="doc-subsection-title">Submitting the values</h2>
+      <p class="doc-section-desc">A <code>data-name</code> on the wrapper keeps a hidden field holding the chosen values joined with commas, so an ordinary form post carries them. Values with commas in them cannot survive that, so if yours might, listen for <code>webzicon:multiselect-change</code> and send the array instead. Pre-check the boxes saved last time: the trigger reads them on load, so the control shows the stored answer with no extra work.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: two are already chosen</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <label class="form-label" id="doc-ms2-label">Email me when an order is</label>
+            <div class="multi-select" data-multi-select data-name="alerts" id="doc-ms2">
+              <button type="button" class="dropdown-trigger multi-select-trigger" id="doc-ms2-trigger" aria-labelledby="doc-ms2-label doc-ms2-trigger" aria-describedby="doc-ms2-out">
+                <span class="placeholder">No emails</span>
+              </button>
+              <div class="dropdown-menu hidden">
+                <div class="multi-select-options">
+                  <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="placed" checked> Placed</label>
+                  <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="shipped" checked> Shipped</label>
+                  <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="delayed"> Delayed</label>
+                  <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="returned"> Returned</label>
+                </div>
+              </div>
+            </div>
+            <p class="form-help" id="doc-ms2-out">Would submit: placed,shipped</p>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="ms-sizes" class="doc-subsection">
+      <h2 class="doc-subsection-title">Sizes</h2>
+      <p class="doc-section-desc">The trigger is a field's height by default, so it lines up with an input or select beside it. <code>.multi-select-sm</code> and <code>.multi-select-lg</code> on the wrapper match <code>.form-input-sm</code> and <code>.form-input-lg</code>.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: each size</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields stack">
+            <span class="sr-only" id="doc-ms-sz-label">Order status</span>
+            <span class="doc-size doc-size-block"><span class="multi-select multi-select-sm" data-multi-select><button type="button" class="dropdown-trigger multi-select-trigger" id="doc-ms-sz-sm" aria-labelledby="doc-ms-sz-label doc-ms-sz-sm"><span class="placeholder">Any status</span></button><span class="dropdown-menu hidden"><span class="multi-select-options"><label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="New"> New</label><label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="Shipped"> Shipped</label></span></span></span><span class="doc-size-tag">multi-select-sm</span></span>
+            <span class="doc-size doc-size-block"><span class="multi-select" data-multi-select><button type="button" class="dropdown-trigger multi-select-trigger" id="doc-ms-sz-md" aria-labelledby="doc-ms-sz-label doc-ms-sz-md"><span class="placeholder">Any status</span></button><span class="dropdown-menu hidden"><span class="multi-select-options"><label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="New"> New</label><label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="Shipped"> Shipped</label></span></span></span><span class="doc-size-tag doc-size-default">default</span></span>
+            <span class="doc-size doc-size-block"><span class="multi-select multi-select-lg" data-multi-select><button type="button" class="dropdown-trigger multi-select-trigger" id="doc-ms-sz-lg" aria-labelledby="doc-ms-sz-label doc-ms-sz-lg"><span class="placeholder">Any status</span></button><span class="dropdown-menu hidden"><span class="multi-select-options"><label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="New"> New</label><label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="Shipped"> Shipped</label></span></span></span><span class="doc-size-tag">multi-select-lg</span></span>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="ms-states" class="doc-subsection">
+      <h2 class="doc-subsection-title">States</h2>
+      <p class="doc-section-desc">Set <code>aria-invalid="true"</code> on the trigger for an error, which draws the red border a field gets, and link the message with <code>aria-describedby</code>. A disabled trigger takes the disabled field colors and cannot open.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: an error and a disabled one</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields stack">
+            <div class="form-group">
+              <label class="form-label" id="doc-ms-err-label">Ship to regions</label>
+              <div class="multi-select" data-multi-select>
+                <button type="button" class="dropdown-trigger multi-select-trigger" id="doc-ms-err-trigger" aria-labelledby="doc-ms-err-label doc-ms-err-trigger" aria-invalid="true" aria-describedby="doc-ms-err-msg">
+                  <span class="placeholder">No regions</span>
+                </button>
+                <div class="dropdown-menu hidden">
+                  <div class="multi-select-options">
+                    <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="west"> West</label>
+                    <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="central"> Central</label>
+                    <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="east"> East</label>
+                  </div>
+                </div>
+              </div>
+              <p class="form-error" id="doc-ms-err-msg">Choose at least one region to ship to.</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" id="doc-ms-dis-label">Payment methods</label>
+              <div class="multi-select" data-multi-select>
+                <button type="button" class="dropdown-trigger multi-select-trigger" id="doc-ms-dis-trigger" aria-labelledby="doc-ms-dis-label doc-ms-dis-trigger" aria-describedby="doc-ms-dis-help" disabled>
+                  <span class="placeholder">Card, Invoice</span>
+                </button>
+                <div class="dropdown-menu hidden">
+                  <div class="multi-select-options">
+                    <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="Card" checked> Card</label>
+                    <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="Invoice" checked> Invoice</label>
+                  </div>
+                </div>
+              </div>
+              <p class="form-help" id="doc-ms-dis-help">Priya Shah sets the payment methods in Accounts.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ms-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The panel is built from real checkboxes rather than a listbox with invented multi-select semantics, which is the important decision here. Checkboxes announce their own checked state, toggle with <kbd>Space</kbd>, and never leave any doubt about whether choosing one replaced the last, the failure that makes multi-select listboxes so hard to use. The arrow keys are a shortcut on top, not a new model to learn.</p>
+    <p class="doc-section-desc">Name the trigger with <code>aria-labelledby</code> pointing at the visible label and then at the trigger itself, so its name is the field followed by the selection you can see, such as "Order status Packing, Shipped". The label alone would drop the visible text, which fails WCAG 2.5.3 (Label in Name). Select all and Clear announce what they did, and <kbd>Escape</kbd> closes the panel and puts focus back where it started.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Attributes &amp; API</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;label class="form-label" id="status-label"&gt;Order status&lt;/label&gt;
+&lt;div class="multi-select" data-multi-select data-select-all data-name="statuses"&gt;
+    &lt;button type="button" class="dropdown-trigger multi-select-trigger"
+            id="status-trigger" aria-labelledby="status-label status-trigger"&gt;
+        &lt;span class="placeholder"&gt;Any status&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;div class="dropdown-menu hidden"&gt;
+        &lt;div class="multi-select-options"&gt;
+            &lt;label class="form-checkbox-label"&gt;
+                &lt;input type="checkbox" class="form-checkbox" value="Packing"&gt; Packing
+            &lt;/label&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- sizes: class="multi-select multi-select-sm" or multi-select-lg --&gt;
+
+el.addEventListener('webzicon:multiselect-change', (event) =&gt; {
+    event.detail.values;   // ['Packing', 'Shipped']
+});</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var root = document.getElementById('doc-ms2');
+    var out = document.getElementById('doc-ms2-out');
+    if (!root || !out) return;
+    root.addEventListener('webzicon:multiselect-change', function () {
+      var hidden = root.querySelector('input[type="hidden"]');
+      out.textContent = 'Would submit: ' + (hidden && hidden.value ? hidden.value : '(nothing)');
+    });
+  });
+</script>

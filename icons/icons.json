@@ -1,0 +1,417 @@
+{
+  "$description": "Source of truth for webzicon-icons.css. Each entry maps a library icon name (the class is icon-<name>) to an outline glyph file in one of the pinned sources below: <set>/<from>.svg inside the source package. An entry without \"source\" uses defaultSource. \"mirror\": true marks an icon that points along the line of text (back, forward, undo, send), which the stylesheet mirrors in right-to-left text. Heroicons is the primary set; Lucide supplies only meanings Heroicons does not draw. Names describe what the icon means in an application, not what it depicts, so an icon can be redrawn later without renaming every use. build/icons.mjs reads this file; never edit webzicon-icons.css by hand. Procedures: maintainer_guide.md.",
+  "defaultSource": "heroicons",
+  "sources": {
+    "heroicons": {
+      "package": "heroicons",
+      "version": "2.2.0",
+      "set": "24/outline",
+      "url": "https://heroicons.com"
+    },
+    "lucide": {
+      "package": "lucide-static",
+      "version": "1.84.0",
+      "set": "icons",
+      "url": "https://lucide.dev"
+    }
+  },
+  "groups": [
+    {
+      "title": "Database objects",
+      "icons": [
+        { "name": "database", "from": "circle-stack", "label": "Database" },
+        { "name": "schema", "from": "folder", "label": "Schema" },
+        { "name": "table", "from": "table-cells", "label": "Table" },
+        { "name": "view", "from": "eye", "label": "View" },
+        { "name": "column", "from": "view-columns", "label": "Column" },
+        { "name": "primary-key", "from": "key", "label": "Primary key" },
+        { "name": "foreign-key", "from": "link", "label": "Foreign key" },
+        { "name": "index", "from": "bars-arrow-down", "label": "Index" },
+        { "name": "constraint", "from": "shield-check", "label": "Constraint" },
+        { "name": "procedure", "from": "code-bracket", "label": "Stored procedure" },
+        { "name": "function", "from": "variable", "label": "Function" },
+        { "name": "trigger", "from": "bolt", "label": "Trigger" },
+        { "name": "synonym", "from": "arrows-right-left", "label": "Synonym" },
+        { "name": "type", "from": "cube", "label": "User-defined type" },
+        { "name": "sequence", "from": "numbered-list", "label": "Sequence" },
+        { "name": "query", "from": "document-magnifying-glass", "label": "Query" },
+        { "name": "dependency", "from": "share", "label": "Dependency" }
+      ]
+    },
+    {
+      "title": "Servers and connections",
+      "icons": [
+        { "name": "server", "from": "server", "label": "Server" },
+        { "name": "servers", "from": "server-stack", "label": "Servers" },
+        { "name": "connected", "from": "link", "label": "Connected" },
+        { "name": "disconnected", "from": "link-slash", "label": "Disconnected" },
+        { "name": "environment", "from": "globe-alt", "label": "Environment" },
+        { "name": "locked", "from": "lock-closed", "label": "Locked" },
+        { "name": "terminal", "from": "command-line", "label": "Terminal" },
+        { "name": "hard-drive", "from": "hard-drive", "source": "lucide", "label": "Hard drive" },
+        { "name": "network", "from": "network", "source": "lucide", "label": "Network" },
+        { "name": "cloud", "from": "cloud", "label": "Cloud" },
+        { "name": "cloud-upload", "from": "cloud-arrow-up", "label": "Upload to cloud" },
+        { "name": "cloud-download", "from": "cloud-arrow-down", "label": "Download from cloud" },
+        { "name": "offline", "from": "signal-slash", "label": "Offline" },
+        { "name": "web", "from": "globe-alt", "label": "Web, web API" },
+        { "name": "container", "from": "container", "source": "lucide", "label": "Container" },
+        { "name": "sync", "from": "cloud-sync", "source": "lucide", "label": "Sync", "keywords": ["synchronize", "offline"] }
+      ]
+    },
+    {
+      "title": "Jobs and schedules",
+      "icons": [
+        { "name": "job", "from": "clock", "label": "Job" },
+        { "name": "schedule", "from": "calendar-days", "label": "Schedule" },
+        { "name": "step", "from": "arrow-turn-down-right", "label": "Step" },
+        { "name": "run", "from": "play", "label": "Run" },
+        { "name": "pause", "from": "pause", "label": "Pause" },
+        { "name": "stop", "from": "stop", "label": "Stop" },
+        { "name": "history", "from": "rotate-ccw-clock", "source": "lucide", "label": "History" },
+        { "name": "queue", "from": "queue-list", "label": "Queue" },
+        { "name": "date", "from": "calendar", "label": "Date" },
+        { "name": "timer", "from": "timer", "source": "lucide", "label": "Timer" },
+        { "name": "timeline", "from": "chart-gantt", "source": "lucide", "label": "Timeline" },
+        { "name": "due-date", "from": "calendar-clock", "source": "lucide", "label": "Due date", "keywords": ["deadline", "sla"] },
+        { "name": "repeat", "from": "arrow-path-rounded-square", "label": "Repeat or recurring", "keywords": ["loop", "recurring"] },
+        { "name": "date-range", "from": "calendar-date-range", "label": "Date range", "keywords": ["period", "from to"] }
+      ]
+    },
+    {
+      "title": "Actions",
+      "icons": [
+        { "name": "add", "from": "plus", "label": "Add" },
+        { "name": "edit", "from": "pencil-square", "label": "Edit" },
+        { "name": "delete", "from": "trash", "label": "Delete" },
+        { "name": "copy", "from": "document-duplicate", "label": "Copy" },
+        { "name": "clipboard", "from": "clipboard-document", "label": "Clipboard" },
+        { "name": "close", "from": "x-mark", "label": "Close" },
+        { "name": "check", "from": "check", "label": "Check" },
+        { "name": "search", "from": "magnifying-glass", "label": "Search" },
+        { "name": "filter", "from": "funnel", "label": "Filter" },
+        { "name": "sort", "from": "arrows-up-down", "label": "Sort" },
+        { "name": "refresh", "from": "arrow-path", "label": "Refresh" },
+        { "name": "download", "from": "arrow-down-tray", "label": "Download" },
+        { "name": "external", "from": "arrow-top-right-on-square", "label": "Open externally", "mirror": true },
+        { "name": "archive", "from": "archive-box", "label": "Archive" },
+        { "name": "bookmark", "from": "bookmark", "label": "Bookmark" },
+        { "name": "favorite", "from": "star", "label": "Favorite" },
+        { "name": "save", "from": "save", "source": "lucide", "label": "Save", "keywords": ["floppy disk"] },
+        { "name": "undo", "from": "arrow-uturn-left", "label": "Undo", "mirror": true },
+        { "name": "redo", "from": "arrow-uturn-right", "label": "Redo", "mirror": true },
+        { "name": "remove", "from": "minus", "label": "Remove" },
+        { "name": "remove-circle", "from": "minus-circle", "label": "Remove (circled)" },
+        { "name": "share", "from": "share", "label": "Share" },
+        { "name": "link", "from": "link", "label": "Link" },
+        { "name": "unlink", "from": "link-slash", "label": "Unlink" },
+        { "name": "send", "from": "paper-airplane", "label": "Send", "mirror": true },
+        { "name": "print", "from": "printer", "label": "Print" },
+        { "name": "zoom-in", "from": "magnifying-glass-plus", "label": "Zoom in" },
+        { "name": "zoom-out", "from": "magnifying-glass-minus", "label": "Zoom out" },
+        { "name": "maximize", "from": "arrows-pointing-out", "label": "Maximize" },
+        { "name": "minimize", "from": "arrows-pointing-in", "label": "Minimize" },
+        { "name": "shuffle", "from": "shuffle", "source": "lucide", "label": "Shuffle" },
+        { "name": "pin", "from": "pin", "source": "lucide", "label": "Pin" },
+        { "name": "drag-handle", "from": "grip-vertical", "source": "lucide", "label": "Drag handle" },
+        { "name": "magic", "from": "wand-sparkles", "source": "lucide", "label": "Magic" },
+        { "name": "restore", "from": "archive-restore", "source": "lucide", "label": "Restore", "keywords": ["undelete", "recover", "unarchive"] },
+        { "name": "add-circle", "from": "plus-circle", "label": "Add (circled)", "keywords": ["plus", "new"] },
+        { "name": "clear-filter", "from": "funnel-x", "source": "lucide", "label": "Clear filters", "keywords": ["reset filters"] }
+      ]
+    },
+    {
+      "title": "Navigation",
+      "icons": [
+        { "name": "home", "from": "home", "label": "Home" },
+        { "name": "menu", "from": "bars-3", "label": "Menu" },
+        { "name": "more", "from": "ellipsis-vertical", "label": "More actions" },
+        { "name": "more-horizontal", "from": "ellipsis-horizontal", "label": "More (horizontal)" },
+        { "name": "back", "from": "arrow-left", "label": "Back", "mirror": true },
+        { "name": "forward", "from": "arrow-right", "label": "Forward", "mirror": true },
+        { "name": "move-up", "from": "arrow-up", "label": "Move up" },
+        { "name": "move-down", "from": "arrow-down", "label": "Move down" },
+        { "name": "chevron-up", "from": "chevron-up", "label": "Chevron up" },
+        { "name": "chevron-down", "from": "chevron-down", "label": "Chevron down" },
+        { "name": "chevron-left", "from": "chevron-left", "label": "Chevron left", "mirror": true },
+        { "name": "chevron-right", "from": "chevron-right", "label": "Chevron right", "mirror": true },
+        { "name": "select", "from": "chevron-up-down", "label": "Select" },
+        { "name": "first", "from": "chevron-double-left", "label": "First", "mirror": true },
+        { "name": "last", "from": "chevron-double-right", "label": "Last", "mirror": true },
+        { "name": "expand-all", "from": "chevron-double-down", "label": "Expand all" },
+        { "name": "folder-open", "from": "folder-open", "label": "Open folder" },
+        { "name": "grid", "from": "squares-2x2", "label": "Grid view" },
+        { "name": "list", "from": "list-bullet", "label": "List view", "mirror": true },
+        { "name": "tree", "from": "list-tree", "source": "lucide", "label": "Tree view" },
+        { "name": "location", "from": "map-pin", "label": "Location" },
+        { "name": "map", "from": "map", "label": "Map" },
+        { "name": "board", "from": "square-kanban", "source": "lucide", "label": "Board view", "keywords": ["kanban", "columns"] },
+        { "name": "sidebar", "from": "panel-left", "source": "lucide", "label": "Show or hide sidebar", "mirror": true, "keywords": ["panel", "drawer"] },
+        { "name": "details-panel", "from": "panel-right", "source": "lucide", "label": "Show or hide details panel", "mirror": true, "keywords": ["inspector", "panel"] },
+        { "name": "collapse-all", "from": "chevron-double-up", "label": "Collapse all", "keywords": ["fold"] }
+      ]
+    },
+    {
+      "title": "Status",
+      "icons": [
+        { "name": "info", "from": "information-circle", "label": "Information" },
+        { "name": "success", "from": "check-circle", "label": "Success" },
+        { "name": "warning", "from": "exclamation-triangle", "label": "Warning" },
+        { "name": "error", "from": "x-circle", "label": "Error" },
+        { "name": "alert", "from": "exclamation-circle", "label": "Alert" },
+        { "name": "help", "from": "question-mark-circle", "label": "Help" },
+        { "name": "notification", "from": "bell", "label": "Notification" },
+        { "name": "notifications-off", "from": "bell-slash", "label": "Notifications off" },
+        { "name": "priority", "from": "flag", "label": "Priority" },
+        { "name": "verified", "from": "check-badge", "label": "Verified" },
+        { "name": "no-results", "from": "search-x", "source": "lucide", "label": "No results" },
+        { "name": "update", "from": "arrow-up-circle", "label": "Update available" },
+        { "name": "pending", "from": "hourglass", "source": "lucide", "label": "Pending", "keywords": ["waiting", "in progress"] },
+        { "name": "blocked", "from": "no-symbol", "label": "Blocked", "keywords": ["denied", "banned", "not allowed"] },
+        { "name": "snooze", "from": "bell-snooze", "label": "Snooze", "keywords": ["remind later", "mute"] },
+        { "name": "approval", "from": "stamp", "source": "lucide", "label": "Approval", "keywords": ["approve", "sign off"] }
+      ]
+    },
+    {
+      "title": "Files and documents",
+      "icons": [
+        { "name": "folder", "from": "folder", "label": "Folder" },
+        { "name": "new-folder", "from": "folder-plus", "label": "New folder" },
+        { "name": "new-document", "from": "document-plus", "label": "New document" },
+        { "name": "file-download", "from": "document-arrow-down", "label": "Download file" },
+        { "name": "upload", "from": "arrow-up-tray", "label": "Upload" },
+        { "name": "import", "from": "arrow-down-on-square", "label": "Import" },
+        { "name": "export", "from": "arrow-up-on-square", "label": "Export" },
+        { "name": "attachment", "from": "paper-clip", "label": "Attachment" },
+        { "name": "docs", "from": "book-open", "label": "Documentation" },
+        { "name": "checklist", "from": "clipboard-document-list", "label": "Checklist" },
+        { "name": "task-done", "from": "clipboard-document-check", "label": "Task done" },
+        { "name": "checkbox-checked", "from": "square-check", "source": "lucide", "label": "Checked" },
+        { "name": "checkbox-unchecked", "from": "square", "source": "lucide", "label": "Unchecked" },
+        { "name": "file-code", "from": "file-code", "source": "lucide", "label": "Source-code file" },
+        { "name": "discover", "from": "folder-search", "source": "lucide", "label": "Discover files" },
+        { "name": "no-file", "from": "file-question-mark", "source": "lucide", "label": "No file behind the record" },
+        { "name": "document", "from": "document-text", "label": "Document" },
+        { "name": "tag", "from": "tag", "label": "Tag" },
+        { "name": "hash", "from": "hashtag", "label": "Number" },
+        { "name": "checkbox-indeterminate", "from": "square-minus", "source": "lucide", "label": "Partly checked", "keywords": ["mixed", "some selected"] },
+        { "name": "draft", "from": "file-pen-line", "source": "lucide", "label": "Draft", "keywords": ["unsaved", "writing"] },
+        { "name": "spreadsheet", "from": "file-spreadsheet", "source": "lucide", "label": "Spreadsheet", "keywords": ["csv", "excel", "export"] }
+      ]
+    },
+    {
+      "title": "Text editing",
+      "icons": [
+        { "name": "bold", "from": "bold", "label": "Bold" },
+        { "name": "italic", "from": "italic", "label": "Italic" },
+        { "name": "heading-1", "from": "h1", "label": "Heading 1" },
+        { "name": "heading-2", "from": "h2", "label": "Heading 2" },
+        { "name": "heading-3", "from": "h3", "label": "Heading 3" },
+        { "name": "heading-4", "from": "heading-4", "source": "lucide", "label": "Heading 4" },
+        { "name": "heading-5", "from": "heading-5", "source": "lucide", "label": "Heading 5" },
+        { "name": "heading-6", "from": "heading-6", "source": "lucide", "label": "Heading 6" },
+        { "name": "quote", "from": "quote", "source": "lucide", "label": "Quote" },
+        { "name": "palette", "from": "swatch", "label": "Palette" },
+        { "name": "style", "from": "paint-brush", "label": "Style" },
+        { "name": "keyboard", "from": "keyboard", "source": "lucide", "label": "Keyboard" },
+        { "name": "underline", "from": "underline", "label": "Underline" },
+        { "name": "strikethrough", "from": "strikethrough", "label": "Strikethrough" },
+        { "name": "numbered-list", "from": "numbered-list", "label": "Numbered list", "keywords": ["ordered"] },
+        { "name": "bulleted-list", "from": "list-bullet", "label": "Bulleted list", "mirror": true, "keywords": ["unordered"] },
+        { "name": "pick-color", "from": "eye-dropper", "label": "Pick a color from the screen", "keywords": ["eyedropper"] }
+      ]
+    },
+    {
+      "title": "Communication",
+      "icons": [
+        { "name": "email", "from": "envelope", "label": "Email" },
+        { "name": "inbox", "from": "inbox", "label": "Inbox" },
+        { "name": "comment", "from": "chat-bubble-left", "label": "Comment" },
+        { "name": "chat", "from": "chat-bubble-left-right", "label": "Chat" },
+        { "name": "phone", "from": "phone", "label": "Phone" },
+        { "name": "mobile", "from": "device-phone-mobile", "label": "Mobile" },
+        { "name": "microphone", "from": "microphone", "label": "Microphone" },
+        { "name": "reply", "from": "reply", "source": "lucide", "label": "Reply", "mirror": true, "keywords": ["respond", "answer"] },
+        { "name": "mention", "from": "at-symbol", "label": "Mention", "keywords": ["at", "tag someone"] },
+        { "name": "note", "from": "sticky-note", "source": "lucide", "label": "Note", "keywords": ["memo", "internal", "sticky"] },
+        { "name": "add-reaction", "from": "face-slightly-smiling-plus", "source": "lucide", "label": "Add reaction", "keywords": ["emoji", "react"] },
+        { "name": "mark-read", "from": "envelope-open", "label": "Mark as read", "keywords": ["opened", "seen"] },
+        { "name": "mark-unread", "from": "mail-dot", "source": "lucide", "label": "Mark as unread", "keywords": ["new", "unseen"] }
+      ]
+    },
+    {
+      "title": "Media",
+      "icons": [
+        { "name": "image", "from": "photo", "label": "Image" },
+        { "name": "camera", "from": "camera", "label": "Camera" },
+        { "name": "video", "from": "film", "label": "Video" },
+        { "name": "music", "from": "musical-note", "label": "Music" },
+        { "name": "play-media", "from": "play-circle", "label": "Play media" },
+        { "name": "previous", "from": "backward", "label": "Previous" },
+        { "name": "next", "from": "forward", "label": "Next" },
+        { "name": "sound-on", "from": "speaker-wave", "label": "Sound on" },
+        { "name": "sound-off", "from": "speaker-x-mark", "label": "Sound off" },
+        { "name": "display", "from": "tv", "label": "Display" }
+      ]
+    },
+    {
+      "title": "People and access",
+      "icons": [
+        { "name": "user", "from": "user", "label": "User" },
+        { "name": "users", "from": "users", "label": "Users" },
+        { "name": "add-user", "from": "user-plus", "label": "Add user" },
+        { "name": "account", "from": "user-circle", "label": "Account" },
+        { "name": "team", "from": "user-group", "label": "Team" },
+        { "name": "sign-in", "from": "arrow-right-end-on-rectangle", "label": "Sign in", "mirror": true },
+        { "name": "sign-out", "from": "arrow-right-start-on-rectangle", "label": "Sign out", "mirror": true },
+        { "name": "unlocked", "from": "lock-open", "label": "Unlocked" },
+        { "name": "security", "from": "shield-check", "label": "Security" },
+        { "name": "credential", "from": "key", "label": "Credential" },
+        { "name": "handshake", "from": "handshake", "source": "lucide", "label": "Agreement" },
+        { "name": "premium", "from": "crown", "source": "lucide", "label": "Premium" },
+        { "name": "organization", "from": "building-office", "label": "Organization" },
+        { "name": "work", "from": "briefcase", "label": "Work" },
+        { "name": "education", "from": "academic-cap", "label": "Education" },
+        { "name": "id-card", "from": "identification", "label": "ID card" },
+        { "name": "fingerprint", "from": "finger-print", "label": "Fingerprint" },
+        { "name": "security-off", "from": "shield-off", "source": "lucide", "label": "Protection switched off" },
+        { "name": "audit-log", "from": "scroll-text", "source": "lucide", "label": "Audit log", "keywords": ["activity", "trail"] },
+        { "name": "remove-user", "from": "user-minus", "label": "Remove user", "keywords": ["member", "revoke"] },
+        { "name": "permissions", "from": "shield-user", "source": "lucide", "label": "Permissions and roles", "keywords": ["roles", "access"] },
+        { "name": "security-warning", "from": "shield-exclamation", "label": "Security alert", "keywords": ["risk", "vulnerability"] }
+      ]
+    },
+    {
+      "title": "Development",
+      "icons": [
+        { "name": "code", "from": "code-bracket", "label": "Code" },
+        { "name": "git-branch", "from": "git-branch", "source": "lucide", "label": "Branch" },
+        { "name": "git-commit", "from": "git-commit-horizontal", "source": "lucide", "label": "Commit" },
+        { "name": "pull-request", "from": "git-pull-request", "source": "lucide", "label": "Pull request" },
+        { "name": "compare", "from": "git-compare", "source": "lucide", "label": "Compare" },
+        { "name": "fork", "from": "git-fork", "source": "lucide", "label": "Fork" },
+        { "name": "webhook", "from": "webhook", "source": "lucide", "label": "Webhook" },
+        { "name": "plug", "from": "plug", "source": "lucide", "label": "Integration" },
+        { "name": "workflow", "from": "workflow", "source": "lucide", "label": "Workflow" },
+        { "name": "package", "from": "cube", "label": "Software package", "keywords": ["module", "library", "npm"] },
+        { "name": "extension", "from": "puzzle-piece", "label": "Extension" },
+        { "name": "cpu", "from": "cpu-chip", "label": "Processor" },
+        { "name": "tools", "from": "wrench", "label": "Tools" },
+        { "name": "maintenance", "from": "wrench-screwdriver", "label": "Maintenance" },
+        { "name": "route", "from": "route", "source": "lucide", "label": "Route" },
+        { "name": "build", "from": "hammer", "source": "lucide", "label": "Build or pipeline run" },
+        { "name": "blocks", "from": "blocks", "source": "lucide", "label": "Building blocks, component library" },
+        { "name": "bolt", "from": "bolt", "label": "Speed, power, event trigger" },
+        { "name": "bug", "from": "bug-ant", "label": "Bug", "keywords": ["issue", "defect"] }
+      ]
+    },
+    {
+      "title": "Insight and AI",
+      "icons": [
+        { "name": "dashboard", "from": "rectangle-group", "label": "Dashboard" },
+        { "name": "layers", "from": "square-3-stack-3d", "label": "Layers" },
+        { "name": "chart", "from": "chart-bar", "label": "Chart" },
+        { "name": "pie-chart", "from": "chart-pie", "label": "Pie chart" },
+        { "name": "trend-up", "from": "arrow-trending-up", "label": "Trending up" },
+        { "name": "activity", "from": "presentation-chart-line", "label": "Activity" },
+        { "name": "radar", "from": "radar", "source": "lucide", "label": "Radar chart" },
+        { "name": "target", "from": "target", "source": "lucide", "label": "Target" },
+        { "name": "idea", "from": "light-bulb", "label": "Idea" },
+        { "name": "ai", "from": "sparkles", "label": "AI" },
+        { "name": "bot", "from": "bot", "source": "lucide", "label": "Bot" },
+        { "name": "brain", "from": "brain", "source": "lucide", "label": "Intelligence" },
+        { "name": "trend-down", "from": "arrow-trending-down", "label": "Trending down", "keywords": ["decrease", "falling"] },
+        { "name": "report", "from": "document-chart-bar", "label": "Report", "keywords": ["analytics", "summary"] }
+      ]
+    },
+    {
+      "title": "Weather",
+      "icons": [
+        { "name": "weather-clear", "from": "sun", "source": "lucide", "label": "Clear", "keywords": ["sunny"] },
+        { "name": "weather-cloudy", "from": "cloud", "source": "lucide", "label": "Cloudy", "keywords": ["overcast"] },
+        { "name": "weather-partly-cloudy", "from": "cloud-sun", "source": "lucide", "label": "Partly cloudy" },
+        { "name": "weather-rain", "from": "cloud-rain", "source": "lucide", "label": "Rain" },
+        { "name": "weather-snow", "from": "cloud-snow", "source": "lucide", "label": "Snow" },
+        { "name": "weather-storm", "from": "cloud-lightning", "source": "lucide", "label": "Storm" },
+        { "name": "weather-fog", "from": "cloud-fog", "source": "lucide", "label": "Fog" },
+        { "name": "weather-wind", "from": "wind", "source": "lucide", "label": "Wind" },
+        { "name": "humidity", "from": "droplet", "source": "lucide", "label": "Humidity" },
+        { "name": "sunrise", "from": "sunrise", "source": "lucide", "label": "Sunrise" },
+        { "name": "sunset", "from": "sunset", "source": "lucide", "label": "Sunset" },
+        { "name": "temperature", "from": "thermometer", "source": "lucide", "label": "Temperature", "keywords": ["degrees", "heat"] }
+      ]
+    },
+    {
+      "title": "Everyday life",
+      "icons": [
+        { "name": "car", "from": "car", "source": "lucide", "label": "Car" },
+        { "name": "flight", "from": "plane", "source": "lucide", "label": "Flight" },
+        { "name": "restaurant", "from": "utensils", "source": "lucide", "label": "Restaurant" },
+        { "name": "medication", "from": "pill", "source": "lucide", "label": "Medication" },
+        { "name": "fitness", "from": "dumbbell", "source": "lucide", "label": "Fitness" },
+        { "name": "launch", "from": "rocket-launch", "label": "Launch" },
+        { "name": "award", "from": "trophy", "label": "Award" },
+        { "name": "owner", "from": "crown", "source": "lucide", "label": "Owner or lead" },
+        { "name": "birthday", "from": "cake", "label": "Birthday" },
+        { "name": "health", "from": "heart", "label": "Health" },
+        { "name": "hot", "from": "fire", "label": "Popular" },
+        { "name": "legal", "from": "scale", "label": "Legal" },
+        { "name": "language", "from": "language", "label": "Language" }
+      ]
+    },
+    {
+      "title": "Commerce",
+      "icons": [
+        { "name": "cart", "from": "shopping-cart", "label": "Cart" },
+        { "name": "shopping", "from": "shopping-bag", "label": "Shopping" },
+        { "name": "payment", "from": "credit-card", "label": "Payment" },
+        { "name": "money", "from": "banknotes", "label": "Money" },
+        { "name": "wallet", "from": "wallet", "label": "Wallet" },
+        { "name": "bank", "from": "building-library", "label": "Bank" },
+        { "name": "gift", "from": "gift", "label": "Gift" },
+        { "name": "shipping", "from": "truck", "label": "Shipping" },
+        { "name": "qr-code", "from": "qr-code", "label": "QR code" },
+        { "name": "scan", "from": "viewfinder-circle", "label": "Scan" },
+        { "name": "invoice", "from": "receipt-text", "source": "lucide", "label": "Invoice", "keywords": ["bill", "receipt"] },
+        { "name": "refund", "from": "receipt-refund", "label": "Refund or return", "keywords": ["return", "money back"] },
+        { "name": "product", "from": "package", "source": "lucide", "label": "Product or parcel", "keywords": ["box", "parcel", "goods", "item"] },
+        { "name": "delivered", "from": "package-check", "source": "lucide", "label": "Delivered", "keywords": ["shipment", "received"] },
+        { "name": "discount", "from": "percent-badge", "label": "Discount", "keywords": ["coupon", "promotion", "sale"] }
+      ]
+    },
+    {
+      "title": "Support and feedback",
+      "icons": [
+        { "name": "support", "from": "lifebuoy", "label": "Support" },
+        { "name": "ticket", "from": "ticket", "label": "Ticket" },
+        { "name": "rating", "from": "star", "label": "Rating" },
+        { "name": "helpful", "from": "hand-thumb-up", "label": "Helpful" },
+        { "name": "not-helpful", "from": "hand-thumb-down", "label": "Not helpful" },
+        { "name": "mood-good", "from": "face-smile", "label": "Good mood" },
+        { "name": "mood-bad", "from": "face-frown", "label": "Bad mood" },
+        { "name": "announcement", "from": "megaphone", "label": "Announcement" },
+        { "name": "news", "from": "newspaper", "label": "News" },
+        { "name": "feed", "from": "rss", "label": "Feed" }
+      ]
+    },
+    {
+      "title": "Settings and display",
+      "icons": [
+        { "name": "settings", "from": "cog-6-tooth", "label": "Settings" },
+        { "name": "show", "from": "eye", "label": "Show" },
+        { "name": "hide", "from": "eye-slash", "label": "Hide" },
+        { "name": "theme-light", "from": "sun", "label": "Light theme" },
+        { "name": "theme-dark", "from": "moon", "label": "Dark theme" },
+        { "name": "theme-system", "from": "computer-desktop", "label": "System theme" },
+        { "name": "page", "from": "window", "label": "Page or screen" },
+        { "name": "layout", "from": "rectangle-group", "label": "Layout" },
+        { "name": "theme-contrast", "from": "contrast", "source": "lucide", "label": "High-contrast theme" },
+        { "name": "motion-full", "from": "play-circle", "label": "Full motion" },
+        { "name": "motion-reduced", "from": "pause-circle", "label": "Reduced motion" },
+        { "name": "view-options", "from": "adjustments-horizontal", "label": "View options", "keywords": ["display", "density", "columns", "sliders"] },
+        { "name": "font-size", "from": "a-large-small", "source": "lucide", "label": "Text size", "keywords": ["font", "zoom text"] },
+        { "name": "accessibility", "from": "accessibility", "source": "lucide", "label": "Accessibility", "keywords": ["a11y"] }
+      ]
+    }
+  ]
+}

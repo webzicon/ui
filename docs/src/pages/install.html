@@ -1,0 +1,257 @@
+<section id="install" class="doc-section">
+  <h2 class="doc-section-title">Installation</h2>
+  <p class="doc-section-desc">One stylesheet and two optional scripts, with no build step and no package manager. Only the stylesheet is required. <code>theme.js</code> remembers each reader's display choices, and <code>webzicon-ui.js</code> is the behavior layer for the components that need one; a page that uses neither is a perfectly ordinary way to use the library. Each file comes readable and minified, and the <a href="#install-packages">packages</a> hold the same library split into a core and optional parts, for an application that wants to load less.</p>
+  <p class="doc-section-desc">There is nothing to compile, because the files you download are the built files. They are generated from the design tokens and published as they are, so what you download is what runs.</p>
+
+  <div id="install-download" class="doc-subsection">
+    <h2 class="doc-subsection-title">Download the files</h2>
+    <p class="doc-section-desc">Take the stylesheet, then add the others only if you want what they do. Nothing breaks if you leave them out: components that need the script simply wait for it, rather than appearing and failing. Each link saves the file; use the readable copy while you build and the minified one in production.</p>
+    <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Files to download and what each one does">
+      <table class="doc-prop-table doc-install-files">
+        <thead><tr><th scope="col">File</th><th scope="col">Needed</th><th scope="col">What it does</th><th scope="col">Download</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code>webzicon-ui.css</code></td>
+            <td>Yes</td>
+            <td class="desc">Every component, all three themes, six accents and four styles. {{CSS_ONLY_COUNT}} of the {{COMPONENT_PAGES}} components need nothing else. For a smaller page, take core and the <a href="#install-packages">packages</a> you use instead.</td>
+            <td class="doc-install-links"><a class="link-download" href="../webzicon-ui.css" download>Readable <span class="link-meta">({{SIZE:webzicon-ui.css}})</span></a><a class="link-download" href="../webzicon-ui.min.css" download>Minified <span class="link-meta">({{SIZE:webzicon-ui.min.css}})</span></a></td>
+          </tr>
+          <tr>
+            <td><code>theme.js</code></td>
+            <td>Optional</td>
+            <td class="desc">Remembers the reader's theme, accent, style, color recipe, motion, text size, reading font and density on their device, follows the system setting until they choose (the stylesheet alone follows the system light or dark setting too), and applies the choices before the first paint so nobody sees a flash of the wrong theme. {{GZ:theme.min.js}} minified and gzipped.</td>
+            <td class="doc-install-links"><a class="link-download" href="../theme.js" download>Readable <span class="link-meta">({{SIZE:theme.js}})</span></a><a class="link-download" href="../theme.min.js" download>Minified <span class="link-meta">({{SIZE:theme.min.js}})</span></a></td>
+          </tr>
+          <tr>
+            <td><code>fonts/</code></td>
+            <td>With <code>theme.js</code></td>
+            <td class="desc">The Hyperlegible <a href="typography.html#typ-choose">reading font</a>, Atkinson Hyperlegible Next under the SIL Open Font License. Put the folder beside <code>theme.js</code>, which loads a file from it only when a reader picks that font. Skip it if you don't offer the reading font choice.</td>
+            <td class="doc-install-links"><a class="link-download" href="../fonts/atkinson-hyperlegible-next.woff2" download>Regular <span class="link-meta">({{SIZE:fonts/atkinson-hyperlegible-next.woff2}})</span></a><a class="link-download" href="../fonts/atkinson-hyperlegible-next-latin-ext.woff2" download>Regular, extended <span class="link-meta">({{SIZE:fonts/atkinson-hyperlegible-next-latin-ext.woff2}})</span></a><a class="link-download" href="../fonts/atkinson-hyperlegible-next-italic.woff2" download>Italic <span class="link-meta">({{SIZE:fonts/atkinson-hyperlegible-next-italic.woff2}})</span></a><a class="link-download" href="../fonts/atkinson-hyperlegible-next-italic-latin-ext.woff2" download>Italic, extended <span class="link-meta">({{SIZE:fonts/atkinson-hyperlegible-next-italic-latin-ext.woff2}})</span></a><a class="link-download" href="../fonts/OFL.txt" download>License <span class="link-meta">({{SIZE:fonts/OFL.txt}})</span></a></td>
+          </tr>
+          <tr>
+            <td><code>webzicon-ui.js</code></td>
+            <td>Optional</td>
+            <td class="desc">The behavior layer: dialogs, menus, dropdowns, comboboxes, the date picker and everything else that needs keyboard handling and focus management. {{GZ:webzicon-ui.min.js}} minified and gzipped.</td>
+            <td class="doc-install-links"><a class="link-download" href="../webzicon-ui.js" download>Readable <span class="link-meta">({{SIZE:webzicon-ui.js}})</span></a><a class="link-download" href="../webzicon-ui.min.js" download>Minified <span class="link-meta">({{SIZE:webzicon-ui.min.js}})</span></a></td>
+          </tr>
+          <tr>
+            <td><code>webzicon-ui.d.ts</code></td>
+            <td>Optional</td>
+            <td class="desc">TypeScript declarations for the script, so your editor and compiler check your calls and event handlers. See <a href="#install-typescript">TypeScript</a> below.</td>
+            <td class="doc-install-links"><a class="link-download" href="../webzicon-ui.d.ts" download>Declarations <span class="link-meta">({{SIZE:webzicon-ui.d.ts}})</span></a></td>
+          </tr>
+          <tr>
+            <td><code>webzicon-icons.css</code></td>
+            <td>Optional</td>
+            <td class="desc">The <a href="icons.html">icon set</a>: one class per icon, drawn in the current text color, with no JavaScript. Link it after <code>webzicon-ui.css</code>. Heroicons glyphs (MIT) and a few Lucide glyphs (ISC), whose notices are in the file's header.</td>
+            <td class="doc-install-links"><a class="link-download" href="../webzicon-icons.css" download>Readable <span class="link-meta">({{SIZE:webzicon-icons.css}})</span></a><a class="link-download" href="../webzicon-icons.min.css" download>Minified <span class="link-meta">({{SIZE:webzicon-icons.min.css}})</span></a></td>
+          </tr>
+          <tr>
+            <td><code>webzicon-icons.json</code></td>
+            <td>Optional</td>
+            <td class="desc">The icon catalog: every icon's name, label, group and search keywords, for an application that lists the icons, such as an <a href="icons.html#icons-picker">icon picker</a>. Import it or serve it yourself; the library's script never fetches it.</td>
+            <td class="doc-install-links"><a class="link-download" href="../webzicon-icons.json" download>Catalog <span class="link-meta">({{SIZE:webzicon-icons.json}})</span></a></td>
+          </tr>
+          <tr>
+            <td><code>webzicon-brands.css</code></td>
+            <td>Optional</td>
+            <td class="desc"><a href="brand-logos.html">Brand logos</a> for the services an application links to, in the text color or their official color where it stays visible. Every logo is a trademark of its owner, whose guidelines apply.</td>
+            <td class="doc-install-links"><a class="link-download" href="../webzicon-brands.css" download>Readable <span class="link-meta">({{SIZE:webzicon-brands.css}})</span></a><a class="link-download" href="../webzicon-brands.min.css" download>Minified <span class="link-meta">({{SIZE:webzicon-brands.min.css}})</span></a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="doc-section-desc">Put them in your project beside your own assets, in <code>wwwroot/css/</code>, <code>static/</code>, <code>public/</code> or wherever yours live, and commit them with your code. That is the recommended route for anything real: your build stops depending on somebody else's uptime, your application looks the same next year as it does today, and upgrading becomes a deliberate change with a diff you can read. Every component page says which of these files it needs, in the line under its title, so you can decide per component rather than up front.</p>
+    <p class="doc-section-desc">If you keep a record beside the copied files of which version they came from, as a sync script might, give it a name ending in <code>.pin.json</code>, such as <code>webzicon-ui.pin.json</code>. The library will never ship a file with that ending, so a later release can't overwrite your record or be overwritten by it.</p>
+    <p class="doc-section-desc">Leave the copied files out of your own linters and formatters, the way you would any vendored code: add their folder to your ESLint, Stylelint and Prettier ignore lists, and if your <code>.editorconfig</code> trims whitespace or fixes line endings for every file, add a section for that folder that turns those rules off. The library follows its own style rules, and reformatting the copies would turn every upgrade diff into noise.</p>
+    <p class="doc-section-desc">There is no npm package yet. When there is, this page will say so.</p>
+  </div>
+
+  <div id="install-order" class="doc-subsection">
+    <h2 class="doc-subsection-title">Where each one goes</h2>
+    <p class="doc-section-desc">The stylesheet and <code>theme.js</code> belong in the <code>&lt;head&gt;</code>, and <code>theme.js</code> must be a plain script rather than a deferred one. That is what lets it apply the saved theme before the first paint; deferring it shows a flash of the light theme on every load to anybody who chose dark, which is exactly what it exists to prevent.</p>
+    <p class="doc-section-desc"><code>webzicon-ui.js</code> goes at the end of the body, after the markup it sets up. Your own stylesheet goes after the library's, so your rules win. With the files in place, the <a href="starter.html">starter page</a> gives you a complete page to save beside them, with the theme switch, a layout and a working dialog already wired up.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">HTML</span></div>
+      <pre data-sample="keep">&lt;head&gt;
+    &lt;link rel="stylesheet" href="/css/webzicon-ui.css"&gt;
+    &lt;script src="/js/theme.js"&gt;&lt;/script&gt;
+    &lt;link rel="stylesheet" href="/css/your-overrides.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    …
+    &lt;script src="/js/webzicon-ui.js"&gt;&lt;/script&gt;
+&lt;/body&gt;</pre>
+    </div>
+  </div>
+
+  <div id="install-verify" class="doc-subsection">
+    <h2 class="doc-subsection-title">Check that it worked</h2>
+    <p class="doc-section-desc">Paste this somewhere in the page. You should see a primary button in the accent color beside an outlined one, both with rounded corners and a visible focus ring when you tab to them. If they look like plain browser buttons, the stylesheet isn't loading and the path is wrong.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">What it should look like</span></div>
+      <div class="doc-example-preview">
+        <div class="cluster">
+          <button type="button" class="btn btn-primary">Save changes</button>
+          <button type="button" class="btn btn-outline">Cancel</button>
+          <span class="badge badge-green">Installed</span>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <p class="doc-section-desc">To confirm the optional pieces: if <code>theme.js</code> is loading, <code>WebziconTheme.current()</code> in the browser console returns a theme name, and if <code>webzicon-ui.js</code> is loading, <code>WebziconUI</code> is defined. A missing file shows as a 404 in the network tab rather than failing silently.</p>
+  </div>
+
+  <div id="install-cdn" class="doc-subsection">
+    <h2 class="doc-subsection-title">Trying it from a CDN</h2>
+    <p class="doc-section-desc">One line is enough to see whether the library suits you, with nothing to download. jsDelivr serves the file straight from a tagged release on GitHub. For a real project, download the files instead, so your pages never depend on a third-party server.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">HTML</span></div>
+      <pre data-sample="keep">&lt;link rel="stylesheet" href="{{CDN_URL}}/webzicon-ui.css"&gt;
+
+&lt;button class="btn btn-primary"&gt;Save changes&lt;/button&gt;</pre>
+    </div>
+    <p class="doc-section-desc">Pin the version, as that address does. An unpinned address follows the default branch, so an unrelated commit could change how your application looks without anybody deciding it should. A CDN is for trying the library out and for prototypes; for anything you are responsible for, download the files and commit them.</p>
+  </div>
+
+  <div id="install-razor" class="doc-subsection">
+    <h2 class="doc-subsection-title">A worked example: ASP.NET Razor Pages</h2>
+    <p class="doc-section-desc">Nothing here is specific to one framework: the library is CSS and two plain scripts, so it works anywhere HTML does. I spell it out because a shared layout file is where most projects wire it up. <code>asp-append-version="true"</code> adds a fingerprint of each file to its address, which the next section explains.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">_Layout.cshtml</span></div>
+      <pre data-sample="keep">&lt;head&gt;
+    &lt;link rel="stylesheet" href="~/css/webzicon-ui.min.css" asp-append-version="true" /&gt;
+    &lt;script src="~/js/theme.min.js" asp-append-version="true"&gt;&lt;/script&gt;
+    &lt;link rel="stylesheet" href="~/css/site.css" asp-append-version="true" /&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    @RenderBody()
+    &lt;script src="~/js/webzicon-ui.min.js" asp-append-version="true"&gt;&lt;/script&gt;
+    @await RenderSectionAsync("Scripts", required: false)
+&lt;/body&gt;</pre>
+    </div>
+    <p class="doc-section-desc">Put the files in <code>wwwroot/css/</code> and <code>wwwroot/js/</code>, and the <code>fonts</code> folder in <code>wwwroot/js/fonts/</code>, beside <code>theme.js</code>. The same shape works for a Django template, a Rails layout, a static site or a single HTML file on disk.</p>
+  </div>
+
+  <div id="install-cache" class="doc-subsection">
+    <h2 class="doc-subsection-title">After an upgrade: make browsers fetch the new files</h2>
+    <p class="doc-section-desc">The files keep the same names in every release, so <code>webzicon-ui.min.css</code> from version 0.57 and from version 0.58 share one address. A browser, or a CDN in front of your site, that cached the old copy can go on using it after you upgrade, and a reader then gets the new markup with the old styles. Change each file's address whenever its content changes, and the browser has to fetch it again.</p>
+    <p class="doc-section-desc">Most server frameworks do this for you. Razor's <code>asp-append-version="true"</code>, shown above, adds a hash of the file's content, and a bundler such as Vite renames files by their content when it builds. On a plain static site, add the version to the address yourself, as below, and change it when you upgrade.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">HTML on a static site: the version in the address</span></div>
+      <pre data-sample="keep">&lt;link rel="stylesheet" href="/css/webzicon-ui.min.css?v={{VERSION}}"&gt;
+&lt;script src="/js/theme.min.js?v={{VERSION}}"&gt;&lt;/script&gt;
+…
+&lt;script src="/js/webzicon-ui.min.js?v={{VERSION}}"&gt;&lt;/script&gt;</pre>
+    </div>
+  </div>
+
+  <div id="install-packages" class="doc-subsection">
+    <h2 class="doc-subsection-title">Smaller pages: minified files and packages</h2>
+    <p class="doc-section-desc">Every file ships twice: readable (<code>webzicon-ui.css</code>) and minified for production (<code>webzicon-ui.min.css</code>), with the comments and spacing taken out. The minified pair is about half the size over the wire, so use it on any page people actually load, and keep the readable files for reading.</p>
+    <p class="doc-section-desc">The all-in-one files carry every component, which a typical application does not use. The <code>packages/</code> folder holds the same library split up: <code>webzicon-core</code>, with the themes and the components almost every application needs, and optional packages for the rest, each a CSS file, a script, or both. Core alone, stylesheet and script together, is {{CORE_SHARE}} of the minified all-in-one pair over the wire. The sizes below are measured by the build from the files it ships, gzipped the way a server sends them. A package for a heavier component, such as the property grid or the color picker, adds its weight only to the pages that include it, so what a page loads is a choice rather than everything along for the ride.</p>
+    {{FILE_SIZES}}
+    <p class="doc-section-desc">The <a href="packages.html">Packages</a> page lists every package with the components it holds and what it weighs, and it works out which packages a page needs from the components you tick.</p>
+    <p class="doc-section-desc">Download the packages you want from the <a href="packages.html#pkg-all">Packages</a> page, which links each one, and put them in your own asset folders, as the example below does with <code>css/</code> and <code>js/</code>. Link core first, then the packages you need, in any order, except that a package that names another must come after it. The scripts follow the same rule. A package script loaded after the page has started still initializes the components already on it, so lazy-loading one on demand works too.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">A data-heavy application: core, forms and tables</span></div>
+      <pre data-sample="keep">&lt;link rel="stylesheet" href="css/webzicon-core.min.css"&gt;
+&lt;link rel="stylesheet" href="css/webzicon-forms.min.css"&gt;
+&lt;link rel="stylesheet" href="css/webzicon-data.min.css"&gt;
+&lt;script src="js/theme.min.js"&gt;&lt;/script&gt;
+…
+&lt;script src="js/webzicon-core.min.js"&gt;&lt;/script&gt;
+&lt;script src="js/webzicon-forms.min.js"&gt;&lt;/script&gt;
+&lt;script src="js/webzicon-data.min.js"&gt;&lt;/script&gt;</pre>
+    </div>
+    <p class="doc-section-desc">Use either the all-in-one files or the packages on a page, never both. The packages render exactly what the all-in-one files render; the test suite compares the two element by element. The size of every file has a budget the build enforces, so the library cannot quietly grow.</p>
+  </div>
+
+  <div id="install-lifecycle" class="doc-subsection">
+    <h2 class="doc-subsection-title">Frameworks that own the DOM: init, destroy, observe</h2>
+    <p class="doc-section-desc"><code>webzicon-ui.js</code> wires every component it finds when the page loads. A framework that adds and removes markup afterwards, such as Blazor, HTMX, Turbo or a hand-rolled single-page app, needs three more calls, and they are the whole lifecycle contract.</p>
+    <p class="doc-section-desc"><code>WebziconUI.init(root)</code> initializes <code>root</code> and everything inside it. The root element itself counts, so you can pass the component's own element rather than a wrapper. Calling it twice on the same markup does nothing the second time: every initialized node carries <code>data-wz-ready</code>, and every component checks for it.</p>
+    <p class="doc-section-desc"><code>WebziconUI.destroy(root)</code> is the undo. It removes the document- and window-level listeners, observers and timers that components inside <code>root</code> registered, runs any instance <code>destroy</code> they expose, and clears the <code>data-wz-ready</code> markers so the nodes count as fresh markup again. Listeners a component put on its own element need no undo; they go when the node goes. What <code>destroy</code> does not do is restore markup a component restructured (a sortable header's button, a built table of contents), so when that matters, replace the node rather than re-initializing it.</p>
+    <p class="doc-section-desc"><code>WebziconUI.observe(root)</code> does both for you. It first initializes whatever is already inside <code>root</code>, then watches it with a <code>MutationObserver</code> and calls <code>init</code> on every subtree that arrives and <code>destroy</code> on every subtree that leaves; <code>unobserve(root)</code> stops it. One call at startup covers a whole application, which is the simplest wiring for Blazor Server, where the renderer patches the DOM on every circuit update. Because it initializes existing content first, it does not matter that the framework has already rendered, or replaced the prerendered page, by the time you call it.</p>
+    <p class="doc-section-desc"><code>WebziconUI.refresh(root)</code> is for the other direction: when the framework changes a component's state or content itself and the script needs to re-read it. Most of the time you will not need it, because the library keeps component state in classes and ARIA attributes that your framework can set directly. A tab or segmented button group's sliding indicator follows when you set <code>aria-selected</code> or <code>aria-pressed</code> on an item, and the radio-based segmented control and theme switch place their pill from whichever radio is checked, entirely in CSS. Call <code>refresh</code> after a change the script cannot see, such as replacing a component's items wholesale.</p>
+    <p class="doc-section-desc">Exits need one more thing from a framework: the element has to stay in the page until its exit has played. <code>WebziconUI.modal.close(id)</code> (and <code>drawer.close</code>) returns a promise that resolves when the closing transition is over, so you await it before unmounting the dialog. <code>WebziconUI.leave(element)</code> does the same for anything else you are about to remove, such as a toast, a card or a panel: it plays the library's dismissal fade and resolves when it is done, leaving the node for you to remove. Both resolve at once under reduced motion, because there is nothing to wait for.</p>
+    <p class="doc-section-desc">Two more parts of the contract matter to React and Blazor. A framework that owns the shell renders the resizable drawer's splitter itself, as <code>&lt;div class="shell-splitter shell-splitter-left"&gt;&lt;/div&gt;</code> inside <code>.app-shell</code>, and the script adopts it rather than inserting a node the framework does not know about. And <code>WebziconUI.codeBlock.tokens(code, language)</code> returns the highlighted tokens as <code>{ text, className }</code> pairs without touching the DOM, so a component can render them itself instead of letting <code>codeBlock.highlight</code> rewrite an element the framework owns.</p>
+    <p class="doc-section-desc">In JSX, watch the <code>data-</code> attributes that work by being present. React writes a bare <code>data-modal-close</code> as <code>data-modal-close="true"</code>, and it writes <code>data-autocomplete-strict={false}</code> as <code>"false"</code>, which still counts as present and turns the option on. Leave the attribute out to turn it off, with <code>data-autocomplete-strict={strict || undefined}</code>. The attributes that take an optional value, <code>data-modal-close</code> and <code>data-mega-full</code>, treat <code>"true"</code> as no value. <code>data-toc-title</code> does not, because its value is the text it shows, so write <code>data-toc-title=""</code> to remove the header.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">Blazor Server: App.razor or a startup script</span></div>
+      <pre data-sample="keep">&lt;script src="js/webzicon-ui.js"&gt;&lt;/script&gt;
+&lt;script&gt;WebziconUI.observe(document.body);&lt;/script&gt;</pre>
+    </div>
+    <p class="doc-section-desc">Prefer finer control? Call <code>WebziconUI.init(element)</code> from <code>OnAfterRenderAsync</code> when <code>firstRender</code> is true and <code>WebziconUI.destroy(element)</code> from <code>DisposeAsync</code>, through a small JavaScript interop wrapper. Either way, remember that a moved node keeps its element listeners but loses its document-level ones until <code>init</code> runs on it again.</p>
+  </div>
+
+  <div id="install-typescript" class="doc-subsection">
+    <h2 class="doc-subsection-title">TypeScript</h2>
+    <p class="doc-section-desc"><code>webzicon-ui.d.ts</code> ships beside <code>webzicon-ui.js</code>, with a copy in <code>packages/</code>. Copy it with the script and include it in your compilation, and <code>window.WebziconUI</code> is typed: every namespace and method, the per-element APIs such as <code>element.wzCombo</code>, and every <code>webzicon:*</code> event, so <code>addEventListener('webzicon:modal-close', …)</code> on an element, the document or the window gives you a typed <code>event.detail</code>. The file is generated from the script by the same code that writes this site's JavaScript reference, so the two always agree.</p>
+    <p class="doc-section-desc">The script itself is untyped JavaScript, so the declarations type what its names make certain, such as elements, strings, booleans and the event details, and leave the rest as <code>any</code> rather than guess. Options objects are <code>WebziconUI.Options</code>, a plain object type; each component's page lists its options. With the core plus packages, a namespace exists only once its package has loaded. The file has no imports or exports, so list it in your configuration rather than importing it.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">tsconfig.json: include the copied declarations</span></div>
+      <pre data-sample="keep">{
+  "include": ["src", "public/vendor/webzicon/webzicon-ui.d.ts"]
+}</pre>
+    </div>
+    <p class="doc-section-desc">The path is wherever your sync puts the library's files. TypeScript then checks your calls and event handlers against the library; for example, <code>WebziconUI.toast.show(42)</code> fails because a toast message is a string.</p>
+  </div>
+
+  <div id="install-customizing" class="doc-subsection">
+    <h2 class="doc-subsection-title">Customizing: component, variant, app class</h2>
+    <p class="doc-section-desc">The library is built so that most of an application needs no CSS of its own. Each component carries the shared rules for size, spacing, color, type and behavior, so <code>btn</code> already looks and works like every other button in every app that uses the library. A variant such as <code>btn-primary</code> or <code>btn-danger</code> is a short, standard modifier the library defines once. When your application really needs something different, add your own class in your own stylesheet and put it beside the library's: <code>class="btn btn-primary btn-order"</code>.</p>
+    <p class="doc-section-desc">Your class wins without a fight. Every library rule sits inside a CSS cascade layer (<code>@layer webzicon.tokens</code>, <code>webzicon.base</code>, <code>webzicon.components</code>, <code>webzicon.icons</code>, <code>webzicon.utilities</code>), and a rule outside any layer beats every layered rule regardless of specificity. So the rule below changes the order button without <code>!important</code> and without a longer selector than the library's. It also means your stylesheet can show an element the library's <code>.hidden</code> hides, for example from a breakpoint up.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">Your application's stylesheet, loaded after the library</span></div>
+      <pre data-sample="keep">.btn-order {
+    min-width: 10rem;
+    background-color: var(--status-success-solid-bg);
+}</pre>
+    </div>
+    <p class="doc-section-desc">Build with the tokens (<code>var(--space-4)</code>, <code>var(--text-sm)</code>, <code>var(--surface-raised)</code>) rather than literal values, so your classes follow every theme, accent and text size the way the components do. Adopt first and customize second: use the components as built, accept their spacing and proportions, and add a class only where your design truly differs. A difference too large for a class of your own, or the same class appearing in app after app, is a sign that the library is missing a component or a variant, and worth raising as a request rather than solving in each app. The library deliberately ships no spacing, margin or flex utility classes for the same reason: they would bring back the long <code>class</code> attributes it exists to avoid.</p>
+    <h3 class="doc-subsection-title">Alongside another framework's layers</h3>
+    <p class="doc-section-desc">When the page also runs a framework that uses cascade layers, such as Tailwind during a migration, you decide where the library sits in the order. Name <code>webzicon</code> in your own <code>@layer</code> statement, before anything loads, and the library's layers file themselves under it. Then import the library plainly. Do not wrap it with <code>@import … layer(webzicon)</code>: the library already names its layers, so the wrapper nests them a second time, as <code>webzicon.webzicon.tokens</code> and so on. It still works, but every layer name you read in the browser's tools is then one level deeper than the documentation says.</p>
+    <p class="doc-section-desc">Layers settle which rule wins, not which name means what. The library's names have no prefix and never will, so some overlap with the other framework's: Tailwind's <code>.hidden</code> and <code>.container</code>, or Bootstrap's <code>.btn</code>, <code>.card</code> and <code>.modal</code>. Where both define a class, an element gets both sets of rules, so move a screen over whole rather than mixing the two frameworks on one element, and treat the shared page as a step in the migration rather than a place to stay.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">Your entry stylesheet, with another framework beside the library</span></div>
+      <pre data-sample="keep">/* the whole order, first; the library slots its own layers into "webzicon" */
+@layer theme, base, webzicon, components, utilities;
+
+@import url("vendor/webzicon/webzicon-ui.css");   /* no layer() wrapper */
+@import "tailwindcss";</pre>
+    </div>
+    <p class="doc-section-desc">The <code>@layer</code> statement has to come first, which CSS allows even before an <code>@import</code>. Where you put <code>webzicon</code> decides who wins between the two frameworks: before the other framework's <code>utilities</code>, as here, means a utility class can still adjust a library component while you migrate. Your own unlayered rules beat both, as above. With <code>&lt;link&gt;</code> tags instead of imports, put the same statement in a <code>&lt;style&gt;</code> element before the links.</p>
+  </div>
+
+  <div id="install-upgrade" class="doc-subsection">
+    <h2 class="doc-subsection-title">Upgrading</h2>
+    <p class="doc-section-desc">Replace the files, change their addresses as described in <a href="#install-cache">After an upgrade</a>, and read the <a href="changelog.html">Changelog</a>. Because you committed the files, the upgrade arrives as a diff you can review rather than as a surprise, and reverting it is one commit.</p>
+    <p class="doc-section-desc">Within a major version, nothing you rely on is removed or renamed, so a patch or minor upgrade needs no changes to your markup. <a href="changelog.html#cl-versions">How versions work</a> on the Changelog page says what counts as the public surface and how a name that has to change is handled.</p>
+  </div>
+
+  <div id="install-privacy" class="doc-subsection">
+    <h2 class="doc-subsection-title">Privacy: what the library stores</h2>
+    <p class="doc-section-desc">The stylesheet stores nothing, and neither the stylesheet nor the scripts make requests to anyone else's server. There are no cookies, no analytics and no tracking, on this documentation site or in an application that only includes the library. What the scripts keep, they keep on the reader's own device, in the browser's <code>localStorage</code>, and only after someone makes a choice. The table lists every key.</p>
+    <div class="doc-table-scroll" tabindex="0" role="region" aria-label="What the library stores on the device">
+      <table class="doc-prop-table doc-install-keys">
+        <thead><tr><th scope="col">Key</th><th scope="col">Written by</th><th scope="col">What it holds</th><th scope="col">Removed when</th></tr></thead>
+        <tbody>
+          <tr><td><code>webzicon-ui-theme</code></td><td><code>theme.js</code></td><td class="desc">Light, dark or high contrast</td><td class="desc">The reader picks System</td></tr>
+          <tr><td><code>webzicon-ui-motion</code></td><td><code>theme.js</code></td><td class="desc">Full or reduced motion</td><td class="desc">The reader picks System</td></tr>
+          <tr><td><code>webzicon-ui-font</code></td><td><code>theme.js</code></td><td class="desc">The reading font</td><td class="desc">The reader picks System</td></tr>
+          <tr><td><code>webzicon-ui-density</code></td><td><code>theme.js</code></td><td class="desc">Compact density</td><td class="desc">The reader picks Comfortable</td></tr>
+          <tr><td><code>webzicon-ui-accent</code></td><td><code>theme.js</code></td><td class="desc">The accent color</td><td class="desc">Kept; holds the last choice</td></tr>
+          <tr><td><code>webzicon-ui-style</code></td><td><code>theme.js</code></td><td class="desc">The style (corners, borders and shadows)</td><td class="desc">Kept; holds the last choice</td></tr>
+          <tr><td><code>webzicon-ui-recipe</code></td><td><code>theme.js</code></td><td class="desc">The color recipe</td><td class="desc">Kept; holds the last choice</td></tr>
+          <tr><td><code>webzicon-ui-font-size</code></td><td><code>theme.js</code></td><td class="desc">The text size</td><td class="desc">Kept; holds the last choice</td></tr>
+          <tr><td><code>webzicon-ui-resize-</code><em>key</em></td><td><code>webzicon-ui.js</code></td><td class="desc">A resizable drawer's width (<code>data-resize-persist="key"</code>), or a property grid's divider (<code>dividerPersistKey</code>)</td><td class="desc">Never; your application can remove it</td></tr>
+          <tr><td><code>webzicon-ui-split-</code><em>key</em></td><td><code>webzicon-ui.js</code></td><td class="desc">A splitter's position, when it has <code>data-splitter-persist="key"</code></td><td class="desc">Never; your application can remove it</td></tr>
+          <tr><td><code>webzicon-ui-tree-</code><em>key</em></td><td><code>webzicon-ui.js</code></td><td class="desc">Which groups of a tree are open, when it has <code>data-tree-persist="key"</code>; this site's Tree View page uses <code>webzicon-ui-tree-docs-order-documents</code></td><td class="desc">Never; your application can remove it</td></tr>
+          <tr><td><code>webzicon-ui-shortcuts-single-keys</code></td><td><code>webzicon-ui.js</code></td><td class="desc">That someone turned single-key shortcuts off in the keyboard shortcuts overlay</td><td class="desc">They turn them back on</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="doc-section-desc">When a reader picks the Hyperlegible <a href="typography.html#typ-choose">reading font</a>, <code>theme.js</code> loads its file from the <code>fonts</code> folder on your own server; nothing is fetched from anywhere else. A reader clears the stored choices by removing this site's data in the browser's settings. An application that offers the display choices, or persists sizes, open groups or the shortcuts switch, should name those keys in its own privacy note.</p>
+  </div>
+</section>

@@ -1,0 +1,563 @@
+<!-- ============================================================ -->
+<!--  TABLES                                                      -->
+<!-- ============================================================ -->
+<section id="tables" class="doc-section">
+  <h2 class="doc-section-title">Tables</h2>
+  <p class="doc-section-desc">Data tables with styled headers, sorting, selection, number columns and a paging bar. Wrap the table in <code>.table-container</code> for its frame and for sideways scrolling when the columns don't fit. While a container scrolls and holds nothing focusable, the script adds it to the tab order so keyboard users can scroll it, as a region named by the table's <code>&lt;caption&gt;</code> or <code>aria-label</code>. Without either, the name is "Scrollable table", so give the table one or set your own <code>aria-label</code> on the container.</p>
+
+  <div class="doc-example">
+    <div class="doc-example-header"><span class="doc-example-title">Order Desk: orders</span></div>
+    <div class="doc-example-preview">
+      <div class="table-container">
+        <table class="table table-stacked" id="doc-tb-orders" data-sortable>
+          <caption class="sr-only">Orders</caption>
+          <thead><tr>
+            <th scope="col" data-sort>Order</th>
+            <th scope="col" data-sort>Customer</th>
+            <th scope="col" data-sort>Placed</th>
+            <th scope="col" data-sort>Status</th>
+            <th scope="col" data-sort class="table-num">Items</th>
+            <th scope="col" data-sort class="table-num">Total</th>
+          </tr></thead>
+          <tbody>
+            <tr><td data-label="Order" class="text-primary">WZ-2026-0051</td><td data-label="Customer">Leila Ahmed</td><td data-label="Placed" data-sort-value="2026-11-26">Nov 26, 2026</td><td data-label="Status"><span class="badge badge-blue">Open</span></td><td data-label="Items" class="table-num">3</td><td data-label="Total" class="table-num" data-sort-value="129.50">$129.50</td></tr>
+            <tr><td data-label="Order" class="text-primary">WZ-2026-0050</td><td data-label="Customer">Daniel Bishop</td><td data-label="Placed" data-sort-value="2026-11-25">Nov 25, 2026</td><td data-label="Status"><span class="badge badge-blue">Open</span></td><td data-label="Items" class="table-num">1</td><td data-label="Total" class="table-num" data-sort-value="46.20">$46.20</td></tr>
+            <tr><td data-label="Order" class="text-primary">WZ-2026-0049</td><td data-label="Customer">Sana Chowdhury</td><td data-label="Placed" data-sort-value="2026-11-25">Nov 25, 2026</td><td data-label="Status"><span class="badge badge-amber">On hold</span></td><td data-label="Items" class="table-num">2</td><td data-label="Total" class="table-num" data-sort-value="212.00">$212.00</td></tr>
+            <tr><td data-label="Order" class="text-primary">WZ-2026-0048</td><td data-label="Customer">Rosa Delgado</td><td data-label="Placed" data-sort-value="2026-11-24">Nov 24, 2026</td><td data-label="Status"><span class="badge badge-green">Shipped</span></td><td data-label="Items" class="table-num">4</td><td data-label="Total" class="table-num" data-sort-value="318.40">$318.40</td></tr>
+            <tr><td data-label="Order" class="text-primary">WZ-2026-0047</td><td data-label="Customer">Kate Evans</td><td data-label="Placed" data-sort-value="2026-11-23">Nov 23, 2026</td><td data-label="Status"><span class="badge badge-green">Shipped</span></td><td data-label="Items" class="table-num">1</td><td data-label="Total" class="table-num" data-sort-value="31.40">$31.40</td></tr>
+            <tr><td data-label="Order" class="text-primary">WZ-2026-0046</td><td data-label="Customer">Leila Ahmed</td><td data-label="Placed" data-sort-value="2026-11-22">Nov 22, 2026</td><td data-label="Status"><span class="badge badge-green">Shipped</span></td><td data-label="Items" class="table-num">2</td><td data-label="Total" class="table-num" data-sort-value="99.00">$99.00</td></tr>
+            <tr><td data-label="Order" class="text-primary">WZ-2026-0045</td><td data-label="Customer">Daniel Bishop</td><td data-label="Placed" data-sort-value="2026-11-21">Nov 21, 2026</td><td data-label="Status"><span class="badge badge-gray">Canceled</span></td><td data-label="Items" class="table-num">1</td><td data-label="Total" class="table-num" data-sort-value="58.75">$58.75</td></tr>
+            <tr><td data-label="Order" class="text-primary">WZ-2026-0044</td><td data-label="Customer">Sana Chowdhury</td><td data-label="Placed" data-sort-value="2026-11-20">Nov 20, 2026</td><td data-label="Status"><span class="badge badge-green">Shipped</span></td><td data-label="Items" class="table-num">6</td><td data-label="Total" class="table-num" data-sort-value="1240.00">$1,240.00</td></tr>
+            <tr><td data-label="Order" class="text-primary">WZ-2026-0043</td><td data-label="Customer">Rosa Delgado</td><td data-label="Placed" data-sort-value="2026-11-19">Nov 19, 2026</td><td data-label="Status"><span class="badge badge-green">Shipped</span></td><td data-label="Items" class="table-num">2</td><td data-label="Total" class="table-num" data-sort-value="84.00">$84.00</td></tr>
+            <tr><td data-label="Order" class="text-primary">WZ-2026-0042</td><td data-label="Customer">Kate Evans</td><td data-label="Placed" data-sort-value="2026-11-18">Nov 18, 2026</td><td data-label="Status"><span class="badge badge-green">Shipped</span></td><td data-label="Items" class="table-num">3</td><td data-label="Total" class="table-num" data-sort-value="150.00">$150.00</td></tr>
+            <tr><td data-label="Order" class="text-primary">WZ-2026-0041</td><td data-label="Customer">Leila Ahmed</td><td data-label="Placed" data-sort-value="2026-11-16">Nov 16, 2026</td><td data-label="Status"><span class="badge badge-green">Shipped</span></td><td data-label="Items" class="table-num">1</td><td data-label="Total" class="table-num" data-sort-value="59.00">$59.00</td></tr>
+            <tr><td data-label="Order" class="text-primary">WZ-2026-0040</td><td data-label="Customer">Daniel Bishop</td><td data-label="Placed" data-sort-value="2026-11-14">Nov 14, 2026</td><td data-label="Status"><span class="badge badge-green">Shipped</span></td><td data-label="Items" class="table-num">2</td><td data-label="Total" class="table-num" data-sort-value="412.99">$412.99</td></tr>
+          </tbody>
+        </table>
+        <div class="table-pagination">
+          <span class="page-info" id="doc-tb-page-info" aria-live="polite">1–5 of 12</span>
+          <nav class="page-buttons" aria-label="Order pages" id="doc-tb-pages">
+            <button type="button" class="page-btn" data-page="prev" disabled>Previous</button>
+            <button type="button" class="page-btn" data-page="1" aria-label="Page 1" aria-current="page">1</button>
+            <button type="button" class="page-btn" data-page="2" aria-label="Page 2">2</button>
+            <button type="button" class="page-btn" data-page="3" aria-label="Page 3">3</button>
+            <button type="button" class="page-btn" data-page="next">Next</button>
+          </nav>
+        </div>
+      </div>
+    </div>
+    <div class="doc-example-code"><pre data-sample="keep">&lt;div class="table-container"&gt;
+    &lt;table class="table table-stacked" data-sortable&gt;
+        &lt;caption class="sr-only"&gt;Orders&lt;/caption&gt;
+        &lt;thead&gt;&lt;tr&gt;
+            &lt;th scope="col" data-sort&gt;Order&lt;/th&gt;
+            &lt;th scope="col" data-sort&gt;Customer&lt;/th&gt;
+            &lt;th scope="col" data-sort&gt;Placed&lt;/th&gt;
+            &lt;th scope="col" data-sort&gt;Status&lt;/th&gt;
+            &lt;th scope="col" data-sort class="table-num"&gt;Items&lt;/th&gt;
+            &lt;th scope="col" data-sort class="table-num"&gt;Total&lt;/th&gt;
+        &lt;/tr&gt;&lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;
+                &lt;td data-label="Order" class="text-primary"&gt;WZ-2026-0051&lt;/td&gt;
+                &lt;td data-label="Customer"&gt;Leila Ahmed&lt;/td&gt;
+                &lt;td data-label="Placed" data-sort-value="2026-11-26"&gt;Nov 26, 2026&lt;/td&gt;
+                &lt;td data-label="Status"&gt;&lt;span class="badge badge-blue"&gt;Open&lt;/span&gt;&lt;/td&gt;
+                &lt;td data-label="Items" class="table-num"&gt;3&lt;/td&gt;
+                &lt;td data-label="Total" class="table-num" data-sort-value="129.50"&gt;$129.50&lt;/td&gt;
+            &lt;/tr&gt;
+            …
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+    &lt;div class="table-pagination"&gt;
+        &lt;span class="page-info" aria-live="polite"&gt;1–5 of 12&lt;/span&gt;
+        &lt;nav class="page-buttons" aria-label="Order pages"&gt;
+            &lt;button type="button" class="page-btn" disabled&gt;Previous&lt;/button&gt;
+            &lt;button type="button" class="page-btn" aria-label="Page 1" aria-current="page"&gt;1&lt;/button&gt;
+            &lt;button type="button" class="page-btn" aria-label="Page 2"&gt;2&lt;/button&gt;
+            &lt;button type="button" class="page-btn" aria-label="Page 3"&gt;3&lt;/button&gt;
+            &lt;button type="button" class="page-btn"&gt;Next&lt;/button&gt;
+        &lt;/nav&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</pre></div>
+  </div>
+  <p class="doc-section-desc">Click a header to sort, or page through the orders. The paging is the application's: the bar only draws the buttons, and a few lines of script on this page show five rows at a time and go back to the first page after a sort. On a phone the same table becomes a card per order.</p>
+
+  <div id="tables-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a table for records that share the same fields, where people compare values down a column, sort, or select rows. Add sorting, selection, expandable rows or row navigation as the screen needs them.</p>
+    <p class="doc-section-desc">For the details of a single record as label and value pairs, use a <a href="summary-list.html">summary list</a>, and for settings someone edits in place, a <a href="property-grid.html">property grid</a>. When each item is a line of text with an action or two rather than a set of columns, a <a href="list-group.html">list group</a> or <a href="cards.html">cards</a> read better, especially on a phone. For a long list of cards or search results rather than a table, use <a href="pagination.html">pagination</a> on its own.</p>
+  </div>
+
+  <div id="table-variants" class="doc-subsection">
+    <h2 class="doc-subsection-title">Sorting, stripes and density</h2>
+    <p class="doc-section-desc">Composable table upgrades: <code>.table-striped</code> zebra rows, <code>.table-compact</code> density for data-heavy screens, and <code>.table-sticky</code> on the container to pin the header while rows scroll inside <code>--table-max-height</code> (20rem unless you set it). Adding <code>data-sortable</code> to the table and <code>data-sort</code> to header cells makes them sortable: webzicon-ui.js wraps each header in a button, manages <code>aria-sort</code>, sorts numerically where the values allow, and fires <code>webzicon:sort-change</code>. A sortable header stays on one line, so its arrow stays beside its word, and a narrow table scrolls sideways instead.</p>
+    <p class="doc-section-desc">A cell sorts by its text unless it carries <code>data-sort-value</code>, which sorts by that instead. Use it wherever the text is written for people rather than for ordering: "3 days ago", "$1.2k", "Q3 2026". An ISO date or a plain number in the attribute sorts correctly while the cell keeps the wording you want people to read.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: click a header</span></div>
+      <div class="doc-example-preview">
+        <div class="table-container table-sticky" style="--table-max-height: 13rem">
+          <table class="table table-striped table-compact" data-sortable>
+            <caption class="sr-only">Orders by region</caption>
+            <thead><tr><th scope="col" data-sort>Region</th><th scope="col" data-sort class="table-num">Orders</th><th scope="col" data-sort class="table-num">On time</th><th scope="col" data-sort>Last order</th></tr></thead>
+            <tbody>
+              <tr><td>Southwest</td><td class="table-num">412</td><td class="table-num">89%</td><td data-sort-value="2026-11-26">2 days ago</td></tr>
+              <tr><td>Northeast</td><td class="table-num">238</td><td class="table-num">93%</td><td data-sort-value="2026-11-28">Today</td></tr>
+              <tr><td>Northwest</td><td class="table-num">105</td><td class="table-num">78%</td><td data-sort-value="2026-11-02">26 days ago</td></tr>
+              <tr><td>Southeast</td><td class="table-num">301</td><td class="table-num">91%</td><td data-sort-value="2026-11-21">Last week</td></tr>
+              <tr><td>Central</td><td class="table-num">894</td><td class="table-num">85%</td><td data-sort-value="2026-11-27">Yesterday</td></tr>
+              <tr><td>Mountain</td><td class="table-num">187</td><td class="table-num">88%</td><td data-sort-value="2026-08-14">Aug 14</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;div class="table-container table-sticky" style="--table-max-height: 13rem"&gt;
+    &lt;table class="table table-striped table-compact" data-sortable&gt;
+        &lt;caption class="sr-only"&gt;Orders by region&lt;/caption&gt;
+        &lt;thead&gt;&lt;tr&gt;
+            &lt;th scope="col" data-sort&gt;Region&lt;/th&gt;
+            &lt;th scope="col" data-sort class="table-num"&gt;Orders&lt;/th&gt;
+            &lt;th scope="col" data-sort class="table-num"&gt;On time&lt;/th&gt;
+            &lt;th scope="col" data-sort&gt;Last order&lt;/th&gt;
+        &lt;/tr&gt;&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+            &lt;td&gt;Southwest&lt;/td&gt;
+            &lt;td class="table-num"&gt;412&lt;/td&gt;
+            &lt;td class="table-num"&gt;89%&lt;/td&gt;
+            &lt;td data-sort-value="2026-11-26"&gt;2 days ago&lt;/td&gt;
+        &lt;/tr&gt;…&lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/div&gt;</pre></div>
+    </div>
+  </div>
+
+  <div id="table-advanced" class="doc-subsection">
+    <h2 class="doc-subsection-title">Selection and expansion</h2>
+    <p class="doc-section-desc"><strong>Row selection</strong> (<code>data-selectable</code>): a labeled <code>.table-select-all</code> checkbox drives the labeled <code>.table-select-row</code> checkboxes, with an indeterminate state and a <code>webzicon:selection-change</code> event. A <a href="bulk-action-bar.html">bulk action bar</a> with <code>data-bulk-for</code> pointing at the table counts the selection and holds what to do with it. <strong>Expandable rows</strong> (<code>data-expandable</code>): a <code>.table-expand-btn</code> toggles the <code>.table-detail-row</code> after it, with <code>aria-expanded</code> and <code>aria-controls</code> set for you. Give the expand column's header hidden words, such as "Details", so the column has a name.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: select orders, open one</span></div>
+      <div class="doc-example-preview">
+        <div class="stack-sm doc-tb-fill">
+          <div class="bulk-bar" data-bulk-for="#doc-tb-select" data-bulk-label="{n} orders selected" data-bulk-label-one="{n} order selected" data-bulk-hint="Select orders to mark them shipped or print their packing slips.">
+            <span class="bulk-count">0 orders selected</span>
+            <div class="bulk-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-doc-tb-bulk="Marked shipped">Mark shipped</button>
+              <button type="button" class="btn btn-outline btn-sm" data-doc-tb-bulk="Printed packing slips for">Print packing slips</button>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" data-bulk-clear>Clear selection</button>
+          </div>
+          <div class="table-container">
+            <table class="table" id="doc-tb-select" data-selectable data-expandable>
+              <caption class="sr-only">Open orders</caption>
+              <thead><tr>
+                <th class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-all" aria-label="Select all orders"></th>
+                <th scope="col">Order</th><th scope="col">Customer</th><th scope="col" class="table-num">Total</th><th scope="col"><span class="sr-only">Details</span></th>
+              </tr></thead>
+              <tbody>
+                <tr>
+                  <td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select order WZ-2026-0051"></td>
+                  <td class="text-nowrap">WZ-2026-0051</td><td>Leila Ahmed</td><td class="table-num">$129.50</td>
+                  <td><button type="button" class="btn-icon btn-sm table-expand-btn" aria-label="Details for order WZ-2026-0051"><svg class="chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg></button></td>
+                </tr>
+                <tr class="table-detail-row hidden"><td colspan="5">Linen apron ×2 · Cedar cutting board ×1 · Packing: Kim Lee</td></tr>
+                <tr>
+                  <td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select order WZ-2026-0050"></td>
+                  <td class="text-nowrap">WZ-2026-0050</td><td>Daniel Bishop</td><td class="table-num">$46.20</td>
+                  <td><button type="button" class="btn-icon btn-sm table-expand-btn" aria-label="Details for order WZ-2026-0050"><svg class="chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg></button></td>
+                </tr>
+                <tr class="table-detail-row hidden"><td colspan="5">Stoneware mug ×1 · Packing: not yet assigned</td></tr>
+                <tr>
+                  <td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select order WZ-2026-0049"></td>
+                  <td class="text-nowrap">WZ-2026-0049</td><td>Sana Chowdhury</td><td class="table-num">$212.00</td>
+                  <td><button type="button" class="btn-icon btn-sm table-expand-btn" aria-label="Details for order WZ-2026-0049"><svg class="chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg></button></td>
+                </tr>
+                <tr class="table-detail-row hidden"><td colspan="5">Wool throw ×1 · Table runner ×1 · On hold: waiting for the customer to confirm the address</td></tr>
+                <tr>
+                  <td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select order WZ-2026-0048"></td>
+                  <td class="text-nowrap">WZ-2026-0048</td><td>Rosa Delgado</td><td class="table-num">$318.40</td>
+                  <td><button type="button" class="btn-icon btn-sm table-expand-btn" aria-label="Details for order WZ-2026-0048"><svg class="chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg></button></td>
+                </tr>
+                <tr class="table-detail-row hidden"><td colspan="5">Dinner plates ×4 · Serving bowl ×1 · Packing: Owen Walsh</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;div class="bulk-bar" data-bulk-for="#open-orders"
+     data-bulk-hint="Select orders to mark them shipped or print their packing slips."&gt;
+    &lt;span class="bulk-count"&gt;0 orders selected&lt;/span&gt;
+    &lt;div class="bulk-actions"&gt;…&lt;/div&gt;
+    &lt;button type="button" class="btn btn-ghost btn-sm" data-bulk-clear&gt;Clear selection&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class="table-container"&gt;
+  &lt;table class="table" id="open-orders" data-selectable data-expandable&gt;
+    &lt;thead&gt;&lt;tr&gt;
+      &lt;th class="table-select-cell"&gt;
+        &lt;input type="checkbox" class="form-checkbox table-select-all"
+               aria-label="Select all orders"&gt;&lt;/th&gt;
+      &lt;th scope="col"&gt;Order&lt;/th&gt; …
+      &lt;th scope="col"&gt;&lt;span class="sr-only"&gt;Details&lt;/span&gt;&lt;/th&gt;
+    &lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td class="table-select-cell"&gt;
+          &lt;input type="checkbox" class="form-checkbox table-select-row"
+                 aria-label="Select order WZ-2026-0051"&gt;&lt;/td&gt;
+        …
+        &lt;td&gt;&lt;button type="button" class="btn-icon btn-sm table-expand-btn"
+                    aria-label="Details for order WZ-2026-0051"&gt;…chevron…&lt;/button&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr class="table-detail-row hidden"&gt;&lt;td colspan="5"&gt;Linen apron ×2 …&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</pre></div>
+    </div>
+  </div>
+
+  <div id="table-stacking" class="doc-subsection">
+    <h2 class="doc-subsection-title">Stacking into cards</h2>
+    <p class="doc-section-desc">Add <code>.table-stacked</code> and a <code>data-label</code> on every cell, and when the table has less than 30rem of room each row becomes a labeled card instead of scrolling sideways. The measure is the table's own container, not the screen, so a table in a narrow side panel stacks on a large monitor too, as the recent orders below do, and the orders table at the top of this page stacks on a phone. Each value keeps its own width, so a badge stays a badge; a value that should fill its column, such as a progress bar, needs its own <code>width: 100%</code>. With row selection, the select-all checkbox stays above the cards with its <code>.table-select-label</code> words, as on the <a href="bulk-action-bar.html">bulk action bar</a> page.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">A customer with recent orders in a side panel</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-tb-split">
+          <section class="card doc-tb-main" aria-labelledby="doc-tb-customer">
+            <div class="card-header"><h3 class="card-title" id="doc-tb-customer">Leila Ahmed</h3></div>
+            <div class="card-body">
+              <dl class="summary-list">
+                <div class="summary-row"><dt>Email</dt><dd>leila.ahmed@example.com</dd></div>
+                <div class="summary-row"><dt>Customer since</dt><dd>Mar 4, 2024</dd></div>
+                <div class="summary-row"><dt>Orders</dt><dd>14, of which 1 is open</dd></div>
+              </dl>
+            </div>
+          </section>
+          <section class="card doc-tb-side" aria-labelledby="doc-tb-recent">
+            <div class="card-header"><h3 class="card-title" id="doc-tb-recent">Recent orders</h3></div>
+            <div class="table-container">
+              <table class="table table-stacked">
+                <caption class="sr-only">Leila Ahmed's recent orders</caption>
+                <thead><tr><th scope="col">Order</th><th scope="col">Placed</th><th scope="col">Status</th><th scope="col" class="table-num">Total</th></tr></thead>
+                <tbody>
+                  <tr><td data-label="Order">WZ-2026-0051</td><td data-label="Placed">Nov 26, 2026</td><td data-label="Status"><span class="badge badge-blue">Open</span></td><td data-label="Total" class="table-num">$129.50</td></tr>
+                  <tr><td data-label="Order">WZ-2026-0046</td><td data-label="Placed">Nov 22, 2026</td><td data-label="Status"><span class="badge badge-green">Shipped</span></td><td data-label="Total" class="table-num">$99.00</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-sample="keep">&lt;table class="table table-stacked"&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Order&lt;/th&gt; … &lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td data-label="Order"&gt;WZ-2026-0051&lt;/td&gt;
+            &lt;td data-label="Placed"&gt;Nov 26, 2026&lt;/td&gt;
+            &lt;td data-label="Status"&gt;&lt;span class="badge badge-blue"&gt;Open&lt;/span&gt;&lt;/td&gt;
+            &lt;td data-label="Total" class="table-num"&gt;$129.50&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</pre></div>
+    </div>
+  </div>
+
+  <div id="table-row-nav" class="doc-subsection">
+    <h2 class="doc-subsection-title">Keyboard row navigation</h2>
+    <p class="doc-section-desc">For screens where rows open records (search results, work queues), <code>data-row-nav</code> makes the row list one tab stop: ArrowUp and ArrowDown move, Home and End jump, and Enter, Space or a click activates the row and fires <code>webzicon:row-activate</code>. Buttons and links inside cells still work normally.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: Tab to the queue, then arrows and Enter</span></div>
+      <div class="doc-example-preview">
+        <div class="table-container">
+          <table class="table" data-row-nav id="doc-rownav" aria-label="Packing queue">
+            <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col" class="table-num">Waiting</th></tr></thead>
+            <tbody>
+              <tr><td class="text-nowrap">WZ-2026-0050</td><td>Daniel Bishop</td><td class="table-num">12 min</td></tr>
+              <tr><td class="text-nowrap">WZ-2026-0049</td><td>Sana Chowdhury</td><td class="table-num">38 min</td></tr>
+              <tr><td class="text-nowrap">WZ-2026-0051</td><td>Leila Ahmed</td><td class="table-num">1 h 5 min</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="doc-example-code visible"><pre></pre></div>
+    </div>
+
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">row activation (JavaScript)</span></div>
+      <pre data-code-language="js">table.addEventListener('webzicon:row-activate', (e) =&gt; {
+    openOrder(e.detail.row.dataset.id);
+});</pre>
+    </div>
+  </div>
+
+  <div class="doc-tb-trio">
+    <div id="table-numbers" class="doc-subsection">
+      <h2 class="doc-subsection-title">Number columns</h2>
+      <p class="doc-section-desc">Put <code>.table-num</code> on the header and the cells of a column of amounts or counts. It aligns them to the end of the cell and gives every digit the same width, so the ones line up with the ones and the thousands with the thousands, which is what lets someone compare a column at a glance. A number in such a column never breaks across two lines. A <code>&lt;tfoot&gt;</code> row of totals reads as part of the data, ruled off from the rows above.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Sales by category, November</span></div>
+        <div class="doc-example-preview">
+          <div class="table-container">
+            <table class="table">
+              <caption class="sr-only">Sales by category in November</caption>
+              <thead><tr><th scope="col">Category</th><th scope="col" class="table-num">Orders</th><th scope="col" class="table-num">Units</th><th scope="col" class="table-num">Revenue</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Kitchen</th><td class="table-num">412</td><td class="table-num">1,036</td><td class="table-num">$28,410.00</td></tr>
+                <tr><th scope="row">Linens</th><td class="table-num">318</td><td class="table-num">702</td><td class="table-num">$14,962.50</td></tr>
+                <tr><th scope="row">Gifts</th><td class="table-num">96</td><td class="table-num">131</td><td class="table-num">$3,208.00</td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row">Total</th><td class="table-num">826</td><td class="table-num">1,869</td><td class="table-num">$46,580.50</td></tr></tfoot>
+            </table>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="table-in-card" class="doc-subsection">
+      <h2 class="doc-subsection-title">A table inside a card</h2>
+      <p class="doc-section-desc">On its own a <code>.table-container</code> draws a rounded frame. Put it directly inside a <code>.card</code>, between the card's header and footer, and the frame goes away: the table runs edge to edge and becomes part of the card, taking the card's corners wherever it meets them. You don't need a class for this, and you don't need to remove the border yourself. A table inside a <code>.card-body</code> keeps its frame, because the body's padding puts space around it.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Recent orders on a dashboard</span></div>
+        <div class="doc-example-preview">
+          <section class="card doc-tb-fill" aria-labelledby="doc-tc-title">
+            <div class="card-header"><h3 class="card-title" id="doc-tc-title">Recent orders</h3></div>
+            <div class="table-container">
+              <table class="table">
+                <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col" class="table-num">Total</th></tr></thead>
+                <tbody>
+                  <tr><td class="text-nowrap">WZ-2026-0051</td><td>Leila Ahmed</td><td class="table-num">$129.50</td></tr>
+                  <tr><td class="text-nowrap">WZ-2026-0050</td><td>Daniel Bishop</td><td class="table-num">$46.20</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card-footer"><a href="#table-in-card">All orders</a></div>
+          </section>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="table-changed" class="doc-subsection">
+      <h2 class="doc-subsection-title">Changed rows in a comparison</h2>
+      <p class="doc-section-desc">When a table compares current values with suggested or incoming ones, mark a changed row with <code>.is-changed</code> on its <code>&lt;tr&gt;</code>, or a single changed cell on its <code>&lt;td&gt;</code>. The row takes the amber tint with a bar on its leading edge, which moves to the right in a right-to-left page. Color is a second signal here, so say what changed in the cells themselves as well.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">The carrier's address check</span></div>
+        <div class="doc-example-preview">
+          <div class="table-container">
+            <table class="table">
+              <caption class="sr-only">Shipping address for WZ-2026-0048, as entered and as the carrier suggests</caption>
+              <thead><tr><th scope="col">Field</th><th scope="col">On the order</th><th scope="col">Carrier suggests</th></tr></thead>
+              <tbody>
+                <tr><td>Recipient</td><td>Rosa Delgado</td><td>Rosa Delgado</td></tr>
+                <tr class="is-changed"><td>Street</td><td>48 Orchard Ln</td><td>48 Orchard Lane, Apt 2</td></tr>
+                <tr><td>City</td><td>Springfield</td><td>Springfield</td></tr>
+                <tr><td>ZIP code</td><td>62701</td><td class="is-changed">62704</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="table-virtual" class="doc-subsection">
+    <h2 class="doc-subsection-title">Large and framework-rendered tables</h2>
+    <p class="doc-section-desc">Two things change when a framework such as Blazor or React renders the table. First, the rows belong to the framework: if the library moved them to sort the table, the framework's next render would put them back or patch the wrong ones. Add <code>data-sortable="external"</code> and the sortable headers keep their job — the arrow, <code>aria-sort</code>, and a <code>webzicon:sort-change</code> event carrying the column's <code>data-sort</code> key and direction — while the application sorts its own data and re-renders. Render the header's <code>.table-sort-btn</code> yourself, as below, and the library uses it as it is instead of rebuilding the header.</p>
+    <p class="doc-section-desc">Second, a list of thousands of rows should be <em>virtualized</em>: only the rows on screen are in the page, and spacer rows above and below stand in for the rest, so ten thousand rows cost what forty do. Blazor's <code>&lt;Virtualize&gt;</code> does this inside a <code>&lt;tbody&gt;</code>. Put <code>data-virtual</code> on the table and the library treats the rows it can see as a window onto the whole list: sorting becomes external, the spacers are ignored, the arrow keys, Home and End scroll to the row you are moving to even when it is not rendered yet, and the stripes follow each row's place in the list instead of flickering as the window moves. Its cells never wrap, because a virtualizer gives every row one height; a narrow virtual table scrolls sideways instead. The library also turns the browser's scroll anchoring off for the table, since anchoring would answer every spacer resize with a scroll of its own and send the list running away, and spacer rows draw no row line. Give each row its position as <code>aria-rowindex</code> (the header row is 1) and the table the total as <code>aria-rowcount</code>; screen readers then announce "row 5,231 of 10,001", and keyboard movement and striping use the same numbers. The table must sit in a scrolling <code>.table-container.table-sticky</code>, whose height you set with <code>--table-max-height</code>.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: 10,000 orders</span></div>
+      <div class="doc-example-preview">
+        <div class="table-container table-sticky" style="--table-max-height: 18rem">
+          <table class="table table-striped" id="doc-virtual" data-virtual data-sortable="external" data-row-nav aria-label="Orders" aria-rowcount="10001">
+            <thead>
+              <tr aria-rowindex="1">
+                <th data-sort="reference" aria-sort="none"><button type="button" class="table-sort-btn">Reference</button></th>
+                <th data-sort="customer" aria-sort="none"><button type="button" class="table-sort-btn">Customer</button></th>
+                <th data-sort="region" aria-sort="none"><button type="button" class="table-sort-btn">Region</button></th>
+                <th data-sort="total" aria-sort="none" class="table-num"><button type="button" class="table-sort-btn">Total</button></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="form-help doc-tb-status" id="doc-virtual-status" aria-live="polite">Rows in the page: —</p>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">Blazor (Razor)</span></div>
+      <pre data-code-language="html">&lt;div class="table-container table-sticky" style="--table-max-height: calc(100dvh - 12rem)"&gt;
+    &lt;table class="table table-striped" data-virtual data-sortable="external" data-row-nav
+           aria-label="Orders" aria-rowcount="@(orders.Count + 1)"&gt;
+        &lt;thead&gt;
+            &lt;tr aria-rowindex="1"&gt;
+                &lt;th data-sort="customer" aria-sort="none"&gt;
+                    &lt;button type="button" class="table-sort-btn"&gt;Customer&lt;/button&gt;
+                &lt;/th&gt;
+                …
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;Virtualize Items="orders" Context="o" ItemSize="37" SpacerElement="tr"&gt;
+                &lt;tr aria-rowindex="@(o.Index + 2)" @key="o.Id"&gt;
+                    &lt;td&gt;@o.Customer&lt;/td&gt; …
+                &lt;/tr&gt;
+            &lt;/Virtualize&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/div&gt;</pre>
+    </div>
+
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">sorting and selection events (JavaScript)</span></div>
+      <pre data-code-language="js">table.addEventListener('webzicon:sort-change', (e) =&gt; {
+    // e.detail: { column, key: 'customer', direction: 'ascending', external: true }
+    sortOrders(e.detail.key, e.detail.direction);   // then re-render
+});
+
+// In a virtual table the application owns the selection; the library
+// reports what was clicked and leaves the select-all box to you.
+table.addEventListener('webzicon:select-all-change', (e) =&gt; selectAll(e.detail.checked));
+table.addEventListener('webzicon:selection-change', (e) =&gt; toggle(e.detail.row, e.detail.checked));</pre>
+    </div>
+    <p class="doc-section-desc">Expandable detail rows do not belong in a virtual table, because a virtualizer needs every row to be the same height; open the detail in a <a href="drawer.html">drawer</a> or a side panel instead. In Blazor, give each row an <code>@key</code> so a row element stays with its record as the window moves.</p>
+  </div>
+
+  <div id="tables-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">A table is only as accessible as its markup, so use real <code>&lt;table&gt;</code>, <code>&lt;thead&gt;</code> and <code>&lt;th&gt;</code> elements and give the table a <code>&lt;caption&gt;</code> or an <code>aria-label</code>. You also write the labels the script cannot guess: an <code>aria-label</code> on each selection checkbox and on each icon-only expand button, hidden words in the expand column's header, and a labeled <code>&lt;nav&gt;</code> around the page buttons, as in the examples above.</p>
+    <p class="doc-section-desc">The script handles the states. A sortable header becomes a <code>&lt;button&gt;</code> inside the <code>&lt;th&gt;</code>, and the header carries <code>aria-sort</code>, which it sets to <code>ascending</code> or <code>descending</code> on the sorted column and <code>none</code> on the others. An expand button gets <code>aria-expanded</code> and <code>aria-controls</code> pointing at its detail row, and the select-all checkbox shows the indeterminate state. With <code>data-row-nav</code>, the rows become one tab stop: ArrowUp and ArrowDown move between rows, Home and End jump to the first and last, and Enter or Space activates the focused row. A scrolling container joins the tab order as a named region while nothing inside it can take focus. The current page button carries <code>aria-current="page"</code>, and a step that isn't available is a real <code>disabled</code> button. See the keyboard table on the <a href="accessibility.html">accessibility</a> page.</p>
+  </div>
+
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* Paging for the orders table: the application's job, not the library's.
+       Five rows to a page; a sort reorders every row, so it goes back to the
+       first page. */
+    var orders = document.getElementById('doc-tb-orders');
+    var pages = document.getElementById('doc-tb-pages');
+    var info = document.getElementById('doc-tb-page-info');
+    var PER_PAGE = 5;
+    var current = 1;
+    function showPage(n) {
+      var rows = Array.prototype.slice.call(orders.tBodies[0].rows);
+      var last = Math.ceil(rows.length / PER_PAGE);
+      current = Math.min(Math.max(1, n), last);
+      var from = (current - 1) * PER_PAGE;
+      rows.forEach(function (r, i) { r.classList.toggle('hidden', i < from || i >= from + PER_PAGE); });
+      info.textContent = (from + 1) + '–' + Math.min(from + PER_PAGE, rows.length) + ' of ' + rows.length;
+      pages.querySelectorAll('[data-page]').forEach(function (b) {
+        var p = b.getAttribute('data-page');
+        if (p === 'prev') b.disabled = current === 1;
+        else if (p === 'next') b.disabled = current === last;
+        else if (Number(p) === current) b.setAttribute('aria-current', 'page');
+        else b.removeAttribute('aria-current');
+      });
+    }
+    pages.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-page]');
+      if (!b || b.disabled) return;
+      var p = b.getAttribute('data-page');
+      showPage(p === 'prev' ? current - 1 : p === 'next' ? current + 1 : Number(p));
+    });
+    orders.addEventListener('webzicon:sort-change', function () { showPage(1); });
+    showPage(1);
+
+    document.querySelectorAll('[data-doc-tb-bulk]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var n = document.querySelectorAll('#doc-tb-select .table-select-row:checked').length;
+        WebziconUI.toast.show(btn.getAttribute('data-doc-tb-bulk') + ' ' + n + (n === 1 ? ' order' : ' orders'));
+      });
+    });
+
+    document.getElementById('doc-rownav').addEventListener('webzicon:row-activate', function (e) {
+      WebziconUI.toast.show('Opened order ' + e.detail.row.cells[0].textContent);
+    });
+
+    /* A small stand-in for Blazor's <Virtualize>, so the demo behaves the way
+       a Blazor page does: it keeps only the visible rows in the tbody, reuses
+       row elements in place as the window moves, and pads above and below
+       with aria-hidden spacer rows of explicit height. */
+    var table = document.getElementById('doc-virtual');
+    var body = table.tBodies[0];
+    var box = table.closest('.table-container');
+    var status = document.getElementById('doc-virtual-status');
+    var names = ['Avery', 'Blake', 'Casey', 'Devon', 'Emery', 'Finley', 'Gray', 'Harper', 'Indigo', 'Jordan', 'Kai', 'Logan', 'Morgan', 'Noel', 'Parker', 'Quinn', 'Riley', 'Sage', 'Taylor', 'Wren'];
+    var firms = ['Supply', 'Logistics', 'Studio', 'Holdings', 'Labs', 'Partners', 'Works', 'Group'];
+    var regions = ['Central', 'Midwest', 'Mountain', 'Northeast', 'Northwest', 'Pacific', 'Southeast', 'Southwest', 'Mid-Atlantic'];
+    var list = [];
+    for (var i = 0; i < 10000; i++) {
+      list.push({
+        reference: 'WZ-' + (100000 + i),
+        customer: names[(i * 7) % names.length] + ' ' + firms[(i * 3) % firms.length],
+        region: regions[(i * 5) % regions.length],
+        total: ((i * 7919) % 100000) / 100,
+      });
+    }
+    var view = list.slice();
+    var rowHeight = 0;
+    var OVERSCAN = 3;
+    var spacerBefore = document.createElement('tr');
+    var spacerAfter = document.createElement('tr');
+    [spacerBefore, spacerAfter].forEach(function (s) { s.setAttribute('aria-hidden', 'true'); });
+    body.appendChild(spacerBefore);
+    body.appendChild(spacerAfter);
+    var live = [];
+    var money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+
+    function rowFor(slot) {
+      if (live[slot]) return live[slot];
+      var tr = document.createElement('tr');
+      for (var c = 0; c < 4; c++) tr.appendChild(document.createElement('td'));
+      tr.cells[3].className = 'table-num';
+      body.insertBefore(tr, spacerAfter);
+      live[slot] = tr;
+      return tr;
+    }
+
+    function render() {
+      if (!rowHeight) {
+        var probe = rowFor(0);
+        probe.cells[0].textContent = view[0].reference;
+        rowHeight = probe.offsetHeight || 37;
+      }
+      var first = Math.max(0, Math.floor(box.scrollTop / rowHeight) - OVERSCAN);
+      var count = Math.min(view.length - first, Math.ceil(box.clientHeight / rowHeight) + OVERSCAN * 2);
+      for (var s = 0; s < count; s++) {
+        var o = view[first + s];
+        var tr = rowFor(s);
+        tr.setAttribute('aria-rowindex', String(first + s + 2));
+        tr.cells[0].textContent = o.reference;
+        tr.cells[1].textContent = o.customer;
+        tr.cells[2].textContent = o.region;
+        tr.cells[3].textContent = money.format(o.total);
+      }
+      while (live.length > count) body.removeChild(live.pop());
+      spacerBefore.style.cssText = 'height: ' + (first * rowHeight) + 'px; flex-shrink: 0;';
+      spacerAfter.style.cssText = 'height: ' + ((view.length - first - count) * rowHeight) + 'px; flex-shrink: 0;';
+      status.textContent = 'Rows in the page: ' + count + ' of ' + view.length.toLocaleString('en-US') + ' (showing rows ' + (first + 1).toLocaleString('en-US') + ' to ' + (first + count).toLocaleString('en-US') + ')';
+    }
+
+    var queued = false;
+    box.addEventListener('scroll', function () {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; render(); });
+    });
+
+    table.addEventListener('webzicon:sort-change', function (e) {
+      var key = e.detail.key;
+      var sign = e.detail.direction === 'ascending' ? 1 : -1;
+      var collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+      view.sort(function (a, b) {
+        return sign * (key === 'total' ? a.total - b.total : collator.compare(a[key], b[key]));
+      });
+      render();
+    });
+
+    render();
+  });
+</script>

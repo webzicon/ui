@@ -1,0 +1,203 @@
+<section id="icons" class="doc-section">
+  <h2 class="doc-section-title">Icons</h2>
+  <p class="doc-section-desc">A set of line icons for application interfaces: everyday actions, navigation and status, files, commerce, people, database objects, servers and jobs. Each icon is one empty element with two classes, <code>icon</code> and the icon's name, and it lives in its own optional stylesheet, <code>webzicon-icons.css</code>, so a page that needs no icons pays nothing for them. The icon is drawn as a CSS mask filled with the current text color, which means it needs no JavaScript and no SVG markup, follows the theme and every hover, active and disabled color of the control it sits in, and scales with the surrounding text. The same markup works in plain HTML, Razor, Blazor and React. The glyphs are <a href="https://heroicons.com">Heroicons</a> 24px outline (MIT License), with <a href="https://lucide.dev">Lucide</a> (ISC License) supplying only the meanings Heroicons does not draw, such as Git, weather and editor controls. Every glyph is redrawn at the same stroke width so the two families sit together, and both license notices travel in the stylesheet's header.</p>
+  <p class="doc-section-desc">The set is curated for interfaces, not a complete icon suite. It covers what an application's own controls, navigation and status need, and it grows only when a real application needs a meaning it lacks. Icons that are your users' content, such as an icon someone picks for their project or a logo in a header, can come from any full icon library: keep that library for those choices, and use these icons for the interface around them.</p>
+
+  <div id="icons-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use these icons for your interface's own controls, navigation and status, where a small symbol helps someone find the right button or row faster. Pair them with a visible word wherever there is room, since a symbol alone is a guess for many readers.</p>
+    <p class="doc-section-desc">Use something else when the mark is not yours to draw. A company's logo is a <a href="brand-logos.html">brand logo</a>, with that brand's rules attached. An icon your users pick for their own content can come from any full icon library. For a project or category shown as a symbol on a colored tile, put one of these icons inside an <a href="avatar.html#avatar-icon-tile">icon tile</a>.</p>
+  </div>
+
+  <div class="doc-pair">
+  <div id="icons-use" class="doc-subsection">
+    <h2 class="doc-subsection-title">Using an icon</h2>
+    <p class="doc-section-desc">Link <code>webzicon-icons.css</code> after <code>webzicon-ui.css</code>, then write a <code>span</code> with the two classes. An icon beside a word that already says the same thing is decoration, so mark it <code>aria-hidden="true"</code> and screen readers skip it. Icon names say what the icon means in an application, not what it shows: <code>icon-shipping</code>, not <code>icon-truck</code>. The drawing can then change one day without every use being renamed.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Order Desk sections</span></div>
+      <div class="doc-example-preview">
+        <div class="cluster">
+          <span><span class="icon icon-cart" aria-hidden="true"></span> Orders</span>
+          <span><span class="icon icon-users" aria-hidden="true"></span> Customers</span>
+          <span><span class="icon icon-package" aria-hidden="true"></span> Products</span>
+          <span><span class="icon icon-shipping" aria-hidden="true"></span> Shipments</span>
+          <span><span class="icon icon-undo" aria-hidden="true"></span> Returns</span>
+          <span><span class="icon icon-chart" aria-hidden="true"></span> Reports</span>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="icons-size" class="doc-subsection">
+    <h2 class="doc-subsection-title">Size and color</h2>
+    <p class="doc-section-desc">By default an icon is one and a quarter times the size of the text around it, so an icon in a heading is larger than one in a table cell without anybody choosing. When a size has to be fixed, add one of the six size classes below, or set the <code>--icon-size</code> custom property on the icon or on any container. <code>icon-text</code> is the size of body text, for an icon beside a label in a row or cell. Color is the text color, so you change it the way you change text: set <code>color</code> on the icon or on its parent, ideally to a semantic token such as <code>var(--status-success-text)</code>. Give a colored status icon a word too, as below, because the color alone tells nothing to somebody who cannot tell the colors apart.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Sizes and status colors</span></div>
+      <div class="doc-example-preview">
+        <div class="stack doc-ic-fill" style="gap:1.25rem;">
+          <ul class="doc-ic-sizes" aria-label="Icon sizes">
+            <li><span class="icon icon-package icon-xs" aria-hidden="true"></span><code>icon-xs</code><span>12px</span></li>
+            <li><span class="icon icon-package icon-text" aria-hidden="true"></span><code>icon-text</code><span>14px</span></li>
+            <li><span class="icon icon-package icon-sm" aria-hidden="true"></span><code>icon-sm</code><span>16px</span></li>
+            <li><span class="icon icon-package icon-md" aria-hidden="true"></span><code>icon-md</code><span>20px</span></li>
+            <li><span class="icon icon-package icon-lg" aria-hidden="true"></span><code>icon-lg</code><span>24px</span></li>
+            <li><span class="icon icon-package icon-xl" aria-hidden="true"></span><code>icon-xl</code><span>32px</span></li>
+          </ul>
+          <div class="cluster" style="gap:1.25rem;">
+            <span><span class="icon icon-success icon-md" aria-hidden="true" style="color:var(--status-success-text);"></span> Paid</span>
+            <span><span class="icon icon-warning icon-md" aria-hidden="true" style="color:var(--status-warning-text);"></span> Awaiting stock</span>
+            <span><span class="icon icon-error icon-md" aria-hidden="true" style="color:var(--status-danger-text);"></span> Payment failed</span>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+  </div>
+
+  <div class="doc-pair">
+  <div id="icons-components" class="doc-subsection">
+    <h2 class="doc-subsection-title">Inside components</h2>
+    <p class="doc-section-desc">Buttons, icon buttons, menu items, tree items, breadcrumbs, badges, sidebar links and list-group rows already lay their content out in a row with a gap, and the icon stylesheet gives an icon inside each of them the size that suits its text. All you write is the icon. An icon-only button is the one place an icon carries the meaning on its own, so the button needs an <code>aria-label</code>; pair it with a <a href="tooltip.html">tooltip</a> so sighted mouse and keyboard users can learn what it does too. Hover or tab to the print and settings buttons below.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Order Desk toolbar and folders</span></div>
+      <div class="doc-example-preview">
+        <div class="stack" style="gap:1rem;">
+          <div class="cluster">
+            <button type="button" class="btn btn-primary"><span class="icon icon-add" aria-hidden="true"></span>New order</button>
+            <button type="button" class="btn btn-outline"><span class="icon icon-refresh" aria-hidden="true"></span>Refresh</button>
+            <button type="button" class="btn-icon" aria-label="Print packing slip" data-tooltip-title="Print packing slip" data-tooltip="Sends the open order's slip to the warehouse printer"><span class="icon icon-print" aria-hidden="true"></span></button>
+            <button type="button" class="btn-icon" aria-label="Settings" data-tooltip-title="Settings" data-tooltip="Opens Order Desk's settings"><span class="icon icon-settings" aria-hidden="true"></span></button>
+            <span class="badge badge-green"><span class="icon icon-shipping" aria-hidden="true"></span>Shipped</span>
+          </div>
+          <ul class="tree" aria-label="Order folders" style="max-width:20rem;">
+            <li><button type="button" class="tree-item"><span class="icon icon-inbox" aria-hidden="true"></span>Open orders</button></li>
+            <li><button type="button" class="tree-item"><span class="icon icon-pause" aria-hidden="true"></span>Awaiting stock</button></li>
+            <li><button type="button" class="tree-item"><span class="icon icon-shipping" aria-hidden="true"></span>Shipped</button></li>
+            <li><button type="button" class="tree-item"><span class="icon icon-undo" aria-hidden="true"></span>Returns</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="icons-alone" class="doc-subsection">
+    <h2 class="doc-subsection-title">An icon on its own</h2>
+    <p class="doc-section-desc">In a narrow table column there may be room for the icon and nothing else. There the icon is the information, so it gets <code>role="img"</code> and an <code>aria-label</code> that a screen reader reads in place of the word. Each state has its own shape as well as its own color, and a key under the table says what the shapes mean for anybody who has not learned them yet.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Order Desk payments</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-ic-fill">
+          <div class="table-container">
+            <table class="table">
+              <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Paid</th></tr></thead>
+              <tbody>
+                <tr><td class="text-nowrap">WZ-2026-0051</td><td>Leila Ahmed</td><td><span class="icon icon-success" role="img" aria-label="Paid" style="color:var(--status-success-text);"></span></td></tr>
+                <tr><td class="text-nowrap">WZ-2026-0052</td><td>Daniel Bishop</td><td><span class="icon icon-warning" role="img" aria-label="Awaiting payment" style="color:var(--status-warning-text);"></span></td></tr>
+                <tr><td class="text-nowrap">WZ-2026-0053</td><td>Sana Chowdhury</td><td><span class="icon icon-error" role="img" aria-label="Payment failed" style="color:var(--status-danger-text);"></span></td></tr>
+                <tr><td class="text-nowrap">WZ-2026-0054</td><td>Rosa Delgado</td><td><span class="icon icon-success" role="img" aria-label="Paid" style="color:var(--status-success-text);"></span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="doc-ic-key" aria-hidden="true"><span><span class="icon icon-success" style="color:var(--status-success-text);"></span> Paid</span><span><span class="icon icon-warning" style="color:var(--status-warning-text);"></span> Awaiting payment</span><span><span class="icon icon-error" style="color:var(--status-danger-text);"></span> Payment failed</span></p>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+  </div>
+
+  <div id="icons-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Decide for every icon whether it is decoration or information. Beside a label that says the same thing, it is decoration: <code>aria-hidden="true"</code>. Standing alone and carrying meaning, as a status in a dense table cell does, it is information: give it <code>role="img"</code> and an <code>aria-label</code>, and remember that a colored icon still needs a different shape or a word for anybody who cannot tell the colors apart. Inside an icon-only button, label the button rather than the icon, because the button is what somebody operates.</p>
+    <p class="doc-section-desc">Icons that point along the line of text, such as back, forward, the left and right chevrons, first, last, undo, redo, send, sign in and sign out, face the other way when the text runs right to left, so <code>icon-back</code> points right on a page in Arabic or Hebrew. Icons that show a thing rather than a direction stay as drawn, and so do media controls, since play points right in every language. The catalog marks the mirrored icons with <code>"mirror": true</code>.</p>
+    <p class="doc-section-desc">In Windows High Contrast the system repaints backgrounds, which would turn a mask icon the color of the page. The stylesheet opts icons out of that repainting so they keep the forced text color of whatever they sit in, and it asks the browser to print them rather than drop them as background color. Icons never animate.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Left to right and right to left</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-ic-dirs">
+          <div class="cluster" dir="ltr">
+            <button type="button" class="btn btn-outline"><span class="icon icon-back" aria-hidden="true"></span>Back</button>
+            <button type="button" class="btn btn-primary">Next<span class="icon icon-forward" aria-hidden="true"></span></button>
+          </div>
+          <div class="cluster" dir="rtl" lang="ar">
+            <button type="button" class="btn btn-outline"><span class="icon icon-back" aria-hidden="true"></span>رجوع</button>
+            <button type="button" class="btn btn-primary">التالي<span class="icon icon-forward" aria-hidden="true"></span></button>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Classes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;link rel="stylesheet" href="webzicon-ui.css"&gt;
+&lt;link rel="stylesheet" href="webzicon-icons.css"&gt;
+
+&lt;!-- decoration: the text already says it --&gt;
+&lt;span class="icon icon-cart" aria-hidden="true"&gt;&lt;/span&gt; Orders
+
+&lt;!-- information: the icon stands alone --&gt;
+&lt;span class="icon icon-warning" role="img" aria-label="Awaiting payment"&gt;&lt;/span&gt;
+
+&lt;!-- icon-only control: label the control --&gt;
+&lt;button type="button" class="btn-icon" aria-label="Refresh"&gt;
+    &lt;span class="icon icon-refresh" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;/button&gt;
+
+&lt;!-- sizes: icon-xs, icon-text, icon-sm, icon-md, icon-lg, icon-xl, or --icon-size --&gt;
+&lt;span class="icon icon-package icon-lg" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;div style="--icon-size: 1.5rem"&gt;…every icon inside is 1.5rem…&lt;/div&gt;</pre></div>
+    </div>
+  </div>
+
+  <div id="icons-picker" class="doc-subsection">
+    <h2 class="doc-subsection-title">Icon picker and the catalog</h2>
+    <p class="doc-section-desc">Where people choose an icon, for a project or a category, use the icon picker: a search field over a grid of icon radios. Each option is a <code>.icon-picker-option</code> label holding a radio, the icon and its name for screen readers, and every radio shares one <code>name</code>, so the checked one is the choice, a form submits it, and a framework can set it. With <code>data-icon-picker</code> on the wrapper, typing filters the grid by name and by each option's <code>data-keywords</code>, the up and down arrows move by a row while left and right move along it, and each option shows its name in a <a href="tooltip.html">tooltip</a> on hover and keyboard focus, since the grid itself shows only the drawings.</p>
+    <p class="doc-section-desc">The options come from <code>webzicon-icons.json</code>, which ships beside the stylesheet and lists every icon with its label, group and search keywords. A framework renders the grid from it directly; a plain page can call <code>WebziconUI.iconPicker.render(picker, icons, { name, value })</code>, which builds the options from an array of catalog entries. The library never fetches the file itself, so serve or import it the way your app loads its other data.</p>
+    <p class="doc-section-desc">The picker does not depend on the library's icons. Searching reads only each option's text (its screen-reader name) and its <code>data-keywords</code>, so an option can hold an inline SVG from a full icon library just as well as an <code>.icon</code> element. Fill the picker from that library when people choose icons for their own content, and from the catalog when they choose among interface meanings, such as the marker for a category or a status. Size such an SVG yourself (for example <code>width</code> and <code>height</code> of 20px) and leave <code>.icon</code> off it: <code>.icon</code> paints its glyph through a mask, so on an SVG it fills the whole box with color.</p>
+    <p class="doc-section-desc">The grid scrolls once it reaches <code>--icon-picker-max-height</code>, 16rem by default. Set it on <code>.icon-picker</code> to suit where the picker sits; in a large dialog with a long list, a value such as <code>min(28rem, 55dvh)</code> uses the space without pushing the dialog's buttons off a short screen.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it</span></div>
+      <div class="doc-example-preview">
+        <div class="icon-picker" data-icon-picker style="width:100%;max-width:22rem;">
+          <input type="search" class="form-input icon-picker-search" placeholder="Search icons, such as box or card" aria-label="Search icons">
+          <div class="icon-picker-grid" role="radiogroup" aria-label="Category icon">
+            <label class="icon-picker-option" data-keywords="orders shop basket"><input type="radio" name="doc-category-icon" value="cart" checked><span class="icon icon-cart" aria-hidden="true"></span><span class="sr-only">Cart</span></label>
+            <label class="icon-picker-option" data-keywords="product box parcel cube"><input type="radio" name="doc-category-icon" value="package"><span class="icon icon-package" aria-hidden="true"></span><span class="sr-only">Package</span></label>
+            <label class="icon-picker-option" data-keywords="present wrapping box"><input type="radio" name="doc-category-icon" value="gift"><span class="icon icon-gift" aria-hidden="true"></span><span class="sr-only">Gift</span></label>
+            <label class="icon-picker-option" data-keywords="delivery truck"><input type="radio" name="doc-category-icon" value="shipping"><span class="icon icon-shipping" aria-hidden="true"></span><span class="sr-only">Shipping</span></label>
+            <label class="icon-picker-option" data-keywords="credit card pay"><input type="radio" name="doc-category-icon" value="payment"><span class="icon icon-payment" aria-hidden="true"></span><span class="sr-only">Payment</span></label>
+            <label class="icon-picker-option" data-keywords="cash banknotes price"><input type="radio" name="doc-category-icon" value="money"><span class="icon icon-money" aria-hidden="true"></span><span class="sr-only">Money</span></label>
+            <label class="icon-picker-option" data-keywords="store credit balance"><input type="radio" name="doc-category-icon" value="wallet"><span class="icon icon-wallet" aria-hidden="true"></span><span class="sr-only">Wallet</span></label>
+            <label class="icon-picker-option" data-keywords="price label sale"><input type="radio" name="doc-category-icon" value="tag"><span class="icon icon-tag" aria-hidden="true"></span><span class="sr-only">Tag</span></label>
+            <label class="icon-picker-option" data-keywords="report sales graph"><input type="radio" name="doc-category-icon" value="chart"><span class="icon icon-chart" aria-hidden="true"></span><span class="sr-only">Chart</span></label>
+            <label class="icon-picker-option" data-keywords="support request help"><input type="radio" name="doc-category-icon" value="ticket"><span class="icon icon-ticket" aria-hidden="true"></span><span class="sr-only">Ticket</span></label>
+          </div>
+          <p class="icon-picker-empty" hidden>No icons match.</p>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="icons-set" class="doc-subsection">
+    <h2 class="doc-subsection-title">The set</h2>
+    <p class="doc-section-desc">Every icon the stylesheet ships, by group. Search by class name, label or meaning, or jump to a group, and select an icon to copy its markup. The name under each one is the class to use. The set grows when an application needs an icon it does not have: the glyph is picked from Heroicons, or from Lucide when Heroicons has nothing that means the same thing, given a name that says what it means, and added to <code>icons/icons.json</code>, which the build turns into the stylesheet.</p>
+    <div data-doc-gallery="icons">
+    <div class="doc-ic-tools">
+      <div class="form-search">
+        <span class="search-icon" aria-hidden="true"><span class="icon icon-search"></span></span>
+        <input type="search" id="doc-ic-search" class="form-input doc-ic-search" placeholder="Search, such as cart" aria-label="Search the icon set" aria-controls="doc-ic-results">
+      </div>
+      <p class="doc-ic-count" id="doc-ic-count" aria-live="polite">{{ICON_COUNT}} icons</p>
+    </div>
+    <div class="doc-ic-results" id="doc-ic-results">
+    <p class="doc-ic-empty" id="doc-ic-empty" hidden>No icons match. Try another word, such as cart, user or arrow.</p>
+    {{ICON_GALLERY}}
+    </div>
+    </div>
+  </div>
+</section>
+

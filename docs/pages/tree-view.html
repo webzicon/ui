@@ -1,0 +1,913 @@
+<div class="doc-content" data-slug="tree-view" data-title="Tree View">
+  <h1 class="sr-only" tabindex="-1">Tree View — Webzicon UI documentation</h1>
+<section id="tree-view" class="doc-section">
+  <h2 class="doc-section-title">Tree View</h2>
+  <p class="doc-requires"><span class="badge badge-blue">Requires webzicon-ui.js</span><span>Needs <code>webzicon-ui.js</code> for <code>WebziconUI.tree</code>, <code>data-tree</code>.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In the <a href="?page=packages#pkg-navigation">Advanced navigation</a> (<code>webzicon-navigation</code>) package. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A hierarchy you can expand and collapse, such as a product catalog, a folder of documents or a database schema. It suits data that genuinely nests and that people explore rather than read through.</p>
+  <p class="doc-section-desc">It follows the APG (ARIA Authoring Practices Guide) tree pattern, which is the reason to use the component rather than nesting some buttons: the keyboard model is specific, and getting it wrong makes a tree unusable rather than merely awkward.</p>
+
+  <div id="tree-view-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a tree view for data that nests several levels deep and that people explore, such as the categories of a catalog or a folder of order documents. It brings the APG tree keyboard model with it, which nested buttons do not.</p>
+    <p class="doc-section-desc">When the nesting is only two levels, a <a href="?page=list-group">list group</a> under headings is easier to scan and needs no interaction. When people mostly want to find one known item, an <a href="?page=autocomplete">autocomplete</a> search is faster. For collapsible sections of content rather than a hierarchy of items, use an <a href="?page=accordion">accordion</a>.</p>
+  </div>
+
+  <div id="tv-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Basic</h2>
+    <p class="doc-section-desc">Nested lists of <code>.tree-item</code> buttons, with <code>data-tree</code> on the outer list. Clicking a category opens or closes it, and choosing a product line (a leaf) fires <code>webzicon:tree-activate</code>, which this example answers by marking the item <code>aria-selected="true"</code> and showing its details beside the tree. Start groups open with <code>.is-open</code> on the nested list (or <code>aria-expanded="true"</code> on its item): a tree that arrives fully collapsed shows nothing but a column of arrows, and people cannot tell whether it holds three items or three hundred.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it: open a category and choose a product line</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-tv-split">
+          <div class="stack">
+            <ul class="tree" data-tree aria-label="Catalog" id="doc-tv-catalog">
+              <li>
+                <button type="button" class="tree-item" data-value="furniture">Furniture</button>
+                <ul class="is-open">
+                  <li>
+                    <button type="button" class="tree-item" data-value="chairs">Chairs</button>
+                    <ul class="is-open">
+                      <li><button type="button" class="tree-item" data-value="office-chairs">Office chairs</button></li>
+                      <li><button type="button" class="tree-item" data-value="stools">Stools</button></li>
+                    </ul>
+                  </li>
+                  <li>
+                    <button type="button" class="tree-item" data-value="desks">Desks</button>
+                    <ul>
+                      <li><button type="button" class="tree-item" data-value="standing-desks">Standing desks</button></li>
+                      <li><button type="button" class="tree-item" data-value="writing-desks">Writing desks</button></li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <button type="button" class="tree-item" data-value="lighting">Lighting</button>
+                <ul>
+                  <li><button type="button" class="tree-item" data-value="desk-lamps">Desk lamps</button></li>
+                  <li><button type="button" class="tree-item" data-value="floor-lamps">Floor lamps</button></li>
+                </ul>
+              </li>
+              <li>
+                <button type="button" class="tree-item" data-value="storage">Storage</button>
+                <ul>
+                  <li><button type="button" class="tree-item" data-value="filing-cabinets">Filing cabinets</button></li>
+                  <li><button type="button" class="tree-item" data-value="shelving">Shelving</button></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="cluster-sm">
+              <button type="button" class="btn btn-outline btn-sm" id="doc-tv-expand">Expand all</button>
+              <button type="button" class="btn btn-outline btn-sm" id="doc-tv-collapse">Collapse all</button>
+            </div>
+          </div>
+          <div class="card doc-tv-detail" id="doc-tv-detail" aria-live="polite">
+            <p class="doc-tv-detail-title">No product line chosen</p>
+            <p class="form-help">Choose a product line in the catalog to see its stock and best seller.</p>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-tv-split"&gt;
+  &lt;div class="stack"&gt;
+    &lt;ul class="tree" data-tree aria-label="Catalog" id="doc-tv-catalog"&gt;
+      &lt;li&gt;
+        &lt;button type="button" class="tree-item" data-value="furniture"&gt;Furniture&lt;/button&gt;
+        &lt;ul class="is-open"&gt;
+          &lt;li&gt;
+            &lt;button type="button" class="tree-item" data-value="chairs"&gt;Chairs&lt;/button&gt;
+            &lt;ul class="is-open"&gt;
+              &lt;li&gt;&lt;button type="button" class="tree-item" data-value="office-chairs"&gt;Office chairs&lt;/button&gt;&lt;/li&gt;
+              &lt;li&gt;&lt;button type="button" class="tree-item" data-value="stools"&gt;Stools&lt;/button&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+          &lt;/li&gt;
+          &lt;li&gt;
+            &lt;button type="button" class="tree-item" data-value="desks"&gt;Desks&lt;/button&gt;
+            &lt;ul&gt;
+              &lt;li&gt;&lt;button type="button" class="tree-item" data-value="standing-desks"&gt;Standing desks&lt;/button&gt;&lt;/li&gt;
+              &lt;li&gt;&lt;button type="button" class="tree-item" data-value="writing-desks"&gt;Writing desks&lt;/button&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+          &lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;button type="button" class="tree-item" data-value="lighting"&gt;Lighting&lt;/button&gt;
+        &lt;ul&gt;
+          &lt;li&gt;&lt;button type="button" class="tree-item" data-value="desk-lamps"&gt;Desk lamps&lt;/button&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;button type="button" class="tree-item" data-value="floor-lamps"&gt;Floor lamps&lt;/button&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;button type="button" class="tree-item" data-value="storage"&gt;Storage&lt;/button&gt;
+        &lt;ul&gt;
+          &lt;li&gt;&lt;button type="button" class="tree-item" data-value="filing-cabinets"&gt;Filing cabinets&lt;/button&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;button type="button" class="tree-item" data-value="shelving"&gt;Shelving&lt;/button&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;div class="cluster-sm"&gt;
+      &lt;button type="button" class="btn btn-outline btn-sm" id="doc-tv-expand"&gt;Expand all&lt;/button&gt;
+      &lt;button type="button" class="btn btn-outline btn-sm" id="doc-tv-collapse"&gt;Collapse all&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="card doc-tv-detail" id="doc-tv-detail" aria-live="polite"&gt;
+    &lt;p class="doc-tv-detail-title"&gt;No product line chosen&lt;/p&gt;
+    &lt;p class="form-help"&gt;Choose a product line in the catalog to see its stock and best seller.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+var tree = document.getElementById('doc-tv-catalog');
+var detail = document.getElementById('doc-tv-detail');
+if (tree &amp;&amp; detail) {
+  var lines = {
+    'office-chairs': ['Office chairs', 64, 'Mesh task chair'],
+    'stools': ['Stools', 18, 'Drafting stool'],
+    'standing-desks': ['Standing desks', 23, 'Two-motor standing desk'],
+    'writing-desks': ['Writing desks', 11, 'Oak writing desk'],
+    'desk-lamps': ['Desk lamps', 37, 'Swing-arm LED lamp'],
+    'floor-lamps': ['Floor lamps', 9, 'Arc floor lamp'],
+    'filing-cabinets': ['Filing cabinets', 15, 'Three-drawer cabinet'],
+    'shelving': ['Shelving', 21, 'Five-shelf bookcase'],
+  };
+  var show = function (value) {
+    var line = lines[value];
+    if (!line) return;
+    var title = document.createElement('p');
+    title.className = 'doc-tv-detail-title';
+    title.textContent = line[0];
+    var stock = document.createElement('p');
+    stock.textContent = line[1] + ' products in stock.';
+    var best = document.createElement('p');
+    best.className = 'form-help';
+    best.textContent = 'Best seller this month: ' + line[2] + '.';
+    detail.replaceChildren(title, stock, best);
+  };
+  tree.addEventListener('webzicon:tree-activate', function (e) {
+    tree.querySelectorAll('.tree-item[aria-selected]').forEach(function (i) { i.setAttribute('aria-selected', 'false'); });
+    e.detail.item.setAttribute('aria-selected', 'true');
+    show(e.detail.value);
+  });
+  document.getElementById('doc-tv-expand').addEventListener('click', function () {
+    tree.querySelectorAll('.tree-item[aria-expanded]').forEach(WebziconUI.tree.expand);
+  });
+  document.getElementById('doc-tv-collapse').addEventListener('click', function () {
+    tree.querySelectorAll('.tree-item[aria-expanded]').forEach(WebziconUI.tree.collapse);
+  });
+}
+
+var lazy = document.getElementById('doc-tv-lazy');
+if (lazy) {
+  var aisles = { east: ['Aisle 1: Chairs', 'Aisle 2: Desks', 'Aisle 3: Lighting'], west: ['Aisle 1: Storage', 'Aisle 2: Returns'] };
+  lazy.addEventListener('webzicon:tree-toggle', function (e) {
+    var item = e.detail.item;
+    if (!e.detail.expanded || item.nextElementSibling) return;
+    item.setAttribute('aria-busy', 'true');
+    setTimeout(function () {
+      var group = document.createElement('ul');
+      (aisles[e.detail.value] || []).forEach(function (name) {
+        var li = document.createElement('li');
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tree-item';
+        b.textContent = name;
+        li.appendChild(b);
+        group.appendChild(li);
+      });
+      item.after(group);
+      item.removeAttribute('aria-busy');
+    }, 1200);
+  });
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="tv-keyboard" class="doc-subsection">
+      <h2 class="doc-subsection-title">The keyboard model</h2>
+      <p class="doc-section-desc">The whole tree is one tab stop. <kbd>Up</kbd> and <kbd>Down</kbd> move between the visible items, ignoring anything inside a closed group. <kbd>Right</kbd> opens a closed group and then steps into it; <kbd>Left</kbd> closes an open one and then climbs to its parent. That pairing of open-then-enter is what makes a deep tree usable without a pointer, and it is the part hand-rolled trees almost always miss.</p>
+      <p class="doc-section-desc"><kbd>Home</kbd> and <kbd>End</kbd> jump to the ends, and <kbd>*</kbd> opens every group beside the current one. Typing a letter jumps to the next visible item that starts with it, and typing quickly matches a longer start, so <kbd>s</kbd> <kbd>t</kbd> finds Standing desks once Desks is open.</p>
+    </div>
+
+    <div id="tv-rtl" class="doc-subsection">
+      <h2 class="doc-subsection-title">Right-to-left</h2>
+      <p class="doc-section-desc">In right-to-left text the tree indents from the right, a closed arrow points left, and <kbd>Left</kbd> and <kbd>Right</kbd> trade places, so the key that opens a group still points the way it opens. Nothing needs to be set beyond the page's <code>dir</code>. The labels stay in English so the example reads in this guide.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: press Left to open Lighting</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div dir="rtl">
+            <ul class="tree" data-tree aria-label="Catalog, right to left">
+              <li>
+                <button type="button" class="tree-item">Furniture</button>
+                <ul class="is-open">
+                  <li><button type="button" class="tree-item">Chairs</button></li>
+                  <li><button type="button" class="tree-item">Desks</button></li>
+                </ul>
+              </li>
+              <li>
+                <button type="button" class="tree-item">Lighting</button>
+                <ul>
+                  <li><button type="button" class="tree-item">Desk lamps</button></li>
+                  <li><button type="button" class="tree-item">Floor lamps</button></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div dir="rtl"&gt;
+  &lt;ul class="tree" data-tree aria-label="Catalog, right to left"&gt;
+    &lt;li&gt;
+      &lt;button type="button" class="tree-item"&gt;Furniture&lt;/button&gt;
+      &lt;ul class="is-open"&gt;
+        &lt;li&gt;&lt;button type="button" class="tree-item"&gt;Chairs&lt;/button&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;button type="button" class="tree-item"&gt;Desks&lt;/button&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;button type="button" class="tree-item"&gt;Lighting&lt;/button&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;button type="button" class="tree-item"&gt;Desk lamps&lt;/button&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;button type="button" class="tree-item"&gt;Floor lamps&lt;/button&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-tree]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.tree.init(el);
+WebziconUI.tree.expand(item);
+WebziconUI.tree.collapse(item);
+WebziconUI.tree.reveal(item);
+
+el.addEventListener('webzicon:tree-toggle', (event) =&gt; {
+    event.detail.item;
+    event.detail.value;
+    event.detail.label;
+    event.detail.expanded;
+});
+
+el.addEventListener('webzicon:tree-activate', (event) =&gt; {
+    event.detail.item;
+    event.detail.value;
+    event.detail.label;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="tv-lines" class="doc-subsection">
+      <h2 class="doc-subsection-title">Icons, guides and long names</h2>
+      <p class="doc-section-desc">An <code>.icon</code> inside an item sits between the arrow and the label, and a closed <code>.icon-folder</code> draws open by itself while its group is open, with no second icon in the markup. On a deeper tree, <code>.tree-lines</code> draws a guide down from each open item's arrow beside its children, so people can see which group a row belongs to without counting the indent.</p>
+      <p class="doc-section-desc">In a narrow sidebar, wrap each label in a <code>.tree-label</code> span: it keeps to one line and ends in an ellipsis when it does not fit, and the whole name shows in a tooltip on hover or keyboard focus, only for a label that is actually cut. <code>data-tree-persist="key"</code> keeps which groups are open on the device, so this tree comes back as you left it when you reload the page.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: open Contracts and point at a long name, then reload</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-tv-pane">
+          <ul class="tree tree-lines" data-tree data-tree-persist="docs-order-documents" aria-label="Order documents">
+            <li>
+              <button type="button" class="tree-item"><span class="icon icon-folder" aria-hidden="true"></span><span class="tree-label">Orders 2026</span></button>
+              <ul class="is-open">
+                <li>
+                  <button type="button" class="tree-item"><span class="icon icon-folder" aria-hidden="true"></span><span class="tree-label">Q3</span></button>
+                  <ul>
+                    <li>
+                      <button type="button" class="tree-item"><span class="icon icon-folder" aria-hidden="true"></span><span class="tree-label">July</span></button>
+                      <ul>
+                        <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">OD-20101.pdf</span></button></li>
+                        <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">OD-20114.pdf</span></button></li>
+                      </ul>
+                    </li>
+                    <li>
+                      <button type="button" class="tree-item"><span class="icon icon-folder" aria-hidden="true"></span><span class="tree-label">August</span></button>
+                      <ul>
+                        <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">OD-20188.pdf</span></button></li>
+                      </ul>
+                    </li>
+                    <li>
+                      <button type="button" class="tree-item"><span class="icon icon-folder" aria-hidden="true"></span><span class="tree-label">September</span></button>
+                      <ul>
+                        <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">OD-20240.pdf</span></button></li>
+                        <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">OD-20251.pdf</span></button></li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <button type="button" class="tree-item"><span class="icon icon-folder" aria-hidden="true"></span><span class="tree-label">Q4</span></button>
+                  <ul class="is-open">
+                    <li>
+                      <button type="button" class="tree-item"><span class="icon icon-folder" aria-hidden="true"></span><span class="tree-label">October</span></button>
+                      <ul>
+                        <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">OD-20388.pdf</span></button></li>
+                        <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">OD-20402.pdf</span></button></li>
+                      </ul>
+                    </li>
+                    <li>
+                      <button type="button" class="tree-item"><span class="icon icon-folder" aria-hidden="true"></span><span class="tree-label">November</span></button>
+                      <ul class="is-open">
+                        <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">OD-20417.pdf</span></button></li>
+                        <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">OD-20421.pdf</span></button></li>
+                        <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">OD-20433.pdf</span></button></li>
+                        <li>
+                          <button type="button" class="tree-item"><span class="icon icon-folder" aria-hidden="true"></span><span class="tree-label">Packing slips</span></button>
+                          <ul>
+                            <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">PS-20417.pdf</span></button></li>
+                            <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">PS-20421.pdf</span></button></li>
+                          </ul>
+                        </li>
+                      </ul>
+                    </li>
+                    <li>
+                      <button type="button" class="tree-item"><span class="icon icon-folder" aria-hidden="true"></span><span class="tree-label">December</span></button>
+                      <ul>
+                        <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">OD-20455.pdf</span></button></li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>
+              <button type="button" class="tree-item"><span class="icon icon-folder" aria-hidden="true"></span><span class="tree-label">Invoices</span></button>
+              <ul>
+                <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">INV-1042.pdf</span></button></li>
+                <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">INV-1043.pdf</span></button></li>
+                <li>
+                  <button type="button" class="tree-item"><span class="icon icon-folder" aria-hidden="true"></span><span class="tree-label">Credit notes</span></button>
+                  <ul>
+                    <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">CN-0071.pdf</span></button></li>
+                    <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">CN-0072.pdf</span></button></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>
+              <button type="button" class="tree-item"><span class="icon icon-folder" aria-hidden="true"></span><span class="tree-label">Contracts</span></button>
+              <ul>
+                <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">Supplier agreement, Northeast Office Furniture Wholesale, 2026 to 2028.pdf</span></button></li>
+                <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">Warehouse lease, Building C, renewal signed November 2026.pdf</span></button></li>
+              </ul>
+            </li>
+            <li>
+              <button type="button" class="tree-item"><span class="icon icon-folder" aria-hidden="true"></span><span class="tree-label">Templates</span></button>
+              <ul>
+                <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">Invoice.docx</span></button></li>
+                <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">Packing slip.docx</span></button></li>
+                <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">Return label.docx</span></button></li>
+              </ul>
+            </li>
+            <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">Price list.pdf</span></button></li>
+            <li><button type="button" class="tree-item"><span class="icon icon-document" aria-hidden="true"></span><span class="tree-label">Returns policy.pdf</span></button></li>
+          </ul>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-tv-pane"&gt;
+&lt;ul class="tree tree-lines" data-tree data-tree-persist="docs-order-documents" aria-label="Order documents"&gt;
+  &lt;li&gt;
+    &lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-folder" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;Orders 2026&lt;/span&gt;&lt;/button&gt;
+    &lt;ul class="is-open"&gt;
+      &lt;li&gt;
+        &lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-folder" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;Q3&lt;/span&gt;&lt;/button&gt;
+        &lt;ul&gt;
+          &lt;li&gt;
+            &lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-folder" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;July&lt;/span&gt;&lt;/button&gt;
+            &lt;ul&gt;
+              &lt;li&gt;&lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-document" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;OD-20101.pdf&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+              &lt;li&gt;&lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-document" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;OD-20114.pdf&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+          &lt;/li&gt;
+          &lt;li&gt;
+            &lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-folder" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;August&lt;/span&gt;&lt;/button&gt;
+            &lt;ul&gt;
+              &lt;li&gt;&lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-document" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;OD-20188.pdf&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+          &lt;/li&gt;
+          &lt;li&gt;
+            &lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-folder" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;September&lt;/span&gt;&lt;/button&gt;
+            &lt;ul&gt;
+              &lt;li&gt;&lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-document" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;OD-20240.pdf&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+              &lt;li&gt;&lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-document" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;OD-20251.pdf&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+          &lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-folder" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;Q4&lt;/span&gt;&lt;/button&gt;
+        &lt;ul class="is-open"&gt;
+          &lt;li&gt;
+            &lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-folder" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;October&lt;/span&gt;&lt;/button&gt;
+            &lt;ul&gt;
+              &lt;li&gt;&lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-document" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;OD-20388.pdf&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+              &lt;li&gt;&lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-document" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;OD-20402.pdf&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+          &lt;/li&gt;
+          &lt;li&gt;
+            &lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-folder" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;November&lt;/span&gt;&lt;/button&gt;
+            &lt;ul class="is-open"&gt;
+              &lt;li&gt;&lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-document" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;OD-20417.pdf&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+              &lt;li&gt;&lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-document" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;OD-20421.pdf&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+              &lt;li&gt;&lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-document" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;OD-20433.pdf&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+              &lt;li&gt;
+                &lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-folder" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;Packing slips&lt;/span&gt;&lt;/button&gt;
+                &lt;ul&gt;
+                  &lt;li&gt;&lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-document" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;PS-20417.pdf&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+                  &lt;li&gt;&lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-document" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;PS-20421.pdf&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+                &lt;/ul&gt;
+              &lt;/li&gt;
+            &lt;/ul&gt;
+          &lt;/li&gt;
+          &lt;li&gt;
+            &lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-folder" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;December&lt;/span&gt;&lt;/button&gt;
+            &lt;ul&gt;
+              &lt;li&gt;&lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-document" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;OD-20455.pdf&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+          &lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-folder" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;Invoices&lt;/span&gt;&lt;/button&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-document" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;INV-1042.pdf&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-document" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;INV-1043.pdf&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+      &lt;li&gt;
+        &lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-folder" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;Credit notes&lt;/span&gt;&lt;/button&gt;
+        &lt;ul&gt;
+          &lt;li&gt;&lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-document" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;CN-0071.pdf&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-document" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;CN-0072.pdf&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-folder" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;Contracts&lt;/span&gt;&lt;/button&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-document" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;Supplier agreement, Northeast Office Furniture Wholesale, 2026 to 2028.pdf&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-document" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;Warehouse lease, Building C, renewal signed November 2026.pdf&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-folder" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;Templates&lt;/span&gt;&lt;/button&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-document" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;Invoice.docx&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-document" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;Packing slip.docx&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-document" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;Return label.docx&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;&lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-document" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;Price list.pdf&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;button type="button" class="tree-item"&gt;&lt;span class="icon icon-document" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="tree-label"&gt;Returns policy.pdf&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-tree]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.tree.init(el);
+WebziconUI.tree.expand(item);
+WebziconUI.tree.collapse(item);
+WebziconUI.tree.reveal(item);
+
+el.addEventListener('webzicon:tree-toggle', (event) =&gt; {
+    event.detail.item;
+    event.detail.value;
+    event.detail.label;
+    event.detail.expanded;
+});
+
+el.addEventListener('webzicon:tree-activate', (event) =&gt; {
+    event.detail.item;
+    event.detail.value;
+    event.detail.label;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="tv-lazy" class="doc-subsection">
+      <h2 class="doc-subsection-title">Loading children on demand</h2>
+      <p class="doc-section-desc">A large catalog or a file tree usually loads a group's children only when somebody opens it. Mark such an item with <code>aria-expanded="false"</code> and leave out its group: the item shows an arrow and can be opened, although nothing is inside it yet. Opening it fires <code>webzicon:tree-toggle</code> with <code>detail.expanded</code> set to <code>true</code>, and that is your cue to fetch the children and render them as a nested <code>&lt;ul&gt;</code>. While they load, put <code>aria-busy="true"</code> on the item; its arrow pulses gently until you remove it.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: open a warehouse</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <ul class="tree" data-tree aria-label="Warehouses" id="doc-tv-lazy">
+            <li><button type="button" class="tree-item" data-value="east" aria-expanded="false">East warehouse</button></li>
+            <li><button type="button" class="tree-item" data-value="west" aria-expanded="false">West warehouse</button></li>
+          </ul>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;ul class="tree" data-tree aria-label="Warehouses" id="doc-tv-lazy"&gt;
+  &lt;li&gt;&lt;button type="button" class="tree-item" data-value="east" aria-expanded="false"&gt;East warehouse&lt;/button&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;button type="button" class="tree-item" data-value="west" aria-expanded="false"&gt;West warehouse&lt;/button&gt;&lt;/li&gt;
+&lt;/ul&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+if (tree &amp;&amp; detail) {
+  var lines = {
+    'office-chairs': ['Office chairs', 64, 'Mesh task chair'],
+    'stools': ['Stools', 18, 'Drafting stool'],
+    'standing-desks': ['Standing desks', 23, 'Two-motor standing desk'],
+    'writing-desks': ['Writing desks', 11, 'Oak writing desk'],
+    'desk-lamps': ['Desk lamps', 37, 'Swing-arm LED lamp'],
+    'floor-lamps': ['Floor lamps', 9, 'Arc floor lamp'],
+    'filing-cabinets': ['Filing cabinets', 15, 'Three-drawer cabinet'],
+    'shelving': ['Shelving', 21, 'Five-shelf bookcase'],
+  };
+  var show = function (value) {
+    var line = lines[value];
+    if (!line) return;
+    var title = document.createElement('p');
+    title.className = 'doc-tv-detail-title';
+    title.textContent = line[0];
+    var stock = document.createElement('p');
+    stock.textContent = line[1] + ' products in stock.';
+    var best = document.createElement('p');
+    best.className = 'form-help';
+    best.textContent = 'Best seller this month: ' + line[2] + '.';
+    detail.replaceChildren(title, stock, best);
+  };
+  tree.addEventListener('webzicon:tree-activate', function (e) {
+    tree.querySelectorAll('.tree-item[aria-selected]').forEach(function (i) { i.setAttribute('aria-selected', 'false'); });
+    e.detail.item.setAttribute('aria-selected', 'true');
+    show(e.detail.value);
+  });
+  document.getElementById('doc-tv-expand').addEventListener('click', function () {
+    tree.querySelectorAll('.tree-item[aria-expanded]').forEach(WebziconUI.tree.expand);
+  });
+  document.getElementById('doc-tv-collapse').addEventListener('click', function () {
+    tree.querySelectorAll('.tree-item[aria-expanded]').forEach(WebziconUI.tree.collapse);
+  });
+}
+
+var lazy = document.getElementById('doc-tv-lazy');
+if (lazy) {
+  var aisles = { east: ['Aisle 1: Chairs', 'Aisle 2: Desks', 'Aisle 3: Lighting'], west: ['Aisle 1: Storage', 'Aisle 2: Returns'] };
+  lazy.addEventListener('webzicon:tree-toggle', function (e) {
+    var item = e.detail.item;
+    if (!e.detail.expanded || item.nextElementSibling) return;
+    item.setAttribute('aria-busy', 'true');
+    setTimeout(function () {
+      var group = document.createElement('ul');
+      (aisles[e.detail.value] || []).forEach(function (name) {
+        var li = document.createElement('li');
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tree-item';
+        b.textContent = name;
+        li.appendChild(b);
+        group.appendChild(li);
+      });
+      item.after(group);
+      item.removeAttribute('aria-busy');
+    }, 1200);
+  });
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tv-controlled" class="doc-subsection">
+    <h2 class="doc-subsection-title">Trees a framework renders</h2>
+    <p class="doc-section-desc">The library watches the tree, so items and groups you add or remove later get their roles and keyboard behavior without a call to <code>refresh</code>. It writes nothing inside an item and no classes on your elements. The arrow is drawn in CSS, and if you render your own <code>&lt;span class="tree-arrow"&gt;</code> inside an item, that is used instead. Leaves are simply items without <code>aria-expanded</code>.</p>
+    <p class="doc-section-desc">By default the library opens and closes items itself, writing <code>aria-expanded</code>, and you can stop a change by calling <code>preventDefault()</code> on the toggle event. A framework that renders <code>aria-expanded</code> from its own state should add <code>data-tree-controlled</code> to the tree instead. The library then never changes <code>aria-expanded</code>: the toggle event only reports the state the user asked for, and your app renders it. This matters for Blazor, whose .NET handlers run too late to cancel an event, and which writes an attribute only when its own value changes, so a value the script had changed behind its back would drift.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">A controlled, lazily loaded tree</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;ul class="tree" data-tree data-tree-controlled aria-label="Warehouses"&gt;
+    &lt;li&gt;
+        &lt;button type="button" class="tree-item" data-value="east"
+                aria-expanded="false"&gt;East warehouse&lt;/button&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;
+
+tree.addEventListener('webzicon:tree-toggle', async (event) =&gt; {
+    const { item, value, expanded } = event.detail;
+    if (expanded &amp;&amp; !item.nextElementSibling) {
+        item.setAttribute('aria-busy', 'true');
+        item.insertAdjacentHTML('afterend', await loadChildren(value));
+        item.removeAttribute('aria-busy');
+    }
+    item.setAttribute('aria-expanded', String(expanded));
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <p class="doc-section-desc">In that sample the handler stands in for your framework: it renders the new children and the new <code>aria-expanded</code> itself. <code>loadChildren</code> is your own function, returning the markup of the nested list.</p>
+  </div>
+
+  <div id="tv-depth" class="doc-subsection">
+    <h2 class="doc-subsection-title">How deep</h2>
+    <p class="doc-section-desc">Past three or four levels the indentation runs out of width and people lose track of where they are. If the data is deeper than that, give the tree a companion: a <a href="?page=breadcrumb">breadcrumb</a> showing the path to the selected item, or a search that jumps straight to a match and reveals it with <code>WebziconUI.tree.reveal</code>. Expanding one's way down eight levels is not navigation, it is archaeology.</p>
+    <div class="doc-callout doc-callout-info">
+      <div>Remember which groups were open. Somebody who opens four levels, chooses an item and comes back to a fully collapsed tree has lost real work, and it is the difference between a tree people use and one they avoid.</div>
+    </div>
+  </div>
+
+  <div id="tv-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The library applies the tree roles and keeps <code>aria-expanded</code> in step as groups open and close. Screen readers work out how deep an item sits from the nested groups, so the markup's nesting is the level information and no <code>aria-level</code> is needed. That depth announcement is the substitute for the indentation, which is invisible to anyone not seeing it, so the roles matter rather than being decoration on top of working markup.</p>
+    <p class="doc-section-desc">One tab stop for the whole tree is the other half. A tree of sixty items rendered as sixty tab stops is a barrier across the page for every keyboard user, whether or not they wanted the tree at all. The library keeps exactly one: if your app removes the item that holds it, the stop moves to that item's parent, and focus follows when it was there.</p>
+    <p class="doc-section-desc">Choosing a leaf fires <code>webzicon:tree-activate</code>. Opening a group is not activation, because opening a folder and choosing it are different intentions, and conflating them means somebody cannot look inside without also selecting. Opening and closing fire <code>webzicon:tree-toggle</code> instead. Both events carry the item, its <code>data-value</code> and its label, so an app that cannot hold an element (Blazor's .NET side, for one) can use the value.</p>
+    <p class="doc-section-desc">Selection is yours. The library styles <code>aria-selected="true"</code> on an item but never sets it, because which item is current (the open document, the chosen product line) is app state. Set it on one item, and set <code>aria-selected="false"</code> on the others if the tree allows selection at all.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Attributes &amp; API</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;ul class="tree" data-tree aria-label="Catalog"&gt;
+    &lt;li&gt;
+        &lt;button type="button" class="tree-item" data-value="furniture"&gt;Furniture&lt;/button&gt;
+        &lt;ul class="is-open"&gt;
+            &lt;li&gt;&lt;button type="button" class="tree-item" data-value="chairs"&gt;Chairs&lt;/button&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;
+
+tree.addEventListener('webzicon:tree-activate', (event) =&gt; {
+    event.detail.value;   // data-value of the chosen leaf, or null
+    event.detail.label;   // its text
+    event.detail.item;    // the .tree-item element
+});
+tree.addEventListener('webzicon:tree-toggle', (event) =&gt; {
+    event.detail.expanded; // the state being asked for
+    event.preventDefault(); // keep the current state (uncontrolled mode)
+});
+
+WebziconUI.tree.expand(item);    // open without asking
+WebziconUI.tree.collapse(item);  // close without asking
+WebziconUI.tree.reveal(item);    // open its ancestors, scroll to it, make it the tab stop</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var tree = document.getElementById('doc-tv-catalog');
+    var detail = document.getElementById('doc-tv-detail');
+    if (tree && detail) {
+      var lines = {
+        'office-chairs': ['Office chairs', 64, 'Mesh task chair'],
+        'stools': ['Stools', 18, 'Drafting stool'],
+        'standing-desks': ['Standing desks', 23, 'Two-motor standing desk'],
+        'writing-desks': ['Writing desks', 11, 'Oak writing desk'],
+        'desk-lamps': ['Desk lamps', 37, 'Swing-arm LED lamp'],
+        'floor-lamps': ['Floor lamps', 9, 'Arc floor lamp'],
+        'filing-cabinets': ['Filing cabinets', 15, 'Three-drawer cabinet'],
+        'shelving': ['Shelving', 21, 'Five-shelf bookcase'],
+      };
+      var show = function (value) {
+        var line = lines[value];
+        if (!line) return;
+        var title = document.createElement('p');
+        title.className = 'doc-tv-detail-title';
+        title.textContent = line[0];
+        var stock = document.createElement('p');
+        stock.textContent = line[1] + ' products in stock.';
+        var best = document.createElement('p');
+        best.className = 'form-help';
+        best.textContent = 'Best seller this month: ' + line[2] + '.';
+        detail.replaceChildren(title, stock, best);
+      };
+      tree.addEventListener('webzicon:tree-activate', function (e) {
+        tree.querySelectorAll('.tree-item[aria-selected]').forEach(function (i) { i.setAttribute('aria-selected', 'false'); });
+        e.detail.item.setAttribute('aria-selected', 'true');
+        show(e.detail.value);
+      });
+      document.getElementById('doc-tv-expand').addEventListener('click', function () {
+        tree.querySelectorAll('.tree-item[aria-expanded]').forEach(WebziconUI.tree.expand);
+      });
+      document.getElementById('doc-tv-collapse').addEventListener('click', function () {
+        tree.querySelectorAll('.tree-item[aria-expanded]').forEach(WebziconUI.tree.collapse);
+      });
+    }
+
+    var lazy = document.getElementById('doc-tv-lazy');
+    if (lazy) {
+      var aisles = { east: ['Aisle 1: Chairs', 'Aisle 2: Desks', 'Aisle 3: Lighting'], west: ['Aisle 1: Storage', 'Aisle 2: Returns'] };
+      lazy.addEventListener('webzicon:tree-toggle', function (e) {
+        var item = e.detail.item;
+        if (!e.detail.expanded || item.nextElementSibling) return;
+        item.setAttribute('aria-busy', 'true');
+        setTimeout(function () {
+          var group = document.createElement('ul');
+          (aisles[e.detail.value] || []).forEach(function (name) {
+            var li = document.createElement('li');
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'tree-item';
+            b.textContent = name;
+            li.appendChild(b);
+            group.appendChild(li);
+          });
+          item.after(group);
+          item.removeAttribute('aria-busy');
+        }, 1200);
+      });
+    }
+  });
+</script>
+
+<section id="tree-view-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">The whole tree is one tab stop. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Tree View keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></th><td class="desc">Moves to the next or previous visible item, skipping anything inside a closed group. Movement stops at the ends.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd></th><td class="desc">Opens a closed group. On an open group it moves to the first child. In right-to-left text Left and Right trade places.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd></th><td class="desc">Closes an open group. On a child or a closed group it moves to the parent item.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Home</kbd> <span class="doc-kb-or">or</span> <kbd>End</kbd></th><td class="desc">Moves to the first or last visible item.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">Opens or closes a group, or activates an item that has no children.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>*</kbd></th><td class="desc">Opens every group at the same level as the focused item.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys">Typing</th><td class="desc">Moves to the next visible item that starts with the letter. Letters typed quickly match a longer start.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="tree-view-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Tree View classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.tree</code></td><td>Component</td><td class="desc">The tree, following the APG pattern.</td></tr>
+        <tr><td><code>.is-open</code></td><td>Part, inside <code>.tree</code></td><td class="desc"></td></tr>
+        <tr><td><code>.tree-item</code></td><td>Part, inside <code>.tree</code></td><td class="desc">One node.</td></tr>
+        <tr><td><code>.tree-label</code></td><td>Part, inside <code>.tree</code></td><td class="desc">A label kept to one line, ending in an ellipsis with a tooltip when cut.</td></tr>
+        <tr><td><code>.tree-lines</code></td><td>Modifier, with <code>.tree</code></td><td class="desc">Draws an indent guide down from each open item beside its children.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="tree-view-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;ul class=&quot;tree&quot; data-tree></code>
+          <span class="anatomy-role">The tree, following the APG pattern.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;button class=&quot;tree-item&quot; data-value></code>
+            <span class="anatomy-role">One node.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;ul class=&quot;is-open&quot;></code>
+            <span class="anatomy-role"><span class="doc-api-todo">Not yet described.</span></span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;button class=&quot;tree-item&quot; data-value></code>
+              <span class="anatomy-role">One node.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;ul class=&quot;is-open&quot;></code>
+              <span class="anatomy-role"><span class="doc-api-todo">Not yet described.</span></span>
+            </div>
+            <ul class="anatomy-tree">
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;button class=&quot;tree-item&quot; data-value></code>
+                <span class="anatomy-count">×2</span>
+                <span class="anatomy-role">One node.</span>
+              </div>
+            </li>
+            </ul>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;button class=&quot;tree-item&quot; data-value></code>
+              <span class="anatomy-count">×2</span>
+              <span class="anatomy-role">One node.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;button class=&quot;tree-item&quot; data-value></code>
+            <span class="anatomy-count">×3</span>
+            <span class="anatomy-role">One node.</span>
+          </div>
+        </li>
+        </ul>
+      </li>
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;card&quot;></code>
+          <span class="anatomy-role">The card container.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;p class=&quot;form-help&quot;></code>
+            <span class="anatomy-role">Guidance shown under the control.</span>
+          </div>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="tree-view-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="tree-view-js-tree" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.tree</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-tree]');
+
+// call it yourself — after adding markup, or to drive it
+WebziconUI.tree.init(el);
+WebziconUI.tree.expand(item);
+WebziconUI.tree.collapse(item);
+WebziconUI.tree.reveal(item);
+
+el.addEventListener('webzicon:tree-toggle', (event) => {
+    event.detail.item;
+    event.detail.value;
+    event.detail.label;
+    event.detail.expanded;
+});
+
+el.addEventListener('webzicon:tree-activate', (event) => {
+    event.detail.item;
+    event.detail.value;
+    event.detail.label;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-tooltip</code></td><td>Option</td><td class="desc"><span class="doc-api-todo">Not yet described.</span></td></tr>
+        <tr><td><code>data-tooltip-overflow</code></td><td>Option</td><td class="desc"><span class="doc-api-todo">Not yet described.</span></td></tr>
+        <tr><td><code>data-tooltip-title</code></td><td>Option</td><td class="desc"><span class="doc-api-todo">Not yet described.</span></td></tr>
+        <tr><td><code>data-tree</code></td><td>Option</td><td class="desc">Turns the list into a tree view following the APG pattern.</td></tr>
+        <tr><td><code>data-tree-controlled</code></td><td>Option</td><td class="desc">Leaves aria-expanded to the app: the tree only fires webzicon:tree-toggle with the state asked for, and the app renders it.</td></tr>
+        <tr><td><code>data-tree-persist</code></td><td>Option</td><td class="desc">Keeps which groups are open on the device, under webzicon-ui-tree- and this key.</td></tr>
+        <tr><td><code>data-value</code></td><td>Option</td><td class="desc">The value an item stands for when it differs from its text: a menu item's choice (such as a text size), a tree item, a filter chip, or a rating's current score.</td></tr>
+        <tr><td><code>data-tooltip-expanded</code></td><td>State</td><td class="desc">Keeps the tooltip while the control is expanded, for a control whose expanded state opens nothing over it, such as a splitter's collapse button.</td></tr>
+      </tbody>
+    </table>
+    <table class="doc-prop-table">
+      <thead><tr><th>Event</th><th>event.detail</th><th class="desc">When it fires</th></tr></thead>
+      <tbody>
+        <tr><td><code>webzicon:tree-toggle</code></td><td><code>item</code>, <code>value</code>, <code>label</code>, <code>expanded</code></td><td class="desc">An item is about to open or close; detail.expanded is the state asked for. Cancelable in uncontrolled mode.</td></tr>
+        <tr><td><code>webzicon:tree-activate</code></td><td><code>item</code>, <code>value</code>, <code>label</code></td><td class="desc">A leaf was chosen, by a click, Enter or Space; opening a group is not activation.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/tree-view.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Tree%20View&amp;body=Page%3A%20Tree%20View%20(%3Fpage%3Dtree-view)%0ASource%3A%20docs%2Fsrc%2Fpages%2Ftree-view.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=top-bar">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Top Bar</span>
+      <span class="doc-pager-group">Navigation</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=empty-states">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Empty States</span>
+      <span class="doc-pager-group">Feedback</span>
+    </a>
+</nav>
+</div>

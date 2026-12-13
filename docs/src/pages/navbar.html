@@ -1,0 +1,124 @@
+<section id="navbar" class="doc-section">
+  <h2 class="doc-section-title">Navbar</h2>
+  <p class="doc-section-desc">A horizontal header across the top: the brand at the start, the primary links beside it, and submenus where a section has children. It suits a site with a handful of top-level destinations, since it costs no width and reads in one glance. An application with fifteen destinations wants a <a href="sidebar.html">sidebar</a> instead, since a row that wide stops being scannable.</p>
+  <p class="doc-section-desc">When the navbar's content is narrower than 40rem (640 pixels), its links fold behind a toggle labeled Menu. It measures its own width rather than the screen's, so a navbar in a narrow column collapses just as it would on a phone. That is not a smaller navbar but a different one, and it is worth trying at that width rather than assuming.</p>
+
+  <div id="navbar-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a navbar for a site with a handful of top-level destinations, where one row across the top reads at a glance and costs no width. It carries the brand, the primary links and submenus for sections with children.</p>
+    <p class="doc-section-desc">An application with a dozen or more destinations wants a <a href="sidebar.html">sidebar</a>, with a <a href="top-bar.html">top bar</a> for the controls every screen needs. When a section has so many links that they need columns and descriptions, consider a <a href="mega-menu.html">mega menu</a>. For commands rather than destinations, use an <a href="menu.html">action menu</a>.</p>
+  </div>
+
+  <div id="nb-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Basic</h2>
+    <p class="doc-section-desc">The brand links home; it is the one link everybody expects to work that way. Mark the current page with <code>aria-current="page"</code>, which both draws the marker and announces it, so the two can never disagree. Pick a width below to see the navbar fold: at Phone the links move behind the toggle, which opens them below the bar with a short slide. The open menu closes on <kbd>Escape</kbd>, returning focus to the toggle, when a link is chosen, and when focus moves out of the navbar.</p>
+    <p class="doc-section-desc">Anything that belongs at the end edge, such as a Sign in button, the theme switch or an account menu, goes in a <code>.navbar-end</code> after the links. It pushes itself to the end without a style attribute of your own, which a strict Content Security Policy would block. When the navbar folds, it sits beside the toggle, and with the links open it follows them.</p>
+    <div class="cluster" style="margin-bottom:var(--space-3);">
+      <div class="btn-group" role="group" aria-label="Navbar width" data-segmented id="doc-nb-width">
+        <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="23.4375rem">Phone</button>
+        <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="48rem">Tablet</button>
+        <button type="button" class="btn btn-outline btn-sm" aria-pressed="true" value="">Full</button>
+      </div>
+    </div>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: choose Phone, then open the menu</span></div>
+      <div class="doc-example-preview">
+        <div id="doc-nb-frame" class="doc-width-frame">
+          <header class="navbar doc-bar-frame" id="doc-nb-basic">
+            <a class="navbar-brand" href="#nb-basic">Order Desk</a>
+            <button type="button" class="btn btn-ghost btn-sm navbar-toggle" data-navbar-toggle>
+              <span class="icon icon-menu" aria-hidden="true"></span>Menu
+            </button>
+            <nav class="navbar-nav" aria-label="Primary">
+              <a class="navbar-link" aria-current="page" href="#nb-basic">Shop</a>
+              <a class="navbar-link" href="#nb-basic">Gift sets</a>
+              <a class="navbar-link" href="#nb-basic">About</a>
+              <a class="navbar-link" href="#nb-basic">Contact</a>
+            </nav>
+            <div class="navbar-end">
+              <a class="btn btn-outline btn-sm" href="#nb-basic">Sign in</a>
+            </div>
+          </header>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="nb-submenus" class="doc-subsection">
+    <h2 class="doc-subsection-title">Submenus</h2>
+    <p class="doc-section-desc">A section with children uses the <a href="menu.html">action menu</a> machinery, so the keyboard behavior and the top-layer rendering come from a component that already gets both right. When the current page is inside a submenu, put <code>aria-current="true"</code> on its trigger: the section is marked like a current link, and a screen reader hears that the current page is in there. Keep submenus to one level; a second level in a header is hard to reach with a pointer, worse on touch, and usually means the site wants a <a href="mega-menu.html">mega menu</a> or a landing page for that section.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: open Shop</span></div>
+      <div class="doc-example-preview" style="min-height:14rem;">
+        <header class="navbar doc-bar-frame">
+          <a class="navbar-brand" href="#nb-submenus">Order Desk</a>
+          <button type="button" class="btn btn-ghost btn-sm navbar-toggle" data-navbar-toggle>
+            <span class="icon icon-menu" aria-hidden="true"></span>Menu
+          </button>
+          <nav class="navbar-nav" aria-label="Primary">
+            <div class="menu" data-menu>
+              <button type="button" class="navbar-link menu-trigger" aria-current="true">Shop</button>
+              <div class="menu-list hidden">
+                <a class="menu-item" href="#nb-submenus">Kitchen</a>
+                <a class="menu-item" href="#nb-submenus" aria-current="page">Candles</a>
+                <a class="menu-item" href="#nb-submenus">Table linens</a>
+              </div>
+            </div>
+            <a class="navbar-link" href="#nb-submenus">Gift sets</a>
+            <a class="navbar-link" href="#nb-submenus">Contact</a>
+          </nav>
+        </header>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="nb-scale" class="doc-subsection">
+    <h2 class="doc-subsection-title">How many links</h2>
+    <p class="doc-section-desc">Five or six at the top level is comfortable; beyond seven the row runs long and nobody reads the far end. If a site truly has more destinations than that, group them, either into fewer sections with landing pages or into a <a href="mega-menu.html">mega menu</a> where the structure has room to be shown.</p>
+    <p class="doc-section-desc">Order matters. People look at the first and last items most, so put the most-used destination first and something people hunt for, such as contact or sign in, at the end. Resist ordering by internal importance; the navigation is for the visitor.</p>
+    <div class="doc-callout doc-callout-info">
+      <div>Give the toggle a word, not just an icon. "Menu" beside the lines is easier to find than the lines alone, particularly for people who did not grow up with the convention, and it costs a few dozen pixels on the one width where the toggle appears at all. The toggle sits at the end edge, so in right-to-left text it moves to the left.</div>
+    </div>
+  </div>
+
+  <div id="nb-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The links live in a labeled <code>&lt;nav&gt;</code> so they are a navigation landmark somebody can jump to. Use the <code>&lt;header&gt;</code> element for the bar itself, which makes it the banner landmark, and keep to one of each per page.</p>
+    <p class="doc-section-desc">The toggle manages its own <code>aria-expanded</code>, which is what tells a screen-reader user whether the links are showing; an icon that changes says nothing. When the menu is open the links follow the toggle in the tab order, which is what people expect, and <kbd>Escape</kbd> closes it and puts focus back on the toggle.</p>
+    <p class="doc-section-desc"><code>aria-current="page"</code> on the current link is the piece most often left out. Without it, someone hearing six links has no way to know which one they are already on, and the highlight that makes it obvious visually is doing nothing for them.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Classes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;header class="navbar"&gt;
+    &lt;a class="navbar-brand" href="/"&gt;Order Desk&lt;/a&gt;
+    &lt;button type="button" class="btn btn-ghost btn-sm navbar-toggle" data-navbar-toggle&gt;
+        &lt;span class="icon icon-menu" aria-hidden="true"&gt;&lt;/span&gt;Menu
+    &lt;/button&gt;
+    &lt;nav class="navbar-nav" aria-label="Primary"&gt;
+        &lt;a class="navbar-link" aria-current="page" href="/shop"&gt;Shop&lt;/a&gt;
+
+        &lt;!-- a section with children: the action menu machinery --&gt;
+        &lt;div class="menu" data-menu&gt;
+            &lt;button type="button" class="navbar-link menu-trigger"&gt;Gift sets&lt;/button&gt;
+            &lt;div class="menu-list hidden"&gt;
+                &lt;a class="menu-item" href="/gift-sets/candles"&gt;Candles&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/nav&gt;
+&lt;/header&gt;</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var frame = document.getElementById('doc-nb-frame');
+    var sw = document.getElementById('doc-nb-width');
+    if (frame && sw) {
+      sw.addEventListener('webzicon:segment-change', function (e) {
+        frame.style.maxWidth = e.detail.button.value;
+      });
+    }
+  });
+</script>

@@ -1,0 +1,75 @@
+name: Feature request
+description: Suggest a component, an option, or a change to how something works.
+labels: ["enhancement", "needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before you write this up, one piece of honesty that will save you time.
+
+        This is a personal project with a deliberately narrow scope. Most feature requests
+        are declined, not because they are bad ideas, but because every component here was
+        designed against a written rationale, and breadth is not the goal. `CONTRIBUTING.md`
+        lists what is likely to be declined outright, including new components without prior
+        discussion, utility classes, and anything adding a build step or a dependency.
+
+        What makes a request likely to succeed is a concrete problem you actually hit. What
+        makes one likely to fail is a component another library has. Accepted requests are
+        listed under Requested in `roadmap.md` and on the docs site's Changelog page.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you running into?
+      description: >
+        Describe the situation, not the solution. What were you building, and where did the
+        library leave you stuck or force something awkward?
+      placeholder: |
+        I have a filter bar where the select needs to be narrower than its longest option,
+        and setting a width on it makes the value truncate rather than the list.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you have in mind
+      description: If you have a specific idea, describe it. If not, leave this blank, since the problem is the important half.
+    validations:
+      required: false
+
+  - type: textarea
+    id: workaround
+    attributes:
+      label: What you are doing instead today
+      description: >
+        How are you working around it? If there is a reasonable workaround, that is worth
+        knowing, because it may mean the answer is documentation rather than code.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of change is this?
+      options:
+        - A new option on an existing component
+        - A change to how an existing component behaves
+        - A new component
+        - Documentation
+        - Tooling or build
+        - Something else
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched the existing issues for this.
+          required: true
+        - label: I read the relevant documentation page, including its guidance on when not to use the component.
+          required: true
+        - label: I have read the "What will probably be declined" section of `CONTRIBUTING.md`.
+          required: true

@@ -1,0 +1,653 @@
+<div class="doc-content" data-slug="empty-states" data-title="Empty States">
+  <h1 class="sr-only" tabindex="-1">Empty States — Webzicon UI documentation</h1>
+<section id="empty-states" class="doc-section">
+  <h2 class="doc-section-title">Empty States</h2>
+  <p class="doc-requires"><span class="badge badge-green">CSS only</span><span>Link <code>webzicon-ui.css</code> — no JavaScript involved.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. Some variants on this page come from <a href="?page=packages#pkg-patterns">Application patterns</a> (<code>webzicon-patterns</code>). The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">What fills a list, table or panel that has nothing in it. An empty area with no explanation looks the same as one that failed to load, and it is where people decide a system is broken. Four quite different situations leave a region empty, and each wants different words: nothing has been created yet, a filter matched nothing, something went wrong, or the person is not allowed to see what is there.</p>
+
+  <div id="empty-states-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use an empty state wherever a list, table or panel can end up with nothing in it. Inside a card or an empty table body, the small <code>.empty-state-sm</code> keeps the card's proportions, and the one-line <code>.empty-inline</code> keeps a list's shape.</p>
+    <p class="doc-section-desc">While the content is still loading, show <a href="?page=skeletons">skeletons</a> or a <a href="?page=loading-overlay">loading overlay</a> instead, so the region never claims to be empty before you know it is. When a problem affects more than the one region, report it with an <a href="?page=alerts">alert</a> in the page.</p>
+  </div>
+
+  <div id="es-try" class="doc-subsection">
+    <h2 class="doc-subsection-title">In a table</h2>
+    <p class="doc-section-desc">Keep the surrounding furniture. An empty table keeps its column headers and its filters, so people can see what would have been there and change the filter without going anywhere. The empty state goes in a single row that spans every column, and the count above the table says what happened, so a screen reader hears it too.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it: filter Order Desk's orders until nothing matches, fail a load, or start with no orders</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack-sm doc-es-demo">
+          <div class="filter-bar">
+            <div class="btn-group" role="group" aria-label="Order status" data-segmented id="doc-es-status">
+              <button type="button" class="btn btn-outline btn-sm" aria-pressed="true" value="">All</button>
+              <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="New">New</button>
+              <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="Packed">Packed</button>
+              <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="Shipped">Shipped</button>
+            </div>
+            <label class="filter-field">Region
+              <select id="doc-es-region" class="form-select doc-es-region">
+                <option value="">Any</option>
+                <option value="Northeast">Northeast</option>
+                <option value="Central">Central</option>
+                <option value="Southwest">Southwest</option>
+                <option value="West">West</option>
+              </select>
+            </label>
+            <p class="filter-summary" id="doc-es-count" role="status">Showing 6 of 6 orders</p>
+          </div>
+          <div class="table-container">
+            <table class="table" id="doc-es-table">
+              <caption class="sr-only">Orders</caption>
+              <thead>
+                <tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Region</th><th scope="col">Status</th><th scope="col" class="table-num">Total</th></tr>
+              </thead>
+              <tbody id="doc-es-rows"></tbody>
+            </table>
+          </div>
+          <div class="cluster">
+            <button type="button" class="btn btn-outline btn-sm" id="doc-es-fail">Reload, and fail</button>
+            <button type="button" class="btn btn-outline btn-sm" id="doc-es-fresh">Start with no orders</button>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack-sm doc-es-demo"&gt;
+  &lt;div class="filter-bar"&gt;
+    &lt;div class="btn-group" role="group" aria-label="Order status" data-segmented id="doc-es-status"&gt;
+      &lt;button type="button" class="btn btn-outline btn-sm" aria-pressed="true" value=""&gt;All&lt;/button&gt;
+      &lt;button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="New"&gt;New&lt;/button&gt;
+      &lt;button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="Packed"&gt;Packed&lt;/button&gt;
+      &lt;button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="Shipped"&gt;Shipped&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;label class="filter-field"&gt;Region
+      &lt;select id="doc-es-region" class="form-select doc-es-region"&gt;
+        &lt;option value=""&gt;Any&lt;/option&gt;
+        &lt;option value="Northeast"&gt;Northeast&lt;/option&gt;
+        &lt;option value="Central"&gt;Central&lt;/option&gt;
+        &lt;option value="Southwest"&gt;Southwest&lt;/option&gt;
+        &lt;option value="West"&gt;West&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/label&gt;
+    &lt;p class="filter-summary" id="doc-es-count" role="status"&gt;Showing 6 of 6 orders&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="table-container"&gt;
+    &lt;table class="table" id="doc-es-table"&gt;
+      &lt;caption class="sr-only"&gt;Orders&lt;/caption&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;&lt;th scope="col"&gt;Order&lt;/th&gt;&lt;th scope="col"&gt;Customer&lt;/th&gt;&lt;th scope="col"&gt;Region&lt;/th&gt;&lt;th scope="col"&gt;Status&lt;/th&gt;&lt;th scope="col" class="table-num"&gt;Total&lt;/th&gt;&lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody id="doc-es-rows"&gt;&lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+  &lt;div class="cluster"&gt;
+    &lt;button type="button" class="btn btn-outline btn-sm" id="doc-es-fail"&gt;Reload, and fail&lt;/button&gt;
+    &lt;button type="button" class="btn btn-outline btn-sm" id="doc-es-fresh"&gt;Start with no orders&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+var rows = document.getElementById('doc-es-rows');
+if (!rows) return;
+var count = document.getElementById('doc-es-count');
+var statusGroup = document.getElementById('doc-es-status');
+var region = document.getElementById('doc-es-region');
+function status() {
+  var on = statusGroup.querySelector('[aria-pressed="true"]');
+  return on ? on.value : '';
+}
+function cell(row, text, cls) {
+  var td = document.createElement('td');
+  if (cls) td.className = cls;
+  td.textContent = text;
+  row.appendChild(td);
+}
+function emptyRow(opts) {
+  var tr = document.createElement('tr');
+  var td = document.createElement('td');
+  td.colSpan = 5;
+  var box = document.createElement('div');
+  box.className = 'empty-state empty-state-sm' + (opts.danger ? ' empty-state-danger' : '');
+  var icon = document.createElement('span');
+  icon.className = 'icon ' + opts.icon;
+  icon.setAttribute('aria-hidden', 'true');
+  var title = document.createElement('div');
+  title.className = 'empty-title';
+  title.textContent = opts.title;
+  var desc = document.createElement('div');
+  desc.className = 'empty-description';
+  desc.textContent = opts.text;
+  var actions = document.createElement('div');
+  actions.className = 'empty-actions';
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'btn btn-sm ' + (opts.primary ? 'btn-primary' : 'btn-outline');
+  btn.textContent = opts.action;
+  btn.addEventListener('click', opts.onAction);
+  actions.appendChild(btn);
+  box.append(icon, title, desc, actions);
+  td.appendChild(box);
+  tr.appendChild(td);
+  rows.replaceChildren(tr);
+}
+function clearFilters() {
+  statusGroup.querySelector('button[value=""]').click();
+  region.value = '';
+  region.dispatchEvent(new Event('change', { bubbles: true }));
+  render();
+}
+function render() {
+  if (failed) {
+    count.textContent = 'The orders could not be loaded.';
+    emptyRow({ danger: true, icon: 'icon-warning', title: 'We could not load your orders', text: 'The connection timed out. Your orders are safe; this is a problem reading them.', action: 'Try again', primary: true, onAction: function () { failed = false; render(); } });
+    return;
+  }
+  if (!orders.length) {
+    count.textContent = 'No orders yet.';
+    emptyRow({ icon: 'icon-package', title: 'No orders yet', text: 'Orders you start will appear here, with their status and order number.', action: 'Create an order', primary: true, onAction: function () { orders = ORDERS.slice(); render(); } });
+    return;
+  }
+  var s = status();
+  var r = region.value;
+  var shown = orders.filter(function (o) { return (!s || o[3] === s) &amp;&amp; (!r || o[2] === r); });
+  if (!shown.length) {
+    var what = [];
+    if (r) what.push('in the ' + r);
+    if (s) what.push('with the status ' + s);
+    count.textContent = 'No orders match these filters.';
+    emptyRow({ icon: 'icon-search', title: 'No orders match these filters', text: 'No orders ' + what.join(' ') + '. Try another status or region.', action: 'Clear all filters', onAction: clearFilters });
+    return;
+  }
+  count.textContent = 'Showing ' + shown.length + ' of ' + orders.length + ' orders';
+  var frag = document.createDocumentFragment();
+  shown.forEach(function (o) {
+    var tr = document.createElement('tr');
+    cell(tr, o[0], 'text-mono');
+    cell(tr, o[1]);
+    cell(tr, o[2]);
+    cell(tr, o[3]);
+    cell(tr, '$' + o[4].toFixed(2), 'table-num');
+    frag.appendChild(tr);
+  });
+  rows.replaceChildren(frag);
+}
+statusGroup.addEventListener('click', function (e) { if (e.target.closest('button')) setTimeout(render); });
+region.addEventListener('change', render);
+document.getElementById('doc-es-fail').addEventListener('click', function () { failed = true; render(); });
+document.getElementById('doc-es-fresh').addEventListener('click', function () { failed = false; orders = []; render(); });
+document.getElementById('doc-es-ask').addEventListener('click', function (e) {
+  e.currentTarget.disabled = true;
+  e.currentTarget.textContent = 'Access requested';
+  WebziconUI.toast.show('Kim Lee and Alex Morgan were asked to give you access to payment reports.', { variant: 'success', title: 'Request sent' });
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="es-first" class="doc-subsection">
+      <h2 class="doc-subsection-title">Nothing yet</h2>
+      <p class="doc-section-desc">The first-run case, and the only one that is an opportunity. Say what would appear here, and give the action that puts something in it. This is the one empty state worth a little warmth: somebody is looking at a feature for the first time, and the words are the only explanation they get.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">No orders yet</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview doc-preview-flush">
+          <div class="empty-state">
+            <span class="icon icon-package" aria-hidden="true"></span>
+            <div class="empty-title">No orders yet</div>
+            <div class="empty-description">Orders you start will appear here, with their status and order number.</div>
+            <div class="empty-actions"><button type="button" class="btn btn-primary">Create an order</button></div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="empty-state"&gt;
+  &lt;span class="icon icon-package" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;div class="empty-title"&gt;No orders yet&lt;/div&gt;
+  &lt;div class="empty-description"&gt;Orders you start will appear here, with their status and order number.&lt;/div&gt;
+  &lt;div class="empty-actions"&gt;&lt;button type="button" class="btn btn-primary"&gt;Create an order&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="es-filtered" class="doc-subsection">
+      <h2 class="doc-subsection-title">Nothing matched</h2>
+      <p class="doc-section-desc">There is data; the filter excluded it. Say which filter is responsible and offer to loosen it. "No orders in the Northeast with the status Shipped" tells somebody exactly what to change, where "No results found" leaves them guessing whether the system is empty or their search was too narrow.</p>
+      <p class="doc-section-desc">Never offer "create one" here. The person was looking for something that exists, and suggesting they make a new one can produce a duplicate record.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">No orders match</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview doc-preview-flush">
+          <div class="empty-state">
+            <span class="icon icon-search" aria-hidden="true"></span>
+            <div class="empty-title">No orders match these filters</div>
+            <div class="empty-description">Nothing in the Northeast has the status Shipped in the last 30 days. Try a wider date range or clear the region filter.</div>
+            <div class="empty-actions"><button type="button" class="btn btn-outline">Clear all filters</button></div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="empty-state"&gt;
+  &lt;span class="icon icon-search" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;div class="empty-title"&gt;No orders match these filters&lt;/div&gt;
+  &lt;div class="empty-description"&gt;Nothing in the Northeast has the status Shipped in the last 30 days. Try a wider date range or clear the region filter.&lt;/div&gt;
+  &lt;div class="empty-actions"&gt;&lt;button type="button" class="btn btn-outline"&gt;Clear all filters&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="es-error" class="doc-subsection">
+      <h2 class="doc-subsection-title">Something went wrong</h2>
+      <p class="doc-section-desc">A failure is not an empty state and must not be dressed as one. If the data could not be fetched, say so and offer a retry: showing a load failure as "No orders" tells the person their records are gone, which is both alarming and false.</p>
+      <p class="doc-section-desc">Add <code>.empty-state-danger</code> so the illustration takes the danger color and a failure looks different from the gray "nothing here" states at a glance. The words still do the work; the color only backs them up. Put the technical detail in <code>.empty-detail</code>, set in a small monospace face that wraps. A short reference is kinder than a raw error, with the full detail behind an icon <a href="?page=copy-button#cb-check">copy button</a> so it can go into a support request.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: copy the error details</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview doc-preview-flush">
+          <div class="empty-state empty-state-danger">
+            <span class="icon icon-warning" aria-hidden="true"></span>
+            <div class="empty-title">We could not load your orders</div>
+            <div class="empty-description">The connection timed out. Your orders are safe; this is a problem reading them.</div>
+            <div class="empty-detail">Reference ORD-4C19E2 <button type="button" class="btn-icon btn-sm" data-copy="TimeoutError: GET /api/orders took longer than 30s (reference ORD-4C19E2)" aria-label="Copy the error details"><span class="icon icon-copy copy-icon" aria-hidden="true"></span><span class="icon icon-check copy-check" aria-hidden="true"></span></button></div>
+            <div class="empty-actions"><button type="button" class="btn btn-primary">Try again</button></div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="empty-state empty-state-danger"&gt;
+  &lt;span class="icon icon-warning" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;div class="empty-title"&gt;We could not load your orders&lt;/div&gt;
+  &lt;div class="empty-description"&gt;The connection timed out. Your orders are safe; this is a problem reading them.&lt;/div&gt;
+  &lt;div class="empty-detail"&gt;Reference ORD-4C19E2 &lt;button type="button" class="btn-icon btn-sm" data-copy="TimeoutError: GET /api/orders took longer than 30s (reference ORD-4C19E2)" aria-label="Copy the error details"&gt;&lt;span class="icon icon-copy copy-icon" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="icon icon-check copy-check" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+  &lt;div class="empty-actions"&gt;&lt;button type="button" class="btn btn-primary"&gt;Try again&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="es-access" class="doc-subsection">
+      <h2 class="doc-subsection-title">No access</h2>
+      <p class="doc-section-desc">The data exists, but this person is not allowed to see it. Say so plainly, and never show it as an empty list: "No reports" makes someone think there is nothing to find, and they stop looking. Name who can grant access and offer to ask, so the next step does not involve guessing who to email.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: request access</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview doc-preview-flush">
+          <div class="empty-state">
+            <span class="icon icon-locked" aria-hidden="true"></span>
+            <div class="empty-title">You don't have access to payment reports</div>
+            <div class="empty-description">Payment reports are limited to the finance team. Kim Lee in Finance or Alex Morgan, your administrator, can give you access.</div>
+            <div class="empty-actions"><button type="button" class="btn btn-outline" id="doc-es-ask">Request access</button></div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="empty-state"&gt;
+  &lt;span class="icon icon-locked" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;div class="empty-title"&gt;You don't have access to payment reports&lt;/div&gt;
+  &lt;div class="empty-description"&gt;Payment reports are limited to the finance team. Kim Lee in Finance or Alex Morgan, your administrator, can give you access.&lt;/div&gt;
+  &lt;div class="empty-actions"&gt;&lt;button type="button" class="btn btn-outline" id="doc-es-ask"&gt;Request access&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+document.getElementById('doc-es-ask').addEventListener('click', function (e) {
+  e.currentTarget.disabled = true;
+  e.currentTarget.textContent = 'Access requested';
+  WebziconUI.toast.show('Kim Lee and Alex Morgan were asked to give you access to payment reports.', { variant: 'success', title: 'Request sent' });
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="es-sizes" class="doc-subsection">
+    <h2 class="doc-subsection-title">Sizes</h2>
+    <p class="doc-section-desc">The default suits a page or a large panel. <code>.empty-state-sm</code> suits a card, a side panel or an empty table body, with a smaller illustration and title and less padding. To tune the padding for a whole grid of panels at once, set the <code>--empty-state-padding</code> knob on the grid instead of styling each empty state; the <a href="../templates/states.html">Empty and error states template</a> does that. For an empty list inside a card, such as "No open work items", <code>.empty-inline</code> is a short dashed placeholder that keeps the card's shape.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">The two sizes and the inline placeholder</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-es-sizes">
+          <div class="doc-size doc-size-block">
+            <div class="card"><div class="empty-state empty-state-sm"><span class="icon icon-inbox" aria-hidden="true"></span><div class="empty-title">No messages</div><div class="empty-description">Customer messages about orders land here.</div></div></div>
+            <span class="doc-size-tag">empty-state-sm</span>
+          </div>
+          <div class="doc-size doc-size-block">
+            <div class="card"><div class="empty-state"><span class="icon icon-inbox" aria-hidden="true"></span><div class="empty-title">No messages</div><div class="empty-description">Customer messages about orders land here.</div></div></div>
+            <span class="doc-size-tag doc-size-default">default</span>
+          </div>
+          <div class="doc-size doc-size-block">
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Work items</h3></div>
+              <div class="card-body"><div class="empty-inline"><span class="icon icon-task-done" aria-hidden="true"></span>No open work items</div></div>
+            </div>
+            <span class="doc-size-tag">empty-inline</span>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-es-sizes"&gt;
+  &lt;div class="doc-size doc-size-block"&gt;
+    &lt;div class="card"&gt;&lt;div class="empty-state empty-state-sm"&gt;&lt;span class="icon icon-inbox" aria-hidden="true"&gt;&lt;/span&gt;&lt;div class="empty-title"&gt;No messages&lt;/div&gt;&lt;div class="empty-description"&gt;Customer messages about orders land here.&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="doc-size doc-size-block"&gt;
+    &lt;div class="card"&gt;&lt;div class="empty-state"&gt;&lt;span class="icon icon-inbox" aria-hidden="true"&gt;&lt;/span&gt;&lt;div class="empty-title"&gt;No messages&lt;/div&gt;&lt;div class="empty-description"&gt;Customer messages about orders land here.&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="doc-size doc-size-block"&gt;
+    &lt;div class="card"&gt;
+      &lt;div class="card-header"&gt;&lt;h3 class="card-title"&gt;Work items&lt;/h3&gt;&lt;/div&gt;
+      &lt;div class="card-body"&gt;&lt;div class="empty-inline"&gt;&lt;span class="icon icon-task-done" aria-hidden="true"&gt;&lt;/span&gt;No open work items&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="es-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The illustration is decoration, so mark it <code>aria-hidden</code>: a drawing of an empty box adds nothing to "No orders yet". The title and description carry everything, which is why they have to be specific rather than atmospheric.</p>
+    <p class="doc-section-desc">When an empty state replaces content after a filter or a search, that is a change nobody is looking at. Say it in a status line that is always on the page, such as the count above a table, because a live region that arrives with its message already in it is often not read at all. A first-run empty state on a page that just loaded needs nothing extra. A load that failed after the page was in use is urgent, so give that one <code>role="alert"</code>. Any action is a real button in the tab order, never a line of text that happens to be clickable.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Classes</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;!-- a status line that stays on the page announces the change --&gt;
+&lt;p class="filter-summary" role="status"&gt;No orders match these filters&lt;/p&gt;
+
+&lt;div class="empty-state"&gt;  &lt;!-- add empty-state-sm in a card, empty-state-danger for a failure --&gt;
+    &lt;span class="icon icon-search" aria-hidden="true"&gt;&lt;/span&gt;  &lt;!-- or an &lt;svg aria-hidden="true"&gt; --&gt;
+    &lt;div class="empty-title"&gt;No orders match these filters&lt;/div&gt;
+    &lt;div class="empty-description"&gt;
+        Nothing in the Northeast has the status Shipped.
+    &lt;/div&gt;
+    &lt;div class="empty-detail"&gt;…a reference or an error message, if any…&lt;/div&gt;
+    &lt;div class="empty-actions"&gt;
+        &lt;button type="button" class="btn btn-outline"&gt;Clear all filters&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- four situations, four different messages:
+     nothing yet: say what will appear, offer the action
+     nothing matched: name the filter, offer to loosen it
+     load failed: say so and offer a retry, never "no results"
+     no access: say who can grant it, and offer to ask --&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var rows = document.getElementById('doc-es-rows');
+    if (!rows) return;
+    var ORDERS = [
+      ['#1042', 'Leila Ahmed', 'Northeast', 'Packed', 184],
+      ['#1043', 'Daniel Bishop', 'Central', 'Shipped', 96.5],
+      ['#1044', 'Sana Chowdhury', 'West', 'New', 312],
+      ['#1045', 'Rosa Delgado', 'Southwest', 'Shipped', 58.25],
+      ['#1046', 'Kate Evans', 'Northeast', 'New', 140],
+      ['#1047', 'Leila Ahmed', 'West', 'Shipped', 72],
+    ];
+    var orders = ORDERS.slice();
+    var failed = false;
+    var count = document.getElementById('doc-es-count');
+    var statusGroup = document.getElementById('doc-es-status');
+    var region = document.getElementById('doc-es-region');
+
+    function status() {
+      var on = statusGroup.querySelector('[aria-pressed="true"]');
+      return on ? on.value : '';
+    }
+    function cell(row, text, cls) {
+      var td = document.createElement('td');
+      if (cls) td.className = cls;
+      td.textContent = text;
+      row.appendChild(td);
+    }
+    function emptyRow(opts) {
+      var tr = document.createElement('tr');
+      var td = document.createElement('td');
+      td.colSpan = 5;
+      var box = document.createElement('div');
+      box.className = 'empty-state empty-state-sm' + (opts.danger ? ' empty-state-danger' : '');
+      var icon = document.createElement('span');
+      icon.className = 'icon ' + opts.icon;
+      icon.setAttribute('aria-hidden', 'true');
+      var title = document.createElement('div');
+      title.className = 'empty-title';
+      title.textContent = opts.title;
+      var desc = document.createElement('div');
+      desc.className = 'empty-description';
+      desc.textContent = opts.text;
+      var actions = document.createElement('div');
+      actions.className = 'empty-actions';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-sm ' + (opts.primary ? 'btn-primary' : 'btn-outline');
+      btn.textContent = opts.action;
+      btn.addEventListener('click', opts.onAction);
+      actions.appendChild(btn);
+      box.append(icon, title, desc, actions);
+      td.appendChild(box);
+      tr.appendChild(td);
+      rows.replaceChildren(tr);
+    }
+    function clearFilters() {
+      statusGroup.querySelector('button[value=""]').click();
+      region.value = '';
+      region.dispatchEvent(new Event('change', { bubbles: true }));
+      render();
+    }
+    function render() {
+      if (failed) {
+        count.textContent = 'The orders could not be loaded.';
+        emptyRow({ danger: true, icon: 'icon-warning', title: 'We could not load your orders', text: 'The connection timed out. Your orders are safe; this is a problem reading them.', action: 'Try again', primary: true, onAction: function () { failed = false; render(); } });
+        return;
+      }
+      if (!orders.length) {
+        count.textContent = 'No orders yet.';
+        emptyRow({ icon: 'icon-package', title: 'No orders yet', text: 'Orders you start will appear here, with their status and order number.', action: 'Create an order', primary: true, onAction: function () { orders = ORDERS.slice(); render(); } });
+        return;
+      }
+      var s = status();
+      var r = region.value;
+      var shown = orders.filter(function (o) { return (!s || o[3] === s) && (!r || o[2] === r); });
+      if (!shown.length) {
+        var what = [];
+        if (r) what.push('in the ' + r);
+        if (s) what.push('with the status ' + s);
+        count.textContent = 'No orders match these filters.';
+        emptyRow({ icon: 'icon-search', title: 'No orders match these filters', text: 'No orders ' + what.join(' ') + '. Try another status or region.', action: 'Clear all filters', onAction: clearFilters });
+        return;
+      }
+      count.textContent = 'Showing ' + shown.length + ' of ' + orders.length + ' orders';
+      var frag = document.createDocumentFragment();
+      shown.forEach(function (o) {
+        var tr = document.createElement('tr');
+        cell(tr, o[0], 'text-mono');
+        cell(tr, o[1]);
+        cell(tr, o[2]);
+        cell(tr, o[3]);
+        cell(tr, '$' + o[4].toFixed(2), 'table-num');
+        frag.appendChild(tr);
+      });
+      rows.replaceChildren(frag);
+    }
+    statusGroup.addEventListener('click', function (e) { if (e.target.closest('button')) setTimeout(render); });
+    region.addEventListener('change', render);
+    document.getElementById('doc-es-fail').addEventListener('click', function () { failed = true; render(); });
+    document.getElementById('doc-es-fresh').addEventListener('click', function () { failed = false; orders = []; render(); });
+    document.getElementById('doc-es-ask').addEventListener('click', function (e) {
+      e.currentTarget.disabled = true;
+      e.currentTarget.textContent = 'Access requested';
+      WebziconUI.toast.show('Kim Lee and Alex Morgan were asked to give you access to payment reports.', { variant: 'success', title: 'Request sent' });
+    });
+    render();
+  });
+</script>
+
+<section id="empty-states-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Empty States classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.empty-inline</code></td><td>Component</td><td class="desc"></td></tr>
+        <tr><td><code>.empty-state</code></td><td>Component</td><td class="desc">What fills a region that has nothing in it yet.</td></tr>
+        <tr><td><code>.empty-actions</code></td><td>Part, inside <code>.empty-state</code></td><td class="desc">A centered row for the action buttons, spaced below the text.</td></tr>
+        <tr><td><code>.empty-description</code></td><td>Part, inside <code>.empty-state</code></td><td class="desc">What to do about it, and the action.</td></tr>
+        <tr><td><code>.empty-detail</code></td><td>Part, inside <code>.empty-state</code></td><td class="desc">A monospace detail line under the description, such as an error message.</td></tr>
+        <tr><td><code>.empty-title</code></td><td>Part, inside <code>.empty-state</code></td><td class="desc">The one-line explanation.</td></tr>
+        <tr><td><code>.empty-state-danger</code></td><td>Modifier, with <code>.empty-state</code></td><td class="desc"></td></tr>
+        <tr><td><code>.empty-state-sm</code></td><td>Modifier, with <code>.empty-state</code></td><td class="desc">The smaller empty state for a card, a panel or an empty table body: less padding, a 2rem illustration and a smaller title.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="empty-states-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;filter-bar&quot;></code>
+          <span class="anatomy-role">Row of controls that narrow the content below.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;btn-group&quot; data-segmented></code>
+            <span class="anatomy-role">Joins adjacent buttons, and an action menu as a member, into one strip with merged borders. Filled buttons part with a 1px divider, the corners follow the text direction, and a group too wide for its column scrolls inside itself.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;button class=&quot;btn btn-outline btn-sm&quot;></code>
+              <span class="anatomy-count">×4</span>
+              <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;label class=&quot;filter-field&quot;></code>
+            <span class="anatomy-role">A short label beside a compact select or dropdown.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;select class=&quot;form-select&quot;></code>
+              <span class="anatomy-role">A select whose list the page draws in the library's style (appearance: base-select) where the browser supports it, and the native list elsewhere; a [multiple] or [size] select stays a native list box.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;p class=&quot;filter-summary&quot;></code>
+            <span class="anatomy-role">How many records the filters leave, at the end of the chip row.</span>
+          </div>
+        </li>
+        </ul>
+      </li>
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;table-container&quot;></code>
+          <span class="anatomy-role">Scrolling wrapper — it is what keeps a wide table from widening the page.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;table class=&quot;table&quot;></code>
+            <span class="anatomy-role">The table.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;caption class=&quot;sr-only&quot;></code>
+              <span class="anatomy-role">Text for screen readers only — it carries the name the visual design leaves implicit.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;thead></code>
+              <span class="anatomy-role">Header row group.</span>
+            </div>
+            <ul class="anatomy-tree">
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;tr></code>
+                <span class="anatomy-role">One row.</span>
+              </div>
+              <ul class="anatomy-tree">
+              <li>
+                <div class="anatomy-part">
+                  <code>&lt;th></code>
+                  <span class="anatomy-count">×4</span>
+                  <span class="anatomy-role">A header cell; it carries the sort control when the table is sortable.</span>
+                </div>
+              </li>
+              <li>
+                <div class="anatomy-part">
+                  <code>&lt;th class=&quot;table-num&quot;></code>
+                  <span class="anatomy-role">Right-aligns a number column's header and cells, with digits of one width so they line up and no line breaks.</span>
+                </div>
+              </li>
+              </ul>
+            </li>
+            </ul>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;tbody></code>
+              <span class="anatomy-role">Body row group.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/empty-states.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Empty%20States&amp;body=Page%3A%20Empty%20States%20(%3Fpage%3Dempty-states)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fempty-states.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=tree-view">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Tree View</span>
+      <span class="doc-pager-group">Navigation</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=exit-page">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Exit This Page</span>
+      <span class="doc-pager-group">Feedback</span>
+    </a>
+</nav>
+</div>

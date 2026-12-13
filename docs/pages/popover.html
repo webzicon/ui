@@ -1,0 +1,414 @@
+<div class="doc-content" data-slug="popover" data-title="Popover">
+  <h1 class="sr-only" tabindex="-1">Popover — Webzicon UI documentation</h1>
+<section id="popover" class="doc-section">
+  <h2 class="doc-section-title">Popover</h2>
+  <p class="doc-requires"><span class="badge badge-blue">Requires webzicon-ui.js</span><span>Needs <code>webzicon-ui.js</code> for <code>data-info-tip</code>, <code>data-popover</code>.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">On-demand rich content — prose, links, buttons — anchored to the button that asked for it. A tooltip holds only a short line of text and can't receive focus; a popover moves focus into its panel, closes on <kbd>Escape</kbd> (returning focus) or when focus leaves, and points at the trigger it belongs to. Don't hide essential instructions in one.</p>
+  <div id="popover-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a popover for a small amount of extra content that someone asks for by pressing a button, such as an explanation with a link or a few quick actions. For a help icon beside a form label, the <a href="#info-tip">info tip</a> below wraps one for you, and for a preview that opens on hover, use the <a href="#hover-card">hover card</a>.</p>
+    <p class="doc-section-desc">When the text is a short plain label for a control, a <a href="?page=tooltip">tooltip</a> is enough. When the content is a task with several fields or needs the person's full attention, open a <a href="?page=modals">modal</a> or a <a href="?page=drawer">drawer</a> instead. For a list of commands, use an <a href="?page=menu">action menu</a>.</p>
+  </div>
+
+  <div id="popover-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Basic</h2>
+    <p class="doc-section-desc">A <code>.popover</code> wrapper with <code>data-popover</code> holds a <code>.popover-trigger</code> button and a <code>.popover-panel</code>. Start the panel with a <code>.popover-title</code>, and the library makes it a dialog named by that title, so a screen reader says what opened. Put buttons in a <code>.popover-actions</code> row, the main action last, and give a button that finishes the panel's job <code>data-popover-close</code> so it closes the popover and returns focus to the trigger.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">An order on hold</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-pv-row">
+          <span class="doc-pv-num">WZ-2026-0042</span>
+          <span class="doc-pv-who">Daniel Bishop · $86.50</span>
+          <span class="badge badge-amber badge-dot" id="doc-pv-status">On hold</span>
+          <div class="popover" data-popover id="doc-pv-hold">
+            <button type="button" class="btn btn-outline btn-sm popover-trigger">Why on hold?</button>
+            <div class="popover-panel hidden">
+              <p class="popover-title">Payment declined</p>
+              <p>The card ending 4417 was declined on 11/24/2026. The order ships once a payment goes through.</p>
+              <div class="popover-actions">
+                <button type="button" class="btn btn-outline btn-sm" data-popover-close id="doc-pv-email">Email Daniel Bishop</button>
+                <button type="button" class="btn btn-primary btn-sm" data-popover-close id="doc-pv-retry">Retry payment</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-pv-row"&gt;
+  &lt;span class="doc-pv-num"&gt;WZ-2026-0042&lt;/span&gt;
+  &lt;span class="doc-pv-who"&gt;Daniel Bishop · $86.50&lt;/span&gt;
+  &lt;span class="badge badge-amber badge-dot" id="doc-pv-status"&gt;On hold&lt;/span&gt;
+  &lt;div class="popover" data-popover id="doc-pv-hold"&gt;
+    &lt;button type="button" class="btn btn-outline btn-sm popover-trigger"&gt;Why on hold?&lt;/button&gt;
+    &lt;div class="popover-panel hidden"&gt;
+      &lt;p class="popover-title"&gt;Payment declined&lt;/p&gt;
+      &lt;p&gt;The card ending 4417 was declined on 11/24/2026. The order ships once a payment goes through.&lt;/p&gt;
+      &lt;div class="popover-actions"&gt;
+        &lt;button type="button" class="btn btn-outline btn-sm" data-popover-close id="doc-pv-email"&gt;Email Daniel Bishop&lt;/button&gt;
+        &lt;button type="button" class="btn btn-primary btn-sm" data-popover-close id="doc-pv-retry"&gt;Retry payment&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* An order on hold: the panel's buttons act and close it */
+document.getElementById('doc-pv-email').addEventListener('click', function () {
+  WebziconUI.toast.show('Reminder sent to Daniel Bishop', { variant: 'success' });
+});
+/* Retry: the order is paid, so the panel now says so */
+document.getElementById('doc-pv-retry').addEventListener('click', function () {
+  var hold = document.getElementById('doc-pv-hold');
+  var status = document.getElementById('doc-pv-status');
+  status.textContent = 'Paid';
+  status.className = 'badge badge-blue badge-dot';
+  hold.querySelector('.popover-trigger').textContent = 'Payment details';
+  hold.querySelector('.popover-title').textContent = 'Paid on retry';
+  hold.querySelector('.popover-title + p').textContent = 'The card ending 4417 went through on 11/25/2026, and the order is back in the packing queue.';
+  hold.querySelector('.popover-actions').hidden = true;
+  WebziconUI.toast.show('Payment for WZ-2026-0042 went through', { variant: 'success' });
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="popover-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The script gives the trigger <code>aria-expanded</code> and <code>aria-controls</code> pointing at the panel, and makes the panel focusable with <code>tabindex="-1"</code> when it has no tabindex of its own. Opening it moves focus to the first focusable element in the panel, or to the panel itself. <kbd>Escape</kbd> closes it and returns focus to the trigger, and the panel also closes when focus leaves the popover or someone clicks outside it. If it closes while focus is inside it, focus goes back to the trigger rather than to the top of the page.</p>
+    <p class="doc-section-desc">A panel with a <code>.popover-title</code> gets <code>role="dialog"</code> and <code>aria-labelledby</code> pointing at the title. Without one the panel has no role, so its content has to make sense when read in order. Write the trigger as a real <code>&lt;button&gt;</code> whose text says what the popover holds. An info tip without text or an <code>aria-label</code> is named "More information", so give it a label that names the field it explains. See the <a href="?page=accessibility">accessibility</a> page for the library-wide rules.</p>
+  </div>
+
+  <div id="popover-top-layer" class="doc-subsection">
+    <h2 class="doc-subsection-title">Top layer and scrolling</h2>
+    <p class="doc-section-desc">This panel — and every other popup the library opens: action menus, dropdowns, the date and color pickers, autocomplete, and multi-select — renders in the browser's top layer through the Popover API. No ancestor's <code>overflow</code>, <code>transform</code>, or <code>z-index</code> can clip or cover it, so a menu inside a card, an accordion, or a scrolling panel opens over everything. The library keeps its own light-dismiss, <kbd>Escape</kbd> handling and focus management (the popups are declared <code>popover="manual"</code>), and positions each panel from its trigger, flipping it above when there is no room below. Browsers without the API fall back to absolute positioning inside the component.</p>
+    <p class="doc-section-desc">While the page scrolls, an open popup follows its trigger. Once the trigger has scrolled fully out of view, the popup closes rather than staying pinned to the edge of the screen with nothing beside it; focus that was inside it goes back to the trigger without scrolling the page back. Nothing needs to be set for this: every popup behaves the same way.</p>
+  </div>
+</section>
+
+<section id="info-tip" class="doc-section">
+  <h2 class="doc-section-title">Info Tip</h2>
+  <p class="doc-section-desc">A small help affordance beside a label: <code>data-info-tip="…"</code> on a <code>.info-tip</code> button and the library wraps it in a small popover (<code>.popover-panel-sm</code>). Prefer it over a <a href="?page=tooltip">tooltip</a> whenever the help text is long, contains a link, or has to be reachable on touch — a tooltip disappears on the way to it, this stays open until dismissed.</p>
+  <p class="doc-section-desc">For more than a sentence, point <code>data-info-tip</code> at an element's id instead of text, and the library moves that element into the panel. Write the element with <code>hidden</code> so it does not show on the page before the script runs; the library removes the attribute when it moves it.</p>
+  <div class="doc-example">
+    <div class="doc-example-header">
+        <span class="doc-example-title">Refund settings</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+    <div class="doc-example-preview">
+      <div class="doc-pv-fields">
+        <div class="form-group">
+          <label class="form-label" for="doc-pv-fee">Restocking fee
+            <button type="button" class="info-tip" aria-label="About the restocking fee" data-info-tip="Charged when an opened item comes back. Enter 0 to waive it."></button>
+          </label>
+          <div class="input-group">
+            <span class="input-addon">$</span>
+            <input type="text" inputmode="decimal" id="doc-pv-fee" class="form-input" value="15.00">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="doc-pv-window">Return window
+            <button type="button" class="info-tip" aria-label="About the return window" data-info-tip="#doc-pv-window-help"></button>
+          </label>
+          <div class="input-group">
+            <input type="text" inputmode="numeric" id="doc-pv-window" class="form-input" value="30">
+            <span class="input-addon">days</span>
+          </div>
+        </div>
+        <div id="doc-pv-window-help" hidden>
+          <p class="popover-title">Return window</p>
+          <p>Counted from the delivery date. Unopened items come back free; opened ones pay the restocking fee. <a href="#info-tip">Read the returns policy</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-pv-fields"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-pv-fee"&gt;Restocking fee
+      &lt;button type="button" class="info-tip" aria-label="About the restocking fee" data-info-tip="Charged when an opened item comes back. Enter 0 to waive it."&gt;&lt;/button&gt;
+    &lt;/label&gt;
+    &lt;div class="input-group"&gt;
+      &lt;span class="input-addon"&gt;$&lt;/span&gt;
+      &lt;input type="text" inputmode="decimal" id="doc-pv-fee" class="form-input" value="15.00"&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-pv-window"&gt;Return window
+      &lt;button type="button" class="info-tip" aria-label="About the return window" data-info-tip="#doc-pv-window-help"&gt;&lt;/button&gt;
+    &lt;/label&gt;
+    &lt;div class="input-group"&gt;
+      &lt;input type="text" inputmode="numeric" id="doc-pv-window" class="form-input" value="30"&gt;
+      &lt;span class="input-addon"&gt;days&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div id="doc-pv-window-help" hidden&gt;
+    &lt;p class="popover-title"&gt;Return window&lt;/p&gt;
+    &lt;p&gt;Counted from the delivery date. Unopened items come back free; opened ones pay the restocking fee. &lt;a href="#info-tip"&gt;Read the returns policy&lt;/a&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-info-tip]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.infoTip.init(el);
+
+const el = document.querySelector('[data-popover]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.popover.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+  </div>
+</section>
+
+<section id="hover-card" class="doc-section">
+  <h2 class="doc-section-title">Hover Card</h2>
+  <p class="doc-section-desc">Add <code>data-popover-hover</code> and the panel opens on pointer intent — a short delay in, a grace period out so the pointer can travel to the panel. A click opens it too and leaves it open, and keyboard focus on the trigger shows the same card without taking focus, so the next <kbd>Tab</kbd> moves into it. Use it for previews that save a trip: a person, a record, a linked document. Never put anything in a hover card that is <em>only</em> available there.</p>
+  <div class="doc-example">
+    <div class="doc-example-header">
+        <span class="doc-example-title">Who edited a product</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+    <div class="doc-example-preview">
+      <div class="doc-pv-row">
+        <span class="doc-pv-num">WD-100</span>
+        <span class="doc-pv-who">Walnut desk organizer · edited by
+          <span class="popover" data-popover data-popover-hover id="doc-pv-person">
+            <button type="button" class="btn btn-link popover-trigger">Maria Alvarez</button>
+            <div class="popover-panel popover-panel-sm hidden">
+              <div class="doc-pv-person">
+                <span class="avatar avatar-md"><img src="/images/people/maria-alvarez.webp" alt=""></span>
+                <div>
+                  <p class="popover-title">Maria Alvarez</p>
+                  <p class="doc-pv-role">Catalog manager</p>
+                </div>
+              </div>
+              <p>Edits product names, prices and photos. 6 products waiting for review.</p>
+              <div class="popover-actions">
+                <a class="btn btn-outline btn-sm" href="#hover-card">See products in review</a>
+              </div>
+            </div>
+          </span>
+        </span>
+      </div>
+    </div>
+    <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-pv-row"&gt;
+  &lt;span class="doc-pv-num"&gt;WD-100&lt;/span&gt;
+  &lt;span class="doc-pv-who"&gt;Walnut desk organizer · edited by
+    &lt;span class="popover" data-popover data-popover-hover id="doc-pv-person"&gt;
+      &lt;button type="button" class="btn btn-link popover-trigger"&gt;Maria Alvarez&lt;/button&gt;
+      &lt;div class="popover-panel popover-panel-sm hidden"&gt;
+        &lt;div class="doc-pv-person"&gt;
+          &lt;span class="avatar avatar-md"&gt;&lt;img src="/images/people/maria-alvarez.webp" alt=""&gt;&lt;/span&gt;
+          &lt;div&gt;
+            &lt;p class="popover-title"&gt;Maria Alvarez&lt;/p&gt;
+            &lt;p class="doc-pv-role"&gt;Catalog manager&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;p&gt;Edits product names, prices and photos. 6 products waiting for review.&lt;/p&gt;
+        &lt;div class="popover-actions"&gt;
+          &lt;a class="btn btn-outline btn-sm" href="#hover-card"&gt;See products in review&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/span&gt;
+  &lt;/span&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('#doc-pv-person');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.popover.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* An order on hold: the panel's buttons act and close it */
+    document.getElementById('doc-pv-email').addEventListener('click', function () {
+      WebziconUI.toast.show('Reminder sent to Daniel Bishop', { variant: 'success' });
+    });
+    /* Retry: the order is paid, so the panel now says so */
+    document.getElementById('doc-pv-retry').addEventListener('click', function () {
+      var hold = document.getElementById('doc-pv-hold');
+      var status = document.getElementById('doc-pv-status');
+      status.textContent = 'Paid';
+      status.className = 'badge badge-blue badge-dot';
+      hold.querySelector('.popover-trigger').textContent = 'Payment details';
+      hold.querySelector('.popover-title').textContent = 'Paid on retry';
+      hold.querySelector('.popover-title + p').textContent = 'The card ending 4417 went through on 11/25/2026, and the order is back in the packing queue.';
+      hold.querySelector('.popover-actions').hidden = true;
+      WebziconUI.toast.show('Payment for WZ-2026-0042 went through', { variant: 'success' });
+    });
+  });
+</script>
+
+<section id="popover-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">These keys work once <code>webzicon-ui.js</code> is loaded. A row marked Browser comes from the native element itself. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <h3 class="doc-kb-name">Popover and info tip</h3>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Popover and info tip keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">On the trigger, opens the panel and moves focus to its first focusable control, or to the panel itself. Pressed again while the panel is open, it closes the panel. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Escape</kbd></th><td class="desc">Closes the panel and returns focus to the trigger. It does not also close a modal the popover sits in.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></th><td class="desc">Moving focus out of the trigger and panel closes the panel.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">On a button with <code>data-popover-close</code>, closes the panel and returns focus to the trigger. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="doc-kb-name">Hover card</h3>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Hover card keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Tab</kbd></th><td class="desc">Focusing the trigger shows the card without moving focus, and the next Tab moves into the card. Moving focus out of the trigger and card closes it.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">On the trigger, opens the card and moves focus into it when the card is not showing. It does not close the card. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Escape</kbd></th><td class="desc">Closes the card and returns focus to the trigger.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="popover-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Popover classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.info-tip</code></td><td>Component</td><td class="desc">The round help button beside a label. Give it an <code>aria-label</code> naming the field it explains.</td></tr>
+        <tr><td><code>.popover</code></td><td>Component</td><td class="desc">Wrapper tying the trigger to its panel.</td></tr>
+        <tr><td><code>.popover-title</code></td><td>Component</td><td class="desc">A bold first line. The library makes the panel a dialog named by it.</td></tr>
+        <tr><td><code>.popover-actions</code></td><td>Part, inside <code>.popover</code></td><td class="desc">A row of buttons at the bottom of the panel, the main action last.</td></tr>
+        <tr><td><code>.popover-panel</code></td><td>Part, inside <code>.popover</code></td><td class="desc">The panel. Renders in the top layer, points at its trigger and closes once the trigger scrolls out of view.</td></tr>
+        <tr><td><code>.popover-panel-sm</code></td><td>Modifier, with <code>.popover-panel</code></td><td class="desc">A narrower panel, 12 to 18rem, for a sentence or a small card. Info tips use it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="popover-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;popover&quot; data-popover></code>
+          <span class="anatomy-role">Wrapper tying the trigger to its panel.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;button class=&quot;btn btn-outline btn-sm&quot;></code>
+            <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;popover-panel hidden&quot;></code>
+            <span class="anatomy-role">The panel. Renders in the top layer, points at its trigger and closes once the trigger scrolls out of view.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;p class=&quot;popover-title&quot;></code>
+              <span class="anatomy-role">A bold first line. The library makes the panel a dialog named by it.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;div class=&quot;popover-actions&quot;></code>
+              <span class="anatomy-role">A row of buttons at the bottom of the panel, the main action last.</span>
+            </div>
+            <ul class="anatomy-tree">
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;button class=&quot;btn btn-outline btn-sm&quot; data-popover-close></code>
+                <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+              </div>
+            </li>
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;button class=&quot;btn btn-primary btn-sm&quot; data-popover-close></code>
+                <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+              </div>
+            </li>
+            </ul>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="popover-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="popover-js-infoTip" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.infoTip</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-info-tip]');
+
+// call it yourself — after adding markup, or to drive it
+WebziconUI.infoTip.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-info-tip</code></td><td>Option</td><td class="desc">On an <code>.info-tip</code> button: the help text, or <code>#id</code> of an element to move into the panel (write it <code>hidden</code>).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div id="popover-js-popover" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.popover</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-popover]');
+
+// call it yourself — after adding markup, or to drive it
+WebziconUI.popover.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-info-tip</code></td><td>Option</td><td class="desc">On an <code>.info-tip</code> button: the help text, or <code>#id</code> of an element to move into the panel (write it <code>hidden</code>).</td></tr>
+        <tr><td><code>data-popover</code></td><td>Option</td><td class="desc">On the <code>.popover</code> wrapper: wires its <code>.popover-trigger</code> to its <code>.popover-panel</code>.</td></tr>
+        <tr><td><code>data-popover-close</code></td><td>Option</td><td class="desc">On a button inside a popover panel: closes the popover and returns focus to its trigger.</td></tr>
+        <tr><td><code>data-popover-hover</code></td><td>Option</td><td class="desc">The panel also opens on pointer hover and shows on keyboard focus; a click opens it and leaves it open.</td></tr>
+        <tr><td><code>data-placement</code></td><td>State</td><td class="desc">Written by the library — style or assert against it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/popover.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Popover&amp;body=Page%3A%20Popover%20(%3Fpage%3Dpopover)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fpopover.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=modals">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Modals</span>
+      <span class="doc-pager-group">Overlays</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=tooltip">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Tooltip</span>
+      <span class="doc-pager-group">Overlays</span>
+    </a>
+</nav>
+</div>

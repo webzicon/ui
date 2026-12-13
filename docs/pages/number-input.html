@@ -1,0 +1,450 @@
+<div class="doc-content" data-slug="number-input" data-title="Number Input">
+  <h1 class="sr-only" tabindex="-1">Number Input — Webzicon UI documentation</h1>
+<section id="number-input" class="doc-section">
+  <h2 class="doc-section-title">Number Input</h2>
+  <p class="doc-requires"><span class="badge badge-blue">Requires webzicon-ui.js</span><span>Needs <code>webzicon-ui.js</code> for <code>data-number-input</code>.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In the <a href="?page=packages#pkg-forms">Advanced form controls</a> (<code>webzicon-forms</code>) package. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A native <code>type="number"</code> field with visible minus and plus buttons. The buttons are for quantities someone adjusts rather than states, such as items on an order or days to hold stock, where nudging from three to four is quicker than selecting and retyping. Reserve it for small numbers with a natural step. A year, a ZIP code or an order number is a string of digits that happens to look numeric: give those a text field with <code>inputmode="numeric"</code>, since nobody wants to reach 2026 one click at a time.</p>
+
+  <div id="number-input-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use the number input for a small quantity that people adjust by a natural step, where nudging the value is quicker than retyping it. When the number is really a string of digits, use a <a href="?page=inputs">text input</a> with <code>inputmode="numeric"</code>, and add an <a href="?page=input-mask">input mask</a> if the format is fixed.</p>
+    <p class="doc-section-desc">When an approximate value is enough, a <a href="?page=range">range slider</a> fits, ideally paired with this field. A date belongs in a <a href="?page=date-input">date input</a>, not in number fields.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="ni-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">Put <code>data-number-input</code> on the wrapper and give each button a <code>data-step</code> of the amount and direction it moves. The buttons respect <code>min</code>, <code>max</code> and <code>step</code> from the input and disable themselves at the limits, so the control never produces a value the field would reject. Hold a button down and it keeps stepping, a little faster as it goes, until you let go or it reaches the limit. Both buttons need their own labels, since "Increase" and "Decrease" alone are ambiguous when a page has several.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: hold the plus button</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="form-group">
+            <label class="form-label" for="doc-ni-qty">Walnut desk organizers</label>
+            <div class="number-input" data-number-input>
+              <button type="button" class="number-btn" data-step="-1" aria-label="Fewer organizers">−</button>
+              <input type="number" id="doc-ni-qty" class="form-input" value="1" min="1" max="20" aria-describedby="doc-ni-qty-help">
+              <button type="button" class="number-btn" data-step="1" aria-label="More organizers">+</button>
+            </div>
+            <p class="form-help" id="doc-ni-qty-help">Between 1 and 20 per order.</p>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="form-group"&gt;
+  &lt;label class="form-label" for="doc-ni-qty"&gt;Walnut desk organizers&lt;/label&gt;
+  &lt;div class="number-input" data-number-input&gt;
+    &lt;button type="button" class="number-btn" data-step="-1" aria-label="Fewer organizers"&gt;−&lt;/button&gt;
+    &lt;input type="number" id="doc-ni-qty" class="form-input" value="1" min="1" max="20" aria-describedby="doc-ni-qty-help"&gt;
+    &lt;button type="button" class="number-btn" data-step="1" aria-label="More organizers"&gt;+&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p class="form-help" id="doc-ni-qty-help"&gt;Between 1 and 20 per order.&lt;/p&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-number-input]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.numberInput.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="ni-step" class="doc-subsection">
+      <h2 class="doc-subsection-title">Step size</h2>
+      <p class="doc-section-desc">The step should match how people think about the quantity. Days move in ones, money in fives or tens, a percentage in fives. Set <code>step</code> on the input so typed values are checked the same way the buttons move, and give <code>data-step</code> the same number: they are two halves of one decision, and it is confusing when the button jumps by five and the keyboard moves by one.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: days in ones, a discount in fives</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="cluster" style="align-items:flex-end;">
+            <div class="form-group">
+              <label class="form-label" for="doc-ni-days">Hold stock for (days)</label>
+              <div class="number-input" data-number-input>
+                <button type="button" class="number-btn" data-step="-1" aria-label="Fewer days">−</button>
+                <input type="number" id="doc-ni-days" class="form-input" value="7" min="1" max="30" step="1">
+                <button type="button" class="number-btn" data-step="1" aria-label="More days">+</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-ni-pct">Discount (%)</label>
+              <div class="number-input" data-number-input>
+                <button type="button" class="number-btn" data-step="-5" aria-label="Lower the discount by five">−</button>
+                <input type="number" id="doc-ni-pct" class="form-input" value="10" min="0" max="50" step="5">
+                <button type="button" class="number-btn" data-step="5" aria-label="Raise the discount by five">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="cluster" style="align-items:flex-end;"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-ni-days"&gt;Hold stock for (days)&lt;/label&gt;
+    &lt;div class="number-input" data-number-input&gt;
+      &lt;button type="button" class="number-btn" data-step="-1" aria-label="Fewer days"&gt;−&lt;/button&gt;
+      &lt;input type="number" id="doc-ni-days" class="form-input" value="7" min="1" max="30" step="1"&gt;
+      &lt;button type="button" class="number-btn" data-step="1" aria-label="More days"&gt;+&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-ni-pct"&gt;Discount (%)&lt;/label&gt;
+    &lt;div class="number-input" data-number-input&gt;
+      &lt;button type="button" class="number-btn" data-step="-5" aria-label="Lower the discount by five"&gt;−&lt;/button&gt;
+      &lt;input type="number" id="doc-ni-pct" class="form-input" value="10" min="0" max="50" step="5"&gt;
+      &lt;button type="button" class="number-btn" data-step="5" aria-label="Raise the discount by five"&gt;+&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-number-input]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.numberInput.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="ni-stacked" class="doc-subsection">
+      <h2 class="doc-subsection-title">Stacked buttons</h2>
+      <p class="doc-section-desc"><code>.number-input-stacked</code> keeps the field at its full width and puts minus above plus in a narrow column at its end edge, which suits a form where the number sits among ordinary fields. Write the input first in this layout, so the tab order follows what people see: the field, then minus, then plus.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: boxes to restock</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="form-group">
+            <label class="form-label" for="doc-ni-stack">Boxes to restock</label>
+            <div class="number-input number-input-stacked" data-number-input>
+              <input type="number" id="doc-ni-stack" class="form-input" value="12" min="0" max="500">
+              <button type="button" class="number-btn" data-step="-1" aria-label="Fewer boxes">−</button>
+              <button type="button" class="number-btn" data-step="1" aria-label="More boxes">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="form-group"&gt;
+  &lt;label class="form-label" for="doc-ni-stack"&gt;Boxes to restock&lt;/label&gt;
+  &lt;div class="number-input number-input-stacked" data-number-input&gt;
+    &lt;input type="number" id="doc-ni-stack" class="form-input" value="12" min="0" max="500"&gt;
+    &lt;button type="button" class="number-btn" data-step="-1" aria-label="Fewer boxes"&gt;−&lt;/button&gt;
+    &lt;button type="button" class="number-btn" data-step="1" aria-label="More boxes"&gt;+&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-number-input]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.numberInput.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="ni-sizes" class="doc-subsection">
+      <h2 class="doc-subsection-title">Sizes</h2>
+      <p class="doc-section-desc">Put <code>.form-input-sm</code> or <code>.form-input-lg</code> on the field as usual. The buttons, their symbols and the corners of the whole control follow it, in both layouts.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: each size</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="cluster" style="align-items:flex-start;">
+            <span class="doc-size"><span class="number-input" data-number-input><button type="button" class="number-btn" data-step="-1" aria-label="Fewer, small">−</button><input type="number" class="form-input form-input-sm" value="3" min="0" max="9" aria-label="Quantity, small"><button type="button" class="number-btn" data-step="1" aria-label="More, small">+</button></span><span class="doc-size-tag">form-input-sm</span></span>
+            <span class="doc-size"><span class="number-input" data-number-input><button type="button" class="number-btn" data-step="-1" aria-label="Fewer, default">−</button><input type="number" class="form-input" value="3" min="0" max="9" aria-label="Quantity, default"><button type="button" class="number-btn" data-step="1" aria-label="More, default">+</button></span><span class="doc-size-tag doc-size-default">default</span></span>
+            <span class="doc-size"><span class="number-input" data-number-input><button type="button" class="number-btn" data-step="-1" aria-label="Fewer, large">−</button><input type="number" class="form-input form-input-lg" value="3" min="0" max="9" aria-label="Quantity, large"><button type="button" class="number-btn" data-step="1" aria-label="More, large">+</button></span><span class="doc-size-tag">form-input-lg</span></span>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="cluster" style="align-items:flex-start;"&gt;
+  &lt;span class="number-input" data-number-input&gt;&lt;button type="button" class="number-btn" data-step="-1" aria-label="Fewer, small"&gt;−&lt;/button&gt;&lt;input type="number" class="form-input form-input-sm" value="3" min="0" max="9" aria-label="Quantity, small"&gt;&lt;button type="button" class="number-btn" data-step="1" aria-label="More, small"&gt;+&lt;/button&gt;&lt;/span&gt;
+  &lt;span class="number-input" data-number-input&gt;&lt;button type="button" class="number-btn" data-step="-1" aria-label="Fewer, default"&gt;−&lt;/button&gt;&lt;input type="number" class="form-input" value="3" min="0" max="9" aria-label="Quantity, default"&gt;&lt;button type="button" class="number-btn" data-step="1" aria-label="More, default"&gt;+&lt;/button&gt;&lt;/span&gt;
+  &lt;span class="number-input" data-number-input&gt;&lt;button type="button" class="number-btn" data-step="-1" aria-label="Fewer, large"&gt;−&lt;/button&gt;&lt;input type="number" class="form-input form-input-lg" value="3" min="0" max="9" aria-label="Quantity, large"&gt;&lt;button type="button" class="number-btn" data-step="1" aria-label="More, large"&gt;+&lt;/button&gt;&lt;/span&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-number-input]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.numberInput.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="ni-states" class="doc-subsection">
+      <h2 class="doc-subsection-title">States</h2>
+      <p class="doc-section-desc">At a limit, the button that would leave the range disables itself, which tells someone they have reached the end without an error message; say what the range is in help text, so the disabled button is explained before it is met. Disable the field and both buttons follow it. An error draws one red border around the whole control, and focus draws one ring around it, as an input group does.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: at the minimum, disabled, and an error</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="stack">
+            <div class="form-group">
+              <label class="form-label" for="doc-ni-min">Gift boxes</label>
+              <div class="number-input" data-number-input>
+                <button type="button" class="number-btn" data-step="-1" aria-label="Fewer gift boxes">−</button>
+                <input type="number" id="doc-ni-min" class="form-input" value="0" min="0" max="5" aria-describedby="doc-ni-min-help">
+                <button type="button" class="number-btn" data-step="1" aria-label="More gift boxes">+</button>
+              </div>
+              <p class="form-help" id="doc-ni-min-help">Up to 5 per order.</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-ni-dis">Monitor stands</label>
+              <div class="number-input" data-number-input>
+                <button type="button" class="number-btn" data-step="-1" aria-label="Fewer monitor stands">−</button>
+                <input type="number" id="doc-ni-dis" class="form-input" value="2" min="0" max="9" disabled aria-describedby="doc-ni-dis-help">
+                <button type="button" class="number-btn" data-step="1" aria-label="More monitor stands">+</button>
+              </div>
+              <p class="form-help" id="doc-ni-dis-help">This order has shipped, so its quantities are fixed.</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-ni-err">Desk lamps</label>
+              <div class="number-input" data-number-input>
+                <button type="button" class="number-btn" data-step="-1" aria-label="Fewer desk lamps">−</button>
+                <input type="number" id="doc-ni-err" class="form-input" value="8" min="0" max="9" aria-invalid="true" aria-describedby="doc-ni-err-msg">
+                <button type="button" class="number-btn" data-step="1" aria-label="More desk lamps">+</button>
+              </div>
+              <p class="form-error" id="doc-ni-err-msg">Only 6 desk lamps are in stock.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-ni-min"&gt;Gift boxes&lt;/label&gt;
+    &lt;div class="number-input" data-number-input&gt;
+      &lt;button type="button" class="number-btn" data-step="-1" aria-label="Fewer gift boxes"&gt;−&lt;/button&gt;
+      &lt;input type="number" id="doc-ni-min" class="form-input" value="0" min="0" max="5" aria-describedby="doc-ni-min-help"&gt;
+      &lt;button type="button" class="number-btn" data-step="1" aria-label="More gift boxes"&gt;+&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p class="form-help" id="doc-ni-min-help"&gt;Up to 5 per order.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-ni-dis"&gt;Monitor stands&lt;/label&gt;
+    &lt;div class="number-input" data-number-input&gt;
+      &lt;button type="button" class="number-btn" data-step="-1" aria-label="Fewer monitor stands"&gt;−&lt;/button&gt;
+      &lt;input type="number" id="doc-ni-dis" class="form-input" value="2" min="0" max="9" disabled aria-describedby="doc-ni-dis-help"&gt;
+      &lt;button type="button" class="number-btn" data-step="1" aria-label="More monitor stands"&gt;+&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p class="form-help" id="doc-ni-dis-help"&gt;This order has shipped, so its quantities are fixed.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-ni-err"&gt;Desk lamps&lt;/label&gt;
+    &lt;div class="number-input" data-number-input&gt;
+      &lt;button type="button" class="number-btn" data-step="-1" aria-label="Fewer desk lamps"&gt;−&lt;/button&gt;
+      &lt;input type="number" id="doc-ni-err" class="form-input" value="8" min="0" max="9" aria-invalid="true" aria-describedby="doc-ni-err-msg"&gt;
+      &lt;button type="button" class="number-btn" data-step="1" aria-label="More desk lamps"&gt;+&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p class="form-error" id="doc-ni-err-msg"&gt;Only 6 desk lamps are in stock.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-number-input]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.numberInput.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="ni-wheel" class="doc-subsection">
+      <h2 class="doc-subsection-title">The mouse wheel</h2>
+      <p class="doc-section-desc">Browsers let the mouse wheel change a focused number field, and the library leaves that alone by default. On a long form, where someone scrolling the page with the cursor over a field could change a quantity without noticing, add <code>data-number-wheel="off"</code> to the wrapper: the wheel then scrolls the page as it would anywhere else, and the arrow keys and buttons still step the value.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: click the field, then scroll over it</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="form-group">
+            <label class="form-label" for="doc-ni-wheel">Linen notebook sets</label>
+            <div class="number-input" data-number-input data-number-wheel="off">
+              <button type="button" class="number-btn" data-step="-1" aria-label="Fewer notebook sets">−</button>
+              <input type="number" id="doc-ni-wheel" class="form-input" value="4" min="0" max="50">
+              <button type="button" class="number-btn" data-step="1" aria-label="More notebook sets">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="form-group"&gt;
+  &lt;label class="form-label" for="doc-ni-wheel"&gt;Linen notebook sets&lt;/label&gt;
+  &lt;div class="number-input" data-number-input data-number-wheel="off"&gt;
+    &lt;button type="button" class="number-btn" data-step="-1" aria-label="Fewer notebook sets"&gt;−&lt;/button&gt;
+    &lt;input type="number" id="doc-ni-wheel" class="form-input" value="4" min="0" max="50"&gt;
+    &lt;button type="button" class="number-btn" data-step="1" aria-label="More notebook sets"&gt;+&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-number-input]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.numberInput.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ni-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The field is a native number input, so it is announced as a spin button with its current value and its range, and the up and down arrow keys step it without touching the buttons at all. That is the reason to keep the native element: the keyboard behavior and the announcement come free, and the visible buttons are an addition for pointer and touch rather than a replacement. A held <kbd>Enter</kbd> or <kbd>Space</kbd> on a button repeats too.</p>
+    <p class="doc-section-desc">The library hides the browser's own tiny spinners, because two sets of steppers on one control is confusing and the native ones are famously hard to hit. Label the field and both buttons, and say the quantity in each button's label rather than "plus" and "minus": "More organizers" is what someone hears, and it should tell them what they are increasing.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Classes</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;label class="form-label" for="qty"&gt;Walnut desk organizers&lt;/label&gt;
+&lt;div class="number-input" data-number-input&gt;
+    &lt;button type="button" class="number-btn" data-step="-1"
+            aria-label="Fewer organizers"&gt;−&lt;/button&gt;
+    &lt;input type="number" id="qty" class="form-input"
+           value="1" min="1" max="20" step="1"&gt;
+    &lt;button type="button" class="number-btn" data-step="1"
+            aria-label="More organizers"&gt;+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;!-- stacked: the input first, then minus and plus --&gt;
+&lt;div class="number-input number-input-stacked" data-number-input&gt;
+    &lt;input type="number" class="form-input" …&gt;
+    &lt;button type="button" class="number-btn" data-step="-1" …&gt;−&lt;/button&gt;
+    &lt;button type="button" class="number-btn" data-step="1" …&gt;+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;!-- data-number-wheel="off": the wheel scrolls the page instead --&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<section id="number-input-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">These keys work once <code>webzicon-ui.js</code> is loaded. A row marked Browser comes from the native element itself. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Number Input keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></th><td class="desc">Steps the value up or down by the field's step. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">On the minus or plus button, steps the value once. Holding the key repeats through the keyboard's own repeat until the button reaches its limit.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="number-input-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Number Input classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.number-input</code></td><td>Component</td><td class="desc">Wrapper around the field and its steppers.</td></tr>
+        <tr><td><code>.number-btn</code></td><td>Part, inside <code>.number-input</code></td><td class="desc">One stepper button.</td></tr>
+        <tr><td><code>.number-input-stacked</code></td><td>Modifier, with <code>.number-input</code></td><td class="desc"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="number-input-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;form-group&quot;></code>
+          <span class="anatomy-role">One field and everything belonging to it: label, control, help, error.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;label class=&quot;form-label&quot;></code>
+            <span class="anatomy-role">The label; connect it to its control with <code>for</code>.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;number-input&quot; data-number-input></code>
+            <span class="anatomy-role">Wrapper around the field and its steppers.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;button class=&quot;number-btn&quot; data-step></code>
+              <span class="anatomy-role">One stepper button.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;input class=&quot;form-input&quot;></code>
+              <span class="anatomy-role">A text-like input.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;button class=&quot;number-btn&quot; data-step></code>
+              <span class="anatomy-role">One stepper button.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;p class=&quot;form-help&quot;></code>
+            <span class="anatomy-role">Guidance shown under the control.</span>
+          </div>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="number-input-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="number-input-js-numberInput" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.numberInput</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-number-input]');
+
+// call it yourself — after adding markup, or to drive it
+WebziconUI.numberInput.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-number-input</code></td><td>Option</td><td class="desc">Adds the stepper buttons and keyboard stepping to the number field.</td></tr>
+        <tr><td><code>data-number-wheel</code></td><td>Option</td><td class="desc">off stops the mouse wheel changing the focused field; the wheel scrolls the page instead.</td></tr>
+        <tr><td><code>data-step</code></td><td>Option</td><td class="desc">How far a stepper button moves the value, and in which direction.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/number-input.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Number%20Input&amp;body=Page%3A%20Number%20Input%20(%3Fpage%3Dnumber-input)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fnumber-input.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=multi-select">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Multi-Select</span>
+      <span class="doc-pager-group">Pickers &amp; Rich Inputs</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=pin-input">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">PIN Input</span>
+      <span class="doc-pager-group">Pickers &amp; Rich Inputs</span>
+    </a>
+</nav>
+</div>

@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://ui.webzicon.com/docs/
+    about: >
+      Every component has a page covering how it works, when not to use it, and its
+      accessibility requirements. Questions about how to use something are answered
+      there; if a page leaves you unsure, report that as a bug in the documentation.
+
+  - name: Report a security vulnerability
+    url: https://github.com/webzicon/ui/security/advisories/new
+    about: >
+      Please report security problems privately rather than in a public issue. See
+      SECURITY.md for what is in scope and what to expect.

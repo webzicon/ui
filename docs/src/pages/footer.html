@@ -1,0 +1,166 @@
+<section id="footer-page" class="doc-section">
+  <h2 class="doc-section-title">Footer</h2>
+  <p class="doc-section-desc">The band at the bottom of every page: a few columns of links and a legal line. People look there on purpose, because they have learned that contact details and policies live at the bottom, or they land there after the page above failed them. Both are served by the same thing: a small, predictable set of links in the same place on every page.</p>
+
+  <div id="footer-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a footer for the links people need now and then and know to look down for: contact details, policies, the accessibility statement, a version number. Three or four short columns is the right size. Links people use often belong in the <a href="sidebar.html">sidebar</a> or the <a href="top-bar.html">top bar</a> instead, and a footer is not a sitemap: forty links at the bottom of every page is a long stretch of repeated content for anyone tabbing or reading in order. An internal application usually needs only the legal line, and a sign-in or error page, where a full band would outweigh the one card above it, takes the quiet footer.</p>
+  </div>
+
+  <div id="ft-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">A full footer</h2>
+    <p class="doc-section-desc">Use the native <code>&lt;footer&gt;</code> element, which is the page's <code>contentinfo</code> landmark. <code>.footer-columns</code> lays the columns out in a grid that fills the width: two side by side on a phone, as many as fit on a wide screen. An optional <code>.footer-brand</code> comes first, with the product's name, a line about it and a way to get in touch. It takes a row of its own on a narrow footer and the first, wider column once there is room. Give the legal line a <code>.footer-legal-links</code> group and it splits, with the copyright at the start and the links at the end.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Brand, three columns and a legal line</span></div>
+      <div class="doc-example-preview doc-preview-flush">
+        <footer class="footer">
+          <div class="footer-columns">
+            <div class="footer-brand">
+              <div class="footer-brand-name">Order Desk</div>
+              <p>Every order from cart to doorstep, in one place.</p>
+              <p>Support: Monday to Friday, 8 a.m. to 6 p.m. Eastern</p>
+            </div>
+            <nav class="footer-col" aria-labelledby="ft-orders">
+              <h2 class="footer-heading" id="ft-orders">Orders</h2>
+              <a class="footer-link" href="#ft-basic">Track an order</a>
+              <a class="footer-link" href="#ft-basic">Returns and refunds</a>
+              <a class="footer-link" href="#ft-basic">Shipping rates</a>
+            </nav>
+            <nav class="footer-col" aria-labelledby="ft-help">
+              <h2 class="footer-heading" id="ft-help">Help</h2>
+              <a class="footer-link" href="#ft-basic">Contact support</a>
+              <a class="footer-link" href="#ft-basic">Frequently asked questions</a>
+            </nav>
+            <nav class="footer-col" aria-labelledby="ft-company">
+              <h2 class="footer-heading" id="ft-company">Company</h2>
+              <a class="footer-link" href="#ft-basic">About Order Desk</a>
+              <a class="footer-link" href="#ft-basic">Accessibility statement</a>
+            </nav>
+          </div>
+          <div class="footer-legal">
+            <span>© 2026 Order Desk</span>
+            <div class="footer-legal-links">
+              <a href="#ft-basic">Privacy</a>
+              <a href="#ft-basic">Terms of use</a>
+            </div>
+          </div>
+        </footer>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="ft-legal" class="doc-subsection">
+    <h2 class="doc-subsection-title">The legal line alone</h2>
+    <p class="doc-section-desc">The legal line on its own is a complete footer, and often the right one for an internal application: a version number, a way to report a problem, the accessibility statement. With no columns above it, it drops the rule and the space that would separate it from them, and the footer tightens its padding to match.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">The smallest useful footer</span></div>
+      <div class="doc-example-preview doc-preview-flush">
+        <footer class="footer">
+          <div class="footer-legal">
+            <span>Order Desk v2.4</span>
+            <div class="footer-legal-links">
+              <a href="#ft-legal">Report a problem</a>
+              <a href="#ft-legal">Accessibility statement</a>
+            </div>
+          </div>
+        </footer>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="ft-quiet" class="doc-subsection">
+    <h2 class="doc-subsection-title">A quiet footer</h2>
+    <p class="doc-section-desc">A sign-in page, an error page or any page built around one card needs its copyright and policy links too, but a raised band across the bottom would carry more weight than the card it sits under. Add <code>.footer-quiet</code> and the footer drops its background and sits on the page. Its line stops short of each edge by the page gutter, and the legal line centers, wrapping onto two lines on a phone. The line runs nearly the full width on purpose, so it reads as the end of the page rather than as part of the card.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Quiet, with its line</span></div>
+      <div class="doc-example-preview">
+        <footer class="footer footer-quiet">
+          <div class="footer-legal">
+            <span>© 2026 Order Desk</span>
+            <div class="footer-legal-links">
+              <a href="#ft-quiet">Privacy</a>
+              <a href="#ft-quiet">Accessibility statement</a>
+              <a href="#ft-quiet">Contact support</a>
+            </div>
+          </div>
+        </footer>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <p class="doc-section-desc">Add <code>.footer-borderless</code> as well and the line goes too, leaving space alone to set the footer apart. That suits a page whose card already has a clear edge, or a footer that sits well below the content. <code>.footer-borderless</code> works on the full footer as well, where it also drops the rule above the legal line.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Quiet, without its line</span></div>
+      <div class="doc-example-preview">
+        <footer class="footer footer-quiet footer-borderless">
+          <div class="footer-legal">
+            <span>© 2026 Order Desk</span>
+            <div class="footer-legal-links">
+              <a href="#ft-quiet">Privacy</a>
+              <a href="#ft-quiet">Accessibility statement</a>
+            </div>
+          </div>
+        </footer>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <p class="doc-section-desc">On a short page, the footer should rest at the bottom of the window rather than right under the card. That is the page layout's job, not the footer's: make the body a column at least as tall as the window and let the main area grow to fill it, so the footer is pushed to the bottom and still follows the content when the page is long. When the page itself already pads its content, set <code>--footer-inset: 0</code> so the line is not inset twice. The <a href="../templates/sign-in.html">Sign in template</a> shows the whole page.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Code: keep the footer at the bottom of a short page</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;body style="min-height: 100dvh; display: flex; flex-direction: column"&gt;
+    &lt;main style="flex: 1; display: grid; place-items: center"&gt;
+        …the sign-in card…
+    &lt;/main&gt;
+    &lt;footer class="footer footer-quiet"&gt;
+        &lt;div class="footer-legal"&gt;…&lt;/div&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;</pre></div>
+    </div>
+  </div>
+
+  <div id="ft-width" class="doc-subsection">
+    <h2 class="doc-subsection-title">Width</h2>
+    <p class="doc-section-desc">The footer's background runs edge to edge, and its content fills the same width, so a wide screen gets wide columns rather than a narrow strip with empty space on each side. When your pages hold their content in a narrower column and you want the footer to line up with it, set <code>--footer-max-width</code> on the footer, and its columns and legal line center at that width.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Code: line the footer up with a content column</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;footer class="footer" style="--footer-max-width: 80rem"&gt;
+    …
+&lt;/footer&gt;</pre></div>
+    </div>
+  </div>
+
+  <div id="ft-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The native element gives you the <code>contentinfo</code> landmark, so someone using a screen reader can jump straight to the footer. Use one footer per page, because several <code>contentinfo</code> landmarks make the shortcut ambiguous. Make each column heading a real heading, such as an <code>&lt;h2&gt;</code>, and point its <code>&lt;nav&gt;</code> at it with <code>aria-labelledby</code>. The footer's sections then show up in the list of headings, each nav is named after its heading, and the label is written once, so it can't drift from the visible word. <code>.footer-heading</code> sets the whole look, so it reads the same on an <code>&lt;h2&gt;</code>, an <code>&lt;h3&gt;</code> or a <code>&lt;div&gt;</code>.</p>
+    <p class="doc-section-desc">Make the link text meaningful on its own, because the footer is where people most often pull up a list of links rather than read them in order: "Accessibility statement" is worth the extra word over "Accessibility". And because the footer repeats on every page, add a skip link at the top, so a keyboard user can get to the content without passing every navigation link first.</p>
+    <div class="doc-callout doc-callout-info">
+      <div>Link to the accessibility statement from the footer of every page, as a real link to a real page. Public-sector sites in the European Union and the United Kingdom must publish one, it is good practice everywhere else, and the footer is where people are told to look for it.</div>
+    </div>
+    <p class="doc-section-desc">The print stylesheet hides <code>.footer</code>, along with the navigation, since links are no use on paper. If a printed page needs something from the footer, such as a version number or a copyright line, put it in the page content with <code>.print-only</code>.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Classes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;footer class="footer"&gt;
+    &lt;div class="footer-columns"&gt;
+        &lt;!-- optional, first: a name, a line, a contact --&gt;
+        &lt;div class="footer-brand"&gt;
+            &lt;div class="footer-brand-name"&gt;Order Desk&lt;/div&gt;
+            &lt;p&gt;Every order from cart to doorstep.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;nav class="footer-col" aria-labelledby="ft-orders"&gt;
+            &lt;h2 class="footer-heading" id="ft-orders"&gt;Orders&lt;/h2&gt;
+            &lt;a class="footer-link" href="/track"&gt;Track an order&lt;/a&gt;
+        &lt;/nav&gt;
+    &lt;/div&gt;
+    &lt;div class="footer-legal"&gt;
+        &lt;span&gt;© 2026 Order Desk&lt;/span&gt;
+        &lt;div class="footer-legal-links"&gt;
+            &lt;a href="/privacy"&gt;Privacy&lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/footer&gt;
+
+&lt;!-- one &lt;footer&gt; per page: it is the contentinfo landmark --&gt;</pre></div>
+    </div>
+  </div>
+</section>

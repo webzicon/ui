@@ -1,0 +1,140 @@
+<section id="error-summary" class="doc-section">
+  <h2 class="doc-section-title">Validation &amp; Error Summary</h2>
+  <p class="doc-section-desc">When a form fails, three things have to happen: the person must know something went wrong, must know what and where, and must be able to get there. Four red borders scattered down a long form do the first and fail the other two, especially for anyone using a screen reader or a magnifier, who may never see a field that failed off screen. This is the GOV.UK pattern, proven on forms with millions of users: a summary appears at the top, takes focus, and lists every problem as a link that jumps to its field.</p>
+
+  <div id="validation-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use the error summary whenever a submitted form fails, so every problem is listed in one place that takes focus and links to its field. Each field still shows its own inline message, and <code>WebziconUI.errorSummary.show</code> adds those for you.</p>
+    <p class="doc-section-desc">For a message about something that happened outside any one field, use an <a href="alerts.html">alert</a>. To ask before a destructive action, use a <a href="confirm.html">confirm dialog</a>, and to acknowledge a successful save, a <a href="toasts.html">toast</a>. The timing of checks is covered under "When to validate" below.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="val-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">One call does all of it. <code>WebziconUI.errorSummary.show</code> takes the form and a list of problems, each naming a field and what to do about it. It builds the summary, moves focus to it, and marks each named field with <code>aria-invalid</code>, the error border and an inline message connected by <code>aria-describedby</code>. Call <code>clear</code> when the form passes.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: submit it empty, then fix it</span></div>
+        <div class="doc-example-preview">
+          <form class="doc-fl-form" novalidate onsubmit="event.preventDefault(); docDemoValidate(this);">
+            <div class="form-group">
+              <label class="form-label" for="doc-val-email">Email for order updates <span class="required" aria-hidden="true">*</span></label>
+              <input type="email" id="doc-val-email" class="form-input" autocomplete="email" required>
+            </div>
+            <div class="form-actions"><button type="submit" class="btn btn-primary">Save</button></div>
+          </form>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="val-messages" class="doc-subsection">
+      <h2 class="doc-subsection-title">Writing the messages</h2>
+      <p class="doc-section-desc">An error message should say what to do, not that something is wrong. "Enter your full name" is a repair; "Name is required" restates the asterisk, and "Invalid input" is neither. Name the field in the message, because the summary lists it out of context, and say the same thing in both places: the summary link and the inline message carry identical wording, so someone following the link finds what they just read.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: place the order empty, then fill in one field</span></div>
+        <div class="doc-example-preview">
+          <form class="doc-fl-form" novalidate id="doc-val-form2" onsubmit="event.preventDefault(); docValDemo2(this);">
+            <div class="form-group">
+              <label class="form-label" for="doc-val-name">Full name <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" id="doc-val-name" class="form-input" autocomplete="name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-val-date">Requested delivery date <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" id="doc-val-date" class="form-input" placeholder="mm/dd/yyyy" required pattern="\d{2}/\d{2}/\d{4}">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-val-speed">Shipping speed <span class="required" aria-hidden="true">*</span></label>
+              <select id="doc-val-speed" class="form-select" required>
+                <option value="">Select a speed</option>
+                <option>Standard, 5 to 7 business days</option>
+                <option>Two-day</option>
+                <option>Overnight</option>
+              </select>
+            </div>
+            <div class="form-actions"><button type="submit" class="btn btn-primary">Place order</button></div>
+          </form>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="val-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to validate</h2>
+    <p class="doc-section-desc">Validate on submit. Validating as someone types tells them their half-finished email address is wrong before they have finished typing it, which is discouraging and inaccurate. Validating when a field loses focus is better but still fires when someone tabs past a field they meant to come back to.</p>
+    <p class="doc-section-desc">The exception is a field that has already failed. Once someone is fixing a known problem, clearing the error as soon as the value is right confirms the repair without another submit, and <code>show</code> does that for you: a marked field that is edited until it passes its own checks (<code>required</code>, its <code>type</code>, its <code>pattern</code>) loses its error at once, its link leaves the summary, and the summary goes when nothing is left. Try it in either form above. Pass <code>{ live: false }</code> to keep every error until the next submit. So: strict on the way in, forgiving on the way back.</p>
+    <div class="doc-callout doc-callout-info">
+      <div>Use <code>novalidate</code> on the form so the browser's own bubbles do not compete with yours. They cannot be styled, they vanish on the next click, they are not announced consistently, and they show one problem at a time. Keep the <code>type</code>, <code>required</code> and <code>pattern</code> attributes for their meaning, and because they are what the summary checks a fixed field against; just take over the reporting.</div>
+    </div>
+  </div>
+
+  <div id="val-focus" class="doc-subsection">
+    <h2 class="doc-subsection-title">Where focus goes</h2>
+    <p class="doc-section-desc">By default the summary takes focus, which is the GOV.UK pattern, and the reason is screen readers. Landing on the summary, a screen reader reads it whole: "There is a problem", then every error, so the person knows how many things failed before fixing any. Landing on the first failed field instead, they hear that field's error alone, and may fix it, submit again and fail again without ever learning about the others. The summary is not a control, so it takes focus without drawing a focus ring; its red border already marks it.</p>
+    <p class="doc-section-desc">Where a form is short and most people will fix one thing at a time, pass <code>{ focus: 'field' }</code> to put the cursor in the first failed field instead. The summary still appears, and as a <code>role="alert"</code> it is still announced, though some screen readers cut that announcement short when focus moves. The choice is yours; the default is the one that leaves nobody behind.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: submit empty, and the cursor lands in the field</span></div>
+      <div class="doc-example-preview">
+        <form class="doc-fl-form" novalidate id="doc-val-form3" onsubmit="event.preventDefault(); docValDemo3(this);">
+          <div class="form-group">
+            <label class="form-label" for="doc-val-promo">Discount code <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="doc-val-promo" class="form-input" required autocomplete="off">
+          </div>
+          <div class="form-actions"><button type="submit" class="btn btn-primary">Apply</button></div>
+        </form>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="val-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Focus moving to the summary is what makes the pattern work. Without it, a screen-reader user submits, hears nothing, and is left at the button with no idea anything happened; with it, the summary is read out immediately and every problem is a link away. Each link moves focus to its field, so following one puts the cursor where the fix belongs.</p>
+    <p class="doc-section-desc">The field markings do the rest. <code>aria-invalid</code> is what makes the failure audible, since the red border says nothing to a screen reader or to anyone who cannot distinguish it, and <code>aria-describedby</code> attaches the message so it is read when focus arrives. All of that is applied, and taken away again as fields are fixed, by <code>show</code>, which is the reason to use it rather than assembling the pieces by hand.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">API</span></div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// on submit, after your own checks
+WebziconUI.errorSummary.show(form, [
+    { id: 'name', message: 'Enter your full name' },
+    { id: 'date', message: 'Enter a delivery date in mm/dd/yyyy format' },
+]);
+// builds the summary, focuses it, and for each field sets
+// aria-invalid + .is-error + an inline .form-error linked by
+// aria-describedby; a field fixed until it passes its own checks
+// is cleared at once
+
+// focus the first failed field instead of the summary
+WebziconUI.errorSummary.show(form, problems, { focus: 'field' });
+
+// keep every error until the next submit
+WebziconUI.errorSummary.show(form, problems, { live: false });
+
+WebziconUI.errorSummary.clear(form);   // once the form passes</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  window.docValDemo2 = function (form) {
+    var problems = [];
+    var name = document.getElementById('doc-val-name');
+    var date = document.getElementById('doc-val-date');
+    if (!name.value.trim()) problems.push({ id: 'doc-val-name', message: 'Enter your full name' });
+    if (!date.value.trim() || !date.validity.valid) problems.push({ id: 'doc-val-date', message: 'Enter a delivery date in mm/dd/yyyy format' });
+    if (!document.getElementById('doc-val-speed').value) problems.push({ id: 'doc-val-speed', message: 'Select a shipping speed' });
+    if (problems.length) WebziconUI.errorSummary.show(form, problems);
+    else {
+      WebziconUI.errorSummary.clear(form);
+      WebziconUI.toast.show('Order placed.', { variant: 'success' });
+    }
+  };
+  window.docValDemo3 = function (form) {
+    var code = document.getElementById('doc-val-promo');
+    if (!code.value.trim()) {
+      WebziconUI.errorSummary.show(form, [{ id: 'doc-val-promo', message: 'Enter a discount code' }], { focus: 'field' });
+    } else {
+      WebziconUI.errorSummary.clear(form);
+      WebziconUI.toast.show('Discount applied.', { variant: 'success' });
+    }
+  };
+</script>

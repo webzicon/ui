@@ -1,0 +1,184 @@
+<section id="styles" class="doc-section">
+  <h2 class="doc-section-title">Styles</h2>
+  <p class="doc-section-desc">A style changes how components look without changing how they behave. Set <code>data-style</code> on the <code>&lt;html&gt;</code> element and the corners, the line height and the speed of motion change across the whole interface, while the keyboard handling, the focus management, the announcements and the markup stay exactly as they were.</p>
+  <p class="doc-section-desc">That separation is the point of the library. The goal was never that every project using it should look the same; it was that components of the same kind should <em>work</em> the same way, so somebody who has learned one application has learned the next. A style lets a service take on its own character while keeping that promise, and the accessibility work underneath is identical either way.</p>
+
+  <div id="style-try" class="doc-subsection">
+    <h2 class="doc-subsection-title">The four side by side</h2>
+    <p class="doc-section-desc">The same Order Desk card in each style that ships. Every box carries its own style's values, so the four stay apart whatever this page is set to. The picker above them changes the whole documentation site, and the choice is remembered the way the theme and the accent are.</p>
+    <div class="doc-example">
+      <div class="doc-example-header" data-no-source><span class="doc-example-title">Try it: compare the styles, then pick one for this site</span></div>
+      <div class="doc-example-preview">
+        <div class="stack">
+          <div class="doc-style-pick">
+            <span class="form-label" id="style-pick-label">Style for this whole site</span>
+{{STYLE_PICKER}}
+          </div>
+{{STYLE_COMPARE}}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="style-builtin" class="doc-subsection">
+    <h2 class="doc-subsection-title">What ships</h2>
+    <p class="doc-section-desc">Four, counting the default. The names describe what they do instead of what they imitate: naming a style after another design system would promise a resemblance nobody has agreed to keep up, and would date the moment that system changed. This table is generated from <code>tokens/styles.json</code>, the same file the CSS is built from, so it cannot list a style that does not exist or miss one that does.</p>
+{{STYLE_TABLE}}
+  </div>
+
+  <div class="doc-pair">
+    <div id="style-rules" class="doc-subsection">
+      <h2 class="doc-subsection-title">What a style may change, and what it may not</h2>
+      <p class="doc-section-desc">A style may only set <strong>non-color</strong> tokens: corner radius, line height, type metrics, transition timing. Color belongs to <a href="themes.html">the theme and the accent</a>, and the build refuses a style that tries to set one.</p>
+      <p class="doc-section-desc">That restriction keeps styles cheap and safe. Every theme and accent combination is contrast-checked on each build; if a style could change a color, every one of those checks would have to be repeated for every style, and a badly chosen style could quietly fail an accessibility requirement. Because a style cannot touch color, it combines freely with all eighteen theme and accent combinations and adds nothing to the tests.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">The build stops if a style oversteps</span></div>
+        <div class="doc-example-code visible"><pre data-sample="keep">webzicon-ui.css: tokens/styles.json is not valid:
+  - style "sharp" sets --color-primary, which is a color. Color belongs to
+    data-theme and data-accent so it stays contrast-checked; a style may only
+    change shape, type metrics and motion.</pre></div>
+      </div>
+      <div class="doc-callout doc-callout-info">
+        <div>Shadows cannot be styled yet. They are semantic tokens, not primitives, because a dark theme needs different shadows from a light one, so styling them needs the per-theme treatment accents get. That is a planned second step, not an oversight.</div>
+      </div>
+    </div>
+
+    <div id="style-custom" class="doc-subsection">
+      <h2 class="doc-subsection-title">Writing your own</h2>
+      <p class="doc-section-desc">A style is a block of custom properties. There is no build step and nothing to compile: write the block, load it after <code>webzicon-ui.css</code>, and set the attribute. Turn the switch on to apply the block to the card.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: an editorial style</span></div>
+        <div class="doc-example-preview">
+          <div class="stack">
+            <label class="switch"><input type="checkbox" role="switch" class="switch-input" id="doc-style-editorial"><span class="switch-track"></span> Apply the editorial block</label>
+            <div class="doc-style-box doc-style-editorial" id="doc-style-editorial-box">
+              <div class="card">
+                <div class="card-body stack-sm">
+                  <div class="doc-style-head"><h3 class="card-title">Spring catalog notes</h3><span class="badge badge-gray">Draft</span></div>
+                  <p class="doc-style-text">Maria Alvarez is writing the copy for the brass reading lamp. The serif face and the longer lines suit a page that is read rather than scanned.</p>
+                  <div class="cluster"><button type="button" class="btn btn-primary btn-sm">Publish</button><button type="button" class="btn btn-outline btn-sm">Preview</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code visible"><pre data-code-language="css" data-sample="keep">[data-style="editorial"] {
+    --radius-sm: 0;
+    --radius-md: 2px;
+    --radius-lg: 3px;
+    --radius-xl: 4px;
+    --font-sans: Georgia, "Iowan Old Style", serif;
+    --leading-normal: 1.75;
+    --leading-tight: 1.4;
+    --transition-base: 200ms;
+}
+
+/* &lt;html data-theme="dark" data-accent="teal" data-style="editorial"&gt; */</pre></div>
+      </div>
+      <p class="doc-section-desc">Set it on <code>&lt;html&gt;</code> for the whole application, or on a container to scope it, which is the honest way to move a section at a time. Resist giving different parts of one application different characters: the library promises that components behave alike, and an interface that changes its look as you move through it spends that promise for nothing.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">From script</span></div>
+        <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">WebziconTheme.setStyle('soft');    // choose and remember
+WebziconTheme.currentStyle();      // 'soft'
+WebziconTheme.styles;              // the built-in names</pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="style-corners" class="doc-subsection">
+    <h2 class="doc-subsection-title">Corners on one component</h2>
+    <p class="doc-section-desc">A style answers a question about the whole interface. Sometimes the question is about one component instead, this one card or this one button, and for that there are four classes that work on any component the library draws a box for. Write them alongside the component class: <code>btn btn-primary corner-soft</code>, <code>card corner-square</code>, <code>form-input corner-full</code>. Pick one below and the button, badge, field and card all take it; the tag under each shows its classes.</p>
+    <div class="doc-example">
+      <div class="doc-example-header" data-no-source><span class="doc-example-title">Try it: one corner class on four components</span></div>
+      <div class="doc-example-preview">
+        <div class="stack">
+          <div class="segmented" role="radiogroup" aria-label="Corner class" id="doc-corner-pick">
+            <label class="segmented-option"><input type="radio" name="doc-corner" value="" checked><span class="segmented-label">None</span></label>
+            <label class="segmented-option"><input type="radio" name="doc-corner" value="corner-square"><span class="segmented-label">Square</span></label>
+            <label class="segmented-option"><input type="radio" name="doc-corner" value="corner-sharp"><span class="segmented-label">Sharp</span></label>
+            <label class="segmented-option"><input type="radio" name="doc-corner" value="corner-soft"><span class="segmented-label">Soft</span></label>
+            <label class="segmented-option"><input type="radio" name="doc-corner" value="corner-full"><span class="segmented-label">Full</span></label>
+          </div>
+          <p class="doc-corner-meaning" id="doc-corner-meaning" role="status">No corner class: each component keeps the radius the style gives it.</p>
+          <div class="doc-corner-demo">
+            <span class="doc-corner-item"><button type="button" class="btn btn-primary" data-corner-base="btn btn-primary">Record payment</button><span class="doc-size-tag" data-corner-tag></span></span>
+            <span class="doc-corner-item"><span class="badge badge-blue" data-corner-base="badge badge-blue">Invoiced</span><span class="doc-size-tag" data-corner-tag></span></span>
+            <span class="doc-corner-item"><input type="text" class="form-input" value="WZ-2026-0041" aria-label="Order number" data-corner-base="form-input"><span class="doc-size-tag" data-corner-tag></span></span>
+            <span class="doc-corner-item"><span class="card doc-corner-card" data-corner-base="card" data-corner-extra="doc-corner-card"><span class="card-body">Thomas Brennan</span></span><span class="doc-size-tag" data-corner-tag></span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="doc-pair">
+      <div>
+        <p class="doc-section-desc">These values are fixed, not derived from the <code>--radius-*</code> tokens, and that is the whole point of them. An override written in terms of the tokens a style redefines is not an override at all: under <code>data-style="square"</code> every one of those tokens is zero, so a class asking for generous rounding would look exactly like one asking for none. Fixed values mean <code>corner-soft</code> gives you a rounded button in a square-cornered application.</p>
+        <p class="doc-section-desc">The class applies to the element it is written on and is not inherited. A card with <code>corner-full</code> does not round the buttons inside it. To give a whole region a different shape, set <code>data-style</code> on a container instead.</p>
+      </div>
+      <div>
+        <div class="doc-callout doc-callout-info">
+          <div>Three things set a corner radius, and they answer different questions. <code>data-style</code> is the shape of the interface or of a region. <code>data-recipe</code> is how components are built, radius included, as one coherent look. A <code>corner-*</code> class is <em>this</em> component, deliberately different from the rest. Reach for the narrowest one that answers your question; if you find yourself writing the same corner class on every card, that is a style or a recipe asking to be set.</div>
+        </div>
+        <p class="doc-section-desc">Two cases call for one. Media that bleeds to a card's edge usually wants less rounding, because a rounded photo inside a rounded box shows two arcs that never quite agree. And a card nested inside another should be tighter than its parent, since matching radii make the inner one look loose. Mixing them without a reason reads as a mistake.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="style-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">A style cannot change a color, so it cannot change a contrast ratio. The build enforces that instead of leaving it to care, and it is the main reason the line is drawn where it is.</p>
+    <p class="doc-section-desc">A style can still get two things wrong. Timing is real: a style that slows everything down makes the interface feel unresponsive, and one that speeds it past comfort can be unpleasant for anybody sensitive to motion. The reduced-motion preference still overrides all of it, but do not rely on that to rescue a bad choice. And line height is legibility, not decoration: below about 1.4 for body text is measurably harder to read, particularly for dyslexic readers, so the <code>sharp</code> style stops where it does on purpose. Corner radius carries no accessibility weight at all, which is why the styles differ most there.</p>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* each comparison box carries its style's full set of values */
+    document.querySelectorAll('.doc-style-box[data-style-vars]').forEach(function (box) {
+      var vars = {};
+      try { vars = JSON.parse(box.getAttribute('data-style-vars')); } catch (e) { /* leave it */ }
+      Object.keys(vars).forEach(function (k) { box.style.setProperty(k, vars[k]); });
+    });
+
+    var EDITORIAL = {
+      '--radius-sm': '0', '--radius-md': '2px', '--radius-lg': '3px', '--radius-xl': '4px',
+      '--font-sans': 'Georgia, "Iowan Old Style", serif',
+      '--leading-normal': '1.75', '--leading-tight': '1.4', '--transition-base': '200ms',
+    };
+    var toggle = document.getElementById('doc-style-editorial');
+    var editorial = document.getElementById('doc-style-editorial-box');
+    if (toggle && editorial) {
+      toggle.addEventListener('change', function () {
+        Object.keys(EDITORIAL).forEach(function (k) {
+          if (toggle.checked) editorial.style.setProperty(k, EDITORIAL[k]);
+          else editorial.style.removeProperty(k);
+        });
+      });
+    }
+
+    var pick = document.getElementById('doc-corner-pick');
+    var meaning = document.getElementById('doc-corner-meaning');
+    var MEANING = {
+      '': 'No corner class: each component keeps the radius the style gives it.',
+      'corner-square': 'corner-square: no rounding at all.',
+      'corner-sharp': 'corner-sharp: a hint of rounding, for dense screens.',
+      'corner-soft': 'corner-soft: generous rounding, for a friendlier surface.',
+      'corner-full': 'corner-full: fully rounded ends, the pill shape.',
+    };
+    function corners() {
+      var checked = pick.querySelector('input:checked');
+      var value = checked ? checked.value : '';
+      document.querySelectorAll('[data-corner-base]').forEach(function (el) {
+        var cls = el.getAttribute('data-corner-base') + (value ? ' ' + value : '');
+        var extra = el.getAttribute('data-corner-extra');
+        el.className = extra ? cls + ' ' + extra : cls;
+        var tag = el.parentNode.querySelector('[data-corner-tag]');
+        if (tag) tag.textContent = cls;
+      });
+      if (meaning) meaning.textContent = MEANING[value] || '';
+    }
+    if (pick) {
+      pick.addEventListener('change', corners);
+      corners();
+    }
+  });
+</script>

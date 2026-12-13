@@ -1,0 +1,211 @@
+<section id="skeletons" class="doc-section">
+  <h2 class="doc-section-title">Skeleton Loading</h2>
+  <p class="doc-section-desc">Gray placeholder shapes in the layout the real content will occupy. A skeleton suits a first load, where the page would otherwise be blank: it says something is coming, shows roughly what, and stops the layout jumping when the content lands. One band of light slanted at 45 degrees sweeps across the whole window while they wait, lighting each shape in turn as it passes, and the content fades in as it takes their place. For a region that already has content and is being refreshed, a <a href="loading-overlay.html">loading overlay</a> is better, because it keeps the old values readable while the new ones arrive.</p>
+
+  <div id="skeletons-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use skeletons for a first load, where the page or panel would otherwise be blank and you know roughly what layout the content will take. They show what is coming and stop the layout jumping when it arrives.</p>
+    <p class="doc-section-desc">For a region that already has content and is being refreshed, use a <a href="loading-overlay.html">loading overlay</a> so the old values stay readable. For a wait tied to one control, or one you can measure, use a <a href="spinner-progress.html">spinner or progress bar</a>. When the load finishes with nothing to show, replace the skeleton with an <a href="empty-states.html">empty state</a>.</p>
+  </div>
+
+  <div id="sk-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">A card that loads</h2>
+    <p class="doc-section-desc">The product card below loads in two seconds. Its skeleton has the same parts in the same places as the card itself: an image, a title, a price, two lines of description and a button, each line of text in a <code>.skeleton-lines</code> that takes the room the real lines will, so nothing moves when the real card replaces it. The real content carries <code>.skeleton-reveal</code> and fades in as it arrives; under reduced motion it appears at once. While it loads, the region is <code>aria-busy</code> and a status line says what is loading.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: reload the card</span></div>
+      <div class="doc-example-preview">
+        <div class="stack doc-sk-demo">
+          <div class="doc-sk-slot" id="doc-sk-slot" aria-busy="true">
+            <p class="sr-only" role="status" id="doc-sk-status">Loading the product</p>
+            <div class="card doc-sk-card" id="doc-sk-skeleton" aria-hidden="true">
+              <div class="skeleton skeleton-image"></div>
+              <div class="card-body">
+                <div class="skeleton skeleton-title" style="--skeleton-width:70%;"></div>
+                <div class="skeleton-lines doc-sk-small doc-sk-gap">
+                  <div class="skeleton skeleton-text" style="--skeleton-width:25%;"></div>
+                </div>
+                <div class="skeleton-lines doc-sk-small doc-sk-gap">
+                  <div class="skeleton skeleton-text"></div>
+                  <div class="skeleton skeleton-text"></div>
+                </div>
+                <div class="skeleton skeleton-button doc-sk-gap"></div>
+              </div>
+            </div>
+          </div>
+          <div class="cluster"><button type="button" class="btn btn-outline btn-sm" id="doc-sk-reload">Reload</button></div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="sk-shapes" class="doc-subsection">
+      <h2 class="doc-subsection-title">Shapes</h2>
+      <p class="doc-section-desc">A base <code>.skeleton</code> with a shape: <code>.skeleton-text</code> for a line, <code>.skeleton-title</code> for a heading, <code>.skeleton-avatar</code> for a person, <code>.skeleton-button</code> for a button, <code>.skeleton-image</code> for a picture at 16 by 9 and <code>.skeleton-card</code> for a whole block. <code>--skeleton-width</code> sets one shape's width, such as 70% for a long heading.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Each shape, with its class</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-sk-shapes" aria-hidden="true">
+            <span class="doc-size doc-size-block"><span class="skeleton skeleton-title"></span><span class="doc-size-tag">skeleton-title</span></span>
+            <span class="doc-size doc-size-block"><span class="skeleton skeleton-text"></span><span class="doc-size-tag">skeleton-text</span></span>
+            <span class="doc-size"><span class="skeleton skeleton-avatar"></span><span class="doc-size-tag">skeleton-avatar</span></span>
+            <span class="doc-size"><span class="skeleton skeleton-button"></span><span class="doc-size-tag">skeleton-button</span></span>
+            <span class="doc-size doc-size-block"><span class="skeleton skeleton-image"></span><span class="doc-size-tag">skeleton-image</span></span>
+            <span class="doc-size doc-size-block"><span class="skeleton skeleton-card"></span><span class="doc-size-tag">skeleton-card</span></span>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="sk-lines" class="doc-subsection">
+      <h2 class="doc-subsection-title">Lines that read as writing</h2>
+      <p class="doc-section-desc">Lines one after another keep the spacing real text has, and a title sits a little farther from the lines under it. Put the lines of a paragraph in a <code>.skeleton-lines</code> and their widths vary on their own, with a short last line, because a stack of identical bars reads as a pattern where uneven ones read as writing. No widths to write by hand.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">A heading and a paragraph</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-sk-para" aria-hidden="true">
+            <div class="skeleton skeleton-title" style="--skeleton-width:55%;"></div>
+            <div class="skeleton-lines">
+              <div class="skeleton skeleton-text"></div>
+              <div class="skeleton skeleton-text"></div>
+              <div class="skeleton skeleton-text"></div>
+              <div class="skeleton skeleton-text"></div>
+              <div class="skeleton skeleton-text"></div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="sk-rows" class="doc-subsection">
+      <h2 class="doc-subsection-title">A list of people or orders</h2>
+      <p class="doc-section-desc"><code>.skeleton-row</code> lays an avatar beside a <code>.skeleton-lines</code> of two lines, a name and a detail, which is the shape of most lists. Show two or three rows rather than filling the screen: ten skeleton rows is a promise about how much data is coming, and a lot of motion on a page that is already busy.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Two customers on their way</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-sk-para" aria-hidden="true">
+            <div class="skeleton-row">
+              <div class="skeleton skeleton-avatar"></div>
+              <div class="skeleton-lines"><div class="skeleton skeleton-text"></div><div class="skeleton skeleton-text"></div></div>
+            </div>
+            <div class="skeleton-row">
+              <div class="skeleton skeleton-avatar"></div>
+              <div class="skeleton-lines"><div class="skeleton skeleton-text"></div><div class="skeleton skeleton-text"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="sk-table" class="doc-subsection">
+      <h2 class="doc-subsection-title">A table</h2>
+      <p class="doc-section-desc">For a table, keep the real table, header and all, and put a <code>.skeleton-text</code> in each cell of a few placeholder rows. The columns then have their real widths and the header can be read while the rows load. Hide the placeholder rows from assistive technology and mark the table busy, as with any skeleton.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Orders, before they arrive</span></div>
+        <div class="doc-example-preview">
+          <div class="table-container doc-sk-table">
+            <table class="table" aria-busy="true">
+              <caption class="sr-only">Recent orders, loading</caption>
+              <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col" class="table-num">Total</th></tr></thead>
+              <tbody aria-hidden="true">
+                <tr><td><div class="skeleton skeleton-text" style="--skeleton-width:80%;"></div></td><td><div class="skeleton skeleton-text" style="--skeleton-width:65%;"></div></td><td><div class="skeleton skeleton-text doc-sk-num"></div></td></tr>
+                <tr><td><div class="skeleton skeleton-text" style="--skeleton-width:80%;"></div></td><td><div class="skeleton skeleton-text" style="--skeleton-width:50%;"></div></td><td><div class="skeleton skeleton-text doc-sk-num"></div></td></tr>
+                <tr><td><div class="skeleton skeleton-text" style="--skeleton-width:80%;"></div></td><td><div class="skeleton skeleton-text" style="--skeleton-width:72%;"></div></td><td><div class="skeleton skeleton-text doc-sk-num"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sk-shape" class="doc-subsection">
+    <h2 class="doc-subsection-title">Match the real layout</h2>
+    <p class="doc-section-desc">The point of a skeleton is that nothing moves when the content arrives. That only holds if the placeholder is the same size and in the same place as the thing it stands for: a skeleton three lines tall replaced by five lines of text shifts everything below it, which is worse than having shown nothing. Build the skeleton inside the same container as the content, with the same paddings, as the card above does.</p>
+  </div>
+
+  <div id="sk-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">A skeleton is decoration for the eye and nothing else, so hide it with <code>aria-hidden="true"</code>. Otherwise a screen reader announces a run of empty elements, which tells the person nothing and takes time to get through. The loading state is said another way: <code>aria-busy="true"</code> on the region while it loads, and a short status message, "Loading the product", so somebody who cannot see the shapes still knows to wait. Take <code>aria-busy</code> off when the content arrives so it is read.</p>
+    <p class="doc-section-desc">The band belongs to the window rather than to each shape: it is one background fixed to the window, and each shape shows the part of it inside its outline, so shapes on the left light up before shapes on the right and a shape the band has not reached stays dark. It runs the other way in right-to-left text. Safari on iPhone and iPad does not draw fixed backgrounds, so there each shape carries its own band.</p>
+    <p class="doc-section-desc">Under <code>prefers-reduced-motion</code> the sweeping band stops, leaving the still gray shapes, and the content appears without fading. A band repeating across a whole screen is exactly what that setting exists to switch off, and the placeholder does its job without moving. In Windows high contrast each shape is outlined.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Classes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;div aria-busy="true"&gt;
+    &lt;p class="sr-only" role="status"&gt;Loading the product&lt;/p&gt;
+    &lt;div aria-hidden="true"&gt;
+        &lt;div class="skeleton skeleton-image"&gt;&lt;/div&gt;
+        &lt;div class="skeleton skeleton-title" style="--skeleton-width:70%;"&gt;&lt;/div&gt;
+        &lt;div class="skeleton-lines"&gt;
+            &lt;div class="skeleton skeleton-text"&gt;&lt;/div&gt;
+            &lt;div class="skeleton skeleton-text"&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- shapes: .skeleton-text .skeleton-title .skeleton-avatar .skeleton-button
+             .skeleton-image .skeleton-card; --skeleton-width for one shape
+     .skeleton-row: an avatar beside its .skeleton-lines
+     the content that replaces them: .skeleton-reveal fades it in --&gt;</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var slot = document.getElementById('doc-sk-slot');
+    if (!slot) return;
+    var skeleton = document.getElementById('doc-sk-skeleton');
+    var status = document.getElementById('doc-sk-status');
+    var reload = document.getElementById('doc-sk-reload');
+    var timer = null;
+
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text) n.textContent = text;
+      return n;
+    }
+    /* the real card, built where the skeleton was, fading in */
+    function arrive() {
+      var card = el('div', 'card doc-sk-card skeleton-reveal');
+      var img = el('img', 'doc-sk-image');
+      img.src = '/images/samples/brass-lamp-wide.svg';
+      img.alt = 'A brass desk lamp lighting a walnut desk';
+      img.width = 1600;
+      img.height = 1000;
+      card.appendChild(img);
+      var body = el('div', 'card-body');
+      body.appendChild(el('h3', 'doc-sk-name', 'Brass desk lamp'));
+      body.appendChild(el('p', 'doc-sk-price', '$148.00'));
+      body.appendChild(el('p', 'doc-sk-desc', 'Solid brass on a weighted base, with a warm LED that dims.'));
+      var add = el('button', 'btn btn-primary', 'Add to order');
+      add.type = 'button';
+      body.appendChild(add);
+      card.appendChild(body);
+      skeleton.replaceWith(card);
+      slot.removeAttribute('aria-busy');
+      status.textContent = 'Product loaded';
+      reload.disabled = false;
+    }
+    /* Reload: the skeleton comes back, and the card arrives again */
+    function load() {
+      reload.disabled = true;
+      var shown = slot.querySelector('.doc-sk-card:not(#doc-sk-skeleton)');
+      if (shown) shown.replaceWith(skeleton);
+      slot.setAttribute('aria-busy', 'true');
+      status.textContent = 'Loading the product';
+      clearTimeout(timer);
+      timer = setTimeout(arrive, 2000);
+    }
+    reload.addEventListener('click', load);
+    load();
+  });
+</script>

@@ -1,0 +1,162 @@
+      <div class="page-header">
+        <div>
+          <h1 class="page-header-title">Documents</h1>
+          <div class="page-header-meta">
+            <span class="badge badge-gray">Shared library</span>
+            <span>142 files in 9 folders</span>
+          </div>
+        </div>
+        <div class="page-header-actions">
+          <button type="button" class="btn btn-outline">New folder</button>
+          <button type="button" class="btn btn-primary" data-modal-open="doc-upload">Upload files</button>
+        </div>
+      </div>
+
+      <div class="with-aside" style="--with-aside-main: 3fr; --with-aside-min: 17rem;">
+
+        <section class="stack" aria-labelledby="doc-files-title">
+          <h2 id="doc-files-title" class="sr-only">Files in Grants / 2027 cycle</h2>
+          <nav class="breadcrumb" aria-label="Folder path">
+            <ol>
+              <li><a href="#main">Documents</a></li>
+              <li><a href="#main">Grants</a></li>
+              <li aria-current="page">2027 cycle</li>
+            </ol>
+          </nav>
+
+          <div class="filter-bar">
+            <div class="form-search">
+              <span class="search-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
+              </span>
+              <input type="search" class="form-input form-input-sm" placeholder="Search this folder" aria-label="Search this folder">
+            </div>
+            <div class="segmented segmented-compact btn-group-rounded" role="radiogroup" aria-label="View" id="doc-view">
+              <label class="segmented-option"><input type="radio" name="doc-view" value="list" checked><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 12h.007v.008H3.75V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-.375 5.25h.007v.008H3.75v-.008Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" /></svg><span class="segmented-label">List</span></label>
+              <label class="segmented-option"><input type="radio" name="doc-view" value="grid"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25h-2.25a2.25 2.25 0 0 1-2.25-2.25v-2.25Z" /></svg><span class="segmented-label">Grid</span></label>
+            </div>
+          </div>
+
+          <div class="bulk-bar hidden" data-bulk-for="#doc-table" data-bulk-label="{n} files selected" data-bulk-label-one="{n} file selected">
+            <span class="bulk-count">0 files selected</span>
+            <div class="bulk-actions">
+              <button type="button" class="btn btn-outline btn-sm">Download</button>
+              <button type="button" class="btn btn-outline btn-sm">Move to…</button>
+              <button type="button" class="btn btn-outline btn-sm">Delete</button>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" data-bulk-clear>Clear selection</button>
+          </div>
+
+          <div class="table-container" id="doc-list">
+            <table class="table" id="doc-table" data-selectable>
+              <caption class="sr-only">Files in 2027 cycle</caption>
+              <thead><tr>
+                <th class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-all" aria-label="Select all files"></th>
+                <th scope="col">Name</th><th scope="col">Modified</th><th scope="col">Modified by</th><th scope="col">Size</th><th scope="col">Version</th>
+              </tr></thead>
+              <tbody>
+                <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select folder Applications received"></td>
+                  <td><a href="#main" class="cluster-sm" style="flex-wrap:nowrap;"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75m-8.69-6.44-2.12-2.12a1.5 1.5 0 0 0-1.061-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z" /></svg>Applications received</a></td>
+                  <td>Nov 16, 2026</td><td>Dana Mitchell</td><td>38 files</td><td></td></tr>
+                <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select Program guidelines 2027.pdf"></td>
+                  <td><a href="#doc-details" class="cluster-sm" style="flex-wrap:nowrap;"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" /></svg>Program guidelines 2027.pdf</a></td>
+                  <td>Nov 14, 2026</td><td>Alex Morgan</td><td>1.8 MB</td><td><span class="badge badge-blue">v4</span></td></tr>
+                <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select Budget template.xlsx"></td>
+                  <td><a href="#doc-details" class="cluster-sm" style="flex-wrap:nowrap;"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 0 1-1.125-1.125M3.375 19.5h7.5c.621 0 1.125-.504 1.125-1.125m-9.75 0V5.625m0 12.75v-1.5c0-.621.504-1.125 1.125-1.125m18.375 2.625V5.625m0 12.75c0 .621-.504 1.125-1.125 1.125m1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125m0 3.75h-7.5A1.125 1.125 0 0 1 12 18.375m9.75-12.75c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125m19.5 0v1.5c0 .621-.504 1.125-1.125 1.125M2.25 5.625v1.5c0 .621.504 1.125 1.125 1.125m0 0h17.25m-17.25 0h7.5c.621 0 1.125.504 1.125 1.125M3.375 8.25c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125m17.25-3.75h-7.5c-.621 0-1.125.504-1.125 1.125m8.625-1.125c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125m-17.25 0h7.5m-7.5 0c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125M12 10.875v-1.5m0 1.5c0 .621-.504 1.125-1.125 1.125M12 10.875c0 .621.504 1.125 1.125 1.125m-2.25 0c.621 0 1.125.504 1.125 1.125M13.125 12h7.5m-7.5 0c-.621 0-1.125.504-1.125 1.125M20.625 12c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125m-17.25 0h7.5M12 14.625v-1.5m0 1.5c0 .621-.504 1.125-1.125 1.125M12 14.625c0 .621.504 1.125 1.125 1.125m-2.25 0c.621 0 1.125.504 1.125 1.125m0 1.5v-1.5m0 0c0-.621.504-1.125 1.125-1.125m0 0h7.5" /></svg>Budget template.xlsx</a></td>
+                  <td>Nov 10, 2026</td><td>Priya Shah</td><td>96 KB</td><td><span class="badge badge-blue">v2</span></td></tr>
+                <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select Review scoring sheet.docx"></td>
+                  <td><a href="#doc-details" class="cluster-sm" style="flex-wrap:nowrap;"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" /></svg>Review scoring sheet.docx</a></td>
+                  <td>Oct 28, 2026</td><td>Dana Mitchell</td><td>54 KB</td><td><span class="badge badge-blue">v7</span></td></tr>
+                <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select Site photos.zip"></td>
+                  <td><a href="#doc-details" class="cluster-sm" style="flex-wrap:nowrap;"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" /></svg>Site photos.zip</a></td>
+                  <td>Oct 21, 2026</td><td>Alex Morgan</td><td>48.2 MB</td><td><span class="badge badge-blue">v1</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <ul class="auto-grid auto-grid-sm hidden" id="doc-grid" aria-label="Files in 2027 cycle">
+            <li class="card card-body stack-sm"><strong>Applications received</strong><span class="text-softer">Folder · 38 files</span></li>
+            <li class="card card-body stack-sm"><strong>Program guidelines 2027.pdf</strong><span class="text-softer">1.8 MB · v4 · Nov 14</span></li>
+            <li class="card card-body stack-sm"><strong>Budget template.xlsx</strong><span class="text-softer">96 KB · v2 · Nov 10</span></li>
+            <li class="card card-body stack-sm"><strong>Review scoring sheet.docx</strong><span class="text-softer">54 KB · v7 · Oct 28</span></li>
+            <li class="card card-body stack-sm"><strong>Site photos.zip</strong><span class="text-softer">48.2 MB · v1 · Oct 21</span></li>
+          </ul>
+        </section>
+
+        <aside class="stack" aria-label="Folders, storage and file details">
+          <section class="card" aria-labelledby="doc-folders-title">
+            <div class="card-header"><h2 class="card-title" id="doc-folders-title">Folders</h2></div>
+            <div class="card-body">
+              <ul class="tree" data-tree aria-label="Folders">
+                <li>
+                  <button type="button" class="tree-item">Grants</button>
+                  <ul class="is-open">
+                    <li><button type="button" class="tree-item" aria-selected="true">2027 cycle</button></li>
+                    <li><button type="button" class="tree-item">2026 cycle</button></li>
+                  </ul>
+                </li>
+                <li>
+                  <button type="button" class="tree-item">Policies</button>
+                  <ul><li><button type="button" class="tree-item">Archived</button></li></ul>
+                </li>
+                <li><button type="button" class="tree-item">Templates</button></li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="doc-details-title" id="doc-details">
+            <div class="card-header"><h2 class="card-title" id="doc-details-title">Program guidelines 2027.pdf</h2></div>
+            <div class="card-body stack">
+              <dl class="summary-list">
+                <div class="summary-row"><dt>Type</dt><dd>PDF document</dd></div>
+                <div class="summary-row"><dt>Size</dt><dd>1.8 MB</dd></div>
+                <div class="summary-row"><dt>Owner</dt><dd>Alex Morgan</dd></div>
+                <div class="summary-row"><dt>Shared with</dt><dd>Grant reviewers</dd></div>
+              </dl>
+              <h3 style="margin:0;font-size:var(--text-sm);">Version history</h3>
+              <ol class="timeline">
+                <li class="timeline-item"><span class="timeline-marker timeline-marker-current" aria-hidden="true"></span><div class="timeline-title">v4, current</div><div class="timeline-meta">Nov 14, 2026 · Alex Morgan</div></li>
+                <li class="timeline-item"><span class="timeline-marker" aria-hidden="true"></span><div class="timeline-title">v3, eligibility rules updated</div><div class="timeline-meta">Nov 2, 2026 · Dana Mitchell</div></li>
+                <li class="timeline-item"><span class="timeline-marker" aria-hidden="true"></span><div class="timeline-title">v2</div><div class="timeline-meta">Oct 19, 2026 · Alex Morgan</div></li>
+              </ol>
+            </div>
+          </section>
+
+          <section class="card card-body" aria-label="Storage">
+            <div class="meter-field">
+              <div class="meter-label"><span id="doc-storage">Storage used</span><span id="doc-storage-v">7.6 GB of 10 GB</span></div>
+              <meter class="meter" aria-labelledby="doc-storage" aria-describedby="doc-storage-v doc-storage-n" min="0" max="10" low="7" high="9" optimum="2" value="7.6">7.6 GB of 10 GB</meter>
+              <p class="meter-note meter-note-warning" id="doc-storage-n">Getting full. Archive the 2026 cycle to free space.</p>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <div id="doc-upload" class="modal-backdrop hidden">
+        <div class="modal modal-md" role="dialog" aria-modal="true" aria-labelledby="doc-upload-title">
+          <div class="modal-header">
+            <h2 class="modal-title" id="doc-upload-title">Upload to 2027 cycle</h2>
+            <button type="button" class="btn-icon btn-sm" aria-label="Close" data-modal-close>&times;</button>
+          </div>
+          <div class="modal-body">
+            <div class="file-drop" data-file-drop>
+              <input type="file" id="doc-upload-input" class="file-drop-input" multiple aria-label="Choose files to upload">
+              <p class="file-drop-text">Drag files here or <strong>browse</strong></p>
+              <p class="file-drop-hint">Any type · up to 250 MB each · this template uploads nothing</p>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline" data-modal-close>Cancel</button>
+            <button type="button" class="btn btn-primary" data-modal-close>Upload</button>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        /* The List / Grid switch shows one view of the same files. */
+        document.getElementById('doc-view').addEventListener('change', function (e) {
+          var grid = e.target.value === 'grid';
+          document.getElementById('doc-list').classList.toggle('hidden', grid);
+          document.getElementById('doc-grid').classList.toggle('hidden', !grid);
+        });
+      </script>

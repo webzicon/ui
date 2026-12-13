@@ -1,0 +1,139 @@
+
+<!-- ============================================================ -->
+<!--  BLAZOR GUIDE                                                -->
+<!-- ============================================================ -->
+<section id="blazor" class="doc-section">
+  <h2 class="doc-section-title">Blazor</h2>
+  <p class="doc-section-desc">Blazor renders on the server or in WebAssembly and patches the page as state changes, so the library's script has to keep up with markup that arrives and leaves after the page has loaded. One observer started at startup does that for the whole application. Everything else on this page is about the places where C# and the script meet: calling the library from .NET, hearing its events in .NET, and the two table features built for Blazor.</p>
+
+  <div id="blazor-load" class="doc-subsection">
+    <h2 class="doc-subsection-title">Load it in App.razor</h2>
+    <p class="doc-section-desc">Link the stylesheet and <code>theme.js</code> in the head, so the reader's saved theme applies before the first paint and a prerendered page never flashes the wrong theme. Load <code>webzicon-ui.js</code> before Blazor's own script, so the library is ready when your layout starts the observer. Copy the files into <code>wwwroot/lib/webzicon/</code> (or wherever your static files live) and commit them with the application.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">Components/App.razor</span></div>
+      <pre data-sample="keep">&lt;head&gt;
+    …
+    &lt;link rel="stylesheet" href="lib/webzicon/webzicon-ui.min.css" /&gt;
+    &lt;script src="lib/webzicon/theme.min.js"&gt;&lt;/script&gt;
+    &lt;link rel="stylesheet" href="css/app.css" /&gt;
+    &lt;HeadOutlet @rendermode="RenderMode.InteractiveServer" /&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;Routes @rendermode="RenderMode.InteractiveServer" /&gt;
+    &lt;script src="lib/webzicon/webzicon-ui.min.js"&gt;&lt;/script&gt;
+    &lt;script src="_framework/blazor.web.js"&gt;&lt;/script&gt;
+&lt;/body&gt;</pre>
+    </div>
+  </div>
+
+  <div id="blazor-observe" class="doc-subsection">
+    <h2 class="doc-subsection-title">Start one observer</h2>
+    <p class="doc-section-desc">Put the application's side of the bridge in one JavaScript module. Its <code>start</code> function calls <code>WebziconUI.observe(document.body)</code> once. The observer first initializes whatever is already on the page, including the markup Blazor rendered over the prerendered page, and then initializes every subtree Blazor adds and tears down every subtree it removes. Enhanced navigation and every circuit update are just more additions and removals to it, so components need no calls of their own.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">wwwroot/js/webzicon-interop.js</span></div>
+      <pre data-sample="keep">let observing = false;
+
+export function start() {
+    if (!observing) {
+        window.WebziconUI.observe(document.body);
+        observing = true;
+    }
+}
+
+export function openModal(id) { window.WebziconUI.modal.open(id); }
+export async function closeModal(id) { await window.WebziconUI.modal.close(id); }
+export function toast(message, opts) { window.WebziconUI.toast.show(message, opts || {}); }
+export function confirm(opts) { return window.WebziconUI.confirm(opts); }</pre>
+    </div>
+    <p class="doc-section-desc">The layout imports the module after its first render and calls <code>start</code>. <code>OnAfterRenderAsync</code> is the first moment the component's markup is in the page and JavaScript interop is available, and the <code>firstRender</code> check makes it run once.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">Components/Layout/MainLayout.razor</span></div>
+      <pre data-sample="keep">@inject IJSRuntime JS
+
+@code {
+    private IJSObjectReference? _interop;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        _interop = await JS.InvokeAsync&lt;IJSObjectReference&gt;("import", "./js/webzicon-interop.js");
+        await _interop.InvokeVoidAsync("start");
+    }
+}</pre>
+    </div>
+    <p class="doc-section-desc">If you prefer finer control, call <code>WebziconUI.init(element)</code> from a component's <code>OnAfterRenderAsync</code> when <code>firstRender</code> is true and <code>WebziconUI.destroy(element)</code> from its <code>DisposeAsync</code>, passing an <code>ElementReference</code>. The observer is simpler, and it is what the <a href="install.html#install-lifecycle">lifecycle section</a> recommends for Blazor.</p>
+  </div>
+
+  <div id="blazor-calls" class="doc-subsection">
+    <h2 class="doc-subsection-title">Calling the library from C#</h2>
+    <p class="doc-section-desc">Wrap the calls you need in the interop module, as above, and call them through the module reference. <code>modal.close</code> returns a promise that resolves when the exit animation has finished, and <code>InvokeVoidAsync</code> awaits it, so code after the await runs once the dialog is really gone. <code>confirm</code> resolves to the user's answer, which comes back to .NET as a <code>bool</code>.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">From a component or a small service</span></div>
+      <pre data-sample="keep">await _interop.InvokeVoidAsync("openModal", "edit-dialog");
+await _interop.InvokeVoidAsync("closeModal", "edit-dialog");   // resolves after the exit
+await _interop.InvokeVoidAsync("toast", "Saved", new { variant = "success" });
+
+var ok = await _interop.InvokeAsync&lt;bool&gt;("confirm", new {
+    title = "Delete this item?",
+    confirmLabel = "Delete",
+    variant = "danger",
+});</pre>
+    </div>
+  </div>
+
+  <div id="blazor-events" class="doc-subsection">
+    <h2 class="doc-subsection-title">Hearing library events in .NET</h2>
+    <p class="doc-section-desc">Blazor's <code>@on…</code> attributes do not cover custom events, so forward them through the interop module. The helper below listens for one <code>webzicon:*</code> event on an element and calls a .NET method with the event's detail. Only plain values cross to .NET (strings, numbers, booleans and null), because elements and promises cannot be serialized. It returns a handle whose <code>dispose</code> stops listening, which the component calls when it is disposed.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">webzicon-interop.js, forwarding an event to .NET</span></div>
+      <pre data-sample="keep">export function listen(el, type, dotnetRef, method) {
+    const handler = event =&gt; {
+        const detail = {};
+        for (const [key, value] of Object.entries(event.detail || {})) {
+            if (value === null || ['string', 'number', 'boolean'].includes(typeof value)) detail[key] = value;
+        }
+        dotnetRef.invokeMethodAsync(method, detail);
+    };
+    el.addEventListener('webzicon:' + type, handler);
+    return { dispose: () =&gt; el.removeEventListener('webzicon:' + type, handler) };
+}</pre>
+    </div>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">The component</span></div>
+      <pre data-sample="keep">&lt;table @ref="_table" class="table" data-sortable="external"&gt;…&lt;/table&gt;
+
+@code {
+    private ElementReference _table;
+    private IJSObjectReference? _listener;
+    private DotNetObjectReference&lt;OrdersTable&gt;? _self;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        _self = DotNetObjectReference.Create(this);
+        _listener = await _interop.InvokeAsync&lt;IJSObjectReference&gt;(
+            "listen", _table, "sort-change", _self, nameof(OnSort));
+    }
+
+    [JSInvokable]
+    public void OnSort(Dictionary&lt;string, object?&gt; detail) { /* sort, then StateHasChanged() */ }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_listener is not null) await _listener.InvokeVoidAsync("dispose");
+        _self?.Dispose();
+    }
+}</pre>
+    </div>
+  </div>
+
+  <div id="blazor-tables" class="doc-subsection">
+    <h2 class="doc-subsection-title">Tables Blazor renders</h2>
+    <p class="doc-section-desc">Rows a component renders belong to Blazor, so the library must not move them. Add <code>data-sortable="external"</code> and the sortable headers keep the arrow, <code>aria-sort</code> and the <code>webzicon:sort-change</code> event, while your component sorts its own data and renders again. For thousands of rows, put Blazor's <code>&lt;Virtualize&gt;</code> inside the <code>&lt;tbody&gt;</code> and <code>data-virtual</code> on the table, and give each row its <code>aria-rowindex</code>. The <a href="tables.html">Tables page</a> covers both in detail.</p>
+  </div>
+
+  <div id="blazor-modes" class="doc-subsection">
+    <h2 class="doc-subsection-title">Render modes</h2>
+    <p class="doc-section-desc">The same setup works in every render mode. Under Interactive Server, the observer sees each circuit update. Under Interactive WebAssembly, it sees the same patches made in the browser. A static server-rendered page with no interactivity is ordinary HTML to the library, which initializes it on load like any server-rendered page. No component's <code>OnAfterRenderAsync</code> runs there, so start the observer from a plain script after the library loads instead, and it then picks up what enhanced navigation patches in. The only difference between the modes is where your C# runs, which matters for the interop calls above and not for the library.</p>
+  </div>
+</section>

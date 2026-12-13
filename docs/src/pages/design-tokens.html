@@ -1,0 +1,293 @@
+<section id="design-tokens" class="doc-section">
+  <h2 class="doc-section-title">Design Tokens</h2>
+  <p class="doc-section-desc">Every visual value in the library is a CSS custom property generated from a <a href="https://www.designtokens.org/">W3C Design Tokens Community Group (DTCG)</a> JSON source in the repository's <code>tokens/</code> folder. The tokens come in three tiers, and knowing which tier you are touching is the whole customization story: override the <strong>semantic</strong> tier and everything follows, components, focus rings and all three themes.</p>
+
+  <div id="token-architecture" class="doc-subsection">
+    <h2 class="doc-subsection-title">The three tiers</h2>
+    <div class="doc-table-scroll" tabindex="0" role="region" aria-label="The three tiers">
+      <table class="doc-prop-table">
+        <thead><tr><th>Tier</th><th>Examples</th><th>Rules</th></tr></thead>
+        <tbody>
+          <tr><td>Primitive</td><td><code>--blue-600</code>, <code>--gray-100</code>, <code>--space-4</code>, <code>--text-sm</code>, <code>--radius-lg</code></td><td class="desc">Raw values, the same in every theme. Component CSS never reads them, and neither should yours: they exist to feed the semantic tier.</td></tr>
+          <tr><td>Semantic</td><td><code>--surface</code>, <code>--text</code>, <code>--border</code>, <code>--color-primary</code>, <code>--status-danger-text</code>, <code>--focus-ring</code></td><td class="desc">Meaning, not color: "the page surface", "danger text". Redefined per theme. This tier <em>is</em> the theming contract, and the tier you override to customize.</td></tr>
+          <tr><td>Component</td><td><code>--drawer-width</code>, <code>--rating-size</code>, <code>--input-bg</code>, <code>--table-header-bg</code></td><td class="desc">A setting that belongs to one component, for the one or two things a shared meaning cannot express. Listed under <a href="#token-knobs">Component knobs</a>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="doc-section-desc"><code>webzicon-ui.css</code> is generated: edit <code>tokens/</code> for values or <code>src/components.css</code> for rules, then run <code>npm run build</code>. You never need the build to use the library; overriding tokens in your own stylesheet is always enough.</p>
+  </div>
+
+  <div id="token-semantic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Semantic tokens, in all three themes</h2>
+    <p class="doc-section-desc">The tokens you will actually use, grouped by role, with each one drawn in light, dark and high contrast side by side. Each column is a container with its own <code>data-theme</code>, so the swatches are the real values, not pictures of them. Point at a swatch to see its value in that theme, and click it to copy the <code>var()</code>.</p>
+    <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Semantic tokens in three themes">
+      <table class="doc-prop-table doc-sem-table">
+        <thead><tr><th>Tokens and role</th><th>Light</th><th>Dark</th><th>High contrast</th></tr></thead>
+        <tbody>
+          <tr data-swatches="--surface --surface-raised --surface-sunken --surface-muted --surface-overlay"><td><code>--surface</code> <code>-raised</code> <code>-sunken</code> <code>-muted</code> <code>--surface-overlay</code><p class="doc-sem-role">The page, cards and menus, recessed areas, muted controls, and the dialog backdrop.</p></td>
+          <tr data-swatches="--hover-soft --hover-muted --hover-strong"><td><code>--hover-soft</code> <code>-muted</code> <code>-strong</code><p class="doc-sem-role">Hover backgrounds, quietest to strongest: table rows, ghost buttons, controls that are already muted.</p></td>
+          <tr data-swatches="t:--text t:--text-label t:--text-soft t:--text-softer t:--text-secondary --text-tertiary"><td><code>--text</code> <code>-label</code> <code>-soft</code> <code>-softer</code> <code>-secondary</code> <code>-tertiary</code><p class="doc-sem-role">Text, strongest to quietest. <code>-tertiary</code> is for icons and decoration only; it does not meet text contrast.</p></td>
+          <tr data-swatches="t:--text-link t:--placeholder p:--color-primary|--text-inverse"><td><code>--text-link</code> <code>--placeholder</code> <code>--text-inverse</code><p class="doc-sem-role">Links, placeholder text (contrast-checked), and text on a solid color.</p></td>
+          <tr data-swatches="b:--border b:--border-strong b:--border-subtle b:--border-control"><td><code>--border</code> <code>-strong</code> <code>-subtle</code> <code>-control</code><p class="doc-sem-role">Ordinary borders, emphasized borders, row and menu dividers, and the edge of a field.</p></td>
+          <tr data-swatches="--color-primary --color-primary-hover --color-primary-ring p:--color-primary-soft|--color-primary-soft-text t:--color-primary-text"><td><code>--color-primary</code> <code>-hover</code> <code>-ring</code> <code>-soft</code> <code>-soft-text</code> <code>-text</code> <code>-contrast</code><p class="doc-sem-role">The accent: a solid fill and its hover, the focus outline, a tinted background with its text for selected states, and accent text on the page. These are the seven an <a href="themes.html#th-accents">accent</a> changes.</p></td>
+          <tr data-swatches="--focus-ring --focus-ring-danger"><td><code>--focus-ring</code> <code>--focus-ring-danger</code><p class="doc-sem-role">The soft glow around a focused field, normal and in error.</p></td>
+          <tr data-swatches="p:--status-info-solid-bg|--status-info-solid-text p:--status-success-solid-bg|--status-success-solid-text p:--status-warning-solid-bg|--status-warning-solid-text p:--status-danger-solid-bg|--status-danger-solid-text p:--status-info-soft-bg|--status-info-soft-text p:--status-success-soft-bg|--status-success-soft-text p:--status-warning-soft-bg|--status-warning-soft-text p:--status-danger-soft-bg|--status-danger-soft-text"><td><code>--status-{info|success|warning|danger}-*</code><p class="doc-sem-role">Each status has <code>solid-bg</code>, <code>-hover</code> and <code>-text</code> for buttons; <code>soft-bg</code>, <code>-text</code> and <code>-border</code> for alerts; <code>text</code> for inline text; and <code>accent</code> for dots and edges.</p></td>
+          <tr data-swatches="p:--tint-gray-bg|--tint-gray-text p:--tint-blue-bg|--tint-blue-text p:--tint-green-bg|--tint-green-text p:--tint-red-bg|--tint-red-text p:--tint-amber-bg|--tint-amber-text p:--tint-indigo-bg|--tint-indigo-text p:--tint-violet-bg|--tint-violet-text p:--tint-teal-bg|--tint-teal-text"><td><code>--tint-{hue}-bg</code> <code>--tint-{hue}-text</code><p class="doc-sem-role">The badge palette: a tinted background with its text, for each of the 21 hues. Eight are shown.</p></td>
+          <tr data-swatches="s:--shadow-sm s:--shadow-md s:--shadow-lg s:--shadow-xl"><td><code>--shadow-sm</code> <code>-md</code> <code>-lg</code> <code>-xl</code><p class="doc-sem-role">Elevation. High contrast turns them off and relies on borders.</p></td>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="token-colors" class="doc-subsection">
+    <h2 class="doc-subsection-title">Primitive color ramps</h2>
+    <p class="doc-section-desc">Twenty-one ramps, each from 50 to 950. The nine below feed the themes and the accents; the rest are there for charts, badges and your own components. One deliberate difference from the familiar ramps: <code>--blue-900</code> is a desaturated navy, used for dark-mode tint mixing. Click a swatch to copy its <code>var()</code>, though the <a href="#token-api">rule below</a> is to reach for the semantic tier first.</p>
+{{COLOR_RAMPS}}
+  </div>
+
+  <div id="token-scales" class="doc-subsection">
+    <h2 class="doc-subsection-title">Scales: spacing, corners, type, motion, layers</h2>
+    <p class="doc-section-desc">The non-color primitives, drawn at their real size from the same token files the stylesheet is built from. Spacing runs on a 4px base with half steps. Press Play to see the four durations side by side.</p>
+{{TOKEN_SCALES}}
+  </div>
+
+  <div id="token-api" class="doc-subsection">
+    <h2 class="doc-subsection-title">Which of these you may override</h2>
+    <p class="doc-section-desc">Not every custom property in the stylesheet is part of the public surface, and the difference matters once there is a version number on it. A token you are invited to set is one the library has to keep working; a token the library writes for itself is one it has to stay free to rename. Leaving that unwritten is how a library ends up unable to change anything, because it cannot tell which of its internals somebody depends on.</p>
+    <p class="doc-section-desc">So it is written down. Every property falls into one of four tiers, and the counts below come from the stylesheet itself on each build, not from a hand-kept list.</p>
+{{TOKEN_TIERS}}
+    <p class="doc-section-desc">The short version: <strong>override semantic tokens</strong>. That is the tier every component reads, so a change there reaches everything at once, and it is the tier a brand theme or an <a href="themes.html#th-accents">accent</a> is written against.</p>
+  </div>
+
+  <div id="token-knobs" class="doc-subsection">
+    <h2 class="doc-subsection-title">Component knobs</h2>
+    <p class="doc-section-desc">Some components carry a property of their own for what a semantic token cannot express: how wide a drawer is, how long a card takes to turn, how big a star is. Set them on the component itself, or on any ancestor to apply them across a region. Each component below opens to its list; type in the box to find a property by name or a component by its name.</p>
+    <p class="doc-section-desc">The lists also show the properties that are <em>not</em> yours to set, marked Internal, because the component writes them itself from an attribute or its script. They are shown instead of hidden, since finding an unexplained property in the computed styles and guessing at it is exactly what this page exists to prevent. A family such as the button recipe is one row: one rule, and every property it covers.</p>
+{{TOKEN_KNOBS}}
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Setting a knob</span></div>
+      <div class="doc-example-code visible"><pre data-code-language="css" data-sample="keep">/* on one component */
+.review-card .rating {
+    --rating-size: 2rem;
+}
+
+/* or across a region, since they inherit like any custom property */
+.order-desk {
+    --shell-left-width: 20rem;
+    --drawer-width: 28rem;
+}</pre></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="token-stability" class="doc-subsection">
+      <h2 class="doc-subsection-title">What changes between versions</h2>
+      <p class="doc-section-desc">Within a major version, a semantic token and a component knob keep their name and their meaning. Adding new ones is a minor release; renaming or removing one is a major release, and the changelog says so plainly.</p>
+      <p class="doc-section-desc">Primitive values are the exception. A palette step may be adjusted in a minor release: if a shade turns out to fail a contrast ratio, fixing it is a bug fix, and the point of the semantic tier is that the fix reaches you without your stylesheet changing. If you pinned a component to <code>var(--blue-600)</code> directly, that is the change you will feel.</p>
+      <p class="doc-section-desc">A build check holds the contract: the release fails if a semantic token or a component knob disappears without a major version. Component internals carry no promise at all; if you need one, ask for a knob instead.</p>
+      <p class="doc-section-desc">Token and class names have no prefix (<code>--text</code>, <code>--space-4</code>, <code>.btn</code>, <code>.card</code>), and that will not change: it keeps the markup short and readable, and a prefix cannot be added later without renaming everything. The cost is that its names overlap with other frameworks' (Bootstrap's <code>.btn</code> and <code>.card</code>, Tailwind's <code>.hidden</code> and <code>.container</code>), so a page that loads both is a step in a migration rather than a place to stay; the Installation page shows how to order the layers for that step. Inside your own stylesheet, prefix your custom properties (for example <code>--app-sidebar-width</code>) so they never collide with the library's.</p>
+    </div>
+
+    <div id="token-customizing" class="doc-subsection">
+      <h2 class="doc-subsection-title">Customizing and brand themes</h2>
+      <p class="doc-section-desc">Rebrand by overriding <strong>semantic</strong> tokens in your own stylesheet, loaded after <code>webzicon-ui.css</code>. Because components only read the semantic tier, the override reaches buttons, links, focus rings and selected states at once. A full brand theme is the same idea behind a <code>data-theme</code> name: redefine the semantic tokens and the whole library follows. Choose a block below to apply it to the card.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: a rebrand and a brand theme</span></div>
+        <div class="doc-example-preview">
+          <div class="stack">
+            <div class="segmented" role="radiogroup" aria-label="Apply" id="doc-brand-pick">
+              <label class="segmented-option"><input type="radio" name="doc-brand" value="none" checked><span class="segmented-label">Library</span></label>
+              <label class="segmented-option"><input type="radio" name="doc-brand" value="rebrand"><span class="segmented-label">Rebrand</span></label>
+              <label class="segmented-option"><input type="radio" name="doc-brand" value="midnight"><span class="segmented-label">Midnight theme</span></label>
+            </div>
+            <div class="doc-brand-box" id="doc-brand-box" data-theme="light">
+              <div class="card">
+                <div class="card-body stack-sm">
+                  <div class="doc-style-head"><h3 class="card-title">Order WZ-2026-0047</h3><span class="badge badge-green">Shipped</span></div>
+                  <p class="doc-style-text">Leila Ahmed, $214.00. <a href="#token-customizing">Track the parcel</a></p>
+                  <div class="cluster"><button type="button" class="btn btn-primary btn-sm">Send receipt</button><button type="button" class="btn btn-outline btn-sm">Start a return</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code visible"><pre data-code-language="css" data-sample="keep">/* a rebrand: a few semantic tokens on :root */
+:root {
+    --color-primary: #4f46e5;
+    --color-primary-hover: #4338ca;
+    --color-primary-text: #4f46e5;
+    --radius-lg: 0.375rem;
+}
+
+/* a brand theme: the semantic tier under its own name */
+[data-theme="midnight"] {
+    --surface: #0f172a;
+    --surface-raised: #1e293b;
+    --text: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --border: #334155;
+    --color-primary: #0369a1;
+    --color-primary-text: #7dd3fc;
+    /* …and the rest of the semantic tier… */
+}</pre></div>
+      </div>
+      <p class="doc-section-desc">Overriding primitives such as <code>--blue-600</code> also works but is a blunter tool: it shifts every semantic token that uses that step, in every theme at once. Prefer semantic overrides, and give a dark-leaning theme its own values instead of reusing light ones.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var THEMES = [['light', 'Light'], ['dark', 'Dark'], ['high-contrast', 'High contrast']];
+
+    /* ----- semantic swatches: one themed cell per theme, per row ----- */
+    function chip(item, cell) {
+      var kind = 'fill';
+      var spec = item;
+      var m = item.match(/^([tpbs]):(.*)$/);
+      if (m) { kind = { t: 'text', p: 'pair', b: 'border', s: 'shadow' }[m[1]]; spec = m[2]; }
+      var parts = spec.split('|');
+      var token = kind === 'pair' ? parts[0] : spec;
+      var label = kind === 'pair' ? parts[0] + ' with ' + parts[1] : token;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'doc-sem-swatch doc-sem-' + kind;
+      btn.setAttribute('data-copy', 'var(' + token + ')');
+      btn.setAttribute('aria-label', 'Copy var(' + token + ')');
+      var face = document.createElement('span');
+      face.className = 'doc-sem-face';
+      if (kind === 'fill') face.style.background = 'var(' + token + ')';
+      if (kind === 'text') { face.style.color = 'var(' + token + ')'; face.textContent = 'Aa'; }
+      if (kind === 'pair') { face.style.background = 'var(' + parts[0] + ')'; face.style.color = 'var(' + parts[1] + ')'; face.textContent = 'Aa'; }
+      if (kind === 'border') face.style.borderColor = 'var(' + token + ')';
+      if (kind === 'shadow') face.style.boxShadow = 'var(' + token + ')';
+      btn.appendChild(face);
+      cell.appendChild(btn);
+      /* the value in this theme, read once the cell is in the page */
+      requestAnimationFrame(function () {
+        var cs = getComputedStyle(cell);
+        var value = cs.getPropertyValue(token).trim();
+        var text = kind === 'pair' ? value + ' with ' + cs.getPropertyValue(parts[1]).trim() : value;
+        btn.setAttribute('data-tooltip-title', label);
+        btn.setAttribute('data-tooltip', (text || 'not set') + '. Click to copy the var().');
+      });
+    }
+    document.querySelectorAll('.doc-sem-table tr[data-swatches]').forEach(function (row) {
+      var items = row.getAttribute('data-swatches').split(/\s+/);
+      THEMES.forEach(function (t) {
+        var td = document.createElement('td');
+        td.className = 'doc-sem-cell';
+        td.setAttribute('data-label', t[1]);
+        var cell = document.createElement('div');
+        cell.className = 'doc-sem-swatches';
+        cell.setAttribute('data-theme', t[0]);
+        items.forEach(function (item) { chip(item, cell); });
+        td.appendChild(cell);
+        row.appendChild(td);
+      });
+    });
+
+    /* ----- ramps and scales: sizes and colors from their tokens ----- */
+    document.querySelectorAll('[data-swatch]').forEach(function (b) {
+      var face = b.querySelector('.doc-ramp-chip');
+      if (face) face.style.background = 'var(' + b.getAttribute('data-swatch') + ')';
+    });
+    document.querySelectorAll('[data-scale-width]').forEach(function (el) { el.style.inlineSize = 'var(' + el.getAttribute('data-scale-width') + ')'; });
+    document.querySelectorAll('[data-scale-radius]').forEach(function (el) { el.style.borderRadius = 'var(' + el.getAttribute('data-scale-radius') + ')'; });
+    document.querySelectorAll('[data-scale-size]').forEach(function (el) { el.style.fontSize = 'var(' + el.getAttribute('data-scale-size') + ')'; });
+    document.querySelectorAll('[data-scale-weight]').forEach(function (el) { el.style.fontWeight = 'var(' + el.getAttribute('data-scale-weight') + ')'; });
+
+    var play = document.getElementById('doc-scale-play');
+    var status = document.getElementById('doc-scale-status');
+    var dots = document.querySelectorAll('[data-scale-duration]');
+    var atEnd = false;
+    if (play) {
+      play.addEventListener('click', function () {
+        atEnd = !atEnd;
+        dots.forEach(function (d) {
+          d.style.transitionDuration = 'var(' + d.getAttribute('data-scale-duration') + ')';
+          d.classList.toggle('is-at-end', atEnd);
+        });
+        play.textContent = atEnd ? 'Play back' : 'Play';
+        var zero = getComputedStyle(document.documentElement).getPropertyValue('--duration-base').trim() === '0ms';
+        status.textContent = zero ? 'Reduced motion is on, so every duration is zero and the dots jump.' : '';
+      });
+    }
+
+    /* the breakpoints as bars on one scale, with this window's width last */
+    var bpList = document.querySelector('[data-scale-max]');
+    if (bpList) {
+      var max = parseFloat(bpList.getAttribute('data-scale-max'));
+      bpList.querySelectorAll('.doc-scale-bp').forEach(function (bar) {
+        if (bar.id !== 'doc-scale-now') bar.style.inlineSize = (parseFloat(bar.getAttribute('data-scale-at')) / max * 100) + '%';
+      });
+      var nowBar = document.getElementById('doc-scale-now');
+      var widthText = document.getElementById('doc-scale-width');
+      var place = function () {
+        var w = window.innerWidth;
+        nowBar.style.inlineSize = Math.min(100, w / max * 100) + '%';
+        widthText.textContent = w + 'px';
+      };
+      place();
+      window.addEventListener('resize', place);
+      WebziconDocs.leave(function () { window.removeEventListener('resize', place); });
+    }
+
+    /* ----- the component knob filter ----- */
+    var filter = document.getElementById('doc-knob-filter');
+    var expand = document.getElementById('doc-knob-expand');
+    var groups = document.querySelectorAll('.doc-knob-group');
+    var knobStatus = document.getElementById('doc-knob-status');
+    var total = knobStatus ? knobStatus.textContent : '';
+    function runFilter() {
+      var q = filter.value.trim().toLowerCase();
+      var shownProps = 0;
+      var shownGroups = 0;
+      groups.forEach(function (g) {
+        var name = g.getAttribute('data-component').toLowerCase();
+        var groupHit = q && name.indexOf(q) !== -1;
+        var any = false;
+        g.querySelectorAll('tr[data-knob]').forEach(function (tr) {
+          var hit = !q || groupHit || tr.getAttribute('data-knob').toLowerCase().indexOf(q) !== -1;
+          tr.hidden = !hit;
+          if (hit) { any = true; shownProps += tr.getAttribute('data-knob').split(' ').length; }
+        });
+        g.hidden = !any;
+        if (any) shownGroups++;
+        if (q) g.open = any;
+      });
+      knobStatus.textContent = q
+        ? (shownProps ? shownProps + ' ' + (shownProps === 1 ? 'property' : 'properties') + ' in ' + shownGroups + ' ' + (shownGroups === 1 ? 'component' : 'components') + ' match.' : 'Nothing matches "' + filter.value.trim() + '".')
+        : total;
+      if (!q) groups.forEach(function (g) { g.open = false; });
+      expand.textContent = 'Expand all';
+    }
+    if (filter) filter.addEventListener('input', runFilter);
+    if (expand) {
+      expand.addEventListener('click', function () {
+        var opening = expand.textContent === 'Expand all';
+        groups.forEach(function (g) { if (!g.hidden) g.open = opening; });
+        expand.textContent = opening ? 'Collapse all' : 'Expand all';
+      });
+    }
+
+    /* ----- the rebrand demo ----- */
+    var BRANDS = {
+      rebrand: { theme: 'light', vars: { '--color-primary': '#4f46e5', '--color-primary-hover': '#4338ca', '--color-primary-text': '#4f46e5', '--text-link': '#4f46e5', '--radius-lg': '0.375rem', '--radius-md': '0.375rem' } },
+      midnight: { theme: 'dark', vars: { '--surface': '#0f172a', '--surface-raised': '#1e293b', '--text': '#f1f5f9', '--text-secondary': '#cbd5e1', '--border': '#334155', '--color-primary': '#0369a1', '--color-primary-hover': '#075985', '--color-primary-text': '#7dd3fc', '--text-link': '#7dd3fc' } },
+    };
+    var brandPick = document.getElementById('doc-brand-pick');
+    var brandBox = document.getElementById('doc-brand-box');
+    var applied = [];
+    if (brandPick && brandBox) {
+      brandPick.addEventListener('change', function () {
+        applied.forEach(function (k) { brandBox.style.removeProperty(k); });
+        applied = [];
+        var pick = BRANDS[brandPick.querySelector('input:checked').value];
+        brandBox.setAttribute('data-theme', pick ? pick.theme : 'light');
+        if (!pick) return;
+        Object.keys(pick.vars).forEach(function (k) { brandBox.style.setProperty(k, pick.vars[k]); applied.push(k); });
+      });
+    }
+  });
+</script>

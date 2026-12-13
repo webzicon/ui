@@ -1,0 +1,203 @@
+<section id="border-beam" class="doc-section">
+  <h2 class="doc-section-title">Border Beam</h2>
+  <p class="doc-section-desc">A border beam sends a light around the edge of a box. Add <code>.beam</code> to anything with rounded corners and a background, such as a card, and a turning gradient is drawn just inside its edge. It needs no JavaScript. It can also glow, hold still, or turn toward the pointer.</p>
+
+  <div id="border-beam-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use the border beam to draw the eye to one thing on a page, such as a panel that is waiting on the person or the option most people should pick. It is decoration: it stops moving under reduced motion and says nothing to a screen reader, so the box must make sense without it. One beam on a page is an accent; several at once are noise, and the effect stops meaning anything.</p>
+    <p class="doc-section-desc">To mark something as selected, required or in error, use a border, a <a href="badges.html">badge</a> or text instead. To report something that happened, use an <a href="alerts.html">alert</a>, and to set content apart as an aside, use a <a href="callout.html">callout</a>.</p>
+  </div>
+
+  <div id="beam-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Basic</h2>
+    <p class="doc-section-desc">The beam paints behind the box's content, so the box needs its own background, which a card already has. The beam takes the box's rounded corners, so put <code>.beam</code> on the element that carries the rounding, not on a wrapper.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Preview</span></div>
+      <div class="doc-example-preview">
+        <div class="beam card doc-beam-one">
+          <div class="card-body stack-sm">
+            <h3 class="card-title">Waiting for your review</h3>
+            <p>Priya Shah suggested three changes to WZ-2026-0045 for Chowdhury, Sana: a new delivery address, a later date and one more desk lamp.</p>
+            <div><button type="button" class="btn btn-primary btn-sm">Review changes</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="beam-tuning" class="doc-subsection">
+    <h2 class="doc-subsection-title">Color, speed and thickness</h2>
+    <p class="doc-section-desc">Four custom properties shape the light. <code>--beam-color</code> sets its color, <code>--beam-width</code> the thickness of the edge (2px), <code>--beam-duration</code> the time for one lap (4s), and <code>--beam-size</code> how much of the edge the light covers (25%). A larger size reads as a glow and a smaller one as a comet. To keep this page calm, the examples from here on hold still until you point at them or focus inside them.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Preview</span></div>
+      <div class="doc-example-preview">
+        <div class="auto-grid doc-beam-grid doc-beam-calm">
+          <div class="card beam" style="--beam-color:var(--status-success-accent);--beam-duration:2.5s;">
+            <div class="card-body"><strong>Fast and green</strong><p class="form-help">A 2.5 second lap.</p></div>
+          </div>
+          <div class="card beam" style="--beam-color:var(--status-warning-accent);--beam-width:3px;--beam-size:60%;">
+            <div class="card-body"><strong>Wide and long</strong><p class="form-help">A three pixel edge, with the light over 60% of it.</p></div>
+          </div>
+          <div class="card beam" style="--beam-size:10%;--beam-duration:6s;">
+            <div class="card-body"><strong>A short comet</strong><p class="form-help">10% of the edge, and a slow six second lap.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <p class="doc-section-desc">Set the properties on the box, inline or in your own class. The block below lists every one with its default; the glow's three come up in their own section.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Custom properties</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">.review-panel {
+  --beam-color: var(--status-success-accent); /* the light; defaults to the primary color */
+  --beam-color-end: var(--blue-500);  /* a second color, for a gradient */
+  --beam-width: 3px;                  /* edge thickness, default 2px */
+  --beam-duration: 2.5s;              /* one lap, default 4s */
+  --beam-size: 60%;                   /* length of the light, default 25% */
+}</pre></div>
+    </div>
+  </div>
+
+  <div id="beam-gradient" class="doc-subsection">
+    <h2 class="doc-subsection-title">Gradients</h2>
+    <p class="doc-section-desc">Name a second color in <code>--beam-color-end</code> and the light shades from one color into the other along its length as it travels. Without it, the light keeps one color. The shift shows best on a longer light, since a short comet has little room for it.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Preview</span></div>
+      <div class="doc-example-preview">
+        <div class="auto-grid doc-beam-grid doc-beam-calm">
+          <div class="card beam" style="--beam-color:var(--blue-500);--beam-color-end:var(--violet-500);--beam-size:60%;">
+            <div class="card-body"><strong>Blue into violet</strong><p class="form-help">Two colors over a long light.</p></div>
+          </div>
+          <div class="card beam" style="--beam-color:var(--status-warning-accent);--beam-color-end:var(--status-danger-accent);--beam-size:45%;--beam-width:3px;">
+            <div class="card-body"><strong>Amber into red</strong><p class="form-help">A warmer pair, on a thicker edge.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="beam-ring" class="doc-subsection">
+    <h2 class="doc-subsection-title">A full gradient edge</h2>
+    <p class="doc-section-desc">Add <code>.beam-ring</code> and the dark gap disappears: the whole edge carries the gradient, and the colors travel around it instead of one light chasing the edge. It is a steadier look, for when the border itself is the feature. Without <code>--beam-color-end</code> the ring runs from the primary color into violet. The two colors meet where the ring starts and ends, so there is no seam.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Preview</span></div>
+      <div class="doc-example-preview">
+        <div class="auto-grid doc-beam-grid doc-beam-calm">
+          <div class="card beam beam-ring">
+            <div class="card-body"><strong>The default pair</strong><p class="form-help">Primary into violet.</p></div>
+          </div>
+          <div class="card beam beam-ring" style="--beam-color:var(--status-success-accent);--beam-color-end:var(--blue-500);--beam-width:3px;--beam-duration:6s;">
+            <div class="card-body"><strong>Green into blue</strong><p class="form-help">Thicker, and a slower lap.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="beam-glow" class="doc-subsection">
+    <h2 class="doc-subsection-title">Glow</h2>
+    <p class="doc-section-desc">Add <code>.beam-glow</code> and a soft bloom of the same colors spills out around the box, turning with the light. It works on a traveling beam, where the glow follows the comet, and on a ring, where the whole box is haloed. <code>--beam-glow-size</code> sets how far the bloom spreads (12px) and <code>--beam-glow-opacity</code> how strong it is (0.75). The bloom is a blurred copy of the light behind the box, and the edge paints the box's own color over its inside so it only shows outside. That color is <code>--beam-fill</code>, the card background unless you set it, so set it to the background of anything that is not a card.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Preview</span></div>
+      <div class="doc-example-preview">
+        <div class="auto-grid doc-beam-grid doc-beam-roomy doc-beam-calm">
+          <div class="card beam beam-glow" style="--beam-size:40%;">
+            <div class="card-body"><strong>A glowing beam</strong><p class="form-help">The bloom travels with the light.</p></div>
+          </div>
+          <div class="card beam beam-ring beam-glow">
+            <div class="card-body"><strong>A glowing ring</strong><p class="form-help">The whole box is haloed.</p></div>
+          </div>
+          <div class="card beam beam-ring beam-glow" style="--beam-color:var(--status-success-accent);--beam-color-end:var(--teal-400);--beam-glow-size:20px;--beam-glow-opacity:0.5;">
+            <div class="card-body"><strong>A wide, faint glow</strong><p class="form-help">20px of bloom at half strength.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="beam-static" class="doc-subsection">
+    <h2 class="doc-subsection-title">Holding still</h2>
+    <p class="doc-section-desc">Add <code>.beam-static</code> to stop the beam. A traveling light becomes a soft edge in its colors, running left to right when there are two, because a frozen comet would look like a broken border. A ring and a glow simply stop where they are. This is also exactly what people see when they ask for reduced motion, whether in their system settings or with the page's motion switch. Use it for a glow that should stay without moving, or to calm a beam once the person has dealt with the box. Mark the first change set below as reviewed to see the beam settle.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Preview</span></div>
+      <div class="doc-example-preview">
+        <div class="auto-grid doc-beam-grid doc-beam-roomy">
+          <div class="card beam" id="beam-settle">
+            <div class="card-body stack-sm">
+              <strong>Changes to WZ-2026-0045</strong>
+              <p class="form-help" id="beam-settle-note">Waiting for your review.</p>
+              <div><button type="button" class="btn btn-outline btn-sm" id="beam-settle-btn" aria-pressed="false">Mark as reviewed</button></div>
+            </div>
+          </div>
+          <div class="card beam beam-static" style="--beam-color:var(--blue-500);--beam-color-end:var(--violet-500);">
+            <div class="card-body"><strong>A still edge</strong><p class="form-help">Two colors, left to right.</p></div>
+          </div>
+          <div class="card beam beam-ring beam-glow beam-static">
+            <div class="card-body"><strong>A still glowing ring</strong><p class="form-help">The halo stays; nothing moves.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="beam-follow" class="doc-subsection">
+    <h2 class="doc-subsection-title">Following the pointer</h2>
+    <p class="doc-section-desc">With the flair package's script, <code>data-beam-follow</code> turns the light toward the pointer instead of sending it round. The light becomes a spot on the side the pointer is on and eases round as the pointer moves. It brightens as the pointer comes near, and a glow appears with it. The attribute's value is how far away the pointer starts to count, in pixels (160 when it has no value). Move the pointer around the two cards below.</p>
+    <p class="doc-section-desc">A finger has no pointer to follow between taps, so on a touch screen the light rests at the top, and under reduced motion the card keeps the still look. On a ring, the colors turn toward the pointer rather than a spot.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Preview</span></div>
+      <div class="doc-example-preview">
+        <div class="auto-grid doc-beam-grid doc-beam-roomy">
+          <div class="card beam beam-glow" data-beam-follow style="--beam-size:35%;--beam-width:2px;">
+            <div class="card-body"><strong>A spot of light</strong><p class="form-help">It points at you and glows as you come near.</p></div>
+          </div>
+          <div class="card beam beam-ring beam-glow" data-beam-follow="240" style="--beam-color:var(--violet-500);--beam-color-end:var(--sky-400);">
+            <div class="card-body"><strong>A turning ring</strong><p class="form-help">Its colors face the pointer from 240 pixels away.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="beam-inputs" class="doc-subsection">
+    <h2 class="doc-subsection-title">On smaller elements</h2>
+    <p class="doc-section-desc">The beam works on anything with a background and rounded corners, a button included, but the smaller the box the busier it looks. Keep it for a box that has room, and never on a badge or status label, where movement would read as meaning.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Preview</span></div>
+      <div class="doc-example-preview">
+        <div class="cluster doc-beam-calm">
+          <button type="button" class="btn btn-outline beam" style="--beam-size:20%;">Start the review</button>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="beam-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">A movement that never stops is a real problem for some people, so the beam holds still for anyone who asks for reduced motion, whether in their system settings or with <code>data-motion="reduced"</code> on <code>&lt;html&gt;</code> (the motion switch). It then shows the <code>.beam-static</code> look, so its colors stay even though the movement goes. Someone who turns motion back on with <code>data-motion="full"</code> gets the moving beam again. The pointer-following light stays still too, since the script does not update it under reduced motion.</p>
+    <p class="doc-section-desc">The light and the glow are drawn in pseudo-elements that ignore the pointer, so they never get in the way of a click, and they carry nothing for a screen reader to read. Nothing about the box's meaning may depend on the beam: if you need it to say "this one is selected", use a border, a badge or text instead.</p>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* calm the beam once the change set is reviewed */
+    var box = document.getElementById('beam-settle');
+    var btn = document.getElementById('beam-settle-btn');
+    var note = document.getElementById('beam-settle-note');
+    btn.addEventListener('click', function () {
+      var done = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', String(done));
+      btn.textContent = done ? 'Reviewed' : 'Mark as reviewed';
+      note.textContent = done ? 'Reviewed. The beam has settled.' : 'Waiting for your review.';
+      box.classList.toggle('beam-static', done);
+    });
+  });
+</script>

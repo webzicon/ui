@@ -1,0 +1,9 @@
+# Line endings are LF in the repository and in every checkout, Windows
+# included. The generated files are committed and CI compares them with a
+# fresh build, so a checkout must not differ by platform (build/fs.mjs also
+# normalises what the build reads and writes).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.ico binary

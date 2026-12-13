@@ -1,0 +1,311 @@
+<div class="doc-content" data-slug="font-size" data-title="Font-Size Control">
+  <h1 class="sr-only" tabindex="-1">Font-Size Control — Webzicon UI documentation</h1>
+<section id="font-size" class="doc-section">
+  <h2 class="doc-section-title">Font-Size Control</h2>
+  <p class="doc-section-desc">A text size preference with three steps: Normal, Large at 112.5 percent and Extra large at 125 percent. It is remembered on the device like the theme and applied before the first paint. Every size in the library is in rem, so changing the root size scales the whole interface: buttons, fields, padding, icons and gaps grow with the words.</p>
+  <p class="doc-section-desc">That is what separates it from making one paragraph's text bigger. Text that grows inside a box that does not is text that spills out.</p>
+
+  <div id="fs-try" class="doc-subsection">
+    <h2 class="doc-subsection-title">An icon-only button for the header</h2>
+    <p class="doc-section-desc">The most compact form is a small button showing a small A beside a large one, which opens a menu of the three sizes, each with its A drawn at that size. It fits in a header beside the theme switch, where people look for display settings. Pick a size and the whole page changes; the numbers below are measured from the page each time.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it: this changes the whole page</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack">
+          <div class="doc-fs-bar">
+            <span class="doc-fs-brand">Order Desk</span>
+            <div class="menu" data-menu>
+              <button type="button" class="btn-icon menu-trigger" aria-label="Text size"
+                      data-tooltip-title="Text size" data-tooltip="Make the text larger or smaller, remembered on this device">
+                <span class="text-size-glyph" aria-hidden="true"><span>A</span><span>A</span></span>
+              </button>
+              <div class="menu-list hidden" role="menu" aria-label="Text size" data-font-size-control>
+                <button type="button" class="menu-item" data-menu-radio="text-size" data-menu-close data-value="normal"><span class="text-size-sample text-size-sample-normal" aria-hidden="true">A</span><span class="menu-label">Normal</span></button>
+                <button type="button" class="menu-item" data-menu-radio="text-size" data-menu-close data-value="large"><span class="text-size-sample text-size-sample-large" aria-hidden="true">A</span><span class="menu-label">Large</span></button>
+                <button type="button" class="menu-item" data-menu-radio="text-size" data-menu-close data-value="xl"><span class="text-size-sample text-size-sample-extra-large" aria-hidden="true">A</span><span class="menu-label">Extra large</span></button>
+              </div>
+            </div>
+          </div>
+          <dl class="doc-fs-readout" id="doc-fs-readout" aria-live="polite">
+            <dt>Text size</dt><dd data-fs="name"></dd>
+            <dt>Root size</dt><dd data-fs="root"></dd>
+            <dt>Body text</dt><dd data-fs="body"></dd>
+            <dt>Button height</dt><dd data-fs="button"></dd>
+            <dt>Field height</dt><dd data-fs="field"></dd>
+          </dl>
+          <div class="doc-fs-probe" aria-hidden="true" inert><button type="button" class="btn btn-primary" tabindex="-1">Save</button><input class="form-input" tabindex="-1" aria-label="probe"></div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack"&gt;
+  &lt;div class="doc-fs-bar"&gt;
+    &lt;span class="doc-fs-brand"&gt;Order Desk&lt;/span&gt;
+    &lt;div class="menu" data-menu&gt;
+      &lt;button type="button" class="btn-icon menu-trigger" aria-label="Text size"
+              data-tooltip-title="Text size" data-tooltip="Make the text larger or smaller, remembered on this device"&gt;
+        &lt;span class="text-size-glyph" aria-hidden="true"&gt;&lt;span&gt;A&lt;/span&gt;&lt;span&gt;A&lt;/span&gt;&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;div class="menu-list hidden" role="menu" aria-label="Text size" data-font-size-control&gt;
+        &lt;button type="button" class="menu-item" data-menu-radio="text-size" data-menu-close data-value="normal"&gt;&lt;span class="text-size-sample text-size-sample-normal" aria-hidden="true"&gt;A&lt;/span&gt;&lt;span class="menu-label"&gt;Normal&lt;/span&gt;&lt;/button&gt;
+        &lt;button type="button" class="menu-item" data-menu-radio="text-size" data-menu-close data-value="large"&gt;&lt;span class="text-size-sample text-size-sample-large" aria-hidden="true"&gt;A&lt;/span&gt;&lt;span class="menu-label"&gt;Large&lt;/span&gt;&lt;/button&gt;
+        &lt;button type="button" class="menu-item" data-menu-radio="text-size" data-menu-close data-value="xl"&gt;&lt;span class="text-size-sample text-size-sample-extra-large" aria-hidden="true"&gt;A&lt;/span&gt;&lt;span class="menu-label"&gt;Extra large&lt;/span&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;dl class="doc-fs-readout" id="doc-fs-readout" aria-live="polite"&gt;
+    &lt;dt&gt;Text size&lt;/dt&gt;&lt;dd data-fs="name"&gt;&lt;/dd&gt;
+    &lt;dt&gt;Root size&lt;/dt&gt;&lt;dd data-fs="root"&gt;&lt;/dd&gt;
+    &lt;dt&gt;Body text&lt;/dt&gt;&lt;dd data-fs="body"&gt;&lt;/dd&gt;
+    &lt;dt&gt;Button height&lt;/dt&gt;&lt;dd data-fs="button"&gt;&lt;/dd&gt;
+    &lt;dt&gt;Field height&lt;/dt&gt;&lt;dd data-fs="field"&gt;&lt;/dd&gt;
+  &lt;/dl&gt;
+  &lt;div class="doc-fs-probe" aria-hidden="true" inert&gt;&lt;button type="button" class="btn btn-primary" tabindex="-1"&gt;Save&lt;/button&gt;&lt;input class="form-input" tabindex="-1" aria-label="probe"&gt;&lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+var out = document.getElementById('doc-fs-readout');
+function read() {
+  var size = window.WebziconTheme ? window.WebziconTheme.currentFontSize() : 'normal';
+  var px = function (el, prop) { return Math.round(parseFloat(getComputedStyle(el)[prop]) * 10) / 10 + 'px'; };
+  var set = function (key, value) { out.querySelector('[data-fs="' + key + '"]').textContent = value; };
+  set('name', NAMES[size] || size);
+  set('root', px(document.documentElement, 'fontSize'));
+  set('body', px(document.body, 'fontSize'));
+  set('button', Math.round(probe.querySelector('.btn').getBoundingClientRect().height) + 'px');
+  set('field', Math.round(probe.querySelector('.form-input').getBoundingClientRect().height) + 'px');
+}
+read();</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <p class="doc-section-desc">The button is a <code>.btn-icon</code> holding a <code>.text-size-glyph</code>, with a label and a tooltip, because an icon alone does not say what it does. The menu's items are radio items (<code>data-menu-radio</code>) carrying <code>data-value</code>, so the menu announces the current size and marks it, and <code>data-font-size-control</code> on the list applies the choice. Each item's A is a <code>.text-size-sample</code> at that step.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="fs-segmented" class="doc-subsection">
+      <h2 class="doc-subsection-title">A segmented control</h2>
+      <p class="doc-section-desc">On a settings page, show the three sizes at once with a segmented control. It takes <code>data-font-size-control</code> the same way and stays in step with the header button.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: this changes the whole page</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="stack-xs">
+            <span class="form-label" id="doc-fs-seg-label">Text size</span>
+            <div class="segmented doc-fs-seg" role="radiogroup" aria-labelledby="doc-fs-seg-label" data-font-size-control>
+              <label class="segmented-option"><input type="radio" value="normal"><span class="segmented-label">Normal</span></label>
+              <label class="segmented-option"><input type="radio" value="large"><span class="segmented-label">Large</span></label>
+              <label class="segmented-option"><input type="radio" value="xl"><span class="segmented-label">Extra large</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack-xs"&gt;
+  &lt;span class="form-label" id="doc-fs-seg-label"&gt;Text size&lt;/span&gt;
+  &lt;div class="segmented doc-fs-seg" role="radiogroup" aria-labelledby="doc-fs-seg-label" data-font-size-control&gt;
+    &lt;label class="segmented-option"&gt;&lt;input type="radio" value="normal"&gt;&lt;span class="segmented-label"&gt;Normal&lt;/span&gt;&lt;/label&gt;
+    &lt;label class="segmented-option"&gt;&lt;input type="radio" value="large"&gt;&lt;span class="segmented-label"&gt;Large&lt;/span&gt;&lt;/label&gt;
+    &lt;label class="segmented-option"&gt;&lt;input type="radio" value="xl"&gt;&lt;span class="segmented-label"&gt;Extra large&lt;/span&gt;&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-font-size-control]');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+    <div id="fs-select" class="doc-subsection">
+      <h2 class="doc-subsection-title">A select</h2>
+      <p class="doc-section-desc">A labeled select works too, for a form full of settings. All three forms read and set the same preference, so any mix of them on one page agrees.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: this changes the whole page</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="form-group doc-fs-select">
+            <label class="form-label" for="doc-fs">Text size</label>
+            <select id="doc-fs" class="form-select" data-font-size-control>
+              <option value="normal">Normal</option>
+              <option value="large">Large</option>
+              <option value="xl">Extra large</option>
+            </select>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="form-group doc-fs-select"&gt;
+  &lt;label class="form-label" for="doc-fs"&gt;Text size&lt;/label&gt;
+  &lt;select id="doc-fs" class="form-select" data-font-size-control&gt;
+    &lt;option value="normal"&gt;Normal&lt;/option&gt;
+    &lt;option value="large"&gt;Large&lt;/option&gt;
+    &lt;option value="xl"&gt;Extra large&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('#doc-fs');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="fs-script" class="doc-subsection">
+    <h2 class="doc-subsection-title">The preference from script</h2>
+    <p class="doc-section-desc"><code>theme.js</code> stores the choice under <code>webzicon-ui-font-size</code> and sets <code>data-font-size</code> on <code>&lt;html&gt;</code> before the page draws, so nobody sees a flash of the small size. <code>webzicon-ui.js</code> wires the controls. For a reading font beside the size, see <a href="?page=typography#typ-choose">Typography</a>.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Reading and following it</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep" data-code-language="js">WebziconTheme.setFontSize('large');   // 'normal' | 'large' | 'xl'
+WebziconTheme.currentFontSize();      // the size in use
+
+document.addEventListener('webzicon:theme-change', (e) =&gt; {
+    redrawChart(e.detail.fontSize);   // labels drawn in a canvas follow
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="fs-zoom" class="doc-subsection">
+      <h2 class="doc-subsection-title">It works beside browser zoom</h2>
+      <p class="doc-section-desc">Browser zoom already exists and works everywhere, so this control adds to it rather than replacing it. Zoom scales everything, including the layout: at 200 percent a three-column page becomes one column with a lot of scrolling. This control grows the type and the controls while the layout keeps its shape.</p>
+      <p class="doc-section-desc">Both must keep working. Test at 200 percent zoom and at Extra large, and check that nothing is cut off, overlapping or scrolling sideways. Reflow at that zoom is a WCAG requirement in its own right.</p>
+    </div>
+    <div id="fs-a11y" class="doc-subsection">
+      <h2 class="doc-subsection-title">Accessibility</h2>
+      <p class="doc-section-desc">It works because the library uses rem throughout. A component with a pixel height, or a box with a fixed pixel width holding text, is what breaks: the text grows and the box does not. If you add a component, size it in rem so it grows with everything else.</p>
+      <p class="doc-section-desc">Applying the choice before the first paint matters more than it sounds. Someone who needs large text should never see the small version first, because that is the moment they cannot read the page. And put the control where people who need it will find it, in the header or the footer, not deep in a settings page they would have to read at the size they are struggling with.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var NAMES = { normal: 'Normal', large: 'Large (112.5%)', xl: 'Extra large (125%)' };
+    var out = document.getElementById('doc-fs-readout');
+    var probe = document.querySelector('.doc-fs-probe');
+    function read() {
+      var size = window.WebziconTheme ? window.WebziconTheme.currentFontSize() : 'normal';
+      var px = function (el, prop) { return Math.round(parseFloat(getComputedStyle(el)[prop]) * 10) / 10 + 'px'; };
+      var set = function (key, value) { out.querySelector('[data-fs="' + key + '"]').textContent = value; };
+      set('name', NAMES[size] || size);
+      set('root', px(document.documentElement, 'fontSize'));
+      set('body', px(document.body, 'fontSize'));
+      set('button', Math.round(probe.querySelector('.btn').getBoundingClientRect().height) + 'px');
+      set('field', Math.round(probe.querySelector('.form-input').getBoundingClientRect().height) + 'px');
+    }
+    read();
+    document.addEventListener('webzicon:theme-change', read);
+    WebziconDocs.leave(function () { document.removeEventListener('webzicon:theme-change', read); });
+  });
+</script>
+
+
+<section id="font-size-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;menu&quot; data-menu></code>
+          <span class="anatomy-role">Wrapper tying the trigger to its menu; carries data-menu.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;button class=&quot;btn-icon menu-trigger&quot; data-tooltip-title data-tooltip></code>
+            <span class="anatomy-role">Square icon-only button — it needs its own accessible name.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;text-size-glyph&quot;></code>
+              <span class="anatomy-role">The icon-only text size button's mark: two spans, a small A beside a large A, inside a .btn-icon with a label and a tooltip.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;menu-list hidden&quot; data-font-size-control></code>
+            <span class="anatomy-role">The menu itself, rendered in the top layer so nothing clips it.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;button class=&quot;menu-item&quot; data-menu-radio data-menu-close data-value></code>
+              <span class="anatomy-count">×3</span>
+              <span class="anatomy-role">One command: a button.</span>
+            </div>
+            <ul class="anatomy-tree">
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;span class=&quot;text-size-sample text-size-sample-normal&quot;></code>
+                <span class="anatomy-role">One size's A in the text size menu, drawn at that size beside the size's name.</span>
+              </div>
+            </li>
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;span class=&quot;menu-label&quot;></code>
+                <span class="anatomy-role">The item's text, when the item also has an icon, a hint or a description.</span>
+              </div>
+            </li>
+            </ul>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="font-size-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="font-size-js-data-font-size-control" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>data-font-size-control</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-font-size-control]');</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-font-size-control</code></td><td>Option</td><td class="desc">On a select, a radio group or a menu of radio items with data-value (the icon-only text size button): the normal, large and extra-large text size control. It applies and remembers the choice and follows changes made elsewhere.</td></tr>
+        <tr><td><code>data-value</code></td><td>Option</td><td class="desc">The value an item stands for when it differs from its text: a menu item's choice (such as a text size), a tree item, a filter chip, or a rating's current score.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/font-size.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Font-Size%20Control&amp;body=Page%3A%20Font-Size%20Control%20(%3Fpage%3Dfont-size)%0ASource%3A%20docs%2Fsrc%2Fpages%2Ffont-size.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=sizing">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Sizing</span>
+      <span class="doc-pager-group">Theming &amp; Customization</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=print-styles">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Print Styles</span>
+      <span class="doc-pager-group">Theming &amp; Customization</span>
+    </a>
+</nav>
+</div>

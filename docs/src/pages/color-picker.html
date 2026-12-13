@@ -1,0 +1,132 @@
+<section id="color-picker" class="doc-section">
+  <h2 class="doc-section-title">Color Picker</h2>
+  <p class="doc-section-desc">A full picker for choosing a color: a saturation and brightness area, a hue slider, optional opacity, a hex field, preset swatches, an optional contrast check, and the screen eyedropper where the browser provides one. Put <code>data-color-picker</code> on a wrapper around an ordinary input; that input keeps the value, so the field submits and validates like any other, and the library joins a swatch button to it as one control. When you only need a single plain control, the native <code>&lt;input type="color"&gt;</code> styled with <code>.form-color</code> is simpler and gets the operating system's own picker.</p>
+
+  <div id="color-picker-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use the color picker when people need more than the operating system offers: preset swatches such as a brand palette, an opacity slider, a hex field for typing a known value, a contrast check, or the same look on every platform. For a single plain color with no presets, the native <code>&lt;input type="color"&gt;</code> with <code>.form-color</code> is simpler and needs no JavaScript.</p>
+    <p class="doc-section-desc">When the choice is really one of a few named colors, such as a label color, a set of <a href="checkbox-radio.html">radios</a> or a <a href="select.html">select</a> is clearer than a free picker.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="color-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">The swatch is the field's height and shares its border, so the two read as one control. Click it, or press <kbd>Enter</kbd> on it, to open the panel; type a hex value in the field when you already know it. <code>data-color-contrast</code> names the background the color will sit on, and the panel shows the contrast against it as you choose, which keeps a store's accent color readable.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: open it and drag toward a lighter blue</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-color-basic">Store accent color</label>
+              <div class="color-picker" data-color-picker data-color-contrast="#ffffff" data-color-label="Choose the store accent color">
+                <input type="text" id="doc-color-basic" class="form-input" name="accent" value="#2563eb" aria-describedby="doc-color-basic-help">
+              </div>
+              <p class="form-help" id="doc-color-basic-help">Used for buttons and links on white.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="color-alpha" class="doc-subsection">
+      <h2 class="doc-subsection-title">Opacity and custom swatches</h2>
+      <p class="doc-section-desc">Add <code>data-color-alpha</code> for an opacity slider. The value then carries an eight-digit hex when it is not fully opaque, and the swatches show a checkerboard behind the color. Pass your own palette with <code>data-color-swatches</code>; a brand's colors belong here.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: a label color with opacity</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-color-alpha">Highlight for "Fragile" orders</label>
+              <div class="color-picker" data-color-picker data-color-alpha
+                   data-color-swatches="#2563eb,#7c3aed,#db2777,#dc2626,#ea580c,#16a34a"
+                   id="doc-color-alpha-root">
+                <input type="text" id="doc-color-alpha" class="form-input" value="#7c3aedcc" aria-describedby="doc-color-out">
+              </div>
+              <p class="form-help" id="doc-color-out">Value: #7c3aedcc</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="color-states" class="doc-subsection">
+      <h2 class="doc-subsection-title">Sizes and states</h2>
+      <p class="doc-section-desc">Put <code>.form-input-sm</code> or <code>.form-input-lg</code> on the field and the swatch follows it. A color that cannot be read, such as "#zzz", marks the field invalid when it is left, with the red border, and the swatch keeps the last good color until the text is fixed. A disabled or read-only field disables the swatch too.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: type #zzz in the first, then leave it</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields stack">
+            <span class="doc-size doc-size-block"><span class="color-picker" data-color-picker data-color-label="Choose the label color, small"><input type="text" class="form-input form-input-sm" value="#16a34a" aria-label="Label color, small"></span><span class="doc-size-tag">form-input-sm</span></span>
+            <span class="doc-size doc-size-block"><span class="color-picker" data-color-picker data-color-label="Choose the label color, default"><input type="text" class="form-input" value="#16a34a" aria-label="Label color, default"></span><span class="doc-size-tag doc-size-default">default</span></span>
+            <span class="doc-size doc-size-block"><span class="color-picker" data-color-picker data-color-label="Choose the label color, large"><input type="text" class="form-input form-input-lg" value="#16a34a" aria-label="Label color, large"></span><span class="doc-size-tag">form-input-lg</span></span>
+            <div class="form-group">
+              <label class="form-label" for="doc-color-dis">Invoice header color</label>
+              <div class="color-picker" data-color-picker data-color-label="Choose the invoice header color">
+                <input type="text" id="doc-color-dis" class="form-input" value="#111827" disabled aria-describedby="doc-color-dis-help">
+              </div>
+              <p class="form-help" id="doc-color-dis-help">Set by Alex Morgan with the store's branding.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="color-native" class="doc-subsection">
+      <h2 class="doc-subsection-title">The native alternative</h2>
+      <p class="doc-section-desc">For a single color with no presets, <code>.form-color</code> on a native input is one line of markup, needs no JavaScript, and opens the picker the person already knows from their operating system. The Property Grid uses exactly this for its color rows.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: the operating system's picker</span></div>
+        <div class="doc-example-preview">
+          <div class="cluster" style="align-items:center;">
+            <label class="form-label" for="doc-color-native" style="margin:0;">Packing slip accent</label>
+            <input type="color" id="doc-color-native" class="form-color" value="#16a34a">
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="color-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Color areas are the hardest part of a picker to use without a mouse, so this one has three ways in. The hue and opacity controls are real range inputs, which arrow keys and screen readers already understand. The hex field accepts <code>#rgb</code>, <code>#rrggbb</code>, <code>#rrggbbaa</code> and <code>rgb()</code> notation, and is the most precise route for anyone typing a known value. The saturation and brightness area is focusable and takes arrow keys, one percent a step, ten with <kbd>Shift</kbd>, <kbd>Home</kbd> and <kbd>End</kbd> for no saturation and full saturation, and every change is announced in a live region with the contrast when it is shown, so a screen-reader user hears the resulting hex as they move. <kbd>Escape</kbd> closes the panel and returns focus to the swatch.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Attributes &amp; API</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;div class="color-picker" data-color-picker
+     data-color-alpha
+     data-color-swatches="#2563eb,#16a34a,#dc2626"
+     data-color-contrast="#ffffff"
+     data-color-label="Choose the store accent color"&gt;
+    &lt;input type="text" class="form-input" name="accent" value="#2563eb"&gt;
+&lt;/div&gt;
+
+const picker = WebziconUI.colorPicker.init(el, { alpha: true, swatches: [...] });
+picker.get();            // "#2563eb"
+picker.set('#16a34a');   // update from script
+picker.open();  picker.close();
+
+el.addEventListener('webzicon:color-change', e =&gt; {
+    e.detail.value;   // "#7c3aedcc"
+    e.detail.rgb;     // { r, g, b, a }
+    e.detail.alpha;   // 0.8
+});</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var out = document.getElementById('doc-color-out');
+    var root = document.getElementById('doc-color-alpha-root');
+    if (out && root) {
+      root.addEventListener('webzicon:color-change', function (e) {
+        out.textContent = 'Value: ' + e.detail.value;
+      });
+    }
+  });
+</script>

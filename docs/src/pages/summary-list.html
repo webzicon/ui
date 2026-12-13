@@ -1,0 +1,170 @@
+<section id="summary-list" class="doc-section">
+  <h2 class="doc-section-title">Summary List</h2>
+  <p class="doc-section-desc">Key and value pairs for reviewing what was entered: the "check your answers" step at the end of every multi-step form, and the right way to show a read-only record anywhere else. It is a description list, not a table: each row is one fact about one thing, where a table compares the same facts across many things. If you find yourself wanting column headers, you want a <a href="tables.html">table</a>.</p>
+
+  <div class="doc-example">
+    <div class="doc-example-header"><span class="doc-example-title">Order Desk: check the order before you place it</span></div>
+    <div class="doc-example-preview">
+      <div class="doc-sl-review">
+        <div class="doc-sl-cards">
+          <section class="card summary-card" aria-labelledby="doc-sl-customer">
+            <div class="card-header"><h3 class="card-title" id="doc-sl-customer">Customer</h3></div>
+            <div class="card-body">
+              <dl class="summary-list">
+                <div class="summary-row"><dt>Name</dt><dd>Daniel Bishop</dd><dd class="summary-action"><a href="#sl-change">Change<span class="sr-only"> name</span></a></dd></div>
+                <div class="summary-row"><dt>Email</dt><dd>dbishop@example.com</dd><dd class="summary-action"><a href="#sl-change">Change<span class="sr-only"> email</span></a></dd></div>
+                <div class="summary-row"><dt>Phone</dt><dd class="summary-empty">Not provided</dd><dd class="summary-action"><a href="#sl-empty">Add<span class="sr-only"> a phone number</span></a></dd></div>
+              </dl>
+            </div>
+          </section>
+          <section class="card summary-card" aria-labelledby="doc-sl-shipping">
+            <div class="card-header"><h3 class="card-title" id="doc-sl-shipping">Shipping</h3><a class="summary-card-action" href="#sl-sections">Change<span class="sr-only"> shipping</span></a></div>
+            <div class="card-body">
+              <dl class="summary-list">
+                <div class="summary-row"><dt>Ship to</dt><dd>Daniel Bishop<br>1450 Harbor Street, Suite 210<br>Portland, ME 04101</dd></div>
+                <div class="summary-row"><dt>Carrier</dt><dd>FedEx 2Day</dd></div>
+                <div class="summary-row"><dt>Ship by</dt><dd>11/28/2026</dd></div>
+                <div class="summary-row"><dt>Rush</dt><dd>Yes, $12.50 fee</dd></div>
+              </dl>
+            </div>
+          </section>
+          <section class="card summary-card" aria-labelledby="doc-sl-items">
+            <div class="card-header"><h3 class="card-title" id="doc-sl-items">Items</h3><a class="summary-card-action" href="#sl-sections">Change<span class="sr-only"> items</span></a></div>
+            <div class="card-body">
+              <dl class="summary-list">
+                <div class="summary-row"><dt>Packing tape, 6 rolls</dt><dd>2 × $9.00</dd></div>
+                <div class="summary-row"><dt>Shipping labels, 500</dt><dd>1 × $42.50</dd></div>
+                <div class="summary-row"><dt>Rush fee</dt><dd>$12.50</dd></div>
+                <div class="summary-row"><dt>Total</dt><dd><strong>$73.00</strong></dd></div>
+              </dl>
+            </div>
+          </section>
+          <section class="card summary-card" aria-labelledby="doc-sl-payment">
+            <div class="card-header"><h3 class="card-title" id="doc-sl-payment">Payment</h3><a class="summary-card-action" href="#sl-sections">Change<span class="sr-only"> payment</span></a></div>
+            <div class="card-body">
+              <dl class="summary-list">
+                <div class="summary-row"><dt>Card</dt><dd>Visa ending 1881</dd></div>
+                <div class="summary-row"><dt>Billing address</dt><dd>Same as shipping</dd></div>
+                <div class="summary-row"><dt>PO number</dt><dd class="summary-empty">Not provided</dd></div>
+                <div class="summary-row"><dt>Gift note</dt><dd class="summary-empty">Not provided</dd></div>
+              </dl>
+            </div>
+          </section>
+        </div>
+        <div class="doc-sl-place">
+          <button type="button" class="btn btn-primary">Place order</button>
+          <span class="doc-sl-place-note">You can change an order until it is packed.</span>
+        </div>
+      </div>
+    </div>
+    <div class="doc-example-code"><pre></pre></div>
+  </div>
+
+  <div id="summary-list-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a summary list to show the facts of one thing: the "check your answers" step at the end of a <a href="wizard.html">wizard</a>, or a read-only record such as an order or a customer. Each row is a key and its value, with an optional link to change it.</p>
+    <p class="doc-section-desc">When you compare the same facts across many records, use a <a href="tables.html">table</a>. When every row takes you somewhere else, use a <a href="list-group.html">list group</a>. For a record's short fields read at a glance, the <a href="#sl-tiles">key/value tiles</a> lay the same list out as a grid.</p>
+  </div>
+
+  <div id="sl-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Rows</h2>
+    <p class="doc-section-desc">A <code>&lt;dl class="summary-list"&gt;</code> with a <code>.summary-row</code> per fact, each holding a <code>&lt;dt&gt;</code> for the key and a <code>&lt;dd&gt;</code> for the value. Use the same wording as the question that collected it: if the form asked "Region", the review says "Region", not "Territory". A person checking their answers is matching what they typed against what you show, and every rewording makes that harder.</p>
+    <p class="doc-section-desc">The key column is 14rem, or a third of a narrower list, and the same in every row, so on a wide screen a value stays close to its key rather than drifting to the middle of the page, and in a narrow card the value keeps its room. Set <code>--summary-key-width</code> for longer keys.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">A staff record</span></div>
+      <div class="doc-example-preview">
+        <dl class="summary-list">
+          <div class="summary-row"><dt>Name</dt><dd>Dana Mitchell</dd></div>
+          <div class="summary-row"><dt>Role</dt><dd>Manager</dd></div>
+          <div class="summary-row"><dt>Region</dt><dd>Northeast</dd></div>
+          <div class="summary-row"><dt>Started</dt><dd>03/27/2024</dd></div>
+        </dl>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="sl-change" class="doc-subsection">
+    <h2 class="doc-subsection-title">Change links</h2>
+    <p class="doc-section-desc">A review screen without a way back is a dead end. Add a <code>.summary-action</code> cell with a link to the step that edits that answer, and give every link hidden context: "Change" plus an <code>.sr-only</code> span naming the field, in the same words as its key. A screen reader can list every link on a page, and eight links all called "Change" is a list that helps nobody.</p>
+    <p class="doc-section-desc">Send people back to the review after they change something, rather than forward through the remaining steps. Somebody who clicked Change on their region wants to fix the region and get back to checking.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Each answer with its own link</span></div>
+      <div class="doc-example-preview">
+        <dl class="summary-list">
+          <div class="summary-row"><dt>Name</dt><dd>Dana Mitchell</dd><dd class="summary-action"><a href="#sl-change">Change<span class="sr-only"> name</span></a></dd></div>
+          <div class="summary-row"><dt>Region</dt><dd>Northeast</dd><dd class="summary-action"><a href="#sl-change">Change<span class="sr-only"> region</span></a></dd></div>
+          <div class="summary-row"><dt>Role</dt><dd>Manager</dd><dd class="summary-action"><a href="#sl-change">Change<span class="sr-only"> role</span></a></dd></div>
+        </dl>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="sl-empty" class="doc-subsection">
+    <h2 class="doc-subsection-title">Empty answers and long ones</h2>
+    <p class="doc-section-desc">Show the row even when there is no value, with <code>.summary-empty</code> on a value that says so. A missing row makes an unanswered optional question invisible, and the person cannot tell whether they skipped it or whether you never asked. "Not provided" is honest; an empty cell is ambiguous.</p>
+    <p class="doc-section-desc">Where a value has several parts, such as an address, put them on separate lines inside one <code>&lt;dd&gt;</code> rather than splitting them into rows. The key is what the person was asked; the value is whatever they gave, however long.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Not provided, and an address</span></div>
+      <div class="doc-example-preview">
+        <dl class="summary-list">
+          <div class="summary-row"><dt>Ship to</dt><dd>Daniel Bishop<br>1450 Harbor Street, Suite 210<br>Portland, ME 04101</dd><dd class="summary-action"><a href="#sl-empty">Change<span class="sr-only"> ship to</span></a></dd></div>
+          <div class="summary-row"><dt>Phone</dt><dd class="summary-empty">Not provided</dd><dd class="summary-action"><a href="#sl-empty">Add<span class="sr-only"> a phone number</span></a></dd></div>
+        </dl>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="sl-sections" class="doc-subsection">
+    <h2 class="doc-subsection-title">A review in sections</h2>
+    <p class="doc-section-desc">A long review reads better in parts, as the order above is. Put each part in a <code>.summary-card</code>: a <a href="cards.html">card</a> whose header holds the section's title and, when the whole section is edited on one step, a single <code>.summary-card-action</code> link that reads "Change shipping" with the section's name hidden. Rows can still carry their own links where each answer has its own step, as the Customer card's do. The cards sit side by side on a wide screen and stack on a phone.</p>
+  </div>
+
+  <div id="sl-narrow" class="doc-subsection">
+    <h2 class="doc-subsection-title">In a narrow space</h2>
+    <p class="doc-section-desc">The list measures itself rather than the screen: when it is narrower than 20rem, each value moves under its key and the action moves up beside the key. So a summary in a sidebar card stacks on a large monitor too, as this order panel does, and needs no extra class.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">An order in a side panel</span></div>
+      <div class="doc-example-preview">
+        <section class="card doc-sl-side" aria-labelledby="doc-sl-side-title">
+          <div class="card-header"><h3 class="card-title" id="doc-sl-side-title">WZ-2026-0042</h3></div>
+          <div class="card-body">
+            <dl class="summary-list">
+              <div class="summary-row"><dt>Customer</dt><dd>Daniel Bishop</dd><dd class="summary-action"><a href="#sl-narrow">Change<span class="sr-only"> customer</span></a></dd></div>
+              <div class="summary-row"><dt>Packer</dt><dd>Kim Lee</dd><dd class="summary-action"><a href="#sl-narrow">Change<span class="sr-only"> packer</span></a></dd></div>
+              <div class="summary-row"><dt>Internal note</dt><dd class="summary-empty">None</dd><dd class="summary-action"><a href="#sl-narrow">Add<span class="sr-only"> an internal note</span></a></dd></div>
+            </dl>
+          </div>
+        </section>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="sl-tiles" class="doc-subsection">
+    <h2 class="doc-subsection-title">Key/value tiles</h2>
+    <p class="doc-section-desc">When a record's fields are short and read better at a glance than in rows, lay the description list out as tiles: <code>.kv-tiles</code> on the <code>&lt;dl&gt;</code> and a <code>.kv-tile</code> around each <code>&lt;dt&gt;</code> and <code>&lt;dd&gt;</code> pair. The tiles share the row between them and add columns as it widens; <code>--kv-tile-min</code> sets how narrow a tile may get.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">An order at a glance</span></div>
+      <div class="doc-example-preview">
+        <dl class="kv-tiles doc-sl-tiles">
+          <div class="kv-tile"><dt>Order</dt><dd>WZ-2026-0042</dd></div>
+          <div class="kv-tile"><dt>Placed</dt><dd>11/26/2026</dd></div>
+          <div class="kv-tile"><dt>Items</dt><dd>3</dd></div>
+          <div class="kv-tile"><dt>Total</dt><dd>$73.00</dd></div>
+          <div class="kv-tile"><dt>Carrier</dt><dd>FedEx 2Day</dd></div>
+          <div class="kv-tile"><dt>Packer</dt><dd>Kim Lee</dd></div>
+        </dl>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="sl-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The description list is doing real work here. A screen reader announces each value with its key, so "Region, Northeast" arrives as a pair rather than two loose pieces of text, which is exactly what a review screen needs and what a set of styled divs would not give you. Each section card is a region named by its title.</p>
+    <p class="doc-section-desc">The hidden text in each Change link is the other half. Out of context, "Change" is meaningless, and links are one of the main ways people move around a page. Name the field in the same words as its key, so the link says "Change region" beside the key "Region". That also makes the link usable by voice: "click change region" only works if that is what the link is called.</p>
+  </div>
+</section>

@@ -1,0 +1,130 @@
+<section id="readiness-checklist" class="doc-section">
+  <h2 class="doc-section-title">Readiness Checklist</h2>
+  <p class="doc-section-desc">The checks a piece of work must pass before it can go: an application before it is submitted, a product before it is published, a release before it ships. Each check has passed, needs attention, is missing, is still being checked, or does not apply, and every one that has not passed says what is wrong and links to the place that fixes it. It turns "something is wrong with your form" into a short list of things to do.</p>
+
+  <div id="readiness-checklist-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a readiness checklist at the last step before something that is hard to take back, such as publishing a product or submitting an application, where catching a missing piece now saves a correction later. Show it on the review page, above the button that sends it.</p>
+    <p class="doc-section-desc">For errors in the form someone just submitted, use the <a href="validation.html">error summary</a>, which focuses itself and links to each field. For the parts of a long application and how far along each is, use a <a href="task-list.html">task list</a>. A checklist is about whether the whole thing is ready, not about one field or one section.</p>
+  </div>
+
+  <div id="rc-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Basic</h2>
+    <p class="doc-section-desc">A <code>.checklist</code> list of <code>.checklist-item</code>s, each with a state class, a <code>.checklist-state</code> word, a <code>.checklist-title</code> and an optional <code>.checklist-detail</code>. A <code>.checklist-action</code> link at the end goes to whatever fixes the problem. A <code>.checklist-summary</code> line above it counts the checks. Put the failures first, so the work to do is at the top.</p>
+    <p class="doc-section-desc">Below, Maria Alvarez is about to publish a new product to Order Desk's catalog. Fix each check, and the list keeps the work to do on top, the summary counts again, and Publish becomes available once every check has passed.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: fix the checks before publishing a product</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-rc-demo">
+          <h3 class="doc-rc-heading">Before you publish the brass reading lamp</h3>
+          <p class="checklist-summary" id="doc-rc-summary" role="status"><strong>2 of 4 checks passed.</strong> 1 missing, 1 needs attention.</p>
+          <ul class="checklist" id="doc-rc-list" data-checklist-sort data-checklist-summary="#doc-rc-summary">
+            <li class="checklist-item checklist-item-fail" id="doc-rc-photo">
+              <span class="checklist-state">Missing</span>
+              <div><span class="checklist-title">Product photo</span><span class="checklist-detail">Add at least one photo, 1200 pixels wide or more.</span></div>
+              <a class="checklist-action" href="#rc-basic" data-fix="photo">Add a photo<span class="sr-only">: product photo</span></a>
+            </li>
+            <li class="checklist-item checklist-item-warn" id="doc-rc-price">
+              <span class="checklist-state">Needs attention</span>
+              <div><span class="checklist-title">Price</span><span class="checklist-detail">The price, $18.00, is below the cost of $21.50.</span></div>
+              <a class="checklist-action" href="#rc-basic" data-fix="price">Review the price<span class="sr-only">: price</span></a>
+            </li>
+            <li class="checklist-item checklist-item-pass" id="doc-rc-stock">
+              <span class="checklist-state">Passed</span>
+              <div><span class="checklist-title">Stock count</span><span class="checklist-detail">42 in stock at the main warehouse.</span></div>
+            </li>
+            <li class="checklist-item checklist-item-pass">
+              <span class="checklist-state">Passed</span>
+              <div><span class="checklist-title">Shipping weight</span><span class="checklist-detail">1.2 lb, packed.</span></div>
+            </li>
+            <li class="checklist-item checklist-item-skip">
+              <span class="checklist-state">Not needed</span>
+              <div><span class="checklist-title">Gift wrap</span><span class="checklist-detail">Lamps are not offered with gift wrap.</span></div>
+            </li>
+          </ul>
+          <div class="cluster doc-rc-footer">
+            <button type="button" class="btn btn-primary" id="doc-rc-publish" aria-disabled="true">Publish</button>
+            <button type="button" class="btn btn-outline" id="doc-rc-reset">Start over</button>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="rc-states" class="doc-subsection">
+      <h2 class="doc-subsection-title">States</h2>
+      <p class="doc-section-desc">Five state classes go on the item: <code>.checklist-item-fail</code> (Missing), <code>.checklist-item-warn</code> (Needs attention), <code>.checklist-item-pending</code> (Checking), <code>.checklist-item-pass</code> (Passed) and <code>.checklist-item-skip</code> (Not needed). Use Checking for a check the server runs, such as an address lookup or a stock count, while it runs: the icon turns, so nobody mistakes a check in progress for one that failed. Use Not needed for a check that does not apply to this piece of work, instead of hiding it, so a reviewer can see it was considered. It is muted and left out of the count.</p>
+    </div>
+
+    <div id="rc-script" class="doc-subsection">
+      <h2 class="doc-subsection-title">Changing a check</h2>
+      <p class="doc-section-desc"><code>WebziconUI.checklist.set(item, state, { detail, label })</code> changes one check: its class, its word, which fades in, and its detail line. The action link shows only while there is something to fix. With <code>data-checklist-sort</code> on the list, the items slide into the new order, work to do first. With <code>data-checklist-summary</code>, the summary line it names is rewritten. <code>WebziconUI.checklist.summary(list)</code> returns the counts and <code>ready</code>, for the button that sends it.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">API</span></div>
+        <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">const photo = document.getElementById('check-photo');
+WebziconUI.checklist.set(photo, 'pending');
+await uploadPhoto();
+WebziconUI.checklist.set(photo, 'pass', { detail: '1 photo, 1600 by 1200.' });
+
+const { ready } = WebziconUI.checklist.summary('#publish-checks');
+publishButton.toggleAttribute('aria-disabled', !ready);</pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="rc-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Each state is shown three ways: an icon, a color and a word. The word is the one that counts, since it is what a screen reader reads and what someone who cannot tell green from red relies on. Use plain words such as "Missing" rather than codes or symbols.</p>
+    <p class="doc-section-desc">Give the summary <code>role="status"</code>, so a change to the counts is read out when somebody fixes a check and comes back. Name each action link for what it does and, when there are several, for which check it fixes, either in its text or with a visually hidden suffix (<code>Add a photo&lt;span class="sr-only"&gt;: product photo&lt;/span&gt;</code>). A list of links that all say "Fix" gives a screen reader user no way to tell them apart. When the list reorders, the item that had focus keeps it.</p>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var list = document.getElementById('doc-rc-list');
+    if (!list) return;
+    var publish = document.getElementById('doc-rc-publish');
+    /* the starting checks, kept as nodes so Start over can put them back */
+    var start = Array.prototype.map.call(list.children, function (n) { return n.cloneNode(true); });
+    var timers = [];
+
+    function sync() {
+      var ready = WebziconUI.checklist.summary(list).ready;
+      if (ready) publish.removeAttribute('aria-disabled');
+      else publish.setAttribute('aria-disabled', 'true');
+    }
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+
+    list.addEventListener('click', function (e) {
+      var link = e.target.closest('[data-fix]');
+      if (!link) return;
+      e.preventDefault();
+      var item = link.closest('.checklist-item');
+      if (link.dataset.fix === 'photo') {
+        WebziconUI.checklist.set(item, 'pending', { detail: 'Uploading lamp-front.jpg…' });
+        sync();
+        later(function () { WebziconUI.checklist.set(item, 'pass', { detail: '1 photo, 1600 by 1200.' }); sync(); }, 1400);
+      } else {
+        WebziconUI.checklist.set(item, 'pass', { detail: 'The price, $24.00, is above the cost of $21.50.' });
+        sync();
+      }
+    });
+    publish.addEventListener('click', function () {
+      if (publish.getAttribute('aria-disabled') === 'true') {
+        WebziconUI.toast.show('Fix the checks above first.', { variant: 'warning' });
+        return;
+      }
+      WebziconUI.toast.show('The brass reading lamp is now in the catalog.', { variant: 'success', title: 'Published' });
+    });
+    document.getElementById('doc-rc-reset').addEventListener('click', function () {
+      timers.forEach(clearTimeout);
+      timers = [];
+      list.replaceChildren.apply(list, start.map(function (n) { return n.cloneNode(true); }));
+      sync();
+    });
+    WebziconDocs.leave(function () { timers.forEach(clearTimeout); });
+    sync();
+  });
+</script>

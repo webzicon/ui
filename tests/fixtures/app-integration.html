@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App integration fixture</title>
+  <link rel="stylesheet" href="../../webzicon-ui.css">
+  <link rel="stylesheet" href="../../webzicon-icons.css">
+  <style>body { margin: 2rem; }</style>
+</head>
+<body>
+  <h1>App integration fixture</h1>
+
+  <!-- a menu whose items a framework re-renders -->
+  <div class="menu" data-menu id="history">
+    <button type="button" class="btn btn-outline menu-trigger">History</button>
+    <div class="menu-list hidden"><button type="button" class="menu-item">First page</button></div>
+  </div>
+
+  <!-- the library's own icon in a search field -->
+  <div class="form-search" id="search">
+    <span class="search-icon" aria-hidden="true"><span class="icon icon-search"></span></span>
+    <input type="text" class="form-input" aria-label="Search">
+  </div>
+
+  <!-- combobox options with icons -->
+  <label class="form-label" for="objects">Object</label>
+  <div class="autocomplete" id="objects-root"><input type="text" id="objects" class="form-input"></div>
+
+  <!-- a list fed by load, which the tests answer by hand -->
+  <label class="form-label" for="lazy">Lazy objects</label>
+  <div class="autocomplete" id="lazy-root"><input type="text" id="lazy" class="form-input"></div>
+
+  <!-- a crumb that changes state rather than the URL -->
+  <nav class="breadcrumb" aria-label="Repository path" id="crumbs">
+    <ol>
+      <li><a href="#crumbs" id="crumb-link">src</a></li>
+      <li><button type="button" id="crumb-button">orders</button></li>
+      <li aria-current="page">invoice.ts</li>
+    </ol>
+  </nav>
+
+  <!-- a multi-select as a filter, beside a compact select -->
+  <div class="filter-bar" id="filters">
+    <div class="filter-field"><span id="tags-label">Tags</span>
+      <div class="multi-select" data-multi-select id="tag-filter">
+        <button type="button" class="dropdown-trigger multi-select-trigger" id="tags-trigger" aria-labelledby="tags-label tags-trigger">Any</button>
+        <div class="dropdown-menu hidden">
+          <div class="dropdown-search"><input type="search" aria-label="Find a tag" id="tags-search"></div>
+          <div class="multi-select-options">
+            <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="customer-facing"> Customer-facing</label>
+            <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="internal"> Internal tooling and scripts</label>
+            <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" value="review"> Needs review</label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <label class="filter-field">Stage
+      <select class="form-select" id="stage"><option>Any</option><option>Build</option></select>
+    </label>
+  </div>
+
+  <!-- a long path in help text and in a .text-break -->
+  <div id="narrow-box" style="width:12rem">
+    <p class="form-help" id="path-help">C:\Exports\Meridian\2026\Quarterly\Invoices\WZ-2026-0042-freight.csv</p>
+    <span class="text-break" id="path-break" style="display:block">C:\Exports\Meridian\2026\Quarterly\Invoices\WZ-2026-0042-freight.csv</span>
+  </div>
+
+  <!-- links in a section, and a strip with a footer -->
+  <aside class="sidebar sidebar-strip" aria-label="Project sections" id="strip" style="height:auto">
+    <div class="sidebar-body">
+      <nav class="sidebar-section" aria-label="Sections">
+        <a class="sidebar-link" id="section-link" href="#strip">Overview</a>
+        <a class="sidebar-link" href="#strip">Documents</a>
+      </nav>
+    </div>
+    <div class="sidebar-footer"><button type="button" class="sidebar-link" id="manage-sections">Manage sections</button></div>
+  </aside>
+
+  <!-- switch: the input sits above the track -->
+  <label class="switch"><input type="checkbox" role="switch" class="switch-input" id="notify"><span class="switch-track"></span> Notify me</label>
+
+  <!-- a zoned top bar with a brand, and a taller list -->
+  <header class="top-bar top-bar-zoned" id="zoned">
+    <div class="zone-start"><a class="top-bar-brand" id="brand" href="#zoned"><svg viewBox="0 0 24 24" aria-hidden="true" id="brand-logo"><rect width="24" height="24" rx="6" fill="currentColor"/></svg><span class="top-bar-title" id="brand-title">Shipment Tracker for the Meridian Freight Operations Team</span></a></div>
+    <div class="zone-center" id="zone-center"><input type="search" class="form-input" aria-label="Search projects" id="zone-search"></div>
+    <div class="zone-end"><button type="button" class="btn btn-secondary" id="zone-action">Settings</button></div>
+  </header>
+  <div class="dropdown-items" id="items-default"></div>
+  <div style="--dropdown-max-height: 32rem"><div class="dropdown-items" id="items-tall"></div></div>
+
+  <!-- a one-line breadcrumb that truncates -->
+  <div id="crumb-box" style="display:flex;width:18rem">
+    <nav class="breadcrumb breadcrumb-chevron breadcrumb-truncate" aria-label="Object path" id="trunc-crumbs">
+      <ol>
+        <li data-tooltip-overflow id="crumb-1"><a href="#trunc-crumbs">reporting-sql-02</a></li>
+        <li data-tooltip-overflow id="crumb-2"><a href="#trunc-crumbs" id="crumb-2-link">WarehouseArchive</a></li>
+        <li data-tooltip-overflow id="crumb-3"><button type="button" data-tooltip-overflow id="crumb-3-btn">dbo</button></li>
+        <li aria-current="page" data-tooltip-overflow id="crumb-4">InvoiceLines</li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- a copy that reports with a toast -->
+  <button type="button" id="copy-toast" data-copy="dbo.InvoiceLines" data-copy-toast="Name copied">Copy name</button>
+  <button type="button" id="copy-toast-plain" data-copy="dbo.InvoiceLines" data-copy-toast>Copy</button>
+
+  <!-- plain focusable elements; parts on paragraph, heading, dt/dd, button and list elements -->
+  <p><a href="#reset-parts" id="plain-link">A plain link</a> <input type="checkbox" id="plain-check" aria-label="Plain checkbox"></p>
+  <div id="region-target" tabindex="-1">A region focused by script</div>
+  <div id="reset-parts">
+    <h2 class="card-title" id="rp-title">Card title</h2>
+    <p class="card-subtitle" id="rp-subtitle">Subtitle</p>
+    <p class="form-help" id="rp-help">Help text</p>
+    <p class="empty-title" id="rp-empty">Nothing yet</p>
+    <dl class="stat-card" id="rp-stat"><dt class="stat-label" id="rp-label">Open</dt><dd class="stat-value" id="rp-value">12</dd></dl>
+    <ul class="dropdown-items" id="rp-list"><li class="dropdown-item">One</li></ul>
+    <div class="sidebar-footer"><button type="button" class="sidebar-link" id="rp-sidebar-btn">Manage sections</button></div>
+  </div>
+
+  <!-- what an app writes inside the layout primitives -->
+  <div id="prim-parts">
+    <div class="stack-sm" id="pp-stack">
+      <p id="pp-p">A status line</p>
+      <p id="pp-own" style="margin-top: 8px">A paragraph with its own margin</p>
+      <pre id="pp-pre">plain pre</pre>
+    </div>
+    <dl class="auto-grid" id="pp-dl"><div><dt class="stat-label">Owner</dt><dd id="pp-dd">Alex</dd></div></dl>
+    <ul class="stack-sm" id="pp-ul"><li>First</li><li>Second</li></ul>
+    <p class="empty-inline" id="pp-empty">No documents yet</p>
+    <pre class="code-block" id="pp-code">Error: example</pre>
+    <p id="pp-outside">Prose outside a primitive</p>
+  </div>
+
+  <!-- an error in an empty state, with detail and actions -->
+  <div class="empty-state" id="es-error-box">
+    <div class="empty-title">Something went wrong</div>
+    <p class="empty-description" id="es-desc">The page hit an error.</p>
+    <pre class="empty-detail" id="es-detail">TypeError: Cannot read properties of undefined (reading 'mapAllTheThingsWithAVeryLongIdentifierThatDoesNotBreak')</pre>
+    <div class="empty-actions" id="es-actions"><button type="button" class="btn btn-primary">Try again</button><button type="button" class="btn btn-ghost">Copy details</button></div>
+  </div>
+
+  <!-- three page-header actions in a phone-width header -->
+  <div style="width:341px">
+    <div class="page-header" id="ph-narrow">
+      <div><h2 class="page-header-title">Projects</h2></div>
+      <div class="page-header-actions" id="ph-narrow-actions">
+        <button type="button" class="btn btn-outline">Import inventory</button>
+        <button type="button" class="btn btn-outline">Import</button>
+        <button type="button" class="btn btn-primary" id="ph-narrow-last">New Project</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- another dialog the shortcuts reference waits for -->
+  <div class="modal-backdrop hidden" id="sc-other">
+    <div class="modal"><div class="modal-header"><h2 class="modal-title">Other</h2></div>
+      <div class="modal-body"><button type="button">Ok</button></div></div>
+  </div>
+
+  <!-- a tooltip on a field that already has a description -->
+  <label class="form-label" for="email">Email</label>
+  <input type="email" id="email" class="form-input" aria-describedby="email-help" data-tooltip="We never share it">
+  <p class="form-help" id="email-help">Used for sign-in.</p>
+
+  <!-- a modal closed by the library itself -->
+  <button type="button" id="open-dialog" class="btn" data-modal-open="dialog">Open</button>
+  <div id="dialog" class="modal-backdrop hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header"><h2 class="modal-title">Dialog</h2></div>
+      <form class="modal-body" id="pw-form">
+        <!-- an app-rendered toggle, in a form, in a reused dialog -->
+        <div class="password-input" data-password-toggle id="pw-own">
+          <input type="password" class="form-input" aria-label="Password">
+          <button type="button" class="btn-icon btn-sm password-toggle" aria-label="Show password"><span class="icon icon-eye" aria-hidden="true"></span></button>
+        </div>
+      </form>
+      <div class="modal-footer"><button type="button" class="btn" id="dialog-x" data-modal-close>Close</button></div>
+    </div>
+  </div>
+
+  <!-- close buttons as React writes them, and with an id that is gone -->
+  <button type="button" id="open-react" class="btn" data-modal-open="react-dialog">Open</button>
+  <div id="react-dialog" class="modal-backdrop hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header"><h2 class="modal-title">React dialog</h2></div>
+      <div class="modal-footer">
+        <button type="button" class="btn" id="close-true" data-modal-close="true">Cancel</button>
+        <button type="button" class="btn" id="close-gone" data-modal-close="no-such-dialog">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- a mega panel with a bare data-mega-full, and with React's value -->
+  <nav class="navbar" id="mega-bar" aria-label="Fixture">
+    <div class="mega" data-mega data-mega-full id="mega-bare">
+      <button type="button" class="mega-trigger">Bare</button>
+      <div class="mega-panel hidden"><div class="mega-columns"><div class="mega-col"><a class="mega-link" href="#x">One</a></div></div></div>
+    </div>
+    <div class="mega" data-mega data-mega-full="true" id="mega-true">
+      <button type="button" class="mega-trigger">React</button>
+      <div class="mega-panel hidden"><div class="mega-columns"><div class="mega-col"><a class="mega-link" href="#y">Two</a></div></div></div>
+    </div>
+  </nav>
+
+  <!-- a dropdown with keyed items, and one whose trigger the app owns -->
+  <div class="dropdown" data-dropdown id="status">
+    <span class="sr-only" id="status-name">Status</span>
+    <button type="button" class="dropdown-trigger" id="status-trigger" aria-labelledby="status-name status-trigger"><span class="placeholder">Select a status</span></button>
+    <div class="dropdown-menu hidden"><div class="dropdown-items">
+      <div class="dropdown-item" data-value="u-1"><span class="dropdown-item-label">Dana Mitchell</span><span class="dropdown-item-description">4 open orders</span></div>
+    </div></div>
+  </div>
+  <div class="dropdown" data-dropdown id="owned">
+    <span class="sr-only" id="owned-name">Colour</span>
+    <button type="button" class="dropdown-trigger" id="owned-trigger" aria-labelledby="owned-name owned-trigger"><span class="swatch tint-sky"></span><span id="owned-text">Sky</span></button>
+    <div class="dropdown-menu hidden"><div class="dropdown-items">
+      <div class="dropdown-item" data-value="teal"><span class="swatch tint-teal"></span>Teal</div>
+    </div></div>
+  </div>
+
+  <!-- a controlled tag input -->
+  <div class="tag-input" id="tags" data-tag-input="controlled" data-name="labels">
+    <span class="tag-chip" data-value="Priority">Priority<button type="button" class="tag-remove" aria-label="Remove Priority">x</button></span>
+    <input class="tag-input-field" type="text" aria-label="Labels">
+  </div>
+
+  <!-- a four-option segmented control in a narrow column -->
+  <div style="width:303px" id="narrow">
+    <div class="segmented" role="radiogroup" aria-label="Theme">
+      <label class="segmented-option"><input type="radio" name="t" value="system" checked><span class="segmented-label">System</span></label>
+      <label class="segmented-option"><input type="radio" name="t" value="light"><span class="segmented-label">Light</span></label>
+      <label class="segmented-option"><input type="radio" name="t" value="dark"><span class="segmented-label">Dark</span></label>
+      <label class="segmented-option"><input type="radio" name="t" value="hc"><span class="segmented-label">High contrast</span></label>
+    </div>
+  </div>
+
+  <!-- a toggle the library adds -->
+  <div class="password-input" data-password-toggle id="pw-plain"><input type="password" class="form-input" aria-label="PIN"></div>
+
+  <!-- the library's icon in an empty state -->
+  <div class="empty-state" id="empty"><span class="icon icon-database" aria-hidden="true"></span><p class="empty-title">No connections</p></div>
+
+  <!-- a stacked table with a badge and a two-part cell -->
+  <table class="table table-stacked" id="stacked">
+    <thead><tr><th>Name</th><th>Status</th></tr></thead>
+    <tbody><tr>
+      <td data-label="Name">Primary<div class="text-secondary" id="desc">Production server</div></td>
+      <td data-label="Status"><span class="badge badge-success" id="badge">Online</span></td>
+    </tr></tbody>
+  </table>
+
+  <!-- a stacked table whose header is far wider than a phone -->
+  <table class="table table-stacked" id="stacked-wide">
+    <thead><tr><th>Connection name</th><th>Server address</th><th>Authentication method</th><th>Last connected</th><th>Status</th></tr></thead>
+    <tbody><tr><td data-label="Connection name">Primary</td><td data-label="Server address">db.example.com</td><td data-label="Authentication method">Integrated</td><td data-label="Last connected">Today</td><td data-label="Status">Online</td></tr></tbody>
+  </table>
+
+  <!-- a splitter that stacks below 48rem, in a resizable wrapper -->
+  <div id="split-wrap" style="width:60rem;max-width:100%">
+    <div data-splitter="horizontal" data-splitter-stack="48rem" data-splitter-label="Resize the tree" id="split" style="height:12rem">
+      <div class="splitter-pane" data-size="200" data-collapsible id="split-a"><p>Schema tree</p><p>Second line</p></div>
+      <div class="splitter-pane" id="split-b"><p>Object page</p></div>
+    </div>
+  </div>
+
+  <!-- line numbers on a highlighted pre with no <code> child -->
+  <pre class="code-block" data-code-block="sql" data-code-lines id="sql-lines">CREATE VIEW x
+AS
+    SELECT 1</pre>
+
+  <!-- a checkbox label that wraps -->
+  <div style="width:12rem">
+    <label class="form-checkbox-label" id="wrap-label"><input type="checkbox" class="form-checkbox">Overview (type, stack, languages, summary)</label>
+  </div>
+
+  <!-- column flow for cards of very different heights -->
+  <div class="auto-columns" id="cols" style="width:60rem;max-width:100%">
+    <div class="card" style="height:100px"></div>
+    <div class="card" style="height:400px"></div>
+    <div class="card" style="height:100px"></div>
+    <div class="card" style="height:150px"></div>
+  </div>
+
+  <!-- a selectable row and card whose surface is one toggle button -->
+  <ul class="list-rows" id="sel-rows" style="width:30rem;max-width:100%">
+    <li class="list-row list-row-interactive reveal-host" id="sel-row">
+      <div class="list-row-main">
+        <span class="list-row-title"><button type="button" class="stretched-link" aria-pressed="false" id="sel-toggle">Design notes</button></span>
+        <span class="list-row-meta"><span>Markdown</span><span>12 KB</span></span>
+      </div>
+      <div class="list-row-end reveal"><button type="button" class="btn btn-ghost btn-sm" id="sel-edit">Edit</button></div>
+    </li>
+    <li class="list-row list-row-interactive"><div class="list-row-main"><span class="list-row-title"><button type="button" class="stretched-link" aria-pressed="false">Readme</button></span></div></li>
+  </ul>
+  <div class="card card-interactive reveal-host" id="sel-card" style="width:20rem;max-width:100%">
+    <div class="card-body">
+      <h3 class="card-title"><button type="button" class="stretched-link" aria-pressed="false" id="sel-card-toggle">Orders table</button></h3>
+      <p>Twelve columns.</p>
+      <div class="reveal"><button type="button" class="btn btn-ghost btn-sm" id="sel-card-edit">Edit</button></div>
+    </div>
+  </div>
+
+  <!-- a section header -->
+  <div id="sec-wrap" style="width:40rem;max-width:100%">
+    <div class="section-header" id="sec">
+      <div>
+        <h2 class="section-header-title" id="sec-title">Documents</h2>
+        <div class="section-header-meta" id="sec-meta"><span>12 files</span></div>
+      </div>
+      <div class="section-header-actions" id="sec-actions"><button type="button" class="btn btn-sm">Upload</button><button type="button" class="btn btn-sm">Discover</button></div>
+    </div>
+  </div>
+
+  <!-- prose lists, and a component list inside prose -->
+  <div class="prose" id="prose-lists">
+    <ul id="prose-ul"><li>One<ul id="prose-ul2"><li>Two</li></ul></li></ul>
+    <ol id="prose-ol"><li>First</li></ol>
+    <ul class="list-rows" id="prose-rows"><li class="list-row">A row</li></ul>
+  </div>
+
+  <!-- read-only tables that scroll inside their container -->
+  <div id="scroll-wrap" style="width:16rem;max-width:100%">
+    <div class="table-container" id="scroll-plain"><table class="table" style="min-width:40rem"><thead><tr><th>Name</th><th><span class="sr-only" id="scroll-sr">Actions</span></th></tr></thead><tbody><tr><td>Orders</td><td>Twelve</td></tr></tbody></table></div>
+    <div class="table-container" id="scroll-caption"><table class="table" style="min-width:40rem"><caption>Columns</caption><tbody><tr><td>Orders</td></tr></tbody></table></div>
+    <div class="table-container" id="scroll-named" aria-label="App name"><table class="table" style="min-width:40rem"><tbody><tr><td>Orders</td></tr></tbody></table></div>
+    <div class="table-container" id="scroll-link"><table class="table" style="min-width:40rem"><tbody><tr><td><a href="#z">Orders</a></td></tr></tbody></table></div>
+  </div>
+
+  <!-- a workspace of plain text with the skip link's tabindex -->
+  <main class="shell-workspace" id="ws" tabindex="-1" style="height:4rem;max-width:100%"><p style="height:12rem;margin:0">About this application.</p></main>
+
+  <!-- an uncontrolled tree with a lazy folder, and a controlled one -->
+  <ul class="tree" data-tree aria-label="Schema" id="tree">
+    <li>
+      <button type="button" class="tree-item" data-value="db1">claims_db</button>
+      <ul class="is-open">
+        <li><button type="button" class="tree-item" data-value="db1.tables" aria-expanded="false">Tables</button></li>
+        <li><button type="button" class="tree-item" data-value="db1.readme">Readme</button></li>
+      </ul>
+    </li>
+    <li><button type="button" class="tree-item" data-value="db2">audit_db</button>
+      <ul><li><button type="button" class="tree-item" data-value="db2.log">log</button></li></ul>
+    </li>
+  </ul>
+  <ul class="tree" data-tree data-tree-controlled aria-label="Controlled" id="ctree">
+    <li>
+      <button type="button" class="tree-item" data-value="c1" aria-expanded="false"><span class="tree-arrow"></span>Server</button>
+    </li>
+    <li><button type="button" class="tree-item" data-value="c2">Notes</button></li>
+  </ul>
+
+  <script src="../../webzicon-ui.js"></script>
+  <script>
+    WebziconUI.autocomplete.init(document.getElementById('objects-root'), {
+      options: [
+        { value: 'orders', label: 'Orders', description: 'Table', icon: 'table' },
+        { value: 'recent', label: 'Recent orders', icon: 'view' },
+        { value: 'bad', label: 'Bad icon', icon: 'x" onmouseover="alert(1)' },
+      ],
+    });
+    window.lazyCalls = [];
+    WebziconUI.autocomplete.init(document.getElementById('lazy-root'), {
+      debounceMs: 100,
+      load: (q) => new Promise((resolve) => { window.lazyCalls.push({ q, resolve }); }),
+    });
+  </script>
+  <!-- tooltips at the edge, list corners, fields, labels and cards -->
+  <button type="button" class="btn btn-outline" id="tip-edge" style="position:fixed; right:0; top:40%;" data-tooltip-title="Settings" data-tooltip="Opens the settings for this workspace and its projects">S</button>
+  <div id="v57" class="stack" style="max-width:30rem;">
+    <div style="--input-radius:0;" id="sq-fields">
+      <div class="dropdown" data-dropdown id="sq-dd">
+        <span class="sr-only" id="sq-dd-name">Owner</span>
+        <button type="button" class="dropdown-trigger" id="sq-dd-trigger" aria-labelledby="sq-dd-name sq-dd-trigger"><span class="placeholder">Choose</span></button>
+        <div class="dropdown-menu hidden"><div class="dropdown-items"><div class="dropdown-item">Dana</div></div></div>
+      </div>
+    </div>
+    <div class="dropdown" data-dropdown id="btn-dd" style="--btn-radius:0;">
+      <button type="button" class="btn btn-outline dropdown-trigger">Choose</button>
+      <div class="dropdown-menu hidden"><div class="dropdown-items"><div class="dropdown-item">Dana</div></div></div>
+    </div>
+    <div class="menu" data-menu id="pill-menu" style="--btn-radius:9999px;">
+      <button type="button" class="btn btn-outline menu-trigger">Actions</button>
+      <div class="menu-list hidden"><button class="menu-item" type="button">Rename</button></div>
+    </div>
+    <div class="card" id="field-card"><div class="card-body stack-sm">
+      <label class="form-label" for="field-in">Search</label>
+      <input class="form-input" id="field-in" placeholder="Search projects">
+      <label class="switch" id="sw-label"><input type="checkbox" role="switch" class="switch-input" id="sw-input"><span class="switch-track"></span> AI analysis</label>
+    </div></div>
+    <div id="cb-block"><label class="form-checkbox-label" id="cb-label"><input type="checkbox" class="form-checkbox" id="cb-input"> Email</label></div>
+    <div class="card card-interactive" id="hover-card"><div class="card-body">
+      <a href="#hover-card" class="stretched-link" id="hover-link">Sections</a>
+      <p class="text-softer" id="hover-soft-text">12 sections</p>
+    </div></div>
+  </div>
+  <!-- a context-only menu after the content takes no space -->
+  <div class="menu" data-menu data-menu-context="#es-error-box" id="ctx-only"><div class="menu-list hidden"><button class="menu-item" type="button">Inspect</button></div></div>
+</body>
+</html>

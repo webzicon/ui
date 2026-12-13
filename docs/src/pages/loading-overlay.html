@@ -1,0 +1,124 @@
+<section id="loading-overlay" class="doc-section">
+  <h2 class="doc-section-title">Loading Overlay</h2>
+  <p class="doc-section-desc">A translucent cover over one region while its content is replaced. It suits a refresh, such as a table reloading after a filter or a panel fetching new figures, because the old content stays readable underneath while the new arrives, and the region keeps its size so nothing jumps. For a first load, where there is nothing underneath to keep, use <a href="skeletons.html">skeletons</a> instead: an overlay over an empty box says only that something is happening somewhere.</p>
+
+  <div id="loading-overlay-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a loading overlay when a region that already shows content is being replaced. The old content stays readable underneath, and the region keeps its size.</p>
+    <p class="doc-section-desc">For a first load with nothing underneath, use <a href="skeletons.html">skeletons</a>. For a wait tied to one control, a spinner in the button that was pressed keeps the wait next to the action; see <a href="spinner-progress.html">spinner and progress</a>. Cover the smallest region that is changing, never the whole page for a local update.</p>
+  </div>
+
+  <div id="lo-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Basic</h2>
+    <p class="doc-section-desc"><code>WebziconUI.loading.show(el, 'Refreshing today\'s orders…')</code> covers the element and <code>hide(el)</code> lifts the cover. The region is marked busy at once, but the overlay itself waits 300 ms before it shows, so a refresh that finishes sooner never flashes a cover at all; <code>delay</code> changes the wait, and 0 shows it at once. It fades in and out, and while it shows, the content under it cannot be reached by the keyboard any more than by the pointer.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: refresh slowly, refresh quickly, or export</span></div>
+      <div class="doc-example-preview">
+        <div class="stack doc-lo-demo">
+          <div class="card doc-lo-panel" id="doc-lo-host">
+            <div class="card-body doc-lo-stats">
+              <div><div class="stat-label">Orders today</div><div class="stat-value" id="doc-lo-orders">18</div></div>
+              <div><div class="stat-label">Sales today</div><div class="stat-value" id="doc-lo-sales">$1,240</div></div>
+              <div><div class="stat-label">Waiting to pack</div><div class="stat-value" id="doc-lo-waiting">5</div></div>
+            </div>
+            <div class="card-footer"><a href="#lo-basic" class="text-link">Open the packing list</a></div>
+          </div>
+          <div class="cluster">
+            <button type="button" class="btn btn-outline btn-sm" id="doc-lo-slow">Refresh (2 seconds)</button>
+            <button type="button" class="btn btn-outline btn-sm" id="doc-lo-fast">Refresh (0.2 seconds)</button>
+            <button type="button" class="btn btn-outline btn-sm" id="doc-lo-export">Export with progress</button>
+            <span role="status" class="form-help doc-lo-out" id="doc-lo-status"></span>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="lo-options" class="doc-subsection">
+      <h2 class="doc-subsection-title">Cancel and progress</h2>
+      <p class="doc-section-desc">Pass the options as an object: <code>{ text, delay, cancel, cancelLabel, progress }</code>. <code>cancel</code> adds a Cancel button that lifts the overlay and runs your function, which should stop the request. <code>progress</code>, from 0 to 100, adds a progress bar named by the message. <code>WebziconUI.loading.update(el, { text, progress })</code> changes the message and the bar while the overlay shows, as the export above does.</p>
+      <p class="doc-section-desc">Always have a way out of a long wait. If a request can take more than a few seconds, offer the cancel, and make sure a failure lifts the overlay: an overlay left behind by an error nobody caught is an application that appears to have frozen.</p>
+    </div>
+
+    <div id="lo-scope" class="doc-subsection">
+      <h2 class="doc-subsection-title">Cover the smallest thing that changed</h2>
+      <p class="doc-section-desc">Pass the element that is actually being replaced. Covering a whole page for a refresh in one panel takes away everything the person could otherwise be reading, and it makes a fast update feel slow because the whole screen flickers.</p>
+      <p class="doc-section-desc">It matters more than it looks, because an overlay blocks what it covers. Cover a whole page and somebody cannot cancel, cannot leave and cannot use the search box while a background table reloads, all for an update that did not concern them.</p>
+    </div>
+  </div>
+
+  <div id="lo-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">On <code>show</code> the region gets <code>aria-busy="true"</code>, which tells assistive technology its contents are mid-update, and the message goes into a <code>role="status"</code> region, so it is announced at the next pause rather than cutting across whatever is being read. Write that message as what is loading, "Refreshing today's orders", not the word "Loading": it is all a person who cannot see the spinner receives, and it says which part of the page is busy.</p>
+    <p class="doc-section-desc">While the overlay shows, everything it covers is <code>inert</code>, so <kbd>Tab</kbd> cannot land on a link or a button hidden under it. If focus was inside the region, it moves to the overlay's Cancel button, or to the overlay itself, and goes back to where it was when the overlay lifts. Where a refresh replaces the very control someone was using, move focus deliberately once it is done.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">API</span></div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">WebziconUI.loading.show(el, 'Refreshing today\'s orders…');
+// aria-busy at once; the overlay after 300 ms, then the content under it is inert
+
+WebziconUI.loading.show(el, {
+    text: 'Exporting August orders…',
+    delay: 0,                       // show at once (default 300)
+    progress: 0,                    // a bar, 0 to 100
+    cancel: () => controller.abort(),
+    cancelLabel: 'Stop export',     // default 'Cancel'
+});
+WebziconUI.loading.update(el, { text: 'Exporting 120 of 238…', progress: 50 });
+
+try {
+    await refresh();
+} finally {
+    WebziconUI.loading.hide(el);    // a failed request must not leave it covered
+}</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var host = document.getElementById('doc-lo-host');
+    if (!host) return;
+    var status = document.getElementById('doc-lo-status');
+    var orders = 18;
+    function refresh(ms) {
+      status.textContent = '';
+      WebziconUI.loading.show(host, 'Refreshing today\'s orders…');
+      setTimeout(function () {
+        orders += 1;
+        document.getElementById('doc-lo-orders').textContent = String(orders);
+        document.getElementById('doc-lo-sales').textContent = '$' + (1240 + (orders - 18) * 86).toLocaleString('en-US');
+        WebziconUI.loading.hide(host);
+        status.textContent = 'Refreshed: ' + orders + ' orders today.';
+      }, ms);
+    }
+    document.getElementById('doc-lo-slow').addEventListener('click', function () { refresh(2000); });
+    document.getElementById('doc-lo-fast').addEventListener('click', function () { refresh(200); });
+
+    /* the export: a bar it moves, and a cancel that stops it */
+    document.getElementById('doc-lo-export').addEventListener('click', function () {
+      var done = 0;
+      var tick = null;
+      status.textContent = '';
+      WebziconUI.loading.show(host, {
+        text: 'Exporting August orders…',
+        delay: 0,
+        progress: 0,
+        cancelLabel: 'Stop export',
+        cancel: function () {
+          clearInterval(tick);
+          status.textContent = 'Export stopped at ' + done + ' of 238 orders.';
+        },
+      });
+      tick = setInterval(function () {
+        done = Math.min(238, done + 34);
+        WebziconUI.loading.update(host, { text: 'Exporting ' + done + ' of 238 orders…', progress: Math.round(done / 238 * 100) });
+        if (done < 238) return;
+        clearInterval(tick);
+        WebziconUI.loading.hide(host);
+        status.textContent = '238 orders exported.';
+      }, 400);
+    });
+  });
+</script>

@@ -1,0 +1,239 @@
+<div class="doc-content" data-slug="tooltip" data-title="Tooltip">
+  <h1 class="sr-only" tabindex="-1">Tooltip — Webzicon UI documentation</h1>
+<section id="tooltip" class="doc-section">
+  <h2 class="doc-section-title">Tooltip</h2>
+  <p class="doc-requires"><span class="badge badge-blue">Requires webzicon-ui.js</span><span>Needs <code>webzicon-ui.js</code> for <code>data-tooltip</code>. The script creates, places and dismisses every tooltip.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A short piece of supplementary text attached to a control, shown on hover and on keyboard focus. The rule that governs every decision here is that a tooltip is <em>supplementary</em>: it must not be the only place any necessary information lives. It cannot be seen on a touch screen at all, it disappears the moment the pointer moves, and it cannot be magnified, printed or searched. Anything a person needs in order to act belongs in the page, and an explanation a touch user should be able to reach belongs in an <a href="?page=popover#info-tip">info tip</a>, which opens on a tap.</p>
+
+  <div id="tt-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Basic</h2>
+    <p class="doc-section-desc">Put <code>data-tooltip</code> on the control with the text as its value. The library connects the two with <code>aria-describedby</code>, shows it on hover <em>and</em> on focus, and closes it on <kbd>Escape</kbd> — all three of which are requirements rather than niceties, and the reason to use the component rather than a CSS-only hover trick. Hover a button below, then <kbd>Tab</kbd> to it.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">An order's actions</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-tt-row">
+          <span class="doc-tt-num">WZ-2026-0042</span>
+          <span class="doc-tt-who">Daniel Bishop · $86.50</span>
+          <div class="cluster">
+            <button type="button" class="btn btn-outline btn-sm" data-tooltip="Copies this order as a new draft, without its payment">Duplicate</button>
+            <button type="button" class="btn btn-outline btn-sm" data-tooltip="Sends the slip to the warehouse printer">Send packing slip</button>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-tt-row"&gt;
+  &lt;span class="doc-tt-num"&gt;WZ-2026-0042&lt;/span&gt;
+  &lt;span class="doc-tt-who"&gt;Daniel Bishop · $86.50&lt;/span&gt;
+  &lt;div class="cluster"&gt;
+    &lt;button type="button" class="btn btn-outline btn-sm" data-tooltip="Copies this order as a new draft, without its payment"&gt;Duplicate&lt;/button&gt;
+    &lt;button type="button" class="btn btn-outline btn-sm" data-tooltip="Sends the slip to the warehouse printer"&gt;Send packing slip&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="tt-rich" class="doc-subsection">
+    <h2 class="doc-subsection-title">Title, placement and timing</h2>
+    <p class="doc-section-desc">Add <code>data-tooltip-title</code> for a short bold title above the explanation — the name of the action, then what it does. The tooltip opens <em>below</em> its control and centered on it, with a small pointer aimed at the control. When there is no room below it flips above, and near the edge of the window it slides sideways to stay inside the visible area, clear of any scrollbar, while the pointer keeps aiming at the control. Set <code>data-tooltip-pos="top"</code> on a control where opening above suits the layout better, such as a toolbar at the bottom of the screen; Archive below does.</p>
+    <p class="doc-section-desc">The bubble has its own shading so it reads as a passing note rather than one more card: near-black with white text in light mode, a lifted mid-gray with white text in dark mode (lighter than the cards, since a bubble darker than a near-black page would read as a hole), and black in the high-contrast theme. The pointer is drawn in the same fill. The colors are the <code>--tooltip-bg</code>, <code>--tooltip-text</code> and <code>--tooltip-border</code> tokens, set for each theme, so an app can change all three in one place.</p>
+    <p class="doc-section-desc">On hover it waits a moment before appearing, so a pointer passing over a row of buttons does not set off a flurry of bubbles; once one is showing, moving straight to the next control shows its tooltip at once. Keyboard focus shows it immediately. It fades in with a short slide, and appears without motion when reduced motion is on.</p>
+    <p class="doc-section-desc">It also gets out of the way once the control is used. Pressing the control hides its tooltip, which stays away until the pointer leaves, so the bubble never covers what the press produced, such as a copied check or an opened menu. Focus from a mouse click does not show it, and neither does focus a menu hands back to its trigger as it closes; only keyboard focus does. A control whose menu, dropdown or panel is open (<code>aria-expanded="true"</code>) shows no tooltip at all. A tooltip shown on hover leaves with the pointer, and one shown by keyboard focus stays until focus moves on or <kbd>Escape</kbd> closes it.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Titles, and one that opens above</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="cluster">
+          <button type="button" class="btn btn-outline" data-tooltip-title="Duplicate" data-tooltip="Copies this order as a new draft, without its payment">Duplicate</button>
+          <button type="button" class="btn btn-outline" data-tooltip-title="Send packing slip" data-tooltip="Sends the slip to the warehouse printer">Send packing slip</button>
+          <button type="button" class="btn btn-outline" data-tooltip-title="Archive" data-tooltip="Archived orders stay searchable for seven years" data-tooltip-pos="top">Archive</button>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="cluster"&gt;
+  &lt;button type="button" class="btn btn-outline" data-tooltip-title="Duplicate" data-tooltip="Copies this order as a new draft, without its payment"&gt;Duplicate&lt;/button&gt;
+  &lt;button type="button" class="btn btn-outline" data-tooltip-title="Send packing slip" data-tooltip="Sends the slip to the warehouse printer"&gt;Send packing slip&lt;/button&gt;
+  &lt;button type="button" class="btn btn-outline" data-tooltip-title="Archive" data-tooltip="Archived orders stay searchable for seven years" data-tooltip-pos="top"&gt;Archive&lt;/button&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <p class="doc-section-desc">A title can stand on its own when there is nothing more to explain: <code>data-tooltip-title</code> without <code>data-tooltip</code> shows a single bold line, which suits an icon-only button whose name says it all.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Icon buttons</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="cluster">
+          <button type="button" class="btn-icon" aria-label="Refresh the orders" data-tooltip-title="Refresh"><span class="icon icon-refresh" aria-hidden="true"></span></button>
+          <button type="button" class="btn-icon" aria-label="Print the order list" data-tooltip-title="Print"><span class="icon icon-print" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="cluster"&gt;
+  &lt;button type="button" class="btn-icon" aria-label="Refresh the orders" data-tooltip-title="Refresh"&gt;&lt;span class="icon icon-refresh" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+  &lt;button type="button" class="btn-icon" aria-label="Print the order list" data-tooltip-title="Print"&gt;&lt;span class="icon icon-print" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <p class="doc-section-desc">On a touch screen there is no hover, so a long press opens the tooltip: hold a control for half a second without moving and its tooltip appears, without the press also activating the control or opening the browser's context menu. A quick tap does what a tap always does and shows nothing, and a tap anywhere else closes the tooltip. Put essential information somewhere a tap reaches it, such as an <a href="?page=popover#info-tip">info tip</a>, because nobody discovers a long press by accident.</p>
+  </div>
+
+  <div id="tt-overflow" class="doc-subsection">
+    <h2 class="doc-subsection-title">Only when the text is cut short</h2>
+    <p class="doc-section-desc"><code>data-tooltip-overflow</code> shows the element's own text, and only while that text is cut with an ellipsis, so a name that fits never gets a tooltip repeating it. Use it with <code>.truncate</code> on a breadcrumb crumb, a table cell, a list title or a button. When the control is a row around a shorter label, give the attribute a selector for the label that is cut, such as <code>data-tooltip-overflow=".tree-label"</code>, which the <a href="?page=tree-view#tv-lines">tree view</a> sets for you. The text is already the element's own, so the tooltip is not added to its description, and a screen reader does not hear the name twice. In the narrow list below, only the long product name shows a tooltip.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">A narrow product list</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <ul class="list-group doc-tt-narrow" aria-label="Products">
+          <li class="list-group-item"><a class="truncate doc-tt-name" href="#tt-overflow" data-tooltip-overflow>Walnut desk organizer</a></li>
+          <li class="list-group-item"><a class="truncate doc-tt-name" href="#tt-overflow" data-tooltip-overflow>Linen notebook set, three sizes, dotted pages</a></li>
+          <li class="list-group-item"><a class="truncate doc-tt-name" href="#tt-overflow" data-tooltip-overflow>Ceramic mug</a></li>
+        </ul>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;ul class="list-group doc-tt-narrow" aria-label="Products"&gt;
+  &lt;li class="list-group-item"&gt;&lt;a class="truncate doc-tt-name" href="#tt-overflow" data-tooltip-overflow&gt;Walnut desk organizer&lt;/a&gt;&lt;/li&gt;
+  &lt;li class="list-group-item"&gt;&lt;a class="truncate doc-tt-name" href="#tt-overflow" data-tooltip-overflow&gt;Linen notebook set, three sizes, dotted pages&lt;/a&gt;&lt;/li&gt;
+  &lt;li class="list-group-item"&gt;&lt;a class="truncate doc-tt-name" href="#tt-overflow" data-tooltip-overflow&gt;Ceramic mug&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="tt-notlabel" class="doc-subsection">
+    <h2 class="doc-subsection-title">Not a substitute for a label</h2>
+    <p class="doc-section-desc">An icon button needs an <code>aria-label</code>, and a tooltip is not it. The label is what the button <em>is</em>; the tooltip is extra detail about what it does. The two often say different things, and the button must work with the tooltip absent — which it is, on every touch device.</p>
+    <p class="doc-section-desc">Both examples below are icon buttons with an <code>aria-label</code>. The first, named "Print this order", has no tooltip and is perfectly usable. The second, named "Archive this order", also has a tooltip, which adds what the name leaves out: how long archived orders stay searchable. That is the right arrangement: the label names the button, and the tooltip adds detail.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Named, then described</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="cluster">
+          <button type="button" class="btn-icon" aria-label="Print this order"><span class="icon icon-print" aria-hidden="true"></span></button>
+          <button type="button" class="btn-icon" aria-label="Archive this order" data-tooltip="Archived orders stay searchable for seven years"><span class="icon icon-archive" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="cluster"&gt;
+  &lt;button type="button" class="btn-icon" aria-label="Print this order"&gt;&lt;span class="icon icon-print" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+  &lt;button type="button" class="btn-icon" aria-label="Archive this order" data-tooltip="Archived orders stay searchable for seven years"&gt;&lt;span class="icon icon-archive" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="tt-alternatives" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use something else</h2>
+    <p class="doc-section-desc">If the text explains a form field, it is <a href="?page=inputs">help text</a> under the field — always visible, always printed, and read out when focus arrives. If it is a definition or a paragraph, use an <a href="?page=popover">info tip or popover</a>, which opens on click, stays open, and can hold a link. If people need it to complete the task at all, put it in the page.</p>
+    <p class="doc-section-desc">That leaves a narrow but real use: a brief elaboration on a control whose label is already sufficient, for the people who happen to hover it. Keep the text to a phrase — a tooltip that wraps to three lines has outgrown the pattern.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Help text instead</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="form-group doc-tt-field">
+          <label class="form-label" for="doc-tt-ref">Order number</label>
+          <input type="text" id="doc-tt-ref" class="form-input" aria-describedby="doc-tt-help" placeholder="WZ-2026-0042">
+          <p class="form-help" id="doc-tt-help">Printed on the packing slip, above the barcode.</p>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="form-group doc-tt-field"&gt;
+  &lt;label class="form-label" for="doc-tt-ref"&gt;Order number&lt;/label&gt;
+  &lt;input type="text" id="doc-tt-ref" class="form-input" aria-describedby="doc-tt-help" placeholder="WZ-2026-0042"&gt;
+  &lt;p class="form-help" id="doc-tt-help"&gt;Printed on the packing slip, above the barcode.&lt;/p&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <div class="doc-callout doc-callout-info">
+      <div>The <code>title</code> attribute is not a tooltip. It cannot be reached by keyboard, is announced inconsistently, appears after an uncontrollable delay and cannot be styled or dismissed. Use it for nothing.</div>
+    </div>
+  </div>
+
+  <div id="tt-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Three requirements, and the component meets all three. It appears on focus as well as hover, so keyboard users get it at all. It is connected with <code>aria-describedby</code>, so it is announced as a description of the control rather than as loose text. And <kbd>Escape</kbd> dismisses it without moving focus, which WCAG requires of any content that appears on hover — because a tooltip covering what someone was reading, with no way to close it, is a trap. From script, <code>WebziconUI.tooltip.hide()</code> closes whatever is showing.</p>
+    <p class="doc-section-desc">What remains yours is the content. Because it is a description, it is read <em>after</em> the control's name — so it should read as a continuation, not repeat the label. "Archive this order" as the name and "Archived orders stay searchable for seven years" as the tooltip works; the same words twice does not. And never put an interactive element inside a tooltip: it disappears when the pointer leaves, so nothing in it can be clicked. The bubble's text passes WCAG AA contrast in every theme.</p>
+  </div>
+</section>
+
+<section id="tooltip-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">These keys work once <code>webzicon-ui.js</code> is loaded. A row marked Browser comes from the native element itself. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Tooltip keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></th><td class="desc">Keyboard focus on a control shows its tooltip at once, and the tooltip stays until focus moves on. Focus from a mouse click does not show it.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Escape</kbd></th><td class="desc">Hides the tooltip without moving focus. Inside a dialog, the same press leaves the dialog open.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">Activates the control and hides its tooltip, which stays hidden until focus leaves the control. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<section id="tooltip-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="tooltip-js-tooltip" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.tooltip</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// call it yourself — after adding markup, or to drive it
+WebziconUI.tooltip.hide();</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-tooltip</code></td><td>Option</td><td class="desc"><span class="doc-api-todo">Not yet described.</span></td></tr>
+        <tr><td><code>data-tooltip-expanded</code></td><td>Option</td><td class="desc">Keeps the tooltip while the control is expanded, for a control whose expanded state opens nothing over it, such as a splitter's collapse button.</td></tr>
+        <tr><td><code>data-tooltip-overflow</code></td><td>Option</td><td class="desc"><span class="doc-api-todo">Not yet described.</span></td></tr>
+        <tr><td><code>data-tooltip-pos</code></td><td>Option</td><td class="desc"><span class="doc-api-todo">Not yet described.</span></td></tr>
+        <tr><td><code>data-tooltip-title</code></td><td>Option</td><td class="desc"><span class="doc-api-todo">Not yet described.</span></td></tr>
+        <tr><td><code>data-placement</code></td><td>State</td><td class="desc">Written by the library — style or assert against it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/tooltip.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Tooltip&amp;body=Page%3A%20Tooltip%20(%3Fpage%3Dtooltip)%0ASource%3A%20docs%2Fsrc%2Fpages%2Ftooltip.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=popover">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Popover</span>
+      <span class="doc-pager-group">Overlays</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=avatar">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Avatar</span>
+      <span class="doc-pager-group">Data Display</span>
+    </a>
+</nav>
+</div>

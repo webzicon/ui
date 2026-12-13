@@ -1,0 +1,337 @@
+<div class="doc-content" data-slug="range" data-title="Range Slider">
+  <h1 class="sr-only" tabindex="-1">Range Slider — Webzicon UI documentation</h1>
+<section id="range" class="doc-section">
+  <h2 class="doc-section-title">Range Slider</h2>
+  <p class="doc-requires"><span class="badge badge-blue">Requires webzicon-ui.js</span><span>Needs <code>webzicon-ui.js</code> for <code>.form-range</code>, <code>data-range-output</code>.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In the <a href="?page=packages#pkg-forms">Advanced form controls</a> (<code>webzicon-forms</code>) package. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A styled native <code>type="range"</code> whose track fills up to the thumb. A slider is good at approximate and bad at exact: it suits a rough discount, a threshold, a budget, anything where the person is looking for a feel rather than a figure. When the number itself matters, a <a href="?page=number-input">number input</a> is faster to set and far easier to get right, and someone with a tremor or on a phone will thank you for it. Never let a slider be the only place a number appears.</p>
+
+  <div id="range-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a range slider for an approximate value where the feel matters more than the exact figure, and always show the number beside it. When the exact value matters, a <a href="?page=number-input">number input</a> is faster and easier to get right, and pairing the two gives people both routes.</p>
+    <p class="doc-section-desc">For a score out of a few stars, the <a href="?page=rating">rating</a> is clearer than a slider. For one of a handful of named levels, <a href="?page=checkbox-radio">radios</a> show every choice at once.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="range-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Always show the value</h2>
+      <p class="doc-section-desc">A slider with no number beside it asks people to estimate from a thumb position, which nobody can do accurately. Wrap it in <code>[data-range-output]</code> with an <code>&lt;output&gt;</code> and the library keeps the two in step; <code>data-range-prefix</code> and <code>data-range-suffix</code> add the unit, such as <code>$</code> or <code>%</code>. The output is marked <code>aria-hidden</code> on purpose: the slider announces its own value, so an unhidden copy would say the number twice.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: drag, or use the arrow keys</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-rg-discount">Holiday discount (%)</label>
+              <div data-range-output data-range-suffix="%">
+                <input type="range" id="doc-rg-discount" class="form-range" min="0" max="50" step="5" value="15" aria-describedby="doc-rg-discount-help">
+                <output aria-hidden="true">15%</output>
+              </div>
+              <p class="form-help" id="doc-rg-discount-help">In steps of five percent, up to half off.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-rg-discount"&gt;Holiday discount (%)&lt;/label&gt;
+    &lt;div data-range-output data-range-suffix="%"&gt;
+      &lt;input type="range" id="doc-rg-discount" class="form-range" min="0" max="50" step="5" value="15" aria-describedby="doc-rg-discount-help"&gt;
+      &lt;output aria-hidden="true"&gt;15%&lt;/output&gt;
+    &lt;/div&gt;
+    &lt;p class="form-help" id="doc-rg-discount-help"&gt;In steps of five percent, up to half off.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-range-output]');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="range-step" class="doc-subsection">
+      <h2 class="doc-subsection-title">Range and step</h2>
+      <p class="doc-section-desc">The step decides how precise the control can be, and it should match the precision the answer needs. A hundred one-unit steps is a slider nobody can land on; ten steps of ten always gives a usable answer. Keep <code>min</code> and <code>max</code> to the real limits rather than a comfortable round pair, and show them with <code>.form-range-scale</code> under the slider, so people know where the ends are before they drag to one.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: set the restock alert</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-rg-restock">Alert me when stock falls to (units)</label>
+              <div data-range-output>
+                <input type="range" id="doc-rg-restock" class="form-range" min="0" max="200" step="10" value="40">
+                <output aria-hidden="true">40</output>
+              </div>
+              <div class="form-range-scale" aria-hidden="true"><span>0</span><span>200</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-rg-restock"&gt;Alert me when stock falls to (units)&lt;/label&gt;
+    &lt;div data-range-output&gt;
+      &lt;input type="range" id="doc-rg-restock" class="form-range" min="0" max="200" step="10" value="40"&gt;
+      &lt;output aria-hidden="true"&gt;40&lt;/output&gt;
+    &lt;/div&gt;
+    &lt;div class="form-range-scale" aria-hidden="true"&gt;&lt;span&gt;0&lt;/span&gt;&lt;span&gt;200&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-range-output]');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="range-alt" class="doc-subsection">
+      <h2 class="doc-subsection-title">Pair it with a number field</h2>
+      <p class="doc-section-desc">WCAG requires that anything operated by dragging has an alternative that is not, and a slider is the textbook case. The arrow keys already satisfy it, but a number field is better still: a precise route for anyone who wants one, and a value you can type, read out and copy. Put an <code>input[type=number]</code> in <code>[data-range-output]</code> instead of the output and the library keeps the two in step both ways; leaving the field puts the nearest value the slider can take back in it.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: drag, or type 1250</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-rg-slider">Free shipping on orders over</label>
+              <div data-range-output>
+                <input type="range" id="doc-rg-slider" class="form-range" min="0" max="2000" step="50" value="750" aria-describedby="doc-rg-scale">
+                <div class="input-group">
+                  <span class="input-addon">$</span>
+                  <input type="number" class="form-input" min="0" max="2000" step="50" value="750" aria-label="Free shipping threshold in dollars">
+                </div>
+              </div>
+              <div class="form-range-scale" id="doc-rg-scale"><span>$0</span><span>$2,000</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-rg-slider"&gt;Free shipping on orders over&lt;/label&gt;
+    &lt;div data-range-output&gt;
+      &lt;input type="range" id="doc-rg-slider" class="form-range" min="0" max="2000" step="50" value="750" aria-describedby="doc-rg-scale"&gt;
+      &lt;div class="input-group"&gt;
+        &lt;span class="input-addon"&gt;$&lt;/span&gt;
+        &lt;input type="number" class="form-input" min="0" max="2000" step="50" value="750" aria-label="Free shipping threshold in dollars"&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="form-range-scale" id="doc-rg-scale"&gt;&lt;span&gt;$0&lt;/span&gt;&lt;span&gt;$2,000&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-range-output]');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="range-states" class="doc-subsection">
+      <h2 class="doc-subsection-title">Disabled</h2>
+      <p class="doc-section-desc">A disabled slider takes the disabled field colors and loses its pointer, so it no longer looks draggable. Say why it is unavailable next to it, as for any disabled field. The fill follows the text direction, starting from the right in right-to-left text.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: the slider does not move</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-rg-dis">Wholesale discount (%)</label>
+              <div data-range-output data-range-suffix="%">
+                <input type="range" id="doc-rg-dis" class="form-range" min="0" max="40" step="5" value="20" disabled aria-describedby="doc-rg-dis-help">
+                <output aria-hidden="true">20%</output>
+              </div>
+              <p class="form-help" id="doc-rg-dis-help">Set by Priya Shah in Accounts for each wholesale customer.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-rg-dis"&gt;Wholesale discount (%)&lt;/label&gt;
+    &lt;div data-range-output data-range-suffix="%"&gt;
+      &lt;input type="range" id="doc-rg-dis" class="form-range" min="0" max="40" step="5" value="20" disabled aria-describedby="doc-rg-dis-help"&gt;
+      &lt;output aria-hidden="true"&gt;20%&lt;/output&gt;
+    &lt;/div&gt;
+    &lt;p class="form-help" id="doc-rg-dis-help"&gt;Set by Priya Shah in Accounts for each wholesale customer.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-range-output]');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="range-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The native element brings the whole keyboard contract: arrow keys step by one, <kbd>Page Up</kbd> and <kbd>Page Down</kbd> move in larger jumps, <kbd>Home</kbd> and <kbd>End</kbd> go to the ends, and the current value, minimum and maximum are announced without any ARIA of ours. That is why the library styles the track and thumb rather than building a slider out of divs. The thumb is 1.25rem in a 1.5rem control, so it meets the 24-pixel target size.</p>
+    <p class="doc-section-desc">Two things are left to you. Label it, since a slider with no label announces a number and no question. And if the units are not obvious from the number alone, put them in the label, as in "Holiday discount (%)", because the visible unit on the output is hidden from screen readers along with the number.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Classes</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;label class="form-label" for="discount"&gt;Holiday discount (%)&lt;/label&gt;
+&lt;div data-range-output data-range-suffix="%"&gt;
+    &lt;input type="range" id="discount" class="form-range"
+           min="0" max="50" step="5" value="15"&gt;
+    &lt;output aria-hidden="true"&gt;15%&lt;/output&gt;
+&lt;/div&gt;
+&lt;div class="form-range-scale" aria-hidden="true"&gt;&lt;span&gt;0&lt;/span&gt;&lt;span&gt;50&lt;/span&gt;&lt;/div&gt;
+
+&lt;!-- a number field instead of the output: the two stay in step --&gt;
+&lt;div data-range-output&gt;
+    &lt;input type="range" class="form-range" …&gt;
+    &lt;input type="number" class="form-input" aria-label="…"&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<section id="range-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">The slider is a native range input, so its keys come from the browser. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Range keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></th><td class="desc">Increases the value by one step. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></th><td class="desc">Decreases the value by one step. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>PageUp</kbd> <span class="doc-kb-or">or</span> <kbd>PageDown</kbd></th><td class="desc">Moves the value in larger jumps. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Home</kbd> <span class="doc-kb-or">or</span> <kbd>End</kbd></th><td class="desc">Moves the value to the minimum or the maximum. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="range-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Range Slider classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.form-range</code></td><td>Component</td><td class="desc">A native range slider.</td></tr>
+        <tr><td><code>.form-range-scale</code></td><td>Component</td><td class="desc"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="range-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;form-group&quot;></code>
+          <span class="anatomy-role">One field and everything belonging to it: label, control, help, error.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;label class=&quot;form-label&quot;></code>
+            <span class="anatomy-role">The label; connect it to its control with <code>for</code>.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div data-range-output data-range-suffix></code>
+            <span class="anatomy-role">Wrapper that keeps the output in step with the slider.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;input class=&quot;form-range&quot;></code>
+              <span class="anatomy-role">A native range slider.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;output></code>
+              <span class="anatomy-role">Shows the current value; the library keeps it in step.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;p class=&quot;form-help&quot;></code>
+            <span class="anatomy-role">Guidance shown under the control.</span>
+          </div>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="range-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="range-js--form-range" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>.form-range</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('input.form-range');</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+  <div id="range-js-data-range-output" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>data-range-output</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-range-output]');</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-range-output</code></td><td>Option</td><td class="desc">Keeps the output inside the wrapper in step with the range input.</td></tr>
+        <tr><td><code>data-range-prefix</code></td><td>Option</td><td class="desc">Text put before the shown value, such as $.</td></tr>
+        <tr><td><code>data-range-suffix</code></td><td>Option</td><td class="desc">Text put after the shown value, such as %.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/range.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Range%20Slider&amp;body=Page%3A%20Range%20Slider%20(%3Fpage%3Drange)%0ASource%3A%20docs%2Fsrc%2Fpages%2Frange.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=pin-input">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">PIN Input</span>
+      <span class="doc-pager-group">Pickers &amp; Rich Inputs</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=rating">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Rating</span>
+      <span class="doc-pager-group">Pickers &amp; Rich Inputs</span>
+    </a>
+</nav>
+</div>

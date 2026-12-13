@@ -1,0 +1,403 @@
+<section id="filter-bar" class="doc-section">
+  <h2 class="doc-section-title">Filter Bar &amp; Chips</h2>
+  <p class="doc-section-desc">The pattern that sits above a list: a search field, a few quick filters, the filters currently applied shown as removable chips, and how many records they leave. Most of it is composed from parts you already have — a <a href="inputs.html">search input</a>, a <a href="button-group.html">segmented button group</a>, a <a href="select.html">select</a> — and the chips are the piece this page adds. The quick filters are a segmented group rather than pills because they choose one value of the list's state; pills are navigation between places. What the pattern contributes is a rule: whatever is filtering the list must be visible above it.</p>
+  <p class="doc-section-desc">That rule is the whole point. A list narrowed by a filter somebody cannot see reads as a list with missing records, and the support call that follows is always "where did my data go". Chips answer it by naming every active filter and giving each one a way off.</p>
+  <p class="doc-section-desc">Below are Order Desk's orders. Search, choose a status or a region, or press Rush, and the list narrows, a chip names each filter and the count says how many are left. Take a chip off, or clear them all, and the list comes back.</p>
+  <div class="doc-example">
+    <div class="doc-example-header"><span class="doc-example-title">Order Desk: orders</span></div>
+    <div class="doc-example-preview">
+      <div class="stack-sm doc-fb-orders">
+        <div class="filter-bar">
+          <div class="form-search">
+            <span class="search-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg></span>
+            <input type="search" id="doc-fb-search" class="form-input form-input-sm" placeholder="Search orders" aria-label="Search orders">
+          </div>
+          <div class="btn-group" role="group" aria-label="Order status" data-segmented id="doc-fb-status">
+            <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="all">All</button>
+            <button type="button" class="btn btn-outline btn-sm" aria-pressed="true" value="open">Open</button>
+            <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="shipped">Shipped</button>
+          </div>
+          <label class="filter-field">Region
+            <select id="doc-fb-region" class="form-select" style="inline-size:8.5rem;">
+              <option value="">Any</option>
+              <option value="Northeast" selected>Northeast</option>
+              <option value="Central">Central</option>
+              <option value="Southwest">Southwest</option>
+              <option value="West">West</option>
+            </select>
+          </label>
+          <button type="button" id="doc-fb-rush" class="chip-toggle tint-orange" data-wz-toggle aria-pressed="false">Rush</button>
+          <div class="filter-chips" id="doc-fb-chips" role="group" aria-label="Active filters">
+            <span class="chip" data-value="status"><span class="chip-field">Status</span>Open<button type="button" class="chip-remove" data-wz-dismiss aria-label="Remove the Open status filter"></button></span>
+            <span class="chip" data-value="region"><span class="chip-field">Region</span>Northeast<button type="button" class="chip-remove" data-wz-dismiss aria-label="Remove the Northeast region filter"></button></span>
+            <button type="button" class="btn btn-ghost btn-sm" data-wz-clear-chips>Clear all</button>
+            <p class="filter-summary" id="doc-fb-count" aria-live="polite">Showing 2 of 8 orders</p>
+          </div>
+        </div>
+        <table class="table table-stacked" id="doc-fb-table">
+          <caption class="sr-only">Orders</caption>
+          <thead>
+            <tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Region</th><th scope="col">Status</th><th scope="col" class="table-num">Total</th></tr>
+          </thead>
+          <tbody>
+            <tr data-status="open" data-region="Southwest" data-rush class="hidden"><td data-label="Order" class="text-nowrap">WZ-2026-0041 <span class="badge badge-sm badge-orange">Rush</span></td><td data-label="Customer">Leila Ahmed</td><td data-label="Region">Southwest</td><td data-label="Status"><span class="badge badge-blue">Open</span></td><td data-label="Total" class="table-num">$84.00</td></tr>
+            <tr data-status="open" data-region="Northeast" data-rush><td data-label="Order" class="text-nowrap">WZ-2026-0042 <span class="badge badge-sm badge-orange">Rush</span></td><td data-label="Customer">Daniel Bishop</td><td data-label="Region">Northeast</td><td data-label="Status"><span class="badge badge-blue">Open</span></td><td data-label="Total" class="table-num">$129.50</td></tr>
+            <tr data-status="shipped" data-region="Northeast" class="hidden"><td data-label="Order" class="text-nowrap">WZ-2026-0043</td><td data-label="Customer">Sana Chowdhury</td><td data-label="Region">Northeast</td><td data-label="Status"><span class="badge badge-green">Shipped</span></td><td data-label="Total" class="table-num">$46.20</td></tr>
+            <tr data-status="open" data-region="Central" class="hidden"><td data-label="Order" class="text-nowrap">WZ-2026-0044</td><td data-label="Customer">Rosa Delgado</td><td data-label="Region">Central</td><td data-label="Status"><span class="badge badge-blue">Open</span></td><td data-label="Total" class="table-num">$212.00</td></tr>
+            <tr data-status="open" data-region="Northeast"><td data-label="Order" class="text-nowrap">WZ-2026-0045</td><td data-label="Customer">Kate Evans</td><td data-label="Region">Northeast</td><td data-label="Status"><span class="badge badge-blue">Open</span></td><td data-label="Total" class="table-num">$58.75</td></tr>
+            <tr data-status="shipped" data-region="West" data-rush class="hidden"><td data-label="Order" class="text-nowrap">WZ-2026-0046 <span class="badge badge-sm badge-orange">Rush</span></td><td data-label="Customer">Leila Ahmed</td><td data-label="Region">West</td><td data-label="Status"><span class="badge badge-green">Shipped</span></td><td data-label="Total" class="table-num">$99.00</td></tr>
+            <tr data-status="shipped" data-region="Northeast" class="hidden"><td data-label="Order" class="text-nowrap">WZ-2026-0047</td><td data-label="Customer">Daniel Bishop</td><td data-label="Region">Northeast</td><td data-label="Status"><span class="badge badge-green">Shipped</span></td><td data-label="Total" class="table-num">$31.40</td></tr>
+            <tr data-status="open" data-region="Central" data-rush class="hidden"><td data-label="Order" class="text-nowrap">WZ-2026-0048 <span class="badge badge-sm badge-orange">Rush</span></td><td data-label="Customer">Kate Evans</td><td data-label="Region">Central</td><td data-label="Status"><span class="badge badge-blue">Open</span></td><td data-label="Total" class="table-num">$150.00</td></tr>
+          </tbody>
+        </table>
+        <div class="empty-state hidden" id="doc-fb-empty">
+          <p class="empty-title">No orders match these filters</p>
+          <p class="empty-description">Take a filter off above, or clear them all to see every order.</p>
+          <div class="empty-actions"><button type="button" class="btn btn-outline btn-sm" data-wz-clear-chips="#doc-fb-chips">Clear all filters</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="doc-example-code visible"><pre data-sample="keep">&lt;div class="filter-bar"&gt;
+    &lt;div class="form-search"&gt;…search input…&lt;/div&gt;
+    &lt;div class="btn-group" role="group" aria-label="Order status" data-segmented&gt;…&lt;/div&gt;
+    &lt;label class="filter-field"&gt;Region &lt;select class="form-select"&gt;…&lt;/select&gt;&lt;/label&gt;
+    &lt;button type="button" class="chip-toggle tint-orange" data-wz-toggle aria-pressed="false"&gt;Rush&lt;/button&gt;
+    &lt;div class="filter-chips" role="group" aria-label="Active filters"&gt;
+        &lt;span class="chip" data-value="region"&gt;&lt;span class="chip-field"&gt;Region&lt;/span&gt;Northeast
+            &lt;button type="button" class="chip-remove" data-wz-dismiss
+                    aria-label="Remove the Northeast region filter"&gt;&lt;/button&gt;
+        &lt;/span&gt;
+        &lt;button type="button" class="btn btn-ghost btn-sm" data-wz-clear-chips&gt;Clear all&lt;/button&gt;
+        &lt;p class="filter-summary" aria-live="polite"&gt;Showing 2 of 8 orders&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  const chips = document.querySelector('.filter-chips');
+  /* one filter came off: detail.value is the chip's data-value */
+  chips.addEventListener('webzicon:chip-remove', (e) =&gt; resetFilter(e.detail.value));
+  /* Clear all: every value at once */
+  chips.addEventListener('webzicon:chips-clear', (e) =&gt; e.detail.values.forEach(resetFilter));
+&lt;/script&gt;</pre></div>
+  </div>
+  <div id="filter-bar-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a filter bar above any list or table that people narrow down, so every active filter is named and can be removed. A single search box is enough for a short list. Add quick filters and chips once there is more than one way to narrow it.</p>
+    <p class="doc-section-desc">Use one size for everything in the bar. The quick filters and the buttons beside the search are usually the small size (<code>.btn-sm</code>, <code>.form-select-sm</code>), so give the search <code>.form-input-sm</code> too. The small input is exactly as tall as a small button, so the row lines up and the search doesn't tower over the controls next to it. A <code>.filter-field</code> select and a pressable chip in the bar take the same height on their own. A <a href="button-group.html#bg-radio">segmented control</a> has no small size, because each option keeps a 24 px touch target; its selection pill is about as tall as a small button, so the small search still looks right beside it.</p>
+    <p class="doc-section-desc">A chip is for a filter someone can take off. A fixed label on a record is a <a href="badges.html">badge</a> (the <a href="badges.html#badge-family">Badges</a> page sets badges, chips and tags side by side), and values entered into a form field as a set belong in a <a href="tag-input.html">tag input</a> or a <a href="multi-select.html">multi-select</a>. If choosing changes which panel is shown rather than narrowing one list, use <a href="tabs.html">tabs</a>.</p>
+  </div>
+
+  <div id="fb-chips" class="doc-subsection">
+    <h2 class="doc-subsection-title">The chips are the state</h2>
+    <p class="doc-section-desc">Show one chip per applied filter and let it name the value: "Northeast", "Rush only", "Last 30 days". When the value alone could mean several things, put the field before it in a <code>.chip-field</code>, which is drawn lighter than the value, so the chip reads "Region <strong>Northeast</strong>" and "Carrier <strong>UPS</strong>" rather than leaving someone to guess which list of names "UPS" came from.</p>
+    <p class="doc-section-desc">Every chip needs a remove button whose label says what it removes, since a row of buttons all called "Remove" is useless to anyone hearing them out of context. The button draws its own cross, so leave it empty. With <code>data-wz-dismiss</code> on it, the library takes the chip off and handles the rest. It fires <code>webzicon:chip-remove</code> on the chip first, carrying the chip's <code>data-value</code>, so your code re-runs the filter from that event. It moves focus to the next chip's button, or the one before, so a keyboard user is never dropped at the top of the page. When no chip is left, focus goes to the search in the filter bar, or to whatever <code>data-chips-return</code> on the row names. The chips that are left slide into the gap rather than jumping.</p>
+    <p class="doc-section-desc">Add a way to clear everything at once when more than a couple of filters can be active. Removing six chips one at a time to get back to a full list is the sort of small friction that makes people reload the page instead. A button with <code>data-wz-clear-chips</code> in the row does it, firing one <code>webzicon:chips-clear</code> with every value. It hides itself once the last chip has gone, and a row left with no chips and no count hides too. A Clear all button outside the row, such as the one in an <a href="empty-states.html">empty state</a>, names the row instead: <code>data-wz-clear-chips="#order-chips"</code>.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Fields, values and Clear all</span></div>
+      <div class="doc-example-preview" data-anatomy>
+        <div class="filter-bar">
+          <div class="form-search">
+            <span class="search-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg></span>
+            <input type="search" class="form-input form-input-sm" placeholder="Search orders" aria-label="Search orders">
+          </div>
+          <div class="filter-chips" role="group" aria-label="Active filters">
+            <span class="chip" data-value="region"><span class="chip-field">Region</span>Northeast<button type="button" class="chip-remove" data-wz-dismiss aria-label="Remove the Northeast region filter"></button></span>
+            <span class="chip" data-value="carrier"><span class="chip-field">Carrier</span>UPS<button type="button" class="chip-remove" data-wz-dismiss aria-label="Remove the UPS carrier filter"></button></span>
+            <span class="chip" data-value="placed">Last 30 days<button type="button" class="chip-remove" data-wz-dismiss aria-label="Remove the last-30-days filter"></button></span>
+            <span class="chip" data-value="backordered">Backordered<button type="button" class="chip-remove" data-wz-dismiss aria-label="Remove the backordered filter"></button></span>
+            <button type="button" class="btn btn-ghost btn-sm" data-wz-clear-chips>Clear all</button>
+            <p class="filter-summary" aria-live="polite">Showing 41 of 238 orders</p>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="fb-results" class="doc-subsection">
+    <h2 class="doc-subsection-title">Say how many</h2>
+    <p class="doc-section-desc">Print the count with the filters: "41 of 238" tells someone at a glance both how much they are looking at and how much they have excluded. A <code>.filter-summary</code> at the end of the chip row sits at the far end on a wide screen and takes a line of its own under the chips on a phone. The count is also the fastest way to notice a filter that matched nothing, which otherwise looks identical to a list that failed to load. Give an empty result its own <a href="empty-states.html">empty state</a> saying which filter to loosen, not a blank area; choose Shipped and Rush in the orders at the top of the page to see one.</p>
+    <div class="doc-callout doc-callout-info">
+      <div>Filtering changes the list without moving focus, so a screen-reader user gets no signal that anything happened. Make the count a polite live region (<code>aria-live="polite"</code> on the <code>.filter-summary</code>) and it is announced after each change. That one attribute makes the whole pattern usable.</div>
+    </div>
+  </div>
+
+  <div id="fb-more" class="doc-subsection">
+    <h2 class="doc-subsection-title">More filters, and a phone</h2>
+    <p class="doc-section-desc">A bar holds three or four quick filters before it wraps into a wall of controls, and on a phone it holds fewer. Keep the search and the one filter people use most in the bar, and put the rest behind a Filters button that opens a <a href="drawer.html">drawer</a>. Show how many are applied on the button, and name it with the count too ("Filters, 2 applied"), since a badge alone is not read out. The chips still show every filter, wherever it was set, so nothing hides in the drawer.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">A Filters button and a drawer</span></div>
+      <div class="doc-example-preview">
+        <div class="filter-bar">
+          <div class="form-search">
+            <span class="search-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg></span>
+            <input type="search" id="doc-fb-more-search" class="form-input form-input-sm" placeholder="Search orders" aria-label="Search orders">
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" data-modal-open="doc-fb-drawer" id="doc-fb-more-open" aria-label="Filters, 2 applied"><span class="icon icon-filter" aria-hidden="true"></span>Filters <span class="badge badge-blue badge-sm" id="doc-fb-more-count" aria-hidden="true">2</span></button>
+          <div class="filter-chips" id="doc-fb-more-chips" role="group" aria-label="Active filters">
+            <span class="chip" data-value="UPS"><span class="chip-field">Carrier</span>UPS<button type="button" class="chip-remove" data-wz-dismiss aria-label="Remove the UPS carrier filter"></button></span>
+            <span class="chip" data-value="FedEx"><span class="chip-field">Carrier</span>FedEx<button type="button" class="chip-remove" data-wz-dismiss aria-label="Remove the FedEx carrier filter"></button></span>
+            <button type="button" class="btn btn-ghost btn-sm" data-wz-clear-chips>Clear all</button>
+          </div>
+        </div>
+        <div id="doc-fb-drawer" class="drawer-backdrop hidden">
+          <div class="drawer">
+            <div class="drawer-header">
+              <h2 class="drawer-title" id="doc-fb-drawer-title">Filter orders</h2>
+              <button type="button" class="btn-icon btn-sm" aria-label="Close the filter panel" data-modal-close><span class="icon icon-close" aria-hidden="true"></span></button>
+            </div>
+            <form id="doc-fb-drawer-form">
+              <div class="drawer-body stack">
+                <fieldset class="form-fieldset">
+                  <legend class="form-legend">Carrier</legend>
+                  <div class="stack-sm">
+                    <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" name="carrier" value="UPS" data-autofocus checked> UPS</label>
+                    <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" name="carrier" value="FedEx" checked> FedEx</label>
+                    <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" name="carrier" value="USPS"> USPS</label>
+                  </div>
+                </fieldset>
+              </div>
+              <div class="drawer-footer">
+                <button type="button" class="btn btn-ghost" data-modal-close>Cancel</button>
+                <button type="submit" class="btn btn-primary">Apply filters</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="fb-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Label the search field even when a magnifying glass makes its purpose obvious; <code>.sr-only</code> or an <code>aria-label</code> is enough. Give the segmented group a <code>role="group"</code> and a name, so the options are heard as one choice rather than loose buttons, and do the same for the chip row ("Active filters"), so someone moving through it knows where the chips begin and end. Name every chip's remove button after the filter it drops. The button's visible circle is 20 px, but it answers to a 24 px target, so it meets the minimum target size without making the chip taller.</p>
+    <p class="doc-section-desc">A pressed chip shows a check as well as its fill, so the state never rests on color alone. Do not filter on every keystroke without saying so. A list that reorders itself while somebody is still typing is disorienting for anyone using a magnifier, and it produces a stream of live-region announcements. Debounce it, and announce the settled count rather than each intermediate one; the orders at the top of the page wait a quarter of a second after the last key.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Classes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;div class="filter-bar"&gt;
+    &lt;label class="sr-only" for="q"&gt;Search orders&lt;/label&gt;
+    &lt;div class="form-search"&gt;
+        &lt;span class="search-icon" aria-hidden="true"&gt;…&lt;/span&gt;
+        &lt;input type="search" id="q" class="form-input form-input-sm"&gt;
+    &lt;/div&gt;
+    &lt;div class="btn-group" role="group" aria-label="Status" data-segmented&gt;…&lt;/div&gt;
+    &lt;div class="filter-chips" role="group" aria-label="Active filters"
+         data-chips-return="#q"&gt;
+        &lt;span class="chip" data-value="northeast"&gt;Northeast
+            &lt;button type="button" class="chip-remove" data-wz-dismiss
+                    aria-label="Remove the Northeast region filter"&gt;&lt;/button&gt;
+        &lt;/span&gt;
+        &lt;button type="button" class="btn btn-ghost btn-sm" data-wz-clear-chips&gt;Clear all&lt;/button&gt;
+        &lt;p class="filter-summary" aria-live="polite"&gt;Showing 41 of 238 orders&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</pre></div>
+    </div>
+  </div>
+  <div id="filter-parts" class="doc-subsection">
+    <h2 class="doc-subsection-title">Labeled selects, pressable chips and counts</h2>
+    <p class="doc-section-desc">Three small parts for a filter bar. A <code>.filter-field</code> puts a short label beside a compact select, so a row of filters reads "Carrier: Any" without a form layout around it. A <code>.form-select</code> inside it draws a list that matches the rest of the app; give it a width, so it does not change size with its value; a <a href="dropdowns.html">dropdown</a> or <a href="multi-select.html">multi-select</a> placed directly inside it gets the same compact trigger.</p>
+    <p class="doc-section-desc">A <code>.chip-toggle</code> is a button whose <code>aria-pressed</code> carries the state, for a filter that is simply on or off, such as rush orders only. Add <code>data-wz-toggle</code> and the library flips it on click and fires <code>webzicon:toggle-change</code> (a framework can set it itself instead). Pressed, it shows a check and fills; with a <code>.tint-&lt;hue&gt;</code> class it fills with that color, which suits filters that are themselves color-coded. A <code>.count-chip</code> is a compact label and number, such as "Overdue 3", smaller than a stat card and tintable the same way. A removable <code>.chip</code> takes a tint too, on the chip or on its <code>.filter-chips</code> row.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Preview — the chips toggle</span></div>
+      <div class="doc-example-preview">
+        <div class="filter-bar">
+          <label class="filter-field">Carrier
+            <select class="form-select" style="inline-size:7rem;"><option>Any</option><option>UPS</option><option>FedEx</option><option>USPS</option></select>
+          </label>
+          <div class="cluster-sm" role="group" aria-label="Order flags">
+            <button type="button" class="chip-toggle tint-orange" data-wz-toggle aria-pressed="true">Rush</button>
+            <button type="button" class="chip-toggle tint-amber" data-wz-toggle aria-pressed="false">Backordered</button>
+            <button type="button" class="chip-toggle tint-sky" data-wz-toggle aria-pressed="false">Gift</button>
+          </div>
+          <span class="count-chip tint-red">Overdue <span class="count-chip-value">3</span></span>
+          <span class="count-chip">Open <span class="count-chip-value">24</span></span>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    function make(tag, cls, text) {
+      var node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text) node.textContent = text;
+      return node;
+    }
+    /* a chip with an optional field before its value */
+    function chip(key, field, value, label) {
+      var node = make('span', 'chip');
+      node.setAttribute('data-value', key);
+      if (field) node.appendChild(make('span', 'chip-field', field));
+      node.appendChild(document.createTextNode(value));
+      var btn = make('button', 'chip-remove');
+      btn.type = 'button';
+      btn.setAttribute('data-wz-dismiss', '');
+      btn.setAttribute('aria-label', label);
+      node.appendChild(btn);
+      return node;
+    }
+
+    /* the orders at the top: the controls hold the state, the chips name
+       it, and taking a chip off puts its control back */
+    var search = document.getElementById('doc-fb-search');
+    if (search) {
+      var status = document.getElementById('doc-fb-status');
+      var region = document.getElementById('doc-fb-region');
+      var rush = document.getElementById('doc-fb-rush');
+      var row = document.getElementById('doc-fb-chips');
+      var clear = row.querySelector('[data-wz-clear-chips]');
+      var count = document.getElementById('doc-fb-count');
+      var table = document.getElementById('doc-fb-table');
+      var empty = document.getElementById('doc-fb-empty');
+      var rows = Array.prototype.slice.call(table.tBodies[0].rows);
+      var state = function () {
+        var pressed = status.querySelector('[aria-pressed="true"]');
+        return {
+          q: search.value.trim(),
+          status: pressed ? pressed.value : 'all',
+          region: region.value,
+          rush: rush.getAttribute('aria-pressed') === 'true',
+        };
+      };
+      var wanted = function (s) {
+        var out = {};
+        if (s.q) out.q = ['Search', '“' + s.q + '”', 'Remove the search for ' + s.q];
+        if (s.status !== 'all') {
+          var word = s.status === 'open' ? 'Open' : 'Shipped';
+          out.status = ['Status', word, 'Remove the ' + word + ' status filter'];
+        }
+        if (s.region) out.region = ['Region', s.region, 'Remove the ' + s.region + ' region filter'];
+        if (s.rush) out.rush = ['', 'Rush only', 'Remove the rush-only filter'];
+        return out;
+      };
+      var filter = function () {
+        var s = state();
+        var q = s.q.toLowerCase();
+        var shown = 0;
+        rows.forEach(function (tr) {
+          var ok = (s.status === 'all' || tr.getAttribute('data-status') === s.status)
+            && (!s.region || tr.getAttribute('data-region') === s.region)
+            && (!s.rush || tr.hasAttribute('data-rush'))
+            && (!q || tr.textContent.toLowerCase().indexOf(q) !== -1);
+          tr.classList.toggle('hidden', !ok);
+          if (ok) shown += 1;
+        });
+        table.classList.toggle('hidden', shown === 0);
+        empty.classList.toggle('hidden', shown !== 0);
+        count.textContent = 'Showing ' + shown + ' of ' + rows.length + ' orders';
+      };
+      /* the chips keep the controls' order: a new one goes before the first
+         chip that comes after it, or before Clear all */
+      var order = ['q', 'status', 'region', 'rush'];
+      var later = function (key) {
+        var after = order.slice(order.indexOf(key) + 1);
+        for (var i = 0; i < after.length; i += 1) {
+          var next = row.querySelector('.chip[data-value="' + after[i] + '"]:not(.is-dismissing)');
+          if (next) return next;
+        }
+        return clear;
+      };
+      /* add, rename or drop chips to match the controls; a chip already on
+         its way out is left to the library. Quiet while several controls
+         are put back at once, so a half-reset state never adds a chip. */
+      var quiet = false;
+      var sync = function () {
+        if (quiet) return;
+        var want = wanted(state());
+        order.forEach(function (key) {
+          var have = row.querySelector('.chip[data-value="' + key + '"]:not(.is-dismissing)');
+          var w = want[key];
+          if (!w && have) have.remove();
+          /* a chip that already says the same is left alone, so a focus
+             on its button stays put */
+          if (w && !(have && have.querySelector('.chip-remove').getAttribute('aria-label') === w[2])) {
+            var fresh = chip(key, w[0], w[1], w[2]);
+            if (have) row.replaceChild(fresh, have);
+            else row.insertBefore(fresh, later(key));
+          }
+        });
+        filter();
+      };
+      var reset = function (key) {
+        if (key === 'q') search.value = '';
+        if (key === 'status') {
+          /* the segmented group takes focus to the option clicked; the
+             library has already passed it to the next chip, so keep it there */
+          var keep = document.activeElement;
+          status.querySelector('[value="all"]').click();
+          if (keep && keep !== document.activeElement && keep.isConnected) keep.focus();
+        }
+        if (key === 'region') region.value = '';
+        if (key === 'rush') rush.setAttribute('aria-pressed', 'false');
+      };
+      var timer;
+      search.addEventListener('input', function () {
+        clearTimeout(timer);
+        timer = setTimeout(sync, 250);
+      });
+      status.addEventListener('webzicon:segment-change', sync);
+      region.addEventListener('change', sync);
+      rush.addEventListener('webzicon:toggle-change', sync);
+      /* put the controls back once the library has started the chip's
+         fade, so the sync above leaves the fading chip alone */
+      row.addEventListener('webzicon:chip-remove', function (e) {
+        var key = e.detail.value;
+        queueMicrotask(function () {
+          if (e.defaultPrevented) return;
+          quiet = true;
+          reset(key);
+          quiet = false;
+          sync();
+        });
+      });
+      row.addEventListener('webzicon:chips-clear', function (e) {
+        var keys = e.detail.values;
+        queueMicrotask(function () {
+          if (e.defaultPrevented) return;
+          quiet = true;
+          keys.forEach(reset);
+          quiet = false;
+          sync();
+        });
+      });
+    }
+
+    /* the Filters button: the drawer sets the carriers, the chips name them */
+    var form = document.getElementById('doc-fb-drawer-form');
+    if (form) {
+      var moreRow = document.getElementById('doc-fb-more-chips');
+      var moreClear = moreRow.querySelector('[data-wz-clear-chips]');
+      var opener = document.getElementById('doc-fb-more-open');
+      var badge = document.getElementById('doc-fb-more-count');
+      var boxes = Array.prototype.slice.call(form.querySelectorAll('input[name="carrier"]'));
+      var tally = function () {
+        var n = boxes.filter(function (b) { return b.checked; }).length;
+        badge.textContent = String(n);
+        badge.classList.toggle('hidden', n === 0);
+        opener.setAttribute('aria-label', n ? 'Filters, ' + n + ' applied' : 'Filters');
+      };
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        moreRow.querySelectorAll('.chip:not(.is-dismissing)').forEach(function (c) { c.remove(); });
+        boxes.forEach(function (b) {
+          if (b.checked) moreRow.insertBefore(chip(b.value, 'Carrier', b.value, 'Remove the ' + b.value + ' carrier filter'), moreClear);
+        });
+        tally();
+        WebziconUI.drawer.close('doc-fb-drawer');
+      });
+      moreRow.addEventListener('webzicon:chip-remove', function (e) {
+        boxes.forEach(function (b) { if (b.value === e.detail.value) b.checked = false; });
+        tally();
+      });
+      moreRow.addEventListener('webzicon:chips-clear', function () {
+        boxes.forEach(function (b) { b.checked = false; });
+        tally();
+      });
+    }
+  });
+</script>

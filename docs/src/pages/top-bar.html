@@ -1,0 +1,168 @@
+<section id="top-bar" class="doc-section">
+  <h2 class="doc-section-title">Top Bar</h2>
+  <p class="doc-section-desc">The fixed strip across the top of an application, beside the <a href="sidebar.html">sidebar</a> and above the content. It carries whatever has to be reachable from every screen, such as where you are, the account and a search, and nothing else. It is not the <a href="page-header.html">page header</a>: that belongs to the page and scrolls with it, while this belongs to the application and stays put.</p>
+
+  <div id="top-bar-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use the top bar for the few things that must be reachable from every screen of an application, such as where you are, the account and a search. It sits beside a <a href="sidebar.html">sidebar</a> inside the <a href="app-shell.html">app shell</a> and stays put while the content scrolls.</p>
+    <p class="doc-section-desc">Anything that belongs to one page, such as its title and its actions, goes in that page's <a href="page-header.html">page header</a> instead, next to the thing it acts on. For a public site with a handful of destinations and no sidebar, a <a href="navbar.html">navbar</a> carries the brand and the primary links in one strip.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="tp-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">A title at the start and actions at the end. Keep the actions to the few that are truly global; anything specific to the page belongs in its own header. The avatar opens the account menu, an <a href="menu.html">action menu</a> with <code>data-menu-align="end"</code> so its list lines up with the end of the bar. On a phone the title gives way first: it ends in an ellipsis while the actions keep their size.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: open the account menu</span></div>
+        <div class="doc-example-preview doc-preview-flush">
+          <div class="top-bar">
+            <span class="top-bar-title">Orders</span>
+            <div class="cluster-sm">
+              <button type="button" class="btn-icon" aria-label="Search" data-tooltip-title="Search" data-tooltip="Find an order, customer or product.">
+                <span class="icon icon-search" aria-hidden="true"></span>
+              </button>
+              <div class="menu" data-menu data-menu-align="end">
+                <button type="button" class="avatar avatar-sm menu-trigger"><span aria-hidden="true">AM</span><span class="sr-only">Account menu for Alex Morgan</span></button>
+                <div class="menu-list hidden">
+                  <button type="button" class="menu-item">Profile</button>
+                  <button type="button" class="menu-item">Preferences</button>
+                  <div class="menu-separator" role="separator"></div>
+                  <button type="button" class="menu-item">Sign out</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="tp-notify" class="doc-subsection">
+      <h2 class="doc-subsection-title">Notifications</h2>
+      <p class="doc-section-desc">A bell with an unread count is a <a href="badges.html#badge-count">notification badge</a>: a <code>.badge-anchor</code> around the button and a <code>.notification-badge</code> bubble in its corner. The bubble is visual only, so put the real count in the button's label, "Notifications, 3 unread", and update the label when the count changes.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: open the notifications to mark them read</span></div>
+        <div class="doc-example-preview doc-preview-flush">
+          <div class="top-bar">
+            <span class="top-bar-title">Returns</span>
+            <div class="cluster-sm">
+              <span class="badge-anchor">
+                <button type="button" class="btn-icon" id="doc-tb-bell" aria-label="Notifications, 3 unread">
+                  <span class="icon icon-notification" aria-hidden="true"></span>
+                </button>
+                <span class="notification-badge" id="doc-tb-count" aria-hidden="true">3</span>
+              </span>
+              <span class="avatar avatar-sm" role="img" aria-label="Signed in as Maria Alvarez">MA</span>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tp-context" class="doc-subsection">
+    <h2 class="doc-subsection-title">What the title should say</h2>
+    <p class="doc-section-desc">The title is orientation, so it should name the section rather than repeat the application's name; somebody already knows which system they opened, and "Order Desk" on every screen tells them nothing about where they are. Where the sidebar already names the section, the bar can carry the working context instead: which warehouse, which store, which environment. Put an environment badge before the name, so a narrow screen cuts the name and never the warning.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: switch the warehouse</span></div>
+      <div class="doc-example-preview doc-preview-flush">
+        <div class="top-bar">
+          <span class="top-bar-title"><span class="badge badge-amber badge-sm">Training</span> <span id="doc-tb-place">Portland warehouse</span></span>
+          <div class="cluster-sm">
+            <button type="button" class="btn btn-outline btn-sm" id="doc-tb-switch">Switch warehouse</button>
+            <span class="avatar avatar-sm" role="img" aria-label="Signed in as Dana Mitchell">DM</span>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <div class="doc-callout doc-callout-info">
+      <div>An environment badge in the top bar is one of the cheapest safeguards there is. A training or staging system that looks identical to production is how real records get edited by mistake, and a colored label on every screen costs nothing.</div>
+    </div>
+  </div>
+
+  <div id="tb-zoned" class="doc-subsection">
+    <h2 class="doc-subsection-title">Three zones: start, center, end</h2>
+    <p class="doc-section-desc">Add <code>.top-bar-zoned</code> and place the content in <code>.zone-start</code>, <code>.zone-center</code> and <code>.zone-end</code>: the brand at the start, a search field centered in the middle however wide the start and end are, and actions at the end. The center takes its full <code>--zone-center-max</code> (36rem) when there is room and the start and end split what is left. On a smaller screen the center narrows, and moves a little off center, before the start drops below <code>--zone-start-min</code> (10rem, room for a logo and a short name) or the actions at the end are cut. On a phone the center drops to a second row of its own, so the search keeps its full width.</p>
+    <p class="doc-section-desc">Put the logo and the app's name in a <code>.top-bar-brand</code>, which can be a link home. The logo (an <code>svg</code>, an <code>img</code> or an <code>.icon</code>) keeps its size, 1.5rem square unless you set <code>--top-bar-brand-size</code>, the two stay on one line, and a name too long for the space ends in an ellipsis. A <code>.form-search</code> in the center fills it. <code>--top-bar-height</code> sets the bar's height, 3.5rem by default and 4rem here.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: type in the search, then narrow the window</span></div>
+      <div class="doc-example-preview doc-preview-flush">
+        <header class="top-bar top-bar-zoned" style="--top-bar-height:4rem;">
+          <div class="zone-start"><a class="top-bar-brand" href="#tb-zoned"><span class="icon icon-cart" aria-hidden="true"></span><span class="top-bar-title">Order Desk</span></a></div>
+          <div class="zone-center">
+            <div class="form-search">
+              <span class="search-icon" aria-hidden="true"><span class="icon icon-search"></span></span>
+              <input type="search" class="form-input" placeholder="Search orders, customers and products" aria-label="Search Order Desk">
+            </div>
+          </div>
+          <div class="zone-end">
+            <span class="badge-anchor">
+              <button type="button" class="btn-icon" aria-label="Notifications, 1 unread" data-tooltip-title="Notifications" data-tooltip="1 unread"><span class="icon icon-notification" aria-hidden="true"></span></button>
+              <span class="notification-badge" aria-hidden="true">1</span>
+            </span>
+            <div class="menu" data-menu data-menu-align="end">
+              <button type="button" class="avatar avatar-sm menu-trigger"><span aria-hidden="true">KL</span><span class="sr-only">Account menu for Kim Lee</span></button>
+              <div class="menu-list hidden">
+                <button type="button" class="menu-item">Profile</button>
+                <button type="button" class="menu-item">Sign out</button>
+              </div>
+            </div>
+          </div>
+        </header>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="tp-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The top bar is not a navigation landmark and not a heading; it is a band of controls. Do not mark the title as an <code>&lt;h1&gt;</code>: the page's own heading is the <code>h1</code>, and a persistent bar claiming that role gives every page in the application the same title as far as assistive technology is concerned.</p>
+    <p class="doc-section-desc">Every icon button in it needs a label, since a row of unlabeled icons is the least navigable thing on any screen. An avatar needs one too: "Signed in as Alex Morgan" when it stands alone. When it opens the account menu, hide the initials from screen readers and put "Account menu for Alex Morgan" in hidden text inside the button, so its name is the words rather than two letters, and a label that leaves out the visible letters does not confuse someone who speaks to their computer. Because the bar sits before the content in the document, it is one more reason a skip link is not optional in this layout.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Classes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;div class="top-bar"&gt;
+    &lt;span class="top-bar-title"&gt;Orders&lt;/span&gt;
+    &lt;div class="cluster-sm"&gt;
+        &lt;span class="badge-anchor"&gt;
+            &lt;button type="button" class="btn-icon"
+                    aria-label="Notifications, 3 unread"&gt;…&lt;/button&gt;
+            &lt;span class="notification-badge" aria-hidden="true"&gt;3&lt;/span&gt;
+        &lt;/span&gt;
+        &lt;div class="menu" data-menu data-menu-align="end"&gt;
+            &lt;button type="button" class="avatar avatar-sm menu-trigger"&gt;
+                &lt;span aria-hidden="true"&gt;AM&lt;/span&gt;
+                &lt;span class="sr-only"&gt;Account menu for Alex Morgan&lt;/span&gt;
+            &lt;/button&gt;
+            &lt;div class="menu-list hidden"&gt;…&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- the page's own h1 lives in the page header, not here --&gt;</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var bell = document.getElementById('doc-tb-bell');
+    var count = document.getElementById('doc-tb-count');
+    if (bell && count) {
+      bell.addEventListener('click', function () {
+        var none = count.classList.contains('hidden');
+        count.classList.toggle('hidden', !none);
+        bell.setAttribute('aria-label', none ? 'Notifications, 3 unread' : 'Notifications, none unread');
+      });
+    }
+    var place = document.getElementById('doc-tb-place');
+    var sw = document.getElementById('doc-tb-switch');
+    if (place && sw) {
+      var names = ['Portland warehouse', 'Reno warehouse', 'Columbus warehouse'];
+      sw.addEventListener('click', function () {
+        place.textContent = names[(names.indexOf(place.textContent) + 1) % names.length];
+      });
+    }
+  });
+</script>

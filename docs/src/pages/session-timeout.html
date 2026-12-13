@@ -1,0 +1,165 @@
+<section id="session-timeout" class="doc-section">
+  <h2 class="doc-section-title">Session Timeout</h2>
+  <p class="doc-section-desc">A warning before a server-side session expires, with a countdown and a way to stay signed in. Activity starts the clock again; shortly before the end a dialog says what will happen and counts down, and if nobody answers, your <code>onTimeout</code> runs once, usually a redirect to the sign-in page.</p>
+  <p class="doc-section-desc">It exists because being signed out silently is one of the worst things an application can do to somebody. They come back to a form they spent twenty minutes on, press Save, and lose all of it to a sign-in screen. The warning turns that into a moment they can recover from.</p>
+
+  <div id="session-timeout-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use the session timeout in any application whose server-side session expires after a period of inactivity, so nobody is signed out without warning halfway through a form. Start it once per page, after sign-in.</p>
+    <p class="doc-section-desc">It does not replace saving drafts as people work, which also covers a closed laptop. For any other yes-or-no question, use a <a href="confirm.html">confirm dialog</a>, and for a notice that applies to the whole site, such as planned maintenance, use a <a href="site-banner.html">site banner</a>.</p>
+  </div>
+
+  <div id="ss-try" class="doc-subsection">
+    <h2 class="doc-subsection-title">Try it</h2>
+    <p class="doc-section-desc">The demo runs on short timings: the warning comes after 5 seconds without a click, a key or a scroll, and gives you 20 seconds to answer. Start it and keep your hands off the page. Answer the warning with Stay signed in, Escape or Sign out now, or let it run out. Once it signs you out, it is finished: nothing on this page or any other starts it again until you press Start.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: a draft note on an Order Desk order</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-ss-demo">
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Note for order #1042, Leila Ahmed</h3></div>
+            <div class="card-body stack-sm">
+              <label class="form-label" for="doc-ss-note">Packing note</label>
+              <textarea id="doc-ss-note" class="form-textarea" rows="3">Gift wrap the reading lamp and leave the receipt out.</textarea>
+              <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" id="doc-ss-fail"> Make Stay signed in fail the first time</label>
+            </div>
+            <div class="card-footer cluster">
+              <button type="button" class="btn btn-primary btn-sm" id="doc-ss-start">Start the demo</button>
+              <button type="button" class="btn btn-outline btn-sm" id="doc-ss-stop" disabled>Stop</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">What happened</h3></div>
+            <div class="card-body" role="log" aria-label="Session events"><ol class="doc-ss-log" id="doc-ss-log"><li>Not started.</li></ol></div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">const session = WebziconUI.sessionTimeout.init({
+    timeout: 5000 + 20000,    // the demo's timings: 5 s idle, then 20 s to answer
+    warning: 20000,
+    onExtend: () =&gt; fetch('/api/session/extend', { method: 'POST' })
+        .then((r) =&gt; { if (!r.ok) throw new Error(r.status); }),
+    onTimeout: ({ reason }) =&gt; window.location.assign('/sign-in?expired=1'),
+});</pre></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="ss-timings" class="doc-subsection">
+      <h2 class="doc-subsection-title">How long to warn</h2>
+      <p class="doc-section-desc">The Web Content Accessibility Guidelines (WCAG) ask for at least twenty seconds and a way to extend. Two minutes, the default, is the practical minimum, because somebody may have stepped away from the desk and needs time to come back and read. Err generous: a longer warning costs nothing, and a short one costs the work somebody loses.</p>
+      <p class="doc-section-desc">The countdown runs to a fixed deadline, not by counting ticks. A browser slows the timers of a tab in the background, so a tab that wakes up after the deadline signs out at once rather than showing a warning for a session that is already gone.</p>
+    </div>
+
+    <div id="ss-server" class="doc-subsection">
+      <h2 class="doc-subsection-title">Keep the server in step</h2>
+      <p class="doc-section-desc"><code>onExtend</code> is where you actually extend the session on the server. Return its promise: Stay signed in then shows a spinner and waits, and if the request fails, the warning stays open and says so instead of telling the person they are safe. A dialog that closes without extending anything signs people out a minute later, having told them they were safe, which is worse than no warning.</p>
+      <p class="doc-section-desc">Activity restarts the clock on the page, but the server only knows about requests. Most applications talk to the server often enough that each request keeps the session, and the page's clock matches. A long form that someone types into for twenty minutes sends nothing, so the server ends the session while the page still thinks it is alive. Set <code>extendOnActivity</code> (in milliseconds, or <code>true</code> for every 5 minutes) and <code>onExtend</code> also runs while somebody works, at most that often. After your own requests, <code>session.reset()</code> restarts the page's clock.</p>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="ss-tabs" class="doc-subsection">
+      <h2 class="doc-subsection-title">Several tabs</h2>
+      <p class="doc-section-desc">People open an application in more than one tab, and the server has one session for all of them. Tabs of the same application share activity, a Stay signed in and the end over a <code>BroadcastChannel</code>, so working in one tab keeps the others from warning, and signing out in one signs out the rest. <code>channel</code> names the channel (<code>'webzicon-session'</code> by default), so two applications on one site keep apart; <code>false</code> keeps each tab on its own.</p>
+    </div>
+
+    <div id="ss-once" class="doc-subsection">
+      <h2 class="doc-subsection-title">It runs once</h2>
+      <p class="doc-section-desc">Once the session ends, by the countdown or by Sign out now, <code>onTimeout</code> runs and the handle is finished: activity no longer starts the clock, and the dialog never comes back. To begin again after a new sign-in, call <code>init</code> again. In an application that swaps pages without reloading, call <code>session.destroy()</code> when the person signs out, so nothing is left listening.</p>
+      <div class="doc-callout doc-callout-info">
+        <div>Save drafts as people work rather than relying on the warning to rescue them. A timeout dialog is the last line of defense; a form that keeps its answers through a sign-out is the actual fix, and it also covers the closed laptop and the flat battery.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ss-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The warning is an <code>alertdialog</code>, so it interrupts, which is right here and in few other places. Something is about to happen whether or not the person acts, and there is no version of that worth waiting politely to mention.</p>
+    <p class="doc-section-desc">Focus lands on Stay signed in, the safe choice, so pressing <kbd>Enter</kbd> or a switch keeps the session. <kbd>Escape</kbd> keeps it too: closing the warning is an answer, and the safe reading of it is "I'm still here". The countdown in the message is not read out every second, because a screen reader reciting the seconds would drown out the buttons; a hidden status line says the time left at one minute, 30 seconds and 10 seconds.</p>
+    <p class="doc-section-desc">Say what happens if nothing is done, in plain words. The default message is "You will be signed out in 1:45, and any changes you have not saved will be lost", which makes the decision obvious, where "Your session is about to expire" describes a state rather than a consequence. Change it with <code>message</code>, putting <code>{time}</code> where the countdown goes.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">API</span></div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">const session = WebziconUI.sessionTimeout.init({
+    timeout: 20 * 60 * 1000,          // idle time before the session ends
+    warning: 2 * 60 * 1000,           // the warning shows this long before the end
+    onExtend: () =&gt; fetch('/api/session/extend', { method: 'POST' }),
+    onTimeout: ({ reason }) =&gt; {      // 'timeout' or 'signout'; runs once
+        window.location.assign('/sign-in?expired=1');
+    },
+    extendOnActivity: 5 * 60 * 1000,  // also extend while somebody works (or true)
+    channel: 'order-desk-session',    // tabs that share the clock; false for none
+    title: 'Are you still there?',
+    message: 'You will be signed out in {time}, and any changes you have not saved will be lost.',
+    stayLabel: 'Stay signed in',
+    signOutLabel: 'Sign out now',     // false leaves the button out
+    extendError: 'We could not keep you signed in. Check your connection and try again.',
+});
+
+session.reset();    // after your own requests: start the clock again
+session.signOut();  // end now, as Sign out now does
+session.destroy();  // take it all away without running onTimeout</pre></div>
+    </div>
+    <p class="doc-section-desc">Tell people why they landed on the sign-in page. Someone who stepped away and comes back to a sign-in form, with no word about what happened, assumes something broke. The address above carries <code>expired=1</code>, and the sign-in page reads it and shows a short notice above the form. The <a href="../templates/sign-in.html?expired=1">Sign in template</a> does exactly that.</p>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var start = document.getElementById('doc-ss-start');
+    if (!start) return;
+    var stop = document.getElementById('doc-ss-stop');
+    var log = document.getElementById('doc-ss-log');
+    var failBox = document.getElementById('doc-ss-fail');
+    var session = null;
+    var failsLeft = 0;
+
+    function note(text) {
+      var li = document.createElement('li');
+      li.textContent = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit' }) + '  ' + text;
+      log.appendChild(li);
+      while (log.children.length > 6) log.removeChild(log.firstElementChild);
+    }
+    function finish() {
+      session = null;
+      start.disabled = false;
+      stop.disabled = true;
+    }
+    start.addEventListener('click', function () {
+      if (session) session.destroy();
+      log.replaceChildren();
+      failsLeft = failBox.checked ? 1 : 0;
+      session = WebziconUI.sessionTimeout.init({
+        timeout: 25000,
+        warning: 20000,
+        channel: 'webzicon-docs-demo',
+        onExtend: function () {
+          return new Promise(function (resolve, reject) {
+            setTimeout(function () {
+              if (failsLeft > 0) { failsLeft--; note('Stay signed in failed, so the warning stayed open.'); reject(new Error('demo')); return; }
+              note('Stayed signed in. The warning comes again after 5 seconds without activity.');
+              resolve();
+            }, 800);
+          });
+        },
+        onTimeout: function (detail) {
+          note(detail.reason === 'signout' ? 'Signed out with Sign out now. The demo is finished.' : 'Time ran out, so the session ended. The demo is finished.');
+          WebziconUI.toast.show(detail.reason === 'signout' ? 'You signed out (demo).' : 'Your session ended (demo).', { variant: 'info' });
+          finish();
+        },
+      });
+      start.disabled = true;
+      stop.disabled = false;
+      stop.focus();
+      note('Started. Keep your hands off the page for 5 seconds.');
+    });
+    stop.addEventListener('click', function () {
+      if (session) session.destroy();
+      note('Stopped.');
+      finish();
+      start.focus();
+    });
+    /* leaving this page ends the demo, so the warning never follows you */
+    WebziconDocs.leave(function () { if (session) session.destroy(); session = null; });
+  });
+</script>

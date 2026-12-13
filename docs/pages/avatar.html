@@ -1,0 +1,609 @@
+<div class="doc-content" data-slug="avatar" data-title="Avatar">
+  <h1 class="sr-only" tabindex="-1">Avatar — Webzicon UI documentation</h1>
+<section id="avatar" class="doc-section">
+  <h2 class="doc-section-title">Avatar</h2>
+  <p class="doc-requires"><span class="badge badge-green">CSS only</span><span>Link <code>webzicon-ui.css</code> — no JavaScript involved.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. Some variants on this page come from <a href="?page=packages#pkg-patterns">Application patterns</a> (<code>webzicon-patterns</code>). The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A small marker for a person or an organization — a photograph where one exists, initials where it does not. Its job is recognition at a glance in a list of many, which is also its limit: an avatar is never the label. Put the name beside it wherever there is room, and treat the circle as the thing that helps someone find the right row faster, not the thing that tells them whose row it is.</p>
+
+  <div id="avatar-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use an avatar beside a person's or an organization's name where people scan many of them: an assignee column, a comment thread, a member list. Use it when a photograph or initials help someone spot the right row, never as the only label.</p>
+    <p class="doc-section-desc">For a project, an application or a category, which has a symbol rather than initials, use the <a href="#avatar-icon-tile">icon tile</a> instead. To show whether something is online or available on its own, use a <a href="?page=status-dots">status dot</a> with a word. A status or category attached to a record is a <a href="?page=badges">badge</a>.</p>
+  </div>
+
+  <div id="av-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Initials and images</h2>
+    <p class="doc-section-desc">Initials are the reliable default: they need no upload and no network. Use one or two letters — three is unreadable at this size. For a photograph, put an <code>&lt;img&gt;</code> inside the <code>.avatar</code>: the library crops it to the circle whatever its shape, so a square photo of about twice the largest size you show (112 pixels for <code>.avatar-lg</code>) stays sharp on a high-resolution screen.</p>
+    <p class="doc-section-desc">Write the initials and the photo together, as every photo below is written, and the photo lies over the initials. If it fails to load, the initials show instead of a broken-image mark, with no script involved. An image needs real <code>alt</code> text if it is the only thing identifying the person, and empty <code>alt</code> if the name is right beside it, because "Photograph of Kim Lee, Kim Lee" is what the alternative sounds like.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Who has each order</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <ul class="list-group" aria-label="Orders and who has them">
+          <li class="list-group-item doc-av-row"><span class="doc-av-num">WZ-2026-0041</span><span class="doc-av-who">Leila Ahmed</span><span class="doc-av-person"><span class="avatar avatar-sm" aria-hidden="true">KL<img src="/images/people/kim-lee.webp" alt=""></span>Kim Lee</span></li>
+          <li class="list-group-item doc-av-row"><span class="doc-av-num">WZ-2026-0042</span><span class="doc-av-who">Daniel Bishop</span><span class="doc-av-person"><span class="avatar avatar-sm" aria-hidden="true">AM</span>Alex Morgan</span></li>
+          <li class="list-group-item doc-av-row"><span class="doc-av-num">WZ-2026-0043</span><span class="doc-av-who">Sana Chowdhury</span><span class="doc-av-person"><span class="avatar avatar-sm" aria-hidden="true">DM<img src="/images/people/dana-mitchell.webp" alt=""></span>Dana Mitchell</span></li>
+          <li class="list-group-item doc-av-row"><span class="doc-av-num">WZ-2026-0044</span><span class="doc-av-who">Rosa Delgado</span><span class="doc-av-person"><span class="avatar avatar-sm" aria-hidden="true">TB</span>Thomas Brennan</span></li>
+        </ul>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;ul class="list-group" aria-label="Orders and who has them"&gt;
+  &lt;li class="list-group-item doc-av-row"&gt;&lt;span class="doc-av-num"&gt;WZ-2026-0041&lt;/span&gt;&lt;span class="doc-av-who"&gt;Leila Ahmed&lt;/span&gt;&lt;span class="doc-av-person"&gt;&lt;span class="avatar avatar-sm" aria-hidden="true"&gt;KL&lt;img src="/images/people/kim-lee.webp" alt=""&gt;&lt;/span&gt;Kim Lee&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="list-group-item doc-av-row"&gt;&lt;span class="doc-av-num"&gt;WZ-2026-0042&lt;/span&gt;&lt;span class="doc-av-who"&gt;Daniel Bishop&lt;/span&gt;&lt;span class="doc-av-person"&gt;&lt;span class="avatar avatar-sm" aria-hidden="true"&gt;AM&lt;/span&gt;Alex Morgan&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="list-group-item doc-av-row"&gt;&lt;span class="doc-av-num"&gt;WZ-2026-0043&lt;/span&gt;&lt;span class="doc-av-who"&gt;Sana Chowdhury&lt;/span&gt;&lt;span class="doc-av-person"&gt;&lt;span class="avatar avatar-sm" aria-hidden="true"&gt;DM&lt;img src="/images/people/dana-mitchell.webp" alt=""&gt;&lt;/span&gt;Dana Mitchell&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="list-group-item doc-av-row"&gt;&lt;span class="doc-av-num"&gt;WZ-2026-0044&lt;/span&gt;&lt;span class="doc-av-who"&gt;Rosa Delgado&lt;/span&gt;&lt;span class="doc-av-person"&gt;&lt;span class="avatar avatar-sm" aria-hidden="true"&gt;TB&lt;/span&gt;Thomas Brennan&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="av-sizes" class="doc-subsection">
+    <h2 class="doc-subsection-title">Sizes</h2>
+    <p class="doc-section-desc">Three: <code>.avatar-sm</code> for a table row or a dense list, the default for a comment or a card, and <code>.avatar-lg</code> for a profile header. Pick by the density of what surrounds it rather than by importance — a large avatar in a table row makes every row taller and fits fewer records on screen, which is a real cost for anyone working through a list all day. Where the avatar stands alone, as in the table's last column, it carries the name itself: <code>alt</code> on a photo, or <code>role="img"</code> and an <code>aria-label</code> on initials.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Three sizes, three places</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-av-places">
+          <div class="table-container">
+            <table class="table table-compact text-nowrap">
+              <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Assignee</th></tr></thead>
+              <tbody>
+                <tr><td>WZ-2026-0042</td><td>Daniel Bishop</td><td><span class="avatar avatar-sm">KL<img src="/images/people/kim-lee.webp" alt="Kim Lee"></span> <span class="doc-size-tag">avatar-sm</span></td></tr>
+                <tr><td>WZ-2026-0043</td><td>Sana Chowdhury</td><td><span class="avatar avatar-sm" role="img" aria-label="Alex Morgan">AM</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="doc-av-comment">
+            <span class="avatar" aria-hidden="true">PS<img src="/images/people/priya-shah.webp" alt=""></span>
+            <div>
+              <p class="doc-av-by"><strong>Priya Shah</strong> · 10 minutes ago <span class="doc-size-tag doc-size-default">default</span></p>
+              <p class="doc-av-said">Daniel Bishop asked to ship the notebooks with the next order.</p>
+            </div>
+          </div>
+          <div class="doc-av-profile">
+            <span class="avatar avatar-lg" aria-hidden="true">DM<img src="/images/people/dana-mitchell.webp" alt=""></span>
+            <div>
+              <p class="doc-av-name">Dana Mitchell <span class="doc-size-tag">avatar-lg</span></p>
+              <p class="doc-av-said">Team lead</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-av-places"&gt;
+  &lt;div class="table-container"&gt;
+    &lt;table class="table table-compact text-nowrap"&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Order&lt;/th&gt;&lt;th scope="col"&gt;Customer&lt;/th&gt;&lt;th scope="col"&gt;Assignee&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;&lt;td&gt;WZ-2026-0042&lt;/td&gt;&lt;td&gt;Daniel Bishop&lt;/td&gt;&lt;td&gt;&lt;span class="avatar avatar-sm"&gt;KL&lt;img src="/images/people/kim-lee.webp" alt="Kim Lee"&gt;&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;WZ-2026-0043&lt;/td&gt;&lt;td&gt;Sana Chowdhury&lt;/td&gt;&lt;td&gt;&lt;span class="avatar avatar-sm" role="img" aria-label="Alex Morgan"&gt;AM&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+  &lt;div class="doc-av-comment"&gt;
+    &lt;span class="avatar" aria-hidden="true"&gt;PS&lt;img src="/images/people/priya-shah.webp" alt=""&gt;&lt;/span&gt;
+    &lt;div&gt;
+      &lt;p class="doc-av-by"&gt;&lt;strong&gt;Priya Shah&lt;/strong&gt; · 10 minutes ago&lt;/p&gt;
+      &lt;p class="doc-av-said"&gt;Daniel Bishop asked to ship the notebooks with the next order.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="doc-av-profile"&gt;
+    &lt;span class="avatar avatar-lg" aria-hidden="true"&gt;DM&lt;img src="/images/people/dana-mitchell.webp" alt=""&gt;&lt;/span&gt;
+    &lt;div&gt;
+      &lt;p class="doc-av-name"&gt;Dana Mitchell&lt;/p&gt;
+      &lt;p class="doc-av-said"&gt;Team lead&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="av-status" class="doc-subsection">
+    <h2 class="doc-subsection-title">Presence</h2>
+    <p class="doc-section-desc"><code>.avatar-wrap</code> holds the avatar and its marks. A <a href="?page=status-dots">status dot</a> inside it sits at the lower right with its middle on the circle's edge, and grows a little with the avatar. The gap around it is a hole cut out of the avatar, not a ring painted in a color, so it shows whatever is behind: the card, the row, or the row lit up under the pointer. The dot is color only, so it needs a label of its own — <code>role="img"</code> and an <code>aria-label</code> such as "Away" — or the state is invisible to anyone who cannot see it.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Who's on shift</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-av-grid">
+          <ul class="list-group" aria-label="Who's on shift">
+            <li class="list-group-item doc-av-shift">
+              <span class="avatar-wrap">
+                <span class="avatar" aria-hidden="true">KL<img src="/images/people/kim-lee.webp" alt=""></span>
+                <span class="status-dot dot-online" role="img" aria-label="Online"></span>
+              </span>
+              <span>Kim Lee</span>
+            </li>
+            <li class="list-group-item doc-av-shift">
+              <span class="avatar-wrap">
+                <span class="avatar" aria-hidden="true">AM</span>
+                <span class="status-dot dot-away" role="img" aria-label="Away"></span>
+              </span>
+              <span>Alex Morgan</span>
+            </li>
+            <li class="list-group-item doc-av-shift">
+              <span class="avatar-wrap">
+                <span class="avatar" aria-hidden="true">TB</span>
+                <span class="status-dot dot-offline" role="img" aria-label="Offline"></span>
+              </span>
+              <span>Thomas Brennan</span>
+            </li>
+          </ul>
+          <div class="cluster doc-av-scale" role="group" aria-label="Owen Walsh, online, at each size">
+            <span class="avatar-wrap"><span class="avatar avatar-sm" aria-hidden="true">OW<img src="/images/people/owen-walsh.webp" alt=""></span><span class="status-dot dot-online" role="img" aria-label="Online"></span></span>
+            <span class="avatar-wrap"><span class="avatar" aria-hidden="true">OW<img src="/images/people/owen-walsh.webp" alt=""></span><span class="status-dot dot-online" role="img" aria-label="Online"></span></span>
+            <span class="avatar-wrap"><span class="avatar avatar-lg" aria-hidden="true">OW<img src="/images/people/owen-walsh.webp" alt=""></span><span class="status-dot dot-online" role="img" aria-label="Online"></span></span>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-av-grid"&gt;
+  &lt;ul class="list-group" aria-label="Who's on shift"&gt;
+    &lt;li class="list-group-item doc-av-shift"&gt;
+      &lt;span class="avatar-wrap"&gt;
+        &lt;span class="avatar" aria-hidden="true"&gt;KL&lt;img src="/images/people/kim-lee.webp" alt=""&gt;&lt;/span&gt;
+        &lt;span class="status-dot dot-online" role="img" aria-label="Online"&gt;&lt;/span&gt;
+      &lt;/span&gt;
+      &lt;span&gt;Kim Lee&lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class="list-group-item doc-av-shift"&gt;
+      &lt;span class="avatar-wrap"&gt;
+        &lt;span class="avatar" aria-hidden="true"&gt;AM&lt;/span&gt;
+        &lt;span class="status-dot dot-away" role="img" aria-label="Away"&gt;&lt;/span&gt;
+      &lt;/span&gt;
+      &lt;span&gt;Alex Morgan&lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class="list-group-item doc-av-shift"&gt;
+      &lt;span class="avatar-wrap"&gt;
+        &lt;span class="avatar" aria-hidden="true"&gt;TB&lt;/span&gt;
+        &lt;span class="status-dot dot-offline" role="img" aria-label="Offline"&gt;&lt;/span&gt;
+      &lt;/span&gt;
+      &lt;span&gt;Thomas Brennan&lt;/span&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;div class="cluster doc-av-scale" role="group" aria-label="Owen Walsh, online, at each size"&gt;
+    &lt;span class="avatar-wrap"&gt;&lt;span class="avatar avatar-sm" aria-hidden="true"&gt;OW&lt;img src="/images/people/owen-walsh.webp" alt=""&gt;&lt;/span&gt;&lt;span class="status-dot dot-online" role="img" aria-label="Online"&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="avatar-wrap"&gt;&lt;span class="avatar" aria-hidden="true"&gt;OW&lt;img src="/images/people/owen-walsh.webp" alt=""&gt;&lt;/span&gt;&lt;span class="status-dot dot-online" role="img" aria-label="Online"&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class="avatar-wrap"&gt;&lt;span class="avatar avatar-lg" aria-hidden="true"&gt;OW&lt;img src="/images/people/owen-walsh.webp" alt=""&gt;&lt;/span&gt;&lt;span class="status-dot dot-online" role="img" aria-label="Online"&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="av-badges" class="doc-subsection">
+    <h2 class="doc-subsection-title">Badges</h2>
+    <p class="doc-section-desc">An <code>.avatar-badge</code> inside <code>.avatar-wrap</code> sits at the upper right, with the same see-through gap: a count, which stops at "9+" so it fits the circle, or a small icon. It is red by default; <code>.avatar-badge-info</code>, <code>-success</code>, <code>-warning</code> and <code>-neutral</code> change it. Like the dot, it needs <code>role="img"</code> and a label such as "3 unread messages". The badge and a presence dot take opposite corners, so they can share an avatar, but two marks on a small circle get busy quickly; choose the one that matters for the list.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Unread messages</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <ul class="list-group" aria-label="Messages by person">
+          <li class="list-group-item doc-av-shift">
+            <span class="avatar-wrap">
+              <span class="avatar" aria-hidden="true">DM<img src="/images/people/dana-mitchell.webp" alt=""></span>
+              <span class="avatar-badge" role="img" aria-label="3 unread messages">3</span>
+            </span>
+            <span class="doc-av-grow">Dana Mitchell</span>
+          </li>
+          <li class="list-group-item doc-av-shift">
+            <span class="avatar-wrap">
+              <span class="avatar" aria-hidden="true">PS<img src="/images/people/priya-shah.webp" alt=""></span>
+              <span class="avatar-badge avatar-badge-warning" role="img" aria-label="Team lead"><span class="icon icon-owner" aria-hidden="true"></span></span>
+            </span>
+            <span class="doc-av-grow">Priya Shah</span>
+          </li>
+          <li class="list-group-item doc-av-shift">
+            <span class="avatar-wrap">
+              <span class="avatar" aria-hidden="true">JR</span>
+              <span class="avatar-badge avatar-badge-neutral" role="img" aria-label="More than 9 unread messages">9+</span>
+            </span>
+            <span class="doc-av-grow">Jordan Reyes</span>
+          </li>
+          <li class="list-group-item doc-av-shift">
+            <span class="avatar-wrap">
+              <span class="avatar avatar-lg" aria-hidden="true">OW<img src="/images/people/owen-walsh.webp" alt=""></span>
+              <span class="avatar-badge avatar-badge-info" role="img" aria-label="2 new orders">2</span>
+            </span>
+            <span class="doc-av-grow">Owen Walsh</span>
+          </li>
+        </ul>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;ul class="list-group" aria-label="Messages by person"&gt;
+  &lt;li class="list-group-item doc-av-shift"&gt;
+    &lt;span class="avatar-wrap"&gt;
+      &lt;span class="avatar" aria-hidden="true"&gt;DM&lt;img src="/images/people/dana-mitchell.webp" alt=""&gt;&lt;/span&gt;
+      &lt;span class="avatar-badge" role="img" aria-label="3 unread messages"&gt;3&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="doc-av-grow"&gt;Dana Mitchell&lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li class="list-group-item doc-av-shift"&gt;
+    &lt;span class="avatar-wrap"&gt;
+      &lt;span class="avatar" aria-hidden="true"&gt;PS&lt;img src="/images/people/priya-shah.webp" alt=""&gt;&lt;/span&gt;
+      &lt;span class="avatar-badge avatar-badge-warning" role="img" aria-label="Team lead"&gt;&lt;span class="icon icon-owner" aria-hidden="true"&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="doc-av-grow"&gt;Priya Shah&lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li class="list-group-item doc-av-shift"&gt;
+    &lt;span class="avatar-wrap"&gt;
+      &lt;span class="avatar" aria-hidden="true"&gt;JR&lt;/span&gt;
+      &lt;span class="avatar-badge avatar-badge-neutral" role="img" aria-label="More than 9 unread messages"&gt;9+&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="doc-av-grow"&gt;Jordan Reyes&lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li class="list-group-item doc-av-shift"&gt;
+    &lt;span class="avatar-wrap"&gt;
+      &lt;span class="avatar avatar-lg" aria-hidden="true"&gt;OW&lt;img src="/images/people/owen-walsh.webp" alt=""&gt;&lt;/span&gt;
+      &lt;span class="avatar-badge avatar-badge-info" role="img" aria-label="2 new orders"&gt;2&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="doc-av-grow"&gt;Owen Walsh&lt;/span&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="av-groups" class="doc-subsection">
+    <h2 class="doc-subsection-title">Groups</h2>
+    <p class="doc-section-desc"><code>.avatar-group</code> overlaps several to show a team without a row of circles, ending in a count of the rest. The first is on top, so the first person — usually the owner — shows in full and the count tucks under; add <code>.avatar-group-end-on-top</code> to lay each later one over the one before instead. The overlap follows each avatar's size, so initials are never cut off, the gap between two avatars shows the surface behind them, and both orders follow a right-to-left page.</p>
+    <p class="doc-section-desc">A group someone only reads is one image: give the group <code>role="img"</code> and a label that says who and how many, and hide the members. A group someone explores is a set of buttons: write each member as a <code>&lt;button class="avatar"&gt;</code> with its initials marked <code>aria-hidden</code>, the person's name in <code>.sr-only</code> text and a title-only <a href="?page=tooltip">tooltip</a>, and the count as a button whose tooltip lists the rest. The name comes from the button's own text rather than an <code>aria-label</code>, because a label that leaves out the visible initials fails WCAG's label-in-name rule for people who use voice control. Hover or <kbd>Tab</kbd> through the first group below.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Working on an order</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-av-groups">
+          <div class="avatar-group" role="group" aria-label="People working on WZ-2026-0042">
+            <button type="button" class="avatar" data-tooltip-title="Dana Mitchell"><span aria-hidden="true">DM</span><span class="sr-only">Dana Mitchell</span><img src="/images/people/dana-mitchell.webp" alt=""></button>
+            <button type="button" class="avatar" data-tooltip-title="Kim Lee"><span aria-hidden="true">KL</span><span class="sr-only">Kim Lee</span><img src="/images/people/kim-lee.webp" alt=""></button>
+            <button type="button" class="avatar" data-tooltip-title="Alex Morgan"><span aria-hidden="true">AM</span><span class="sr-only">Alex Morgan</span></button>
+            <button type="button" class="avatar" data-tooltip-title="Priya Shah"><span aria-hidden="true">PS</span><span class="sr-only">Priya Shah</span><img src="/images/people/priya-shah.webp" alt=""></button>
+            <button type="button" class="avatar" data-tooltip-title="2 more" data-tooltip="Owen Walsh and James Carter"><span aria-hidden="true">+2</span><span class="sr-only">2 more: Owen Walsh and James Carter</span></button>
+          </div>
+          <span class="avatar-group avatar-group-end-on-top" role="img" aria-label="4 people follow WZ-2026-0042">
+            <span class="avatar avatar-sm" aria-hidden="true">AM</span>
+            <span class="avatar avatar-sm" aria-hidden="true">TB</span>
+            <span class="avatar avatar-sm" aria-hidden="true">JR</span>
+            <span class="avatar avatar-sm" aria-hidden="true">MA<img src="/images/people/maria-alvarez.webp" alt=""></span>
+          </span>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-av-groups"&gt;
+  &lt;div class="avatar-group" role="group" aria-label="People working on WZ-2026-0042"&gt;
+    &lt;button type="button" class="avatar" data-tooltip-title="Dana Mitchell"&gt;&lt;span aria-hidden="true"&gt;DM&lt;/span&gt;&lt;span class="sr-only"&gt;Dana Mitchell&lt;/span&gt;&lt;img src="/images/people/dana-mitchell.webp" alt=""&gt;&lt;/button&gt;
+    &lt;button type="button" class="avatar" data-tooltip-title="Kim Lee"&gt;&lt;span aria-hidden="true"&gt;KL&lt;/span&gt;&lt;span class="sr-only"&gt;Kim Lee&lt;/span&gt;&lt;img src="/images/people/kim-lee.webp" alt=""&gt;&lt;/button&gt;
+    &lt;button type="button" class="avatar" data-tooltip-title="Alex Morgan"&gt;&lt;span aria-hidden="true"&gt;AM&lt;/span&gt;&lt;span class="sr-only"&gt;Alex Morgan&lt;/span&gt;&lt;/button&gt;
+    &lt;button type="button" class="avatar" data-tooltip-title="Priya Shah"&gt;&lt;span aria-hidden="true"&gt;PS&lt;/span&gt;&lt;span class="sr-only"&gt;Priya Shah&lt;/span&gt;&lt;img src="/images/people/priya-shah.webp" alt=""&gt;&lt;/button&gt;
+    &lt;button type="button" class="avatar" data-tooltip-title="2 more" data-tooltip="Owen Walsh and James Carter"&gt;&lt;span aria-hidden="true"&gt;+2&lt;/span&gt;&lt;span class="sr-only"&gt;2 more: Owen Walsh and James Carter&lt;/span&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;span class="avatar-group avatar-group-end-on-top" role="img" aria-label="4 people follow WZ-2026-0042"&gt;
+    &lt;span class="avatar avatar-sm" aria-hidden="true"&gt;AM&lt;/span&gt;
+    &lt;span class="avatar avatar-sm" aria-hidden="true"&gt;TB&lt;/span&gt;
+    &lt;span class="avatar avatar-sm" aria-hidden="true"&gt;JR&lt;/span&gt;
+    &lt;span class="avatar avatar-sm" aria-hidden="true"&gt;MA&lt;img src="/images/people/maria-alvarez.webp" alt=""&gt;&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="av-colors" class="doc-subsection">
+    <h2 class="doc-subsection-title">Colors and borders</h2>
+    <p class="doc-section-desc">Initials can take any <code>.tint-&lt;hue&gt;</code>, the same soft pairs the icon tile and the badges use, so people without a photo are easier to tell apart in a long list. Each pair passes contrast in every theme. <code>.avatar-bordered</code> draws a ring inside the circle, so it never changes the avatar's size: in the hue's color on a tinted avatar, and in the strong border color otherwise. <code>--avatar-border-width</code> and <code>--avatar-border-color</code> adjust it. Below, the wholesale accounts carry the ring, and the word says so too.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Customers</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <ul class="list-group" aria-label="Customers">
+          <li class="list-group-item doc-av-shift"><span class="avatar tint-sky" aria-hidden="true">LA</span><span class="doc-av-grow">Leila Ahmed</span></li>
+          <li class="list-group-item doc-av-shift"><span class="avatar tint-amber avatar-bordered" aria-hidden="true">DB</span><span class="doc-av-grow">Daniel Bishop</span><span class="badge badge-amber">Wholesale</span></li>
+          <li class="list-group-item doc-av-shift"><span class="avatar tint-emerald" aria-hidden="true">SC</span><span class="doc-av-grow">Sana Chowdhury</span></li>
+          <li class="list-group-item doc-av-shift"><span class="avatar tint-rose avatar-bordered" aria-hidden="true">RD</span><span class="doc-av-grow">Rosa Delgado</span><span class="badge badge-amber">Wholesale</span></li>
+          <li class="list-group-item doc-av-shift"><span class="avatar tint-violet" aria-hidden="true">KE</span><span class="doc-av-grow">Kate Evans</span></li>
+        </ul>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;ul class="list-group" aria-label="Customers"&gt;
+  &lt;li class="list-group-item doc-av-shift"&gt;&lt;span class="avatar tint-sky" aria-hidden="true"&gt;LA&lt;/span&gt;&lt;span class="doc-av-grow"&gt;Leila Ahmed&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="list-group-item doc-av-shift"&gt;&lt;span class="avatar tint-amber avatar-bordered" aria-hidden="true"&gt;DB&lt;/span&gt;&lt;span class="doc-av-grow"&gt;Daniel Bishop&lt;/span&gt;&lt;span class="badge badge-amber"&gt;Wholesale&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="list-group-item doc-av-shift"&gt;&lt;span class="avatar tint-emerald" aria-hidden="true"&gt;SC&lt;/span&gt;&lt;span class="doc-av-grow"&gt;Sana Chowdhury&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="list-group-item doc-av-shift"&gt;&lt;span class="avatar tint-rose avatar-bordered" aria-hidden="true"&gt;RD&lt;/span&gt;&lt;span class="doc-av-grow"&gt;Rosa Delgado&lt;/span&gt;&lt;span class="badge badge-amber"&gt;Wholesale&lt;/span&gt;&lt;/li&gt;
+  &lt;li class="list-group-item doc-av-shift"&gt;&lt;span class="avatar tint-violet" aria-hidden="true"&gt;KE&lt;/span&gt;&lt;span class="doc-av-grow"&gt;Kate Evans&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <p class="doc-section-desc">The library stays free of script here, so your app picks the hue. To give each person the same color everywhere, derive it from something stable such as their name or id. The function below walks the name's characters into a number and uses it to choose one of a short list of hues, so "Leila Ahmed" always gets the same class. Put the class it returns on the avatar alongside <code>avatar</code>.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">A hue from a name</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">const HUES = ['sky', 'amber', 'emerald', 'rose', 'violet', 'teal'];
+
+function avatarTint(name) {
+    let n = 0;
+    for (const ch of name) n = (n * 31 + ch.codePointAt(0)) &gt;&gt;&gt; 0;
+    return 'tint-' + HUES[n % HUES.length];
+}
+
+avatarTint('Leila Ahmed'); // the same class every time</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="av-card" class="doc-subsection">
+    <h2 class="doc-subsection-title">A contact card</h2>
+    <p class="doc-section-desc">A person's card on hover, as a chat or mail app shows it, is a <a href="?page=popover#hover-card">hover card</a> with the avatar as its trigger. Write the avatar as a <code>&lt;button class="avatar popover-trigger"&gt;</code> named for the person in the same way, and lay the panel out with <code>.contact-card</code>: a <code>.contact-card-head</code> with a large avatar, the name as the <code>.popover-title</code> and a <code>.contact-card-meta</code> line, then <code>.contact-card-details</code> for email and phone and a row of actions. It opens on hover, on a click and on keyboard focus, and closes when the avatar scrolls away. Hover Dana's photo below.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">A comment and its author</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-av-comment">
+          <span class="popover" data-popover data-popover-hover id="doc-av-card">
+            <button type="button" class="avatar popover-trigger"><span aria-hidden="true">DM</span><span class="sr-only">Dana Mitchell</span><img src="/images/people/dana-mitchell.webp" alt=""></button>
+            <div class="popover-panel hidden">
+              <div class="contact-card">
+                <div class="contact-card-head">
+                  <span class="avatar-wrap">
+                    <span class="avatar avatar-lg" aria-hidden="true">DM<img src="/images/people/dana-mitchell.webp" alt=""></span>
+                    <span class="status-dot dot-online" role="img" aria-label="Available"></span>
+                  </span>
+                  <div>
+                    <p class="popover-title">Dana Mitchell</p>
+                    <p class="contact-card-meta">Team lead · Available</p>
+                  </div>
+                </div>
+                <dl class="contact-card-details">
+                  <dt>Email</dt><dd><a href="mailto:dana@example.com">dana@example.com</a></dd>
+                  <dt>Phone</dt><dd>(555) 010-0142</dd>
+                </dl>
+                <div class="popover-actions">
+                  <a class="btn btn-outline btn-sm" href="mailto:dana@example.com">Email</a>
+                  <button type="button" class="btn btn-primary btn-sm" data-popover-close id="doc-av-message">Message</button>
+                </div>
+              </div>
+            </div>
+          </span>
+          <div>
+            <p class="doc-av-by"><strong>Dana Mitchell</strong> · 25 minutes ago</p>
+            <p class="doc-av-said">Rosa Delgado's wholesale order can ship in two boxes.</p>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-av-comment"&gt;
+  &lt;span class="popover" data-popover data-popover-hover id="doc-av-card"&gt;
+    &lt;button type="button" class="avatar popover-trigger"&gt;&lt;span aria-hidden="true"&gt;DM&lt;/span&gt;&lt;span class="sr-only"&gt;Dana Mitchell&lt;/span&gt;&lt;img src="/images/people/dana-mitchell.webp" alt=""&gt;&lt;/button&gt;
+    &lt;div class="popover-panel hidden"&gt;
+      &lt;div class="contact-card"&gt;
+        &lt;div class="contact-card-head"&gt;
+          &lt;span class="avatar-wrap"&gt;
+            &lt;span class="avatar avatar-lg" aria-hidden="true"&gt;DM&lt;img src="/images/people/dana-mitchell.webp" alt=""&gt;&lt;/span&gt;
+            &lt;span class="status-dot dot-online" role="img" aria-label="Available"&gt;&lt;/span&gt;
+          &lt;/span&gt;
+          &lt;div&gt;
+            &lt;p class="popover-title"&gt;Dana Mitchell&lt;/p&gt;
+            &lt;p class="contact-card-meta"&gt;Team lead · Available&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;dl class="contact-card-details"&gt;
+          &lt;dt&gt;Email&lt;/dt&gt;&lt;dd&gt;&lt;a href="mailto:dana@example.com"&gt;dana@example.com&lt;/a&gt;&lt;/dd&gt;
+          &lt;dt&gt;Phone&lt;/dt&gt;&lt;dd&gt;(555) 010-0142&lt;/dd&gt;
+        &lt;/dl&gt;
+        &lt;div class="popover-actions"&gt;
+          &lt;a class="btn btn-outline btn-sm" href="mailto:dana@example.com"&gt;Email&lt;/a&gt;
+          &lt;button type="button" class="btn btn-primary btn-sm" data-popover-close id="doc-av-message"&gt;Message&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/span&gt;
+  &lt;div&gt;
+    &lt;p class="doc-av-by"&gt;&lt;strong&gt;Dana Mitchell&lt;/strong&gt; · 25 minutes ago&lt;/p&gt;
+    &lt;p class="doc-av-said"&gt;Rosa Delgado's wholesale order can ship in two boxes.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* the contact card's Message button acts and closes the card */
+document.getElementById('doc-av-message').addEventListener('click', function () {
+  WebziconUI.toast.show('Chat with Dana Mitchell opened', { variant: 'success' });
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="av-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The rule is one name, not two. When the person's name appears next to the avatar, mark the avatar <code>aria-hidden="true"</code> — it is decoration at that point, and announcing "AM" before the name is noise. When the avatar stands alone, as it does in a compact table or a group, give it <code>role="img"</code> and an <code>aria-label</code> with the full name, because "AM" read aloud is two letters and identifies nobody. The role matters: most screen readers ignore an <code>aria-label</code> on a plain <code>&lt;span&gt;</code>. A photograph standing alone carries the name in its <code>alt</code> instead, and an avatar that is a button carries it in <code>.sr-only</code> text beside its hidden initials.</p>
+    <p class="doc-section-desc">Initials are especially poor as an identifier for anyone who cannot see the layout, and identical initials are common in any organization of size. That is the argument for keeping the name visible wherever the design allows it, rather than solving it with a tooltip — a tooltip requires hovering something the person has to find first. A tint or a ring is never the only signal either: say in words what it means, as the "Wholesale" badges do.</p>
+  </div>
+
+  <div id="avatar-icon-tile" class="doc-subsection">
+    <h2 class="doc-subsection-title">Icon tile</h2>
+    <p class="doc-section-desc">An icon on a small rounded tile in a chosen color, for something that is identified by a symbol and a color rather than by a person's initials: a project, an application, a category. Put an icon inside <code>.icon-tile</code> and add a <code>.tint-&lt;hue&gt;</code> class for its color; without one it is neutral gray. <code>.icon-tile-sm</code> suits a list row or a dropdown item and <code>.icon-tile-lg</code> a page header, and the icon scales with the tile. The tile is decoration beside a name, so mark the icon <code>aria-hidden</code> and let the name carry the meaning.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Order Desk sections</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-av-grid">
+          <ul class="list-group" aria-label="Sections">
+            <li class="list-group-item doc-av-shift"><span class="icon-tile icon-tile-sm tint-emerald"><span class="icon icon-cart" aria-hidden="true"></span></span>Orders <span class="doc-size-tag">icon-tile-sm</span></li>
+            <li class="list-group-item doc-av-shift"><span class="icon-tile icon-tile-sm tint-sky"><span class="icon icon-users" aria-hidden="true"></span></span>Customers</li>
+            <li class="list-group-item doc-av-shift"><span class="icon-tile icon-tile-sm tint-amber"><span class="icon icon-package" aria-hidden="true"></span></span>Products</li>
+            <li class="list-group-item doc-av-shift"><span class="icon-tile icon-tile-sm tint-violet"><span class="icon icon-chart" aria-hidden="true"></span></span>Reports</li>
+            <li class="list-group-item doc-av-shift"><span class="icon-tile icon-tile-sm"><span class="icon icon-settings" aria-hidden="true"></span></span>Settings</li>
+          </ul>
+          <div class="doc-av-profile">
+            <span class="icon-tile icon-tile-lg tint-emerald"><span class="icon icon-cart" aria-hidden="true"></span></span>
+            <div>
+              <p class="doc-av-name">Orders <span class="doc-size-tag">icon-tile-lg</span></p>
+              <p class="doc-av-said">128 open, 14 waiting to ship</p>
+            </div>
+          </div>
+          <div class="doc-av-profile">
+            <span class="icon-tile tint-sky"><span class="icon icon-users" aria-hidden="true"></span></span>
+            <div>
+              <p class="doc-av-name">Customers <span class="doc-size-tag doc-size-default">default</span></p>
+              <p class="doc-av-said">The default size, for a card</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-av-grid"&gt;
+  &lt;ul class="list-group" aria-label="Sections"&gt;
+    &lt;li class="list-group-item doc-av-shift"&gt;&lt;span class="icon-tile icon-tile-sm tint-emerald"&gt;&lt;span class="icon icon-cart" aria-hidden="true"&gt;&lt;/span&gt;&lt;/span&gt;Orders&lt;/li&gt;
+    &lt;li class="list-group-item doc-av-shift"&gt;&lt;span class="icon-tile icon-tile-sm tint-sky"&gt;&lt;span class="icon icon-users" aria-hidden="true"&gt;&lt;/span&gt;&lt;/span&gt;Customers&lt;/li&gt;
+    &lt;li class="list-group-item doc-av-shift"&gt;&lt;span class="icon-tile icon-tile-sm tint-amber"&gt;&lt;span class="icon icon-package" aria-hidden="true"&gt;&lt;/span&gt;&lt;/span&gt;Products&lt;/li&gt;
+    &lt;li class="list-group-item doc-av-shift"&gt;&lt;span class="icon-tile icon-tile-sm tint-violet"&gt;&lt;span class="icon icon-chart" aria-hidden="true"&gt;&lt;/span&gt;&lt;/span&gt;Reports&lt;/li&gt;
+    &lt;li class="list-group-item doc-av-shift"&gt;&lt;span class="icon-tile icon-tile-sm"&gt;&lt;span class="icon icon-settings" aria-hidden="true"&gt;&lt;/span&gt;&lt;/span&gt;Settings&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;div class="doc-av-profile"&gt;
+    &lt;span class="icon-tile icon-tile-lg tint-emerald"&gt;&lt;span class="icon icon-cart" aria-hidden="true"&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;div&gt;
+      &lt;p class="doc-av-name"&gt;Orders&lt;/p&gt;
+      &lt;p class="doc-av-said"&gt;128 open, 14 waiting to ship&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="doc-av-profile"&gt;
+    &lt;span class="icon-tile tint-sky"&gt;&lt;span class="icon icon-users" aria-hidden="true"&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;div&gt;
+      &lt;p class="doc-av-name"&gt;Customers&lt;/p&gt;
+      &lt;p class="doc-av-said"&gt;The default size, for a card&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* the contact card's Message button acts and closes the card */
+    document.getElementById('doc-av-message').addEventListener('click', function () {
+      WebziconUI.toast.show('Chat with Dana Mitchell opened', { variant: 'success' });
+    });
+  });
+</script>
+
+<section id="avatar-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">These keys work on an avatar that is the trigger of a hover card (<code>data-popover</code> with <code>data-popover-hover</code>). The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Avatar contact card keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Tab</kbd></th><td class="desc">Moving focus onto the avatar shows its card without moving focus into it. The next Tab moves into the card, and tabbing out of the card closes it.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Escape</kbd></th><td class="desc">Closes the card and returns focus to the avatar.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">On the avatar, opens the card again after Escape closed it and moves focus to the card's first control.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="avatar-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Avatar classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.avatar</code></td><td>Component</td><td class="desc">The circle holding initials, a photo, or both (the photo over the initials, which show if it fails to load). Takes a <code>.tint-&lt;hue></code>.</td></tr>
+        <tr><td><code>.avatar-group</code></td><td>Component</td><td class="desc">Overlapping avatars, the first on top. Label it as one image, or make each member a button.</td></tr>
+        <tr><td><code>.avatar-wrap</code></td><td>Component</td><td class="desc">Holds an avatar with its presence dot (lower right) and badge (upper right), both sized to the avatar.</td></tr>
+        <tr><td><code>.contact-card</code></td><td>Component</td><td class="desc">A person's hover card: head, details and actions.</td></tr>
+        <tr><td><code>.icon-tile</code></td><td>Component</td><td class="desc">An icon on a rounded tile, gray unless it takes a <code>.tint-&lt;hue></code>.</td></tr>
+        <tr><td><code>.avatar-badge</code></td><td>Part, inside <code>.avatar-wrap</code></td><td class="desc">A count or small icon at the avatar's upper right, red by default. Give it <code>role=&quot;img&quot;</code> and a label.</td></tr>
+        <tr><td><code>.contact-card-details</code></td><td>Part, inside <code>.contact-card</code></td><td class="desc">Labels and values, such as email and phone, in two columns.</td></tr>
+        <tr><td><code>.contact-card-head</code></td><td>Part, inside <code>.contact-card</code></td><td class="desc">A large avatar beside the name and the meta line.</td></tr>
+        <tr><td><code>.contact-card-meta</code></td><td>Part, inside <code>.contact-card</code></td><td class="desc">The line under the name: role and availability.</td></tr>
+        <tr><td><code>.avatar-badge-info</code></td><td>Modifier, with <code>.avatar</code></td><td class="desc">A blue badge.</td></tr>
+        <tr><td><code>.avatar-badge-neutral</code></td><td>Modifier, with <code>.avatar</code></td><td class="desc">A gray badge, for a count that needs no urgency.</td></tr>
+        <tr><td><code>.avatar-badge-warning</code></td><td>Modifier, with <code>.avatar</code></td><td class="desc">An amber badge.</td></tr>
+        <tr><td><code>.avatar-bordered</code></td><td>Modifier, with <code>.avatar</code></td><td class="desc">A ring inside the circle, in the hue's color on a tinted avatar; set <code>--avatar-border-width</code> and <code>--avatar-border-color</code>.</td></tr>
+        <tr><td><code>.avatar-group-end-on-top</code></td><td>Modifier, with <code>.avatar</code></td><td class="desc">Each later avatar overlaps the one before, instead of the first on top.</td></tr>
+        <tr><td><code>.avatar-lg</code></td><td>Modifier, with <code>.avatar</code></td><td class="desc">3.5rem, for a profile header or a contact card.</td></tr>
+        <tr><td><code>.avatar-sm</code></td><td>Modifier, with <code>.avatar</code></td><td class="desc">2rem, for a table row or a dense list.</td></tr>
+        <tr><td><code>.icon-tile-lg</code></td><td>Modifier, with <code>.icon-tile</code></td><td class="desc">3rem, for a page header.</td></tr>
+        <tr><td><code>.icon-tile-sm</code></td><td>Modifier, with <code>.icon-tile</code></td><td class="desc">1.75rem, for a list row or a dropdown item.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="avatar-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;ul class=&quot;list-group&quot;></code>
+          <span class="anatomy-role">A stack of rows, written as a &lt;ul>; the dividers and corners work whether the rows are the items or the &lt;li>s around them.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;li class=&quot;list-group-item&quot;></code>
+            <span class="anatomy-count">×4</span>
+            <span class="anatomy-role">One row: an anchor or button inside an &lt;li> when it leads somewhere (it highlights on hover), or the &lt;li> itself when it is just content.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;avatar avatar-sm&quot;></code>
+              <span class="anatomy-role">The circle holding initials, a photo, or both (the photo over the initials, which show if it fails to load). Takes a <code>.tint-&lt;hue></code>.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/avatar.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Avatar&amp;body=Page%3A%20Avatar%20(%3Fpage%3Davatar)%0ASource%3A%20docs%2Fsrc%2Fpages%2Favatar.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=tooltip">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Tooltip</span>
+      <span class="doc-pager-group">Overlays</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=badges">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Badges</span>
+      <span class="doc-pager-group">Data Display</span>
+    </a>
+</nav>
+</div>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    /* Every path in this page is relative to the docs folder. Served at
+       ".../docs" without the trailing slash, the browser would look for
+       docs.css and docs.js one folder up and the page would load unstyled,
+       so add the slash before anything else is requested. */
+    if (/\/docs$/.test(location.pathname)) {
+      location.replace(location.pathname + '/' + location.search + location.hash);
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Webzicon UI — Documentation</title>
+  <meta name="description" content="A dependency-free CSS component library for web application interfaces: one stylesheet, optional JavaScript, three themes and six accents, built on W3C design tokens and checked against WCAG contrast in CI.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../webzicon-ui.css">
+  <link rel="stylesheet" href="../webzicon-icons.css">
+  <link rel="stylesheet" href="../webzicon-brands.css">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="../theme.js"></script>
+  <script>
+    /* Demo scripts in page fragments register through this instead of
+       DOMContentLoaded, so they run both on a full page load AND when
+       docs.js swaps a page's content into the workspace (by which time
+       DOMContentLoaded has long since fired). */
+    window.WebziconDocs = {
+      ready: function (fn) {
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', fn);
+        } else {
+          fn();
+        }
+      },
+      /* A demo that reaches outside its page (a timer, a document
+         listener, a dialog on the body) registers its cleanup here; docs.js
+         runs it before the next page is swapped in. */
+      leave: function (fn) {
+        (window.WebziconDocs.leaving = window.WebziconDocs.leaving || []).push(fn);
+      },
+    };
+  </script>
+</head>
+
+<!-- App Shell, layout #9: full-height left drawer; header + workspace right -->
+<body class="app-shell" data-expand-left="top">
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- Mobile sidebar overlay -->
+<div class="doc-sidebar-overlay" data-doc-close-sidebar></div>
+
+<!-- =========================================== -->
+<!--  LEFT DRAWER (nav generated from manifest)  -->
+<!-- =========================================== -->
+<aside class="shell-left doc-sidebar" data-resizable data-min-width="220" data-max-width="480" data-resize-persist="docs-sidebar">
+  <div class="doc-sidebar-header">
+    <a href="../index.html" class="doc-sidebar-brand">
+      Webzicon UI <span>v{{VERSION}}</span>
+    </a>
+  </div>
+
+  <!-- fixed tools: list layout + name filter (the library's segmented
+       button group and search input) -->
+  <div class="doc-sidebar-tools">
+    <div class="doc-nav-toggle btn-group" data-segmented role="group" aria-label="Component list layout">
+      <button type="button" class="btn btn-outline btn-sm" data-nav-view="grouped" aria-pressed="true">Grouped</button>
+      <button type="button" class="btn btn-outline btn-sm" data-nav-view="flat" aria-pressed="false">A&#8211;Z</button>
+    </div>
+    <input type="search" id="doc-nav-filter" class="form-input doc-nav-filter" placeholder="Filter by name&#8230;" aria-label="Filter pages by name" autocomplete="off">
+    <div class="doc-nav-tier btn-group" data-segmented role="group" aria-label="Filter by requirements">
+      <button type="button" class="btn btn-outline btn-sm" data-tier-filter="all" aria-pressed="true"
+              data-tooltip-title="All pages" data-tooltip="Every page, components and guides">All</button>
+      <button type="button" class="btn btn-outline btn-sm" data-tier-filter="css" aria-pressed="false"
+              data-tooltip-title="Works without JavaScript" data-tooltip="Components that work with the stylesheet alone: CSS only (no mark), and JS optional (an outlined JS), where the script only adds extras">Without JS</button>
+      <button type="button" class="btn btn-outline btn-sm" data-tier-filter="js" aria-pressed="false"
+              data-tooltip-title="Needs JavaScript" data-tooltip="Components that need webzicon-ui.js or theme.js to work, marked with a filled JS">Needs JS</button>
+    </div>
+  </div>
+
+  <nav class="doc-sidebar-nav" aria-label="Documentation">
+{{NAV}}
+  </nav>
+
+</aside>
+
+<!-- =========================================== -->
+<!--  HEADER                                     -->
+<!-- =========================================== -->
+<header class="shell-header doc-header">
+  <div class="doc-header-left">
+    <button type="button" class="doc-menu-btn" data-doc-open-sidebar aria-label="Open navigation">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+    </button>
+    <nav class="doc-breadcrumb" aria-label="Breadcrumb">
+      <a href="?page=index">Docs</a>
+      <span class="separator" aria-hidden="true">/</span>
+      <span class="current">Documentation</span>
+    </nav>
+  </div>
+  <!-- the search sits in the middle of the bar, between the page's place
+       and the display controls -->
+  <div class="doc-header-center">
+    <button type="button" class="btn btn-secondary btn-sm doc-search-btn" data-doc-search
+            aria-keyshortcuts="Control+K Meta+K"
+            data-tooltip-title="Search" data-tooltip="Find any page or section of the documentation">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
+      <span class="doc-search-label">Search</span>
+      <kbd class="doc-search-kbd" aria-hidden="true">Ctrl K</kbd>
+    </button>
+  </div>
+  <div class="doc-header-right">
+{{RECIPE_MENU}}
+    <div class="menu" data-menu>
+      <button type="button" class="btn-icon btn-sm menu-trigger" aria-label="Text size"
+              data-tooltip-title="Text size" data-tooltip="Make the text larger or smaller, remembered on this device">
+        <span class="text-size-glyph" aria-hidden="true"><span>A</span><span>A</span></span>
+      </button>
+      <div class="menu-list hidden" role="menu" aria-label="Text size" data-font-size-control>
+        <button type="button" class="menu-item" data-menu-radio="doc-text-size" data-menu-close data-value="normal"><span class="text-size-sample text-size-sample-normal" aria-hidden="true">A</span><span class="menu-label">Normal</span></button>
+        <button type="button" class="menu-item" data-menu-radio="doc-text-size" data-menu-close data-value="large"><span class="text-size-sample text-size-sample-large" aria-hidden="true">A</span><span class="menu-label">Large</span></button>
+        <button type="button" class="menu-item" data-menu-radio="doc-text-size" data-menu-close data-value="xl"><span class="text-size-sample text-size-sample-extra-large" aria-hidden="true">A</span><span class="menu-label">Extra large</span></button>
+      </div>
+    </div>
+    <div class="menu" data-menu>
+      <button type="button" class="btn-icon btn-sm menu-trigger" aria-label="Accent color"
+              data-tooltip-title="Accent color" data-tooltip="The primary color for the whole site, remembered on this device">
+        <span class="doc-accent-swatch doc-accent-swatch-current" aria-hidden="true"></span>
+      </button>
+      <div class="menu-list hidden" role="menu" aria-label="Accent color">
+        <button class="menu-item" role="menuitemradio" aria-checked="false"
+                data-doc-accent="blue">
+          <span class="doc-accent-swatch" data-accent-swatch="blue" aria-hidden="true"></span>
+          <span class="menu-label">Blue</span>
+        </button>
+        <button class="menu-item" role="menuitemradio" aria-checked="false"
+                data-doc-accent="indigo">
+          <span class="doc-accent-swatch" data-accent-swatch="indigo" aria-hidden="true"></span>
+          <span class="menu-label">Indigo</span>
+        </button>
+        <button class="menu-item" role="menuitemradio" aria-checked="false"
+                data-doc-accent="violet">
+          <span class="doc-accent-swatch" data-accent-swatch="violet" aria-hidden="true"></span>
+          <span class="menu-label">Violet</span>
+        </button>
+        <button class="menu-item" role="menuitemradio" aria-checked="false"
+                data-doc-accent="teal">
+          <span class="doc-accent-swatch" data-accent-swatch="teal" aria-hidden="true"></span>
+          <span class="menu-label">Teal</span>
+        </button>
+        <button class="menu-item" role="menuitemradio" aria-checked="false"
+                data-doc-accent="green">
+          <span class="doc-accent-swatch" data-accent-swatch="green" aria-hidden="true"></span>
+          <span class="menu-label">Green</span>
+        </button>
+        <button class="menu-item" role="menuitemradio" aria-checked="false"
+                data-doc-accent="rose">
+          <span class="doc-accent-swatch" data-accent-swatch="rose" aria-hidden="true"></span>
+          <span class="menu-label">Rose</span>
+        </button>
+      </div>
+    </div>
+    <div class="theme-switch theme-switch-compact" role="radiogroup" aria-label="Theme" data-theme-switch>
+      <label class="theme-switch-option"><input type="radio" value="system"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25" /></svg><span class="theme-switch-label">System</span></label>
+      <label class="theme-switch-option"><input type="radio" value="light"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" /></svg><span class="theme-switch-label">Light</span></label>
+      <label class="theme-switch-option"><input type="radio" value="dark"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" /></svg><span class="theme-switch-label">Dark</span></label>
+    </div>
+  </div>
+</header>
+
+<!-- =========================================== -->
+<!--  WORKSPACE (docs.js loads page fragments here) -->
+<!-- =========================================== -->
+<main class="shell-workspace" id="main">
+  <div class="doc-content-wrapper">
+    <noscript><p style="padding:2rem;">The documentation needs JavaScript — page content is loaded into this workspace.</p></noscript>
+  </div>
+  <button type="button" class="back-to-top hidden" data-back-to-top data-back-to-top-after="200">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" /></svg>
+    Back to top
+  </button>
+</main>
+
+<script src="../webzicon-ui.js"></script>
+<script src="docs.js"></script>
+
+</body>
+</html>

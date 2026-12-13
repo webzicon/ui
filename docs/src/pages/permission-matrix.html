@@ -1,0 +1,207 @@
+<section id="permission-matrix" class="doc-section">
+  <h2 class="doc-section-title">Permission Matrix</h2>
+  <p class="doc-section-desc">Roles down the side, permissions across the top, and a checkbox where each meets: the screen every administration area eventually needs. Reading along a row tells you everything a role can do; reading down a column tells you who can do one thing. The role names stay in view while a wide matrix scrolls sideways.</p>
+
+  <div class="doc-example">
+    <div class="doc-example-header"><span class="doc-example-title">Order Desk: staff roles</span></div>
+    <div class="doc-example-preview">
+      <div class="doc-pm-scene">
+        <div class="doc-pm-main">
+          <div class="table-container">
+            <table class="table table-matrix" id="doc-pm-matrix" data-matrix>
+              <caption class="sr-only">Order Desk permissions by role</caption>
+              <colgroup><col></colgroup><colgroup span="3"></colgroup><colgroup span="2"></colgroup><colgroup span="1"></colgroup><colgroup span="2"></colgroup>
+            <thead>
+              <tr><th scope="col" rowspan="2"><span id="pm-role">Role</span></th>
+                <th scope="colgroup" colspan="3"><input type="checkbox" class="form-checkbox" data-matrix-all aria-label="Orders: every role"><span id="pm-g-orders">Orders</span></th>
+                <th scope="colgroup" colspan="2"><input type="checkbox" class="form-checkbox" data-matrix-all aria-label="Customers: every role"><span id="pm-g-customers">Customers</span></th>
+                <th scope="colgroup" colspan="1"><input type="checkbox" class="form-checkbox" data-matrix-all aria-label="Products: every role"><span id="pm-g-products">Products</span></th>
+                <th scope="colgroup" colspan="2"><input type="checkbox" class="form-checkbox" data-matrix-all aria-label="Settings: every role"><span id="pm-g-settings">Settings</span></th>
+              </tr>
+              <tr>
+                <th scope="col"><span id="pm-p-orders-view">View</span></th>
+                <th scope="col"><span id="pm-p-orders-edit">Edit</span></th>
+                <th scope="col"><span id="pm-p-orders-refund">Refund</span></th>
+                <th scope="col"><span id="pm-p-customers-view">View</span></th>
+                <th scope="col"><span id="pm-p-customers-edit">Edit</span></th>
+                <th scope="col"><span id="pm-p-products-prices">Edit prices</span></th>
+                <th scope="col"><span id="pm-p-settings-staff">Manage staff</span></th>
+                <th scope="col"><span id="pm-p-settings-billing">Billing</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><input type="checkbox" class="form-checkbox" data-matrix-all aria-label="Every permission for Packer"><span id="pm-r-packer">Packer</span></th>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-packer pm-g-orders pm-p-orders-view" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-packer pm-g-orders pm-p-orders-edit" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-packer pm-g-orders pm-p-orders-refund"></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-packer pm-g-customers pm-p-customers-view" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-packer pm-g-customers pm-p-customers-edit"></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-packer pm-g-products pm-p-products-prices"></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-packer pm-g-settings pm-p-settings-staff"></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-packer pm-g-settings pm-p-settings-billing"></td>
+              </tr>
+              <tr><th scope="row"><input type="checkbox" class="form-checkbox" data-matrix-all aria-label="Every permission for Support"><span id="pm-r-support">Support</span></th>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-support pm-g-orders pm-p-orders-view" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-support pm-g-orders pm-p-orders-edit" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-support pm-g-orders pm-p-orders-refund" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-support pm-g-customers pm-p-customers-view" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-support pm-g-customers pm-p-customers-edit" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-support pm-g-products pm-p-products-prices"></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-support pm-g-settings pm-p-settings-staff"></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-support pm-g-settings pm-p-settings-billing"></td>
+              </tr>
+              <tr><th scope="row"><input type="checkbox" class="form-checkbox" data-matrix-all aria-label="Every permission for Manager"><span id="pm-r-manager">Manager</span></th>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-manager pm-g-orders pm-p-orders-view" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-manager pm-g-orders pm-p-orders-edit" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-manager pm-g-orders pm-p-orders-refund" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-manager pm-g-customers pm-p-customers-view" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-manager pm-g-customers pm-p-customers-edit" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-manager pm-g-products pm-p-products-prices" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-manager pm-g-settings pm-p-settings-staff" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-manager pm-g-settings pm-p-settings-billing"></td>
+              </tr>
+              <tr><th scope="row"><input type="checkbox" class="form-checkbox" data-matrix-all aria-label="Every permission for Owner"><span id="pm-r-owner">Owner</span><button type="button" class="matrix-lock" aria-label="Why Owner is locked" data-tooltip-title="Always every permission" data-tooltip="An owner can do everything, so the account always has someone who can manage staff and billing."></button></th>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-owner pm-g-orders pm-p-orders-view" checked disabled></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-owner pm-g-orders pm-p-orders-edit" checked disabled></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-owner pm-g-orders pm-p-orders-refund" checked disabled></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-owner pm-g-customers pm-p-customers-view" checked disabled></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-owner pm-g-customers pm-p-customers-edit" checked disabled></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-owner pm-g-products pm-p-products-prices" checked disabled></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-owner pm-g-settings pm-p-settings-staff" checked disabled></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="pm-r-owner pm-g-settings pm-p-settings-billing" checked disabled></td>
+              </tr>
+            </tbody>
+          </table>
+          </div>
+          <div class="doc-pm-save">
+            <span class="doc-pm-count" id="doc-pm-count" role="status">No unsaved changes</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="doc-pm-discard" aria-disabled="true">Discard</button>
+            <button type="button" class="btn btn-primary btn-sm" id="doc-pm-save" aria-disabled="true">Save changes</button>
+          </div>
+        </div>
+        <section class="card doc-pm-help" aria-labelledby="doc-pm-help-title">
+          <div class="card-header"><h3 class="card-title" id="doc-pm-help-title">What each permission allows</h3></div>
+          <div class="card-body">
+            <dl class="doc-pm-terms">
+              <dt>Orders</dt><dd>View the queue and an order's details; edit items, addresses and status; refund all or part of a payment.</dd>
+              <dt>Customers</dt><dd>View accounts and their order history; edit addresses, contacts and credit limits.</dd>
+              <dt>Products</dt><dd>Change prices in the catalog. Everyone can see products.</dd>
+              <dt>Settings</dt><dd>Invite, change and remove staff; see invoices and change the plan.</dd>
+            </dl>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="doc-example-code"><pre></pre></div>
+  </div>
+
+  <div id="permission-matrix-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a permission matrix to grant a set of permissions to a handful of roles or groups, where comparing them side by side matters as much as setting them. It suits roles in the single digits and permissions in the tens.</p>
+    <p class="doc-section-desc">For one person's permissions, a list of <a href="switch.html">switches</a> or <a href="checkbox-radio.html">checkboxes</a> in a <a href="form-layout.html">form</a> reads better. For hundreds of people, assign people to roles in a <a href="tables.html">table</a> and keep the matrix for the roles.</p>
+  </div>
+
+  <div id="pm-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">The basic matrix</h2>
+    <p class="doc-section-desc">Add <code>.table-matrix</code> to a <code>.table</code> inside a <code>.table-container</code>. Each role is a row header (<code>&lt;th scope="row"&gt;</code>) and each permission a column header (<code>&lt;th scope="col"&gt;</code>), and each checkbox names both in <code>aria-labelledby</code>, so it is announced as "Support Refund orders" rather than as an anonymous checkbox. The matrix is as wide as its columns, each permission column is 5rem and wraps a longer name (set <code>--matrix-column</code> to change it), and the role column sticks to the start edge with a line where the scrolling part begins. This much needs no script.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Three roles, four permissions</span></div>
+      <div class="doc-example-preview">
+        <div class="table-container">
+          <table class="table table-matrix">
+            <caption class="sr-only">Permissions by role</caption>
+            <thead><tr>
+              <th scope="col">Role</th>
+              <th scope="col" id="doc-pm-view">View orders</th>
+              <th scope="col" id="doc-pm-edit">Edit orders</th>
+              <th scope="col" id="doc-pm-refund">Refund orders</th>
+              <th scope="col" id="doc-pm-staff">Manage staff</th>
+            </tr></thead>
+            <tbody>
+              <tr><th scope="row" id="doc-pm-packer">Packer</th>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="doc-pm-packer doc-pm-view" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="doc-pm-packer doc-pm-edit" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="doc-pm-packer doc-pm-refund"></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="doc-pm-packer doc-pm-staff"></td></tr>
+              <tr><th scope="row" id="doc-pm-support">Support</th>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="doc-pm-support doc-pm-view" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="doc-pm-support doc-pm-edit" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="doc-pm-support doc-pm-refund" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="doc-pm-support doc-pm-staff"></td></tr>
+              <tr><th scope="row" id="doc-pm-manager">Manager</th>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="doc-pm-manager doc-pm-view" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="doc-pm-manager doc-pm-edit" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="doc-pm-manager doc-pm-refund" checked></td>
+                <td><input type="checkbox" class="form-checkbox" aria-labelledby="doc-pm-manager doc-pm-staff" checked></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="pm-groups" class="doc-subsection">
+    <h2 class="doc-subsection-title">Permission groups</h2>
+    <p class="doc-section-desc">When the permissions fall into groups, as Order Desk's do above, give the header two rows: the group names over their permissions with <code>&lt;th scope="colgroup" colspan="3"&gt;</code>, and the role header spanning both rows with <code>rowspan="2"</code>. Add a <code>&lt;colgroup span="3"&gt;</code> for each group after a <code>&lt;colgroup&gt;</code> for the role column, and the matrix draws a line between the groups so a long row reads in parts.</p>
+    <p class="doc-section-desc">"View" now appears under both Orders and Customers, so each checkbox names three things: <code>aria-labelledby="pm-r-support pm-g-orders pm-p-orders-view"</code> reads "Support Orders View".</p>
+  </div>
+
+  <div id="pm-locked" class="doc-subsection">
+    <h2 class="doc-subsection-title">Locked permissions</h2>
+    <p class="doc-section-desc">A permission that cannot change is a disabled checkbox, not a missing one, so the matrix still shows what the role can do. Say why next to it: a <code>&lt;button class="matrix-lock"&gt;</code> beside the role's name draws a lock and carries the reason in a <a href="tooltip.html">tooltip</a>, which shows on hover and on keyboard focus. In the example, the Owner row is locked because an account must always have someone who can manage staff and billing.</p>
+  </div>
+
+  <div id="pm-script" class="doc-subsection">
+    <h2 class="doc-subsection-title">Reading, moving and changing</h2>
+    <p class="doc-section-desc">Add <code>data-matrix</code> to the table and the data package's script helps with a large matrix. The cell under the pointer or focus marks its role and its permission headers and tints its column, so you can see where you are without tracing a line across the screen. A click anywhere in a cell toggles its checkbox, a bigger target than the box itself. The arrow keys move between checkboxes, and Home and End go to the ends of a row; Tab still visits each one.</p>
+    <p class="doc-section-desc">A checkbox with <code>data-matrix-all</code> in a role's header sets every permission for that role, and one in a group's header sets that group for every role. It shows checked, clear or partly checked as the cells change, and skips cells that are locked.</p>
+  </div>
+
+  <div id="pm-saving" class="doc-subsection">
+    <h2 class="doc-subsection-title">Saving changes</h2>
+    <p class="doc-section-desc">Permissions are security settings, so do not save each click silently. With <code>data-matrix</code>, a cell that differs from how the page loaded it takes the amber tint and a small dot, and the table fires <code>webzicon:matrix-change</code> with the number of changes and a list of them, each with its role, permission and new state. Show the count beside Save and Discard, as the example does. When the save succeeds, call <code>table.wzMatrix.accept()</code> to make the current state the saved one, and confirm it with a <a href="toasts.html">toast</a> that names the change. <code>table.wzMatrix.discard()</code> puts every checkbox back as it loaded.</p>
+  </div>
+
+  <div id="pm-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The <code>aria-labelledby</code> on each checkbox is what makes the matrix usable without sight: a checkbox named only by its position is a guess. Point it at a <code>&lt;span&gt;</code> holding just the name when the header cell also holds an "all" checkbox or a lock button, or their labels become part of every checkbox's name. Real header cells with <code>scope</code> let screen readers announce the row and column while moving through the cells, and a hidden <code>&lt;caption&gt;</code> names the table.</p>
+    <p class="doc-section-desc">The changed cell's tint and dot are not the only sign of a change: the count beside Save is a <code>role="status"</code> region, so it is announced as it changes. The lock is a button so it can take focus and show its reason to a keyboard user, and Save and Discard stay focusable with <code>aria-disabled</code> while there is nothing to save, so focus is never dropped. Keep the permission names short enough to read as column headers, and put a longer explanation beside the matrix, as the example's side panel does.</p>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* the app's side of saving: show the count, enable Save and Discard,
+       and on Save accept the changes and name them in a toast */
+    var table = document.getElementById('doc-pm-matrix');
+    if (!table) return;
+    var count = document.getElementById('doc-pm-count');
+    var save = document.getElementById('doc-pm-save');
+    var discard = document.getElementById('doc-pm-discard');
+    var pending = [];
+
+    function show() {
+      var n = pending.length;
+      count.textContent = n === 0 ? 'No unsaved changes' : n === 1 ? '1 unsaved change' : n + ' unsaved changes';
+      [save, discard].forEach(function (b) { b.setAttribute('aria-disabled', String(n === 0)); });
+    }
+    table.addEventListener('webzicon:matrix-change', function (e) {
+      pending = e.detail.changes;
+      show();
+    });
+    save.addEventListener('click', function () {
+      if (!pending.length || !table.wzMatrix) return;
+      var one = pending.length === 1 ? pending[0] : null;
+      var message = one
+        ? one.role + ': ' + one.permission + (one.checked ? ' turned on.' : ' turned off.')
+        : pending.length + ' permission changes saved.';
+      table.wzMatrix.accept();
+      WebziconUI.toast.show(message, { variant: 'success', title: 'Permissions saved' });
+    });
+    discard.addEventListener('click', function () {
+      if (!pending.length || !table.wzMatrix) return;
+      table.wzMatrix.discard();
+    });
+  });
+</script>

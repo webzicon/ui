@@ -1,0 +1,122 @@
+{
+  "$description": "Source of truth for webzicon-brands.css. Each entry maps a library brand name (the class is brand-<name>, used with the .icon base class) to a Simple Icons slug in the pinned package. Brand logos are trademarks: the drawings are released under the licence recorded for each icon (CC0 unless Simple Icons records another), but the right to use a brand stays with its owner, whose guidelines apply. build/icons.mjs reads this file, accepts only the licences in allowedLicenses, and generates the credit any of them requires. Procedures: maintainer_guide.md.",
+  "source": {
+    "package": "simple-icons",
+    "version": "16.39.0",
+    "url": "https://simpleicons.org"
+  },
+  "allowedLicenses": ["CC0-1.0", "CC-BY-3.0", "CC-BY-4.0"],
+  "notAvailable": {
+    "$description": "Brands asked for but not in Simple Icons, usually because the owner asked for removal. Each would need the owner's own press-kit terms, some of which forbid redistribution. Listed on the Brand Logos page.",
+    "brands": ["LinkedIn", "Microsoft (Windows, Azure, Visual Studio Code, C#)", "OpenAI and ChatGPT", "Grok and xAI", "Slack", "Amazon and AWS"]
+  },
+  "excluded": {
+    "$description": "In Simple Icons but deliberately left out, with the reason. The build fails if one of these is added to a group.",
+    "brands": [
+      { "slug": "vuedotjs", "reason": "Licensed CC-BY-NC-SA-4.0 (non-commercial, share-alike), which an MIT library cannot redistribute." },
+      { "slug": "javascript", "reason": "Licensed MIT with no copyright holder recorded, so the required notice cannot be reproduced." },
+      { "slug": "githubcopilot", "reason": "Licensed MIT with no copyright holder recorded, so the required notice cannot be reproduced." }
+    ]
+  },
+  "groups": [
+    {
+      "title": "Social and communication",
+      "brands": [
+        { "name": "facebook", "from": "facebook" },
+        { "name": "instagram", "from": "instagram" },
+        { "name": "threads", "from": "threads" },
+        { "name": "x", "from": "x" },
+        { "name": "youtube", "from": "youtube" },
+        { "name": "tiktok", "from": "tiktok" },
+        { "name": "whatsapp", "from": "whatsapp" },
+        { "name": "telegram", "from": "telegram" },
+        { "name": "signal", "from": "signal" },
+        { "name": "discord", "from": "discord" },
+        { "name": "reddit", "from": "reddit" },
+        { "name": "pinterest", "from": "pinterest" },
+        { "name": "mastodon", "from": "mastodon" },
+        { "name": "bluesky", "from": "bluesky" },
+        { "name": "snapchat", "from": "snapchat" },
+        { "name": "twitch", "from": "twitch" },
+        { "name": "medium", "from": "medium" },
+        { "name": "substack", "from": "substack" },
+        { "name": "zoom", "from": "zoom", "wordmark": true },
+        { "name": "gmail", "from": "gmail" }
+      ]
+    },
+    {
+      "title": "Developer platforms and tools",
+      "brands": [
+        { "name": "github", "from": "github" },
+        { "name": "gitlab", "from": "gitlab" },
+        { "name": "bitbucket", "from": "bitbucket" },
+        { "name": "stack-overflow", "from": "stackoverflow" },
+        { "name": "git", "from": "git" },
+        { "name": "npm", "from": "npm" },
+        { "name": "docker", "from": "docker" },
+        { "name": "kubernetes", "from": "kubernetes" },
+        { "name": "figma", "from": "figma" },
+        { "name": "notion", "from": "notion" },
+        { "name": "jira", "from": "jira" },
+        { "name": "confluence", "from": "confluence" },
+        { "name": "trello", "from": "trello" }
+      ]
+    },
+    {
+      "title": "Languages, frameworks and databases",
+      "brands": [
+        { "name": "nodejs", "from": "nodedotjs" },
+        { "name": "react", "from": "react" },
+        { "name": "angular", "from": "angular" },
+        { "name": "svelte", "from": "svelte" },
+        { "name": "typescript", "from": "typescript" },
+        { "name": "dotnet", "from": "dotnet" },
+        { "name": "python", "from": "python" },
+        { "name": "postgresql", "from": "postgresql" },
+        { "name": "mysql", "from": "mysql" },
+        { "name": "sqlite", "from": "sqlite" },
+        { "name": "mongodb", "from": "mongodb" },
+        { "name": "redis", "from": "redis" }
+      ]
+    },
+    {
+      "title": "Cloud, storage and payments",
+      "brands": [
+        { "name": "cloudflare", "from": "cloudflare" },
+        { "name": "vercel", "from": "vercel" },
+        { "name": "netlify", "from": "netlify" },
+        { "name": "google", "from": "google" },
+        { "name": "google-drive", "from": "googledrive" },
+        { "name": "dropbox", "from": "dropbox" },
+        { "name": "stripe", "from": "stripe" },
+        { "name": "paypal", "from": "paypal" }
+      ]
+    },
+    {
+      "title": "Platforms and browsers",
+      "brands": [
+        { "name": "apple", "from": "apple" },
+        { "name": "android", "from": "android" },
+        { "name": "linux", "from": "linux" },
+        { "name": "ubuntu", "from": "ubuntu" },
+        { "name": "chrome", "from": "googlechrome" },
+        { "name": "firefox", "from": "firefoxbrowser" },
+        { "name": "safari", "from": "safari" }
+      ]
+    },
+    {
+      "title": "AI",
+      "brands": [
+        { "name": "claude", "from": "claude" },
+        { "name": "anthropic", "from": "anthropic" },
+        { "name": "gemini", "from": "googlegemini" },
+        { "name": "perplexity", "from": "perplexity" },
+        { "name": "mistral", "from": "mistralai" },
+        { "name": "ollama", "from": "ollama" },
+        { "name": "hugging-face", "from": "huggingface" },
+        { "name": "meta", "from": "meta" },
+        { "name": "deepseek", "from": "deepseek" }
+      ]
+    }
+  ]
+}

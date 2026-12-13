@@ -1,0 +1,519 @@
+<div class="doc-content" data-slug="sidebar" data-title="Sidebar">
+  <h1 class="sr-only" tabindex="-1">Sidebar — Webzicon UI documentation</h1>
+<section id="sidebar-nav" class="doc-section">
+  <h2 class="doc-section-title">Sidebar</h2>
+  <p class="doc-requires"><span class="badge badge-gray">JS optional</span><span>Works with the stylesheet alone; <code>webzicon-ui.js</code> adds <code>.sidebar-group</code>.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. Some variants on this page come from <a href="?page=packages#pkg-patterns">Application patterns</a> (<code>webzicon-patterns</code>). The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">The primary navigation of an application, down the side. A sidebar suits a tool people spend their day in, with a dozen or more destinations visited again and again, where having them always on screen is worth the width. A public site with five pages does not want one: a <a href="?page=navbar">navbar</a> across the top costs no width and reads faster. The <a href="?page=app-shell">app shell</a> provides the frame, and this is what goes in it.</p>
+
+  <div id="sidebar-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a sidebar as the primary navigation of an application people spend time in, with a dozen or more destinations visited repeatedly. For a public site with a handful of pages, a <a href="?page=navbar">navbar</a> across the top costs no width. Links to the sections of one long page belong in an <a href="?page=in-page-nav">in-page nav</a>, and a deep hierarchy people explore is a <a href="?page=tree-view">tree view</a>.</p>
+    <p class="doc-section-desc">Place the sidebar in the <a href="?page=app-shell">app shell</a>, with a <a href="?page=top-bar">top bar</a> for what must be reachable from every screen.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="sb-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Structure</h2>
+      <p class="doc-section-desc">Three bands: a header that names the application, a scrolling body of links, and an optional footer for what belongs at the bottom, such as the account, signing out or a version. The header and footer stay out of the scroll, so the two fixed points stay put however far down someone is. The border sits on the end edge, so in right-to-left text a sidebar on the right is bordered on its left.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: choose a link and the mark moves to it</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview doc-preview-flush">
+          <div style="height:20rem;overflow:hidden;">
+            <nav class="sidebar" aria-label="Main" id="doc-sb-basic" style="height:100%;">
+              <div class="sidebar-header">
+                <div class="sidebar-title">Order Desk</div>
+                <div class="sidebar-subtitle">Portland warehouse</div>
+              </div>
+              <div class="sidebar-body">
+                <a class="sidebar-link" aria-current="page" href="#sb-basic">Orders</a>
+                <a class="sidebar-link" href="#sb-basic">Customers</a>
+                <a class="sidebar-link" href="#sb-basic">Products</a>
+                <a class="sidebar-link" href="#sb-basic">Returns</a>
+              </div>
+              <div class="sidebar-footer">
+                <a class="sidebar-link" href="#sb-basic">Sign out</a>
+              </div>
+            </nav>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div style="height:20rem;overflow:hidden;"&gt;
+  &lt;nav class="sidebar" aria-label="Main" id="doc-sb-basic" style="height:100%;"&gt;
+    &lt;div class="sidebar-header"&gt;
+      &lt;div class="sidebar-title"&gt;Order Desk&lt;/div&gt;
+      &lt;div class="sidebar-subtitle"&gt;Portland warehouse&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="sidebar-body"&gt;
+      &lt;a class="sidebar-link" aria-current="page" href="#sb-basic"&gt;Orders&lt;/a&gt;
+      &lt;a class="sidebar-link" href="#sb-basic"&gt;Customers&lt;/a&gt;
+      &lt;a class="sidebar-link" href="#sb-basic"&gt;Products&lt;/a&gt;
+      &lt;a class="sidebar-link" href="#sb-basic"&gt;Returns&lt;/a&gt;
+    &lt;/div&gt;
+    &lt;div class="sidebar-footer"&gt;
+      &lt;a class="sidebar-link" href="#sb-basic"&gt;Sign out&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/nav&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+['doc-sb-basic', 'doc-sb-groups', 'doc-sb-icons'].forEach(function (id) {
+  var nav = document.getElementById(id);
+  if (!nav) return;
+  nav.addEventListener('click', function (e) {
+    var link = e.target.closest('a.sidebar-link');
+    if (!link) return;
+    e.preventDefault();
+    nav.querySelectorAll('.sidebar-link[aria-current]').forEach(function (a) { a.removeAttribute('aria-current'); });
+    link.setAttribute('aria-current', 'page');
+  });
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="sb-sections" class="doc-subsection">
+      <h2 class="doc-subsection-title">Grouping links</h2>
+      <p class="doc-section-desc">Put each run of links in a <code>.sidebar-section</code> with a <code>.sidebar-section-title</code> on top. Group by what people are trying to do rather than by which team owns the feature, since an organization chart is the most common and least useful basis for navigation. Keep groups to a handful each; a sidebar with nine sections of two links has structure nobody needed.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Preview</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview doc-preview-flush">
+          <div style="height:24rem;overflow:hidden;">
+            <nav class="sidebar" aria-label="Main" style="height:100%;">
+              <div class="sidebar-header">
+                <div class="sidebar-title">Order Desk</div>
+              </div>
+              <div class="sidebar-body">
+                <div class="sidebar-section">
+                  <div class="sidebar-section-title">Sales</div>
+                  <a class="sidebar-link" aria-current="page" href="#sb-sections">Orders</a>
+                  <a class="sidebar-link" href="#sb-sections">Customers</a>
+                  <a class="sidebar-link" href="#sb-sections">Returns</a>
+                </div>
+                <div class="sidebar-section">
+                  <div class="sidebar-section-title">Catalog</div>
+                  <a class="sidebar-link" href="#sb-sections">Products</a>
+                  <a class="sidebar-link" href="#sb-sections">Price list</a>
+                </div>
+                <div class="sidebar-section">
+                  <div class="sidebar-section-title">Administration</div>
+                  <a class="sidebar-link" href="#sb-sections">Users</a>
+                  <a class="sidebar-link" href="#sb-sections">Settings</a>
+                </div>
+              </div>
+            </nav>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div style="height:24rem;overflow:hidden;"&gt;
+  &lt;nav class="sidebar" aria-label="Main" style="height:100%;"&gt;
+    &lt;div class="sidebar-header"&gt;
+      &lt;div class="sidebar-title"&gt;Order Desk&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="sidebar-body"&gt;
+      &lt;div class="sidebar-section"&gt;
+        &lt;div class="sidebar-section-title"&gt;Sales&lt;/div&gt;
+        &lt;a class="sidebar-link" aria-current="page" href="#sb-sections"&gt;Orders&lt;/a&gt;
+        &lt;a class="sidebar-link" href="#sb-sections"&gt;Customers&lt;/a&gt;
+        &lt;a class="sidebar-link" href="#sb-sections"&gt;Returns&lt;/a&gt;
+      &lt;/div&gt;
+      &lt;div class="sidebar-section"&gt;
+        &lt;div class="sidebar-section-title"&gt;Catalog&lt;/div&gt;
+        &lt;a class="sidebar-link" href="#sb-sections"&gt;Products&lt;/a&gt;
+        &lt;a class="sidebar-link" href="#sb-sections"&gt;Price list&lt;/a&gt;
+      &lt;/div&gt;
+      &lt;div class="sidebar-section"&gt;
+        &lt;div class="sidebar-section-title"&gt;Administration&lt;/div&gt;
+        &lt;a class="sidebar-link" href="#sb-sections"&gt;Users&lt;/a&gt;
+        &lt;a class="sidebar-link" href="#sb-sections"&gt;Settings&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/nav&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="sb-groups" class="doc-subsection">
+      <h2 class="doc-subsection-title">Groups that open and close</h2>
+      <p class="doc-section-desc">When a section is long and visited less often, fold it into a <code>&lt;details class="sidebar-group"&gt;</code>. Its <code>&lt;summary class="sidebar-link"&gt;</code> names the group and shows a chevron, and its links sit in a <code>.sidebar-group-body</code> with a guide line beside them. The script opens a group that holds the current link, so the way to the current page is never folded away, and the group's own name is darkened to show the current page is inside. Because it is a native disclosure, it opens with <kbd>Enter</kbd> or <kbd>Space</kbd> and needs no script to work.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: open Catalog, then choose a report</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview doc-preview-flush">
+          <div style="height:24rem;overflow:hidden;">
+            <nav class="sidebar" aria-label="Main" id="doc-sb-groups" style="height:100%;">
+              <div class="sidebar-header">
+                <div class="sidebar-title">Order Desk</div>
+              </div>
+              <div class="sidebar-body">
+                <a class="sidebar-link" href="#sb-groups">Orders</a>
+                <details class="sidebar-group">
+                  <summary class="sidebar-link">Reports</summary>
+                  <div class="sidebar-group-body">
+                    <a class="sidebar-link" aria-current="page" href="#sb-groups">Sales by month</a>
+                    <a class="sidebar-link" href="#sb-groups">Returns by reason</a>
+                    <a class="sidebar-link" href="#sb-groups">Stock levels</a>
+                  </div>
+                </details>
+                <details class="sidebar-group">
+                  <summary class="sidebar-link">Catalog</summary>
+                  <div class="sidebar-group-body">
+                    <a class="sidebar-link" href="#sb-groups">Products</a>
+                    <a class="sidebar-link" href="#sb-groups">Gift sets</a>
+                    <a class="sidebar-link" href="#sb-groups">Price list</a>
+                  </div>
+                </details>
+                <a class="sidebar-link" href="#sb-groups">Settings</a>
+              </div>
+            </nav>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div style="height:24rem;overflow:hidden;"&gt;
+  &lt;nav class="sidebar" aria-label="Main" id="doc-sb-groups" style="height:100%;"&gt;
+    &lt;div class="sidebar-header"&gt;
+      &lt;div class="sidebar-title"&gt;Order Desk&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="sidebar-body"&gt;
+      &lt;a class="sidebar-link" href="#sb-groups"&gt;Orders&lt;/a&gt;
+      &lt;details class="sidebar-group"&gt;
+        &lt;summary class="sidebar-link"&gt;Reports&lt;/summary&gt;
+        &lt;div class="sidebar-group-body"&gt;
+          &lt;a class="sidebar-link" aria-current="page" href="#sb-groups"&gt;Sales by month&lt;/a&gt;
+          &lt;a class="sidebar-link" href="#sb-groups"&gt;Returns by reason&lt;/a&gt;
+          &lt;a class="sidebar-link" href="#sb-groups"&gt;Stock levels&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/details&gt;
+      &lt;details class="sidebar-group"&gt;
+        &lt;summary class="sidebar-link"&gt;Catalog&lt;/summary&gt;
+        &lt;div class="sidebar-group-body"&gt;
+          &lt;a class="sidebar-link" href="#sb-groups"&gt;Products&lt;/a&gt;
+          &lt;a class="sidebar-link" href="#sb-groups"&gt;Gift sets&lt;/a&gt;
+          &lt;a class="sidebar-link" href="#sb-groups"&gt;Price list&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/details&gt;
+      &lt;a class="sidebar-link" href="#sb-groups"&gt;Settings&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/nav&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+['doc-sb-basic', 'doc-sb-groups', 'doc-sb-icons'].forEach(function (id) {
+  var nav = document.getElementById(id);
+  if (!nav) return;
+  nav.addEventListener('click', function (e) {
+    var link = e.target.closest('a.sidebar-link');
+    if (!link) return;
+    e.preventDefault();
+    nav.querySelectorAll('.sidebar-link[aria-current]').forEach(function (a) { a.removeAttribute('aria-current'); });
+    link.setAttribute('aria-current', 'page');
+  });
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="sb-icons" class="doc-subsection">
+      <h2 class="doc-subsection-title">Icons and width</h2>
+      <p class="doc-section-desc">An icon at the start of a link helps people find a destination they visit often. An inline <code>&lt;svg&gt;</code> or the library's <code>.icon</code> is sized to 1.25rem either way, and keeps its size beside a long label. Set <code>--sidebar-width</code> on the sidebar, or on an ancestor, to change its width from the default 16rem; this one is 14rem.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: choose a link</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview doc-preview-flush">
+          <div style="height:24rem;overflow:hidden;">
+            <nav class="sidebar" aria-label="Main" id="doc-sb-icons" style="height:100%;--sidebar-width:14rem;">
+              <div class="sidebar-header">
+                <div class="sidebar-title">Order Desk</div>
+              </div>
+              <div class="sidebar-body">
+                <a class="sidebar-link" aria-current="page" href="#sb-icons"><span class="icon icon-inbox" aria-hidden="true"></span>Orders <span class="sidebar-count">12</span></a>
+                <a class="sidebar-link" href="#sb-icons"><span class="icon icon-users" aria-hidden="true"></span>Customers</a>
+                <a class="sidebar-link" href="#sb-icons"><span class="icon icon-product" aria-hidden="true"></span>Products</a>
+                <a class="sidebar-link" href="#sb-icons"><span class="icon icon-refund" aria-hidden="true"></span>Returns <span class="sidebar-count">3</span></a>
+                <a class="sidebar-link" href="#sb-icons"><span class="icon icon-chart" aria-hidden="true"></span>Reports</a>
+              </div>
+              <div class="sidebar-footer">
+                <a class="sidebar-link" href="#sb-icons"><span class="icon icon-settings" aria-hidden="true"></span>Settings</a>
+              </div>
+            </nav>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div style="height:24rem;overflow:hidden;"&gt;
+  &lt;nav class="sidebar" aria-label="Main" id="doc-sb-icons" style="height:100%;--sidebar-width:14rem;"&gt;
+    &lt;div class="sidebar-header"&gt;
+      &lt;div class="sidebar-title"&gt;Order Desk&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="sidebar-body"&gt;
+      &lt;a class="sidebar-link" aria-current="page" href="#sb-icons"&gt;&lt;span class="icon icon-inbox" aria-hidden="true"&gt;&lt;/span&gt;Orders &lt;span class="sidebar-count"&gt;12&lt;/span&gt;&lt;/a&gt;
+      &lt;a class="sidebar-link" href="#sb-icons"&gt;&lt;span class="icon icon-users" aria-hidden="true"&gt;&lt;/span&gt;Customers&lt;/a&gt;
+      &lt;a class="sidebar-link" href="#sb-icons"&gt;&lt;span class="icon icon-product" aria-hidden="true"&gt;&lt;/span&gt;Products&lt;/a&gt;
+      &lt;a class="sidebar-link" href="#sb-icons"&gt;&lt;span class="icon icon-refund" aria-hidden="true"&gt;&lt;/span&gt;Returns &lt;span class="sidebar-count"&gt;3&lt;/span&gt;&lt;/a&gt;
+      &lt;a class="sidebar-link" href="#sb-icons"&gt;&lt;span class="icon icon-chart" aria-hidden="true"&gt;&lt;/span&gt;Reports&lt;/a&gt;
+    &lt;/div&gt;
+    &lt;div class="sidebar-footer"&gt;
+      &lt;a class="sidebar-link" href="#sb-icons"&gt;&lt;span class="icon icon-settings" aria-hidden="true"&gt;&lt;/span&gt;Settings&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/nav&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+['doc-sb-basic', 'doc-sb-groups', 'doc-sb-icons'].forEach(function (id) {
+  var nav = document.getElementById(id);
+  if (!nav) return;
+  nav.addEventListener('click', function (e) {
+    var link = e.target.closest('a.sidebar-link');
+    if (!link) return;
+    e.preventDefault();
+    nav.querySelectorAll('.sidebar-link[aria-current]').forEach(function (a) { a.removeAttribute('aria-current'); });
+    link.setAttribute('aria-current', 'page');
+  });
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sb-current" class="doc-subsection">
+    <h2 class="doc-subsection-title">Marking where you are</h2>
+    <p class="doc-section-desc">The current page takes <code>aria-current="page"</code>, which both draws the highlight and announces it. The library styles the attribute rather than a class so the two cannot drift apart: a highlight with no attribute leaves a screen-reader user with no idea which of fifteen links they are on, which is the most common accessibility fault in a sidebar.</p>
+    <p class="doc-section-desc">Mark exactly one link. When a section has pages below it that the sidebar does not list, mark the section's link as current for all of them rather than leaving nothing marked; being told roughly where you are beats being told nothing.</p>
+    <div class="doc-callout doc-callout-info">
+      <div>Do not collapse a sidebar to icons alone. An icon-only rail saves width and costs recognition: people cannot name what they are looking at, tooltips are unavailable on touch, and the labels were the navigation. If space is that tight, hide the sidebar behind a toggle and show it in full when it is open.</div>
+    </div>
+  </div>
+
+  <div id="sb-counts" class="doc-subsection">
+    <h2 class="doc-subsection-title">Counts, and a strip on phones</h2>
+    <p class="doc-section-desc">A <code>.sidebar-count</code> at the end of a link shows how many items its section holds; it lines up at the end edge and takes the primary tint on the current link. Put the count in the link's own text, so it is announced with the name ("Items 3").</p>
+    <p class="doc-section-desc">A section menu that has to stay reachable on a phone can turn into a strip: add <code>.sidebar-strip</code> and below 48rem the sidebar becomes a single row of its links that scrolls sideways, with its header and section titles set aside. The footer stays, as a short row under the strip, so an action kept there is still reachable on a phone. On wider screens it is an ordinary sidebar. Keep groups out of a strip, since a row has nowhere to open them.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it: narrow the window below 768 pixels</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <aside class="sidebar sidebar-strip" aria-label="Order 10482" style="height:auto;">
+          <nav class="sidebar-section" aria-label="Order sections">
+            <a class="sidebar-link" aria-current="page" href="#sb-counts">Summary</a>
+            <a class="sidebar-link" href="#sb-counts">Items <span class="sidebar-count">3</span></a>
+            <a class="sidebar-link" href="#sb-counts">Shipments <span class="sidebar-count">2</span></a>
+            <a class="sidebar-link" href="#sb-counts">Notes <span class="sidebar-count">7</span></a>
+          </nav>
+        </aside>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;aside class="sidebar sidebar-strip" aria-label="Order 10482" style="height:auto;"&gt;
+  &lt;nav class="sidebar-section" aria-label="Order sections"&gt;
+    &lt;a class="sidebar-link" aria-current="page" href="#sb-counts"&gt;Summary&lt;/a&gt;
+    &lt;a class="sidebar-link" href="#sb-counts"&gt;Items &lt;span class="sidebar-count"&gt;3&lt;/span&gt;&lt;/a&gt;
+    &lt;a class="sidebar-link" href="#sb-counts"&gt;Shipments &lt;span class="sidebar-count"&gt;2&lt;/span&gt;&lt;/a&gt;
+    &lt;a class="sidebar-link" href="#sb-counts"&gt;Notes &lt;span class="sidebar-count"&gt;7&lt;/span&gt;&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/aside&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="sb-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Wrap it in a <code>&lt;nav&gt;</code> with a label. That makes it a navigation landmark somebody can jump straight to, and the label distinguishes it from any other nav on the page, since two unlabeled ones are indistinguishable in a landmark list. "Main" is a good label; "Navigation" says only what the landmark already said.</p>
+    <p class="doc-section-desc">Because the sidebar comes before the content in the document, every page starts with fifteen links before the thing the person came for. That is what the skip link exists for, and on a layout like this it is not optional: without one, a keyboard user tabs through the whole sidebar on every page.</p>
+    <p class="doc-section-desc">Section titles are text rather than headings by default, which is right when the sidebar is short. If it is long enough that someone would want to move through it by heading, make the titles real headings (an <code>&lt;h2 class="sidebar-section-title"&gt;</code>) so they show up in a heading list. A group's summary is announced as a button that is expanded or collapsed.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Classes</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;nav class="sidebar" aria-label="Main"&gt;
+    &lt;div class="sidebar-header"&gt;
+        &lt;div class="sidebar-title"&gt;Order Desk&lt;/div&gt;
+        &lt;div class="sidebar-subtitle"&gt;Portland warehouse&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="sidebar-body"&gt;
+        &lt;div class="sidebar-section"&gt;
+            &lt;div class="sidebar-section-title"&gt;Sales&lt;/div&gt;
+            &lt;a class="sidebar-link" aria-current="page" href="/orders"&gt;Orders&lt;/a&gt;
+            &lt;a class="sidebar-link" href="/returns"&gt;Returns&lt;/a&gt;
+        &lt;/div&gt;
+        &lt;details class="sidebar-group"&gt;
+            &lt;summary class="sidebar-link"&gt;Reports&lt;/summary&gt;
+            &lt;div class="sidebar-group-body"&gt;
+                &lt;a class="sidebar-link" href="/reports/sales"&gt;Sales by month&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/details&gt;
+    &lt;/div&gt;
+    &lt;div class="sidebar-footer"&gt;
+        &lt;a class="sidebar-link" href="/sign-out"&gt;Sign out&lt;/a&gt;
+    &lt;/div&gt;
+&lt;/nav&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  /* the demos move the current mark to the chosen link, as a real page would */
+  WebziconDocs.ready(function () {
+    ['doc-sb-basic', 'doc-sb-groups', 'doc-sb-icons'].forEach(function (id) {
+      var nav = document.getElementById(id);
+      if (!nav) return;
+      nav.addEventListener('click', function (e) {
+        var link = e.target.closest('a.sidebar-link');
+        if (!link) return;
+        e.preventDefault();
+        nav.querySelectorAll('.sidebar-link[aria-current]').forEach(function (a) { a.removeAttribute('aria-current'); });
+        link.setAttribute('aria-current', 'page');
+      });
+    });
+  });
+</script>
+
+<section id="sidebar-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">The browser provides these keys, because the component is built on a native element. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Sidebar keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">On a group's heading, opens or closes the group. The group is a native disclosure, so this works without the script. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="sidebar-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Sidebar classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.sidebar</code></td><td>Component</td><td class="desc">The side navigation column.</td></tr>
+        <tr><td><code>.sidebar-section</code></td><td>Component</td><td class="desc">One labeled group of links.</td></tr>
+        <tr><td><code>.sidebar-body</code></td><td>Part, inside <code>.sidebar</code></td><td class="desc">The scrolling area.</td></tr>
+        <tr><td><code>.sidebar-count</code></td><td>Part, inside <code>.sidebar</code></td><td class="desc"></td></tr>
+        <tr><td><code>.sidebar-footer</code></td><td>Part, inside <code>.sidebar</code></td><td class="desc">Fixed band at the bottom.</td></tr>
+        <tr><td><code>.sidebar-group</code></td><td>Part, inside <code>.sidebar</code></td><td class="desc">A details element that folds a run of links under its summary; opened by the script when it holds the current link.</td></tr>
+        <tr><td><code>.sidebar-group-body</code></td><td>Part, inside <code>.sidebar</code></td><td class="desc">The links of a .sidebar-group, with a guide line beside them.</td></tr>
+        <tr><td><code>.sidebar-header</code></td><td>Part, inside <code>.sidebar</code></td><td class="desc">Fixed band at the top.</td></tr>
+        <tr><td><code>.sidebar-link</code></td><td>Part, inside <code>.sidebar</code></td><td class="desc">A navigation link.</td></tr>
+        <tr><td><code>.sidebar-section-title</code></td><td>Part, inside <code>.sidebar</code></td><td class="desc">The title of a .sidebar-section of links; hidden in a phone strip.</td></tr>
+        <tr><td><code>.sidebar-subtitle</code></td><td>Part, inside <code>.sidebar</code></td><td class="desc">Supporting line under it.</td></tr>
+        <tr><td><code>.sidebar-title</code></td><td>Part, inside <code>.sidebar</code></td><td class="desc">The application or section name.</td></tr>
+        <tr><td><code>.sidebar-strip</code></td><td>Modifier, with <code>.sidebar</code></td><td class="desc"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="sidebar-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;nav class=&quot;sidebar&quot;></code>
+          <span class="anatomy-role">The side navigation column.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;sidebar-header&quot;></code>
+            <span class="anatomy-role">Fixed band at the top.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;div class=&quot;sidebar-title&quot;></code>
+              <span class="anatomy-role">The application or section name.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;div class=&quot;sidebar-subtitle&quot;></code>
+              <span class="anatomy-role">Supporting line under it.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;sidebar-body&quot;></code>
+            <span class="anatomy-role">The scrolling area.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;a class=&quot;sidebar-link&quot;></code>
+              <span class="anatomy-count">×4</span>
+              <span class="anatomy-role">A navigation link.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;sidebar-footer&quot;></code>
+            <span class="anatomy-role">Fixed band at the bottom.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;a class=&quot;sidebar-link&quot;></code>
+              <span class="anatomy-role">A navigation link.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="sidebar-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="sidebar-js--sidebar-group" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>.sidebar-group</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('details.sidebar-group');</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/sidebar.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Sidebar&amp;body=Page%3A%20Sidebar%20(%3Fpage%3Dsidebar)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fsidebar.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=pagination">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Pagination</span>
+      <span class="doc-pager-group">Navigation</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=stepper">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Stepper</span>
+      <span class="doc-pager-group">Navigation</span>
+    </a>
+</nav>
+</div>

@@ -1,0 +1,2700 @@
+/*  ============================================================
+ *  Webzicon UI — Documentation Site Styles
+ *  ============================================================
+ *  Layout, navigation, code blocks, and doc-specific components.
+ *  Loaded AFTER webzicon-ui.css so it can reference design tokens.
+ *  ============================================================ */
+
+
+/* ==========  DOC LAYOUT  ========== */
+/* The page structure is the library's App Shell (layout #9 of the matrix:
+   full-height left drawer, header + workspace on the right — body is
+   .app-shell with data-expand-left="top"). The rules here only skin the
+   regions; the grid, scrolling, and edge precedence come from the shell. */
+
+
+/* ==========  LEFT DRAWER  ========== */
+
+/* initial drawer width; the shell's splitter (data-resizable) overrides the
+   same variable on the shell when the reader drags it */
+.app-shell { --shell-left-width: 17rem; }
+
+.doc-sidebar {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* the nav list scrolls, not the drawer itself */
+  z-index: 30;
+  transition: transform 0.25s ease; /* mobile slide-in */
+}
+
+/* same height as the top header, so the two borders form one line */
+.doc-sidebar-header {
+  height: 3.5rem;
+  display: flex;
+  align-items: center;
+  padding: 0 1.25rem;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+/* fixed tools under the header: list layout toggle + name filter */
+.doc-sidebar-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.doc-nav-filter {
+  font-size: var(--text-sm);
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+}
+
+.doc-nav-empty {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  font-size: var(--text-sm);
+  color: var(--text-softer);
+}
+
+.doc-nav-tier {
+  display: flex;
+}
+
+.doc-nav-tier .btn {
+  flex: 1;
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+}
+
+/* "CSS only" / "Requires webzicon-ui.js" line under each page title */
+.doc-requires,
+.doc-package {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+  font-size: var(--text-xs);
+  color: var(--text-softer);
+}
+
+.doc-sidebar-brand {
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  color: var(--text);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.doc-sidebar-brand span {
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  color: var(--text-secondary);
+  background: var(--surface-sunken);
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+}
+
+.doc-sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.75rem 0;
+  scrollbar-width: thin;
+}
+
+/* Grouped / A-Z view toggle (library .btn-group) */
+.doc-nav-toggle {
+  display: flex;
+}
+
+.doc-nav-toggle .btn {
+  flex: 1;
+}
+
+/* Nav sections */
+.doc-nav-section {
+  padding: 0 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+/* Group headings: bold, with an icon, so they read as categories rather
+   than pages */
+.doc-nav-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: var(--font-bold);
+  color: var(--text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.075em;
+  padding: 1rem 0.75rem 0.375rem;
+  user-select: none;
+}
+
+.doc-nav-heading svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: var(--color-primary-text);
+}
+
+.doc-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.75rem;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.doc-nav-link:hover {
+  color: var(--text);
+  background: var(--surface-sunken);
+}
+
+.doc-nav-link[aria-current="page"] {
+  color: var(--blue-600);
+  background: var(--blue-50);
+  font-weight: var(--font-medium);
+}
+
+[data-theme="dark"] .doc-nav-link[aria-current="page"] {
+  color: var(--blue-400);
+  background: rgba(30, 58, 95, 0.3);
+}
+
+.doc-nav-link .nav-badge {
+  margin-left: auto;
+  font-size: 0.625rem;
+  padding: 0.0625rem 0.375rem;
+  border-radius: var(--radius-full);
+  background: var(--blue-100);
+  color: var(--blue-700);
+  font-weight: var(--font-semibold);
+}
+
+[data-theme="dark"] .doc-nav-link .nav-badge {
+  background: rgba(30, 58, 95, 0.5);
+  color: var(--blue-400);
+}
+
+/* JS optional: the same pill, outlined rather than filled, so "needs the
+   script" and "the script adds extras" read apart at a glance */
+.doc-nav-link .nav-badge-optional,
+[data-theme="dark"] .doc-nav-link .nav-badge-optional {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px currentcolor;
+}
+
+
+
+/* ==========  TOP HEADER BAR  ========== */
+/* .shell-header supplies the surface, border, and flex row; the header
+   no longer overlays scrolling content (it owns a grid row), so the old
+   sticky + blur treatment is gone. */
+
+/* three columns: the page's place, the search centered on the bar, and the
+   display controls. The outer columns share the leftover room equally, so
+   the search stays centered; the controls never shrink below their own
+   width, so on a narrow bar the breadcrumb gives way first. */
+.doc-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
+  column-gap: var(--space-3);
+  height: 3.5rem;
+  padding: 0 1.5rem;
+}
+.doc-header-center { display: flex; justify-content: center; }
+
+.doc-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.doc-header-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* ----------  Accent picker  ---------- */
+/* The swatches have to show each accent's color while the page is still on
+   a different accent, so they cannot use --color-primary. They name the
+   palette step the accent maps to instead, which is why the values here
+   mirror the "base" steps in tokens/accents.json. */
+
+.doc-accent-swatch {
+  display: inline-block;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.doc-accent-swatch-current { background: var(--color-primary); }
+
+.doc-accent-swatch[data-accent-swatch="blue"] { background: var(--blue-600); }
+.doc-accent-swatch[data-accent-swatch="indigo"] { background: var(--indigo-600); }
+.doc-accent-swatch[data-accent-swatch="violet"] { background: var(--violet-600); }
+.doc-accent-swatch[data-accent-swatch="teal"] { background: var(--teal-700); }
+.doc-accent-swatch[data-accent-swatch="green"] { background: var(--green-700); }
+.doc-accent-swatch[data-accent-swatch="rose"] { background: var(--rose-600); }
+
+.doc-header-right .menu-item[aria-checked="true"] .menu-label { font-weight: var(--font-semibold); }
+
+/* The ink for code chips and size tags, per theme. Set on every themed
+   element as well as the root, so a container with its own data-theme
+   (the comparisons on the Themes and Design Tokens pages) gets its own. */
+:root, [data-theme="light"], [data-theme="high-contrast"] { --doc-code-ink: var(--blue-600); }
+[data-theme="dark"] { --doc-code-ink: var(--blue-400); }
+
+/* ----------  Theme generator  ---------- */
+
+.doc-gen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-3);
+}
+
+.doc-gen-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.doc-gen-swatch {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.doc-gen-swatch:hover { background: var(--hover-soft); }
+
+.doc-gen-swatch[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.doc-gen-preview {
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+/* Controls and preview on the left, the CSS on the right, once there is room
+   for both; stacked below that. */
+.doc-gen-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: var(--space-6);
+  align-items: start;
+}
+.doc-gen-code { margin: 0; }
+.doc-gen-code-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-block-end: var(--space-2); }
+.doc-gen-code-head .form-label { margin: 0; }
+.doc-gen-picks { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.doc-gen-picks-label { font-size: var(--text-sm); color: var(--text-secondary); margin-inline-end: var(--space-1); }
+.doc-gen-pick-dot { inline-size: 0.875rem; block-size: 0.875rem; border-radius: var(--radius-full); border: 1px solid var(--border); flex-shrink: 0; }
+.doc-gen-check { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; font-size: var(--text-sm); }
+.doc-gen-line { margin: 0; font-size: var(--text-sm); }
+.doc-gen-mode { margin: 0; }
+.doc-gen-mode .segmented, .doc-style-pick .segmented, #doc-corner-pick, #doc-brand-pick { inline-size: max-content; max-inline-size: 100%; }
+
+.doc-gen-output {
+  margin: 0;
+  padding: var(--space-3);
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+  white-space: pre;
+}
+
+/* Size-scale table: one row per component, its sizes as chips in scale
+   order with the default marked, grouped by kind under a heading row. */
+.doc-size-table code { white-space: nowrap; }
+/* a row heading names a component: none of the column headings' capitals */
+.doc-size-table tbody th[scope="row"] { font-weight: var(--font-normal); text-align: start; white-space: nowrap; text-transform: none; letter-spacing: normal; font-size: inherit; color: inherit; }
+.doc-size-pair { display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap; }
+.doc-size-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1-5); }
+.doc-size-default { font-size: var(--text-xs); color: var(--text-secondary); }
+.doc-size-table td:nth-child(2) { min-inline-size: 18rem; }
+.doc-size-table .doc-size-group th {
+  padding-block: var(--space-3) var(--space-2);
+  background: var(--surface-sunken);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  text-align: start;
+}
+
+/* ----------  Content search results  ---------- */
+/* Rendered under the filtered nav rather than in an overlay: the query and
+   its results stay in one place, and the sidebar already scrolls. */
+
+.doc-search-results {
+  padding: var(--space-3) var(--space-4) var(--space-6);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.doc-search-heading {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.doc-search-group { margin-bottom: var(--space-3); }
+
+.doc-search-page {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--text);
+  text-decoration: none;
+  padding: 0.125rem 0;
+}
+
+.doc-search-section {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 0.125rem 0 0.125rem var(--space-3);
+  border-left: 1px solid var(--border);
+  margin-left: 0.125rem;
+}
+
+.doc-search-page:hover,
+.doc-search-section:hover { color: var(--color-primary-text); text-decoration: underline; }
+
+.doc-search-page:focus-visible,
+.doc-search-section:focus-visible { outline: 2px solid var(--color-primary-ring); outline-offset: var(--focus-ring-offset, 1px); }
+
+/* ----------  Previous / next pager  ---------- */
+/* Two cards at the foot of every page, in manifest order. The grid keeps the
+   next link right-aligned even when there is no previous one, which is why
+   the build emits an empty span rather than nothing on the first page. */
+
+.doc-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin: var(--space-10) 0 var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.doc-pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  text-decoration: none;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.doc-pager-link:hover {
+  border-color: var(--color-primary);
+  background: var(--hover-soft);
+}
+
+.doc-pager-link:focus-visible {
+  outline: 2px solid var(--color-primary-ring);
+  outline-offset: var(--focus-ring-offset, 1px);
+}
+
+.doc-pager-next { text-align: right; }
+
+.doc-pager-dir {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.doc-pager-title {
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  color: var(--color-primary-text);
+}
+
+.doc-pager-group {
+  font-size: var(--text-xs);
+  color: var(--text-softer);
+}
+
+@media (max-width: 40rem) {
+  .doc-pager { grid-template-columns: 1fr; }
+  .doc-pager-next { text-align: left; }
+}
+
+/* ----------  Changelog  ---------- */
+/* Rendered from changelog.md and roadmap.md, so the kind headings (Added,
+   Fixed, Changed) are whatever the source uses rather than a fixed set. */
+
+/* a release's own heading ("1.0.0, released mm/dd/yyyy") inside a section */
+.doc-changelog-release {
+  margin: var(--space-6) 0 var(--space-2);
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  color: var(--text);
+  scroll-margin-top: 5rem;
+}
+.doc-subsection-title + .doc-changelog-release { margin-top: var(--space-2); }
+
+/* the one-line summary that opens each release, read before the entries */
+.doc-changelog-summary {
+  font-size: var(--text-base);
+  font-weight: var(--font-medium);
+  color: var(--text);
+}
+/* the release and date columns stay on one line; the summary wraps */
+.doc-changelog-glance td:nth-child(-n + 2) { white-space: nowrap; }
+
+.doc-changelog-kind {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+#changelog .doc-subsection-title { font-size: var(--text-lg); }
+
+#changelog .prose li { margin-bottom: var(--space-2); }
+
+/* ----------  Page actions (edit / report)  ---------- */
+/* Quiet by design: useful when you have just found a mistake, invisible
+   otherwise. They sit above the pager because they are about this page,
+   whereas the pager is about leaving it. */
+
+.doc-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-10);
+}
+
+.doc-page-action {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.doc-page-action:hover { color: var(--color-primary-text); text-decoration: underline; }
+
+.doc-page-action:focus-visible {
+  outline: 2px solid var(--color-primary-ring);
+  outline-offset: var(--focus-ring-offset, 1px);
+  border-radius: var(--radius-sm);
+}
+
+/* the pager provides the rule above itself, so it does not need a second one */
+.doc-page-actions + .doc-pager { margin-top: var(--space-4); }
+
+/* ----------  Page template gallery  ---------- */
+
+/* The filter by kind above the cards; each card is the real template in a
+   frame drawn at 1280 px and scaled to the card's width by docs.js. The
+   cards share their rows (auto-fit), three or four across on a wide screen. */
+.doc-tpl-filter { display: grid; gap: var(--space-1-5); justify-items: start; margin-block-end: var(--space-5); }
+.doc-tpl-filter .segmented { inline-size: fit-content; max-inline-size: 100%; }
+.doc-tpl-filter .form-help { margin: 0; }
+.doc-tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: var(--space-5); margin-block-end: var(--space-6); }
+.doc-tpl-card { overflow: hidden; }
+.doc-tpl-card[hidden] { display: none; }
+.doc-tpl-preview { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-block-end: 1px solid var(--border); background: var(--surface); }
+.doc-tpl-preview iframe { position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: 1280px; block-size: 800px; border: 0; transform-origin: 0 0; transform: scale(var(--preview-scale, 0.25)); pointer-events: none; }
+.doc-tpl-card .card-body { display: grid; gap: var(--space-2); align-content: start; }
+.doc-content .doc-tpl-card .card-title { margin: 0; font-size: var(--text-base); }
+.doc-content .doc-tpl-summary { margin: 0; }
+.doc-content .doc-tpl-uses { margin: 0; font-size: var(--text-xs); color: var(--text-secondary); }
+.doc-tpl-uses-label { font-weight: var(--font-semibold); color: var(--text); }
+.doc-tpl-uses-label::after { content: ":"; }
+.doc-content .doc-tpl-actions { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: var(--space-1) 0 0; font-size: var(--text-sm); }
+
+/* ----------  Recipe demos  ---------- */
+
+/* Four recipes side by side rather than stacked. auto-fit lets the width
+   decide: two columns at the size the docs content column usually gets, one
+   on a phone, four on a wide screen with the sidebars closed. */
+.doc-recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-4);
+  align-items: start;
+  /* the preview is a flex row, so without a width the grid would size to
+     all four columns and run off the right edge */
+  inline-size: 100%;
+}
+
+.doc-recipe-demo {
+  padding: var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.doc-recipe-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.doc-recipe-head code { font-size: var(--text-xs); color: var(--text-secondary); }
+.doc-content .doc-recipe-says { margin: calc(var(--space-2) * -1) 0 var(--space-3); font-size: var(--text-xs); color: var(--text-secondary); }
+
+.doc-recipe-demo .cluster { margin-bottom: var(--space-3); }
+
+.doc-menu-btn {
+  display: none;
+  padding: 0.375rem;
+  border: none;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: var(--radius-md);
+}
+
+.doc-menu-btn:hover { background: var(--surface-sunken); }
+.doc-menu-btn svg { width: 1.25rem; height: 1.25rem; }
+
+.doc-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.doc-breadcrumb a {
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.doc-breadcrumb a:hover { color: var(--text); }
+
+.doc-breadcrumb .separator {
+  color: var(--text-tertiary);
+  font-size: var(--text-xs);
+}
+
+.doc-breadcrumb .current {
+  color: var(--text);
+  font-weight: var(--font-medium);
+}
+
+
+/* ==========  CONTENT + RIGHT TOC  ========== */
+
+/* Fluid type for large screens: the root size grows gently from about
+   1920px wide (about 123% at 3840px), so text on a 4K monitor is not phone
+   sized. It never goes below the reader's own browser default (100%), and a
+   size the reader chose with the font-size control (html[data-font-size])
+   wins outright. */
+html:not([data-font-size]) { font-size: clamp(100%, 0.75rem + 0.2vw, 125%); }
+
+/* The content column and the TOC column fill the workspace: no fixed
+   maximum width, with gutters that grow with the screen. Only prose keeps a
+   reading measure (.doc-section-desc below); examples, tables and code use
+   the full width, and wide screens put an example's preview and code side by
+   side, so a large monitor shows more and scrolls less. */
+.doc-content-wrapper {
+  display: flex;
+  flex: 1;
+  width: 100%;
+}
+
+.doc-content {
+  flex: 1;
+  min-width: 0;
+  padding: clamp(1.5rem, 3vw, 3rem) clamp(1rem, 3.5vw, 4rem) 6rem;
+  container-type: inline-size;
+}
+
+/* Right-side "On this page" TOC — the sticky column; the TOC itself is the
+   library's In-Page Nav component (WebziconUI.toc), built by docs.js after
+   every page load. Only layout lives here. */
+.doc-toc {
+  position: sticky;
+  top: 0;
+  width: 14rem;
+  flex-shrink: 0;
+  max-height: calc(100dvh - 3.5rem);
+  overflow-y: auto;
+  padding: 2rem 1.5rem 2rem 0;
+  display: none;
+  scrollbar-width: thin;
+}
+
+@media (min-width: 1280px) {
+  .doc-toc { display: block; }
+}
+
+.doc-toc .toc-nav {
+  font-size: var(--text-xs);
+}
+
+
+/* Code samples are keyboard-focusable (they can scroll horizontally),
+   so they need a visible focus indicator. */
+.doc-example-code pre:focus-visible,
+.doc-code-block pre:focus-visible {
+  outline: 2px solid var(--color-primary-ring);
+  outline-offset: -2px;
+}
+
+
+/* ==========  CONTENT SECTIONS  ========== */
+
+.doc-section {
+  margin-bottom: 4rem;
+  scroll-margin-top: 5rem;
+}
+
+.doc-section-title {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+  color: var(--text);
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Prose size and measure come from site.css (--prose-size, --measure), so
+   the docs read the same as every other page of the site. */
+
+.doc-section-desc {
+  font-size: var(--prose-size);
+  color: var(--text-secondary);
+  margin: 0.75rem 0 1.5rem;
+  line-height: 1.7;
+  max-width: var(--measure); /* site.css: about 120 characters */
+}
+
+/* .doc-content p sets every docs paragraph to --text-sm; prose wins */
+.doc-content .doc-section-desc { font-size: var(--prose-size); }
+
+/* prose links inside doc content follow the theme's link color
+   (direct prose only — component demos in .doc-example keep their own) */
+.doc-section-desc a,
+.doc-subsection p a,
+.doc-subsection > ul li a {
+  color: var(--text-link);
+}
+
+/* two examples side by side once each can be at least 32rem wide (the
+   Buttons page's custom recipes); one column below that */
+.doc-example-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr));
+  gap: 0 1.5rem;
+  align-items: start;
+}
+
+.doc-subsection {
+  margin-bottom: 2.5rem;
+  scroll-margin-top: 5rem;
+}
+
+.doc-subsection-title {
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  color: var(--text);
+  margin: 0 0 1rem;
+}
+
+.doc-sub-heading {
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  color: var(--text);
+  margin: 0 0 0.75rem;
+}
+
+
+/* ==========  EXAMPLE BLOCKS  ========== */
+
+/* No overflow: hidden here — it would clip menus, dropdowns, popovers and
+   date pickers that open past the preview area. The first and last children
+   round their own outer corners instead. */
+.doc-example {
+  margin-bottom: 2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--surface-raised);
+}
+
+.doc-example > :first-child {
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+
+.doc-example > :last-child {
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+}
+
+.doc-example-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-sunken);
+}
+
+.doc-example-title {
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* the Preview / HTML / JS switch, the library's track tabs */
+.doc-example-view { flex-shrink: 0; }
+
+/* a code view replaces the preview; the card takes that view's height */
+.doc-example[data-view]:not([data-view="preview"]) > .doc-example-preview {
+  display: none;
+}
+/* a preview whose demo draws its own edge to edge band (a footer, a shell) */
+.doc-example-preview.doc-preview-flush { padding: 0; }
+/* the code panel after it is the card's last child, so the preview's own
+   corners stay square and a demo's band would cover the card's rounded
+   bottom corners (and its own top ones would pull away from the header);
+   rounding the demo itself, rather than clipping the preview, keeps menus
+   that open past the card visible.
+   The card also draws a line on every side of a flush demo (the header's
+   rule above it, the card's border around it), so the demo's own border on
+   those sides would double it into a 2px line (tests/docs-lines.spec.mjs). */
+.doc-preview-flush > * { border-inline: 0; }
+.doc-preview-flush > :first-child { border-top: 0; }
+.doc-preview-flush > :last-child {
+  border-bottom: 0;
+  border-radius: 0 0 calc(var(--radius-xl) - 1px) calc(var(--radius-xl) - 1px);
+}
+/* the library zeroes these; the unlayered prose rule .doc-content p would win */
+.doc-content .footer-brand p { margin: 0; }
+
+.doc-view-in {
+  animation: doc-view-in var(--duration-base) var(--ease-out);
+}
+
+@keyframes doc-view-in {
+  from { opacity: 0; }
+}
+
+/* the copy button sits in the code's top-right corner; the library swaps
+   its clipboard for a green check once it has copied */
+.doc-copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 1;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: var(--text-secondary);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.doc-copy:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.doc-copy:focus-visible {
+  outline: 2px solid var(--color-primary-ring);
+  outline-offset: var(--focus-ring-offset, 1px);
+}
+
+.doc-copy.is-copied,
+.doc-copy.is-copied:hover {
+  color: var(--status-success-text);
+}
+
+.doc-copy svg { width: 1rem; height: 1rem; }
+
+.doc-example-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.625rem;
+  font-family: inherit;
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  color: var(--text-secondary);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.doc-example-btn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+
+.doc-example-btn svg { width: 0.875rem; height: 0.875rem; }
+
+/* Preview area */
+.doc-example-preview {
+  padding: 2rem 1.5rem;
+}
+
+.doc-example-preview .demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.doc-example-preview .demo-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Code area */
+/* relative: the copy button sits in its corner. No top border: the header
+   above already draws the line, and the code replaces the preview rather
+   than sitting under it. */
+.doc-example-code {
+  position: relative;
+  display: none;
+  background: var(--surface-sunken);
+}
+
+.doc-example-code.visible {
+  display: block;
+}
+
+/* a code panel that is not the selected one; `hidden` alone loses to the
+   display rule below */
+.doc-example-code pre[hidden] {
+  display: none;
+}
+
+.doc-example-code pre {
+  margin: 0;
+  padding: 1.25rem 3.5rem 1.25rem 1.5rem; /* clear of the copy button */
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--text-label);
+  white-space: pre;
+  /* One scroll container for BOTH axes: with the vertical scroll on the
+     outer div and horizontal on the pre, the horizontal bar sat at the
+     bottom of the tall pre — reachable only after scrolling down.
+     36rem fits typical multi-item samples (e.g. the accordion) whole;
+     only genuinely long ones scroll. */
+  max-height: 36rem;
+  overflow: auto;
+}
+
+/* Syntax highlighting: docs.js delegates to WebziconUI.codeBlock; the
+   theme-aware .hl-* token colors ship in webzicon-ui.css. */
+
+
+/* ==========  PROPERTY / API TABLES  ========== */
+
+/* Added around each prop table by docs.js so wide tables scroll in place
+   instead of widening the page on narrow screens. */
+.doc-table-scroll {
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+  /* Table cells ignore max-width, so the reading measure goes on the table's
+     wrapper: on a wide screen a table of explanations stops at about 140
+     characters instead of stretching each description into one long line. */
+  max-width: 140ch;
+}
+
+.doc-prop-table {
+  width: 100%;
+  font-size: var(--text-sm);
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+}
+
+.doc-table-scroll .doc-prop-table {
+  margin-bottom: 0;
+}
+
+.doc-prop-table thead {
+  background: var(--surface-sunken);
+}
+
+.doc-prop-table th {
+  text-align: left;
+  padding: 0.625rem 1rem;
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border);
+}
+
+.doc-prop-table td {
+  padding: 0.625rem 1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: top;
+}
+
+.doc-prop-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* the small label over each variant when an example shows several side by side */
+.doc-variant-label { font-size: var(--text-sm); color: var(--text-secondary); }
+
+/* App Shell page: each region tinted so the arrangement shows at a glance,
+   in the live demo and in the small diagrams of the fourteen layouts */
+.doc-shell-tint .shell-header { background: var(--color-primary-soft); }
+.doc-shell-tint :is(.shell-left, .shell-right) { background: var(--surface-muted); }
+.doc-shell-tint .shell-workspace { background: var(--surface-raised); }
+.doc-shell-tint .shell-footer { background: var(--surface-sunken); color: var(--text); }
+.doc-shell-figures { --auto-grid-min: 10rem; margin-bottom: 1.5rem; }
+.doc-shell-figure { margin: 0; display: grid; gap: var(--space-2); align-content: start; }
+.doc-shell-figure figcaption { font-size: var(--text-sm); color: var(--text-secondary); }
+/* the widths go on the shell itself: this site's own rule sets
+   --shell-left-width on every .app-shell, which would beat a wrapper's */
+.doc-shell-mini > .app-shell { --shell-left-width: 2.75rem; --shell-right-width: 2.75rem; }
+.doc-shell-mini {
+  height: 7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  font-size: var(--text-xs);
+  color: var(--text);
+}
+.doc-shell-mini .shell-header { min-height: 1.5rem; padding: 0 0.375rem; }
+.doc-shell-mini .shell-footer { padding: 0.125rem 0.375rem; font-size: inherit; color: var(--text); }
+.doc-shell-mini :is(.shell-left, .shell-right, .shell-workspace) { padding: 0.25rem 0.375rem; overflow: hidden; }
+
+/* Board page: the width picker and the frame it resizes. The frame never
+   grows past the example, so "Tablet" on a phone is simply the full width. */
+.doc-board-demo { display: grid; gap: var(--space-4); }
+.doc-board-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+.doc-board-readout { margin: 0; font-size: var(--text-sm); color: var(--text-secondary); }
+.doc-board-frame { max-width: 100%; }
+/* A bar shown on its own in a preview (a navbar, a mega menu's bar) gets a
+   whole border and rounded corners, and clips what overflows it. The class
+   is left out of the shown code. A width frame narrows to the width the
+   switch above the example picks, with a short ease. */
+.doc-bar-frame { border: 1px solid var(--border); border-radius: var(--radius-xl); overflow: hidden; }
+.doc-width-frame { max-width: 100%; margin-inline: auto; transition: max-width var(--duration-base) var(--ease-out); }
+/* a frame the reader drags narrower by its corner, to watch a component
+   respond to its own width */
+.doc-resize {
+  resize: horizontal;
+  overflow: hidden;
+  min-width: 8rem;
+  max-width: 100%;
+  padding: var(--space-3);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+}
+
+/* In-Page Nav page: the option switches above the demo, an article that
+   scrolls in its own panel (taller on a tall screen), and a plain split
+   for the right-to-left example */
+.doc-ip-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); margin-bottom: var(--space-3); }
+.doc-ip-panel { height: clamp(16rem, 40dvh, 30rem); overflow-y: auto; padding: 0 var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.doc-ip-panel:focus-visible { outline: 2px solid var(--color-primary-ring); outline-offset: 2px; }
+.doc-ip-article { padding-bottom: var(--space-4); }
+.doc-ip-article :is(h2, h3, h4) { margin: var(--space-4) 0 var(--space-1); color: var(--text); }
+.doc-ip-article h2 { font-size: var(--text-base); }
+.doc-ip-article :is(h3, h4) { font-size: var(--text-sm); }
+.doc-ip-article h4 { color: var(--text-secondary); }
+.doc-ip-article p { margin: 0 0 var(--space-2); font-size: var(--text-sm); color: var(--text-softer); }
+.doc-ip-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--space-4); align-items: start; }
+.doc-ip-split > .doc-ip-panel,
+.doc-ip-panel-short { height: 12rem; }
+
+/* Tree View page: the catalog beside the chosen product line's details */
+.doc-tv-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--space-4) var(--space-8); align-items: start; }
+.doc-tv-pane { inline-size: min(100%, 19rem); padding: var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface-raised); }
+.doc-tv-detail { padding: var(--space-4); min-height: 9rem; }
+.doc-tv-detail p { margin: 0 0 var(--space-1); font-size: var(--text-sm); }
+.doc-tv-detail .doc-tv-detail-title { font-size: var(--text-base); font-weight: var(--font-semibold); color: var(--text); }
+
+/* Command Palette page: the trigger beside a log of what was chosen */
+.doc-pal-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-4) var(--space-8); align-items: start; }
+.doc-pal-split .btn > kbd { margin-inline-start: var(--space-2); }
+.doc-pal-log { padding: var(--space-4); min-height: 11rem; }
+.doc-pal-log-title { margin: 0 0 var(--space-2); font-weight: var(--font-semibold); color: var(--text); }
+.doc-pal-log-list { margin: 0; padding-inline-start: var(--space-5); font-size: var(--text-sm); display: grid; gap: var(--space-1); }
+
+/* Border Beam page: cards of a realistic width, room for the glow, and
+   variants that hold still until pointed at, so the page shows one moving
+   beam at a time, as it advises */
+.doc-beam-one { max-width: 30rem; }
+.doc-beam-grid { --auto-grid-min: 15rem; --auto-grid-max-columns: 4; }
+.doc-beam-roomy { padding: var(--space-4); }
+.doc-beam-calm .beam:not(:hover, :focus-within)::before,
+.doc-beam-calm .beam:not(:hover, :focus-within)::after { animation-play-state: paused; }
+
+/* Cards page: one card at a realistic width, and grids that keep cards
+   card-sized on a wide screen instead of stretching them across it */
+.doc-card-one { max-width: 26rem; }
+.doc-card-grid { --auto-grid-min: 13rem; --auto-grid-max-columns: 4; }
+.doc-card-grid-wide { --auto-grid-min: 8rem; --auto-grid-max-columns: 5; }
+.doc-card-corners,
+.doc-stat-grid { --auto-grid-min: 10rem; }
+.doc-card-glow { padding: var(--space-3); }
+.doc-card-glow .stack-sm { align-items: flex-start; }
+.doc-flip-tall { --flip-height: 9rem; }
+.doc-flip-mid { --flip-height: 8rem; }
+/* Dividers page */
+.doc-divider-demo { max-width: 34rem; }
+/* beats the prose rule .doc-content p, so each demo shows only the divider's own space */
+.doc-content :is(.doc-divider-demo, .doc-divider-grid) p { margin: 0; }
+.doc-divider-grid { --auto-grid-min: 12rem; --auto-grid-max-columns: 3; }
+/* Layout Utilities: a primitive zeroes its children's margins in a
+   zero-specificity rule, which the unlayered prose rule .doc-content p
+   would beat, so the demos would show a gap the library never draws */
+.doc-content .doc-example-preview :is(.stack, .stack-sm, .stack-lg, .cluster, .cluster-sm, .split, .auto-grid, .with-aside) > p { margin: 0; }
+/* each container drawn as a tinted band, so its width shows */
+.doc-lu-band {
+  padding: var(--space-3) var(--space-4);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  font-size: var(--text-sm);
+}
+/* one helper per cell, its class name above its sample */
+.doc-lu-cell {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--surface-sunken);
+  /* class names, not reading text: the dense 14px keeps the example to one
+     screen now that body text is 16px */
+  font-size: var(--text-sm);
+}
+.doc-lu-cell > code { align-self: flex-start; }
+
+/* Page Header: the header's bottom margin spaces it from the page content,
+   which a preview doesn't have; the frame shows the header at phone width */
+.doc-example-preview :is(.page-header, .section-header) { margin-bottom: 0; }
+/* the same component at full width and in a phone-width column (Page Header, Splitter) */
+.doc-content .doc-example-preview .doc-phone-label { margin: 0 0 calc(-1 * var(--space-3)); font-size: var(--text-xs); color: var(--text-secondary); }
+.doc-phone-frame { container-type: inline-size; inline-size: min(100%, 20rem); padding: var(--space-4); border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); }
+/* Splitter examples: a framed box (a class, not an inline style, so a stacked
+   splitter can drop the height) and padded panes with short text */
+.doc-split { block-size: 12rem; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+.doc-split-tall { block-size: 16rem; }
+.doc-split-short { block-size: 7rem; }
+.doc-split-auto { block-size: auto; }
+.doc-split .splitter-pane, .doc-split-cards .splitter-pane { padding: var(--space-4); font-size: var(--text-sm); }
+.doc-split-short .splitter-pane, .doc-split-cards .splitter-pane { padding: var(--space-3); font-size: var(--text-xs); }
+.doc-split .doc-split-sunken { background: var(--surface-sunken); }
+.doc-split .splitter-pane:has(> .splitter) { padding: 0; }
+.doc-content .doc-example-preview .doc-split p { margin: var(--space-2) 0 0; color: var(--text-secondary); }
+.doc-content .doc-example-preview .doc-split p:first-child { margin-top: 0; color: var(--text); font-weight: var(--font-semibold); }
+.doc-split-cards { block-size: 7rem; }
+.doc-divider-heading { margin: 0; font-size: var(--text-sm); font-weight: var(--font-semibold); }
+.doc-divider-way { margin: 0; display: grid; gap: var(--space-3); align-content: start; }
+.doc-divider-way figcaption { font-size: var(--text-sm); color: var(--text-secondary); }
+.doc-divider-way figcaption strong { display: block; color: var(--text); }
+.doc-divider-sample { padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface-sunken); }
+.doc-divider-gradient { --beam-color-end: var(--violet-500); }
+.doc-flip-short { --flip-height: 7rem; --auto-grid-min: 10rem; }
+
+/* Drag and Drop page */
+/* Dropdowns page: a field keeps a form's width; the held-open result lists
+   sit side by side as they would look open, out of the top layer */
+.doc-drop-field { inline-size: min(100%, 20rem); }
+.doc-drop-row { display: flex; flex-wrap: wrap; gap: var(--space-6); }
+.doc-drop-chosen { display: inline-flex; align-items: center; gap: var(--space-2); }
+.doc-drop-held { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--space-4); align-items: start; inline-size: 100%; }
+.doc-drop-held > .dropdown-menu { position: static; margin: 0; min-width: 0; }
+
+/* Toolbar page: a strip above what it works on (the note, the orders) */
+.doc-tb-work { display: grid; gap: var(--space-3); inline-size: 100%; }
+.doc-tb-note {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-base);
+}
+.doc-tb-note.is-bold { font-weight: var(--font-semibold); }
+.doc-tb-note.is-italic { font-style: italic; }
+.doc-tb-note.is-underline { text-decoration: underline; }
+.doc-tb-note[data-size="small"] { font-size: var(--text-sm); }
+.doc-tb-note[data-size="large"] { font-size: var(--text-lg); }
+/* starts small enough to share the row on a phone, then grows */
+.doc-tb-find { flex: 1 1 7rem; min-inline-size: 0; max-inline-size: 16rem; }
+.doc-tb-orders .list-group-item[hidden] { display: none; }
+.doc-tb-num { font-variant-numeric: tabular-nums; min-inline-size: 7.5rem; color: var(--text-secondary); }
+/* the label designer: tools beside a canvas, the status line below both */
+.doc-tb-designer {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3);
+  align-items: start;
+  inline-size: 100%;
+}
+.doc-tb-said { grid-column: 1 / -1; margin: 0; }
+.doc-tb-canvas {
+  --doc-zoom: 1;
+  display: flex;
+  justify-content: center;
+  min-block-size: 17rem;
+  padding: var(--space-4);
+  overflow: hidden;
+  background: var(--surface-sunken);
+  border-radius: var(--radius-lg);
+  cursor: default;
+}
+.doc-tb-canvas[data-tool="draw"] { cursor: crosshair; }
+.doc-tb-label {
+  inline-size: min(100%, 14rem);
+  block-size: max-content;
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  transform: scale(var(--doc-zoom));
+  transform-origin: top center;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+.doc-tb-label p { margin: 0 0 var(--space-1); }
+.doc-tb-label-kicker { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); }
+.doc-tb-label-name { font-weight: var(--font-semibold); font-size: var(--text-base); }
+.doc-tb-label-meta { color: var(--text-secondary); font-size: var(--text-xs); }
+.doc-tb-barcode {
+  block-size: 2rem;
+  margin-block-start: var(--space-2);
+  background: repeating-linear-gradient(90deg, var(--text) 0 2px, transparent 2px 4px, var(--text) 4px 5px, transparent 5px 8px, var(--text) 8px 11px, transparent 11px 13px);
+}
+/* Confirm Dialog page: order rows with their action at the end, which wrap
+   under the details on a phone */
+.doc-cf-work { gap: var(--space-3); align-items: stretch; }
+.doc-cf-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.doc-cf-row > .btn { margin-inline-start: auto; }
+.doc-cf-num { font-variant-numeric: tabular-nums; min-inline-size: 7.5rem; color: var(--text-secondary); }
+.doc-cf-who { flex: 1 1 10rem; min-inline-size: 0; }
+.doc-cf-caption { margin: 0; font-size: var(--text-sm); color: var(--text-secondary); }
+.doc-cf-said { margin: 0; }
+.doc-cf-reset { align-self: flex-start; }
+:is(.doc-cf-work, .doc-cf-row, .doc-cf-gone) [hidden],
+:is(.doc-cf-card, .doc-cf-gone, .doc-cf-reset)[hidden] { display: none; }
+/* Drawer page: order rows with their action at the end, which wrap under
+   the details on a phone */
+.doc-dw-work { gap: var(--space-3); align-items: stretch; }
+.doc-dw-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.doc-dw-row > .btn { margin-inline-start: auto; }
+.doc-dw-num { font-variant-numeric: tabular-nums; min-inline-size: 7.5rem; color: var(--text-secondary); }
+.doc-dw-who { flex: 1 1 10rem; min-inline-size: 0; }
+.doc-dw-said { margin: 0; }
+.doc-dw-list .list-group-item[hidden],
+.doc-dw-work [hidden] { display: none; }
+/* Modals page: order rows with their action at the end, a note's author
+   line, an error line that keeps its space, and the footer's status line */
+.doc-md-work { gap: var(--space-3); align-items: stretch; }
+.doc-md-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.doc-md-row > .btn { margin-inline-start: auto; }
+.doc-md-num { font-variant-numeric: tabular-nums; min-inline-size: 7.5rem; color: var(--text-secondary); }
+.doc-md-who { flex: 1 1 10rem; min-inline-size: 0; }
+.doc-md-said { margin: 0; }
+.doc-md-notes > .list-group-item { flex-direction: column; align-items: flex-start; gap: var(--space-0-5); }
+.doc-md-by { display: block; font-size: var(--text-xs); color: var(--text-secondary); }
+.doc-md-error { min-block-size: 1lh; margin-block-end: 0; }
+.doc-md-error.is-working { color: var(--text-secondary); }
+/* Popover page: an order row with its status and popover, two fields side
+   by side once each can be 14rem, and a person's photo beside their name */
+.doc-pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.doc-pv-num { font-variant-numeric: tabular-nums; min-inline-size: 7.5rem; color: var(--text-secondary); }
+.doc-pv-who { flex: 1 1 12rem; min-inline-size: 0; }
+.doc-pv-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-4); }
+.doc-pv-person { display: flex; align-items: center; gap: var(--space-3); margin-block-end: var(--space-2); }
+.doc-pv-person .popover-title { margin: 0; }
+.doc-pv-role { margin: 0; font-size: var(--text-xs); color: var(--text-secondary); }
+/* Tooltip page: an order row with its actions, a list narrow enough to cut
+   a long name short, and a field at a readable width */
+.doc-tt-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.doc-tt-row > .cluster { margin-inline-start: auto; }
+.doc-tt-num { font-variant-numeric: tabular-nums; min-inline-size: 7.5rem; color: var(--text-secondary); }
+.doc-tt-who { flex: 1 1 10rem; min-inline-size: 0; }
+.doc-tt-narrow { max-inline-size: 16rem; }
+.doc-tt-name { display: block; }
+.doc-tt-field { max-inline-size: 24rem; }
+/* Avatar page: order rows ending in their assignee, a comment, a profile
+   header, and blocks side by side once each can be 18rem wide */
+.doc-av-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.doc-av-num { font-variant-numeric: tabular-nums; min-inline-size: 7.5rem; color: var(--text-secondary); }
+.doc-av-who { flex: 1 1 8rem; min-inline-size: 0; }
+.doc-av-person, .doc-av-shift { display: flex; align-items: center; gap: var(--space-2); }
+.doc-av-shift { gap: var(--space-3); }
+.doc-av-grow { flex: 1; min-inline-size: 0; }
+.doc-av-places, .doc-av-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--space-5); align-items: start; }
+.doc-av-comment, .doc-av-profile { display: flex; align-items: flex-start; gap: var(--space-3); }
+.doc-av-profile { align-items: center; }
+.doc-content .doc-av-by, .doc-content .doc-av-said, .doc-content .doc-av-name { margin: 0; }
+.doc-content .doc-av-by { color: var(--text); }
+.doc-content .doc-av-name { font-size: var(--text-base); font-weight: var(--font-semibold); color: var(--text); }
+.doc-av-scale { align-items: center; gap: var(--space-5); }
+.doc-av-groups { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); }
+/* Badges page: list rows that end in their badges (wrapping under the name
+   on a phone), the three sizes in their places side by side once each can
+   be 16rem wide, a heading beside its large badge, the second line of an
+   order cell, the tab panels, and the custom recipe's knobs */
+.doc-bd-list .list-group-item { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.doc-bd-grow { flex: 1 1 10rem; min-inline-size: 0; }
+.doc-bd-places .list-group-item { display: flex; align-items: center; gap: var(--space-3); }
+.doc-bd-places { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--space-5); align-items: start; }
+.doc-bd-heading { grid-column: 1 / -1; align-items: center; gap: var(--space-3); }
+.doc-content .doc-bd-title { margin: 0; font-size: var(--text-2xl); font-weight: var(--font-bold); line-height: var(--leading-tight); color: var(--text); }
+.doc-bd-sub { display: block; font-size: var(--text-xs); color: var(--text-secondary); }
+/* the orders table fits a phone: the total moves under the customer and
+   its column goes, rather than the table scrolling sideways */
+.doc-bd-family .list-group-item { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: var(--space-2) var(--space-4); align-items: center; }
+.doc-bd-family .list-group-item > :first-child { justify-self: start; }
+
+/* Calendar: the grid and the chosen day's list stack until the example is
+   wide enough for both, measured on the example rather than the screen */
+.doc-cal-wrap { container: doc-cal / inline-size; }
+.doc-cal-agenda { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+
+@container doc-cal (min-width: 40rem) {
+  .doc-cal-agenda { grid-template-columns: minmax(0, 1fr) minmax(15rem, 22rem); }
+}
+.doc-cal-day .doc-cal-day-title { margin: 0 0 var(--space-3); font-size: var(--text-lg); font-weight: var(--font-semibold); color: var(--text); }
+.doc-cal-item { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 var(--space-3); }
+.doc-cal-meta { grid-column: 2; font-size: var(--text-sm); color: var(--text-secondary); }
+.doc-cal-empty { color: var(--text-secondary); }
+/* a side panel, narrow on any screen */
+/* List Group: the queue beside the open order, side by side once the
+   example is wide enough for both, and two lists of links side by side */
+.doc-lg-scene { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: flex-start; inline-size: 100%; }
+.doc-lg-scene > nav { flex: 1 1 24rem; max-inline-size: 32rem; }
+.doc-lg-scene > .card { flex: 2 1 20rem; min-inline-size: 0; }
+.doc-lg-order .card-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.doc-lg-order.doc-lg-swap .card-body { animation: doc-view-in var(--duration-base) var(--ease-out); }
+.doc-lg-hubs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--space-6); inline-size: 100%; align-items: start; }
+.doc-lg-hub-title { margin: 0 0 var(--space-2); font-size: var(--text-sm); font-weight: var(--font-semibold); color: var(--text-soft); }
+.doc-lg-card { inline-size: min(100%, 34rem); }
+.doc-lg-rows { inline-size: min(100%, 40rem); }
+
+/* Meter page: the plan card fills the preview. Its four meters sit one,
+   two or four across and the other rows one or three across, never leaving
+   one meter alone on a row. */
+.doc-mt-plan { inline-size: 100%; }
+.doc-mt-plan .card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.doc-mt-plan .card-body,
+.doc-example-preview:has(> .doc-mt-grid) { container-type: inline-size; }
+.doc-mt-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5) var(--space-6); inline-size: 100%; align-items: start; }
+
+@container (min-width: 30rem) {
+  .doc-mt-grid:not(.doc-mt-grid-3) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container (min-width: 44rem) {
+  .doc-mt-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@container (min-width: 60rem) {
+  .doc-mt-grid:not(.doc-mt-grid-3) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* Summary List page: the review's section cards side by side, then the
+   order button; a list in a preview fills it (a summary list measures its
+   own width, so it needs one) */
+.doc-sl-review { display: flex; flex-direction: column; gap: var(--space-4); inline-size: 100%; }
+.doc-sl-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-4); align-items: start; }
+.doc-sl-place { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+.doc-sl-place-note { font-size: var(--text-sm); color: var(--text-secondary); }
+.doc-example-preview > .summary-list,
+.doc-sl-tiles { inline-size: 100%; }
+.doc-sl-side { inline-size: min(100%, 18rem); }
+
+/* Tables page: a customer beside a narrow panel of recent orders (whose
+   table stacks by its own width), and three short examples side by side
+   once each can be 34rem wide */
+.doc-tb-fill { inline-size: 100%; }
+.doc-tb-split { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: flex-start; inline-size: 100%; }
+.doc-tb-main { flex: 2 1 20rem; min-inline-size: 0; }
+.doc-tb-side { flex: 0 1 22rem; min-inline-size: 0; }
+.doc-tb-trio {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 34rem), 1fr));
+  gap: 0 var(--space-6);
+  align-items: start;
+}
+.doc-content .doc-example-preview .doc-tb-status { margin: var(--space-2) 0 0; }
+
+/* Timeline page: an order beside its history; two short examples side by
+   side on wide screens; a feed card the width of a dashboard column */
+.doc-tl-fill { inline-size: 100%; }
+.doc-tl-split { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: flex-start; inline-size: 100%; }
+.doc-tl-side { flex: 1 1 18rem; min-inline-size: 0; }
+.doc-tl-main { flex: 3 1 24rem; min-inline-size: 0; }
+.doc-tl-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 34rem), 1fr)); gap: 0 var(--space-6); align-items: start; }
+.doc-tl-feed { inline-size: min(100%, 36rem); }
+
+/* Media Frame page: frames side by side, two short examples per row on
+   wide screens */
+.doc-mf-fill { inline-size: 100%; }
+/* Size demos: each control's class, under it (.doc-size) or at the end of a
+   row. The build leaves both out of the HTML panel. */
+/* the wrapper stretches to the row's height and centers the control in it,
+   so controls of different heights keep their tags on one line */
+.doc-size { display: inline-grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center; align-self: stretch; gap: var(--space-1-5); }
+/* Form Layout and Validation: a form at a readable width */
+.doc-fl-form { inline-size: 100%; max-inline-size: 34rem; }
+/* Checkbox & Radio: the items under a select-all box sit indented */
+.doc-cr-items { padding-inline-start: calc(var(--check-size, 1.25rem) + var(--space-2)); }
+/* a full-width field with its tag under it, at the start */
+.doc-size.doc-size-block { display: grid; grid-template-rows: auto auto; align-content: start; justify-items: start; inline-size: 100%; }
+.doc-size.doc-size-block > :not(.doc-size-tag) { justify-self: stretch; }
+/* Wizard: each step's heading takes focus on a move; like the error
+   summary, it is not a control, so it draws no ring */
+.doc-wiz-title { margin: 0; font-size: var(--text-lg); font-weight: var(--font-semibold); color: var(--text); }
+.doc-wiz-title:focus { outline: none; }
+.doc-wiz-count { margin: 0 0 var(--space-1); }
+/* Wizard: the controls that restyle the demo's stepper */
+.doc-wiz-restyle { margin-block: var(--space-3) var(--space-6); }
+/* an empty Caps Lock line takes no row between a password field and its tag */
+.doc-size .password-caps:empty { display: none; }
+/* a class name looks like every other class name in the docs: the bordered
+   chip with blue mono text; "default" is not a class, so it stays plain */
+.doc-size-tag {
+  display: inline-block;
+  padding: 0.0625rem 0.375rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--font-normal);
+  line-height: 1.5;
+  color: var(--doc-code-ink);
+  white-space: nowrap;
+  background: var(--surface-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.doc-size-tag.doc-size-default {
+  padding-inline: 0;
+  font-family: inherit;
+  color: var(--text-secondary);
+  background: none;
+  border-color: transparent;
+}
+/* Inputs: a field sized for reading, and the four states in a grid that
+   stacks on a phone */
+.doc-in-fields { display: grid; gap: var(--space-5); inline-size: 100%; max-inline-size: 24rem; }
+.doc-in-states { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--space-5) var(--space-6); inline-size: 100%; align-items: start; }
+/* Media Frame: the files on an order beside the one shown; the list sits
+   above the frame on a phone */
+.doc-mf-viewer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-6);
+  align-items: start;
+  inline-size: 100%;
+}
+
+@media (min-width: 64rem) {
+  .doc-mf-viewer { grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr); }
+}
+.doc-mf-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-6); align-items: start; inline-size: 100%; }
+/* Alerts page (and any page after it): two short examples per row on
+   wide screens, one on a phone */
+.doc-al-fill { inline-size: 100%; }
+.doc-co-fill { inline-size: 100%; }
+.doc-sb-fill { inline-size: 100%; }
+/* Site Banner's opening: a banner above a small slice of the app */
+.doc-sb-frame { inline-size: 100%; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.doc-sb-page { padding: var(--space-4); }
+.doc-sb-page > p { margin: 0; }
+/* Confirmation Panel: the panel and what happens next, side by side when there is room */
+.doc-cp-fill { inline-size: 100%; }
+.doc-cp-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--space-6); align-items: start; inline-size: 100%; }
+.doc-cp-split p { margin: 0; }
+.doc-cp-next { margin: 0; font-size: var(--text-lg); }
+/* Prose: a help article beside its table of contents when there is room */
+.doc-pr-fill { inline-size: 100%; }
+.doc-pr-split { display: grid; gap: var(--space-6); inline-size: 100%; align-items: start; }
+
+@media (min-width: 48rem) {
+  .doc-pr-split { grid-template-columns: minmax(11rem, 14rem) minmax(0, 1fr); }
+  .doc-pr-toc { position: sticky; inset-block-start: var(--space-4); }
+}
+.doc-pr-toc { font-size: var(--text-sm); border-inline-start: 2px solid var(--border); padding-inline-start: var(--space-4); }
+.doc-content .doc-example-preview .doc-pr-toc-title { margin: 0 0 var(--space-2); font-size: var(--text-xs); font-weight: var(--font-semibold); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary); }
+.doc-pr-toc ul { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: grid; gap: var(--space-1-5); }
+.doc-pr-toc ul:last-child { margin-block-end: 0; }
+.doc-pr-toc a { color: var(--text-link); }
+.doc-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 34rem), 1fr)); gap: 0 var(--space-6); align-items: start; }
+
+/* Alerts, "Your own tone": the example tone exactly as the page's sample
+   writes it, so an app can copy it as it stands */
+:root {
+  --holiday-bg: var(--purple-50);
+  --holiday-text: var(--purple-800);
+  --holiday-border: var(--purple-200);
+}
+/* stylelint-disable-next-line no-duplicate-selectors -- copies the Alerts page sample as written */
+[data-theme="dark"] {
+  --holiday-bg: rgb(88 28 135 / 0.2);
+  --holiday-text: var(--purple-300);
+  --holiday-border: var(--purple-900);
+}
+[data-theme="high-contrast"] {
+  --holiday-bg: var(--white);
+  --holiday-text: var(--purple-950);
+  --holiday-border: var(--purple-800);
+}
+.alert-holiday {
+  --alert-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E");
+  background: var(--holiday-bg);
+  color: var(--holiday-text);
+  border-color: var(--holiday-border);
+}
+.doc-mf-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 34rem), 1fr)); gap: 0 var(--space-6); align-items: start; }
+
+/* Status Indicators page: system status beside who's on shift */
+.doc-sd-scene { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: flex-start; inline-size: 100%; }
+.doc-sd-system { flex: 3 1 24rem; min-inline-size: 0; }
+.doc-sd-system .card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.doc-sd-shift { flex: 2 1 18rem; min-inline-size: 0; }
+.doc-sd-services { list-style: none; margin: 0; padding: 0; font-size: var(--text-sm); }
+/* the state starts a fixed distance after the name rather than at the far
+   end of a wide card, and wraps under it on a phone */
+.doc-sd-services li { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); padding-block: var(--space-2); }
+.doc-sd-services li + li { border-block-start: 1px solid var(--border-subtle); }
+.doc-sd-services li > :first-child { flex: 0 0 12rem; font-weight: var(--font-medium); color: var(--text); }
+.doc-sd-services li > .status { flex: 1 1 12rem; }
+.doc-sd-services .status { color: var(--text-secondary); }
+.doc-sd-person { display: flex; align-items: center; gap: var(--space-3); }
+.doc-sd-presence { display: flex; font-size: var(--text-xs); color: var(--text-secondary); }
+.doc-sd-row { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-8); font-size: var(--text-sm); }
+.doc-sd-pair { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-6) var(--space-12); inline-size: 100%; }
+.doc-sd-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); font-size: var(--text-sm); }
+.doc-sd-queue { flex: 1 1 22rem; max-inline-size: 36rem; }
+
+/* Property Grid page: the inspector beside the packing slip it edits */
+.doc-pg-scene { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: flex-start; inline-size: 100%; }
+.doc-pg-host { flex: 1 1 18rem; max-inline-size: 30rem; block-size: min(36rem, 80dvh); }
+.doc-pg-slip { flex: 2 1 20rem; min-inline-size: 0; overflow: hidden; }
+.doc-pg-slip-band { block-size: 0.5rem; background: var(--doc-pg-accent, var(--color-primary)); }
+.doc-pg-slip-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+.doc-content p.doc-pg-slip-kicker { margin: 0 0 var(--space-1); font-size: var(--text-xs); color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.05em; }
+.doc-pg-slip-order { font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--font-semibold); color: var(--text); }
+.doc-content p.doc-pg-slip-footer { margin: 0; text-align: center; color: var(--text-secondary); }
+.doc-pg-plain { inline-size: min(100%, 24rem); block-size: auto; }
+.doc-pg-types { margin-block: var(--space-3) var(--space-4); }
+.doc-pm-scene { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: flex-start; inline-size: 100%; }
+.doc-pm-main { flex: 0 1 auto; min-inline-size: 0; max-inline-size: 100%; display: flex; flex-direction: column; gap: var(--space-3); }
+.doc-pm-save { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.doc-pm-count { margin-inline-end: auto; font-size: var(--text-sm); color: var(--text-secondary); }
+.doc-pm-help { flex: 1 1 18rem; min-inline-size: 0; }
+.doc-pm-terms { margin: 0; font-size: var(--text-sm); }
+.doc-pm-terms dt { font-weight: var(--font-semibold); color: var(--text); }
+.doc-pm-terms dd { margin: 0 0 var(--space-3); color: var(--text-secondary); }
+.doc-pm-terms dd:last-child { margin-block-end: 0; }
+.doc-mt-rules { margin-block-end: var(--space-4); }
+.doc-mt-table { inline-size: min(100%, 48rem); }
+.doc-cal-panel { width: min(100%, 22rem); padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+/* Charts: chart cards that add columns as the screen widens, pairs that
+   sit side by side once there is room, and the gauges in a row */
+.doc-ch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--space-4); }
+.doc-ch-grid .card-title { font-size: var(--text-base); }
+.doc-ch-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--space-8); align-items: start; }
+.doc-ch-pair-wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
+.doc-ch-stats { --auto-grid-min: 13rem; }
+.doc-ch-swatches { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); }
+.doc-ch-swatches li { display: inline-flex; align-items: center; gap: var(--space-2); }
+.doc-ch-swatches .chart-swatch { width: 1rem; height: 1rem; }
+.doc-ch-static { --chart-height: 9rem; max-width: 28rem; }
+.doc-ch-gauges { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--space-6); justify-items: center; }
+/* Packages: the picker (a filtered list of components beside what they
+   need) and each package's components beside its parts */
+.doc-pkg-picker { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+
+@media (min-width: 64rem) {
+  .doc-pkg-picker { grid-template-columns: minmax(0, 3fr) minmax(18rem, 2fr); }
+}
+.doc-pkg-tools { display: flex; gap: var(--space-2); margin-bottom: var(--space-3); }
+.doc-pkg-tools .form-input { flex: 1 1 auto; min-width: 0; }
+/* the groups flow down newspaper columns, as many as the width holds, rather
+   than one long list in a box of its own; the page scrolls and the result
+   panel beside it stays in view */
+.doc-pkg-list { columns: 13rem; column-gap: var(--space-6); padding: var(--space-1) var(--space-4) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.doc-pkg-group { margin: 0; padding: 0; border: 0; break-inside: avoid; min-inline-size: 0; }
+.doc-pkg-group legend { padding: var(--space-3) 0 var(--space-1); font-size: var(--text-xs); font-weight: var(--font-semibold); text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); }
+.doc-pkg-group .form-checkbox-label { display: flex; align-items: center; gap: var(--space-2); padding-block: var(--space-1); }
+.doc-pkg-list [hidden] { display: none; }
+.doc-pkg-of { margin-inline-start: auto; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-secondary); }
+.doc-pkg-result { position: sticky; top: calc(var(--docs-header-height, 3.5rem) + var(--space-4)); }
+.doc-pkg-total { margin: 0 0 var(--space-3); font-weight: var(--font-medium); color: var(--text); }
+.doc-pkg-needed { margin: 0 0 var(--space-4); padding-inline-start: 1.25rem; font-size: var(--text-sm); color: var(--text-secondary); }
+.doc-pkg-needed li { padding-block: 0.125rem; }
+.doc-pkg-tags { margin: 0; }
+.doc-code-block.doc-pkg-tags pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.doc-pkg-summary th[scope="row"] { font-weight: var(--font-medium); text-transform: none; letter-spacing: normal; font-size: inherit; color: var(--text); }
+.doc-pkg-summary th[scope="row"] code { margin-inline-start: var(--space-1); }
+.doc-pkg-detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--space-6); align-items: start; }
+.doc-pkg-heading { margin: 0 0 var(--space-2); font-size: var(--text-sm); font-weight: var(--font-semibold); color: var(--text); }
+.doc-pkg-components { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--space-1) var(--space-4); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); }
+.doc-pkg-also { margin: var(--space-3) 0 0; font-size: var(--text-sm); color: var(--text-secondary); }
+.doc-pkg-parts th[scope="row"] { font-weight: var(--font-normal); text-transform: none; letter-spacing: normal; font-size: inherit; color: var(--text); }
+/* stacked on a phone, each figure says what it is */
+@media (max-width: 40rem) {
+  :is(.doc-pkg-summary, .doc-pkg-parts) th[scope="row"] { display: block; padding: 0.125rem 1rem; border-bottom: none; }
+  :is(.doc-pkg-summary, .doc-pkg-parts) td.table-num { display: flex; justify-content: space-between; text-align: start; }
+  :is(.doc-pkg-summary, .doc-pkg-parts) td::before { content: attr(data-label); color: var(--text-secondary); }
+}
+/* Code Block: two samples side by side once there is room, and the keys */
+.doc-cb-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: var(--space-4); align-items: start; }
+.doc-cb-keys { display: grid; gap: var(--space-3); font-size: var(--text-sm); color: var(--text); }
+.doc-example-preview .doc-cb-keys p { margin: 0; }
+/* Comment Thread: the ticket beside its details once there is room */
+.doc-ct-ticket { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: flex-start; }
+.doc-ct-ticket > div { flex: 1 1 22rem; min-width: 0; max-width: var(--thread-measure, 48rem); }
+.doc-ct-ticket > aside { flex: 1 1 14rem; max-width: 20rem; }
+.doc-ct-details-title { margin: 0 0 var(--space-3); font-size: var(--text-base); font-weight: var(--font-semibold); color: var(--text); }
+.doc-bd-narrow { display: none; }
+
+@media (max-width: 30rem) {
+  .doc-bd-wide { display: none; }
+  .doc-bd-narrow { display: inline; }
+  .doc-bd-family .list-group-item { grid-template-columns: minmax(0, 1fr); }
+}
+.doc-bd-controls { align-items: center; gap: var(--space-6); }
+.doc-bd-panel { padding-top: var(--space-4); }
+.doc-bd-custom {
+  --badge-radius: var(--radius-sm);
+  --badge-border-width: 1px;
+  --badge-text-transform: uppercase;
+  --badge-letter-spacing: 0.05em;
+  --badge-font-weight: var(--font-semibold);
+  --badge-border-mix: 100%;
+}
+.doc-dd-text { flex: 1; min-width: 0; }
+.doc-dd-moves { display: inline-flex; gap: var(--space-1); }
+/* a list beside what it drives (the queue, the table): side by side once
+   each can be 18rem wide, stacked below that; no fixed width */
+.doc-dd-beside {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-6);
+  align-items: start;
+}
+.doc-dd-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--space-4); align-items: start; }
+.doc-dd-group { display: grid; gap: var(--space-2); align-content: start; }
+.doc-dd-group-title { margin: 0; font-size: var(--text-sm); font-weight: var(--font-semibold); }
+.doc-dd-group .list-group { min-height: 3rem; }
+/* the pinned row's lock sits where a handle would */
+.doc-dd-pin { display: inline-grid; place-items: center; inline-size: 1.75rem; color: var(--text-softer); }
+.doc-dd-grid { --auto-grid-min: 11rem; }
+.doc-dd-card { display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4) var(--space-4); }
+.doc-dd-card .card-title { margin: 0; }
+.doc-dd-price { margin: 0; color: var(--text-softer); font-variant-numeric: tabular-nums; }
+
+/* On a phone three columns leave the last one a few characters wide, so each
+   row becomes a small block: the name, then its role or kind, then what it
+   does, one under the other. The column headings say nothing a stacked row
+   does not, so they step aside. */
+@media (max-width: 40rem) {
+  .doc-prop-table thead { display: none; }
+  .doc-prop-table tr { display: block; padding: 0.625rem 0; border-bottom: 1px solid var(--border); }
+  .doc-prop-table tbody tr:last-child { border-bottom: none; }
+  .doc-prop-table td { display: block; padding: 0.125rem 1rem; border-bottom: none; }
+  .doc-prop-table td code { white-space: normal; overflow-wrap: anywhere; }
+}
+
+.doc-prop-table code {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  background: var(--surface-sunken);
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--radius-sm);
+  color: var(--doc-code-ink);
+  white-space: nowrap;
+}
+
+/* code chips take their ink from --doc-code-ink, set per theme on any
+   themed element, so a light box inside a dark page keeps light chips */
+
+/* ----------  Anatomy  ---------- */
+/* A structural view of the component, generated from its first example. */
+
+.doc-anatomy {
+  padding: var(--space-2) 0;
+}
+
+.anatomy-tree {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.anatomy-tree .anatomy-tree {
+  margin-left: 0.6rem;
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--border);
+}
+
+.anatomy-part {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  margin: 1px 0;
+}
+
+.anatomy-part code {
+  font-size: var(--text-xs);
+  color: var(--code-tag, var(--color-primary));
+  white-space: nowrap;
+}
+
+.anatomy-count {
+  font-size: var(--text-xs);
+  color: var(--text-softer);
+  font-variant-numeric: tabular-nums;
+}
+
+.anatomy-role {
+  flex: 1 1 14rem;
+  min-width: 0;
+  font-size: var(--text-sm);
+  color: var(--text-softer);
+}
+
+/* an API entry with no one-line description yet; the build reports how
+   many of these are left, so they are meant to be visible, not hidden */
+.doc-api-todo {
+  color: var(--text-softer);
+  font-style: italic;
+}
+
+.doc-prop-table .desc {
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+}
+
+
+/* ==========  INLINE CODE & CALLOUTS  ========== */
+
+.doc-content code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.8125em;
+  background: var(--surface-sunken);
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--radius-sm);
+  color: var(--doc-code-ink);
+  border: 1px solid var(--border);
+  /* Wrap as a unit: the chip moves to the next line whole instead of breaking
+     mid-token; it only breaks internally when wider than the column (mobile). */
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.doc-callout {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid;
+  font-size: var(--text-sm);
+  margin: 1.25rem 0;
+  line-height: 1.6;
+}
+
+.doc-callout svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.doc-callout-info {
+  background: var(--blue-50);
+  border-color: var(--blue-200);
+  color: var(--blue-800);
+}
+
+[data-theme="dark"] .doc-callout-info {
+  background: rgba(30, 58, 95, 0.15);
+  border-color: var(--blue-900);
+  color: var(--blue-400);
+}
+
+.doc-callout-tip {
+  background: var(--green-50);
+  border-color: var(--green-100);
+  color: var(--green-800);
+}
+
+[data-theme="dark"] .doc-callout-tip {
+  background: rgba(20, 83, 45, 0.15);
+  border-color: var(--green-900);
+  color: var(--green-400);
+}
+
+
+/* ==========  PARAGRAPHS & LISTS  ========== */
+
+/* not inside a live dialog or popover, whose text (an error line, a title) is
+   the library's to style, nor a prose example's paragraphs, nor any
+   paragraph in a live example that carries a library class (a field's help
+   or error line, an empty state's title, a card's subtitle, a meter's note),
+   which the library places and sizes itself; a docs class (doc-) is still
+   the docs'. :where keeps the rule's specificity as it was */
+.doc-content p:where(:not(.modal p, .drawer p, .popover-panel p, .callout p, .doc-example-preview .prose p, .doc-example-preview p[class]:not([class^="doc-"]), .empty-state p, .filter-summary, .card-subtitle, .meter-note)) {
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0.75rem 0;
+}
+
+/* prose lists only: a list inside a live example is the library's to style
+   (this rule is unlayered, so it would beat every component rule) */
+.doc-content :is(ul, ol):not(.doc-example-preview *, .doc-icon-grid, .doc-ic-jump ul, .doc-scales *) {
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  color: var(--text-secondary);
+  padding-left: 1.25rem;
+  margin: 0.75rem 0;
+}
+
+.doc-content li:not(.doc-example-preview *, .doc-icon-grid > li, .doc-ic-jump li, .doc-scales li) {
+  margin-bottom: 0.375rem;
+}
+
+.doc-content li code {
+  font-weight: var(--font-medium);
+}
+
+/* Standalone code block (not in example) */
+.doc-code-block {
+  background: var(--surface-sunken);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin: 1rem 0;
+  position: relative;
+}
+
+.doc-code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  background: var(--surface-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.doc-code-block-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  /* --text-secondary fails 4.5:1 on --surface-muted (light and dark). */
+  color: var(--text-softer);
+}
+
+.doc-code-block pre {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--text-label);
+  white-space: pre;
+  overflow-x: auto;
+}
+
+
+/* Icon gallery (Icons and Brand Logos pages). The grid lines up with its
+   group heading: the docs list rule above leaves it alone. On the Icons page
+   each tile is a copy button; on Brand Logos it is the list item itself. */
+.doc-icon-group {
+  margin: 1.5rem 0 0.5rem;
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--text-label);
+  scroll-margin-block-start: 4.5rem;
+}
+
+.doc-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doc-icon-grid > li:has(> .doc-icon-tile) { display: flex; }
+.doc-icon-grid > li[hidden],
+.doc-icon-section[hidden] { display: none; }
+
+.doc-icon-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.75rem 0.375rem;
+  text-align: center;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+button.doc-icon-tile {
+  inline-size: 100%;
+  font: inherit;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+button.doc-icon-tile:hover { background: var(--hover-soft); border-color: var(--border-strong); }
+button.doc-icon-tile:focus-visible { outline: 2px solid var(--color-primary-ring); outline-offset: 2px; }
+button.doc-icon-tile.is-copied { border-color: var(--status-success-text); }
+
+/* the class name is plain text in the tile, not a second bordered chip; a
+   long one breaks only after a hyphen */
+.doc-content .doc-icon-tile code {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.6875rem;
+  overflow-wrap: normal;
+}
+
+.doc-icon-label {
+  font-size: 0.6875rem;
+  color: var(--text-secondary);
+}
+
+/* Icons page: search the set and jump to a group */
+.doc-ic-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-block: var(--space-4) var(--space-3);
+}
+.doc-ic-tools .form-search { flex: 1 1 16rem; max-inline-size: 26rem; }
+.doc-content .doc-ic-tools .doc-ic-count { margin: 0; font-size: var(--text-sm); color: var(--text-secondary); }
+.doc-content .doc-ic-empty { margin: var(--space-4) 0; font-size: var(--text-sm); color: var(--text-secondary); }
+.doc-ic-jump ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1-5) var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.doc-ic-jump li[hidden] { display: none; }
+.doc-ic-jump a {
+  display: inline-block;
+  padding: 0.125rem 0.625rem;
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+.doc-ic-jump a:hover { color: var(--text); background: var(--hover-soft); }
+.doc-ic-jump a:focus-visible { outline: 2px solid var(--color-primary-ring); outline-offset: 2px; }
+/* a new search fades the results in rather than swapping them at once */
+.doc-ic-results.is-filtered { animation: doc-ic-fade var(--duration-fast) ease-out; }
+
+@keyframes doc-ic-fade { from { opacity: 0.4; } }
+/* Icons page examples: labeled sizes, a key under the payments table, and
+   the same buttons in both text directions */
+.doc-ic-fill { inline-size: 100%; }
+.doc-ic-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-4) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.doc-ic-sizes li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+.doc-content .doc-ic-sizes code {
+  margin-block-start: var(--space-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--text-xs);
+}
+.doc-content .doc-ic-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+.doc-ic-dirs { display: grid; gap: var(--space-3); }
+
+/* Brand Logos page: each tile shows the logo in the text color and with
+   .brand-color side by side */
+.doc-brand-pair {
+  display: inline-flex;
+  gap: 0.75rem;
+}
+
+a.doc-icon-label { color: var(--text-link); }
+
+/* Brand Logos page: the class name copies the logo's markup, the guidelines
+   link shows that it leaves the site, and a wordmark is flagged */
+.doc-brand-copy {
+  padding: 0.0625rem 0.25rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+.doc-brand-copy:hover { background: var(--hover-soft); }
+.doc-brand-copy:focus-visible { outline: 2px solid var(--color-primary-ring); outline-offset: 2px; }
+.doc-brand-guide { display: inline-flex; align-items: center; gap: 0.25rem; }
+.doc-brand-guide .icon { --icon-size: 0.75rem; }
+.doc-content .doc-brand-wordmark { color: var(--status-warning-text); }
+.doc-bl-services { inline-size: 100%; }
+.doc-bl-rows {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin: 0;
+}
+.doc-bl-rows dt { font-size: var(--text-xs); color: var(--text-secondary); }
+.doc-bl-rows dd { margin: 0; }
+.doc-content .doc-bl-rows dt code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+}
+.doc-brand-colors,
+.doc-brand-missing { margin-block: var(--space-4); }
+.doc-brand-colors th .icon { --icon-size: 1.25rem; }
+.doc-brand-missing td:first-child { min-inline-size: 12rem; }
+.doc-brand-swatch {
+  display: inline-block;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  margin-inline-end: var(--space-1-5);
+  vertical-align: -0.0625rem;
+  border-radius: var(--radius-full);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+@media (forced-colors: active) {
+  .doc-brand-swatch { forced-color-adjust: none; }
+}
+
+.doc-plain-list {
+  max-width: var(--measure); /* site.css: about 120 characters */
+  margin: 0 0 1.5rem;
+  padding-left: 1.25rem;
+  font-size: var(--prose-size);
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+/* Token list */
+.doc-token-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.25rem 2rem;
+  font-size: var(--text-xs);
+  margin: 1rem 0;
+}
+
+.doc-token-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.doc-token-name {
+  font-family: var(--font-mono);
+  color: var(--blue-600);
+}
+
+[data-theme="dark"] .doc-token-name {
+  color: var(--blue-400);
+}
+
+.doc-token-value {
+  color: var(--text-secondary);
+}
+
+
+/* ==========  MOBILE RESPONSIVE  ========== */
+
+@media (max-width: 1023px) {
+  /* Take the drawer out of the shell grid (its auto column collapses)
+     and float it over the page behind the hamburger. */
+  .doc-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    transform: translateX(-100%);
+  }
+
+  .doc-sidebar.open {
+    transform: translateX(0);
+    box-shadow: var(--shadow-xl);
+  }
+
+  /* no resizing while the drawer floats over the page */
+  .shell-splitter-left {
+    display: none;
+  }
+
+  .doc-sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 29;
+  }
+
+  .doc-sidebar-overlay.open {
+    display: block;
+  }
+
+  .doc-menu-btn {
+    display: flex;
+  }
+
+  .doc-content {
+    padding: 1.5rem 1rem 4rem;
+  }
+
+  .doc-token-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ----------  Header search button (opens the Ctrl+K palette)  ---------- */
+.doc-search-btn {
+  gap: var(--space-2);
+  justify-content: flex-start;
+  min-inline-size: clamp(11rem, 24vw, 22rem);
+}
+.doc-search-btn .doc-search-kbd { margin-inline-start: auto; }
+.doc-search-btn svg {
+  width: 1rem;
+  height: 1rem;
+}
+.doc-search-kbd {
+  font-size: var(--text-xs);
+  padding: 0 var(--space-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+}
+/* On a phone the button keeps only its icon; its name stays for screen readers. */
+@media (max-width: 40rem) {
+  .doc-search-btn {
+    aspect-ratio: 1;
+    min-inline-size: 0;
+    padding-inline: 0;
+    justify-content: center;
+  }
+  .doc-search-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .doc-search-kbd {
+    display: none;
+  }
+  /* tighter spacing on a phone leaves the page name room to show */
+  .doc-header { column-gap: var(--space-1); padding-inline: var(--space-4); }
+  /* the page name is what matters on a phone; the nav and the sidebar brand lead home */
+  .doc-breadcrumb a,
+  .doc-breadcrumb .separator {
+    display: none;
+  }
+  /* and it stays on one line, cut short if it must be, rather than wrapping */
+  .doc-header-left,
+  .doc-breadcrumb { min-width: 0; }
+  .doc-breadcrumb .current { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+/* Action Menu: each example shows its menus open as a still picture beside
+   the live button (drawn by docs.js), so a wide screen shows the menu
+   without a click; the picture wraps under the button on a phone */
+.doc-menu-preview { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-6) clamp(var(--space-6), 4vw, var(--space-16)); }
+.doc-menu-still { flex: 1 1 18rem; container-type: inline-size; display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-3) var(--space-8); pointer-events: none; }
+.doc-content .doc-example-preview .doc-menu-still-label { flex-basis: 100%; margin: 0; font-size: var(--text-xs); color: var(--text-secondary); }
+.doc-menu-still .menu-list { position: static; margin: 0; }
+.doc-menu-still-menu { display: grid; grid-template-columns: auto auto; align-items: start; }
+.doc-menu-still .doc-menu-still-sub { margin-block-start: var(--doc-sub-top, 0); margin-inline-start: 2px; }
+/* too narrow for the submenu beside its parent: it drops below, indented,
+   as the library places it on a phone */
+@container (width < 24rem) {
+  .doc-menu-still-menu { grid-template-columns: auto; }
+  .doc-menu-still .doc-menu-still-sub { margin-block-start: var(--space-1); margin-inline-start: var(--space-4); }
+}
+/* the context menu's rows */
+.doc-ctx-list { inline-size: min(100%, 24rem); }
+
+/* Tabs page: a settings panel's heading in the vertical tabs example */
+.doc-tab-heading { margin: 0 0 var(--space-1); font-weight: var(--font-semibold); color: var(--text); }
+/* Tabs page: an order's activity panel, quiet tabs with its tools at the end */
+.doc-tbq { container: doc-tbq / inline-size; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface-raised); overflow: hidden; }
+.doc-tbq > .tab-bar { padding-inline-end: var(--space-3); }
+.doc-tbq-search { inline-size: 9rem; }
+.doc-tbq-who { inline-size: 8.5rem; }
+.doc-tbq-show[hidden] { display: none; }
+.doc-tbq-body { block-size: 10rem; overflow-y: auto; padding: var(--space-3); }
+.doc-tbq.is-max .doc-tbq-body { block-size: 20rem; }
+.doc-tbq-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1-5); font-size: var(--text-sm); }
+.doc-tbq-list li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: var(--space-3); }
+.doc-tbq-list li[hidden] { display: none; }
+.doc-tbq-when { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.doc-tbq-none { margin: 0; font-size: var(--text-sm); color: var(--text-secondary); }
+
+@container doc-tbq (max-width: 30rem) {
+  .doc-tbq-list li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  /* on a phone the filter takes its own row above the other tools */
+  .doc-tbq-search { flex: 1 1 100%; }
+}
+
+/* Pagination page: the live list's heading and its rows */
+.doc-pg-title { margin: 0; font-size: var(--text-base); font-weight: var(--font-semibold); color: var(--text); }
+.doc-pg-title:focus { outline: none; }
+.doc-pg-order { flex: 1; min-width: 0; }
+
+/* Shortcuts: the Order Desk list the shortcuts drive */
+.doc-sc-desk { inline-size: min(100%, 36rem); display: flex; flex-direction: column; gap: var(--space-3); }
+.doc-sc-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.doc-sc-view { margin: 0; margin-inline-end: auto; font-size: var(--text-base); font-weight: var(--font-semibold); color: var(--text); }
+.doc-sc-search { inline-size: min(100%, 12rem); }
+.doc-sc-hint { margin: 0; }
+.doc-sc-kinds { inline-size: min(100%, 20rem); }
+
+/* Links: the orders list and order, the article the script marks */
+.doc-lk-app { inline-size: min(100%, 24rem); }
+.doc-lk-app > div:not([hidden]) { display: flex; flex-direction: column; gap: var(--space-2); }
+.doc-lk-title { margin: 0; font-size: var(--text-base); font-weight: var(--font-semibold); color: var(--text); }
+.doc-lk-title:focus { outline: none; }
+.doc-content .doc-lk-text { margin: 0; }
+.doc-lk-auto { inline-size: min(100%, 40rem); }
+.doc-lk-article { display: flex; flex-direction: column; gap: var(--space-2); }
+
+/* Back to Top: the switches and the guide that scrolls in its own panel */
+.doc-bt-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); margin-bottom: var(--space-3); }
+.doc-bt-frame { inline-size: 100%; block-size: 20rem; overflow-y: auto; border: 1px dashed var(--border-strong); border-radius: var(--radius-md); background: var(--surface); }
+.doc-bt-article { padding: var(--space-4) var(--space-5) var(--space-2); max-inline-size: 42rem; }
+.doc-bt-article :is(h3, h4) { margin: var(--space-4) 0 var(--space-1); color: var(--text); }
+.doc-bt-article h3 { margin-top: 0; font-size: var(--text-base); }
+.doc-bt-article h3:focus { outline: none; }
+.doc-bt-article h4 { font-size: var(--text-sm); }
+.doc-bt-article p { margin: 0 0 var(--space-2); }
+
+/* Toasts: the order the Undo example archives, and the panel with its own region */
+.doc-toast-order { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); inline-size: min(100%, 26rem); padding: var(--space-3) var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface-raised); transition: opacity var(--transition-base); }
+.doc-toast-order.is-archived { opacity: 0.45; }
+.doc-toast-wide { inline-size: 100%; }
+.doc-toast-panel { position: relative; block-size: 16rem; border: 1px dashed var(--border-strong); border-radius: var(--radius-md); }
+
+/* Spinner & Progress: sizes in a row, bars at a reading width, the status beside a button */
+.doc-sp-sizes { align-items: end; gap: var(--space-6); }
+.doc-sp-upload { inline-size: min(100%, 26rem); }
+.doc-content .doc-sp-out { margin: 0; }
+
+/* Loading Overlay: the panel that refreshes */
+.doc-lo-demo { inline-size: min(100%, 36rem); }
+.doc-lo-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: var(--space-4); }
+.doc-content .doc-lo-out { margin: 0; }
+
+/* Skeletons: the card that loads, the shapes, a paragraph, the table */
+.doc-sk-demo { inline-size: min(100%, 20rem); }
+.doc-sk-slot { display: grid; }
+.doc-sk-card { overflow: hidden; }
+.doc-sk-card > .skeleton-image { border-radius: 0; }
+.doc-sk-image { display: block; inline-size: 100%; aspect-ratio: 16 / 9; block-size: auto; object-fit: cover; }
+.doc-sk-gap { margin-block-start: var(--space-3); }
+.doc-content .doc-sk-name { margin: 0; font-size: var(--text-base); font-weight: var(--font-semibold); color: var(--text); line-height: 1.25rem; }
+.doc-content .doc-sk-price { margin: var(--space-3) 0 0; font-size: var(--text-sm); color: var(--text-secondary); }
+.doc-content .doc-sk-desc { margin: var(--space-3) 0 0; font-size: var(--text-sm); color: var(--text-label); }
+.doc-sk-demo .card-body > .btn { margin-block-start: var(--space-3); }
+/* the skeleton's lines take the line height of the text they stand for;
+   the docs' prose rule would give the real paragraphs a taller one */
+.doc-sk-small { font-size: var(--text-sm); }
+.doc-content :is(.doc-sk-price, .doc-sk-desc) { line-height: inherit; }
+.doc-sk-shapes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--space-4); inline-size: 100%; align-items: end; }
+.doc-sk-para { inline-size: min(100%, 26rem); }
+.doc-sk-table { inline-size: 100%; }
+.doc-sk-num { --skeleton-width: 3.5rem; margin-inline-start: auto; }
+.doc-sk-shapes > .doc-size { align-content: end; }
+
+/* Empty states: the orders table that keeps its headers, the sizes */
+.doc-es-demo { inline-size: 100%; }
+.doc-es-region { inline-size: 8.5rem; }
+.doc-es-sizes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--space-4); inline-size: 100%; align-items: start; }
+.doc-es-sizes .card { inline-size: 100%; }
+
+/* Session timeout: the draft note beside the event log */
+.doc-ss-demo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-4); inline-size: 100%; align-items: start; }
+.doc-content .doc-ss-log { margin: 0; padding-inline-start: 0; list-style: none; font-size: var(--text-sm); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.doc-ss-log > li + li { margin-block-start: var(--space-1-5); }
+
+/* Exit this page: the armed demo in a frame */
+.doc-ep-demo { inline-size: 100%; }
+.doc-ep-frame { inline-size: 100%; }
+.doc-ep-iframe { display: block; inline-size: 100%; block-size: 17rem; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+
+/* Readiness checklist: the product about to be published */
+.doc-rc-demo { inline-size: min(100%, 44rem); }
+.doc-content .doc-rc-heading { margin: 0 0 var(--space-2); font-size: var(--text-base); font-weight: var(--font-semibold); color: var(--text); }
+.doc-rc-footer { margin-block-start: var(--space-4); }
+
+
+/* ==========  Theming pages  ========== */
+
+/* Themes: one card in each theme, side by side */
+.doc-theme-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-4);
+}
+.doc-theme-box {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.doc-theme-box .doc-variant-label { color: var(--text-secondary); }
+.doc-theme-head, .doc-style-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; }
+.doc-theme-head .card-title, .doc-style-head .card-title { margin: 0; }
+.doc-theme-meta, .doc-style-text { margin: 0; font-size: var(--text-sm); color: var(--text-secondary); }
+.doc-theme-box .alert { font-size: var(--text-sm); }
+.doc-th-picker { max-inline-size: 16rem; margin: 0; }
+
+/* the staggered entry, with its delays in the stylesheet */
+.doc-enter-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--space-3); }
+.doc-enter-list .card-body { display: grid; gap: var(--space-1); font-size: var(--text-sm); }
+.doc-enter-meta { color: var(--text-secondary); }
+.doc-enter-0 { --enter-delay: 0ms; }
+.doc-enter-1 { --enter-delay: 60ms; }
+.doc-enter-2 { --enter-delay: 120ms; }
+
+.doc-accent-demo { display: grid; gap: var(--space-3); }
+.doc-accent-line { margin: 0; font-size: var(--text-sm); color: var(--text-secondary); }
+
+/* Styles: the four boxes, each carrying its own style values */
+.doc-style-pick { display: grid; gap: var(--space-2); justify-items: start; }
+.doc-style-pick .form-label { margin: 0; }
+.doc-style-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-4);
+}
+.doc-style-box {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  font-family: var(--font-sans);
+  line-height: var(--leading-normal);
+}
+.doc-style-box .form-group { margin: 0; }
+.doc-style-editorial { max-inline-size: 30rem; }
+.doc-corner-demo { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-4); }
+.doc-corner-demo .form-input { inline-size: 10rem; }
+.doc-corner-item { display: grid; gap: var(--space-1-5); justify-items: start; }
+.doc-corner-card { display: block; min-inline-size: 11rem; }
+.doc-corner-meaning { margin: 0; font-size: var(--text-sm); color: var(--text-secondary); }
+
+/* Design Tokens: semantic swatches, three themed cells per row */
+.doc-sem-table td.doc-sem-cell { padding: var(--space-2); vertical-align: top; inline-size: 22%; }
+.doc-sem-role { margin: var(--space-1-5) 0 0; font-size: var(--text-xs); color: var(--text-secondary); line-height: var(--leading-normal); }
+.doc-sem-table td:first-child code { white-space: nowrap; }
+.doc-sem-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1-5);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  min-inline-size: 7rem;
+}
+.doc-sem-swatch {
+  display: inline-grid;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.doc-sem-swatch:focus-visible { outline: 2px solid var(--color-primary-ring); outline-offset: var(--focus-ring-offset, 1px); }
+.doc-sem-face {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+}
+.doc-sem-text .doc-sem-face { background: var(--surface); }
+.doc-sem-border .doc-sem-face { border-width: 3px; background: var(--surface); }
+.doc-sem-shadow .doc-sem-face { border-color: transparent; background: var(--surface-raised); }
+
+@media (max-width: 40rem) {
+  /* on a phone the tokens take a full row, then the three themes sit side by side */
+  .doc-sem-table tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .doc-sem-table tbody td:first-child { grid-column: 1 / -1; }
+  .doc-sem-table td.doc-sem-cell { inline-size: auto; padding: var(--space-1); }
+  .doc-sem-table td.doc-sem-cell::before { content: attr(data-label); display: block; font-size: var(--text-xs); color: var(--text-secondary); margin-block-end: var(--space-1); }
+  .doc-sem-swatches { min-inline-size: 0; padding: var(--space-1-5); }
+  .doc-sem-face { inline-size: 1.75rem; block-size: 1.75rem; }
+}
+
+/* the primitive ramps: eleven steps in a row, wrapping on a phone */
+.doc-ramps { display: grid; gap: var(--space-3); }
+.doc-ramp { display: grid; grid-template-columns: 4.5rem 1fr; gap: var(--space-3); align-items: center; }
+.doc-ramp-name { font-size: var(--text-sm); font-weight: var(--font-medium); text-transform: capitalize; }
+.doc-ramp-steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.75rem, 1fr)); gap: var(--space-1-5); }
+.doc-ramp-swatch {
+  display: grid;
+  gap: 0.125rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  text-align: start;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+.doc-ramp-swatch:focus-visible { outline: 2px solid var(--color-primary-ring); outline-offset: 2px; }
+.doc-ramp-chip { display: block; block-size: 2.5rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); }
+.doc-ramp-step { font-size: var(--text-xs); font-weight: var(--font-medium); }
+.doc-ramp-hex { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--text-secondary); }
+.doc-ramps-more { margin-block-start: var(--space-4); }
+.doc-ramps-more > summary { cursor: pointer; font-size: var(--text-sm); color: var(--text-link); margin-block-end: var(--space-3); }
+
+@media (max-width: 40rem) {
+  .doc-ramp { grid-template-columns: 1fr; gap: var(--space-1); }
+}
+
+/* the scales, drawn */
+.doc-scales { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: var(--space-6); align-items: start; }
+.doc-scale { display: grid; gap: var(--space-2); align-content: start; }
+.doc-scale .doc-sub-heading { margin: 0; }
+.doc-scale-list, .doc-scale-grid, .doc-scale-layers { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1-5); }
+.doc-scale-row, .doc-scale-motion { display: grid; grid-template-columns: 7.5rem 3.5rem 1fr; align-items: center; gap: var(--space-2); font-size: var(--text-sm); }
+.doc-scale-value { font-size: var(--text-xs); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.doc-scale-bar { display: block; block-size: 0.75rem; min-inline-size: 1px; background: var(--color-primary); border-radius: 2px; }
+.doc-scale-grid { grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: var(--space-3); }
+.doc-scale-cell { display: grid; gap: var(--space-1); justify-items: start; font-size: var(--text-sm); }
+.doc-scale-corner { display: block; inline-size: 4rem; block-size: 3rem; background: var(--color-primary-soft); border: 2px solid var(--color-primary); }
+.doc-scale-type { display: grid; grid-template-columns: 7.5rem 3.5rem 1fr; align-items: baseline; gap: var(--space-2); }
+.doc-scale-sample { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: var(--leading-tight); }
+.doc-scale-weights { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0; font-size: var(--text-sm); }
+.doc-scale-track { position: relative; display: block; block-size: 1rem; border-radius: var(--radius-full); background: var(--surface-sunken); border: 1px solid var(--border-subtle); }
+.doc-scale-dot {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 0.125rem;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  margin-block-start: -0.375rem;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  transition-property: transform;
+  transition-timing-function: var(--ease-out);
+}
+.doc-scale-motion .doc-scale-track { container-type: inline-size; }
+.doc-scale-motion .doc-scale-dot.is-at-end { transform: translateX(calc(100cqi - 1rem)); }
+[dir="rtl"] .doc-scale-motion .doc-scale-dot.is-at-end { transform: translateX(calc(-100cqi + 1rem)); }
+.doc-scale-actions { align-items: center; }
+.doc-scale-status { font-size: var(--text-sm); color: var(--text-secondary); }
+.doc-scale-layers li { display: flex; justify-content: space-between; gap: var(--space-2); padding: var(--space-1-5) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-raised); font-size: var(--text-sm); }
+.doc-scale-layers li:nth-child(2) { margin-inline: var(--space-3) 0; }
+.doc-scale-layers li:nth-child(3) { margin-inline: var(--space-6) 0; }
+.doc-scale-layers li:nth-child(4) { margin-inline: var(--space-8) 0; }
+.doc-scale-layers li:nth-child(5) { margin-inline: var(--space-10) 0; }
+.doc-scale-now { background: var(--status-warning-accent); }
+.doc-scale-now-row { font-size: var(--text-sm); font-weight: var(--font-medium); }
+.doc-scale-note { margin: 0; font-size: var(--text-sm); color: var(--text-secondary); }
+
+/* the knob groups */
+.doc-knob-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3); margin-block-end: var(--space-3); }
+.doc-knob-tools .form-group { margin: 0; flex: 1 1 16rem; max-inline-size: 24rem; }
+.doc-knob-status { flex-basis: 100%; margin: 0; font-size: var(--text-sm); color: var(--text-secondary); }
+/* the list takes the same reading measure as the page's other tables, so a
+   group's bar and its rows end at one edge on a wide screen, and it keeps the
+   usual space above the example that follows */
+.doc-knob-groups { display: grid; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; max-inline-size: 140ch; margin-block-end: var(--space-8); }
+.doc-knob-group + .doc-knob-group { border-block-start: 1px solid var(--border); }
+.doc-knob-group > summary {
+  list-style: none;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2-5) var(--space-4);
+  cursor: pointer;
+  background: var(--surface-raised);
+}
+.doc-knob-group > summary:hover { background: var(--hover-soft); }
+.doc-knob-group > summary:focus-visible { outline: 2px solid var(--color-primary-ring); outline-offset: -2px; }
+.doc-knob-group > summary::-webkit-details-marker { display: none; }
+.doc-knob-name { font-weight: var(--font-medium); display: inline-flex; align-items: center; gap: var(--space-2); margin-inline-end: auto; }
+.doc-knob-name::before {
+  content: "";
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-inline-end: 2px solid currentcolor;
+  border-block-end: 2px solid currentcolor;
+  transform: rotate(-45deg);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+[dir="rtl"] .doc-knob-name::before { transform: rotate(135deg); }
+.doc-knob-group[open] .doc-knob-name::before { transform: rotate(45deg); }
+.doc-knob-count { font-size: var(--text-xs); color: var(--text-secondary); }
+.doc-knob-group .doc-table-scroll { border-block-start: 1px solid var(--border-subtle); max-inline-size: none; margin-block-end: 0; }
+.doc-knob-family { display: block; margin-block-end: var(--space-1); }
+.doc-knob-covers { font-size: var(--text-xs); color: var(--text-secondary); }
+.doc-knob-list { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.doc-knob-table td:first-child { min-inline-size: 14rem; }
+
+/* the rebrand demo */
+.doc-brand-box { padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-lg); max-inline-size: 30rem; }
+
+
+/* ==========  Typography page  ========== */
+
+.doc-typ-sample { margin: 0; max-inline-size: 60ch; line-height: 1.5; }
+.doc-typ-note { margin: 0; font-size: var(--text-sm); color: var(--text-secondary); }
+.doc-typ-codes { display: grid; grid-template-columns: auto 1fr; gap: var(--space-2) var(--space-4); align-items: baseline; margin: 0; }
+.doc-typ-codes dt { font-size: var(--text-sm); color: var(--text-secondary); }
+.doc-typ-codes dd { margin: 0; font-size: 1.5rem; letter-spacing: 0.04em; }
+.doc-typ-legible { font-family: "Atkinson Hyperlegible Next", var(--font-sans); }
+.doc-typ-detect { margin: 0; font-size: var(--text-base); }
+.doc-typ-scale { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.doc-typ-scale li { display: grid; grid-template-columns: minmax(9rem, 14rem) 4.5rem 1fr; gap: var(--space-3); align-items: baseline; }
+.doc-typ-scale-name { line-height: 1.2; }
+.doc-typ-scale-name code { font-size: 0.7em; }
+.doc-typ-scale-px { font-size: var(--text-sm); font-variant-numeric: tabular-nums; color: var(--text-secondary); text-align: end; }
+.doc-typ-scale-use { font-size: var(--text-sm); color: var(--text-secondary); }
+
+@media (max-width: 40rem) {
+  .doc-typ-scale li { grid-template-columns: 1fr auto; }
+  .doc-typ-scale-use { grid-column: 1 / -1; }
+}
+.doc-typ-pickers { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); align-items: flex-start; }
+.doc-typ-pickers .segmented { inline-size: max-content; max-inline-size: 100%; }
+/* the two size switches sit in a .stack-sm, whose column would stretch them
+   across the example; they take the width their options need */
+#doc-typ-size, #doc-typ-body-size { inline-size: max-content; max-inline-size: 100%; }
+/* a phone: the three options share the width, with tighter padding, so
+   "Hyperlegible" fits inside the example */
+@media (max-width: 30rem) {
+  .doc-typ-pickers, .doc-typ-pickers > * { inline-size: 100%; }
+  .doc-typ-pickers .segmented { inline-size: 100%; grid-auto-columns: minmax(0, 1fr); }
+  .doc-typ-pickers .segmented-option { padding-inline: var(--space-1); }
+}
+.doc-typ-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.doc-typ-specimen, .doc-typ-bodybox { max-inline-size: 36rem; }
+/* body resolves var(--font-sans) once and its children inherit the result,
+   so a box that changes the token must declare font-family again */
+.doc-typ-specimen { font-family: var(--font-sans); }
+.doc-typ-results-title { margin: 0; font-size: var(--text-base); font-weight: var(--font-semibold); }
+/* the body box shows what --text-body does to body text */
+.doc-typ-bodybox { font-size: var(--text-body, var(--text-base)); }
+.doc-typ-specimen p, .doc-typ-bodybox p { margin: 0; }
+/* the docs paragraph rule fixes every paragraph at --text-sm; these follow their box */
+.doc-content .doc-typ-bodybox p, .doc-content .doc-typ-specimen p { font-size: inherit; }
+.doc-typ-passage { margin: 0; max-inline-size: 65ch; font-size: var(--text-lg); line-height: 1.6; }
+.doc-typ-test caption { text-align: start; font-weight: var(--font-semibold); padding-block-end: var(--space-2); }
+/* WCAG 1.4.12: the spacing a reader's own stylesheet may apply */
+.doc-typ-spaced, .doc-typ-spaced * { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }
+.doc-typ-spaced p { margin-block-end: 2em !important; }
+
+/* ==========  Density, Sizing, Font-Size Control and Print Styles pages  ========== */
+
+/* Density: the panel scrolls a fixed height so the row count means something */
+.doc-dn-panel { max-inline-size: 44rem; }
+.doc-dn-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.doc-dn-search { inline-size: 12rem; }
+.doc-dn-scroll { --scroll-area-max-height: 22rem; border-block-start: 1px solid var(--border-subtle); }
+.doc-dn-scroll .table { margin: 0; }
+.doc-dn-count, .doc-sz-note { margin: 0; font-size: var(--text-sm); color: var(--text-secondary); }
+.doc-dn-measure-table { max-inline-size: 32rem; }
+.doc-dn-probes { position: absolute; inline-size: 20rem; visibility: hidden; pointer-events: none; }
+.doc-dn-pref, .doc-fs-seg { inline-size: max-content; max-inline-size: 100%; }
+
+/* Sizing: field widths in the filter bars, and the density box */
+.doc-sz-bar { align-items: center; }
+.doc-sz-search { inline-size: 12rem; }
+.doc-sz-select { inline-size: 10rem; }
+.doc-sz-box { display: flex; flex-wrap: wrap; gap: var(--space-5); align-items: flex-end; padding: var(--space-4); border: 1px dashed var(--border); border-radius: var(--radius-lg); }
+.doc-sz-item { display: grid; justify-items: start; gap: var(--space-1-5); }
+.doc-sz-item .form-input { inline-size: 12rem; }
+.doc-sz-h { font-size: var(--text-xs); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+
+/* Font-Size Control: a slice of a header, and the measured readout */
+.doc-fs-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); max-inline-size: 28rem; padding: var(--space-2) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface-raised); }
+.doc-fs-brand { font-weight: var(--font-semibold); }
+.doc-fs-readout { display: grid; grid-template-columns: auto auto; justify-content: start; gap: var(--space-1) var(--space-4); margin: 0; font-size: var(--text-sm); }
+.doc-fs-readout dt { color: var(--text-secondary); }
+.doc-fs-readout dd { margin: 0; font-variant-numeric: tabular-nums; }
+.doc-fs-probe { position: absolute; visibility: hidden; pointer-events: none; inline-size: 14rem; }
+.doc-fs-select { max-inline-size: 16rem; }
+
+/* Print Styles: the sheet, and its approximation of paper. Real printing is
+   @media print in the library; this only imitates it on screen. */
+.doc-pr-sheet { max-inline-size: 40rem; padding: var(--space-4); border: 1px dashed var(--border); border-radius: var(--radius-lg); }
+.doc-pr-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.doc-pr-filter { max-inline-size: 16rem; }
+.doc-pr-ref { margin: 0 0 var(--space-3); font-size: var(--text-sm); }
+.doc-pr-paper { background: #fff; color: #000; border-style: solid; box-shadow: 0 2px 8px rgb(0 0 0 / 0.18); }
+.doc-pr-paper :is(.no-print, .btn, .btn-icon, .pagination, .filter-bar) { display: none; }
+.doc-pr-paper :is(.card, .table-container, .accordion) { box-shadow: none; border-color: #999; }
+.doc-pr-table { max-inline-size: 140ch; }
+
+/* Introduction: the lead text beside a working sample on a wide screen,
+   stacked on a narrow one; the start paths and the component groups share
+   their rows (auto-fit), and the four reasons sit two by two */
+.doc-intro-hero { display: grid; gap: var(--space-6); align-items: start; margin-block-end: var(--space-8); }
+
+@container (min-width: 48rem) {
+  .doc-intro-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+.doc-intro-hero .doc-section-desc { margin: 0; }
+.doc-intro-hero > .doc-example { margin: 0; }
+.doc-content .doc-intro-lead { margin: 0; font-size: var(--text-xl); line-height: 1.5; color: var(--text); max-width: var(--measure); }
+.doc-intro-sample-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.doc-intro-sample-head .card-title { margin: 0; }
+.doc-intro-sample .tab-panel p { margin: 0; }
+.doc-intro-paths { --auto-grid-min: 12rem; }
+.doc-intro-groups { --auto-grid-min: 15rem; }
+.doc-intro-group .card-title { display: flex; align-items: center; gap: var(--space-2); }
+.doc-intro-pages { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); }
+.doc-intro-pages a { color: var(--text-link); }
+.doc-intro-why { display: grid; gap: var(--space-6) var(--space-8); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.doc-intro-why .doc-section-desc { margin: 0; }
+.doc-intro-why-title { margin: 0; font-size: var(--text-base); font-weight: var(--font-semibold); color: var(--text); }
+
+/* Installation: each file's download links stacked in their own column */
+.doc-install-links { white-space: nowrap; }
+.doc-install-links a { display: block; inline-size: fit-content; padding-block: 0.125rem; }
+.doc-install-keys td:first-child, .doc-install-files td:first-child { white-space: nowrap; }
+
+/* Starter Page: the starter running in a frame, tall enough for its dialog */
+.doc-starter-frame { --media-frame-height: 36rem; }
+.doc-starter-frame iframe { inline-size: 100%; block-size: 100%; border: 0; }
+
+/* Accessibility: the split table's first column, the checklists, the
+   testing steps, the skip link and ring demos, the preferences panel */
+.doc-a11y-split th[scope="row"] { white-space: nowrap; }
+.doc-content .doc-a11y-checks { display: grid; gap: var(--space-2); max-inline-size: var(--measure); margin: 0 0 var(--space-4); padding-inline-start: 1.25rem; font-size: var(--text-sm); line-height: var(--leading-normal); }
+.doc-a11y-checks strong { color: var(--text); }
+.doc-content :is(.doc-a11y-step, .doc-guide-step) { margin: var(--space-5) 0 var(--space-2); font-size: var(--text-base); font-weight: var(--font-semibold); color: var(--text); }
+.doc-skip-demo { display: grid; justify-items: start; gap: var(--space-3); }
+/* layout containment makes the frame the skip link's containing block, so
+   the fixed link appears at the frame's corner, not the window's */
+.doc-skip-page { contain: layout paint; position: relative; inline-size: 100%; max-inline-size: 40rem; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.doc-skip-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); padding: var(--space-3) var(--space-4); border-block-end: 1px solid var(--border); font-size: var(--text-sm); }
+.doc-skip-nav a { color: var(--text-link); }
+.doc-skip-main { padding: var(--space-4); border-radius: 0 0 var(--radius-lg) var(--radius-lg); transition: background-color var(--duration-base, 200ms) var(--ease-out); }
+.doc-skip-main:focus { background: var(--surface-sunken); }
+.doc-content .doc-skip-main p { margin: 0; }
+.doc-ring-row { align-items: center; }
+.doc-ring-row .form-input { inline-size: 12rem; }
+.doc-ring-row .form-select { inline-size: 10rem; }
+.doc-a11y-prefs { display: flex; flex-wrap: wrap; gap: var(--space-5) var(--space-6); align-items: flex-end; }
+
+/* Keyboard tables: keys stay on their lines, the reference's filter sits
+   above its groups, and a component's name heads its rows */
+/* a row or row-group header reads as a cell, not as a column heading */
+.doc-prop-table tbody th { padding: 0.625rem 1rem; font-size: inherit; font-weight: var(--font-normal); color: var(--text); text-transform: none; letter-spacing: normal; vertical-align: top; }
+.doc-prop-table tbody tr:last-child th { border-bottom: none; }
+.doc-a11y-split tbody th { font-weight: var(--font-semibold); }
+.doc-kb-table .doc-kb-keys { white-space: nowrap; }
+.doc-kb-table kbd [aria-hidden="true"] { font-size: 1.15em; line-height: 1; }
+
+@media (max-width: 40rem) {
+  .doc-prop-table tbody th { display: block; padding: 0.125rem 1rem; border-bottom: none; }
+}
+.doc-kb-or { margin-inline: var(--space-1); font-size: var(--text-xs); color: var(--text-secondary); }
+.doc-kb-browser { margin-inline-start: var(--space-1); vertical-align: 0.1em; }
+.doc-content .doc-kb-name { margin: var(--space-5) 0 var(--space-2); font-size: var(--text-base); font-weight: var(--font-semibold); color: var(--text); }
+.doc-kb-filter { display: grid; gap: var(--space-1-5); max-inline-size: 24rem; margin-block-end: var(--space-5); }
+.doc-kb-filter .form-help { min-block-size: 1.25em; margin: 0; }
+.doc-kb-groups { display: grid; gap: var(--space-6); }
+.doc-content .doc-kb-group-title { margin: 0 0 var(--space-2); font-size: var(--text-lg); font-weight: var(--font-semibold); color: var(--text); }
+.doc-kb-ref th[scope="rowgroup"] { white-space: nowrap; font-weight: var(--font-medium); }
+/* each component's rows end on a stronger line, so the components read apart */
+.doc-kb-ref tbody:not(:last-child) tr:last-child :is(td, th),
+.doc-kb-ref tbody:not(:last-child) th[scope="rowgroup"] { border-bottom: 1px solid var(--border-strong); }
+
+/* API and Events Index: a heading row for each sidebar group */
+.doc-prop-table .doc-api-group th { padding-block: var(--space-4) var(--space-2); font-size: var(--text-sm); font-weight: var(--font-semibold); color: var(--text); background: var(--surface-sunken); }

@@ -1,0 +1,647 @@
+<div class="doc-content" data-slug="splitter" data-title="Splitter">
+  <h1 class="sr-only" tabindex="-1">Splitter — Webzicon UI documentation</h1>
+<section id="splitter" class="doc-section">
+  <h2 class="doc-section-title">Splitter</h2>
+  <p class="doc-requires"><span class="badge badge-blue">Requires webzicon-ui.js</span><span>Needs <code>webzicon-ui.js</code> for <code>data-splitter</code>.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In the <a href="?page=packages#pkg-splitter">Splitter</a> (<code>webzicon-splitter</code>) package. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">Two panes share a region, with a handle between them that people drag to give one of them more room. A list beside the record it opens, and a record above its history, are the usual cases. The handle works with a pointer, a touch or the keyboard, and the panes stay within the limits you set.</p>
+
+  <div id="splitter-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a splitter when two panes share a region and the user should decide how much room each one gets, such as a list beside a detail view or an editor above a terminal. Nest splitters for three or more panes.</p>
+    <p class="doc-section-desc">For the side drawers of a whole application screen, use the <a href="?page=app-shell">app shell</a> with <code>data-resizable</code> instead, which gives the drawer the same kind of handle. When the columns don't need resizing, a plain grid from the <a href="?page=layout-utilities">layout utilities</a> is simpler.</p>
+  </div>
+
+  <div id="splitter-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Side by side</h2>
+    <p class="doc-section-desc">Put two <code>.splitter-pane</code> children in a container with <code>class="splitter"</code> and <code>data-splitter="horizontal"</code>, and the script adds the handle between them. The first pane carries the size: <code>data-size</code> sets where it starts, in pixels or as a percentage of the room, and <code>data-min</code> and <code>data-max</code> set its limits in pixels. The second pane fills the rest and can take a <code>data-min</code> of its own, which also caps how far the first pane can grow.</p>
+    <p class="doc-section-desc">The limits hold when the window or the container changes size, and <kbd>Enter</kbd> or a double-click on the handle goes back to the starting size. The layout rules also match <code>data-splitter</code> itself, so the panes sit side by side before the script runs, and the page doesn't jump when it does.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">An order list beside the order</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div id="doc-split-h" class="splitter doc-split" data-splitter="horizontal" data-splitter-label="Resize the order list">
+          <div class="splitter-pane doc-split-sunken" data-size="200" data-min="120" data-max="420">
+            <p>Orders</p>
+            <p>WZ-2026-0046</p>
+            <p>WZ-2026-0045</p>
+            <p>WZ-2026-0044</p>
+          </div>
+          <div class="splitter-pane" data-min="160">
+            <p>Order WZ-2026-0044</p>
+            <p>Rosa Delgado, Northeast region. Placed August 14, 2026, for $1,284.50 and awaiting approval.</p>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div id="doc-split-h" class="splitter doc-split" data-splitter="horizontal" data-splitter-label="Resize the order list"&gt;
+  &lt;div class="splitter-pane doc-split-sunken" data-size="200" data-min="120" data-max="420"&gt;
+    &lt;p&gt;Orders&lt;/p&gt;
+    &lt;p&gt;WZ-2026-0046&lt;/p&gt;
+    &lt;p&gt;WZ-2026-0045&lt;/p&gt;
+    &lt;p&gt;WZ-2026-0044&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="splitter-pane" data-min="160"&gt;
+    &lt;p&gt;Order WZ-2026-0044&lt;/p&gt;
+    &lt;p&gt;Rosa Delgado, Northeast region. Placed August 14, 2026, for $1,284.50 and awaiting approval.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('#doc-split-h');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.splitter.init(el, opts);
+el.wzSplitter.getSize();
+el.wzSplitter.setSize(px);
+el.wzSplitter.collapse(which);
+el.wzSplitter.expand();
+el.wzSplitter.toggle(which);
+el.wzSplitter.reset();
+el.wzSplitter.setDisabled(value);
+el.wzSplitter.isStacked();
+el.wzSplitter.destroy();
+
+el.addEventListener('webzicon:splitter-change', (event) =&gt; {
+    event.detail.size;
+    event.detail.collapsed;
+    event.detail.collapsedPane;
+    event.detail.stacked;
+    event.detail.pane;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="splitter-vertical" class="doc-subsection">
+    <h2 class="doc-subsection-title">Stacked</h2>
+    <p class="doc-section-desc">Set <code>data-splitter="vertical"</code> to put one pane above the other with the handle between them. The arrow keys become <kbd>Up</kbd> and <kbd>Down</kbd>, and the sizes and limits measure height instead of width.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">An order above its activity</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div id="doc-split-v" class="splitter doc-split doc-split-tall" data-splitter="vertical" data-splitter-label="Resize the activity log">
+          <div class="splitter-pane" data-size="50%" data-min="64">
+            <p>Order WZ-2026-0044</p>
+            <p>The order lines, the totals and the shipping address.</p>
+          </div>
+          <div class="splitter-pane doc-split-sunken" data-min="48">
+            <p>Activity on August 14</p>
+            <p>9:12 AM. Placed by Rosa Delgado.</p>
+            <p>9:40 AM. Sent for approval.</p>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div id="doc-split-v" class="splitter doc-split doc-split-tall" data-splitter="vertical" data-splitter-label="Resize the activity log"&gt;
+  &lt;div class="splitter-pane" data-size="50%" data-min="64"&gt;
+    &lt;p&gt;Order WZ-2026-0044&lt;/p&gt;
+    &lt;p&gt;The order lines, the totals and the shipping address.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="splitter-pane doc-split-sunken" data-min="48"&gt;
+    &lt;p&gt;Activity on August 14&lt;/p&gt;
+    &lt;p&gt;9:12 AM. Placed by Rosa Delgado.&lt;/p&gt;
+    &lt;p&gt;9:40 AM. Sent for approval.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('#doc-split-v');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.splitter.init(el, opts);
+el.wzSplitter.getSize();
+el.wzSplitter.setSize(px);
+el.wzSplitter.collapse(which);
+el.wzSplitter.expand();
+el.wzSplitter.toggle(which);
+el.wzSplitter.reset();
+el.wzSplitter.setDisabled(value);
+el.wzSplitter.isStacked();
+el.wzSplitter.destroy();
+
+el.addEventListener('webzicon:splitter-change', (event) =&gt; {
+    event.detail.size;
+    event.detail.collapsed;
+    event.detail.collapsedPane;
+    event.detail.stacked;
+    event.detail.pane;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="splitter-looks" class="doc-subsection">
+    <h2 class="doc-subsection-title">Looks</h2>
+    <p class="doc-section-desc">The handle is an 8px hit area centered on the seam, and it draws a 1px line that highlights on hover, focus and drag. The handle lies over the seam rather than taking space, so two panes of different colors meet cleanly at the line, and a collapsed pane leaves no gap behind.</p>
+    <p class="doc-section-desc">Modifier classes on the container change the look. <code>splitter-bar-hidden</code> keeps the line invisible until you hover or focus it, and <code>splitter-bar-solid</code> puts a filled bar between the panes that takes real space. <code>splitter-primary</code> colors the line, and <code>splitter-no-highlight</code> drops the hover highlight. <code>splitter-grip-dots</code>, <code>splitter-grip-lines</code> and <code>splitter-grip-pill</code> add a grip in the middle of the handle. The classes combine freely.</p>
+    <p class="doc-section-desc">For two cards with a gap between them and dots in the gap, use <code>splitter-bar-solid</code> with <code>--splitter-bar: transparent</code>, as the first example does. Without the bar, the cards would touch and their borders would draw a double line. The knobs <code>--splitter-gutter</code>, <code>--splitter-line</code>, <code>--splitter-line-hover</code>, <code>--splitter-highlight</code>, <code>--splitter-grip</code> and <code>--splitter-bar</code> set the handle's size and colors, and the <a href="?page=design-tokens">design tokens</a> page describes each one.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Five looks</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="auto-grid">
+          <div class="splitter splitter-bar-solid splitter-grip-dots doc-split-cards" data-splitter="horizontal" style="--splitter-bar: transparent">
+            <div class="splitter-pane card" data-size="45%">Cards with dots in the gap</div>
+            <div class="splitter-pane card">Hover the gap</div>
+          </div>
+          <div class="splitter splitter-bar-hidden splitter-grip-dots doc-split doc-split-short" data-splitter="horizontal">
+            <div class="splitter-pane" data-size="45%">Hidden line, dots grip</div>
+            <div class="splitter-pane">Hover the seam</div>
+          </div>
+          <div class="splitter splitter-bar-solid splitter-grip-lines doc-split doc-split-short" data-splitter="horizontal">
+            <div class="splitter-pane" data-size="45%">Solid bar, lines grip</div>
+            <div class="splitter-pane">Always visible</div>
+          </div>
+          <div class="splitter splitter-primary splitter-grip-pill doc-split doc-split-short" data-splitter="horizontal">
+            <div class="splitter-pane" data-size="45%">Primary line, pill grip</div>
+            <div class="splitter-pane">Colored</div>
+          </div>
+          <div class="splitter splitter-no-highlight doc-split doc-split-short" data-splitter="horizontal">
+            <div class="splitter-pane" data-size="45%">Plain line, no highlight</div>
+            <div class="splitter-pane">Cursor only</div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="auto-grid"&gt;
+  &lt;div class="splitter splitter-bar-solid splitter-grip-dots doc-split-cards" data-splitter="horizontal" style="--splitter-bar: transparent"&gt;
+    &lt;div class="splitter-pane card" data-size="45%"&gt;Cards with dots in the gap&lt;/div&gt;
+    &lt;div class="splitter-pane card"&gt;Hover the gap&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="splitter splitter-bar-hidden splitter-grip-dots doc-split doc-split-short" data-splitter="horizontal"&gt;
+    &lt;div class="splitter-pane" data-size="45%"&gt;Hidden line, dots grip&lt;/div&gt;
+    &lt;div class="splitter-pane"&gt;Hover the seam&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="splitter splitter-bar-solid splitter-grip-lines doc-split doc-split-short" data-splitter="horizontal"&gt;
+    &lt;div class="splitter-pane" data-size="45%"&gt;Solid bar, lines grip&lt;/div&gt;
+    &lt;div class="splitter-pane"&gt;Always visible&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="splitter splitter-primary splitter-grip-pill doc-split doc-split-short" data-splitter="horizontal"&gt;
+    &lt;div class="splitter-pane" data-size="45%"&gt;Primary line, pill grip&lt;/div&gt;
+    &lt;div class="splitter-pane"&gt;Colored&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="splitter splitter-no-highlight doc-split doc-split-short" data-splitter="horizontal"&gt;
+    &lt;div class="splitter-pane" data-size="45%"&gt;Plain line, no highlight&lt;/div&gt;
+    &lt;div class="splitter-pane"&gt;Cursor only&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-splitter]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.splitter.init(el, opts);
+el.wzSplitter.getSize();
+el.wzSplitter.setSize(px);
+el.wzSplitter.collapse(which);
+el.wzSplitter.expand();
+el.wzSplitter.toggle(which);
+el.wzSplitter.reset();
+el.wzSplitter.setDisabled(value);
+el.wzSplitter.isStacked();
+el.wzSplitter.destroy();
+
+el.addEventListener('webzicon:splitter-change', (event) =&gt; {
+    event.detail.size;
+    event.detail.collapsed;
+    event.detail.collapsedPane;
+    event.detail.stacked;
+    event.detail.pane;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="splitter-collapsible" class="doc-subsection">
+    <h2 class="doc-subsection-title">Collapsible pane</h2>
+    <p class="doc-section-desc">Mark a pane <code>data-collapsible</code>, or both of them, and the handle gets a button for each one. The buttons appear when you hover or focus the handle, set off from the grip so the handle stays visible. Side by side, the first pane's button sits above the middle and the second's below; stacked, they sit left and right. Each button shows its name in a tooltip and reports <code>aria-expanded</code>.</p>
+    <p class="doc-section-desc">Only one pane is collapsed at a time. Collapsing remembers the size, and the button, the handle or the arrow keys bring the pane back. While a pane is collapsed, the line and the grip hide and only the restore button stays, as a tab half showing at the collapsed edge. It slides fully into view when you hover or focus the gutter.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">A filter panel that folds away</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div id="doc-splitter-collapse" class="splitter splitter-grip-pill doc-split" data-splitter="horizontal" data-splitter-label="Resize the filters">
+          <div class="splitter-pane doc-split-sunken" data-size="220" data-min="140" data-collapsible>
+            <p>Filters</p>
+            <p>Status: Awaiting approval</p>
+            <p>Region: Northeast</p>
+          </div>
+          <div class="splitter-pane" data-min="160" data-collapsible>
+            <p>Orders</p>
+            <p>12 orders match the filters.</p>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div id="doc-splitter-collapse" class="splitter splitter-grip-pill doc-split" data-splitter="horizontal" data-splitter-label="Resize the filters"&gt;
+  &lt;div class="splitter-pane doc-split-sunken" data-size="220" data-min="140" data-collapsible&gt;
+    &lt;p&gt;Filters&lt;/p&gt;
+    &lt;p&gt;Status: Awaiting approval&lt;/p&gt;
+    &lt;p&gt;Region: Northeast&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="splitter-pane" data-min="160" data-collapsible&gt;
+    &lt;p&gt;Orders&lt;/p&gt;
+    &lt;p&gt;12 orders match the filters.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('#doc-splitter-collapse');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.splitter.init(el, opts);
+el.wzSplitter.getSize();
+el.wzSplitter.setSize(px);
+el.wzSplitter.collapse(which);
+el.wzSplitter.expand();
+el.wzSplitter.toggle(which);
+el.wzSplitter.reset();
+el.wzSplitter.setDisabled(value);
+el.wzSplitter.isStacked();
+el.wzSplitter.destroy();
+
+el.addEventListener('webzicon:splitter-change', (event) =&gt; {
+    event.detail.size;
+    event.detail.collapsed;
+    event.detail.collapsedPane;
+    event.detail.stacked;
+    event.detail.pane;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="splitter-stack" class="doc-subsection">
+    <h2 class="doc-subsection-title">Stacking on narrow screens</h2>
+    <p class="doc-section-desc">Side by side panes rarely fit on a phone. Give a horizontal splitter <code>data-splitter-stack</code> with a width in <code>px</code> or <code>rem</code>, such as <code>data-splitter-stack="48rem"</code>, and whenever the splitter itself is narrower than that, its panes stack: the first pane above the second, each at its natural height, with the handle and collapse buttons hidden and out of the tab order. The splitter gets <code>.is-stacked</code>, the script clears the pane sizes it wrote, and <code>webzicon:splitter-change</code> fires with <code>detail.stacked</code>. I measure the splitter rather than the screen, so a splitter in a narrow side panel stacks too. The size and any collapsed pane are kept, and they come back when the splitter widens again. A collapsed pane still shows while stacked, because nothing else could open it.</p>
+    <p class="doc-section-desc">While stacked, the splitter's height is <code>auto</code> and its panes no longer scroll on their own, so the page scrolls instead. If you give the splitter a fixed height, set it in a class rather than an inline <code>style</code>, which the stacked layout can't override. This example stacks below 40rem, so the copy in the 20rem column is always stacked, and the full-width copy stacks too on a phone.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">The same splitter at full width and in a phone-width column</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack-lg">
+          <p class="doc-phone-label">At full width</p>
+          <div class="doc-split doc-split-auto">
+            <div id="doc-split-stack" class="splitter" data-splitter="horizontal" data-splitter-stack="40rem" data-splitter-label="Resize the customer list">
+              <div class="splitter-pane doc-split-sunken" data-size="35%" data-min="140">
+                <p>Customers</p>
+                <p>Daniel Bishop, Rosa Delgado and Sana Chowdhury</p>
+              </div>
+              <div class="splitter-pane" data-min="160">
+                <p>Daniel Bishop</p>
+                <p>Customer since 2021, with 14 orders.</p>
+              </div>
+            </div>
+          </div>
+          <p class="doc-phone-label">In a 20rem column, about the width of a phone</p>
+          <div class="doc-phone-frame">
+            <div class="doc-split doc-split-auto">
+              <div id="doc-split-stack-phone" class="splitter" data-splitter="horizontal" data-splitter-stack="40rem" data-splitter-label="Resize the customer list">
+                <div class="splitter-pane doc-split-sunken" data-size="35%" data-min="140">
+                  <p>Customers</p>
+                  <p>Daniel Bishop, Rosa Delgado and Sana Chowdhury</p>
+                </div>
+                <div class="splitter-pane" data-min="160">
+                  <p>Daniel Bishop</p>
+                  <p>Customer since 2021, with 14 orders.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack-lg"&gt;
+  &lt;p class="doc-phone-label"&gt;At full width&lt;/p&gt;
+  &lt;div class="doc-split doc-split-auto"&gt;
+    &lt;div id="doc-split-stack" class="splitter" data-splitter="horizontal" data-splitter-stack="40rem" data-splitter-label="Resize the customer list"&gt;
+      &lt;div class="splitter-pane doc-split-sunken" data-size="35%" data-min="140"&gt;
+        &lt;p&gt;Customers&lt;/p&gt;
+        &lt;p&gt;Daniel Bishop, Rosa Delgado and Sana Chowdhury&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="splitter-pane" data-min="160"&gt;
+        &lt;p&gt;Daniel Bishop&lt;/p&gt;
+        &lt;p&gt;Customer since 2021, with 14 orders.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="doc-phone-label"&gt;In a 20rem column, about the width of a phone&lt;/p&gt;
+  &lt;div class="doc-phone-frame"&gt;
+    &lt;div class="doc-split doc-split-auto"&gt;
+      &lt;div id="doc-split-stack-phone" class="splitter" data-splitter="horizontal" data-splitter-stack="40rem" data-splitter-label="Resize the customer list"&gt;
+        &lt;div class="splitter-pane doc-split-sunken" data-size="35%" data-min="140"&gt;
+          &lt;p&gt;Customers&lt;/p&gt;
+          &lt;p&gt;Daniel Bishop, Rosa Delgado and Sana Chowdhury&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="splitter-pane" data-min="160"&gt;
+          &lt;p&gt;Daniel Bishop&lt;/p&gt;
+          &lt;p&gt;Customer since 2021, with 14 orders.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('#doc-split-stack');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.splitter.init(el, opts);
+el.wzSplitter.getSize();
+el.wzSplitter.setSize(px);
+el.wzSplitter.collapse(which);
+el.wzSplitter.expand();
+el.wzSplitter.toggle(which);
+el.wzSplitter.reset();
+el.wzSplitter.setDisabled(value);
+el.wzSplitter.isStacked();
+el.wzSplitter.destroy();
+
+el.addEventListener('webzicon:splitter-change', (event) =&gt; {
+    event.detail.size;
+    event.detail.collapsed;
+    event.detail.collapsedPane;
+    event.detail.stacked;
+    event.detail.pane;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="splitter-nested" class="doc-subsection">
+    <h2 class="doc-subsection-title">Nested layouts</h2>
+    <p class="doc-section-desc">A splitter is a flex box, so a pane can hold another splitter, which fills that pane. Give each one a <code>data-splitter-label</code> that names what it resizes, so the two handles are told apart. This example also keeps its size and any collapsed pane with <code>data-splitter-persist</code>, so it comes back the way you left it.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Customers beside a customer and their order history</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div id="doc-split-outer" class="splitter splitter-grip-dots doc-split doc-split-tall" data-splitter="horizontal" data-splitter-persist="docs-customers" data-splitter-label="Resize the customers panel">
+          <div class="splitter-pane doc-split-sunken" data-size="180" data-min="120" data-max="360" data-collapsible>
+            <p>Customers</p>
+            <p>This size is remembered.</p>
+          </div>
+          <div class="splitter-pane" data-min="200">
+            <div id="doc-split-inner" class="splitter" data-splitter="vertical" data-splitter-label="Resize the order history">
+              <div class="splitter-pane" data-size="65%" data-min="48">
+                <p>Daniel Bishop</p>
+                <p>Customer since 2021.</p>
+              </div>
+              <div class="splitter-pane doc-split-sunken" data-min="40" data-collapsible>
+                <p>Order history</p>
+                <p>WZ-2026-0046, placed November 3, 2026.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div id="doc-split-outer" class="splitter splitter-grip-dots doc-split doc-split-tall" data-splitter="horizontal" data-splitter-persist="docs-customers" data-splitter-label="Resize the customers panel"&gt;
+  &lt;div class="splitter-pane doc-split-sunken" data-size="180" data-min="120" data-max="360" data-collapsible&gt;
+    &lt;p&gt;Customers&lt;/p&gt;
+    &lt;p&gt;This size is remembered.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="splitter-pane" data-min="200"&gt;
+    &lt;div id="doc-split-inner" class="splitter" data-splitter="vertical" data-splitter-label="Resize the order history"&gt;
+      &lt;div class="splitter-pane" data-size="65%" data-min="48"&gt;
+        &lt;p&gt;Daniel Bishop&lt;/p&gt;
+        &lt;p&gt;Customer since 2021.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="splitter-pane doc-split-sunken" data-min="40" data-collapsible&gt;
+        &lt;p&gt;Order history&lt;/p&gt;
+        &lt;p&gt;WZ-2026-0046, placed November 3, 2026.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('#doc-split-outer');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.splitter.init(el, opts);
+el.wzSplitter.getSize();
+el.wzSplitter.setSize(px);
+el.wzSplitter.collapse(which);
+el.wzSplitter.expand();
+el.wzSplitter.toggle(which);
+el.wzSplitter.reset();
+el.wzSplitter.setDisabled(value);
+el.wzSplitter.isStacked();
+el.wzSplitter.destroy();
+
+el.addEventListener('webzicon:splitter-change', (event) =&gt; {
+    event.detail.size;
+    event.detail.collapsed;
+    event.detail.collapsedPane;
+    event.detail.stacked;
+    event.detail.pane;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="splitter-disabled" class="doc-subsection">
+    <h2 class="doc-subsection-title">Disabled</h2>
+    <p class="doc-section-desc"><code>data-splitter-disabled</code>, or <code>setDisabled(true)</code> from script, keeps the divider but removes the affordance: no resize cursor, no highlight and no collapse button, and the handle leaves the tab order with <code>aria-disabled</code>. Call <code>setDisabled(false)</code> to give it back.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">A split that can't be resized</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div id="doc-split-disabled" class="splitter doc-split doc-split-short" data-splitter="horizontal" data-splitter-disabled>
+          <div class="splitter-pane" data-size="40%">Order lines</div>
+          <div class="splitter-pane">Approval notes, locked while the order awaits approval</div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div id="doc-split-disabled" class="splitter doc-split doc-split-short" data-splitter="horizontal" data-splitter-disabled&gt;
+  &lt;div class="splitter-pane" data-size="40%"&gt;Order lines&lt;/div&gt;
+  &lt;div class="splitter-pane"&gt;Approval notes, locked while the order awaits approval&lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('#doc-split-disabled');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.splitter.init(el, opts);
+el.wzSplitter.getSize();
+el.wzSplitter.setSize(px);
+el.wzSplitter.collapse(which);
+el.wzSplitter.expand();
+el.wzSplitter.toggle(which);
+el.wzSplitter.reset();
+el.wzSplitter.setDisabled(value);
+el.wzSplitter.isStacked();
+el.wzSplitter.destroy();
+
+el.addEventListener('webzicon:splitter-change', (event) =&gt; {
+    event.detail.size;
+    event.detail.collapsed;
+    event.detail.collapsedPane;
+    event.detail.stacked;
+    event.detail.pane;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="splitter-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The handle follows the APG (ARIA Authoring Practices Guide) window splitter pattern. The script gives it <code>role="separator"</code>, an <code>aria-orientation</code>, <code>aria-controls</code> pointing at the first pane, and <code>aria-valuemin</code>, <code>aria-valuemax</code> and <code>aria-valuenow</code> in pixels, which it updates on every change. The handle is in the tab order. <kbd>Left</kbd> and <kbd>Right</kbd> (<kbd>Up</kbd> and <kbd>Down</kbd> on a vertical splitter) move it 16 pixels, <kbd>Home</kbd> and <kbd>End</kbd> jump to the first pane's limits, and <kbd>Enter</kbd> restores the starting size.</p>
+    <p class="doc-section-desc">Each collapse button reports <code>aria-expanded</code> and is named "Collapse left pane" or "Expand left pane" (top, bottom or right as it applies), and the same name shows in its tooltip, because the arrow on the button has no text. A disabled or stacked handle leaves the tab order, and a disabled one carries <code>aria-disabled="true"</code>.</p>
+    <p class="doc-section-desc">The default name is "Resize panes", so give each splitter a <code>data-splitter-label</code> that says which pane it resizes, especially when splitters are nested. See the <a href="?page=accessibility">accessibility</a> page for the library's focus and reduced-motion support.</p>
+  </div>
+</section>
+
+<section id="splitter-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">The handle between the panes is one Tab stop. It leaves the tab order while the splitter is disabled or stacked. A row marked Browser comes from the native element itself. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Splitter keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></th><td class="desc">Moves the handle 16 pixels toward the second pane, so the first pane grows. ArrowRight applies to side-by-side panes and ArrowDown to a vertical splitter. A collapsed pane comes back from its collapsed edge.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></th><td class="desc">Moves the handle 16 pixels toward the first pane, so the first pane shrinks. ArrowLeft applies to side-by-side panes and ArrowUp to a vertical splitter. A collapsed pane comes back from its collapsed edge.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Home</kbd></th><td class="desc">Shrinks the first pane to its minimum size (<code>data-min</code>).</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>End</kbd></th><td class="desc">Grows the first pane to its largest size, set by its <code>data-max</code> or by the room the second pane needs.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd></th><td class="desc">Restores the starting size and expands a collapsed pane.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">On a collapse button, collapses its pane or expands it again. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="splitter-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Splitter classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.splitter</code></td><td>Component</td><td class="desc">The container whose two panes can be resized; data-splitter sets the axis, and the script adds this class if it is missing.</td></tr>
+        <tr><td><code>.splitter-pane</code></td><td>Part, inside <code>.splitter</code></td><td class="desc">One of the two panes. The first carries the size and its limits; the second fills the rest.</td></tr>
+        <tr><td><code>.splitter-bar-hidden</code></td><td>Modifier, with <code>.splitter</code></td><td class="desc">Hides the line until the handle is hovered, focused or dragged.</td></tr>
+        <tr><td><code>.splitter-bar-solid</code></td><td>Modifier, with <code>.splitter</code></td><td class="desc">A filled bar as wide as --splitter-gutter that takes real space between the panes; --splitter-bar sets its fill.</td></tr>
+        <tr><td><code>.splitter-grip-dots</code></td><td>Modifier, with <code>.splitter</code></td><td class="desc">A column of dots in the middle of the handle.</td></tr>
+        <tr><td><code>.splitter-grip-lines</code></td><td>Modifier, with <code>.splitter</code></td><td class="desc">Two short lines in the middle of the handle.</td></tr>
+        <tr><td><code>.splitter-grip-pill</code></td><td>Modifier, with <code>.splitter</code></td><td class="desc">A rounded bar in the middle of the handle.</td></tr>
+        <tr><td><code>.splitter-no-highlight</code></td><td>Modifier, with <code>.splitter</code></td><td class="desc">Drops the hover highlight; the resize cursor alone shows the handle.</td></tr>
+        <tr><td><code>.splitter-primary</code></td><td>Modifier, with <code>.splitter</code></td><td class="desc">Draws the line and the grip in the primary color.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="splitter-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;splitter&quot; data-splitter data-splitter-label></code>
+          <span class="anatomy-role">The container whose two panes can be resized; data-splitter sets the axis, and the script adds this class if it is missing.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;splitter-pane&quot; data-size data-min data-max></code>
+            <span class="anatomy-role">One of the two panes. The first carries the size and its limits; the second fills the rest.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;splitter-pane&quot; data-min></code>
+            <span class="anatomy-role">One of the two panes. The first carries the size and its limits; the second fills the rest.</span>
+          </div>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="splitter-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="splitter-js-splitter" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.splitter</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-splitter]');
+
+// call it yourself — after adding markup, or to drive it
+WebziconUI.splitter.init(el, opts);
+
+// the element carries its own handle once initialized
+el.wzSplitter.getSize();
+el.wzSplitter.setSize(px);
+el.wzSplitter.collapse(which);
+el.wzSplitter.expand();
+el.wzSplitter.toggle(which);
+el.wzSplitter.reset();
+el.wzSplitter.setDisabled(value);
+el.wzSplitter.isStacked();
+el.wzSplitter.destroy();
+
+el.addEventListener('webzicon:splitter-change', (event) => {
+    event.detail.size;
+    event.detail.collapsed;
+    event.detail.collapsedPane;
+    event.detail.stacked;
+    event.detail.pane;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-collapsible</code></td><td>Option</td><td class="desc">Goes on a pane: adds a button on the handle that folds that pane away and brings it back.</td></tr>
+        <tr><td><code>data-max</code></td><td>Option</td><td class="desc">Goes on the first pane: its largest size in pixels. It is also capped by the room the second pane needs.</td></tr>
+        <tr><td><code>data-min</code></td><td>Option</td><td class="desc">Goes on either pane: its smallest size in pixels.</td></tr>
+        <tr><td><code>data-size</code></td><td>Option</td><td class="desc">Goes on the first pane: its starting size in pixels or as a percentage of the room. Without it the panes split evenly.</td></tr>
+        <tr><td><code>data-splitter</code></td><td>Option</td><td class="desc">Turns the container into a splitter; the value horizontal or vertical sets the axis.</td></tr>
+        <tr><td><code>data-splitter-disabled</code></td><td>Option</td><td class="desc">Starts the splitter disabled: the divider stays, but it cannot be dragged, focused or collapsed.</td></tr>
+        <tr><td><code>data-splitter-label</code></td><td>Option</td><td class="desc">Accessible name for the drag handle.</td></tr>
+        <tr><td><code>data-splitter-persist</code></td><td>Option</td><td class="desc">Storage key under which the size and any collapsed pane are remembered between visits.</td></tr>
+        <tr><td><code>data-splitter-stack</code></td><td>Option</td><td class="desc">Width below which a horizontal splitter stacks its panes and hides the handle.</td></tr>
+        <tr><td><code>data-dir</code></td><td>State</td><td class="desc">Direction this collapse button points, set from the pane it folds.</td></tr>
+        <tr><td><code>data-pane</code></td><td>State</td><td class="desc">Which pane this collapse button folds: a for the first, b for the second.</td></tr>
+        <tr><td><code>data-tooltip-expanded</code></td><td>State</td><td class="desc">Keeps the collapse button's tooltip while its pane is open, since the pane opens beside it rather than over it.</td></tr>
+        <tr><td><code>data-tooltip-title</code></td><td>State</td><td class="desc">The collapse button's name, shown in its tooltip because the arrow has no text.</td></tr>
+      </tbody>
+    </table>
+    <table class="doc-prop-table">
+      <thead><tr><th>Event</th><th>event.detail</th><th class="desc">When it fires</th></tr></thead>
+      <tbody>
+        <tr><td><code>webzicon:splitter-change</code></td><td><code>size</code>, <code>collapsed</code>, <code>collapsedPane</code>, <code>stacked</code>, <code>pane</code></td><td class="desc">A pane was dragged, collapsed, expanded or reset, or the panes stacked or unstacked.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/splitter.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Splitter&amp;body=Page%3A%20Splitter%20(%3Fpage%3Dsplitter)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fsplitter.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=page-header">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Page Header</span>
+      <span class="doc-pager-group">Layout</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=menu">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Action Menu</span>
+      <span class="doc-pager-group">Actions</span>
+    </a>
+</nav>
+</div>

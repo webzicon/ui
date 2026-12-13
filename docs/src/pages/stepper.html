@@ -1,0 +1,262 @@
+<section id="stepper" class="doc-section">
+  <h2 class="doc-section-title">Stepper</h2>
+  <p class="doc-section-desc">A progress indicator for a task with a known number of steps, such as a checkout, a phone order or a <a href="wizard.html">wizard</a>. It answers two questions at once: how far through am I, and how much is left. That second half is why it earns its space; a person who can see three steps remaining will finish, and a person who cannot see the end often will not start.</p>
+  <p class="doc-section-desc">It differs from a <a href="timeline.html">timeline</a>, which records what has already happened and grows as events occur, and from a <a href="task-list.html">task list</a>, where the parts can be done in any order.</p>
+
+  <div id="stepper-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a stepper when a task has a fixed, known number of steps that people complete in order, such as a checkout or a <a href="wizard.html">wizard</a>. It reports where they are and how much is left; it is not a way to jump ahead.</p>
+    <p class="doc-section-desc">When the parts can be done in any order and across several sittings, a <a href="task-list.html">task list</a> fits better. When you are recording what has already happened rather than what is still to come, use a <a href="timeline.html">timeline</a>. For a wait you can measure inside a single step, use a <a href="spinner-progress.html">progress bar</a>.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="st-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">An ordered list, one item per step, in three states: complete, current and not yet reached. A finished step shows a check in place of its number. The current step carries <code>aria-current="step"</code>, and finished ones start their label with hidden "Completed:" text, because the check and the color say nothing to a screen reader. <code>WebziconUI.stepper.set(stepper, step)</code> moves all of that at once, so your Back and Continue buttons need one call.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: move with Back and Continue</span></div>
+        <div class="doc-example-preview">
+          <div class="stack">
+            <ol class="stepper" id="doc-st-live" aria-label="Phone order progress">
+              <li class="stepper-step is-complete"><span class="stepper-marker" aria-hidden="true">1</span><span class="stepper-label"><span class="sr-only">Completed: </span>Customer</span></li>
+              <li class="stepper-step is-current" aria-current="step"><span class="stepper-marker" aria-hidden="true">2</span><span class="stepper-label">Delivery</span></li>
+              <li class="stepper-step"><span class="stepper-marker" aria-hidden="true">3</span><span class="stepper-label">Payment</span></li>
+              <li class="stepper-step"><span class="stepper-marker" aria-hidden="true">4</span><span class="stepper-label">Review</span></li>
+            </ol>
+            <div class="cluster-sm">
+              <button type="button" class="btn btn-outline btn-sm" id="doc-st-back">Back</button>
+              <button type="button" class="btn btn-primary btn-sm" id="doc-st-next">Continue</button>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="st-labels" class="doc-subsection">
+      <h2 class="doc-subsection-title">Naming the steps</h2>
+      <p class="doc-section-desc">Step labels should say what the step asks for, not what it is called inside the system: "Delivery" rather than "Stage 2", "Payment" rather than "Billing info". They are read out in full every time, so keep them to a word or two, and make them different enough to tell apart: "Details" and "More details" is a stepper that helps nobody.</p>
+      <p class="doc-section-desc">Four or five steps is about the limit before the labels stop fitting. Beyond that the count itself becomes discouraging, and the flow probably wants grouping into fewer, larger stages.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Preview: the same order, at its last step</span></div>
+        <div class="doc-example-preview">
+          <ol class="stepper" aria-label="Phone order progress, at the end">
+            <li class="stepper-step is-complete"><span class="stepper-marker" aria-hidden="true">1</span><span class="stepper-label"><span class="sr-only">Completed: </span>Customer</span></li>
+            <li class="stepper-step is-complete"><span class="stepper-marker" aria-hidden="true">2</span><span class="stepper-label"><span class="sr-only">Completed: </span>Delivery</span></li>
+            <li class="stepper-step is-complete"><span class="stepper-marker" aria-hidden="true">3</span><span class="stepper-label"><span class="sr-only">Completed: </span>Payment</span></li>
+            <li class="stepper-step is-current" aria-current="step"><span class="stepper-marker" aria-hidden="true">4</span><span class="stepper-label">Review</span></li>
+          </ol>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="st-styles" class="doc-subsection">
+    <h2 class="doc-subsection-title">Styles</h2>
+    <p class="doc-section-desc">Three looks share the same markup, so changing one is a class on the list. The default sets each marker on a line that joins it to the next step and fills as steps are reached. <code>.stepper-rail</code> runs one thick line from edge to edge and colors it halfway to each side of the current step, so the current step reads as a stretch of the journey rather than a dot; set <code>--stepper-line-current</code> to give that stretch its own color. <code>.stepper-segmented</code> puts a bar above each step, with the labels at the start. Add <code>.stepper-numbered</code> to any of them to keep the numbers on finished steps instead of the check.</p>
+    <div class="doc-pair">
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Preview: the default line</span></div>
+        <div class="doc-example-preview">
+        <ol class="stepper" aria-label="Default stepper">
+          <li class="stepper-step is-complete"><span class="stepper-marker" aria-hidden="true">1</span><span class="stepper-label"><span class="sr-only">Completed: </span>Customer</span></li>
+          <li class="stepper-step is-current" aria-current="step"><span class="stepper-marker" aria-hidden="true">2</span><span class="stepper-label">Delivery</span></li>
+          <li class="stepper-step"><span class="stepper-marker" aria-hidden="true">3</span><span class="stepper-label">Review</span></li>
+          <li class="stepper-step"><span class="stepper-marker" aria-hidden="true">4</span><span class="stepper-label">Done</span></li>
+        </ol>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Preview: <code>.stepper-rail</code></span></div>
+        <div class="doc-example-preview">
+        <ol class="stepper stepper-rail" aria-label="Rail stepper">
+          <li class="stepper-step is-complete"><span class="stepper-marker" aria-hidden="true">1</span><span class="stepper-label"><span class="sr-only">Completed: </span>Customer</span></li>
+          <li class="stepper-step is-complete"><span class="stepper-marker" aria-hidden="true">2</span><span class="stepper-label"><span class="sr-only">Completed: </span>Delivery</span></li>
+          <li class="stepper-step is-current" aria-current="step"><span class="stepper-marker" aria-hidden="true">3</span><span class="stepper-label">Review</span></li>
+          <li class="stepper-step"><span class="stepper-marker" aria-hidden="true">4</span><span class="stepper-label">Done</span></li>
+        </ol>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+    <div class="doc-pair">
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Preview: <code>.stepper-segmented</code></span></div>
+        <div class="doc-example-preview">
+        <ol class="stepper stepper-segmented" aria-label="Segmented stepper">
+          <li class="stepper-step is-complete"><span class="stepper-marker" aria-hidden="true">1</span><span class="stepper-label"><span class="sr-only">Completed: </span>Customer</span></li>
+          <li class="stepper-step is-current" aria-current="step"><span class="stepper-marker" aria-hidden="true">2</span><span class="stepper-label">Delivery</span></li>
+          <li class="stepper-step"><span class="stepper-marker" aria-hidden="true">3</span><span class="stepper-label">Review</span></li>
+          <li class="stepper-step"><span class="stepper-marker" aria-hidden="true">4</span><span class="stepper-label">Done</span></li>
+        </ol>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Preview: icons in place of numbers</span></div>
+        <div class="doc-example-preview">
+        <ol class="stepper" aria-label="Stepper with icons">
+          <li class="stepper-step is-complete"><span class="stepper-marker" aria-hidden="true"><span class="icon icon-user"></span></span><span class="stepper-label"><span class="sr-only">Completed: </span>Customer</span></li>
+          <li class="stepper-step is-complete"><span class="stepper-marker" aria-hidden="true"><span class="icon icon-shipping"></span></span><span class="stepper-label"><span class="sr-only">Completed: </span>Delivery</span></li>
+          <li class="stepper-step is-current" aria-current="step"><span class="stepper-marker" aria-hidden="true"><span class="icon icon-clipboard"></span></span><span class="stepper-label">Review</span></li>
+          <li class="stepper-step"><span class="stepper-marker" aria-hidden="true"><span class="icon icon-check"></span></span><span class="stepper-label">Done</span></li>
+        </ol>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+    <p class="doc-section-desc">An icon replaces the number inside <code>.stepper-marker</code>, which stays <code>aria-hidden</code>: the ordered list already gives the position, so the icon is decoration and the label says what the step is. A marker holding an icon keeps it when the step is finished rather than turning into a check. Pick icons that match the labels, and keep them all icons or all numbers in one stepper.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="st-error" class="doc-subsection">
+      <h2 class="doc-subsection-title">A step that needs attention</h2>
+      <p class="doc-section-desc">When the review finds a problem in a step already passed, such as an address the carrier cannot deliver to, mark that step <code>.is-error</code>: a red marker with an exclamation mark, a red label and hidden "Needs attention:" text before it. <code>WebziconUI.stepper.set(stepper, step, { errors: [2] })</code> sets the marks for you, and <code>{ errors: [] }</code> clears them. Say what is wrong in the step's own content, too; the mark only says where to look.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: fix the address</span></div>
+        <div class="doc-example-preview">
+          <div class="stack">
+            <ol class="stepper" id="doc-st-error" aria-label="Phone order progress with a problem">
+              <li class="stepper-step is-complete"><span class="stepper-marker" aria-hidden="true">1</span><span class="stepper-label"><span class="sr-only">Completed: </span>Customer</span></li>
+              <li class="stepper-step is-error"><span class="stepper-marker" aria-hidden="true">2</span><span class="stepper-label"><span class="sr-only">Needs attention: </span>Delivery</span></li>
+              <li class="stepper-step is-complete"><span class="stepper-marker" aria-hidden="true">3</span><span class="stepper-label"><span class="sr-only">Completed: </span>Payment</span></li>
+              <li class="stepper-step is-current" aria-current="step"><span class="stepper-marker" aria-hidden="true">4</span><span class="stepper-label">Review</span></li>
+            </ol>
+            <div class="cluster-sm">
+              <button type="button" class="btn btn-outline btn-sm" id="doc-st-fix">Fix the address</button>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="st-navigation" class="doc-subsection">
+      <h2 class="doc-subsection-title">Going back, never ahead</h2>
+      <p class="doc-section-desc">Never make the steps ahead clickable. Jumping to step four skips the answers step three collects, and a flow that allows it has to cope with arriving at a step whose answers are missing, which usually means it does not cope. Going back is different and safe, because everything behind the current step is already answered: a finished step's label can be a link back to it, an <code>a.stepper-label</code>. <code>WebziconUI.stepper.set</code> turns such a link off while its step is not behind the current one.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Preview</span></div>
+        <div class="doc-example-preview">
+          <ol class="stepper" aria-label="Phone order progress with links back">
+            <li class="stepper-step is-complete"><span class="stepper-marker" aria-hidden="true">1</span><a class="stepper-label" href="#st-navigation"><span class="sr-only">Completed: </span>Customer</a></li>
+            <li class="stepper-step is-complete"><span class="stepper-marker" aria-hidden="true">2</span><a class="stepper-label" href="#st-navigation"><span class="sr-only">Completed: </span>Delivery</a></li>
+            <li class="stepper-step is-current" aria-current="step"><span class="stepper-marker" aria-hidden="true">3</span><span class="stepper-label">Payment</span></li>
+            <li class="stepper-step"><span class="stepper-marker" aria-hidden="true">4</span><span class="stepper-label">Review</span></li>
+          </ol>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+      <div class="doc-callout doc-callout-info">
+        <div>Keep the number of steps fixed once it is shown. "Step 2 of 3" that becomes "Step 2 of 5" because an answer opened a new branch is worse than never having promised a number. If the length really varies, say "Step 2" and leave the total out.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="st-vertical" class="doc-subsection">
+      <h2 class="doc-subsection-title">Vertical</h2>
+      <p class="doc-section-desc">Add <code>.stepper-vertical</code> to stand the steps down the start edge, each label beside its marker and the line running down between them. It suits a side panel beside the form, and it has room for a <code>.stepper-desc</code> under each label saying what the step covers. A description works in a row too, under the label, but keep it to a few words there.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Preview</span></div>
+        <div class="doc-example-preview">
+          <ol class="stepper stepper-vertical" aria-label="Phone order progress, vertical">
+            <li class="stepper-step is-complete"><span class="stepper-marker" aria-hidden="true">1</span><span class="stepper-label"><span class="sr-only">Completed: </span>Customer</span><span class="stepper-desc">Rosa Delgado, a returning customer</span></li>
+            <li class="stepper-step is-current" aria-current="step"><span class="stepper-marker" aria-hidden="true">2</span><span class="stepper-label">Delivery</span><span class="stepper-desc">Address and delivery date</span></li>
+            <li class="stepper-step"><span class="stepper-marker" aria-hidden="true">3</span><span class="stepper-label">Payment</span><span class="stepper-desc">Card or store credit</span></li>
+            <li class="stepper-step"><span class="stepper-marker" aria-hidden="true">4</span><span class="stepper-label">Review</span><span class="stepper-desc">Check everything and place the order</span></li>
+          </ol>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="st-narrow" class="doc-subsection">
+      <h2 class="doc-subsection-title">A narrow space</h2>
+      <p class="doc-section-desc">A stepper measures its own width. Once a row of steps has less than about 4.5rem for each step (18rem for four steps, 22.5rem for five, 27rem for six), as with five steps on a phone or in a dialog, it shows only the current step's label, and the others stay for screen readers, so the labels never wrap onto three lines each. The markers and the line still show how far through someone is. A vertical stepper keeps all its labels, since it has the room.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: drag the corner narrower</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-resize">
+            <ol class="stepper" id="doc-st-narrow" aria-label="Gift order progress">
+              <li class="stepper-step is-complete"><span class="stepper-marker" aria-hidden="true">1</span><span class="stepper-label"><span class="sr-only">Completed: </span>Customer</span></li>
+              <li class="stepper-step is-complete"><span class="stepper-marker" aria-hidden="true">2</span><span class="stepper-label"><span class="sr-only">Completed: </span>Gift note</span></li>
+              <li class="stepper-step is-current" aria-current="step"><span class="stepper-marker" aria-hidden="true">3</span><span class="stepper-label">Delivery</span></li>
+              <li class="stepper-step"><span class="stepper-marker" aria-hidden="true">4</span><span class="stepper-label">Payment</span></li>
+              <li class="stepper-step"><span class="stepper-marker" aria-hidden="true">5</span><span class="stepper-label">Review</span></li>
+            </ol>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="st-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The ordered list is what makes the shape audible: a screen reader announces the number of steps and the position of each, so "3 of 4" arrives without any ARIA of ours. Give the list an <code>aria-label</code> naming the task. <code>aria-current="step"</code> marks where the person is, and the hidden "Completed:" or "Needs attention:" before a label is what tells a finished or troubled step from one not yet reached when the check and the color are unavailable.</p>
+    <p class="doc-section-desc">Every state must survive with no color at all. Read the examples above straight through and each step still says whether it is done, current, waiting or in need of attention. That is the test, and a stepper that fails it is relying on the markers to carry meaning they cannot.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Classes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;ol class="stepper" aria-label="Phone order progress"&gt;
+    &lt;li class="stepper-step is-complete"&gt;
+        &lt;span class="stepper-marker" aria-hidden="true"&gt;1&lt;/span&gt;
+        &lt;a class="stepper-label" href="/order/customer"&gt;
+            &lt;span class="sr-only"&gt;Completed: &lt;/span&gt;Customer
+        &lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li class="stepper-step is-current" aria-current="step"&gt;
+        &lt;span class="stepper-marker" aria-hidden="true"&gt;2&lt;/span&gt;
+        &lt;span class="stepper-label"&gt;Delivery&lt;/span&gt;
+        &lt;span class="stepper-desc"&gt;Address and delivery date&lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class="stepper-step"&gt;
+        &lt;span class="stepper-marker" aria-hidden="true"&gt;3&lt;/span&gt;
+        &lt;span class="stepper-label"&gt;Payment&lt;/span&gt;
+    &lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- looks: stepper-rail, stepper-segmented, stepper-vertical;
+     stepper-numbered keeps numbers on finished steps;
+     a step with a problem: class="stepper-step is-error" --&gt;
+
+// move to step 3: steps before it complete, aria-current on it
+WebziconUI.stepper.set(stepper, 3);
+// step 2 needs attention; { errors: [] } clears it
+WebziconUI.stepper.set(stepper, 4, { errors: [2] });</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var live = document.getElementById('doc-st-live');
+    var back = document.getElementById('doc-st-back');
+    var next = document.getElementById('doc-st-next');
+    if (live && back && next) {
+      var count = live.querySelectorAll('.stepper-step').length;
+      var at = 2;
+      var show = function () {
+        WebziconUI.stepper.set(live, at);
+        back.disabled = at === 1;
+        next.textContent = at === count ? 'Place order' : 'Continue';
+      };
+      back.addEventListener('click', function () { if (at > 1) { at--; show(); } });
+      next.addEventListener('click', function () {
+        if (at < count) { at++; show(); return; }
+        WebziconUI.toast.show('Order placed for Rosa Delgado.', { variant: 'success' });
+      });
+      show();
+    }
+    var err = document.getElementById('doc-st-error');
+    var fix = document.getElementById('doc-st-fix');
+    if (err && fix) {
+      fix.addEventListener('click', function () {
+        var broken = err.querySelector('.is-error');
+        WebziconUI.stepper.set(err, 4, { errors: broken ? [] : [2] });
+        fix.textContent = broken ? 'Break the address again' : 'Fix the address';
+      });
+    }
+  });
+</script>

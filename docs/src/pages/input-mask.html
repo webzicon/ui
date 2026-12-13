@@ -1,0 +1,134 @@
+<section id="input-mask" class="doc-section">
+  <h2 class="doc-section-title">Input Masking</h2>
+  <p class="doc-section-desc">Formats what is typed into a familiar shape as it goes, so a phone number looks like one before anyone submits it. A mask is a formatting aid and nothing more: it never blocks a submission, never validates, and never replaces a check on the server. Use it where the format is fixed and widely recognized. Do not use it where the shape varies, such as international phone numbers, postal codes outside one country, or anything a person might enter in more than one form.</p>
+
+  <div id="input-mask-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use an input mask on a field whose format is fixed and widely recognized: a ten-digit phone number, a ZIP code, a tax ID, or an internal reference with one known shape. Skip it when the shape varies, and use a plain <a href="inputs.html">text input</a> with clear help text instead.</p>
+    <p class="doc-section-desc">A mask only formats, so checking the value is still the job of <a href="validation.html">validation</a> and your server. For a date, use the <a href="date-input.html">date input</a> or the <a href="date-picker.html">date picker</a>. For a short one-time code, use the <a href="pin-input.html">PIN input</a>.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="mask-builtin" class="doc-subsection">
+      <h2 class="doc-subsection-title">Built-in masks</h2>
+      <p class="doc-section-desc">Four come with the library. <code>data-mask="phone"</code> gives (000) 000-0000, <code>"zip"</code> gives five digits with the plus-four dash appearing only if someone keeps typing, <code>"ein"</code> gives an employer tax ID, 00-0000000, and <code>"ssn"</code> gives 000-00-0000 for the rare form that truly needs one. Set a placeholder showing the same shape, so the format is visible before the first keystroke. Edit in the middle of a value and the cursor stays where you are typing.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: type digits, then fix one in the middle</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields stack">
+            <div class="form-group">
+              <label class="form-label" for="doc-mask-phone">Phone for delivery questions</label>
+              <input type="tel" id="doc-mask-phone" class="form-input" data-mask="phone" placeholder="(000) 000-0000" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-mask-zip">ZIP code</label>
+              <input type="text" id="doc-mask-zip" class="form-input" data-mask="zip" placeholder="00000" autocomplete="off" inputmode="numeric">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-mask-ein">Wholesale customer's tax ID (EIN)</label>
+              <input type="text" id="doc-mask-ein" class="form-input" data-mask="ein" placeholder="00-0000000" autocomplete="off" inputmode="numeric">
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="mask-custom" class="doc-subsection">
+      <h2 class="doc-subsection-title">A pattern of your own</h2>
+      <p class="doc-section-desc"><code>data-mask-pattern</code> takes a pattern where <code>#</code> is a digit, <code>A</code> a letter (shown in capitals) and <code>*</code> a letter or digit; everything else, fixed letters included, is punctuation put in as the person reaches it. That covers the internal formats every business has: an order number, a product code, a discount code. Keep the pattern to something people already recognize from a receipt or an email, because a mask that imposes an unfamiliar shape makes the field harder rather than easier.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: type 20260051, then dsk0042</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields stack">
+            <div class="form-group">
+              <label class="form-label" for="doc-mask-order">Order number</label>
+              <input type="text" id="doc-mask-order" class="form-input" data-mask-pattern="WZ-####-####" placeholder="WZ-2026-0051" autocomplete="off" inputmode="numeric">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-mask-sku">Product code</label>
+              <input type="text" id="doc-mask-sku" class="form-input" data-mask-pattern="AAA-####" placeholder="DSK-0042" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-mask-promo">Discount code</label>
+              <input type="text" id="doc-mask-promo" class="form-input" data-mask-pattern="****-****" placeholder="SAVE-10AB" autocomplete="off">
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="mask-raw" class="doc-subsection">
+      <h2 class="doc-subsection-title">Sending the value without punctuation</h2>
+      <p class="doc-section-desc">A form posts what the field shows, punctuation and all. When your server wants only what was typed into the slots, add <code>data-mask-raw</code> with a field name: the library keeps a hidden field of that name holding the bare value, while the visible field keeps the friendly shape.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: watch both values</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-mask-rawdemo">Phone</label>
+              <input type="tel" id="doc-mask-rawdemo" class="form-input" name="phone_display" data-mask="phone" data-mask-raw="phone" placeholder="(000) 000-0000" autocomplete="off" aria-describedby="doc-mask-rawout">
+              <p class="form-help" id="doc-mask-rawout">Would submit phone=<code id="doc-mask-rawval">(empty)</code></p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="mask-care" class="doc-subsection">
+      <h2 class="doc-subsection-title">What a mask must not do</h2>
+      <p class="doc-section-desc">Paste has to keep working. Copying a reference number out of an email is the most common way these fields get filled, and the library's masks accept a paste and format it. The mask also never decides whether the value is acceptable: it will happily format nine digits of a phone number, so check separately and say what is wrong in a <code>.form-error</code>, and check on the server too, since anything that reaches your API may never have passed through the mask.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Preview: formatted, and still wrong</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-mask-err">Phone <span class="required" aria-hidden="true">*</span></label>
+              <input type="tel" id="doc-mask-err" class="form-input" data-mask="phone" value="5550101" required aria-invalid="true" aria-describedby="doc-mask-err-msg">
+              <p class="form-error" id="doc-mask-err-msg">Enter all ten digits, including the area code.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="mask-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Characters appearing that nobody typed are disorienting if you cannot see them, so say what the field expects in help text or the label rather than relying on the shape emerging as people go. "Enter your ten-digit phone number" costs one line and removes the surprise.</p>
+    <p class="doc-section-desc">A digits-only pattern gets <code>inputmode="numeric"</code> so a phone offers the number pad; a pattern with letters keeps the full keyboard. Set <code>autocomplete</code> honestly: <code>tel</code> and <code>postal-code</code> let the browser fill the field, and a mask formats what autofill inserts just as it formats typing. Do not set <code>autocomplete="off"</code> on a field a browser could reasonably fill; the examples here do it only because they are demonstrations rather than real forms.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Attributes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;!-- built in: phone, zip, ein, ssn --&gt;
+&lt;input type="tel" class="form-input" data-mask="phone"
+       placeholder="(000) 000-0000" autocomplete="tel"&gt;
+
+&lt;!-- your own shape: # a digit, A a letter, * either; the rest is punctuation --&gt;
+&lt;input type="text" class="form-input" data-mask-pattern="WZ-####-####"
+       placeholder="WZ-2026-0051" inputmode="numeric"&gt;
+
+&lt;!-- also post the bare value in a hidden field named "phone" --&gt;
+&lt;input type="tel" class="form-input" data-mask="phone" data-mask-raw="phone"&gt;</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var field = document.getElementById('doc-mask-rawdemo');
+    var out = document.getElementById('doc-mask-rawval');
+    if (!field || !out) return;
+    /* read after the library has updated the hidden field */
+    field.addEventListener('input', function () {
+      setTimeout(function () {
+        var hidden = field.parentNode.querySelector('input[type="hidden"][name="phone"]');
+        out.textContent = hidden && hidden.value ? hidden.value : '(empty)';
+      }, 0);
+    });
+  });
+</script>

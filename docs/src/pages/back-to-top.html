@@ -1,0 +1,139 @@
+<section id="back-to-top-page" class="doc-section">
+  <h2 class="doc-section-title">Back to Top</h2>
+  <p class="doc-section-desc">A floating button that appears once the page has scrolled past a screen (or a distance you set), and returns to the top when pressed. It suits long documents, such as a returns guide, a policy or a long order history, where the navigation lives at the top and getting back means a lot of scrolling. On a page that does not scroll it never shows.</p>
+  <p class="doc-section-desc">What makes this version worth using is that it moves focus as well as scrolling. Scrolling alone leaves a keyboard user's focus wherever it was, so their next <kbd>Tab</kbd> jumps them straight back down the page they just left.</p>
+
+  <div id="back-to-top-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use back to top on long documents where the navigation lives at the top and getting back means a lot of scrolling. On a page that does not scroll it never appears, so it costs nothing there. A sticky header keeps the navigation in reach but not the start of the content, so the two work together.</p>
+    <p class="doc-section-desc">For a long document with headings, an <a href="in-page-nav.html">in-page nav</a> lets people jump to any section, not only the top. To return to the previous page in a journey, use a <a href="links.html">back link</a>.</p>
+  </div>
+
+  <div id="bt-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Basic</h2>
+    <p class="doc-section-desc">A button with <code>data-back-to-top</code>, hidden until it is needed. It scrolls back up, smoothly unless the reader has asked for reduced motion, and moves focus to <code>#main</code>, or to whatever <code>data-back-to-top-target</code> names. On an ordinary page it floats at the bottom center of the window, clear of the <a href="toasts.html">toast region</a> in the bottom corner; the one on this site appears once you scroll.</p>
+    <p class="doc-section-desc">The guide below scrolls inside its own panel, so the button is placed last inside that panel and sticks to the panel's bottom instead of the window's. The switches above it try the positions and the two options described further down.</p>
+    <div class="doc-bt-controls">
+      <div class="cluster-sm">
+        <span class="form-help">Position</span>
+        <div class="btn-group" role="group" aria-label="Position" data-segmented id="doc-bt-pos">
+          <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="back-to-top-start">Start</button>
+          <button type="button" class="btn btn-outline btn-sm" aria-pressed="true" value="">Center</button>
+          <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="back-to-top-end">End</button>
+        </div>
+      </div>
+      <label class="switch"><input type="checkbox" role="switch" class="switch-input" id="doc-bt-progress"><span class="switch-track"></span> Show progress</label>
+      <label class="switch"><input type="checkbox" role="switch" class="switch-input" id="doc-bt-up"><span class="switch-track"></span> Only when scrolling up</label>
+    </div>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: scroll the guide, then press Back to top</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-bt-frame" id="doc-bt-frame">
+          <article class="doc-bt-article">
+            <h3 id="doc-bt-start" tabindex="-1">Sending a return</h3>
+            <p>You can return anything from Harbor Candle Company within 30 days of delivery. Start from the order's page, choose the items, and tell us why; we email the label within the hour.</p>
+            <h4>Before you start</h4>
+            <p>Have the order number to hand. It starts with WZ and is on the packing slip and in the confirmation email. Candles that have been lit can come back only if they arrived damaged.</p>
+            <h4>Packing the parcel</h4>
+            <p>Use the original box if you still have it, with the candles upright and the gaps filled. Wax softens in a hot van, so wrap each candle in paper rather than plastic.</p>
+            <p>Put the packing slip inside, on top, so Thomas Brennan's team at the warehouse can match the parcel to your return as soon as they open it.</p>
+            <h4>Printing the label</h4>
+            <p>Print the label at full size and tape it flat on the largest side. Cover any old labels or barcodes, or the parcel may go back to the address it came from.</p>
+            <h4>Dropping it off</h4>
+            <p>Take the parcel to any post office and keep the receipt until the refund arrives. The label is tracked, so you can see when the parcel reaches the Portland warehouse.</p>
+            <h4>Refunds</h4>
+            <p>Kim Lee's team refunds the original payment within three working days of the parcel arriving. Shipping is refunded too when the item arrived damaged or was not what you ordered.</p>
+            <h4>Exchanges</h4>
+            <p>To swap a scent or a size, start a return for the item and place a new order; we refund the first as soon as it arrives, so you are never charged twice for long.</p>
+            <h4>Damaged items</h4>
+            <p>Send a photo of the damage with the return. Priya Shah reviews damage claims the same day, and a broken candle does not need to come back at all.</p>
+          </article>
+          <button type="button" class="back-to-top hidden" data-back-to-top data-back-to-top-target="#doc-bt-start" data-back-to-top-after="120" id="doc-bt-btn">
+            <span class="icon icon-chevron-up" aria-hidden="true"></span>
+            Back to top
+          </button>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="bt-position" class="doc-subsection">
+      <h2 class="doc-subsection-title">Position</h2>
+      <p class="doc-section-desc">The button sits at the bottom center unless you move it. <code>.back-to-top-start</code> and <code>.back-to-top-end</code> put it in the corner where a line of text starts or ends, so they swap in a right-to-left page; <code>.back-to-top-left</code> and <code>.back-to-top-right</code> pin a corner whatever the language. Center keeps it away from both corners, where drawers, chat buttons and the toast region tend to live. If you use a corner, pick the one nothing else floats in, because two floating things in one corner will overlap eventually.</p>
+    </div>
+
+    <div id="bt-panels" class="doc-subsection">
+      <h2 class="doc-subsection-title">Inside a panel that scrolls</h2>
+      <p class="doc-section-desc">The button watches whatever actually scrolls its target: the window on an ordinary page, or the nearest scrolling panel around the target, such as an <a href="app-shell.html">app shell</a> workspace, a long side panel or a drawer. Place the button last inside that panel and it sticks to the panel's bottom, as in the guide above and on these docs. The script marks such a button <code>.is-contained</code>; the position classes work there too.</p>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="bt-progress" class="doc-subsection">
+      <h2 class="doc-subsection-title">Showing progress</h2>
+      <p class="doc-section-desc">Add <code>.back-to-top-progress</code> and the button's edge fills clockwise from the top center as the reader goes down, so the button also says how much of the document is left. The script keeps <code>--back-to-top-progress</code> between 0 and 1 on the button, which you can read for a progress mark of your own. The edge is decoration; the button's name stays "Back to top".</p>
+    </div>
+
+    <div id="bt-reveal" class="doc-subsection">
+      <h2 class="doc-subsection-title">Only when scrolling up</h2>
+      <p class="doc-section-desc"><code>data-back-to-top-reveal="up"</code> keeps the button out of the way while someone reads down the page and shows it as soon as they start scrolling back up, which is when they are looking for the top. A button that has keyboard focus never disappears from under it.</p>
+    </div>
+  </div>
+
+  <div id="bt-target" class="doc-subsection">
+    <h2 class="doc-subsection-title">Where it sends people</h2>
+    <p class="doc-section-desc">The target should be the start of the content, not the very top of the document. Sending focus to a banner or a navigation bar means the person has to tab past all of it again, which is the situation the button was meant to relieve. <code>#main</code> is the right default, and it is the same element a skip link should point at. The target needs <code>tabindex="-1"</code> so it can receive focus from the script without becoming a tab stop of its own; the script adds it when it is missing.</p>
+  </div>
+
+  <div id="bt-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Moving focus is the whole point, and it is what most implementations of this pattern miss. A button that only scrolls helps somebody reading with their eyes and actively hinders somebody navigating by keyboard, who is now looking at the top of the page with their focus still at the bottom of it.</p>
+    <p class="doc-section-desc">Give it a visible text label rather than an arrow alone. "Back to top" is unambiguous where an upward chevron is a guess, and the two words cost almost nothing. The button appearing partway down needs no announcement: it is an optional convenience, not something anybody has to be told about. It appears after one screen of scrolling; on pages that scroll only a little, <code>data-back-to-top-after</code> sets the distance in pixels instead, and these docs use 200.</p>
+    <p class="doc-section-desc">Keep it out of the way of the content. A floating button that covers the last line of text, or a form's submit button at 200 per cent zoom, has traded one problem for a worse one.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Attributes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;button type="button" class="back-to-top hidden" data-back-to-top&gt;
+    &lt;span class="icon icon-chevron-up" aria-hidden="true"&gt;&lt;/span&gt; Back to top
+&lt;/button&gt;
+
+&lt;!-- bottom center by default; a class for a corner:
+     back-to-top-start, -end (follow the text direction), -left, -right --&gt;
+&lt;button type="button" class="back-to-top back-to-top-end hidden" data-back-to-top&gt;…&lt;/button&gt;
+
+&lt;!-- the edge fills as the reader goes down; shown only when scrolling up --&gt;
+&lt;button type="button" class="back-to-top back-to-top-progress hidden"
+        data-back-to-top data-back-to-top-reveal="up"&gt;…&lt;/button&gt;
+
+&lt;!-- the target needs tabindex="-1" to receive focus --&gt;
+&lt;main id="main" tabindex="-1"&gt;…&lt;/main&gt;
+
+&lt;!-- in a panel that scrolls: last inside it, watching it --&gt;
+&lt;main class="shell-workspace" id="main" tabindex="-1"&gt;
+    …
+    &lt;button type="button" class="back-to-top hidden" data-back-to-top
+            data-back-to-top-after="200"&gt;…&lt;/button&gt;
+&lt;/main&gt;</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var btn = document.getElementById('doc-bt-btn');
+    if (!btn) return;
+    /* the position switch swaps the corner class */
+    document.getElementById('doc-bt-pos').addEventListener('webzicon:segment-change', function (e) {
+      btn.classList.remove('back-to-top-start', 'back-to-top-end');
+      if (e.detail.button.value) btn.classList.add(e.detail.button.value);
+    });
+    document.getElementById('doc-bt-progress').addEventListener('change', function (e) {
+      btn.classList.toggle('back-to-top-progress', e.target.checked);
+    });
+    document.getElementById('doc-bt-up').addEventListener('change', function (e) {
+      if (e.target.checked) btn.setAttribute('data-back-to-top-reveal', 'up');
+      else btn.removeAttribute('data-back-to-top-reveal');
+    });
+  });
+</script>

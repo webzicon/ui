@@ -1,0 +1,137 @@
+<section id="sizing" class="doc-section">
+  <h2 class="doc-section-title">Sizing</h2>
+  <p class="doc-section-desc">The scale is <code>-sm</code>, the default and <code>-lg</code>. A component that can usefully be smaller or larger offers those two modifiers, and the default is what you get with no modifier at all. There is no <code>.btn-md</code>, because the size you reach for most should not need a class.</p>
+  <p class="doc-section-desc">A few components go outside the scale, such as the extra-small button for table rows, and the table below says so for each of them. The point of this page is that the answer to "does this take a size?" is written down, because guessing wrong leaves you with a class that does nothing.</p>
+
+  <div id="sz-table" class="doc-subsection">
+    <h2 class="doc-subsection-title">What takes a size</h2>
+    <p class="doc-section-desc">The build generates this table from <code>src/components.css</code>, and a notes file has to agree with it exactly. Add a modifier without a note, or keep a note for one that no longer exists, and the build stops. So the table cannot drift from the stylesheet, and a size that exists on only one side of the scale is always a decision someone wrote down.</p>
+{{SIZE_TABLE}}
+    <p class="doc-section-desc">Anything not in this table takes no size modifier. Most components size themselves from their content, and the ones that carry data, such as tables and cards, follow <a href="density.html">density</a> instead, which is a preference for the whole application rather than a decision made on each element.</p>
+  </div>
+
+  <div id="sz-alignment" class="doc-subsection">
+    <h2 class="doc-subsection-title">Controls line up</h2>
+    <p class="doc-section-desc">A filter bar is a field, a select and some buttons in a row, so they must be the same height or the bar looks broken. At each size the three share their text size, line height, padding and border, so their heights are equal by arithmetic rather than by luck, and stay equal with any font.</p>
+    <p class="doc-section-desc">On a touch screen, fields and buttons show their text at 16 pixels or more, so a phone never zooms into a field. Both grow together, so each row stays level there too. <a href="typography.html#typ-sizes">Typography</a> explains the floor and how to change it.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">A filter bar at each size</span></div>
+      <div class="doc-example-preview">
+        <div class="stack">
+          <div class="cluster-sm doc-sz-bar">
+            <input type="search" class="form-input form-input-sm doc-sz-search" placeholder="Search orders" aria-label="Search orders (small)">
+            <select class="form-select form-select-sm doc-sz-select" aria-label="Status (small)">
+              <option>Any status</option>
+              <option>Packing</option>
+              <option>Shipped</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm">Apply</button>
+            <button type="button" class="btn btn-outline btn-sm">Reset</button>
+            <span class="doc-size-tag">form-input-sm</span> <span class="doc-size-tag">form-select-sm</span> <span class="doc-size-tag">btn-sm</span>
+          </div>
+          <div class="cluster doc-sz-bar">
+            <input type="search" class="form-input doc-sz-search" placeholder="Search orders" aria-label="Search orders (default)">
+            <select class="form-select doc-sz-select" aria-label="Status (default)">
+              <option>Any status</option>
+              <option>Packing</option>
+              <option>Shipped</option>
+            </select>
+            <button type="button" class="btn btn-primary">Apply</button>
+            <button type="button" class="btn btn-outline">Reset</button>
+            <span class="doc-size-tag doc-size-default">default</span>
+          </div>
+          <div class="cluster doc-sz-bar">
+            <input type="search" class="form-input form-input-lg doc-sz-search" placeholder="Search orders" aria-label="Search orders (large)">
+            <select class="form-select form-select-lg doc-sz-select" aria-label="Status (large)">
+              <option>Any status</option>
+              <option>Packing</option>
+              <option>Shipped</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-lg">Apply</button>
+            <span class="doc-size-tag">form-input-lg</span> <span class="doc-size-tag">form-select-lg</span> <span class="doc-size-tag">btn-lg</span>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="sz-density" class="doc-subsection">
+    <h2 class="doc-subsection-title">Sizes and density are different things</h2>
+    <p class="doc-section-desc">A size modifier says what one control is. <a href="density.html">Density</a> says how tight the whole application should be, and it changes the default size only. A control that asked for a size keeps it: under compact density a <code>.btn-lg</code> stays large, because you said so about that button. Switch the box below to compact and watch which heights change.</p>
+    <div class="doc-example">
+      <div class="doc-example-header" data-no-source><span class="doc-example-title">Try it: explicit sizes under compact density</span></div>
+      <div class="doc-example-preview">
+        <div class="stack">
+          <label class="switch"><input type="checkbox" role="switch" class="switch-input" id="doc-sz-compact"><span class="switch-track"></span> Compact density on this box</label>
+          <div class="doc-sz-box" id="doc-sz-box">
+            <div class="doc-sz-item"><button type="button" class="btn btn-primary btn-sm">Small</button><span class="doc-size-tag">btn-sm</span><span class="doc-sz-h"></span></div>
+            <div class="doc-sz-item"><button type="button" class="btn btn-primary">Default</button><span class="doc-size-tag doc-size-default">default</span><span class="doc-sz-h"></span></div>
+            <div class="doc-sz-item"><button type="button" class="btn btn-primary btn-lg">Large</button><span class="doc-size-tag">btn-lg</span><span class="doc-sz-h"></span></div>
+            <div class="doc-sz-item"><input class="form-input" value="Leila Ahmed" aria-label="Customer"><span class="doc-size-tag doc-size-default">default</span><span class="doc-sz-h"></span></div>
+          </div>
+          <p class="doc-sz-note" id="doc-sz-note" role="status"></p>
+        </div>
+      </div>
+    </div>
+    <div class="doc-callout doc-callout-info">
+      <div>If you find yourself putting <code>-sm</code> on most of a screen, you want <code>data-density="compact"</code> on its container instead. One setting beats fifty modifiers, it reaches table cells, cards and list rows that no modifier does, and people can turn it off.</div>
+    </div>
+  </div>
+
+  <div id="sz-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Small controls are harder to hit, and the cost falls on people with a tremor, anyone on a touch screen and anyone working fast. WCAG 2.2 asks for targets of at least 24 by 24 pixels. <code>.btn-sm</code> is 29 pixels tall and <code>.btn-xs</code> sits close to the line, so keep them for dense staff screens and table rows, not a public form or a main action.</p>
+    <p class="doc-section-desc">Size does not signal importance. A large button looks important to someone who can see it, and sounds like any other button to someone listening, so the meaning has to be in the words. "Place order" and "Cancel" are clear at the same size; "OK" and "Cancel" are not clear at any size.</p>
+    <p class="doc-section-desc">Every size is in rem, so all three grow with the <a href="font-size.html">text size preference</a> and with browser zoom. That keeps a small control usable for someone who asked for larger text, because it grows with everything else.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Classes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;!-- a filter bar: the three line up at every size --&gt;
+&lt;input type="search" class="form-input form-input-sm"&gt;
+&lt;select class="form-select form-select-sm"&gt;…&lt;/select&gt;
+&lt;button type="button" class="btn btn-primary btn-sm"&gt;Apply&lt;/button&gt;
+
+&lt;!-- the default needs no modifier --&gt;
+&lt;button type="button" class="btn btn-primary"&gt;Apply&lt;/button&gt;
+
+&lt;!-- an explicit size survives compact density --&gt;
+&lt;div data-density="compact"&gt;
+    &lt;button type="button" class="btn btn-lg"&gt;Still large&lt;/button&gt;
+&lt;/div&gt;</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var box = document.getElementById('doc-sz-box');
+    var toggle = document.getElementById('doc-sz-compact');
+    var note = document.getElementById('doc-sz-note');
+    var before = null;
+    function heights() {
+      return Array.prototype.map.call(box.querySelectorAll('.doc-sz-item'), function (item) {
+        return Math.round(item.firstElementChild.getBoundingClientRect().height);
+      });
+    }
+    function show() {
+      var now = heights();
+      box.querySelectorAll('.doc-sz-item').forEach(function (item, i) {
+        item.querySelector('.doc-sz-h').textContent = now[i] + 'px';
+      });
+      if (!toggle.checked) { before = now; note.textContent = 'Comfortable: the default button and field are ' + now[1] + 'px and ' + now[3] + 'px tall.'; return; }
+      var changed = [];
+      ['the small button', 'the default button', 'the large button', 'the default field'].forEach(function (name, i) {
+        if (before && before[i] !== now[i]) changed.push(name + ' (' + before[i] + ' to ' + now[i] + 'px)');
+      });
+      note.textContent = changed.length
+        ? 'Compact changed ' + changed.join(' and ') + '. The small and large buttons kept their size.'
+        : 'Compact changed nothing here, because this whole page is already set to compact.';
+    }
+    toggle.addEventListener('change', function () {
+      if (toggle.checked) box.setAttribute('data-density', 'compact');
+      else box.removeAttribute('data-density');
+      show();
+    });
+    show();
+  });
+</script>

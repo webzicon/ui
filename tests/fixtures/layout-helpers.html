@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layout helpers fixture</title>
+  <link rel="stylesheet" href="../../webzicon-ui.css">
+  <link rel="stylesheet" href="../../webzicon-icons.css">
+</head>
+<body>
+  <h1>Layout helpers fixture</h1>
+  <div id="stage"></div>
+  <div style="display:flex;width:10rem"><span id="t" class="truncate">Long label Long label Long label Long label Long label Long label</span></div>
+  <p id="c" class="line-clamp" style="width:10rem;--line-clamp:2">Several words of text that run well past two lines when the column is only ten rem wide, so the clamp has something to cut.</p>
+  <div id="s" class="scroll-area" style="--scroll-area-max-height:5rem"><div style="height:30rem"></div></div>
+  <span id="b" class="badge badge-blue text-danger">Overdue</span>
+  <span id="danger" style="color:var(--status-danger-text)">reference</span>
+  <span id="i" class="icon icon-search icon-text" aria-hidden="true"></span>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<section id="alerts" class="doc-section">
+  <h2 class="doc-section-title">Alerts</h2>
+  <p class="doc-section-desc">A message in the page about something that happened or is about to. An alert stays until it is dealt with, which is what separates it from a <a href="toasts.html">toast</a>: a toast confirms a small expected outcome and disappears, while an alert reports something that needs reading. It also differs from a <a href="callout.html">callout</a>, since an alert is about an event and a callout is about the content it sits beside.</p>
+  <div class="doc-example">
+    <div class="doc-example-header"><span class="doc-example-title">Order Desk: a payment that failed</span></div>
+    <div class="doc-example-preview">
+      <div class="stack doc-al-fill">
+        <div class="alert alert-danger">
+          <div>
+            <div class="alert-title">Payment declined</div>
+            The bank declined the Mastercard ending 1881 for $86.40. <span class="text-nowrap">WZ-2026-0050</span> stays on hold until it is paid.
+            <div class="alert-actions">
+              <button type="button" class="btn btn-sm btn-secondary">Retry payment</button>
+              <a href="#alerts">Email Daniel Bishop</a>
+            </div>
+          </div>
+        </div>
+        <section class="card" aria-labelledby="doc-al-order">
+          <div class="card-header"><h3 class="card-title" id="doc-al-order">WZ-2026-0050</h3></div>
+          <div class="card-body">
+            <dl class="summary-list">
+              <div class="summary-row"><dt>Customer</dt><dd>Daniel Bishop</dd></div>
+              <div class="summary-row"><dt>Placed</dt><dd><time datetime="2026-11-25">Nov 25, 2026</time></dd></div>
+              <div class="summary-row"><dt>Status</dt><dd><span class="badge badge-amber">Payment due</span></dd></div>
+              <div class="summary-row"><dt>Total</dt><dd>$86.40</dd></div>
+            </dl>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="doc-example-code"><pre></pre></div>
+  </div>
+
+  <div id="alerts-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use an alert when something happened, or is about to, and the person needs to read it in the page they are working in: a payment that failed, an order on hold, a price change that takes effect tomorrow. It stays until it is dealt with or dismissed.</p>
+    <p class="doc-section-desc">For a small expected outcome that needs no reading, use a <a href="toasts.html">toast</a>. For a note that is true regardless of events, use a <a href="callout.html">callout</a>. For news about the whole site, use a <a href="site-banner.html">site banner</a>, and for a question that needs an answer before anything else, use a <a href="confirm.html">confirm dialog</a>. The end of a finished journey is a <a href="confirmation-panel.html">confirmation panel</a>.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="alert-variants" class="doc-subsection">
+      <h2 class="doc-subsection-title">Tones</h2>
+      <p class="doc-section-desc">Five tones. Info reports something worth knowing, success confirms something finished, warning says something needs attention before it becomes a problem, and danger says something failed or will be lost. Neutral is the quiet one, for a note that is neither good nor bad news, like a schedule or a reminder. Each draws its own icon at the start (an i, a check, a triangle, a cross, a speech bubble), so the tone still reads on a monochrome screen or to a color-blind reader. Write the words so they work read aloud with no color and no icon too.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">One message in each tone</span></div>
+        <div class="doc-example-preview">
+          <div class="stack-sm doc-al-fill">
+            <div class="alert alert-info"><div>Prices for 12 products change on December 1, 2026.</div></div>
+            <div class="alert alert-success"><div>The refund of $24.00 was issued to Rosa Delgado.</div></div>
+            <div class="alert alert-warning"><div>Only 3 walnut desk organizers are left. New orders may wait for the next delivery.</div></div>
+            <div class="alert alert-danger"><div>The shipping label didn't print. The printer reported a paper jam.</div></div>
+            <div class="alert alert-neutral"><div>The afternoon pickup is at 3:00 PM today.</div></div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="alert-title" class="doc-subsection">
+      <h2 class="doc-subsection-title">Titles and actions</h2>
+      <p class="doc-section-desc">An <code>.alert-title</code> gives the message a bold first line, which is worth it when there is more to say than one sentence. Make the title the outcome and the body the detail: "Payment declined", then what to do about it. A title that only repeats the tone, like "Warning", spends a line saying what the icon already said.</p>
+      <p class="doc-section-desc">When the person can act on the message right there, put the buttons or links in an <code>.alert-actions</code> row under the text. Keep it to one or two: the action that fixes it, and perhaps a way to undo or find out more.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Something to do about it</span></div>
+        <div class="doc-example-preview">
+          <div class="stack-sm doc-al-fill">
+            <div class="alert alert-warning">
+              <div>
+                <div class="alert-title"><span class="text-nowrap">WZ-2026-0049</span> is on hold</div>
+                The carrier couldn't match the delivery address. Confirm it with Sana Chowdhury before the order ships.
+                <div class="alert-actions"><button type="button" class="btn btn-sm btn-secondary">Edit the address</button></div>
+              </div>
+            </div>
+            <div class="alert alert-success">
+              <div>
+                <div class="alert-title">3 orders marked as shipped</div>
+                <span class="text-nowrap">WZ-2026-0046</span>, <span class="text-nowrap">WZ-2026-0047</span> and <span class="text-nowrap">WZ-2026-0048</span> left with the afternoon pickup.
+                <div class="alert-actions"><button type="button" class="btn btn-sm btn-secondary">Undo</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="alert-icons" class="doc-subsection">
+      <h2 class="doc-subsection-title">Your own icon</h2>
+      <p class="doc-section-desc">To show a different icon in one alert, put your own <code>.icon</code> or <code>svg</code> first in it, and it takes the place of the drawn one. Mark it <code>aria-hidden="true"</code>, since the words carry the message. To show no icon, set <code>--alert-icon: none</code> on the alert, or on a container to hide the icons of every alert inside it.</p>
+      <p class="doc-section-desc">The drawn icon itself is <code>--alert-glyph</code>, an image the alert uses as a mask. Any SVG drawn in black works, and the alert paints it in its own text color, so it follows the theme and turns to the system text color in Windows high contrast. An alert with no tone and no glyph draws no icon at all.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">An icon of your own, and none</span></div>
+        <div class="doc-example-preview">
+          <div class="stack-sm doc-al-fill">
+            <div class="alert alert-info"><span class="icon icon-package" aria-hidden="true"></span><div><span class="text-nowrap">WZ-2026-0052</span> is packed and waiting for the afternoon pickup.</div></div>
+            <div class="alert alert-info" style="--alert-icon: none"><div>Kate Evans added a gift note to <span class="text-nowrap">WZ-2026-0053</span>.</div></div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="alert-custom" class="doc-subsection">
+      <h2 class="doc-subsection-title">Your own tone</h2>
+      <p class="doc-section-desc">A tone is only a class that sets four things: the glyph, a background, a text color and a border color. Write your own in the app's CSS when a message belongs to neither the good-news nor the bad-news tones, like a seasonal notice in your brand's color. Give each color a light, a dark and a high-contrast value as design tokens, and check the text against its background in all three, since the library can only vouch for the tones it ships.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Order Desk's holiday notice</span></div>
+        <div class="doc-example-preview">
+          <div class="stack-sm doc-al-fill">
+            <div class="alert alert-holiday">
+              <div>
+                <div class="alert-title">Holiday shipping schedule</div>
+                Orders placed after December 19, 2026 ship on January 2, 2027.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code visible"><pre data-code-language="css" data-sample="keep">:root {
+    --holiday-bg: var(--purple-50);
+    --holiday-text: var(--purple-800);
+    --holiday-border: var(--purple-200);
+}
+[data-theme="dark"] {
+    --holiday-bg: rgb(88 28 135 / 0.2);
+    --holiday-text: var(--purple-300);
+    --holiday-border: var(--purple-900);
+}
+[data-theme="high-contrast"] {
+    --holiday-bg: var(--white);
+    --holiday-text: var(--purple-950);
+    --holiday-border: var(--purple-800);
+}
+
+.alert-holiday {
+    --alert-glyph: url("data:image/svg+xml,…a calendar, drawn in black…");
+    background: var(--holiday-bg);
+    color: var(--holiday-text);
+    border-color: var(--holiday-border);
+}</pre></div>
+      </div>
+      <p class="doc-section-desc">A tone can set the alert's shape as well as its colors. <code>--alert-radius</code> sets the corners, <code>--alert-border-width</code> and <code>--alert-accent-width</code> the edges, and <code>--alert-shadow</code> the depth. Set them in the tone class to shape every alert of that tone, on one alert, or on a container to shape every alert inside it. <code>--alert-radius</code> takes any <code>border-radius</code> value, but a single radius for all four corners is the one that suits a right-to-left page too, since separate corner values don't swap sides.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Corners: square, the default, and rounder</span></div>
+        <div class="doc-example-preview">
+          <div class="stack-sm doc-al-fill">
+            <div class="alert alert-holiday" style="--alert-radius: 0"><div>The warehouse closes at noon on December 24, 2026.</div></div>
+            <div class="alert alert-holiday"><div>Orders placed after December 19, 2026 ship on January 2, 2027.</div></div>
+            <div class="alert alert-holiday" style="--alert-radius: 1.25rem"><div>Gift wrapping is free on every order until December 19, 2026.</div></div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="alert-dismiss" class="doc-subsection">
+      <h2 class="doc-subsection-title">Dismissible</h2>
+      <p class="doc-section-desc">Add an empty <code>.alert-dismiss</code> button with <code>data-wz-dismiss</code> and an <code>aria-label</code> that says what it closes; it draws its own cross with a 24px target. Dismissal suits an alert that has been read and understood, such as a saved change or a notice. Don't make an alert dismissible while the condition it reports is still true: closing "payment declined" doesn't take the payment, and hides the only thing saying what is wrong.</p>
+      <p class="doc-section-desc">Before the alert goes, it fires <code>webzicon:alert-dismiss</code> (cancelable), so the app can remember that a notice was closed and not show it again. If focus was in the alert, it moves on to the next thing you can tab to, or to the element the alert names with <code>data-dismiss-return</code>, rather than falling back to the top of the page.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: close them</span></div>
+        <div class="doc-example-preview">
+          <div class="stack-sm doc-al-fill" id="doc-al-dismiss">
+            <div class="alert alert-success">
+              <div>Your changes to <span class="text-nowrap">WZ-2026-0051</span> were saved.</div>
+              <button type="button" class="alert-dismiss" data-wz-dismiss aria-label="Dismiss: changes saved"></button>
+            </div>
+            <div class="alert alert-info" data-notice="batch-slips">
+              <div>
+                <div class="alert-title">New: print packing slips in batches</div>
+                Select orders in the list and choose Print slips.
+              </div>
+              <button type="button" class="alert-dismiss" data-wz-dismiss aria-label="Dismiss: packing slips in batches"></button>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+      <p class="form-help" id="doc-al-dismissed" aria-live="polite">Nothing dismissed yet.</p>
+    </div>
+
+    <div id="alert-live" class="doc-subsection">
+      <h2 class="doc-subsection-title">Added after the page loads</h2>
+      <p class="doc-section-desc">An alert that appears in response to something the person did, like a save that failed, isn't announced by itself. Give it <code>role="alert"</code> when it is urgent, or <code>role="status"</code> when it can wait its turn, and put it in the page before the screen reader needs it, near what it is about. Leave focus where it is unless the person must act before going on, since taking focus without warning is disorienting.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: a save that fails</span></div>
+        <div class="doc-example-preview">
+          <div class="stack-sm doc-al-fill">
+            <div class="cluster">
+              <button type="button" class="btn btn-primary" id="doc-al-save">Save the order</button>
+              <span class="form-help">The first try fails, the second succeeds.</span>
+            </div>
+            <div id="doc-al-live"></div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-sample="keep">&lt;!-- in the page from the start, empty --&gt;
+&lt;div id="save-message"&gt;&lt;/div&gt;
+
+&lt;!-- what the script puts in it when the save fails --&gt;
+&lt;div class="alert alert-danger" role="alert"&gt;
+    &lt;div&gt;
+        &lt;div class="alert-title"&gt;The order wasn't saved&lt;/div&gt;
+        The connection dropped while saving WZ-2026-0051. Your changes are still here.
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- and when it succeeds: news that can wait its turn --&gt;
+&lt;div class="alert alert-success" role="status"&gt;
+    &lt;div&gt;WZ-2026-0051 was saved.&lt;/div&gt;
+&lt;/div&gt;</pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="alert-placement" class="doc-subsection">
+    <h2 class="doc-subsection-title">Where to put one</h2>
+    <p class="doc-section-desc">Put the alert next to what it is about. A message concerning the whole page goes at the top of the content, above the heading; a message about one section goes inside that section. An alert at the top of a long page about a field near the bottom is a message most people will never connect to its cause.</p>
+    <p class="doc-section-desc">For a form that failed validation, don't hand-roll an alert. Use the <a href="validation.html">error summary</a>, which lists every problem as a link to its field and takes focus so it is actually read.</p>
+    <div class="doc-callout doc-callout-info">
+      <div>Don't stack alerts. Three at once means none of them is important, and the person reads the first and skims the rest. If several things are wrong, one alert listing them is stronger than several competing for the same attention.</div>
+    </div>
+  </div>
+
+  <div id="alert-recipes" class="doc-subsection">
+    <h2 class="doc-subsection-title">Recipes</h2>
+    <p class="doc-section-desc">The tone decides what an alert means; the recipe decides how it is drawn. Setting <code>data-recipe</code> on the <code>&lt;html&gt;</code> element changes buttons, badges and alerts together, so a project picks its character once rather than component by component.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">The same two alerts under each recipe</span></div>
+      <div class="doc-example-preview">
+{{ALERT_RECIPES}}
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <p class="doc-section-desc">The tinted recipe is the interesting one here: it drops the box and keeps a single colored edge down the start side, the left in English and the right in a right-to-left page. That is the quietest way to mark an alert while still marking it, and it suits a page that carries several at once: four boxed alerts stacked up read as a wall, where four edges read as a list.</p>
+    <p class="doc-section-desc">As with badges, none of the shipped recipes changes an alert's background or text color. They add edges and depth only, so the contrast the status tints guarantee is untouched.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">A custom recipe: no box, a thick start edge</span></div>
+      <div class="doc-example-preview">
+        <div class="stack-sm doc-al-fill" style="--alert-border-width:0;--alert-accent-width:4px;--alert-radius:var(--radius-sm);--alert-info-border:var(--status-info-solid-bg);--alert-danger-border:var(--status-danger-solid-bg);">
+          <div class="alert alert-info"><div>Prices for 12 products change on December 1, 2026.</div></div>
+          <div class="alert alert-danger"><div>The shipping label didn't print. Check the printer and try again.</div></div>
+        </div>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="css" data-sample="keep">.app {
+    --alert-border-width: 0;
+    --alert-accent-width: 4px;
+    --alert-radius: var(--radius-sm);
+    --alert-danger-border: var(--status-danger-solid-bg);
+}</pre></div>
+    </div>
+    <p class="doc-section-desc"><code>--alert-accent-width</code> is separate from <code>--alert-border-width</code> for exactly this reason: emphasizing one edge is a different thing from boxing the whole alert in, and needing two settings to say so is better than a recipe that can only do both at once.</p>
+  </div>
+
+  <div id="alert-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">An alert that is in the page when it loads needs no ARIA at all. It is read in its place like any other content, and adding <code>role="alert"</code> to it makes a screen reader interrupt itself to announce something the person was about to reach anyway. An alert added after load is the opposite case, as the example above shows: it needs <code>role="alert"</code> or <code>role="status"</code>, or nobody hears it.</p>
+    <p class="doc-section-desc">The drawn icon is decoration and isn't read; the words carry the message. The dismiss button is a real button whose label says what it closes, and dismissing moves focus on rather than dropping it. In Windows high contrast the icon and the cross are drawn in the text color, and the border stays.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Classes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;div class="alert alert-danger"&gt;
+    &lt;div&gt;
+        &lt;div class="alert-title"&gt;Payment declined&lt;/div&gt;
+        The bank declined the Mastercard ending 1881.
+        &lt;div class="alert-actions"&gt;
+            &lt;button type="button" class="btn btn-sm btn-secondary"&gt;Retry payment&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- tones: .alert-info .alert-success .alert-warning .alert-danger
+     .alert-neutral, each with its own icon (--alert-glyph); your own svg
+     or .icon first replaces it, and --alert-icon: none hides it --&gt;
+
+&lt;!-- dismissible, only once the condition is resolved; focus moves to
+     data-dismiss-return or the next focusable element --&gt;
+&lt;div class="alert alert-success" data-dismiss-return="#orders-heading"&gt;
+    &lt;div&gt;Your changes were saved.&lt;/div&gt;
+    &lt;button type="button" class="alert-dismiss" data-wz-dismiss
+            aria-label="Dismiss: changes saved"&gt;&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;!-- added after load, and urgent --&gt;
+&lt;div class="alert alert-danger" role="alert"&gt;…&lt;/div&gt;</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* the app's side of webzicon:alert-dismiss: here it only reports what closed */
+    var said = document.getElementById('doc-al-dismissed');
+    document.getElementById('doc-al-dismiss').addEventListener('webzicon:alert-dismiss', function (e) {
+      var title = e.target.querySelector('.alert-title');
+      said.textContent = 'Dismissed: ' + (title ? title.textContent : e.target.textContent.trim()) + ' The app could remember this and not show it again.';
+    });
+
+    /* a save that fails the first time and succeeds the second; the message
+       is built from DOM nodes and put in a region that was there from load */
+    var live = document.getElementById('doc-al-live');
+    var tries = 0;
+    function message(tone, role, title, text) {
+      var alert = document.createElement('div');
+      alert.className = 'alert alert-' + tone;
+      alert.setAttribute('role', role);
+      var body = document.createElement('div');
+      if (title) {
+        var t = document.createElement('div');
+        t.className = 'alert-title';
+        t.textContent = title;
+        body.append(t);
+      }
+      body.append(text);
+      alert.append(body);
+      return alert;
+    }
+    document.getElementById('doc-al-save').addEventListener('click', function () {
+      tries += 1;
+      live.replaceChildren(tries % 2
+        ? message('danger', 'alert', 'The order wasn’t saved', 'The connection dropped while saving WZ‑2026‑0051. Your changes are still here, so try again.')
+        : message('success', 'status', '', 'WZ‑2026‑0051 was saved.'));
+    });
+  });
+</script>

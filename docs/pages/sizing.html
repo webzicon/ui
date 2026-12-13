@@ -1,0 +1,457 @@
+<div class="doc-content" data-slug="sizing" data-title="Sizing">
+  <h1 class="sr-only" tabindex="-1">Sizing — Webzicon UI documentation</h1>
+<section id="sizing" class="doc-section">
+  <h2 class="doc-section-title">Sizing</h2>
+  <p class="doc-section-desc">The scale is <code>-sm</code>, the default and <code>-lg</code>. A component that can usefully be smaller or larger offers those two modifiers, and the default is what you get with no modifier at all. There is no <code>.btn-md</code>, because the size you reach for most should not need a class.</p>
+  <p class="doc-section-desc">A few components go outside the scale, such as the extra-small button for table rows, and the table below says so for each of them. The point of this page is that the answer to "does this take a size?" is written down, because guessing wrong leaves you with a class that does nothing.</p>
+
+  <div id="sz-table" class="doc-subsection">
+    <h2 class="doc-subsection-title">What takes a size</h2>
+    <p class="doc-section-desc">The build generates this table from <code>src/components.css</code>, and a notes file has to agree with it exactly. Add a modifier without a note, or keep a note for one that no longer exists, and the build stops. So the table cannot drift from the stylesheet, and a size that exists on only one side of the scale is always a decision someone wrote down.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Size scale by component">
+    <table class="doc-prop-table doc-size-table">
+      <thead>
+        <tr>
+          <th scope="col">Component</th>
+          <th scope="col">Sizes</th>
+          <th scope="col">What the sizes mean</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="doc-size-group"><th colspan="3" scope="colgroup">Controls</th></tr>
+        <tr>
+          <th scope="row"><code>.btn</code></th>
+          <td><span class="doc-size-chips"><code>.btn-xs</code> <code>.btn-sm</code> <span class="doc-size-pair"><code>.btn</code><span class="doc-size-default">default</span></span> <code>.btn-lg</code></span></td>
+          <td>Extra small is the one exception to sm/lg, for actions inside a dense table row. There is deliberately no btn-xl: a button larger than lg is a layout decision, not a size.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>.form-input</code></th>
+          <td><span class="doc-size-chips"><code>.form-input-sm</code> <span class="doc-size-pair"><code>.form-input</code><span class="doc-size-default">default</span></span> <code>.form-input-lg</code></span></td>
+          <td>Matches the button of the same size exactly in height, the default included, with a mouse and on a touch screen, so controls line up in a filter bar.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>.form-select</code></th>
+          <td><span class="doc-size-chips"><code>.form-select-sm</code> <span class="doc-size-pair"><code>.form-select</code><span class="doc-size-default">default</span></span> <code>.form-select-lg</code></span></td>
+          <td>A themed select (.form-select-rich) matches the button height exactly; a native one is a few pixels taller because the browser resolves its line height itself.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>.form-textarea</code></th>
+          <td><span class="doc-size-chips"><code>.form-textarea-sm</code> <span class="doc-size-pair"><code>.form-textarea</code><span class="doc-size-default">default</span></span> <code>.form-textarea-lg</code></span></td>
+          <td>Sets the type scale and padding. Overall height comes from the rows attribute, so it will not match a button.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>.form-checkbox</code></th>
+          <td><span class="doc-size-chips"><code>.form-checkbox-sm</code> <span class="doc-size-pair"><code>.form-checkbox</code><span class="doc-size-default">default</span></span> <code>.form-checkbox-lg</code></span></td>
+          <td>The box, drawn by the library: 1.25rem by default, to sit beside a field; small is the standard 1rem box for a dense table or list, large (1.5rem) suits a touch screen. --check-size sets anything else.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>.form-radio</code></th>
+          <td><span class="doc-size-chips"><code>.form-radio-sm</code> <span class="doc-size-pair"><code>.form-radio</code><span class="doc-size-default">default</span></span> <code>.form-radio-lg</code></span></td>
+          <td>The same steps as the checkbox (1rem, 1.25rem, 1.5rem), so a radio and a checkbox of the same size line up in one form.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>.switch</code></th>
+          <td><span class="doc-size-chips"><code>.switch-sm</code> <span class="doc-size-pair"><code>.switch</code><span class="doc-size-default">default</span></span> <code>.switch-lg</code></span></td>
+          <td>The track, knob and text: small (1.75rem by 1rem) and large (2.75rem by 1.5rem) around the default 2.25rem by 1.25rem. --switch-width and --switch-height set any other size; the knob follows the height.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>.multi-select</code></th>
+          <td><span class="doc-size-chips"><code>.multi-select-sm</code> <span class="doc-size-pair"><code>.multi-select</code><span class="doc-size-default">default</span></span> <code>.multi-select-lg</code></span></td>
+          <td>The trigger takes .form-input-sm or .form-input-lg's padding, type and corners, so it lines up with a field of the same size; the panel keeps one size.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>.tag-input</code></th>
+          <td><span class="doc-size-chips"><code>.tag-input-sm</code> <span class="doc-size-pair"><code>.tag-input</code><span class="doc-size-default">default</span></span> <code>.tag-input-lg</code></span></td>
+          <td>The box takes a small or large field's height (29px and 46px around the default 43px) and grows a row at a time as tags wrap; the tags, their remove buttons and the typing scale with it.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>.pin-input</code></th>
+          <td><span class="doc-size-chips"><code>.pin-input-sm</code> <span class="doc-size-pair"><code>.pin-input</code><span class="doc-size-default">default</span></span> <code>.pin-input-lg</code></span></td>
+          <td>The boxes at 2.25rem by 2.75rem and 3.25rem by 3.75rem around the default 2.75rem by 3.25rem, with the characters scaled to match.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>.rating</code></th>
+          <td><span class="doc-size-chips"><code>.rating-sm</code> <span class="doc-size-pair"><code>.rating</code><span class="doc-size-default">default</span></span> <code>.rating-lg</code></span></td>
+          <td>The stars at 1rem and 2rem around the default 1.5rem (the read-only rating is 1rem by default); --rating-size sets any other size.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>.file-drop</code></th>
+          <td><span class="doc-size-chips"><code>.file-drop-sm</code> <span class="doc-size-pair"><code>.file-drop</code><span class="doc-size-default">default</span></span></span></td>
+          <td>The compact zone puts the icon, prompt and hint on one row with less padding (0.75rem by 1rem around the default 2rem by 1.5rem), for a tight form; it wraps in a narrow column. There is no large zone: the default is already the tall one.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>.pagination</code></th>
+          <td><span class="doc-size-chips"><code>.pagination-sm</code> <span class="doc-size-pair"><code>.pagination</code><span class="doc-size-default">default</span></span> <code>.pagination-lg</code></span></td>
+          <td>Square cells of 2rem and 2.75rem around the default 2.25rem, with the type a step smaller or larger. Small suits a dense card; large suits a touch screen where pages are the main way through a list. --pagination-size sets anything else.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>.menu-list</code></th>
+          <td><span class="doc-size-chips"><code>.menu-list-sm</code> <span class="doc-size-pair"><code>.menu-list</code><span class="doc-size-default">default</span></span></span></td>
+          <td>A compact menu for toolbars. There is no large because a menu wider than the default is set with a width, not a size class.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>.form-legend</code></th>
+          <td><span class="doc-size-chips"><span class="doc-size-pair"><code>.form-legend</code><span class="doc-size-default">default</span></span> <code>.form-legend-lg</code></span></td>
+          <td>Not a size scale. Large turns a legend into a section heading; a legend smaller than the default would be less prominent than the fields it labels.</td>
+        </tr>
+      </tbody>
+      <tbody>
+        <tr class="doc-size-group"><th colspan="3" scope="colgroup">Content and status</th></tr>
+        <tr>
+          <th scope="row"><code>.avatar</code></th>
+          <td><span class="doc-size-chips"><code>.avatar-sm</code> <span class="doc-size-pair"><code>.avatar</code><span class="doc-size-default">default</span></span> <code>.avatar-lg</code></span></td>
+          <td>Fixed square dimensions rather than padding, so the initials scale with the circle.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>.badge</code></th>
+          <td><span class="doc-size-chips"><code>.badge-sm</code> <span class="doc-size-pair"><code>.badge</code><span class="doc-size-default">default</span></span> <code>.badge-lg</code></span></td>
+          <td>Small suits a table cell; large suits a page header beside a title.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>.icon-tile</code></th>
+          <td><span class="doc-size-chips"><code>.icon-tile-sm</code> <span class="doc-size-pair"><code>.icon-tile</code><span class="doc-size-default">default</span></span> <code>.icon-tile-lg</code></span></td>
+          <td>Small (1.75rem) sits in a list row or a dropdown item, the default (2.25rem) on a card, large (3rem) beside a page title. The icon inside scales with the tile; --icon-tile-size sets anything else.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>.meter</code></th>
+          <td><span class="doc-size-chips"><code>.meter-sm</code> <span class="doc-size-pair"><code>.meter</code><span class="doc-size-default">default</span></span> <code>.meter-lg</code></span></td>
+          <td>Bar thickness, matching the progress bar. Small suits a meter in a table cell, large a meter that is the main thing in its card.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>.progress</code></th>
+          <td><span class="doc-size-chips"><code>.progress-sm</code> <span class="doc-size-pair"><code>.progress</code><span class="doc-size-default">default</span></span> <code>.progress-lg</code></span></td>
+          <td>Bar thickness. Small suits a bar inside a list row, large a primary indicator.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>.progress-ring</code></th>
+          <td><span class="doc-size-chips"><code>.progress-ring-sm</code> <span class="doc-size-pair"><code>.progress-ring</code><span class="doc-size-default">default</span></span> <code>.progress-ring-lg</code></span></td>
+          <td>The ring's diameter: small (1.5rem) beside a line of text, with no room for the value, so name it with aria-label; the default (3rem) in a card or a file row; large (4.5rem) as the main figure of a panel.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>.spinner</code></th>
+          <td><span class="doc-size-chips"><code>.spinner-sm</code> <span class="doc-size-pair"><code>.spinner</code><span class="doc-size-default">default</span></span> <code>.spinner-lg</code></span></td>
+          <td>Small sits inline in a button; large is a page-level loading state.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>.timeline</code></th>
+          <td><span class="doc-size-chips"><code>.timeline-sm</code> <span class="doc-size-pair"><code>.timeline</code><span class="doc-size-default">default</span></span> <code>.timeline-lg</code></span></td>
+          <td>The marker size (0.75rem and 2rem; the default is 1rem): small for a compact timeline in a narrow panel, large for markers that hold a photo, an icon or initials. The rail, the marker's shape and its centering on the title follow it; --timeline-marker-size sets anything else.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>.empty-state</code></th>
+          <td><span class="doc-size-chips"><code>.empty-state-sm</code> <span class="doc-size-pair"><code>.empty-state</code><span class="doc-size-default">default</span></span></span></td>
+          <td>The full empty state suits a page or a large panel; small suits a card, a side panel or an empty table body, where the full one would push the content below out of view.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>.prose</code></th>
+          <td><span class="doc-size-chips"><code>.prose-sm</code> <span class="doc-size-pair"><code>.prose</code><span class="doc-size-default">default</span></span></span></td>
+          <td>Small type for prose in a side panel or a dialog. There is no large: long-form reading at body size is the point of prose, and a bigger heading scale belongs to the page, not the text.</td>
+        </tr>
+      </tbody>
+      <tbody>
+        <tr class="doc-size-group"><th colspan="3" scope="colgroup">Dialogs and panels</th></tr>
+        <tr>
+          <th scope="row"><code>.modal</code></th>
+          <td><span class="doc-size-chips"><code>.modal-sm</code> <span class="doc-size-pair"><code>.modal</code><span class="doc-size-default">default</span></span> <code>.modal-lg</code> <code>.modal-xl</code></span></td>
+          <td>Widths rather than type sizes. Extra large exists because wide content — a table, a side-by-side diff — genuinely needs it, and is the second exception to sm/lg.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>.drawer</code></th>
+          <td><span class="doc-size-chips"><code>.drawer-sm</code> <span class="doc-size-pair"><code>.drawer</code><span class="doc-size-default">default</span></span> <code>.drawer-lg</code></span></td>
+          <td>The panel's width: small (20rem) for a short list or a few fields, the default (24rem) for filters, large (36rem) for an order's detail or a longer form. Set --drawer-width for anything else; on a phone every size stops a strip short of full width.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>.popover-panel</code></th>
+          <td><span class="doc-size-chips"><code>.popover-panel-sm</code> <span class="doc-size-pair"><code>.popover-panel</code><span class="doc-size-default">default</span></span></span></td>
+          <td>A width constraint for short content. The default already grows to its content, so a large variant would do nothing.</td>
+        </tr>
+      </tbody>
+      <tbody>
+        <tr class="doc-size-group"><th colspan="3" scope="colgroup">Layout</th></tr>
+        <tr>
+          <th scope="row"><code>.auto-grid</code></th>
+          <td><span class="doc-size-chips"><code>.auto-grid-sm</code> <span class="doc-size-pair"><code>.auto-grid</code><span class="doc-size-default">default</span></span> <code>.auto-grid-lg</code></span></td>
+          <td>The minimum column width, not the item size: small (12rem) fits more, narrower columns on a wide screen; large (24rem) keeps wide cards. Set --auto-grid-min for anything in between.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>.auto-columns</code></th>
+          <td><span class="doc-size-chips"><code>.auto-columns-sm</code> <span class="doc-size-pair"><code>.auto-columns</code><span class="doc-size-default">default</span></span> <code>.auto-columns-lg</code></span></td>
+          <td>The minimum column width, as on .auto-grid: small (12rem) or large (24rem). Set --auto-columns-min for anything in between.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>.cluster</code></th>
+          <td><span class="doc-size-chips"><code>.cluster-sm</code> <span class="doc-size-pair"><code>.cluster</code><span class="doc-size-default">default</span></span></span></td>
+          <td>A gap utility. Small is a tighter row; there is no large because .cluster already uses the wide gap and anything wider is a grid.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>.stack</code></th>
+          <td><span class="doc-size-chips"><code>.stack-sm</code> <span class="doc-size-pair"><code>.stack</code><span class="doc-size-default">default</span></span> <code>.stack-lg</code></span></td>
+          <td>A gap utility, the vertical counterpart to .cluster.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+    <p class="doc-section-desc">Anything not in this table takes no size modifier. Most components size themselves from their content, and the ones that carry data, such as tables and cards, follow <a href="?page=density">density</a> instead, which is a preference for the whole application rather than a decision made on each element.</p>
+  </div>
+
+  <div id="sz-alignment" class="doc-subsection">
+    <h2 class="doc-subsection-title">Controls line up</h2>
+    <p class="doc-section-desc">A filter bar is a field, a select and some buttons in a row, so they must be the same height or the bar looks broken. At each size the three share their text size, line height, padding and border, so their heights are equal by arithmetic rather than by luck, and stay equal with any font.</p>
+    <p class="doc-section-desc">On a touch screen, fields and buttons show their text at 16 pixels or more, so a phone never zooms into a field. Both grow together, so each row stays level there too. <a href="?page=typography#typ-sizes">Typography</a> explains the floor and how to change it.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">A filter bar at each size</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack">
+          <div class="cluster-sm doc-sz-bar">
+            <input type="search" class="form-input form-input-sm doc-sz-search" placeholder="Search orders" aria-label="Search orders (small)">
+            <select class="form-select form-select-sm doc-sz-select" aria-label="Status (small)">
+              <option>Any status</option>
+              <option>Packing</option>
+              <option>Shipped</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm">Apply</button>
+            <button type="button" class="btn btn-outline btn-sm">Reset</button>
+            <span class="doc-size-tag">form-input-sm</span> <span class="doc-size-tag">form-select-sm</span> <span class="doc-size-tag">btn-sm</span>
+          </div>
+          <div class="cluster doc-sz-bar">
+            <input type="search" class="form-input doc-sz-search" placeholder="Search orders" aria-label="Search orders (default)">
+            <select class="form-select doc-sz-select" aria-label="Status (default)">
+              <option>Any status</option>
+              <option>Packing</option>
+              <option>Shipped</option>
+            </select>
+            <button type="button" class="btn btn-primary">Apply</button>
+            <button type="button" class="btn btn-outline">Reset</button>
+            <span class="doc-size-tag doc-size-default">default</span>
+          </div>
+          <div class="cluster doc-sz-bar">
+            <input type="search" class="form-input form-input-lg doc-sz-search" placeholder="Search orders" aria-label="Search orders (large)">
+            <select class="form-select form-select-lg doc-sz-select" aria-label="Status (large)">
+              <option>Any status</option>
+              <option>Packing</option>
+              <option>Shipped</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-lg">Apply</button>
+            <span class="doc-size-tag">form-input-lg</span> <span class="doc-size-tag">form-select-lg</span> <span class="doc-size-tag">btn-lg</span>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack"&gt;
+  &lt;div class="cluster-sm doc-sz-bar"&gt;
+    &lt;input type="search" class="form-input form-input-sm doc-sz-search" placeholder="Search orders" aria-label="Search orders (small)"&gt;
+    &lt;select class="form-select form-select-sm doc-sz-select" aria-label="Status (small)"&gt;
+      &lt;option&gt;Any status&lt;/option&gt;
+      &lt;option&gt;Packing&lt;/option&gt;
+      &lt;option&gt;Shipped&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;button type="button" class="btn btn-primary btn-sm"&gt;Apply&lt;/button&gt;
+    &lt;button type="button" class="btn btn-outline btn-sm"&gt;Reset&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="cluster doc-sz-bar"&gt;
+    &lt;input type="search" class="form-input doc-sz-search" placeholder="Search orders" aria-label="Search orders (default)"&gt;
+    &lt;select class="form-select doc-sz-select" aria-label="Status (default)"&gt;
+      &lt;option&gt;Any status&lt;/option&gt;
+      &lt;option&gt;Packing&lt;/option&gt;
+      &lt;option&gt;Shipped&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;button type="button" class="btn btn-primary"&gt;Apply&lt;/button&gt;
+    &lt;button type="button" class="btn btn-outline"&gt;Reset&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="cluster doc-sz-bar"&gt;
+    &lt;input type="search" class="form-input form-input-lg doc-sz-search" placeholder="Search orders" aria-label="Search orders (large)"&gt;
+    &lt;select class="form-select form-select-lg doc-sz-select" aria-label="Status (large)"&gt;
+      &lt;option&gt;Any status&lt;/option&gt;
+      &lt;option&gt;Packing&lt;/option&gt;
+      &lt;option&gt;Shipped&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;button type="button" class="btn btn-primary btn-lg"&gt;Apply&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="sz-density" class="doc-subsection">
+    <h2 class="doc-subsection-title">Sizes and density are different things</h2>
+    <p class="doc-section-desc">A size modifier says what one control is. <a href="?page=density">Density</a> says how tight the whole application should be, and it changes the default size only. A control that asked for a size keeps it: under compact density a <code>.btn-lg</code> stays large, because you said so about that button. Switch the box below to compact and watch which heights change.</p>
+    <div class="doc-example">
+      <div class="doc-example-header" data-no-source><span class="doc-example-title">Try it: explicit sizes under compact density</span></div>
+      <div class="doc-example-preview">
+        <div class="stack">
+          <label class="switch"><input type="checkbox" role="switch" class="switch-input" id="doc-sz-compact"><span class="switch-track"></span> Compact density on this box</label>
+          <div class="doc-sz-box" id="doc-sz-box">
+            <div class="doc-sz-item"><button type="button" class="btn btn-primary btn-sm">Small</button><span class="doc-size-tag">btn-sm</span><span class="doc-sz-h"></span></div>
+            <div class="doc-sz-item"><button type="button" class="btn btn-primary">Default</button><span class="doc-size-tag doc-size-default">default</span><span class="doc-sz-h"></span></div>
+            <div class="doc-sz-item"><button type="button" class="btn btn-primary btn-lg">Large</button><span class="doc-size-tag">btn-lg</span><span class="doc-sz-h"></span></div>
+            <div class="doc-sz-item"><input class="form-input" value="Leila Ahmed" aria-label="Customer"><span class="doc-size-tag doc-size-default">default</span><span class="doc-sz-h"></span></div>
+          </div>
+          <p class="doc-sz-note" id="doc-sz-note" role="status"></p>
+        </div>
+      </div>
+    </div>
+    <div class="doc-callout doc-callout-info">
+      <div>If you find yourself putting <code>-sm</code> on most of a screen, you want <code>data-density="compact"</code> on its container instead. One setting beats fifty modifiers, it reaches table cells, cards and list rows that no modifier does, and people can turn it off.</div>
+    </div>
+  </div>
+
+  <div id="sz-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Small controls are harder to hit, and the cost falls on people with a tremor, anyone on a touch screen and anyone working fast. WCAG 2.2 asks for targets of at least 24 by 24 pixels. <code>.btn-sm</code> is 29 pixels tall and <code>.btn-xs</code> sits close to the line, so keep them for dense staff screens and table rows, not a public form or a main action.</p>
+    <p class="doc-section-desc">Size does not signal importance. A large button looks important to someone who can see it, and sounds like any other button to someone listening, so the meaning has to be in the words. "Place order" and "Cancel" are clear at the same size; "OK" and "Cancel" are not clear at any size.</p>
+    <p class="doc-section-desc">Every size is in rem, so all three grow with the <a href="?page=font-size">text size preference</a> and with browser zoom. That keeps a small control usable for someone who asked for larger text, because it grows with everything else.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Classes</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;!-- a filter bar: the three line up at every size --&gt;
+&lt;input type="search" class="form-input form-input-sm"&gt;
+&lt;select class="form-select form-select-sm"&gt;…&lt;/select&gt;
+&lt;button type="button" class="btn btn-primary btn-sm"&gt;Apply&lt;/button&gt;
+
+&lt;!-- the default needs no modifier --&gt;
+&lt;button type="button" class="btn btn-primary"&gt;Apply&lt;/button&gt;
+
+&lt;!-- an explicit size survives compact density --&gt;
+&lt;div data-density="compact"&gt;
+    &lt;button type="button" class="btn btn-lg"&gt;Still large&lt;/button&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var box = document.getElementById('doc-sz-box');
+    var toggle = document.getElementById('doc-sz-compact');
+    var note = document.getElementById('doc-sz-note');
+    var before = null;
+    function heights() {
+      return Array.prototype.map.call(box.querySelectorAll('.doc-sz-item'), function (item) {
+        return Math.round(item.firstElementChild.getBoundingClientRect().height);
+      });
+    }
+    function show() {
+      var now = heights();
+      box.querySelectorAll('.doc-sz-item').forEach(function (item, i) {
+        item.querySelector('.doc-sz-h').textContent = now[i] + 'px';
+      });
+      if (!toggle.checked) { before = now; note.textContent = 'Comfortable: the default button and field are ' + now[1] + 'px and ' + now[3] + 'px tall.'; return; }
+      var changed = [];
+      ['the small button', 'the default button', 'the large button', 'the default field'].forEach(function (name, i) {
+        if (before && before[i] !== now[i]) changed.push(name + ' (' + before[i] + ' to ' + now[i] + 'px)');
+      });
+      note.textContent = changed.length
+        ? 'Compact changed ' + changed.join(' and ') + '. The small and large buttons kept their size.'
+        : 'Compact changed nothing here, because this whole page is already set to compact.';
+    }
+    toggle.addEventListener('change', function () {
+      if (toggle.checked) box.setAttribute('data-density', 'compact');
+      else box.removeAttribute('data-density');
+      show();
+    });
+    show();
+  });
+</script>
+
+
+<section id="sizing-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;input class=&quot;form-input form-input-sm&quot;></code>
+          <span class="anatomy-role">A text-like input.</span>
+        </div>
+      </li>
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;select class=&quot;form-select form-select-sm&quot;></code>
+          <span class="anatomy-role">A select whose list the page draws in the library's style (appearance: base-select) where the browser supports it, and the native list elsewhere; a [multiple] or [size] select stays a native list box.</span>
+        </div>
+      </li>
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;button class=&quot;btn btn-primary btn-sm&quot;></code>
+          <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+        </div>
+      </li>
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;button class=&quot;btn btn-outline btn-sm&quot;></code>
+          <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+        </div>
+      </li>
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;input class=&quot;form-input&quot;></code>
+          <span class="anatomy-role">A text-like input.</span>
+        </div>
+      </li>
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;select class=&quot;form-select&quot;></code>
+          <span class="anatomy-role">A select whose list the page draws in the library's style (appearance: base-select) where the browser supports it, and the native list elsewhere; a [multiple] or [size] select stays a native list box.</span>
+        </div>
+      </li>
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;button class=&quot;btn btn-primary&quot;></code>
+          <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+        </div>
+      </li>
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;button class=&quot;btn btn-outline&quot;></code>
+          <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+        </div>
+      </li>
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;input class=&quot;form-input form-input-lg&quot;></code>
+          <span class="anatomy-role">A text-like input.</span>
+        </div>
+      </li>
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;select class=&quot;form-select form-select-lg&quot;></code>
+          <span class="anatomy-role">A select whose list the page draws in the library's style (appearance: base-select) where the browser supports it, and the native list elsewhere; a [multiple] or [size] select stays a native list box.</span>
+        </div>
+      </li>
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;button class=&quot;btn btn-primary btn-lg&quot;></code>
+          <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+        </div>
+      </li>
+      </ul>
+  </div>
+</section>
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/sizing.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Sizing&amp;body=Page%3A%20Sizing%20(%3Fpage%3Dsizing)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fsizing.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=density">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Density</span>
+      <span class="doc-pager-group">Theming &amp; Customization</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=font-size">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Font-Size Control</span>
+      <span class="doc-pager-group">Theming &amp; Customization</span>
+    </a>
+</nav>
+</div>

@@ -1,0 +1,476 @@
+<div class="doc-content" data-slug="select" data-title="Select">
+  <h1 class="sr-only" tabindex="-1">Select — Webzicon UI documentation</h1>
+<section id="form-select" class="doc-section">
+  <h2 class="doc-section-title">Select</h2>
+  <p class="doc-requires"><span class="badge badge-green">CSS only</span><span>Link <code>webzicon-ui.css</code> — no JavaScript involved.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A <code>&lt;select&gt;</code> styled to match the rest of the form, whose drop-down list the page draws in the library's own style. It is the right control when the answer is one of a known, short list and the person will recognize it on sight rather than remember it: a role, a shipping method, a status. Above roughly fifteen options the scrolling starts to cost more than it saves and a <a href="?page=autocomplete">combobox</a> that filters as you type is kinder; below three, a set of radios shows every choice at once without a click. For several answers at a time, reach for the <a href="?page=multi-select">multi-select</a> rather than a native multiple select, which almost nobody knows how to operate.</p>
+
+  <div id="select-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a select when the answer is one item from a known list of roughly three to fifteen options that people recognize on sight. Below three, <a href="?page=checkbox-radio">radios</a> show every choice without a click. Above fifteen, an <a href="?page=autocomplete">autocomplete</a> lets people type to filter the list.</p>
+    <p class="doc-section-desc">When the answer can be several items, use the <a href="?page=multi-select">multi-select</a>, never a native multiple select. When the values are ones nobody can list in advance, a <a href="?page=tag-input">tag input</a> takes them as typed.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="select-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">Everything that makes a select usable is already in the browser, so the library only restyles it. Put a real label above it, and start the list with an empty option whose text says what the field wants: "Select a role" reads as an instruction, where a first option of "Administrator" looks like an answer somebody already gave. Put <code>required</code> on a required select, keep the visible asterisk <code>aria-hidden</code>, and point <code>aria-describedby</code> at the help text.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: give a user a role</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-sel-role">Role <span class="required" aria-hidden="true">*</span></label>
+              <select id="doc-sel-role" class="form-select" required aria-describedby="doc-sel-role-help">
+                <option value="">Select a role</option>
+                <option>Administrator</option>
+                <option>Fulfillment</option>
+                <option>Customer service</option>
+                <option>Viewer</option>
+              </select>
+              <p class="form-help" id="doc-sel-role-help">Decides what this person can see and change.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-sel-role"&gt;Role &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+    &lt;select id="doc-sel-role" class="form-select" required aria-describedby="doc-sel-role-help"&gt;
+      &lt;option value=""&gt;Select a role&lt;/option&gt;
+      &lt;option&gt;Administrator&lt;/option&gt;
+      &lt;option&gt;Fulfillment&lt;/option&gt;
+      &lt;option&gt;Customer service&lt;/option&gt;
+      &lt;option&gt;Viewer&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;p class="form-help" id="doc-sel-role-help"&gt;Decides what this person can see and change.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="select-groups" class="doc-subsection">
+      <h2 class="doc-subsection-title">Grouping a long list</h2>
+      <p class="doc-section-desc">When a list is long enough that scanning it takes effort, <code>&lt;optgroup&gt;</code> breaks it into named runs, and screen readers announce the group as focus moves between them. Order the options the way the person thinks about them, most common first or alphabetically when there is no natural order, and never by the order they happen to arrive from the database.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: choose a shipping method</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-sel-method">Shipping method</label>
+              <select id="doc-sel-method" class="form-select">
+                <option value="">Select a method</option>
+                <optgroup label="Ground">
+                  <option>Standard, 5 to 7 business days</option>
+                  <option>Economy, 7 to 10 business days</option>
+                </optgroup>
+                <optgroup label="Express">
+                  <option>Two-day</option>
+                  <option>Overnight</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-sel-method"&gt;Shipping method&lt;/label&gt;
+    &lt;select id="doc-sel-method" class="form-select"&gt;
+      &lt;option value=""&gt;Select a method&lt;/option&gt;
+      &lt;optgroup label="Ground"&gt;
+        &lt;option&gt;Standard, 5 to 7 business days&lt;/option&gt;
+        &lt;option&gt;Economy, 7 to 10 business days&lt;/option&gt;
+      &lt;/optgroup&gt;
+      &lt;optgroup label="Express"&gt;
+        &lt;option&gt;Two-day&lt;/option&gt;
+        &lt;option&gt;Overnight&lt;/option&gt;
+      &lt;/optgroup&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="select-states" class="doc-subsection">
+      <h2 class="doc-subsection-title">States</h2>
+      <p class="doc-section-desc">The states match the text input exactly, which is the point of styling them together: <code>aria-invalid="true"</code> (or <code>.is-error</code>) for a failed answer with the reason in a <code>.form-error</code> underneath, and <code>disabled</code> for a choice that is not available yet, with the reason nearby. A select that offers only one option should not be a select at all: show the value as text and save the interaction.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">An error, and a choice not available yet</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-sel-error">Order status <span class="required" aria-hidden="true">*</span></label>
+              <select id="doc-sel-error" class="form-select" required aria-invalid="true" aria-describedby="doc-sel-error-msg">
+                <option value="">Select a status</option>
+                <option>Open</option>
+                <option>Packing</option>
+                <option>Shipped</option>
+              </select>
+              <p class="form-error" id="doc-sel-error-msg">Choose a status before saving.</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-sel-disabled">Assigned to</label>
+              <select id="doc-sel-disabled" class="form-select" disabled aria-describedby="doc-sel-disabled-help">
+                <option>Nobody yet</option>
+              </select>
+              <p class="form-help" id="doc-sel-disabled-help">Available once the order is placed.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-sel-error"&gt;Order status &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+    &lt;select id="doc-sel-error" class="form-select" required aria-invalid="true" aria-describedby="doc-sel-error-msg"&gt;
+      &lt;option value=""&gt;Select a status&lt;/option&gt;
+      &lt;option&gt;Open&lt;/option&gt;
+      &lt;option&gt;Packing&lt;/option&gt;
+      &lt;option&gt;Shipped&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;p class="form-error" id="doc-sel-error-msg"&gt;Choose a status before saving.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-sel-disabled"&gt;Assigned to&lt;/label&gt;
+    &lt;select id="doc-sel-disabled" class="form-select" disabled aria-describedby="doc-sel-disabled-help"&gt;
+      &lt;option&gt;Nobody yet&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;p class="form-help" id="doc-sel-disabled-help"&gt;Available once the order is placed.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="select-sizing" class="doc-subsection">
+      <h2 class="doc-subsection-title">Width and layout</h2>
+      <p class="doc-section-desc">The select fills its container, so the container is where you set the width. In a row, as in a toolbar or beside another select, give the select a width of its own: the themed list's button is only as wide as the current value, so without one it would change size every time someone picks a longer or shorter option. Two or three selects that belong together read better side by side than stacked, as long as they still wrap on a narrow screen; the <a href="?page=form-layout">form layout</a> utilities cover that.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: pick a report period</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="cluster" style="align-items:flex-end;">
+            <div class="form-group">
+              <label class="form-label" for="doc-sel-month">Month</label>
+              <select id="doc-sel-month" class="form-select" style="inline-size:9rem;">
+                <option>September</option><option>October</option><option selected>November</option><option>December</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-sel-year">Year</label>
+              <select id="doc-sel-year" class="form-select" style="inline-size:6rem;">
+                <option selected>2026</option><option>2025</option><option>2024</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="cluster" style="align-items:flex-end;"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-sel-month"&gt;Month&lt;/label&gt;
+    &lt;select id="doc-sel-month" class="form-select" style="inline-size:9rem;"&gt;
+      &lt;option&gt;September&lt;/option&gt;&lt;option&gt;October&lt;/option&gt;&lt;option selected&gt;November&lt;/option&gt;&lt;option&gt;December&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-sel-year"&gt;Year&lt;/label&gt;
+    &lt;select id="doc-sel-year" class="form-select" style="inline-size:6rem;"&gt;
+      &lt;option selected&gt;2026&lt;/option&gt;&lt;option&gt;2025&lt;/option&gt;&lt;option&gt;2024&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="select-rich" class="doc-subsection">
+    <h2 class="doc-subsection-title">The themed list, and the native one</h2>
+    <p class="doc-section-desc">A select's drop-down list is usually drawn by the operating system, out of the page's reach, in a style that matches nothing else in the app. Every <code>.form-select</code> instead opts into the customizable-select model (<code>appearance: base-select</code>), so the page draws the list with the library's own surface, corners, focus color and check mark. It needs no JavaScript and no change to the markup: a plain <code>&lt;select&gt;</code> with plain <code>&lt;option&gt;</code> children is enough. Add <code>.form-select-native</code> to keep the operating system's list for one select; a <code>multiple</code> or <code>size</code> select, which shows a list box rather than a drop-down, is left native. The class that opted in before, <code>.form-select-rich</code>, still works and now does nothing extra.</p>
+    <p class="doc-section-desc">This is progressive enhancement. A browser that does not understand <code>appearance: base-select</code> ignores every rule and renders the ordinary native control, fully working, so there is nothing to fall back to and nothing to feature-detect. Chromium 135 and later support it today, which covers Chrome and Edge; Firefox and Safari are still working on it. The same page therefore shows a themed list to some people and the system list to others. Both are a list of the same options, but it is worth knowing before a styled list appears in a screenshot in a manual.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it: open both</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="cluster" style="align-items:flex-end;">
+          <div class="form-group" style="width:14rem;">
+            <label class="form-label" for="doc-sel-plain">Native list (<code>.form-select-native</code>)</label>
+            <select id="doc-sel-plain" class="form-select form-select-native">
+              <optgroup label="East">
+                <option>Atlanta</option>
+                <option selected>Harrisburg</option>
+              </optgroup>
+              <optgroup label="West">
+                <option>Reno</option>
+                <option disabled>Portland (closed for inventory)</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="form-group" style="width:14rem;">
+            <label class="form-label" for="doc-sel-rich">Themed list (the default)</label>
+            <select id="doc-sel-rich" class="form-select">
+              <optgroup label="East">
+                <option>Atlanta</option>
+                <option selected>Harrisburg</option>
+              </optgroup>
+              <optgroup label="West">
+                <option>Reno</option>
+                <option disabled>Portland (closed for inventory)</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="cluster" style="align-items:flex-end;"&gt;
+  &lt;div class="form-group" style="width:14rem;"&gt;
+    &lt;label class="form-label" for="doc-sel-plain"&gt;Native list (&lt;code&gt;.form-select-native&lt;/code&gt;)&lt;/label&gt;
+    &lt;select id="doc-sel-plain" class="form-select form-select-native"&gt;
+      &lt;optgroup label="East"&gt;
+        &lt;option&gt;Atlanta&lt;/option&gt;
+        &lt;option selected&gt;Harrisburg&lt;/option&gt;
+      &lt;/optgroup&gt;
+      &lt;optgroup label="West"&gt;
+        &lt;option&gt;Reno&lt;/option&gt;
+        &lt;option disabled&gt;Portland (closed for inventory)&lt;/option&gt;
+      &lt;/optgroup&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+  &lt;div class="form-group" style="width:14rem;"&gt;
+    &lt;label class="form-label" for="doc-sel-rich"&gt;Themed list (the default)&lt;/label&gt;
+    &lt;select id="doc-sel-rich" class="form-select"&gt;
+      &lt;optgroup label="East"&gt;
+        &lt;option&gt;Atlanta&lt;/option&gt;
+        &lt;option selected&gt;Harrisburg&lt;/option&gt;
+      &lt;/optgroup&gt;
+      &lt;optgroup label="West"&gt;
+        &lt;option&gt;Reno&lt;/option&gt;
+        &lt;option disabled&gt;Portland (closed for inventory)&lt;/option&gt;
+      &lt;/optgroup&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <p class="doc-section-desc">Two behaviors differ from a native select. Width: a native select is as wide as its <em>widest</em> option, because the operating system has to fit them all, while a themed one is as wide as its <em>current value</em>, because the page draws only that. Inside an ordinary block container both fill the width and it makes no difference; in a row, give the select a width, as above. Height: a native select takes its line height from the platform's font metrics whatever the stylesheet asks for, so it can be a pixel or two different on one operating system than another, while a themed one is exactly the height the stylesheet sets. That only shows where a native and a themed select sit side by side.</p>
+    <div class="doc-callout doc-callout-info">
+      <div>The model also allows images and markup inside an <code>&lt;option&gt;</code>, but a browser without support strips that content back to text, and the submitted value is the option's text either way. So if you put an icon beside a label, make sure the label alone still says what the option means.</div>
+    </div>
+  </div>
+
+  <div id="select-scale" class="doc-subsection">
+    <h2 class="doc-subsection-title">Sizes</h2>
+    <p class="doc-section-desc"><code>.form-select-sm</code> and <code>.form-select-lg</code> match the small and large buttons, which matters here more than anywhere else because a select is usually the middle thing in a filter bar with a field on one side and a button on the other. The themed select is drawn by the page, so it lines up with the button exactly. A <code>.form-select-native</code>, or any select in a browser without support, takes its height from the platform and can come out a pixel or two taller, as the middle row shows.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">The themed rows are level, the native one a little tall</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack">
+          <div class="cluster-sm" style="align-items:center;">
+            <select class="form-select form-select-sm" style="width:10rem;" aria-label="Order status, small">
+              <option>Packing</option>
+              <option>Shipped</option>
+            </select>
+            <button type="button" class="btn btn-outline btn-sm">Apply</button>
+            <span class="doc-size-tag">form-select-sm</span> <span class="doc-size-tag">btn-sm</span>
+          </div>
+          <div class="cluster-sm" style="align-items:center;">
+            <select class="form-select form-select-sm form-select-native" style="width:10rem;" aria-label="Order status, small, native list">
+              <option>Packing (native)</option>
+              <option>Shipped</option>
+            </select>
+            <button type="button" class="btn btn-outline btn-sm">Apply</button>
+            <span class="doc-size-tag">form-select-sm form-select-native</span> <span class="doc-size-tag">btn-sm</span>
+          </div>
+          <div class="cluster" style="align-items:center;">
+            <select class="form-select form-select-lg" style="width:11rem;" aria-label="Order status, large">
+              <option>Packing</option>
+              <option>Shipped</option>
+            </select>
+            <button type="button" class="btn btn-outline btn-lg">Apply</button>
+            <span class="doc-size-tag">form-select-lg</span> <span class="doc-size-tag">btn-lg</span>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack"&gt;
+  &lt;div class="cluster-sm" style="align-items:center;"&gt;
+    &lt;select class="form-select form-select-sm" style="width:10rem;" aria-label="Order status, small"&gt;
+      &lt;option&gt;Packing&lt;/option&gt;
+      &lt;option&gt;Shipped&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;button type="button" class="btn btn-outline btn-sm"&gt;Apply&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="cluster-sm" style="align-items:center;"&gt;
+    &lt;select class="form-select form-select-sm form-select-native" style="width:10rem;" aria-label="Order status, small, native list"&gt;
+      &lt;option&gt;Packing (native)&lt;/option&gt;
+      &lt;option&gt;Shipped&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;button type="button" class="btn btn-outline btn-sm"&gt;Apply&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="cluster" style="align-items:center;"&gt;
+    &lt;select class="form-select form-select-lg" style="width:11rem;" aria-label="Order status, large"&gt;
+      &lt;option&gt;Packing&lt;/option&gt;
+      &lt;option&gt;Shipped&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;button type="button" class="btn btn-outline btn-lg"&gt;Apply&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="select-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Using the native element is the accessibility decision, and the themed list keeps it: it is still a real <code>&lt;select&gt;</code>. It brings keyboard support that no custom listbox reproduces for free: typing the first letters of an option jumps to it, the arrow keys move between options, <kbd>Alt</kbd> and the arrow keys open and close the list, and on a phone the operating system shows its own picker, which is the interface that person already knows. That is why the library styles a select rather than replacing it, and why the combobox exists as a separate component for the cases a select genuinely cannot cover.</p>
+    <p class="doc-section-desc">The rest is the same as any field: label it with <code>for</code> and <code>id</code>, point <code>aria-describedby</code> at the help text and the error, put <code>required</code> on a required select, and set <code>aria-invalid</code> when the answer fails. Changing a select should never navigate or submit on its own: someone using the keyboard moves through the options one at a time, and every one of them would fire.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Classes</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="method"&gt;
+        Shipping method &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;select id="method" class="form-select" required aria-describedby="method-help"&gt;
+        &lt;option value=""&gt;Select a method&lt;/option&gt;
+        &lt;optgroup label="Ground"&gt;
+            &lt;option&gt;Standard, 5 to 7 business days&lt;/option&gt;
+        &lt;/optgroup&gt;
+    &lt;/select&gt;
+    &lt;p class="form-help" id="method-help"&gt;Express orders ship the same day.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- failing validation: the attribute also draws the error border --&gt;
+&lt;select class="form-select" aria-invalid="true"&gt;…&lt;/select&gt;
+
+&lt;!-- in a row, give it a width: it sizes to the current value --&gt;
+&lt;select class="form-select" style="inline-size:9rem;"&gt;…&lt;/select&gt;
+
+&lt;!-- keep the operating system's own list for this one --&gt;
+&lt;select class="form-select form-select-native"&gt;…&lt;/select&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+</section>
+
+<section id="select-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">A select stays a native select, so its keys are the browser's and differ a little between browsers and platforms. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Select keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></th><td class="desc">Moves to the previous or next option. While the list is open they move the highlight instead. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><kbd>Alt</kbd><kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Alt</kbd><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></kbd></th><td class="desc">Opens or closes the list. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><th scope="row" class="doc-kb-keys">Typing</th><td class="desc">Jumps to the first option that starts with the letters typed. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd></th><td class="desc">While the list is open, chooses the highlighted option and closes the list. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Escape</kbd></th><td class="desc">Closes the open list without changing the choice. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="select-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Select classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.form-select</code></td><td>Component</td><td class="desc">A select whose list the page draws in the library's style (appearance: base-select) where the browser supports it, and the native list elsewhere; a [multiple] or [size] select stays a native list box.</td></tr>
+        <tr><td><code>.form-select-lg</code></td><td>Modifier, with <code>.form-select</code></td><td class="desc"></td></tr>
+        <tr><td><code>.form-select-native</code></td><td>Modifier, with <code>.form-select</code></td><td class="desc">Keeps the operating system's own drop-down list for this select instead of the themed one.</td></tr>
+        <tr><td><code>.form-select-sm</code></td><td>Modifier, with <code>.form-select</code></td><td class="desc"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="select-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;form-group&quot;></code>
+          <span class="anatomy-role">One field and everything belonging to it: label, control, help, error.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;label class=&quot;form-label&quot;></code>
+            <span class="anatomy-role">The label; connect it to its control with <code>for</code>.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;required&quot;></code>
+              <span class="anatomy-role">Marks a required field in its label.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;select class=&quot;form-select&quot;></code>
+            <span class="anatomy-role">A select whose list the page draws in the library's style (appearance: base-select) where the browser supports it, and the native list elsewhere; a [multiple] or [size] select stays a native list box.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;p class=&quot;form-help&quot;></code>
+            <span class="anatomy-role">Guidance shown under the control.</span>
+          </div>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/select.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Select&amp;body=Page%3A%20Select%20(%3Fpage%3Dselect)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fselect.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=password">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Password Input</span>
+      <span class="doc-pager-group">Forms</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=switch">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Switch</span>
+      <span class="doc-pager-group">Forms</span>
+    </a>
+</nav>
+</div>

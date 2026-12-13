@@ -1,0 +1,688 @@
+<div class="doc-content" data-slug="timeline" data-title="Timeline">
+  <h1 class="sr-only" tabindex="-1">Timeline — Webzicon UI documentation</h1>
+<section id="timeline" class="doc-section">
+  <h2 class="doc-section-title">Timeline</h2>
+  <p class="doc-requires"><span class="badge badge-green">CSS only</span><span>Link <code>webzicon-ui.css</code> — no JavaScript involved.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In the <a href="?page=packages#pkg-data">Data tables and filters</a> (<code>webzicon-data</code>) package. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A vertical record of what happened and when: an order's history, a ticket's stages, an audit trail. It answers "where has this been" rather than "where is this going". For the second, use a <a href="?page=stepper">stepper</a>, which shows a fixed set of steps toward a known end. A timeline grows as events occur and has no final entry until the thing is finished.</p>
+  <div class="doc-example">
+    <div class="doc-example-header">
+        <span class="doc-example-title">Order Desk: order history</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+    <div class="doc-example-preview">
+      <div class="doc-tl-split">
+        <section class="card doc-tl-side" aria-labelledby="doc-tl-order">
+          <div class="card-header"><h3 class="card-title" id="doc-tl-order">WZ-2026-0051</h3></div>
+          <div class="card-body">
+            <dl class="summary-list">
+              <div class="summary-row"><dt>Customer</dt><dd>Leila Ahmed</dd></div>
+              <div class="summary-row"><dt>Placed</dt><dd><time datetime="2026-11-26">Nov 26, 2026</time></dd></div>
+              <div class="summary-row"><dt>Status</dt><dd><span class="badge badge-blue">Open</span></dd></div>
+              <div class="summary-row"><dt>Items</dt><dd>3</dd></div>
+              <div class="summary-row"><dt>Total</dt><dd>$129.50</dd></div>
+            </dl>
+          </div>
+        </section>
+        <section class="card doc-tl-main" aria-labelledby="doc-tl-history">
+          <div class="card-header"><h3 class="card-title" id="doc-tl-history">History</h3></div>
+          <div class="card-body">
+            <ol class="timeline">
+              <li class="timeline-item">
+                <span class="timeline-marker timeline-marker-success" aria-hidden="true"></span>
+                <div class="timeline-title">Order placed</div>
+                <div class="timeline-meta"><time datetime="2026-11-26T10:42">Nov 26, 2026, 10:42 AM</time> · Leila Ahmed, online</div>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-marker timeline-marker-success" aria-hidden="true"></span>
+                <div class="timeline-title">Payment captured: $129.50</div>
+                <div class="timeline-meta"><time datetime="2026-11-26T10:43">Nov 26, 2026, 10:43 AM</time> · Visa ending 4242</div>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-marker timeline-marker-success" aria-hidden="true"></span>
+                <div class="timeline-title">Picked and packed</div>
+                <div class="timeline-meta"><time datetime="2026-11-27T14:15">Nov 27, 2026, 2:15 PM</time> · Thomas Brennan</div>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-marker timeline-marker-current timeline-marker-pulse" aria-hidden="true"></span>
+                <div class="timeline-title">Waiting for the carrier to collect</div>
+                <div class="timeline-meta">Since <time datetime="2026-11-27T14:15">Nov 27, 2026, 2:15 PM</time></div>
+              </li>
+            </ol>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-tl-split"&gt;
+  &lt;section class="card doc-tl-side" aria-labelledby="doc-tl-order"&gt;
+    &lt;div class="card-header"&gt;&lt;h3 class="card-title" id="doc-tl-order"&gt;WZ-2026-0051&lt;/h3&gt;&lt;/div&gt;
+    &lt;div class="card-body"&gt;
+      &lt;dl class="summary-list"&gt;
+        &lt;div class="summary-row"&gt;&lt;dt&gt;Customer&lt;/dt&gt;&lt;dd&gt;Leila Ahmed&lt;/dd&gt;&lt;/div&gt;
+        &lt;div class="summary-row"&gt;&lt;dt&gt;Placed&lt;/dt&gt;&lt;dd&gt;&lt;time datetime="2026-11-26"&gt;Nov 26, 2026&lt;/time&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div class="summary-row"&gt;&lt;dt&gt;Status&lt;/dt&gt;&lt;dd&gt;&lt;span class="badge badge-blue"&gt;Open&lt;/span&gt;&lt;/dd&gt;&lt;/div&gt;
+        &lt;div class="summary-row"&gt;&lt;dt&gt;Items&lt;/dt&gt;&lt;dd&gt;3&lt;/dd&gt;&lt;/div&gt;
+        &lt;div class="summary-row"&gt;&lt;dt&gt;Total&lt;/dt&gt;&lt;dd&gt;$129.50&lt;/dd&gt;&lt;/div&gt;
+      &lt;/dl&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+  &lt;section class="card doc-tl-main" aria-labelledby="doc-tl-history"&gt;
+    &lt;div class="card-header"&gt;&lt;h3 class="card-title" id="doc-tl-history"&gt;History&lt;/h3&gt;&lt;/div&gt;
+    &lt;div class="card-body"&gt;
+      &lt;ol class="timeline"&gt;
+        &lt;li class="timeline-item"&gt;
+          &lt;span class="timeline-marker timeline-marker-success" aria-hidden="true"&gt;&lt;/span&gt;
+          &lt;div class="timeline-title"&gt;Order placed&lt;/div&gt;
+          &lt;div class="timeline-meta"&gt;&lt;time datetime="2026-11-26T10:42"&gt;Nov 26, 2026, 10:42 AM&lt;/time&gt; · Leila Ahmed, online&lt;/div&gt;
+        &lt;/li&gt;
+        &lt;li class="timeline-item"&gt;
+          &lt;span class="timeline-marker timeline-marker-success" aria-hidden="true"&gt;&lt;/span&gt;
+          &lt;div class="timeline-title"&gt;Payment captured: $129.50&lt;/div&gt;
+          &lt;div class="timeline-meta"&gt;&lt;time datetime="2026-11-26T10:43"&gt;Nov 26, 2026, 10:43 AM&lt;/time&gt; · Visa ending 4242&lt;/div&gt;
+        &lt;/li&gt;
+        &lt;li class="timeline-item"&gt;
+          &lt;span class="timeline-marker timeline-marker-success" aria-hidden="true"&gt;&lt;/span&gt;
+          &lt;div class="timeline-title"&gt;Picked and packed&lt;/div&gt;
+          &lt;div class="timeline-meta"&gt;&lt;time datetime="2026-11-27T14:15"&gt;Nov 27, 2026, 2:15 PM&lt;/time&gt; · Thomas Brennan&lt;/div&gt;
+        &lt;/li&gt;
+        &lt;li class="timeline-item"&gt;
+          &lt;span class="timeline-marker timeline-marker-current timeline-marker-pulse" aria-hidden="true"&gt;&lt;/span&gt;
+          &lt;div class="timeline-title"&gt;Waiting for the carrier to collect&lt;/div&gt;
+          &lt;div class="timeline-meta"&gt;Since &lt;time datetime="2026-11-27T14:15"&gt;Nov 27, 2026, 2:15 PM&lt;/time&gt;&lt;/div&gt;
+        &lt;/li&gt;
+      &lt;/ol&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+  </div>
+
+  <div id="timeline-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a timeline to record what has happened to one thing, in order: an order's history, a ticket's stages, an audit trail. It grows as events occur, and each entry says what happened and when.</p>
+    <p class="doc-section-desc">To show progress through a fixed set of steps toward a known end, use a <a href="?page=stepper">stepper</a>. For parts that can be done in any order, use a <a href="?page=task-list">task list</a>. For a conversation about the thing, with replies and attachments, use a <a href="?page=comment-thread">comment thread</a>. When people need to sort or filter many events by their fields, a <a href="?page=tables">table</a> serves them better.</p>
+  </div>
+
+  <div id="tl-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Entries and order</h2>
+    <p class="doc-section-desc">A timeline is an ordered list, <code>&lt;ol class="timeline"&gt;</code>, because the order is the meaning. Each <code>.timeline-item</code> holds a <code>.timeline-marker</code>, a <code>.timeline-title</code> that says what happened and a <code>.timeline-meta</code> line that says when and who. Put the date in a <code>&lt;time&gt;</code> element with a machine-readable <code>datetime</code>, and add the time of day when several events share a date. In the order above, the history and its summary sit side by side on a wide screen and stack on a phone.</p>
+    <p class="doc-section-desc">Newest first or oldest first is a real decision. Oldest first reads as a story, which suits one order's history. Newest first suits a log somebody checks again and again, like the activity feed below. Pick one and keep it, since a reader who has to work out the direction has already lost the thread.</p>
+  </div>
+
+  <div class="doc-tl-pair">
+    <div id="tl-states" class="doc-subsection">
+      <h2 class="doc-subsection-title">Marker states</h2>
+      <p class="doc-section-desc">Four variants go beyond the plain marker. <code>.timeline-marker-success</code> shows a check for something completed, <code>-current</code> a dot for where things stand now, <code>-warning</code> an exclamation mark for something waiting on attention, and <code>-danger</code> a cross for something that failed. Each has its own shape as well as its color, so it reads without color and in Windows high contrast. Every marker is <code>aria-hidden</code> on purpose: the entry's own text has to say "Declined" or "On hold" in words.</p>
+      <p class="doc-section-desc">Add <code>.timeline-marker-pulse</code> to a current marker when the entry is live, something happening now that someone is watching for. A ring grows from the marker and fades three times, then stops, so it draws the eye when the page opens without moving for longer than five seconds (WCAG 2.2.2). It animates only transform and opacity, and with reduced motion it doesn't play.</p>
+      <p><button type="button" class="btn btn-secondary btn-sm" id="doc-tl-replay">Play the pulse again</button></p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">When something goes wrong</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <ol class="timeline doc-tl-fill">
+            <li class="timeline-item">
+              <span class="timeline-marker timeline-marker-success" aria-hidden="true"></span>
+              <div class="timeline-title">Order placed</div>
+              <div class="timeline-meta"><time datetime="2026-11-25T08:05">Nov 25, 2026, 8:05 AM</time> · Sana Chowdhury, online</div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-marker timeline-marker-danger" aria-hidden="true"></span>
+              <div class="timeline-title">Payment declined by the bank</div>
+              <div class="timeline-meta"><time datetime="2026-11-25T08:06">Nov 25, 2026, 8:06 AM</time> · Mastercard ending 1881</div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-marker timeline-marker-success" aria-hidden="true"></span>
+              <div class="timeline-title">Paid with another card</div>
+              <div class="timeline-meta"><time datetime="2026-11-25T08:14">Nov 25, 2026, 8:14 AM</time> · Visa ending 0005</div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-marker timeline-marker-warning" aria-hidden="true"></span>
+              <div class="timeline-title">On hold: address check</div>
+              <div class="timeline-meta"><time datetime="2026-11-25T09:30">Nov 25, 2026, 9:30 AM</time> · Dana Mitchell</div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-marker timeline-marker-current timeline-marker-pulse" aria-hidden="true"></span>
+              <div class="timeline-title">Waiting for the customer to confirm the address</div>
+              <div class="timeline-meta">Since <time datetime="2026-11-25T09:30">Nov 25, 2026</time></div>
+            </li>
+          </ol>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;ol class="timeline doc-tl-fill"&gt;
+  &lt;li class="timeline-item"&gt;
+    &lt;span class="timeline-marker timeline-marker-success" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;div class="timeline-title"&gt;Order placed&lt;/div&gt;
+    &lt;div class="timeline-meta"&gt;&lt;time datetime="2026-11-25T08:05"&gt;Nov 25, 2026, 8:05 AM&lt;/time&gt; · Sana Chowdhury, online&lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class="timeline-item"&gt;
+    &lt;span class="timeline-marker timeline-marker-danger" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;div class="timeline-title"&gt;Payment declined by the bank&lt;/div&gt;
+    &lt;div class="timeline-meta"&gt;&lt;time datetime="2026-11-25T08:06"&gt;Nov 25, 2026, 8:06 AM&lt;/time&gt; · Mastercard ending 1881&lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class="timeline-item"&gt;
+    &lt;span class="timeline-marker timeline-marker-success" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;div class="timeline-title"&gt;Paid with another card&lt;/div&gt;
+    &lt;div class="timeline-meta"&gt;&lt;time datetime="2026-11-25T08:14"&gt;Nov 25, 2026, 8:14 AM&lt;/time&gt; · Visa ending 0005&lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class="timeline-item"&gt;
+    &lt;span class="timeline-marker timeline-marker-warning" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;div class="timeline-title"&gt;On hold: address check&lt;/div&gt;
+    &lt;div class="timeline-meta"&gt;&lt;time datetime="2026-11-25T09:30"&gt;Nov 25, 2026, 9:30 AM&lt;/time&gt; · Dana Mitchell&lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class="timeline-item"&gt;
+    &lt;span class="timeline-marker timeline-marker-current timeline-marker-pulse" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;div class="timeline-title"&gt;Waiting for the customer to confirm the address&lt;/div&gt;
+    &lt;div class="timeline-meta"&gt;Since &lt;time datetime="2026-11-25T09:30"&gt;Nov 25, 2026&lt;/time&gt;&lt;/div&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="tl-body" class="doc-subsection">
+      <h2 class="doc-subsection-title">Entries with detail</h2>
+      <p class="doc-section-desc">A <code>.timeline-body</code> holds detail under an entry: a note, the files that came with it, a link to what changed. It keeps to a reading width (<code>--timeline-measure</code>, 70 characters by default), and files can use the comment thread's <code>.thread-attachments</code> list. Keep detail to the entries that need it. A timeline where every item carries a paragraph stops being scannable, and scanning is the whole reason someone opens a history rather than reading a report.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Shipped, with its paperwork</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <ol class="timeline doc-tl-fill">
+            <li class="timeline-item">
+              <span class="timeline-marker timeline-marker-success" aria-hidden="true"></span>
+              <div class="timeline-title">Picked and packed</div>
+              <div class="timeline-meta"><time datetime="2026-11-24T15:20">Nov 24, 2026, 3:20 PM</time> · Thomas Brennan</div>
+              <div class="timeline-body">Gift message printed on the packing slip, as Rosa Delgado asked at checkout.</div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-marker timeline-marker-success" aria-hidden="true"></span>
+              <div class="timeline-title">Shipped</div>
+              <div class="timeline-meta"><time datetime="2026-11-24T17:05">Nov 24, 2026, 5:05 PM</time> · Thomas Brennan</div>
+              <div class="timeline-body">
+                Ground shipping, tracking number <span class="text-nowrap">1Z 999 AA1 0123 4567 84</span>, expected Nov 28.
+                <ul class="thread-attachments">
+                  <li><a class="thread-file" href="#tl-body"><span class="icon icon-document" aria-hidden="true"></span><span class="thread-file-name">packing-slip-0048.pdf</span><span class="thread-file-size">48 KB</span></a></li>
+                  <li><a class="thread-file" href="#tl-body"><span class="icon icon-document" aria-hidden="true"></span><span class="thread-file-name">shipping-label-0048.pdf</span><span class="thread-file-size">31 KB</span></a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-marker" aria-hidden="true"></span>
+              <div class="timeline-title">Delivery note added: leave at the side door</div>
+              <div class="timeline-meta"><time datetime="2026-11-25T09:10">Nov 25, 2026, 9:10 AM</time> · Dana Mitchell</div>
+            </li>
+          </ol>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;ol class="timeline doc-tl-fill"&gt;
+  &lt;li class="timeline-item"&gt;
+    &lt;span class="timeline-marker timeline-marker-success" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;div class="timeline-title"&gt;Picked and packed&lt;/div&gt;
+    &lt;div class="timeline-meta"&gt;&lt;time datetime="2026-11-24T15:20"&gt;Nov 24, 2026, 3:20 PM&lt;/time&gt; · Thomas Brennan&lt;/div&gt;
+    &lt;div class="timeline-body"&gt;Gift message printed on the packing slip, as Rosa Delgado asked at checkout.&lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class="timeline-item"&gt;
+    &lt;span class="timeline-marker timeline-marker-success" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;div class="timeline-title"&gt;Shipped&lt;/div&gt;
+    &lt;div class="timeline-meta"&gt;&lt;time datetime="2026-11-24T17:05"&gt;Nov 24, 2026, 5:05 PM&lt;/time&gt; · Thomas Brennan&lt;/div&gt;
+    &lt;div class="timeline-body"&gt;
+      Ground shipping, tracking number &lt;span class="text-nowrap"&gt;1Z 999 AA1 0123 4567 84&lt;/span&gt;, expected Nov 28.
+      &lt;ul class="thread-attachments"&gt;
+        &lt;li&gt;&lt;a class="thread-file" href="#tl-body"&gt;&lt;span class="icon icon-document" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="thread-file-name"&gt;packing-slip-0048.pdf&lt;/span&gt;&lt;span class="thread-file-size"&gt;48 KB&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class="thread-file" href="#tl-body"&gt;&lt;span class="icon icon-document" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="thread-file-name"&gt;shipping-label-0048.pdf&lt;/span&gt;&lt;span class="thread-file-size"&gt;31 KB&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class="timeline-item"&gt;
+    &lt;span class="timeline-marker" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;div class="timeline-title"&gt;Delivery note added: leave at the side door&lt;/div&gt;
+    &lt;div class="timeline-meta"&gt;&lt;time datetime="2026-11-25T09:10"&gt;Nov 25, 2026, 9:10 AM&lt;/time&gt; · Dana Mitchell&lt;/div&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-tl-pair">
+    <div id="tl-sizes" class="doc-subsection">
+      <h2 class="doc-subsection-title">Sizes</h2>
+      <p class="doc-section-desc">Put <code>.timeline-sm</code> on the list for a compact timeline in a narrow panel, or <code>.timeline-lg</code> for markers big enough to hold a photo, an icon or initials, as in the activity feed below. Both set <code>--timeline-marker-size</code> (0.75rem and 2rem; the default is 1rem), which you can also set yourself. The rail, the shapes inside the markers and the centering on the title all follow it.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Small: a dashboard panel</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <section class="card doc-tl-feed" aria-labelledby="doc-tl-today">
+            <div class="card-header"><h3 class="card-title" id="doc-tl-today">WZ-2026-0050 today</h3><span class="doc-size-tag">timeline-sm</span></div>
+            <div class="card-body">
+              <ol class="timeline timeline-sm">
+                <li class="timeline-item">
+                  <span class="timeline-marker timeline-marker-success" aria-hidden="true"></span>
+                  <div class="timeline-title">Packed</div>
+                  <div class="timeline-meta"><time datetime="2026-11-29T10:10">10:10 AM</time> · Thomas Brennan</div>
+                </li>
+                <li class="timeline-item">
+                  <span class="timeline-marker timeline-marker-success" aria-hidden="true"></span>
+                  <div class="timeline-title">Label printed</div>
+                  <div class="timeline-meta"><time datetime="2026-11-29T10:12">10:12 AM</time> · Thomas Brennan</div>
+                </li>
+                <li class="timeline-item">
+                  <span class="timeline-marker timeline-marker-success" aria-hidden="true"></span>
+                  <div class="timeline-title">Shipped</div>
+                  <div class="timeline-meta"><time datetime="2026-11-29T14:05">2:05 PM</time> · carrier collected</div>
+                </li>
+              </ol>
+            </div>
+          </section>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;section class="card doc-tl-feed" aria-labelledby="doc-tl-today"&gt;
+  &lt;div class="card-header"&gt;&lt;h3 class="card-title" id="doc-tl-today"&gt;WZ-2026-0050 today&lt;/h3&gt;&lt;/div&gt;
+  &lt;div class="card-body"&gt;
+    &lt;ol class="timeline timeline-sm"&gt;
+      &lt;li class="timeline-item"&gt;
+        &lt;span class="timeline-marker timeline-marker-success" aria-hidden="true"&gt;&lt;/span&gt;
+        &lt;div class="timeline-title"&gt;Packed&lt;/div&gt;
+        &lt;div class="timeline-meta"&gt;&lt;time datetime="2026-11-29T10:10"&gt;10:10 AM&lt;/time&gt; · Thomas Brennan&lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li class="timeline-item"&gt;
+        &lt;span class="timeline-marker timeline-marker-success" aria-hidden="true"&gt;&lt;/span&gt;
+        &lt;div class="timeline-title"&gt;Label printed&lt;/div&gt;
+        &lt;div class="timeline-meta"&gt;&lt;time datetime="2026-11-29T10:12"&gt;10:12 AM&lt;/time&gt; · Thomas Brennan&lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li class="timeline-item"&gt;
+        &lt;span class="timeline-marker timeline-marker-success" aria-hidden="true"&gt;&lt;/span&gt;
+        &lt;div class="timeline-title"&gt;Shipped&lt;/div&gt;
+        &lt;div class="timeline-meta"&gt;&lt;time datetime="2026-11-29T14:05"&gt;2:05 PM&lt;/time&gt; · carrier collected&lt;/div&gt;
+      &lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="tl-dated" class="doc-subsection">
+      <h2 class="doc-subsection-title">Dates before the marker</h2>
+      <p class="doc-section-desc">Put <code>.timeline-dated</code> on the list and a <code>.timeline-time</code> first in each entry, and the dates line up in a column before the markers, which makes a day's log or a list of milestones easy to scan. The column is <code>--timeline-time-width</code> wide (6rem by default; this log uses 5rem). The timeline measures its parent rather than the screen, and with less than 28rem of room the date moves under the title instead. It stays first in the source either way, so a screen reader reads the time before the event.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Order Desk: today's warehouse log</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <ol class="timeline timeline-dated doc-tl-fill" style="--timeline-time-width: 5rem">
+            <li class="timeline-item">
+              <time class="timeline-time" datetime="2026-11-29T07:30">7:30 AM</time>
+              <span class="timeline-marker timeline-marker-success" aria-hidden="true"></span>
+              <div class="timeline-title">Shift started</div>
+              <div class="timeline-meta">Thomas Brennan and two packers</div>
+            </li>
+            <li class="timeline-item">
+              <time class="timeline-time" datetime="2026-11-29T09:05">9:05 AM</time>
+              <span class="timeline-marker timeline-marker-success" aria-hidden="true"></span>
+              <div class="timeline-title">Morning pickup: 18 parcels</div>
+              <div class="timeline-meta">Ground carrier</div>
+            </li>
+            <li class="timeline-item">
+              <time class="timeline-time" datetime="2026-11-29T11:40">11:40 AM</time>
+              <span class="timeline-marker timeline-marker-warning" aria-hidden="true"></span>
+              <div class="timeline-title">Stock count: 3 bins short</div>
+              <div class="timeline-meta">Reported to Maria Alvarez</div>
+            </li>
+            <li class="timeline-item">
+              <time class="timeline-time" datetime="2026-11-29T14:30">2:30 PM</time>
+              <span class="timeline-marker timeline-marker-current" aria-hidden="true"></span>
+              <div class="timeline-title">Packing the afternoon orders</div>
+              <div class="timeline-meta">12 of 20 done</div>
+            </li>
+          </ol>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;ol class="timeline timeline-dated doc-tl-fill" style="--timeline-time-width: 5rem"&gt;
+  &lt;li class="timeline-item"&gt;
+    &lt;time class="timeline-time" datetime="2026-11-29T07:30"&gt;7:30 AM&lt;/time&gt;
+    &lt;span class="timeline-marker timeline-marker-success" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;div class="timeline-title"&gt;Shift started&lt;/div&gt;
+    &lt;div class="timeline-meta"&gt;Thomas Brennan and two packers&lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class="timeline-item"&gt;
+    &lt;time class="timeline-time" datetime="2026-11-29T09:05"&gt;9:05 AM&lt;/time&gt;
+    &lt;span class="timeline-marker timeline-marker-success" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;div class="timeline-title"&gt;Morning pickup: 18 parcels&lt;/div&gt;
+    &lt;div class="timeline-meta"&gt;Ground carrier&lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class="timeline-item"&gt;
+    &lt;time class="timeline-time" datetime="2026-11-29T11:40"&gt;11:40 AM&lt;/time&gt;
+    &lt;span class="timeline-marker timeline-marker-warning" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;div class="timeline-title"&gt;Stock count: 3 bins short&lt;/div&gt;
+    &lt;div class="timeline-meta"&gt;Reported to Maria Alvarez&lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class="timeline-item"&gt;
+    &lt;time class="timeline-time" datetime="2026-11-29T14:30"&gt;2:30 PM&lt;/time&gt;
+    &lt;span class="timeline-marker timeline-marker-current" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;div class="timeline-title"&gt;Packing the afternoon orders&lt;/div&gt;
+    &lt;div class="timeline-meta"&gt;12 of 20 done&lt;/div&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tl-alternate" class="doc-subsection">
+    <h2 class="doc-subsection-title">Alternating sides</h2>
+    <p class="doc-section-desc">Put <code>.timeline-alternate</code> on the list and the rail runs down the middle, with entries taking turns on each side and the start-side ones aligned toward the rail. It suits a story told in milestones, like a company history on an About page, more than an app's records. The source order doesn't change, so reading and tabbing still go straight down the list. Below 40rem of room it falls back to one side, since two half-width columns on a phone would wrap a word per line. A <code>.timeline-time</code> here sits under the title.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Our story</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <ol class="timeline timeline-alternate doc-tl-fill">
+          <li class="timeline-item">
+            <span class="timeline-marker timeline-marker-success" aria-hidden="true"></span>
+            <div class="timeline-title">The first order ships from a spare room</div>
+            <time class="timeline-time" datetime="2019">2019</time>
+            <div class="timeline-body">Two of us, one shelf of stock and a borrowed label printer. The first parcel went to a customer three streets away.</div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-marker timeline-marker-success" aria-hidden="true"></span>
+            <div class="timeline-title">Our first warehouse</div>
+            <time class="timeline-time" datetime="2021">2021</time>
+            <div class="timeline-body">A small unit with a loading door, room for 400 products and a packing bench for three.</div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-marker timeline-marker-success" aria-hidden="true"></span>
+            <div class="timeline-title">Order Desk replaces the spreadsheet</div>
+            <time class="timeline-time" datetime="2023">2023</time>
+            <div class="timeline-body">Orders, refunds and the warehouse log moved into one app, so nobody has to ask which tab is the real one.</div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-marker timeline-marker-success" aria-hidden="true"></span>
+            <div class="timeline-title">The 10,000th order</div>
+            <time class="timeline-time" datetime="2025">2025</time>
+            <div class="timeline-body">It went to a customer who had placed one of our first fifty orders.</div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-marker timeline-marker-current" aria-hidden="true"></span>
+            <div class="timeline-title">A second warehouse in the Northeast</div>
+            <time class="timeline-time" datetime="2026">2026</time>
+            <div class="timeline-body">Opening this winter, so most orders on the East Coast arrive a day sooner.</div>
+          </li>
+        </ol>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;ol class="timeline timeline-alternate doc-tl-fill"&gt;
+  &lt;li class="timeline-item"&gt;
+    &lt;span class="timeline-marker timeline-marker-success" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;div class="timeline-title"&gt;The first order ships from a spare room&lt;/div&gt;
+    &lt;time class="timeline-time" datetime="2019"&gt;2019&lt;/time&gt;
+    &lt;div class="timeline-body"&gt;Two of us, one shelf of stock and a borrowed label printer. The first parcel went to a customer three streets away.&lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class="timeline-item"&gt;
+    &lt;span class="timeline-marker timeline-marker-success" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;div class="timeline-title"&gt;Our first warehouse&lt;/div&gt;
+    &lt;time class="timeline-time" datetime="2021"&gt;2021&lt;/time&gt;
+    &lt;div class="timeline-body"&gt;A small unit with a loading door, room for 400 products and a packing bench for three.&lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class="timeline-item"&gt;
+    &lt;span class="timeline-marker timeline-marker-success" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;div class="timeline-title"&gt;Order Desk replaces the spreadsheet&lt;/div&gt;
+    &lt;time class="timeline-time" datetime="2023"&gt;2023&lt;/time&gt;
+    &lt;div class="timeline-body"&gt;Orders, refunds and the warehouse log moved into one app, so nobody has to ask which tab is the real one.&lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class="timeline-item"&gt;
+    &lt;span class="timeline-marker timeline-marker-success" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;div class="timeline-title"&gt;The 10,000th order&lt;/div&gt;
+    &lt;time class="timeline-time" datetime="2025"&gt;2025&lt;/time&gt;
+    &lt;div class="timeline-body"&gt;It went to a customer who had placed one of our first fifty orders.&lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class="timeline-item"&gt;
+    &lt;span class="timeline-marker timeline-marker-current" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;div class="timeline-title"&gt;A second warehouse in the Northeast&lt;/div&gt;
+    &lt;time class="timeline-time" datetime="2026"&gt;2026&lt;/time&gt;
+    &lt;div class="timeline-body"&gt;Opening this winter, so most orders on the East Coast arrive a day sooner.&lt;/div&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div class="doc-tl-pair">
+  <div id="tl-feed" class="doc-subsection">
+    <h2 class="doc-subsection-title">Activity feed</h2>
+    <p class="doc-section-desc">Newest first, the same markup makes an activity feed: what happened across many orders, for someone who checks it through the day. Name the order in each title, since the entries no longer share one, and put the person who acted in the meta line. Here it uses <code>.timeline-lg</code> so each marker can show who acted: a photo (an <code>img</code> with empty <code>alt</code>, since the name is in the meta line), initials for someone without one, or an <code>.icon</code> for the carrier. A marker that holds something draws no shape of its own; its ring keeps the state's color. Plain markers suit a feed where most entries are routine; keep the colored ones for what needs a second look.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Order Desk: recent activity</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <section class="card doc-tl-feed" aria-labelledby="doc-tl-activity">
+          <div class="card-header"><h3 class="card-title" id="doc-tl-activity">Recent activity</h3><span class="doc-size-tag">timeline-lg</span></div>
+          <div class="card-body">
+            <ol class="timeline timeline-lg">
+              <li class="timeline-item">
+                <span class="timeline-marker" aria-hidden="true"><span>TB</span></span>
+                <div class="timeline-title">WZ-2026-0050 shipped</div>
+                <div class="timeline-meta"><time datetime="2026-11-29T14:05">Nov 29, 2026, 2:05 PM</time> · Thomas Brennan</div>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-marker" aria-hidden="true"><img src="/images/people/kim-lee.webp" alt=""></span>
+                <div class="timeline-title">Refund of $24.00 issued for WZ-2026-0043</div>
+                <div class="timeline-meta"><time datetime="2026-11-29T11:20">Nov 29, 2026, 11:20 AM</time> · Kim Lee</div>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-marker timeline-marker-warning" aria-hidden="true"><span class="icon icon-package"></span></span>
+                <div class="timeline-title">WZ-2026-0047 delivery attempt failed: nobody home</div>
+                <div class="timeline-meta"><time datetime="2026-11-29T09:48">Nov 29, 2026, 9:48 AM</time> · carrier</div>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-marker" aria-hidden="true"><img src="/images/people/dana-mitchell.webp" alt=""></span>
+                <div class="timeline-title">WZ-2026-0045 canceled at the customer's request</div>
+                <div class="timeline-meta"><time datetime="2026-11-28T16:30">Nov 28, 2026, 4:30 PM</time> · Dana Mitchell</div>
+              </li>
+            </ol>
+          </div>
+        </section>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;section class="card doc-tl-feed" aria-labelledby="doc-tl-activity"&gt;
+  &lt;div class="card-header"&gt;&lt;h3 class="card-title" id="doc-tl-activity"&gt;Recent activity&lt;/h3&gt;&lt;/div&gt;
+  &lt;div class="card-body"&gt;
+    &lt;ol class="timeline timeline-lg"&gt;
+      &lt;li class="timeline-item"&gt;
+        &lt;span class="timeline-marker" aria-hidden="true"&gt;&lt;span&gt;TB&lt;/span&gt;&lt;/span&gt;
+        &lt;div class="timeline-title"&gt;WZ-2026-0050 shipped&lt;/div&gt;
+        &lt;div class="timeline-meta"&gt;&lt;time datetime="2026-11-29T14:05"&gt;Nov 29, 2026, 2:05 PM&lt;/time&gt; · Thomas Brennan&lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li class="timeline-item"&gt;
+        &lt;span class="timeline-marker" aria-hidden="true"&gt;&lt;img src="/images/people/kim-lee.webp" alt=""&gt;&lt;/span&gt;
+        &lt;div class="timeline-title"&gt;Refund of $24.00 issued for WZ-2026-0043&lt;/div&gt;
+        &lt;div class="timeline-meta"&gt;&lt;time datetime="2026-11-29T11:20"&gt;Nov 29, 2026, 11:20 AM&lt;/time&gt; · Kim Lee&lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li class="timeline-item"&gt;
+        &lt;span class="timeline-marker timeline-marker-warning" aria-hidden="true"&gt;&lt;span class="icon icon-package"&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;div class="timeline-title"&gt;WZ-2026-0047 delivery attempt failed: nobody home&lt;/div&gt;
+        &lt;div class="timeline-meta"&gt;&lt;time datetime="2026-11-29T09:48"&gt;Nov 29, 2026, 9:48 AM&lt;/time&gt; · carrier&lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li class="timeline-item"&gt;
+        &lt;span class="timeline-marker" aria-hidden="true"&gt;&lt;img src="/images/people/dana-mitchell.webp" alt=""&gt;&lt;/span&gt;
+        &lt;div class="timeline-title"&gt;WZ-2026-0045 canceled at the customer's request&lt;/div&gt;
+        &lt;div class="timeline-meta"&gt;&lt;time datetime="2026-11-28T16:30"&gt;Nov 28, 2026, 4:30 PM&lt;/time&gt; · Dana Mitchell&lt;/div&gt;
+      &lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <div class="doc-callout doc-callout-info">
+      <div>Write dates in full rather than as "3 days ago". A relative date is friendly on a page someone reads once and wrong on a page they printed, saved or came back to a week later, and an order history is exactly the sort of thing people keep. If a feed does say "2 hours ago", keep the full date in the <code>&lt;time&gt;</code> element's <code>datetime</code> and show it in a <a href="?page=tooltip">tooltip</a>.</div>
+    </div>
+  </div>
+
+  <div id="tl-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Using an ordered list means a screen reader announces the number of entries and the position of each, which is the shape of the information. A history is a sequence, and hearing "3 of 7" is orienting in a way that a stack of divs is not.</p>
+    <p class="doc-section-desc">The markers are hidden from assistive technology on purpose, so the state must be in the title or the meta line. "Waiting for the carrier to collect" in the title and "since Nov 27" in the meta: read straight through, that entry makes sense with no color, no shape and no line. Apply the same test to your own entries. If removing the marker leaves the reader unable to tell what happened, the words are doing too little.</p>
+    <p class="doc-section-desc">The rail and markers are placed with logical properties, so in a right-to-left page they sit at the right edge, beside the start of the text.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Classes</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;ol class="timeline"&gt;
+    &lt;li class="timeline-item"&gt;
+        &lt;span class="timeline-marker timeline-marker-success"
+              aria-hidden="true"&gt;&lt;/span&gt;
+        &lt;div class="timeline-title"&gt;Order placed&lt;/div&gt;
+        &lt;div class="timeline-meta"&gt;
+            &lt;time datetime="2026-11-26T10:42"&gt;Nov 26, 2026, 10:42 AM&lt;/time&gt; · Leila Ahmed
+        &lt;/div&gt;
+        &lt;div class="timeline-body"&gt;Optional detail.&lt;/div&gt;
+    &lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- markers: plain, .timeline-marker-success (check),
+              .timeline-marker-current (dot), add .timeline-marker-pulse
+              for a live entry, .timeline-marker-warning (exclamation
+              mark), .timeline-marker-danger (cross); a marker can hold an
+              img with alt="", an .icon or initials in a span
+     all decorative: the state belongs in the text
+
+     on the list: .timeline-sm or .timeline-lg (--timeline-marker-size),
+     .timeline-dated with a &lt;time class="timeline-time"&gt; first in each
+     entry (--timeline-time-width), .timeline-alternate --&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* docs only: restart the pulse, which plays three times when the page opens */
+    document.getElementById('doc-tl-replay').addEventListener('click', function () {
+      document.querySelectorAll('.timeline-marker-pulse').forEach(function (m) {
+        m.classList.remove('timeline-marker-pulse');
+        void m.offsetWidth;
+        m.classList.add('timeline-marker-pulse');
+      });
+    });
+  });
+</script>
+
+<section id="timeline-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Timeline classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.timeline</code></td><td>Component</td><td class="desc">Ordered history of what happened.</td></tr>
+        <tr><td><code>.timeline-body</code></td><td>Part, inside <code>.timeline</code></td><td class="desc">Detail under an entry, kept to a reading width.</td></tr>
+        <tr><td><code>.timeline-item</code></td><td>Part, inside <code>.timeline</code></td><td class="desc">One event.</td></tr>
+        <tr><td><code>.timeline-marker</code></td><td>Part, inside <code>.timeline</code></td><td class="desc">The dot on the line; it can hold a photo, an .icon or initials.</td></tr>
+        <tr><td><code>.timeline-meta</code></td><td>Part, inside <code>.timeline</code></td><td class="desc">When, and who did it.</td></tr>
+        <tr><td><code>.timeline-time</code></td><td>Part, inside <code>.timeline</code></td><td class="desc">The date or time: a column before the marker in .timeline-dated, a line under the title otherwise.</td></tr>
+        <tr><td><code>.timeline-title</code></td><td>Part, inside <code>.timeline</code></td><td class="desc">What happened.</td></tr>
+        <tr><td><code>.timeline-alternate</code></td><td>Modifier, with <code>.timeline</code></td><td class="desc"></td></tr>
+        <tr><td><code>.timeline-dated</code></td><td>Modifier, with <code>.timeline</code></td><td class="desc"></td></tr>
+        <tr><td><code>.timeline-lg</code></td><td>Modifier, with <code>.timeline</code></td><td class="desc"></td></tr>
+        <tr><td><code>.timeline-marker-current</code></td><td>Modifier, with <code>.timeline-marker</code></td><td class="desc"></td></tr>
+        <tr><td><code>.timeline-marker-danger</code></td><td>Modifier, with <code>.timeline-marker</code></td><td class="desc"></td></tr>
+        <tr><td><code>.timeline-marker-pulse</code></td><td>Modifier, with <code>.timeline-marker</code></td><td class="desc"></td></tr>
+        <tr><td><code>.timeline-marker-success</code></td><td>Modifier, with <code>.timeline-marker</code></td><td class="desc"></td></tr>
+        <tr><td><code>.timeline-marker-warning</code></td><td>Modifier, with <code>.timeline-marker</code></td><td class="desc"></td></tr>
+        <tr><td><code>.timeline-sm</code></td><td>Modifier, with <code>.timeline</code></td><td class="desc"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="timeline-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;section class=&quot;card&quot;></code>
+          <span class="anatomy-count">×2</span>
+          <span class="anatomy-role">The card container.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;card-header&quot;></code>
+            <span class="anatomy-role">Top band, usually the title and subtitle.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;h3 class=&quot;card-title&quot;></code>
+              <span class="anatomy-role">Card heading.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;card-body&quot;></code>
+            <span class="anatomy-role">Main content area, and the padding most cards need.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;dl class=&quot;summary-list&quot;></code>
+              <span class="anatomy-role">Key and value pairs for reviewing an answer or reading a record. It measures its own width: under 20rem each value moves under its key.</span>
+            </div>
+            <ul class="anatomy-tree">
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;div class=&quot;summary-row&quot;></code>
+                <span class="anatomy-count">×5</span>
+                <span class="anatomy-role">One key, its value, and the change link; the key column is --summary-key-width (14rem) or a third of a narrower list.</span>
+              </div>
+            </li>
+            </ul>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/timeline.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Timeline&amp;body=Page%3A%20Timeline%20(%3Fpage%3Dtimeline)%0ASource%3A%20docs%2Fsrc%2Fpages%2Ftimeline.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=tables">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Tables</span>
+      <span class="doc-pager-group">Data Display</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=alerts">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Alerts</span>
+      <span class="doc-pager-group">Content</span>
+    </a>
+</nav>
+</div>

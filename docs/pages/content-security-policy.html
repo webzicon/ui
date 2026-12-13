@@ -1,0 +1,62 @@
+<div class="doc-content" data-slug="content-security-policy" data-title="Content Security Policy">
+  <h1 class="sr-only" tabindex="-1">Content Security Policy — Webzicon UI documentation</h1>
+
+<!-- ============================================================ -->
+<!--  CONTENT SECURITY POLICY                                     -->
+<!-- ============================================================ -->
+<section id="content-security-policy" class="doc-section">
+  <h2 class="doc-section-title">Content Security Policy</h2>
+  <p class="doc-section-desc">A Content Security Policy (CSP) tells the browser which scripts, styles and images a page may use, so an injected script has nowhere to run. The library is built to live under a strict policy. Its script never evaluates strings as code and never parses strings as HTML, it sets styles only through the browser's style API, and the only request either script makes is for the Hyperlegible reading font, from your own server, when a reader chooses it. This page gives a policy that works, then the two places where your own markup, not the library, decides how strict you can be.</p>
+
+  <div id="csp-policy" class="doc-subsection">
+    <h2 class="doc-subsection-title">A policy that works</h2>
+    <p class="doc-section-desc">Serve the library's files from your own origin and this policy is enough. <code>script-src 'self'</code> allows <code>theme.js</code> and <code>webzicon-ui.js</code> and nothing inline. <code>style-src 'self'</code> allows the stylesheets. <code>img-src</code> needs <code>data:</code> because the icon stylesheet and a few components draw their icons from small SVG images embedded in the CSS, and CSS images count as images to a policy. When a reader picks the Hyperlegible font, <code>theme.js</code> loads it from the <code>fonts</code> folder beside itself, which <code>default-src 'self'</code> already allows. If you serve the fonts from another origin through <code>data-font-base</code>, add that origin to <code>font-src</code>.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">Response header</span></div>
+      <pre data-sample="keep">Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self';
+  img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'</pre>
+    </div>
+    <p class="doc-section-desc">The header is one line in practice; it is wrapped here to fit. If you load the files from a CDN such as jsDelivr instead, add that origin to <code>script-src</code> and <code>style-src</code>, and pin the version in the URL so the files cannot change under you.</p>
+    <p class="doc-section-desc">This is tested, not only claimed. A page in the library's test suite is served under this policy, with Trusted Types added, and the tests use every scripted component on it (theme switch, tabs, a modal, a dropdown, the date picker, autocomplete, a tree, a tooltip and a toast), failing on any violation the browser reports. These documentation pages themselves allow inline scripts and styles, because their examples are written inline so you can read them; the library does not need that.</p>
+  </div>
+
+  <div id="csp-inline-scripts" class="doc-subsection">
+    <h2 class="doc-subsection-title">Your startup call</h2>
+    <p class="doc-section-desc">The library itself needs no inline script, but the examples in these docs often show one, such as <code>&lt;script&gt;WebziconUI.observe(document.body);&lt;/script&gt;</code>. Under <code>script-src 'self'</code>, move that line into one of your own script files, or give the inline script a nonce your server generates for each response and list the same nonce in the policy. The same applies to an <code>onclick="…"</code> attribute: attach the listener from a script file instead.</p>
+  </div>
+
+  <div id="csp-style-attributes" class="doc-subsection">
+    <h2 class="doc-subsection-title">Style attributes in your markup</h2>
+    <p class="doc-section-desc">A policy without <code>'unsafe-inline'</code> in <code>style-src</code> blocks <code>style="…"</code> attributes written in the HTML. A few components take a value that way, such as the progress bar's fill, written as <code>style="--progress:62"</code>. You have two choices. Set the value from a script with <code>element.style.setProperty('--progress', 62)</code>, which a policy never blocks, because it goes through the style API rather than through markup; this is also how the library sets every style it writes. Or allow style attributes alone with <code>style-src-attr 'unsafe-inline'</code>, which lets attributes through while still blocking injected <code>&lt;style&gt;</code> elements. The second is a much smaller grant than <code>'unsafe-inline'</code> for all styles.</p>
+  </div>
+
+  <div id="csp-trusted-types" class="doc-subsection">
+    <h2 class="doc-subsection-title">Trusted Types</h2>
+    <p class="doc-section-desc">Trusted Types is a stricter policy, <code>require-trusted-types-for 'script'</code>, under which the browser refuses to turn a plain string into HTML. The library's script builds every element it adds with <code>document.createElement</code> and sets text with <code>textContent</code>; it never uses <code>innerHTML</code>, <code>outerHTML</code>, <code>insertAdjacentHTML</code> or <code>eval</code>. So it runs under Trusted Types without a policy of its own, and text you pass to it, such as a toast message or a confirmation title, is always shown as text and never interpreted as markup.</p>
+  </div>
+</section>
+
+
+
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/content-security-policy.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Content%20Security%20Policy&amp;body=Page%3A%20Content%20Security%20Policy%20(%3Fpage%3Dcontent-security-policy)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fcontent-security-policy.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=browser-support">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Browser Support</span>
+      <span class="doc-pager-group">Guides</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=troubleshooting">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Troubleshooting</span>
+      <span class="doc-pager-group">Guides</span>
+    </a>
+</nav>
+</div>

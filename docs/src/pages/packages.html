@@ -1,0 +1,143 @@
+<section id="packages" class="doc-section">
+  <h2 class="doc-section-title">Packages</h2>
+  <p class="doc-section-desc">The library ships two ways. The all-in-one files, <code>webzicon-ui.css</code> and <code>webzicon-ui.js</code>, carry every component. The <code>packages/</code> folder holds the same library split up: a core with the themes and the components almost every application uses, and optional packages for the rest, each a stylesheet, a script or both. A page that loads core and only the packages it uses gets exactly the same result as the all-in-one files, and the test suite checks that element by element.</p>
+  <p class="doc-section-desc">This page lists every package, what it holds and what it weighs. Tick the components a page uses below, and it tells you which packages to load, in what order, and what they add up to. Every size here is measured by the build from the files it ships, minified and gzipped the way a server sends them, so none of them can go stale.</p>
+
+  <div id="pkg-pick" class="doc-subsection">
+    <h2 class="doc-subsection-title">Pick what a page uses</h2>
+    <p class="doc-section-desc">Tick the components on one page of your app. The panel beside the list stays in view as you scroll, and shows the packages they need, with core always first and any package another one depends on loaded before it, and the tags to paste into the page. A component whose page takes some variants from another package brings that package too, so everything on its docs page works. The optional <code>theme.js</code>, which remembers the theme, is separate from the packages; see <a href="install.html">Installation</a>.</p>
+    <div class="doc-pkg-picker">
+      <div class="doc-pkg-choose">
+        <div class="doc-pkg-tools">
+          <input type="search" class="form-input" id="doc-pkg-filter" placeholder="Filter components" aria-label="Filter components" autocomplete="off">
+          <button type="button" class="btn btn-secondary" id="doc-pkg-clear">Clear</button>
+        </div>
+        <div id="doc-pkg-list" class="doc-pkg-list" role="group" aria-label="Components on the page"></div>
+      </div>
+      <div class="doc-pkg-result">
+        <p class="doc-pkg-total" id="doc-pkg-total" aria-live="polite"></p>
+        <ol class="doc-pkg-needed" id="doc-pkg-needed" aria-label="Packages to load, in order"></ol>
+        <div class="doc-code-block doc-pkg-tags">
+          <div class="doc-code-block-header"><span class="doc-code-block-label">Tags to paste</span></div>
+          <pre id="doc-pkg-tags" data-code-language="html" data-sample="keep"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pkg-all" class="doc-subsection">
+    <h2 class="doc-subsection-title">Every package</h2>
+    <p class="doc-section-desc">Each package with its two files, minified and gzipped, and how many components it holds. Select a package to see its components and what's inside it. Load core first and then the packages a page needs, in any order, except that a package that needs another comes after it. The scripts follow the same rule.</p>
+    {{PACKAGE_SUMMARY}}
+  </div>
+
+  <div id="pkg-sizes" class="doc-subsection">
+    <h2 class="doc-subsection-title">What the sizes mean</h2>
+    <p class="doc-section-desc">Size matters most on the first visit. With the long cache headers a static host sends for versioned files, a returning visitor's browser keeps the files and doesn't download them again. Browsers keep a separate cache for each site, though, so a visitor who has the same file from someone else's site still downloads yours once.</p>
+    <p class="doc-section-desc">Script costs a little on every visit, cached or not, because the browser still reads and runs it each time a page loads, and that's noticeable on an inexpensive phone. A stylesheet holds up the first paint, since the page can't draw until it arrives. Both are good reasons to load only what a page uses, and splitting into several small files costs little on a modern server, which sends them over one connection.</p>
+    <p class="doc-section-desc">The sizes of a package's parts below are estimates. Each part is minified and gzipped on its own, and the package's real size is shared out in proportion, because gzip compresses a whole file better than its pieces. The parts add up to the real size, but no single part is exact. The size of every shipped file has a budget the test suite enforces, so the library can't grow without anyone noticing.</p>
+  </div>
+
+  {{PACKAGE_SECTIONS}}
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var DATA = {{PACKAGE_DATA}};
+    var list = document.getElementById('doc-pkg-list');
+    var filter = document.getElementById('doc-pkg-filter');
+    var total = document.getElementById('doc-pkg-total');
+    var needed = document.getElementById('doc-pkg-needed');
+    var tags = document.getElementById('doc-pkg-tags');
+    if (!list) return;
+    var byId = {};
+    DATA.packages.forEach(function (p) { byId[p.id] = p; });
+    var kb = function (bytes) { var k = bytes / 1024; return (k < 10 ? k.toFixed(1) : k.toFixed(0)) + ' KB'; };
+
+    /* one fieldset per sidebar group, a checkbox per component */
+    var groups = [];
+    DATA.components.forEach(function (c) {
+      if (groups.indexOf(c.group) < 0) groups.push(c.group);
+    });
+    groups.forEach(function (g) {
+      var set = document.createElement('fieldset');
+      set.className = 'doc-pkg-group';
+      var legend = document.createElement('legend');
+      legend.textContent = g;
+      set.appendChild(legend);
+      DATA.components.filter(function (c) { return c.group === g; }).forEach(function (c) {
+        var label = document.createElement('label');
+        label.className = 'form-checkbox-label';
+        var box = document.createElement('input');
+        box.type = 'checkbox';
+        box.className = 'form-checkbox';
+        box.value = c.slug;
+        label.appendChild(box);
+        label.appendChild(document.createTextNode(' ' + c.title + ' '));
+        var pkg = document.createElement('span');
+        pkg.className = 'doc-pkg-of';
+        pkg.textContent = c.package === 'core' ? 'core' : c.package;
+        label.appendChild(pkg);
+        set.appendChild(label);
+      });
+      list.appendChild(set);
+    });
+
+    function update() {
+      var want = { core: true };
+      list.querySelectorAll('input:checked').forEach(function (box) {
+        var c = DATA.components.filter(function (x) { return x.slug === box.value; })[0];
+        [c.package].concat(c.alsoUses).forEach(function (id) { want[id] = true; });
+      });
+      /* a package brings the ones it needs */
+      var grew = true;
+      while (grew) {
+        grew = false;
+        Object.keys(want).forEach(function (id) {
+          (byId[id].requires || []).forEach(function (r) { if (!want[r]) { want[r] = true; grew = true; } });
+        });
+      }
+      var chosen = DATA.packages.filter(function (p) { return want[p.id]; });
+      var sum = chosen.reduce(function (n, p) { return n + p.css + p.js; }, 0);
+      var picked = list.querySelectorAll('input:checked').length;
+      total.textContent = (picked ? picked + (picked === 1 ? ' component' : ' components') : 'Core alone') + ': '
+        + chosen.length + (chosen.length === 1 ? ' package, ' : ' packages, ') + kb(sum) + ' minified and gzipped, against '
+        + kb(DATA.bundle) + ' for the all-in-one files.';
+      needed.textContent = '';
+      chosen.forEach(function (p) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = '#pkg-' + p.id;
+        a.textContent = p.title;
+        li.appendChild(a);
+        li.appendChild(document.createTextNode(' ' + kb(p.css + p.js)));
+        needed.appendChild(li);
+      });
+      var lines = chosen.filter(function (p) { return p.css; }).map(function (p) { return '<link rel="stylesheet" href="css/webzicon-' + p.id + '.min.css">'; })
+        .concat(chosen.filter(function (p) { return p.js; }).map(function (p) { return '<script src="js/webzicon-' + p.id + '.min.js"><\/script>'; }));
+      tags.textContent = lines.join('\n');
+      /* new text, so clear the marker that says it was highlighted already */
+      tags.removeAttribute('data-highlighted');
+      if (window.WebziconUI && WebziconUI.codeBlock) WebziconUI.codeBlock.highlight(tags, 'html');
+    }
+
+    list.addEventListener('change', update);
+    filter.addEventListener('input', function () {
+      var q = filter.value.trim().toLowerCase();
+      list.querySelectorAll('.doc-pkg-group').forEach(function (set) {
+        var any = false;
+        set.querySelectorAll('label').forEach(function (label) {
+          var show = !q || label.textContent.toLowerCase().indexOf(q) >= 0;
+          label.hidden = !show;
+          if (show) any = true;
+        });
+        set.hidden = !any;
+      });
+    });
+    document.getElementById('doc-pkg-clear').addEventListener('click', function () {
+      list.querySelectorAll('input:checked').forEach(function (box) { box.checked = false; });
+      update();
+    });
+    update();
+  });
+</script>

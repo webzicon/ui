@@ -1,0 +1,1171 @@
+<div class="doc-content" data-slug="buttons" data-title="Buttons">
+  <h1 class="sr-only" tabindex="-1">Buttons — Webzicon UI documentation</h1>
+<!-- ============================================================ -->
+<!--  BUTTONS                                                     -->
+<!-- ============================================================ -->
+<section id="buttons" class="doc-section">
+  <h2 class="doc-section-title">Buttons</h2>
+  <p class="doc-requires"><span class="badge badge-gray">JS optional</span><span>Works with the stylesheet alone; <code>webzicon-ui.js</code> adds <code>data-wz-toggle</code>. Only the toggle variant (data-wz-toggle) needs it.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. Some variants on this page come from <a href="?page=packages#pkg-theming">Theming extras</a> (<code>webzicon-theming</code>). The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">Buttons use the base class <code>.btn</code> combined with a variant class for color and an optional size class. They work on <code>&lt;button&gt;</code>, <code>&lt;a&gt;</code>, and <code>&lt;input type="submit"&gt;</code> elements.</p>
+
+  <div id="buttons-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a button for an action: saving, submitting a form, opening a dialog, deleting a record. Give each view one <code>.btn-primary</code> for its main action and use quieter variants for the rest.</p>
+    <p class="doc-section-desc">When activating it takes the user to another page, write a <a href="?page=links">link</a> instead, even if it looks like a button. For an on or off state that applies at once, use the toggle button below. For a choice among a few options, use a <a href="?page=button-group">segmented button group</a>, and when several related actions would crowd the screen, gather them in an <a href="?page=menu">action menu or split button</a>.</p>
+  </div>
+
+  <div id="btn-variants" class="doc-subsection">
+    <h2 class="doc-subsection-title">Variants</h2>
+    <p class="doc-section-desc">A variant says how much weight an action carries. Primary is the one main action in a view, and secondary and outline sit beside it. Danger marks an action that deletes something or cannot be undone, success a positive confirmation such as Approve, and warning an action that needs care. Ghost and link are the quietest: ghost for dense rows of actions, link for an action inside running text.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Every variant</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="demo-row">
+          <button type="button" class="btn btn-primary">Primary</button>
+          <button type="button" class="btn btn-secondary">Secondary</button>
+          <button type="button" class="btn btn-danger">Danger</button>
+          <button type="button" class="btn btn-success">Success</button>
+          <button type="button" class="btn btn-warning">Warning</button>
+          <button type="button" class="btn btn-outline">Outline</button>
+          <button type="button" class="btn btn-outline-primary">Outline Primary</button>
+          <button type="button" class="btn btn-ghost">Ghost</button>
+          <button type="button" class="btn btn-link">Link</button>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="demo-row"&gt;
+  &lt;button type="button" class="btn btn-primary"&gt;Primary&lt;/button&gt;
+  &lt;button type="button" class="btn btn-secondary"&gt;Secondary&lt;/button&gt;
+  &lt;button type="button" class="btn btn-danger"&gt;Danger&lt;/button&gt;
+  &lt;button type="button" class="btn btn-success"&gt;Success&lt;/button&gt;
+  &lt;button type="button" class="btn btn-warning"&gt;Warning&lt;/button&gt;
+  &lt;button type="button" class="btn btn-outline"&gt;Outline&lt;/button&gt;
+  &lt;button type="button" class="btn btn-outline-primary"&gt;Outline Primary&lt;/button&gt;
+  &lt;button type="button" class="btn btn-ghost"&gt;Ghost&lt;/button&gt;
+  &lt;button type="button" class="btn btn-link"&gt;Link&lt;/button&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="btn-main-action" class="doc-subsection">
+    <h2 class="doc-subsection-title">One main action</h2>
+    <p class="doc-section-desc">Here is how the variants work together at the foot of an order. Mark shipped is what you came to do, so it is the only filled button. Save draft is an outline button beside it. Cancel order is a ghost button set apart on the other side, so it is never pressed by mistake on the way to the main action. It is destructive, so it asks first, and the red <code>.btn-danger</code> appears in the dialog where the choice is actually made.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Order footer</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="split" style="flex-wrap:wrap;" id="doc-btn-footer">
+          <button type="button" class="btn btn-ghost" value="cancel">Cancel order</button>
+          <div class="cluster">
+            <button type="button" class="btn btn-outline" value="draft">Save draft</button>
+            <button type="button" class="btn btn-primary" value="ship">Mark shipped</button>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="split" style="flex-wrap:wrap;" id="doc-btn-footer"&gt;
+  &lt;button type="button" class="btn btn-ghost" value="cancel"&gt;Cancel order&lt;/button&gt;
+  &lt;div class="cluster"&gt;
+    &lt;button type="button" class="btn btn-outline" value="draft"&gt;Save draft&lt;/button&gt;
+    &lt;button type="button" class="btn btn-primary" value="ship"&gt;Mark shipped&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+var footer = document.getElementById('doc-btn-footer');
+if (footer) {
+  footer.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.value === 'ship') WebziconUI.toast.show('WZ-2026-0047 marked shipped', { variant: 'success' });
+    else if (b.value === 'draft') WebziconUI.toast.show('Draft of WZ-2026-0047 saved');
+    else WebziconUI.confirm({
+      title: 'Cancel WZ-2026-0047?',
+      message: 'Leila Ahmed is told, and her payment is refunded. This can’t be undone.',
+      confirmLabel: 'Cancel order',
+      cancelLabel: 'Keep it',
+      variant: 'danger',
+    }).then(function (yes) {
+      if (yes) WebziconUI.toast.show('WZ-2026-0047 canceled');
+    });
+  });
+}
+var phone = document.getElementById('doc-btn-phone');
+if (phone) {
+  phone.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (b) WebziconUI.toast.show(b.classList.contains('btn-primary') ? 'WZ-2026-0047 marked shipped' : 'Printing the packing slip and label');
+  });
+}
+var tools = document.getElementById('doc-btn-tools');
+if (tools) {
+  var said = { print: 'Printing the packing slip', edit: 'Editing WZ-2026-0047', close: 'Back to the order list' };
+  tools.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.value !== 'delete') { WebziconUI.toast.show(said[b.value]); return; }
+    WebziconUI.confirm({
+      title: 'Delete WZ-2026-0047?',
+      message: 'The order and its history are removed for good.',
+      confirmLabel: 'Delete order',
+      cancelLabel: 'Keep it',
+      variant: 'danger',
+    }).then(function (yes) {
+      if (yes) WebziconUI.toast.show('WZ-2026-0047 deleted');
+    });
+  });
+}
+var save = document.getElementById('doc-btn-save');
+if (save &amp;&amp; status) {
+  save.addEventListener('click', function () {
+    if (save.getAttribute('aria-busy') === 'true') return;
+    save.setAttribute('aria-busy', 'true');
+    save.setAttribute('aria-disabled', 'true');
+    status.textContent = 'Saving order WZ-2026-0047…';
+    setTimeout(function () {
+      save.removeAttribute('aria-busy');
+      save.removeAttribute('aria-disabled');
+      status.textContent = 'Order WZ-2026-0047 saved.';
+    }, 1500);
+  });
+}
+var archived = document.getElementById('doc-btn-archived');
+var table = document.getElementById('doc-btn-archived-table');
+var count = document.getElementById('doc-btn-archived-count');
+if (archived &amp;&amp; table &amp;&amp; count) {
+  archived.addEventListener('webzicon:toggle-change', function (e) {
+    var rows = table.querySelectorAll('tbody tr[data-archived]');
+    rows.forEach(function (tr) { tr.hidden = !e.detail.pressed; });
+    var all = table.querySelectorAll('tbody tr').length;
+    count.textContent = e.detail.pressed
+      ? all + ' orders shown, ' + rows.length + ' of them archived'
+      : (all - rows.length) + ' orders shown';
+  });
+}
+var format = document.getElementById('doc-btn-format');
+if (format &amp;&amp; note) {
+  format.addEventListener('webzicon:toggle-change', function (e) {
+    var b = e.target;
+    if (b.value === 'bold') note.style.fontWeight = e.detail.pressed ? '700' : '';
+    if (b.value === 'italic') note.style.fontStyle = e.detail.pressed ? 'italic' : '';
+  });
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="btn-sizes" class="doc-subsection">
+    <h2 class="doc-subsection-title">Sizes</h2>
+    <p class="doc-section-desc">The default size suits almost everything. Use <code>.btn-sm</code> for buttons inside table rows and dense toolbars, <code>.btn-xs</code> for small inline controls, and <code>.btn-lg</code> for a lone action on an empty state or a landing page. The two small sizes stay at least 24px tall, so they still meet the WCAG 2.5.8 target size.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Four sizes</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="demo-row">
+          <span class="doc-size"><button type="button" class="btn btn-primary btn-xs">Extra small</button><span class="doc-size-tag">btn-xs</span></span>
+          <span class="doc-size"><button type="button" class="btn btn-primary btn-sm">Small</button><span class="doc-size-tag">btn-sm</span></span>
+          <span class="doc-size"><button type="button" class="btn btn-primary">Default</button><span class="doc-size-tag doc-size-default">default</span></span>
+          <span class="doc-size"><button type="button" class="btn btn-primary btn-lg">Large</button><span class="doc-size-tag">btn-lg</span></span>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="demo-row"&gt;
+  &lt;button type="button" class="btn btn-primary btn-xs"&gt;Extra small&lt;/button&gt;
+  &lt;button type="button" class="btn btn-primary btn-sm"&gt;Small&lt;/button&gt;
+  &lt;button type="button" class="btn btn-primary"&gt;Default&lt;/button&gt;
+  &lt;button type="button" class="btn btn-primary btn-lg"&gt;Large&lt;/button&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="btn-full" class="doc-subsection">
+    <h2 class="doc-subsection-title">Full width</h2>
+    <p class="doc-section-desc">Add <code>.btn-block</code> to make a button fill its row. It suits a sign-in form and the main action at the foot of a phone screen, where a wide target is easier to hit with a thumb. A long label wraps onto a second line instead of pushing the page wider. On a wide screen, leave buttons their natural width.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">On a phone</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-phone-frame">
+          <div class="stack-sm" id="doc-btn-phone">
+            <p style="margin:0;"><strong>WZ-2026-0047</strong> for Leila Ahmed, $1,240.00</p>
+            <button type="button" class="btn btn-primary btn-block">Mark shipped</button>
+            <button type="button" class="btn btn-outline btn-block">Print the packing slip and the shipping label</button>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-phone-frame"&gt;
+  &lt;div class="stack-sm" id="doc-btn-phone"&gt;
+    &lt;p style="margin:0;"&gt;&lt;strong&gt;WZ-2026-0047&lt;/strong&gt; for Leila Ahmed, $1,240.00&lt;/p&gt;
+    &lt;button type="button" class="btn btn-primary btn-block"&gt;Mark shipped&lt;/button&gt;
+    &lt;button type="button" class="btn btn-outline btn-block"&gt;Print the packing slip and the shipping label&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+if (footer) {
+  footer.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.value === 'ship') WebziconUI.toast.show('WZ-2026-0047 marked shipped', { variant: 'success' });
+    else if (b.value === 'draft') WebziconUI.toast.show('Draft of WZ-2026-0047 saved');
+    else WebziconUI.confirm({
+      title: 'Cancel WZ-2026-0047?',
+      message: 'Leila Ahmed is told, and her payment is refunded. This can’t be undone.',
+      confirmLabel: 'Cancel order',
+      cancelLabel: 'Keep it',
+      variant: 'danger',
+    }).then(function (yes) {
+      if (yes) WebziconUI.toast.show('WZ-2026-0047 canceled');
+    });
+  });
+}
+var phone = document.getElementById('doc-btn-phone');
+if (phone) {
+  phone.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (b) WebziconUI.toast.show(b.classList.contains('btn-primary') ? 'WZ-2026-0047 marked shipped' : 'Printing the packing slip and label');
+  });
+}
+var tools = document.getElementById('doc-btn-tools');
+if (tools) {
+  var said = { print: 'Printing the packing slip', edit: 'Editing WZ-2026-0047', close: 'Back to the order list' };
+  tools.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.value !== 'delete') { WebziconUI.toast.show(said[b.value]); return; }
+    WebziconUI.confirm({
+      title: 'Delete WZ-2026-0047?',
+      message: 'The order and its history are removed for good.',
+      confirmLabel: 'Delete order',
+      cancelLabel: 'Keep it',
+      variant: 'danger',
+    }).then(function (yes) {
+      if (yes) WebziconUI.toast.show('WZ-2026-0047 deleted');
+    });
+  });
+}
+var save = document.getElementById('doc-btn-save');
+if (save &amp;&amp; status) {
+  save.addEventListener('click', function () {
+    if (save.getAttribute('aria-busy') === 'true') return;
+    save.setAttribute('aria-busy', 'true');
+    save.setAttribute('aria-disabled', 'true');
+    status.textContent = 'Saving order WZ-2026-0047…';
+    setTimeout(function () {
+      save.removeAttribute('aria-busy');
+      save.removeAttribute('aria-disabled');
+      status.textContent = 'Order WZ-2026-0047 saved.';
+    }, 1500);
+  });
+}
+var archived = document.getElementById('doc-btn-archived');
+var table = document.getElementById('doc-btn-archived-table');
+var count = document.getElementById('doc-btn-archived-count');
+if (archived &amp;&amp; table &amp;&amp; count) {
+  archived.addEventListener('webzicon:toggle-change', function (e) {
+    var rows = table.querySelectorAll('tbody tr[data-archived]');
+    rows.forEach(function (tr) { tr.hidden = !e.detail.pressed; });
+    var all = table.querySelectorAll('tbody tr').length;
+    count.textContent = e.detail.pressed
+      ? all + ' orders shown, ' + rows.length + ' of them archived'
+      : (all - rows.length) + ' orders shown';
+  });
+}
+var format = document.getElementById('doc-btn-format');
+if (format &amp;&amp; note) {
+  format.addEventListener('webzicon:toggle-change', function (e) {
+    var b = e.target;
+    if (b.value === 'bold') note.style.fontWeight = e.detail.pressed ? '700' : '';
+    if (b.value === 'italic') note.style.fontStyle = e.detail.pressed ? 'italic' : '';
+  });
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="btn-icons" class="doc-subsection">
+    <h2 class="doc-subsection-title">With icons</h2>
+    <p class="doc-section-desc">Put an icon before the label, inside the button. The <code>.btn</code> class lays its contents out in a row with a gap and sizes the icon to the text, so they line up without extra classes. Hide the icon from screen readers with <code>aria-hidden="true"</code>, since the label already says what the button does. Any variant and size takes an icon the same way.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Icon and label</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="demo-row">
+          <button type="button" class="btn btn-primary"><span class="icon icon-add" aria-hidden="true"></span>New order</button>
+          <button type="button" class="btn btn-outline"><span class="icon icon-export" aria-hidden="true"></span>Export</button>
+          <button type="button" class="btn btn-danger btn-sm"><span class="icon icon-delete" aria-hidden="true"></span>Delete</button>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="demo-row"&gt;
+  &lt;button type="button" class="btn btn-primary"&gt;&lt;span class="icon icon-add" aria-hidden="true"&gt;&lt;/span&gt;New order&lt;/button&gt;
+  &lt;button type="button" class="btn btn-outline"&gt;&lt;span class="icon icon-export" aria-hidden="true"&gt;&lt;/span&gt;Export&lt;/button&gt;
+  &lt;button type="button" class="btn btn-danger btn-sm"&gt;&lt;span class="icon icon-delete" aria-hidden="true"&gt;&lt;/span&gt;Delete&lt;/button&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="btn-icon-only" class="doc-subsection">
+    <h2 class="doc-subsection-title">Icon buttons</h2>
+    <p class="doc-section-desc">For an action shown as an icon alone, such as in a toolbar or a close button, use <code>.btn-icon</code> instead of <code>.btn</code>, and add <code>.btn-sm</code> for a smaller one. An icon has no visible name, so give each button an <code>aria-label</code>, and a <a href="?page=tooltip">tooltip</a> that shows the same name to sighted people when they point at it or tab to it.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Order toolbar</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="cluster-sm" id="doc-btn-tools">
+          <button type="button" class="btn-icon" value="print" aria-label="Print" data-tooltip-title="Print" data-tooltip="The packing slip for this order"><span class="icon icon-print" aria-hidden="true"></span></button>
+          <button type="button" class="btn-icon" value="edit" aria-label="Edit" data-tooltip-title="Edit" data-tooltip="Change the items or the address"><span class="icon icon-edit" aria-hidden="true"></span></button>
+          <button type="button" class="btn-icon" value="delete" aria-label="Delete" data-tooltip-title="Delete" data-tooltip="Remove this order for good"><span class="icon icon-delete" aria-hidden="true"></span></button>
+          <button type="button" class="btn-icon btn-sm" value="close" aria-label="Close" data-tooltip-title="Close" data-tooltip="Back to the order list"><span class="icon icon-close" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="cluster-sm" id="doc-btn-tools"&gt;
+  &lt;button type="button" class="btn-icon" value="print" aria-label="Print" data-tooltip-title="Print" data-tooltip="The packing slip for this order"&gt;&lt;span class="icon icon-print" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+  &lt;button type="button" class="btn-icon" value="edit" aria-label="Edit" data-tooltip-title="Edit" data-tooltip="Change the items or the address"&gt;&lt;span class="icon icon-edit" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+  &lt;button type="button" class="btn-icon" value="delete" aria-label="Delete" data-tooltip-title="Delete" data-tooltip="Remove this order for good"&gt;&lt;span class="icon icon-delete" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+  &lt;button type="button" class="btn-icon btn-sm" value="close" aria-label="Close" data-tooltip-title="Close" data-tooltip="Back to the order list"&gt;&lt;span class="icon icon-close" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+if (footer) {
+  footer.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.value === 'ship') WebziconUI.toast.show('WZ-2026-0047 marked shipped', { variant: 'success' });
+    else if (b.value === 'draft') WebziconUI.toast.show('Draft of WZ-2026-0047 saved');
+    else WebziconUI.confirm({
+      title: 'Cancel WZ-2026-0047?',
+      message: 'Leila Ahmed is told, and her payment is refunded. This can’t be undone.',
+      confirmLabel: 'Cancel order',
+      cancelLabel: 'Keep it',
+      variant: 'danger',
+    }).then(function (yes) {
+      if (yes) WebziconUI.toast.show('WZ-2026-0047 canceled');
+    });
+  });
+}
+var phone = document.getElementById('doc-btn-phone');
+if (phone) {
+  phone.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (b) WebziconUI.toast.show(b.classList.contains('btn-primary') ? 'WZ-2026-0047 marked shipped' : 'Printing the packing slip and label');
+  });
+}
+var tools = document.getElementById('doc-btn-tools');
+if (tools) {
+  var said = { print: 'Printing the packing slip', edit: 'Editing WZ-2026-0047', close: 'Back to the order list' };
+  tools.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.value !== 'delete') { WebziconUI.toast.show(said[b.value]); return; }
+    WebziconUI.confirm({
+      title: 'Delete WZ-2026-0047?',
+      message: 'The order and its history are removed for good.',
+      confirmLabel: 'Delete order',
+      cancelLabel: 'Keep it',
+      variant: 'danger',
+    }).then(function (yes) {
+      if (yes) WebziconUI.toast.show('WZ-2026-0047 deleted');
+    });
+  });
+}
+var save = document.getElementById('doc-btn-save');
+if (save &amp;&amp; status) {
+  save.addEventListener('click', function () {
+    if (save.getAttribute('aria-busy') === 'true') return;
+    save.setAttribute('aria-busy', 'true');
+    save.setAttribute('aria-disabled', 'true');
+    status.textContent = 'Saving order WZ-2026-0047…';
+    setTimeout(function () {
+      save.removeAttribute('aria-busy');
+      save.removeAttribute('aria-disabled');
+      status.textContent = 'Order WZ-2026-0047 saved.';
+    }, 1500);
+  });
+}
+var archived = document.getElementById('doc-btn-archived');
+var table = document.getElementById('doc-btn-archived-table');
+var count = document.getElementById('doc-btn-archived-count');
+if (archived &amp;&amp; table &amp;&amp; count) {
+  archived.addEventListener('webzicon:toggle-change', function (e) {
+    var rows = table.querySelectorAll('tbody tr[data-archived]');
+    rows.forEach(function (tr) { tr.hidden = !e.detail.pressed; });
+    var all = table.querySelectorAll('tbody tr').length;
+    count.textContent = e.detail.pressed
+      ? all + ' orders shown, ' + rows.length + ' of them archived'
+      : (all - rows.length) + ' orders shown';
+  });
+}
+var format = document.getElementById('doc-btn-format');
+if (format &amp;&amp; note) {
+  format.addEventListener('webzicon:toggle-change', function (e) {
+    var b = e.target;
+    if (b.value === 'bold') note.style.fontWeight = e.detail.pressed ? '700' : '';
+    if (b.value === 'italic') note.style.fontStyle = e.detail.pressed ? 'italic' : '';
+  });
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="btn-states" class="doc-subsection">
+    <h2 class="doc-subsection-title">Disabled and busy</h2>
+    <p class="doc-section-desc">The <code>disabled</code> attribute dims a button and takes it out of the tab order, which suits an action that does not apply at all. When people need to learn why they cannot use it yet, set <code>aria-disabled="true"</code> instead. The button looks the same, but it stays focusable and keeps its tooltip, so it can explain what is missing. Your script then ignores its clicks.</p>
+    <p class="doc-section-desc">For an action that takes a moment, set <code>aria-busy="true"</code> while it runs. The library draws a spinner in the text color in place of the leading icon, keeps the label where it is, and stops a second press. Press Save changes to see it.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Save and wait</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack-sm">
+          <div class="cluster" id="doc-btn-states">
+            <button type="button" class="btn btn-primary" id="doc-btn-save"><span class="icon icon-save" aria-hidden="true"></span>Save changes</button>
+            <button type="button" class="btn btn-outline" aria-disabled="true" id="doc-btn-ship" data-tooltip-title="Add tracking first" data-tooltip="An order is marked shipped once it has a tracking number.">Mark shipped</button>
+            <button type="button" class="btn btn-outline" disabled>Refund</button>
+          </div>
+          <p class="form-help" style="margin:0;" role="status" id="doc-btn-status">Order WZ-2026-0047 has unsaved changes.</p>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack-sm"&gt;
+  &lt;div class="cluster" id="doc-btn-states"&gt;
+    &lt;button type="button" class="btn btn-primary" id="doc-btn-save"&gt;&lt;span class="icon icon-save" aria-hidden="true"&gt;&lt;/span&gt;Save changes&lt;/button&gt;
+    &lt;button type="button" class="btn btn-outline" aria-disabled="true" id="doc-btn-ship" data-tooltip-title="Add tracking first" data-tooltip="An order is marked shipped once it has a tracking number."&gt;Mark shipped&lt;/button&gt;
+    &lt;button type="button" class="btn btn-outline" disabled&gt;Refund&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p class="form-help" style="margin:0;" role="status" id="doc-btn-status"&gt;Order WZ-2026-0047 has unsaved changes.&lt;/p&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+if (footer) {
+  footer.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.value === 'ship') WebziconUI.toast.show('WZ-2026-0047 marked shipped', { variant: 'success' });
+    else if (b.value === 'draft') WebziconUI.toast.show('Draft of WZ-2026-0047 saved');
+    else WebziconUI.confirm({
+      title: 'Cancel WZ-2026-0047?',
+      message: 'Leila Ahmed is told, and her payment is refunded. This can’t be undone.',
+      confirmLabel: 'Cancel order',
+      cancelLabel: 'Keep it',
+      variant: 'danger',
+    }).then(function (yes) {
+      if (yes) WebziconUI.toast.show('WZ-2026-0047 canceled');
+    });
+  });
+}
+var phone = document.getElementById('doc-btn-phone');
+if (phone) {
+  phone.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (b) WebziconUI.toast.show(b.classList.contains('btn-primary') ? 'WZ-2026-0047 marked shipped' : 'Printing the packing slip and label');
+  });
+}
+var tools = document.getElementById('doc-btn-tools');
+if (tools) {
+  var said = { print: 'Printing the packing slip', edit: 'Editing WZ-2026-0047', close: 'Back to the order list' };
+  tools.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.value !== 'delete') { WebziconUI.toast.show(said[b.value]); return; }
+    WebziconUI.confirm({
+      title: 'Delete WZ-2026-0047?',
+      message: 'The order and its history are removed for good.',
+      confirmLabel: 'Delete order',
+      cancelLabel: 'Keep it',
+      variant: 'danger',
+    }).then(function (yes) {
+      if (yes) WebziconUI.toast.show('WZ-2026-0047 deleted');
+    });
+  });
+}
+var save = document.getElementById('doc-btn-save');
+var status = document.getElementById('doc-btn-status');
+if (save &amp;&amp; status) {
+  save.addEventListener('click', function () {
+    if (save.getAttribute('aria-busy') === 'true') return;
+    save.setAttribute('aria-busy', 'true');
+    save.setAttribute('aria-disabled', 'true');
+    status.textContent = 'Saving order WZ-2026-0047…';
+    setTimeout(function () {
+      save.removeAttribute('aria-busy');
+      save.removeAttribute('aria-disabled');
+      status.textContent = 'Order WZ-2026-0047 saved.';
+    }, 1500);
+  });
+}
+var archived = document.getElementById('doc-btn-archived');
+var table = document.getElementById('doc-btn-archived-table');
+var count = document.getElementById('doc-btn-archived-count');
+if (archived &amp;&amp; table &amp;&amp; count) {
+  archived.addEventListener('webzicon:toggle-change', function (e) {
+    var rows = table.querySelectorAll('tbody tr[data-archived]');
+    rows.forEach(function (tr) { tr.hidden = !e.detail.pressed; });
+    var all = table.querySelectorAll('tbody tr').length;
+    count.textContent = e.detail.pressed
+      ? all + ' orders shown, ' + rows.length + ' of them archived'
+      : (all - rows.length) + ' orders shown';
+  });
+}
+var format = document.getElementById('doc-btn-format');
+if (format &amp;&amp; note) {
+  format.addEventListener('webzicon:toggle-change', function (e) {
+    var b = e.target;
+    if (b.value === 'bold') note.style.fontWeight = e.detail.pressed ? '700' : '';
+    if (b.value === 'italic') note.style.fontStyle = e.detail.pressed ? 'italic' : '';
+  });
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="btn-recipes" class="doc-subsection">
+    <h2 class="doc-subsection-title">Ready-made recipes</h2>
+    <p class="doc-section-desc">Four looks ship with the library: flat, the default, and three others. Set <code>data-recipe</code> on the <code>&lt;html&gt;</code> element for the whole application, or on any container to scope it. Each card below holds the same four buttons with the same markup; only the recipe differs.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Four recipes</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-recipe-grid">
+        <div class="doc-recipe-demo">
+          <div class="doc-recipe-head">
+            <strong>Flat</strong>
+            <code>no attribute</code>
+          </div>
+          <div class="cluster" data-recipe="flat">
+            <button type="button" class="btn btn-primary">Save changes</button>
+            <button type="button" class="btn btn-secondary">Secondary</button>
+            <button type="button" class="btn btn-danger">Delete</button>
+            <button type="button" class="btn btn-outline">Cancel</button>
+          </div>
+        </div>
+        <div class="doc-recipe-demo">
+          <div class="doc-recipe-head">
+            <strong>Raised</strong>
+            <code>data-recipe="raised"</code>
+          </div>
+          <div class="cluster" data-recipe="raised">
+            <button type="button" class="btn btn-primary">Save changes</button>
+            <button type="button" class="btn btn-secondary">Secondary</button>
+            <button type="button" class="btn btn-danger">Delete</button>
+            <button type="button" class="btn btn-outline">Cancel</button>
+          </div>
+        </div>
+        <div class="doc-recipe-demo">
+          <div class="doc-recipe-head">
+            <strong>Bevel</strong>
+            <code>data-recipe="bevel"</code>
+          </div>
+          <div class="cluster" data-recipe="bevel">
+            <button type="button" class="btn btn-primary">Save changes</button>
+            <button type="button" class="btn btn-secondary">Secondary</button>
+            <button type="button" class="btn btn-danger">Delete</button>
+            <button type="button" class="btn btn-outline">Cancel</button>
+          </div>
+        </div>
+        <div class="doc-recipe-demo">
+          <div class="doc-recipe-head">
+            <strong>Tinted</strong>
+            <code>data-recipe="tinted"</code>
+          </div>
+          <div class="cluster" data-recipe="tinted">
+            <button type="button" class="btn btn-primary">Save changes</button>
+            <button type="button" class="btn btn-secondary">Secondary</button>
+            <button type="button" class="btn btn-danger">Delete</button>
+            <button type="button" class="btn btn-outline">Cancel</button>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-recipe-grid"&gt;
+&lt;div class="doc-recipe-demo"&gt;
+  &lt;div class="doc-recipe-head"&gt;
+    &lt;strong&gt;Flat&lt;/strong&gt;
+    &lt;code&gt;no attribute&lt;/code&gt;
+  &lt;/div&gt;
+  &lt;div class="cluster" data-recipe="flat"&gt;
+    &lt;button type="button" class="btn btn-primary"&gt;Save changes&lt;/button&gt;
+    &lt;button type="button" class="btn btn-secondary"&gt;Secondary&lt;/button&gt;
+    &lt;button type="button" class="btn btn-danger"&gt;Delete&lt;/button&gt;
+    &lt;button type="button" class="btn btn-outline"&gt;Cancel&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="doc-recipe-demo"&gt;
+  &lt;div class="doc-recipe-head"&gt;
+    &lt;strong&gt;Raised&lt;/strong&gt;
+    &lt;code&gt;data-recipe="raised"&lt;/code&gt;
+  &lt;/div&gt;
+  &lt;div class="cluster" data-recipe="raised"&gt;
+    &lt;button type="button" class="btn btn-primary"&gt;Save changes&lt;/button&gt;
+    &lt;button type="button" class="btn btn-secondary"&gt;Secondary&lt;/button&gt;
+    &lt;button type="button" class="btn btn-danger"&gt;Delete&lt;/button&gt;
+    &lt;button type="button" class="btn btn-outline"&gt;Cancel&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="doc-recipe-demo"&gt;
+  &lt;div class="doc-recipe-head"&gt;
+    &lt;strong&gt;Bevel&lt;/strong&gt;
+    &lt;code&gt;data-recipe="bevel"&lt;/code&gt;
+  &lt;/div&gt;
+  &lt;div class="cluster" data-recipe="bevel"&gt;
+    &lt;button type="button" class="btn btn-primary"&gt;Save changes&lt;/button&gt;
+    &lt;button type="button" class="btn btn-secondary"&gt;Secondary&lt;/button&gt;
+    &lt;button type="button" class="btn btn-danger"&gt;Delete&lt;/button&gt;
+    &lt;button type="button" class="btn btn-outline"&gt;Cancel&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="doc-recipe-demo"&gt;
+  &lt;div class="doc-recipe-head"&gt;
+    &lt;strong&gt;Tinted&lt;/strong&gt;
+    &lt;code&gt;data-recipe="tinted"&lt;/code&gt;
+  &lt;/div&gt;
+  &lt;div class="cluster" data-recipe="tinted"&gt;
+    &lt;button type="button" class="btn btn-primary"&gt;Save changes&lt;/button&gt;
+    &lt;button type="button" class="btn btn-secondary"&gt;Secondary&lt;/button&gt;
+    &lt;button type="button" class="btn btn-danger"&gt;Delete&lt;/button&gt;
+    &lt;button type="button" class="btn btn-outline"&gt;Cancel&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Built-in recipes">
+      <table class="doc-prop-table">
+        <thead><tr><th>Recipe</th><th>Attribute</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Flat</strong></td><td><code>no attribute</code></td><td>A solid fill and no border. The default, and the right answer for most interfaces.</td></tr>
+          <tr><td><strong>Raised</strong></td><td><code>data-recipe="raised"</code></td><td>A thick shaded edge along the bottom, so the button reads as a physical key sitting on the surface — the band deepens rather than lifting when you point at it. Every gradient is lit from above. On a colored button it starts from the flat color and shades away from the label (a warning button, with its dark label, lightens toward the top instead), so the label contrast never drops below the one the flat recipe already guarantees; the neutral buttons are measured in CI like the rest. Badges pick up the same shaded lower edge, and alerts lift slightly off the page. Cards lift off the page, and a field sinks into it — the control you press stands out, the one you type into is recessed, which is the pairing the idiom comes from.</td></tr>
+          <tr><td><strong>Bevel</strong></td><td><code>data-recipe="bevel"</code></td><td>A stronger gradient than raised, with a clearly drawn edge and a lifted top highlight — the treatment familiar from developer tools and retail checkouts, where a button is meant to look unmistakably pressable. The border does the work here: it is the thing that separates the button from whatever it sits on, so it stays visible rather than blending in. Badges square off and gain the same drawn edge, and an alert grows a thicker leading edge. Cards and fields square off and take a stronger outline, trading shadow for edge.</td></tr>
+          <tr><td><strong>Tinted</strong></td><td><code>data-recipe="tinted"</code></td><td>A pale fill with the color carried by the text and a matching border, darkening on hover. Quieter than a solid fill, which suits interfaces with a lot of buttons on screen at once. Reuses the soft-background and soft-text pair, so its contrast is already asserted for every theme and accent. It is the quiet option throughout: a badge loses its fill and keeps only its outline, and an alert drops its box for a single colored leading edge. A card sits flat with no outline but keeps its internal dividers, and a field is filled with only its bottom edge drawn — the other common way to build a form.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="doc-section-desc">A recipe covers everything inside the element it is set on, which is what lets one section of an application keep a different look while it is migrated. To make a single button differ, set a knob on it directly, such as <code>style="--btn-radius: 1rem"</code>. For corners, use a <a href="?page=styles#style-corners">corner class</a> instead: <code>btn btn-primary corner-full</code> gives a pill even where the recipe squares everything off, because the corner classes use fixed values.</p>
+    <p class="doc-section-desc">The built-in recipes are contrast-checked in CI against every theme and accent, and they add no contrast rules of their own. The raised and bevel gradients are lit from above. On a colored button a gradient starts from the flat color and shades away from the label, darker toward the bottom under a white label and lighter toward the top under the dark label of a warning button, so no point of it has less contrast than the flat color. The CI check measures every stop of every variant in every theme, the neutral buttons included. The tinted fill reuses the soft background and soft text pair, which is checked too.</p>
+    <div class="doc-callout doc-callout-info">
+      <div>Recipes flatten under the high-contrast theme. Gradients and inner highlights work against the separation that theme exists to provide, so the shadows and gradients are cleared there and a raised or bevel button renders flat.</div>
+    </div>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Choose from script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">WebziconTheme.setRecipe('raised');   // choose and remember
+WebziconTheme.currentRecipe();       // 'raised'
+WebziconTheme.recipes;               // ['flat', 'raised', 'bevel', 'tinted']</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="btn-recipe" class="doc-subsection">
+    <h2 class="doc-subsection-title">Your own recipe</h2>
+    <p class="doc-section-desc">The variants decide <em>which</em> button something is. A recipe decides how every button is built: flat or gradient, bordered or not, what hover does, whether labels are uppercase. If none of the four suits you, set the knobs yourself. Each is named <code>--btn-&lt;variant&gt;-&lt;part&gt;</code>, where the part is <code>bg</code>, <code>text</code>, <code>border</code> or <code>bg-hover</code>, alongside the shared <code>--btn-radius</code>, <code>--btn-border-width</code>, <code>--btn-font-weight</code>, <code>--btn-letter-spacing</code>, <code>--btn-text-transform</code> and <code>--btn-shadow</code>. Each falls back to the library's own value, so <strong>setting none of them changes nothing</strong>, and a test checks exactly that.</p>
+    <p class="doc-section-desc">Setting knobs means you never override <code>.btn-primary</code> itself. Overriding the library's rules ties you to its selectors, which can change when a component is refactored; the knobs stay put. Set them on <code>&lt;html&gt;</code> for the whole application, or on a container to migrate one section at a time. They work alongside <a href="?page=styles">styles</a> and <a href="?page=themes">themes and accents</a>: a recipe changes how a button is built, while those decide its shape and color.</p>
+    <div class="doc-example-pair">
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Gradient and uppercase</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">CSS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="cluster" style="--btn-radius:var(--radius-md);--btn-font-weight:700;--btn-text-transform:uppercase;--btn-letter-spacing:0.04em;--btn-shadow:inset 0 1px 0 rgb(255 255 255 / 0.25), 0 1px 2px rgb(0 0 0 / 0.2);--btn-primary-bg:linear-gradient(180deg, var(--color-primary), var(--color-primary-hover));--btn-primary-border:color-mix(in srgb, var(--color-primary) 65%, black);--btn-primary-bg-hover:linear-gradient(180deg, var(--color-primary-hover), color-mix(in srgb, var(--color-primary-hover) 80%, black));">
+          <button type="button" class="btn btn-primary">Save changes</button>
+          <button type="button" class="btn btn-outline">Cancel</button>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-code-language="css" data-sample="keep" data-panel="html">.app {
+    --btn-radius: var(--radius-md);
+    --btn-font-weight: 700;
+    --btn-text-transform: uppercase;
+    --btn-letter-spacing: 0.04em;
+    --btn-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 1px 2px rgb(0 0 0 / 0.2);
+
+    --btn-primary-bg: linear-gradient(180deg, var(--color-primary), var(--color-primary-hover));
+    --btn-primary-border: color-mix(in srgb, var(--color-primary) 65%, black);
+    --btn-primary-bg-hover: linear-gradient(180deg, var(--color-primary-hover), color-mix(in srgb, var(--color-primary-hover) 80%, black));
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Pill with a light fill</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">CSS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="cluster" style="--btn-radius:var(--radius-full);--btn-primary-bg:var(--color-primary-soft);--btn-primary-text:var(--color-primary-soft-text);--btn-primary-border:var(--color-primary);--btn-primary-bg-hover:color-mix(in srgb, var(--color-primary-soft) 85%, var(--color-primary));">
+          <button type="button" class="btn btn-primary">Save changes</button>
+          <button type="button" class="btn btn-outline">Cancel</button>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-code-language="css" data-sample="keep" data-panel="html">.app {
+    --btn-radius: var(--radius-full);
+
+    --btn-primary-bg: var(--color-primary-soft);
+    --btn-primary-text: var(--color-primary-soft-text);
+    --btn-primary-border: var(--color-primary);
+    --btn-primary-bg-hover: color-mix(in srgb, var(--color-primary-soft) 85%, var(--color-primary));
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    </div>
+    <div class="doc-callout doc-callout-info">
+      <div>The fills use the <code>background</code> shorthand rather than <code>background-color</code>, so a <code>-bg</code> knob can take a gradient. A gradient is a background image, and assigning one to <code>background-color</code> makes the declaration invalid, which leaves the button transparent with its label lost against the page.</div>
+    </div>
+  </div>
+
+  <div id="btn-recipe-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">What a recipe makes you responsible for</h2>
+    <p class="doc-section-desc">Contrast. The themes and accents the library ships are checked against WCAG ratios on every commit, but a recipe you write can change color, and no test knows about it. That is the same responsibility you take on when you override <code>--color-primary</code>. Watch two traps. A gradient has no single color, so the text has to reach 4.5:1 against its <em>lightest</em> point; the gradient example above starts at the flat color and darkens, which keeps it safe. And <code>--btn-text-transform: uppercase</code> changes what is drawn but not what is read: the accessible name stays as written, though some screen readers spell out short all-caps words, so write the label the way it should be read.</p>
+    <p class="doc-section-desc">The <a href="?page=theme-generator">theme generator</a> measures any pair of colors for you, which is the quickest way to check a recipe before you commit it.</p>
+  </div>
+
+  <div id="buttons-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Buttons are pure CSS, so their meaning comes from your markup. Use a real <code>&lt;button&gt;</code> for an action, which gives you the role, a place in the tab order, and Enter and Space for free, and set <code>type="button"</code> on any button inside a form that should not submit it. An icon-only <code>.btn-icon</code> has no visible text, so give it an <code>aria-label</code> and a tooltip with the same name. For a button that stays pressed, use <code>data-wz-toggle</code> (the script keeps <code>aria-pressed</code> current) or set <code>aria-pressed</code> yourself; the CSS styles <code>.btn[aria-pressed="true"]</code> so the state is visible as well as announced.</p>
+    <p class="doc-section-desc">The CSS gives <code>.btn</code> and <code>.btn-icon</code> a 2px focus ring on <code>:focus-visible</code>, keeps <code>.btn-sm</code> and <code>.btn-xs</code> at least 24px tall for the WCAG 2.5.8 target size, and draws a real border on every <code>.btn</code> in forced-colors mode. Prefer <code>aria-disabled="true"</code> over <code>disabled</code> when the reason matters, because a disabled button cannot be focused, so its tooltip never shows. <code>aria-busy</code> is not announced, so report the outcome of a busy action in a status region, as the example above does. See the <a href="?page=accessibility">accessibility</a> page for the library-wide rules.</p>
+  </div>
+</section>
+
+<section id="toggle-button" class="doc-section">
+  <h2 class="doc-section-title">Toggle Button</h2>
+  <p class="doc-section-desc">A button that stays pressed. Add <code>data-wz-toggle</code> and the library manages <code>aria-pressed</code> and the pressed styling, firing <code>webzicon:toggle-change</code> with the new state. Reach for it when pressing takes effect immediately: bold in an editor, a filter that applies as you click it. When the choice is one of several, use a <a href="?page=button-group">segmented button group</a>; when it only takes effect on submit, use a <a href="?page=checkbox-radio">checkbox</a> or a <a href="?page=switch">switch</a>.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Show archived</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+      <div class="stack" style="width:100%;">
+        <div class="split" style="flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" data-wz-toggle id="doc-btn-archived">Show archived</button>
+          <p class="form-help" style="margin:0;" role="status" id="doc-btn-archived-count">3 orders shown</p>
+        </div>
+        <div class="table-container">
+          <table class="table table-stacked" id="doc-btn-archived-table">
+            <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col" class="table-num">Total</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+                <tr><td data-label="Order" class="text-nowrap">WZ-2026-0047</td><td data-label="Customer">Leila Ahmed</td><td data-label="Total" class="table-num">$1,240.00</td><td data-label="Status"><span class="badge badge-blue badge-dot">Paid</span></td></tr>
+                <tr><td data-label="Order" class="text-nowrap">WZ-2026-0044</td><td data-label="Customer">Rosa Delgado</td><td data-label="Total" class="table-num">$2,075.00</td><td data-label="Status"><span class="badge badge-green badge-dot">Shipped</span></td></tr>
+                <tr data-archived hidden><td data-label="Order" class="text-nowrap">WZ-2026-0031</td><td data-label="Customer">Kate Evans</td><td data-label="Total" class="table-num">$264.00</td><td data-label="Status"><span class="badge badge-gray badge-dot">Archived</span></td></tr>
+                <tr><td data-label="Order" class="text-nowrap">WZ-2026-0040</td><td data-label="Customer">Luis Garcia</td><td data-label="Total" class="table-num">$745.25</td><td data-label="Status"><span class="badge badge-green badge-dot">Shipped</span></td></tr>
+                <tr data-archived hidden><td data-label="Order" class="text-nowrap">WZ-2026-0009</td><td data-label="Customer">Daniel Bishop</td><td data-label="Total" class="table-num">$530.00</td><td data-label="Status"><span class="badge badge-gray badge-dot">Archived</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack" style="width:100%;"&gt;
+  &lt;div class="split" style="flex-wrap:wrap;"&gt;
+    &lt;button type="button" class="btn btn-outline" data-wz-toggle id="doc-btn-archived"&gt;Show archived&lt;/button&gt;
+    &lt;p class="form-help" style="margin:0;" role="status" id="doc-btn-archived-count"&gt;3 orders shown&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="table-container"&gt;
+    &lt;table class="table table-stacked" id="doc-btn-archived-table"&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Order&lt;/th&gt;&lt;th scope="col"&gt;Customer&lt;/th&gt;&lt;th scope="col" class="table-num"&gt;Total&lt;/th&gt;&lt;th scope="col"&gt;Status&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;
+          &lt;tr&gt;&lt;td data-label="Order" class="text-nowrap"&gt;WZ-2026-0047&lt;/td&gt;&lt;td data-label="Customer"&gt;Leila Ahmed&lt;/td&gt;&lt;td data-label="Total" class="table-num"&gt;$1,240.00&lt;/td&gt;&lt;td data-label="Status"&gt;&lt;span class="badge badge-blue badge-dot"&gt;Paid&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;td data-label="Order" class="text-nowrap"&gt;WZ-2026-0044&lt;/td&gt;&lt;td data-label="Customer"&gt;Rosa Delgado&lt;/td&gt;&lt;td data-label="Total" class="table-num"&gt;$2,075.00&lt;/td&gt;&lt;td data-label="Status"&gt;&lt;span class="badge badge-green badge-dot"&gt;Shipped&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr data-archived hidden&gt;&lt;td data-label="Order" class="text-nowrap"&gt;WZ-2026-0031&lt;/td&gt;&lt;td data-label="Customer"&gt;Kate Evans&lt;/td&gt;&lt;td data-label="Total" class="table-num"&gt;$264.00&lt;/td&gt;&lt;td data-label="Status"&gt;&lt;span class="badge badge-gray badge-dot"&gt;Archived&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;td data-label="Order" class="text-nowrap"&gt;WZ-2026-0040&lt;/td&gt;&lt;td data-label="Customer"&gt;Luis Garcia&lt;/td&gt;&lt;td data-label="Total" class="table-num"&gt;$745.25&lt;/td&gt;&lt;td data-label="Status"&gt;&lt;span class="badge badge-green badge-dot"&gt;Shipped&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr data-archived hidden&gt;&lt;td data-label="Order" class="text-nowrap"&gt;WZ-2026-0009&lt;/td&gt;&lt;td data-label="Customer"&gt;Daniel Bishop&lt;/td&gt;&lt;td data-label="Total" class="table-num"&gt;$530.00&lt;/td&gt;&lt;td data-label="Status"&gt;&lt;span class="badge badge-gray badge-dot"&gt;Archived&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+if (footer) {
+  footer.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.value === 'ship') WebziconUI.toast.show('WZ-2026-0047 marked shipped', { variant: 'success' });
+    else if (b.value === 'draft') WebziconUI.toast.show('Draft of WZ-2026-0047 saved');
+    else WebziconUI.confirm({
+      title: 'Cancel WZ-2026-0047?',
+      message: 'Leila Ahmed is told, and her payment is refunded. This can’t be undone.',
+      confirmLabel: 'Cancel order',
+      cancelLabel: 'Keep it',
+      variant: 'danger',
+    }).then(function (yes) {
+      if (yes) WebziconUI.toast.show('WZ-2026-0047 canceled');
+    });
+  });
+}
+var phone = document.getElementById('doc-btn-phone');
+if (phone) {
+  phone.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (b) WebziconUI.toast.show(b.classList.contains('btn-primary') ? 'WZ-2026-0047 marked shipped' : 'Printing the packing slip and label');
+  });
+}
+var tools = document.getElementById('doc-btn-tools');
+if (tools) {
+  var said = { print: 'Printing the packing slip', edit: 'Editing WZ-2026-0047', close: 'Back to the order list' };
+  tools.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.value !== 'delete') { WebziconUI.toast.show(said[b.value]); return; }
+    WebziconUI.confirm({
+      title: 'Delete WZ-2026-0047?',
+      message: 'The order and its history are removed for good.',
+      confirmLabel: 'Delete order',
+      cancelLabel: 'Keep it',
+      variant: 'danger',
+    }).then(function (yes) {
+      if (yes) WebziconUI.toast.show('WZ-2026-0047 deleted');
+    });
+  });
+}
+var save = document.getElementById('doc-btn-save');
+if (save &amp;&amp; status) {
+  save.addEventListener('click', function () {
+    if (save.getAttribute('aria-busy') === 'true') return;
+    save.setAttribute('aria-busy', 'true');
+    save.setAttribute('aria-disabled', 'true');
+    status.textContent = 'Saving order WZ-2026-0047…';
+    setTimeout(function () {
+      save.removeAttribute('aria-busy');
+      save.removeAttribute('aria-disabled');
+      status.textContent = 'Order WZ-2026-0047 saved.';
+    }, 1500);
+  });
+}
+var archived = document.getElementById('doc-btn-archived');
+var table = document.getElementById('doc-btn-archived-table');
+var count = document.getElementById('doc-btn-archived-count');
+if (archived &amp;&amp; table &amp;&amp; count) {
+  archived.addEventListener('webzicon:toggle-change', function (e) {
+    var rows = table.querySelectorAll('tbody tr[data-archived]');
+    rows.forEach(function (tr) { tr.hidden = !e.detail.pressed; });
+    var all = table.querySelectorAll('tbody tr').length;
+    count.textContent = e.detail.pressed
+      ? all + ' orders shown, ' + rows.length + ' of them archived'
+      : (all - rows.length) + ' orders shown';
+  });
+}
+var format = document.getElementById('doc-btn-format');
+if (format &amp;&amp; note) {
+  format.addEventListener('webzicon:toggle-change', function (e) {
+    var b = e.target;
+    if (b.value === 'bold') note.style.fontWeight = e.detail.pressed ? '700' : '';
+    if (b.value === 'italic') note.style.fontStyle = e.detail.pressed ? 'italic' : '';
+  });
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Note formatting</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+      <div class="stack-sm">
+        <div class="cluster-sm" role="group" aria-label="Note formatting" id="doc-btn-format">
+          <button type="button" class="btn-icon" data-wz-toggle value="bold" aria-label="Bold" data-tooltip-title="Bold"><span class="icon icon-bold" aria-hidden="true"></span></button>
+          <button type="button" class="btn-icon" data-wz-toggle aria-pressed="true" value="italic" aria-label="Italic" data-tooltip-title="Italic"><span class="icon icon-italic" aria-hidden="true"></span></button>
+          <button type="button" class="btn-icon" data-wz-toggle disabled aria-label="Heading" data-tooltip-title="Heading"><span class="icon icon-heading-2" aria-hidden="true"></span></button>
+        </div>
+        <p style="margin:0;font-style:italic;" id="doc-btn-note">Leave the parcel with the front desk if no one answers.</p>
+      </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack-sm"&gt;
+  &lt;div class="cluster-sm" role="group" aria-label="Note formatting" id="doc-btn-format"&gt;
+    &lt;button type="button" class="btn-icon" data-wz-toggle value="bold" aria-label="Bold" data-tooltip-title="Bold"&gt;&lt;span class="icon icon-bold" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;button type="button" class="btn-icon" data-wz-toggle aria-pressed="true" value="italic" aria-label="Italic" data-tooltip-title="Italic"&gt;&lt;span class="icon icon-italic" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;button type="button" class="btn-icon" data-wz-toggle disabled aria-label="Heading" data-tooltip-title="Heading"&gt;&lt;span class="icon icon-heading-2" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p style="margin:0;font-style:italic;" id="doc-btn-note"&gt;Leave the parcel with the front desk if no one answers.&lt;/p&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+if (footer) {
+  footer.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.value === 'ship') WebziconUI.toast.show('WZ-2026-0047 marked shipped', { variant: 'success' });
+    else if (b.value === 'draft') WebziconUI.toast.show('Draft of WZ-2026-0047 saved');
+    else WebziconUI.confirm({
+      title: 'Cancel WZ-2026-0047?',
+      message: 'Leila Ahmed is told, and her payment is refunded. This can’t be undone.',
+      confirmLabel: 'Cancel order',
+      cancelLabel: 'Keep it',
+      variant: 'danger',
+    }).then(function (yes) {
+      if (yes) WebziconUI.toast.show('WZ-2026-0047 canceled');
+    });
+  });
+}
+var phone = document.getElementById('doc-btn-phone');
+if (phone) {
+  phone.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (b) WebziconUI.toast.show(b.classList.contains('btn-primary') ? 'WZ-2026-0047 marked shipped' : 'Printing the packing slip and label');
+  });
+}
+var tools = document.getElementById('doc-btn-tools');
+if (tools) {
+  var said = { print: 'Printing the packing slip', edit: 'Editing WZ-2026-0047', close: 'Back to the order list' };
+  tools.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.value !== 'delete') { WebziconUI.toast.show(said[b.value]); return; }
+    WebziconUI.confirm({
+      title: 'Delete WZ-2026-0047?',
+      message: 'The order and its history are removed for good.',
+      confirmLabel: 'Delete order',
+      cancelLabel: 'Keep it',
+      variant: 'danger',
+    }).then(function (yes) {
+      if (yes) WebziconUI.toast.show('WZ-2026-0047 deleted');
+    });
+  });
+}
+var save = document.getElementById('doc-btn-save');
+if (save &amp;&amp; status) {
+  save.addEventListener('click', function () {
+    if (save.getAttribute('aria-busy') === 'true') return;
+    save.setAttribute('aria-busy', 'true');
+    save.setAttribute('aria-disabled', 'true');
+    status.textContent = 'Saving order WZ-2026-0047…';
+    setTimeout(function () {
+      save.removeAttribute('aria-busy');
+      save.removeAttribute('aria-disabled');
+      status.textContent = 'Order WZ-2026-0047 saved.';
+    }, 1500);
+  });
+}
+var archived = document.getElementById('doc-btn-archived');
+var table = document.getElementById('doc-btn-archived-table');
+var count = document.getElementById('doc-btn-archived-count');
+if (archived &amp;&amp; table &amp;&amp; count) {
+  archived.addEventListener('webzicon:toggle-change', function (e) {
+    var rows = table.querySelectorAll('tbody tr[data-archived]');
+    rows.forEach(function (tr) { tr.hidden = !e.detail.pressed; });
+    var all = table.querySelectorAll('tbody tr').length;
+    count.textContent = e.detail.pressed
+      ? all + ' orders shown, ' + rows.length + ' of them archived'
+      : (all - rows.length) + ' orders shown';
+  });
+}
+var format = document.getElementById('doc-btn-format');
+var note = document.getElementById('doc-btn-note');
+if (format &amp;&amp; note) {
+  format.addEventListener('webzicon:toggle-change', function (e) {
+    var b = e.target;
+    if (b.value === 'bold') note.style.fontWeight = e.detail.pressed ? '700' : '';
+    if (b.value === 'italic') note.style.fontStyle = e.detail.pressed ? 'italic' : '';
+  });
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var footer = document.getElementById('doc-btn-footer');
+    if (footer) {
+      footer.addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b) return;
+        if (b.value === 'ship') WebziconUI.toast.show('WZ-2026-0047 marked shipped', { variant: 'success' });
+        else if (b.value === 'draft') WebziconUI.toast.show('Draft of WZ-2026-0047 saved');
+        else WebziconUI.confirm({
+          title: 'Cancel WZ-2026-0047?',
+          message: 'Leila Ahmed is told, and her payment is refunded. This can’t be undone.',
+          confirmLabel: 'Cancel order',
+          cancelLabel: 'Keep it',
+          variant: 'danger',
+        }).then(function (yes) {
+          if (yes) WebziconUI.toast.show('WZ-2026-0047 canceled');
+        });
+      });
+    }
+    var phone = document.getElementById('doc-btn-phone');
+    if (phone) {
+      phone.addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (b) WebziconUI.toast.show(b.classList.contains('btn-primary') ? 'WZ-2026-0047 marked shipped' : 'Printing the packing slip and label');
+      });
+    }
+    var tools = document.getElementById('doc-btn-tools');
+    if (tools) {
+      var said = { print: 'Printing the packing slip', edit: 'Editing WZ-2026-0047', close: 'Back to the order list' };
+      tools.addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b) return;
+        if (b.value !== 'delete') { WebziconUI.toast.show(said[b.value]); return; }
+        WebziconUI.confirm({
+          title: 'Delete WZ-2026-0047?',
+          message: 'The order and its history are removed for good.',
+          confirmLabel: 'Delete order',
+          cancelLabel: 'Keep it',
+          variant: 'danger',
+        }).then(function (yes) {
+          if (yes) WebziconUI.toast.show('WZ-2026-0047 deleted');
+        });
+      });
+    }
+    var save = document.getElementById('doc-btn-save');
+    var status = document.getElementById('doc-btn-status');
+    if (save && status) {
+      save.addEventListener('click', function () {
+        if (save.getAttribute('aria-busy') === 'true') return;
+        save.setAttribute('aria-busy', 'true');
+        save.setAttribute('aria-disabled', 'true');
+        status.textContent = 'Saving order WZ-2026-0047…';
+        setTimeout(function () {
+          save.removeAttribute('aria-busy');
+          save.removeAttribute('aria-disabled');
+          status.textContent = 'Order WZ-2026-0047 saved.';
+        }, 1500);
+      });
+    }
+    var archived = document.getElementById('doc-btn-archived');
+    var table = document.getElementById('doc-btn-archived-table');
+    var count = document.getElementById('doc-btn-archived-count');
+    if (archived && table && count) {
+      archived.addEventListener('webzicon:toggle-change', function (e) {
+        var rows = table.querySelectorAll('tbody tr[data-archived]');
+        rows.forEach(function (tr) { tr.hidden = !e.detail.pressed; });
+        var all = table.querySelectorAll('tbody tr').length;
+        count.textContent = e.detail.pressed
+          ? all + ' orders shown, ' + rows.length + ' of them archived'
+          : (all - rows.length) + ' orders shown';
+      });
+    }
+    var format = document.getElementById('doc-btn-format');
+    var note = document.getElementById('doc-btn-note');
+    if (format && note) {
+      format.addEventListener('webzicon:toggle-change', function (e) {
+        var b = e.target;
+        if (b.value === 'bold') note.style.fontWeight = e.detail.pressed ? '700' : '';
+        if (b.value === 'italic') note.style.fontStyle = e.detail.pressed ? 'italic' : '';
+      });
+    }
+  });
+</script>
+
+<section id="buttons-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">The browser provides these keys, because the component is built on a native element. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Button keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">Activates the focused button. A button with <code>aria-disabled=&quot;true&quot;</code> stays focusable, and the app ignores its press. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">On a toggle button (<code>data-wz-toggle</code>), switches it between pressed and not pressed and updates <code>aria-pressed</code>. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="buttons-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Buttons classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.btn</code></td><td>Component</td><td class="desc">A button; variant and size classes go alongside.</td></tr>
+        <tr><td><code>.btn-icon</code></td><td>Component</td><td class="desc">Square icon-only button — it needs its own accessible name.</td></tr>
+        <tr><td><code>.btn-block</code></td><td>Modifier, with <code>.btn</code></td><td class="desc">Makes the button fill its row, wrapping a long label; for sign-in forms and the main action on a phone.</td></tr>
+        <tr><td><code>.btn-danger</code></td><td>Modifier, with <code>.btn</code></td><td class="desc">Filled in red, for an action that deletes or cannot be undone.</td></tr>
+        <tr><td><code>.btn-ghost</code></td><td>Modifier, with <code>.btn</code></td><td class="desc">No border or fill until hovered; for low-emphasis actions in dense rows.</td></tr>
+        <tr><td><code>.btn-lg</code></td><td>Modifier, with <code>.btn</code></td><td class="desc">Large, for a lone action on a landing or empty state.</td></tr>
+        <tr><td><code>.btn-link</code></td><td>Modifier, with <code>.btn</code></td><td class="desc">Drawn as a text link, with no padding or border, for an action inside running text.</td></tr>
+        <tr><td><code>.btn-outline</code></td><td>Modifier, with <code>.btn</code></td><td class="desc">A border and no fill, the usual choice for secondary actions such as Cancel.</td></tr>
+        <tr><td><code>.btn-outline-primary</code></td><td>Modifier, with <code>.btn</code></td><td class="desc">A border and label in the accent color, with no fill.</td></tr>
+        <tr><td><code>.btn-primary</code></td><td>Modifier, with <code>.btn</code></td><td class="desc">Filled in the accent color, for the one main action in a view.</td></tr>
+        <tr><td><code>.btn-secondary</code></td><td>Modifier, with <code>.btn</code></td><td class="desc">Filled in a quiet gray, for actions beside the primary one.</td></tr>
+        <tr><td><code>.btn-sm</code></td><td>Modifier, with <code>.btn</code></td><td class="desc">Small, still at least 24px tall; also shrinks a .btn-icon.</td></tr>
+        <tr><td><code>.btn-success</code></td><td>Modifier, with <code>.btn</code></td><td class="desc">Filled in green, for a positive confirmation such as Approve.</td></tr>
+        <tr><td><code>.btn-warning</code></td><td>Modifier, with <code>.btn</code></td><td class="desc">Filled in amber with dark text, for an action that needs care.</td></tr>
+        <tr><td><code>.btn-xs</code></td><td>Modifier, with <code>.btn</code></td><td class="desc">Extra small, still at least 24px tall.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="buttons-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="buttons-js-toggle" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.toggle</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-wz-toggle]');
+
+// call it yourself — after adding markup, or to drive it
+WebziconUI.toggle.init(el);
+
+el.addEventListener('webzicon:toggle-change', (event) => {
+    event.detail.pressed;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-wz-toggle</code></td><td>Option</td><td class="desc">Turns the button into a two-state toggle reported through aria-pressed.</td></tr>
+      </tbody>
+    </table>
+    <table class="doc-prop-table">
+      <thead><tr><th>Event</th><th>event.detail</th><th class="desc">When it fires</th></tr></thead>
+      <tbody>
+        <tr><td><code>webzicon:toggle-change</code></td><td><code>pressed</code></td><td class="desc">A toggle button was pressed or released.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/buttons.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Buttons&amp;body=Page%3A%20Buttons%20(%3Fpage%3Dbuttons)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fbuttons.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=button-group">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Button Group</span>
+      <span class="doc-pager-group">Actions</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=copy-button">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Copy Button</span>
+      <span class="doc-pager-group">Actions</span>
+    </a>
+</nav>
+</div>

@@ -1,0 +1,184 @@
+<div class="doc-content" data-slug="react" data-title="React and Other Frameworks">
+  <h1 class="sr-only" tabindex="-1">React and Other Frameworks — Webzicon UI documentation</h1>
+
+<!-- ============================================================ -->
+<!--  REACT GUIDE                                                 -->
+<!-- ============================================================ -->
+<section id="react" class="doc-section">
+  <h2 class="doc-section-title">React</h2>
+  <p class="doc-section-desc">The stylesheet needs nothing special in React: the components are class names, so you write <code>className="btn btn-primary"</code> and you are done. The behavior layer works too, as long as React and the library agree on who owns what. React owns state and renders the markup. The library adds behavior to that markup (focus, keyboard support, positioning, animation) and tells you what happened through <code>webzicon:*</code> events. The same rule carries over to Vue, Svelte and Angular, which the <a href="#react-others">last section</a> covers.</p>
+
+  <div id="react-load" class="doc-subsection">
+    <h2 class="doc-subsection-title">Load it once</h2>
+    <p class="doc-section-desc">Put the stylesheet and <code>theme.js</code> in <code>index.html</code>, not in a component. <code>theme.js</code> has to run before the first paint to apply the reader's saved theme, and a component's effect runs too late for that. Then load <code>webzicon-ui.js</code> and start one observer from your entry module. The observer initializes what is already on the page and then every subtree React adds later, and it tears down every subtree React removes, so most components need no wiring of their own.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">index.html, in the head</span></div>
+      <pre data-sample="keep">&lt;link rel="stylesheet" href="/vendor/webzicon/webzicon-ui.min.css"&gt;
+&lt;script src="/vendor/webzicon/theme.min.js"&gt;&lt;/script&gt;</pre>
+    </div>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">main.tsx, once at startup</span></div>
+      <pre data-sample="keep">import './vendor/webzicon/webzicon-ui.js'; // defines window.WebziconUI
+
+WebziconUI.observe(document.body);</pre>
+    </div>
+    <p class="doc-section-desc">The script is a classic script, not a module, so importing it only runs it for its side effect, which is to define <code>window.WebziconUI</code>. A bundler such as Vite includes it in your bundle like any other file. A plain <code>&lt;script&gt;</code> tag at the end of <code>index.html</code> works just as well. For types, include <code>webzicon-ui.d.ts</code> in your compilation as the <a href="?page=install#install-typescript">Installation page</a> describes; <code>WebziconUI</code> and every event detail are then typed.</p>
+  </div>
+
+  <div id="react-component" class="doc-subsection">
+    <h2 class="doc-subsection-title">One component at a time instead</h2>
+    <p class="doc-section-desc">If you would rather not observe the whole page, initialize each component from an effect and destroy it in the effect's cleanup. <code>init</code> includes the element itself, so you can pass the component's own root. The hook below is the whole pattern.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">useWebzicon.ts</span></div>
+      <pre data-sample="keep">import { useEffect, useRef } from 'react';
+
+export function useWebzicon&lt;T extends HTMLElement&gt;() {
+  const ref = useRef&lt;T&gt;(null);
+  useEffect(() =&gt; {
+    const el = ref.current;
+    if (!el) return;
+    WebziconUI.init(el);
+    return () =&gt; WebziconUI.destroy(el);
+  }, []);
+  return ref;
+}
+
+// const ref = useWebzicon&lt;HTMLDivElement&gt;();
+// &lt;div ref={ref} className="menu" data-menu&gt;…&lt;/div&gt;</pre>
+    </div>
+    <p class="doc-section-desc">One caution. React's <code>StrictMode</code> runs every effect twice in development, so each component is initialized, destroyed and initialized again. <code>destroy</code> removes listeners and timers, but it does not undo markup a component restructured, such as a sortable header's button or a built table of contents. Those components are the ones to leave to the observer, which only reacts to real additions and removals.</p>
+  </div>
+
+  <div id="react-state" class="doc-subsection">
+    <h2 class="doc-subsection-title">State: set it in the markup, hear about it in events</h2>
+    <p class="doc-section-desc">The library keeps component state in ARIA attributes and a few classes, and it reads them back. That means React can own the state outright. Render <code>aria-selected</code> on the current tab, <code>aria-pressed</code> on a pressed toggle and <code>aria-expanded</code> on an open disclosure from your own state, and the library's indicators follow. When the user changes something, the library fires an event, and your handler updates React's state, which renders the new attributes.</p>
+    <p class="doc-section-desc">React's <code>onChange</code>-style props do not receive custom events on ordinary elements, so add the listener in an effect. The events bubble, which lets you listen on the component's root rather than on the exact element that fired.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">Listening for a library event</span></div>
+      <pre data-sample="keep">useEffect(() =&gt; {
+  const el = ref.current;
+  if (!el) return;
+  const onChange = (event: CustomEvent) =&gt; setValue(event.detail.value);
+  el.addEventListener('webzicon:autocomplete-change', onChange);
+  return () =&gt; el.removeEventListener('webzicon:autocomplete-change', onChange);
+}, []);</pre>
+    </div>
+    <p class="doc-section-desc">The <a href="?page=api-index">API and events index</a> lists every event and what its <code>detail</code> carries.</p>
+  </div>
+
+  <div id="react-dialogs" class="doc-subsection">
+    <h2 class="doc-subsection-title">Dialogs, toasts and anything that animates out</h2>
+    <p class="doc-section-desc">A dialog has two owners for one decision. React decides when it should open, and the library closes it when the user presses Escape, clicks the backdrop or uses the close button. Keep a prop such as <code>open</code> as the single source of truth. When it changes, call <code>WebziconUI.modal.open(backdrop)</code> or <code>WebziconUI.modal.close(backdrop)</code>; both accept the backdrop element as well as its id. When the library closes the dialog, its bubbling <code>webzicon:modal-close</code> event tells you, and you set <code>open</code> to false.</p>
+    <p class="doc-section-desc">The markup has to stay mounted until the exit animation has played, or the dialog vanishes mid-fade and focus has nowhere to return. <code>modal.close</code> returns a promise that resolves when the exit is over, so unmount after it resolves. <code>WebziconUI.leave(element)</code> does the same for anything else you are about to remove, such as a card or a panel.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">Modal.tsx, the heart of a controlled dialog</span></div>
+      <pre data-sample="keep">const [mounted, setMounted] = useState(open);
+if (open &amp;&amp; !mounted) setMounted(true);
+
+// React decided: open it, or close it and unmount once the exit has played
+useEffect(() =&gt; {
+  const backdrop = backdropRef.current;
+  if (!backdrop) return;
+  if (open) WebziconUI.modal.open(backdrop);
+  else WebziconUI.modal.close(backdrop).then(() =&gt; setMounted(false));
+}, [open, mounted]);
+
+// The library decided (Escape, backdrop, close button): tell the owner
+useEffect(() =&gt; {
+  const backdrop = backdropRef.current;
+  if (!backdrop) return;
+  const handle = (e: CustomEvent) =&gt; { if (e.target === backdrop) onClose(); };
+  backdrop.addEventListener('webzicon:modal-close', handle);
+  return () =&gt; backdrop.removeEventListener('webzicon:modal-close', handle);
+}, [mounted]);
+
+if (!mounted) return null;
+return createPortal(
+  &lt;div ref={backdropRef} className="modal-backdrop hidden"&gt;
+    &lt;div className="modal"&gt;…&lt;/div&gt;
+  &lt;/div&gt;,
+  document.body,
+);</pre>
+    </div>
+    <p class="doc-section-desc">Toasts and confirmations need no component at all. <code>WebziconUI.toast.show(message, { variant: 'success' })</code> and <code>await WebziconUI.confirm({ … })</code> build their own markup outside React's tree, so you call them from an event handler and React never sees the nodes.</p>
+  </div>
+
+  <div id="react-jsx" class="doc-subsection">
+    <h2 class="doc-subsection-title">JSX attribute pitfalls</h2>
+    <p class="doc-section-desc">Several <code>data-</code> attributes work by being present. React writes <code>data-autocomplete-strict={false}</code> as the string <code>"false"</code>, which still counts as present and turns the option on. Leave the attribute out instead, with <code>data-autocomplete-strict={strict || undefined}</code>. React writes a bare <code>data-modal-close</code> as <code>"true"</code>; the attributes that take an optional value, <code>data-modal-close</code> and <code>data-mega-full</code>, treat <code>"true"</code> as no value, so that is safe. Write <code>className</code>, not <code>class</code>, and pass custom properties through <code>style</code> as an object, such as <code>style={{ '--progress': 62 }}</code>.</p>
+    <p class="doc-section-desc">A framework that owns the app shell renders the resizable drawer's splitter itself, as <code>&lt;div className="shell-splitter shell-splitter-left" /&gt;</code> inside <code>.app-shell</code>, and the script adopts it rather than inserting a node React does not know about. For highlighted code, <code>WebziconUI.codeBlock.tokens(code, language)</code> returns <code>{ text, className }</code> pairs you render yourself, instead of letting the script rewrite an element React owns.</p>
+  </div>
+  <div id="react-others" class="doc-subsection">
+    <h2 class="doc-subsection-title">Vue, Svelte and Angular</h2>
+    <p class="doc-section-desc">The same three rules hold in every framework: load the stylesheet and <code>theme.js</code> in the HTML page, start one observer when the application starts, and let the framework own state while you listen for the library's events. What changes is where each piece goes, and one detail they all share with React: binding <code>false</code> to a <code>data-</code> attribute writes the string <code>"false"</code>, which still turns the option on, so bind <code>null</code> or <code>undefined</code> to leave it out.</p>
+    <h3 class="doc-guide-step">Vue</h3>
+    <p class="doc-section-desc">Start the observer right after <code>mount</code>, and add a listener in <code>onMounted</code> through a template ref, removing it in <code>onBeforeUnmount</code>.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">main.ts and a component</span></div>
+      <pre data-sample="keep">import { createApp } from 'vue';
+import App from './App.vue';
+import './vendor/webzicon/webzicon-ui.js'; // defines window.WebziconUI
+
+createApp(App).mount('#app');
+WebziconUI.observe(document.body);
+
+// In a component's &lt;script setup&gt;, with ref="combo" on the combobox's root
+const combo = ref&lt;HTMLElement | null&gt;(null);
+const onChange = (event: Event) =&gt; { value.value = (event as CustomEvent).detail.value; };
+onMounted(() =&gt; combo.value?.addEventListener('webzicon:autocomplete-change', onChange));
+onBeforeUnmount(() =&gt; combo.value?.removeEventListener('webzicon:autocomplete-change', onChange));</pre>
+    </div>
+    <h3 class="doc-guide-step">Svelte</h3>
+    <p class="doc-section-desc">Start the observer in your entry file. If you would rather wire components one at a time, a Svelte action is the natural fit, because it runs when the element is added and its <code>destroy</code> runs when it goes.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">webzicon.ts, a Svelte action</span></div>
+      <pre data-sample="keep">export function webzicon(node: HTMLElement) {
+  WebziconUI.init(node);
+  return { destroy: () =&gt; WebziconUI.destroy(node) };
+}
+
+// &lt;div use:webzicon class="menu" data-menu&gt;…&lt;/div&gt;</pre>
+    </div>
+    <h3 class="doc-guide-step">Angular</h3>
+    <p class="doc-section-desc">Start the observer after <code>bootstrapApplication</code> resolves. Angular's template syntax reads a colon in an event binding as a target, as in <code>(window:resize)</code>, so add a <code>webzicon:</code> listener in code with <code>Renderer2.listen</code>, which returns the function that removes it. Bind a presence attribute with <code>[attr.data-autocomplete-strict]="strict ? '' : null"</code>, since <code>null</code> removes it.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">main.ts and a component</span></div>
+      <pre data-sample="keep">bootstrapApplication(AppComponent, appConfig)
+  .then(() =&gt; WebziconUI.observe(document.body));
+
+// In the component
+private stop?: () =&gt; void;
+constructor(private renderer: Renderer2, private host: ElementRef&lt;HTMLElement&gt;) {}
+ngAfterViewInit() {
+  this.stop = this.renderer.listen(this.host.nativeElement, 'webzicon:autocomplete-change',
+    (event: CustomEvent) =&gt; { this.value = event.detail.value; });
+}
+ngOnDestroy() { this.stop?.(); }</pre>
+    </div>
+  </div>
+</section>
+
+
+
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/react.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20React%20and%20Other%20Frameworks&amp;body=Page%3A%20React%20and%20Other%20Frameworks%20(%3Fpage%3Dreact)%0ASource%3A%20docs%2Fsrc%2Fpages%2Freact.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=print-styles">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Print Styles</span>
+      <span class="doc-pager-group">Theming &amp; Customization</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=blazor">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Blazor</span>
+      <span class="doc-pager-group">Guides</span>
+    </a>
+</nav>
+</div>

@@ -1,0 +1,160 @@
+<section id="time-picker" class="doc-section">
+  <h2 class="doc-section-title">Time Picker</h2>
+  <p class="doc-section-desc">A filterable list of times, built on the same combobox as the <a href="autocomplete.html">autocomplete</a>, so it shares its keyboard, its sizes and its disabled, read-only and error states. It suits times someone picks from what is on offer, at whatever interval your system actually works to. Typing always works and any typed time is accepted, so the list is a shortcut rather than a gate; a time typed as "930" or "2:30p" is tidied into the list's form when the field is left.</p>
+
+  <div id="time-picker-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use the time picker for a time chosen from what your system offers, such as a pickup slot or a delivery window. Pair it with the <a href="date-picker.html">date picker</a> when the answer is a date and a time.</p>
+    <p class="doc-section-desc">When the time can be anything to the minute and there is no schedule to pick from, a plain <a href="inputs.html">text input</a> with the format in help text is simpler. For choosing from a long list of things other than times, use the <a href="autocomplete.html">autocomplete</a> it is built on.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="tp-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">Typing filters as you go, "2:" narrowing to the two o'clocks, and the arrow keys move through what is left, with <kbd>Enter</kbd> to accept. Set the day's range with <code>data-min</code> and <code>data-max</code> so the list holds only the times you can offer. <code>data-autocomplete-trigger</code> adds a button that opens the list without typing. Leave the field after typing "930" or "2:30p" and it is rewritten as "9:30 AM" or "2:30 PM", so what is submitted is always in one form.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: type 1030, then leave the field</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-tp-pickup">Pickup time at the Portland warehouse</label>
+              <div class="time-picker autocomplete" data-time-picker data-autocomplete-trigger data-min="8:00 AM" data-max="5:00 PM" data-step-minutes="30">
+                <input type="text" id="doc-tp-pickup" class="form-input" placeholder="9:30 AM" aria-describedby="doc-tp-pickup-help">
+              </div>
+              <p class="form-help" id="doc-tp-pickup-help">Between 8:00 AM and 5:00 PM.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="tp-taken" class="doc-subsection">
+      <h2 class="doc-subsection-title">Slots that are taken</h2>
+      <p class="doc-section-desc"><code>data-time-disabled</code> lists times that are already booked. They stay in the list, dimmed and marked "Unavailable", so the shape of the day is clear, but the arrow keys pass over them and they cannot be chosen. A typed time is still accepted, so check it when the form is sent, as you would any other limit.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: open the list</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <div class="form-group">
+              <label class="form-label" for="doc-tp-window">Delivery window starts</label>
+              <div class="time-picker autocomplete" data-time-picker data-autocomplete-trigger data-min="9:00 AM" data-max="3:00 PM" data-step-minutes="60" data-time-disabled="10:00 AM,1:00 PM">
+                <input type="text" id="doc-tp-window" class="form-input" placeholder="9:00 AM" aria-describedby="doc-tp-window-help">
+              </div>
+              <p class="form-help" id="doc-tp-window-help">Two-hour windows; 10:00 AM and 1:00 PM are full.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="tp-interval" class="doc-subsection">
+      <h2 class="doc-subsection-title">Interval and clock</h2>
+      <p class="doc-section-desc"><code>data-step-minutes</code> sets the spacing, and it should match the real granularity of a booking: fifteen minutes for short slots, thirty for standard ones, sixty where the slot is an hour. A five-minute interval across a working day is over a hundred options, which nobody scans. <code>data-time-format="24"</code> lists and writes times on the 24-hour clock, for an audience that reads 14:30 more easily than 2:30 PM.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: every 15 minutes, and the 24-hour clock</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields stack">
+            <div class="form-group">
+              <label class="form-label" for="doc-tp-15">Packing station slot</label>
+              <div class="time-picker autocomplete" data-time-picker data-min="9:00 AM" data-max="12:00 PM" data-step-minutes="15">
+                <input type="text" id="doc-tp-15" class="form-input" placeholder="9:00 AM">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-tp-24">Cutoff for same-day shipping</label>
+              <div class="time-picker autocomplete" data-time-picker data-time-format="24" data-min="12:00" data-max="18:00" data-step-minutes="30">
+                <input type="text" id="doc-tp-24" class="form-input" placeholder="14:00">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="tp-scheduling" class="doc-subsection">
+      <h2 class="doc-subsection-title">With a date</h2>
+      <p class="doc-section-desc">A time on its own is rarely the whole answer. Put the date first and the time second, in that reading order, and group them in a fieldset so the pair is announced as one question. Keep them as two controls rather than one combined field: a date and a time are edited separately, and combining them means a typo in one costs you both.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: book a call back</span></div>
+        <div class="doc-example-preview">
+          <fieldset class="form-fieldset" aria-describedby="doc-tp-call-help">
+            <legend class="form-legend">When should Jordan Reyes call you back?</legend>
+            <p class="form-help" id="doc-tp-call-help">Weekdays between 8:00 AM and 5:00 PM.</p>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="doc-tp-date">Date</label>
+                <div class="date-picker" data-date-picker data-date-disabled="weekends">
+                  <input type="text" id="doc-tp-date" class="form-input" placeholder="mm/dd/yyyy">
+                  <button type="button" class="btn-icon btn-sm date-picker-toggle" aria-label="Choose the call date"></button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="doc-tp-time">Time</label>
+                <div class="time-picker autocomplete" data-time-picker data-autocomplete-trigger data-min="8:00 AM" data-max="5:00 PM" data-step-minutes="30">
+                  <input type="text" id="doc-tp-time" class="form-input" placeholder="9:30 AM">
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tp-states" class="doc-subsection">
+    <h2 class="doc-subsection-title">Sizes and states</h2>
+    <p class="doc-section-desc">Everything the autocomplete does here, the time picker does too: <code>.form-input-sm</code> and <code>.form-input-lg</code> on the field resize it and its button, <code>aria-invalid</code> draws the red border, and a disabled or read-only field opens no list.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: each size, an error and a fixed time</span></div>
+      <div class="doc-example-preview">
+        <div class="form-grid">
+          <div class="stack">
+            <span class="doc-size doc-size-block"><span class="time-picker autocomplete" data-time-picker data-autocomplete-trigger data-min="9:00 AM" data-max="11:00 AM"><input type="text" class="form-input form-input-sm" value="9:30 AM" aria-label="Pickup time, small"></span><span class="doc-size-tag">form-input-sm</span></span>
+            <span class="doc-size doc-size-block"><span class="time-picker autocomplete" data-time-picker data-autocomplete-trigger data-min="9:00 AM" data-max="11:00 AM"><input type="text" class="form-input" value="9:30 AM" aria-label="Pickup time, default"></span><span class="doc-size-tag doc-size-default">default</span></span>
+            <span class="doc-size doc-size-block"><span class="time-picker autocomplete" data-time-picker data-autocomplete-trigger data-min="9:00 AM" data-max="11:00 AM"><input type="text" class="form-input form-input-lg" value="9:30 AM" aria-label="Pickup time, large"></span><span class="doc-size-tag">form-input-lg</span></span>
+          </div>
+          <div class="stack">
+            <div class="form-group">
+              <label class="form-label" for="doc-tp-err">Pickup time</label>
+              <div class="time-picker autocomplete" data-time-picker data-autocomplete-trigger data-min="8:00 AM" data-max="5:00 PM">
+                <input type="text" id="doc-tp-err" class="form-input" value="7:00 PM" aria-invalid="true" aria-describedby="doc-tp-err-msg">
+              </div>
+              <p class="form-error" id="doc-tp-err-msg">The warehouse closes at 5:00 PM. Choose an earlier time.</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-tp-ro">Delivered at</label>
+              <div class="time-picker autocomplete" data-time-picker data-autocomplete-trigger>
+                <input type="text" id="doc-tp-ro" class="form-input" value="2:15 PM" readonly>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="tp-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Because it is a combobox underneath, it follows the APG pattern: the field owns the list, the highlighted option is reported with <code>aria-activedescendant</code>, and focus never leaves the input, so typing continues to work while the list is open. <kbd>Escape</kbd> closes the list without discarding what was typed, and a taken slot is announced as unavailable.</p>
+    <p class="doc-section-desc">Say the range in help text. The list makes the available hours obvious to anyone who opens it, but somebody typing a time straight in has no way to know that four in the afternoon is offered and seven in the evening is not until they are told. Accepting a typed time that falls outside the range is the right behavior for the control, since refusing keystrokes is hostile, so check it when the form is sent and say what the limits are.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Attributes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;label class="form-label" for="pickup"&gt;Pickup time&lt;/label&gt;
+&lt;div class="time-picker autocomplete" data-time-picker data-autocomplete-trigger
+     data-min="8:00 AM" data-max="5:00 PM" data-step-minutes="30"
+     data-time-disabled="10:00 AM,1:00 PM"&gt;
+    &lt;input type="text" id="pickup" class="form-input" placeholder="9:30 AM"&gt;
+&lt;/div&gt;
+
+&lt;!-- data-time-format="24" lists and writes 14:30; a typed "930" or
+     "2:30p" is tidied when the field is left --&gt;</pre></div>
+    </div>
+  </div>
+</section>

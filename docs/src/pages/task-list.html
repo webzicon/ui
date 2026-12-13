@@ -1,0 +1,223 @@
+<section id="task-list" class="doc-section">
+  <h2 class="doc-section-title">Task List</h2>
+  <p class="doc-section-desc">The front page of a long job: every part of it, with its state, so somebody can see the whole shape of the work and pick up where they left off. It suits work that spans sittings and can be done in almost any order, which is what separates it from a <a href="stepper.html">stepper</a>, where the steps are fixed and sequential. This is the GOV.UK pattern, and it exists because a fifty-question form presented as one page is abandoned.</p>
+
+  <div id="task-list-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a task list as the front page of a long job that people complete across several sittings and in almost any order, such as setting up a new store in Order Desk. Each row names a part of the work and its status, so people can see the whole shape and pick up where they left off.</p>
+    <p class="doc-section-desc">When the steps are fixed and must be taken in sequence, use a <a href="stepper.html">stepper</a>, usually as part of a <a href="wizard.html">wizard</a>. For a short form, skip both and put the fields on one page. To let people check their answers before they submit, use a <a href="summary-list.html">summary list</a>.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="tl-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">One row per task, each with a name and a status badge. A task that can be started is a link, and the whole row is the link, so the badge and any space beside the name follow it too. A task that cannot start yet is plain text in a <code>span.task-name</code>, never a dead link: a link that does nothing when pressed is the most frustrating thing on the page, and it gives no reason why.</p>
+      <p class="doc-section-desc">Put a count above the list in a <code>.task-summary</code>. It is the first thing someone returning after a week wants to know, and it turns a list of rows into a sense of how much is left.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: work through the tasks</span></div>
+        <div class="doc-example-preview">
+          <div class="stack" id="doc-tl-live">
+            <p class="task-summary" id="doc-tl-count" aria-live="polite">1 of 5 tasks done. You can launch once the first four are done.</p>
+            <ul class="task-list" aria-label="New store setup">
+              <li class="task-item"><a class="task-name" href="#tl-basic" aria-describedby="doc-tl-s1">Store details</a><span class="badge badge-green" id="doc-tl-s1">Completed</span></li>
+              <li class="task-item"><a class="task-name" href="#tl-basic" aria-describedby="doc-tl-s2">Payment setup</a><span class="badge badge-blue" id="doc-tl-s2">In progress</span></li>
+              <li class="task-item"><a class="task-name" href="#tl-basic" aria-describedby="doc-tl-s3">Shipping rates</a><span class="badge badge-gray" id="doc-tl-s3">Not started</span></li>
+              <li class="task-item"><a class="task-name" href="#tl-basic" aria-describedby="doc-tl-s4">Product catalog</a><span class="badge badge-gray" id="doc-tl-s4">Not started</span></li>
+              <li class="task-item"><span class="task-name">Review and launch</span><span class="task-hint">Available once the other four are done.</span><span class="badge badge-gray">Cannot start yet</span></li>
+            </ul>
+            <div class="cluster-sm"><button type="button" class="btn btn-outline btn-sm" id="doc-tl-reset">Start over</button></div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="tl-blocked" class="doc-subsection">
+      <h2 class="doc-subsection-title">Tasks that cannot start</h2>
+      <p class="doc-section-desc">Where a task depends on another, say which. "Cannot start yet" alone leaves people staring at a row wondering what they missed. A <code>.task-hint</code> under the task name explaining the dependency costs nothing and answers the question before it becomes a phone call. The hint works under a linked task too, for a note such as how long the task takes.</p>
+      <p class="doc-section-desc">Keep the number of blocked tasks small. A list where most rows are unavailable reads as a wall rather than a plan, and usually means the dependencies are stricter than they need to be.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Preview</span></div>
+        <div class="doc-example-preview">
+          <ul class="task-list" aria-label="Store setup, with hints">
+            <li class="task-item"><a class="task-name" href="#tl-blocked" aria-describedby="doc-tl-b1h doc-tl-b1s">Store details</a><span class="task-hint" id="doc-tl-b1h">About 5 minutes</span><span class="badge badge-green" id="doc-tl-b1s">Completed</span></li>
+            <li class="task-item"><span class="task-name">Product catalog</span><span class="task-hint">Available once your payment setup is approved.</span><span class="badge badge-gray">Cannot start yet</span></li>
+            <li class="task-item"><span class="task-name">Review and launch</span><span class="task-hint">Available once every other task is done.</span><span class="badge badge-gray">Cannot start yet</span></li>
+          </ul>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+      <div class="doc-callout doc-callout-info">
+        <div>Save each task as it is finished. The whole promise of a task list is that somebody can leave and come back, and a list that shows progress but discards the answers when the session ends is worse than never having offered it.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="tl-marked" class="doc-subsection">
+      <h2 class="doc-subsection-title">Status marks</h2>
+      <p class="doc-section-desc">Add <code>.task-list-marked</code> to the list to draw a mark before each task, which reads at a glance down the left edge where the badges sit at the far end. The mark follows a class on the row: none for not started, <code>.is-current</code> for in progress (half filled), <code>.is-complete</code> for a check, <code>.is-error</code> for a task that needs attention and <code>.is-blocked</code> for one that cannot start (dashed). The marks are decoration, so keep the badge: it says the state in words.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Preview</span></div>
+        <div class="doc-example-preview">
+          <ul class="task-list task-list-marked" aria-label="Store setup with status marks">
+            <li class="task-item is-complete"><a class="task-name" href="#tl-marked" aria-describedby="doc-tl-m1">Store details</a><span class="badge badge-green" id="doc-tl-m1">Completed</span></li>
+            <li class="task-item is-error"><a class="task-name" href="#tl-marked" aria-describedby="doc-tl-m2h doc-tl-m2">Payment setup</a><span class="task-hint" id="doc-tl-m2h">The bank could not confirm the account number.</span><span class="badge badge-red" id="doc-tl-m2">Needs attention</span></li>
+            <li class="task-item is-current"><a class="task-name" href="#tl-marked" aria-describedby="doc-tl-m3">Shipping rates</a><span class="badge badge-blue" id="doc-tl-m3">In progress</span></li>
+            <li class="task-item"><a class="task-name" href="#tl-marked" aria-describedby="doc-tl-m4">Product catalog</a><span class="badge badge-gray" id="doc-tl-m4">Not started</span></li>
+            <li class="task-item is-blocked"><span class="task-name">Review and launch</span><span class="task-hint">Available once the other four are done.</span><span class="badge badge-gray">Cannot start yet</span></li>
+          </ul>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="tl-check" class="doc-subsection">
+      <h2 class="doc-subsection-title">Checklists</h2>
+      <p class="doc-section-desc">When people tick things off themselves rather than complete a page for each, put a checkbox before each task: an <code>input.form-checkbox.task-check</code> and a <code>label.task-name</code> for it. The whole row ticks the box, a ticked task fades a little, and the count above the list says how many are done. Keep the boxes for things people can confirm in a moment; a task that needs a form of its own stays a link.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: tick the boxes</span></div>
+        <div class="doc-example-preview">
+          <div class="stack">
+            <p class="task-summary" id="doc-tl-check-count" aria-live="polite">2 of 6 checks done.</p>
+            <ul class="task-list" aria-label="Before you launch" id="doc-tl-check">
+              <li class="task-item"><input type="checkbox" class="form-checkbox task-check" id="doc-tl-c1" checked><label class="task-name" for="doc-tl-c1">Upload the store logo</label></li>
+              <li class="task-item"><input type="checkbox" class="form-checkbox task-check" id="doc-tl-c2" checked><label class="task-name" for="doc-tl-c2">Set the return address</label></li>
+              <li class="task-item"><input type="checkbox" class="form-checkbox task-check" id="doc-tl-c3" aria-describedby="doc-tl-c3h"><label class="task-name" for="doc-tl-c3">Place a test order</label><span class="task-hint" id="doc-tl-c3h">Use test mode, so nothing is charged.</span></li>
+              <li class="task-item"><input type="checkbox" class="form-checkbox task-check" id="doc-tl-c4"><label class="task-name" for="doc-tl-c4">Check the tax rates</label></li>
+              <li class="task-item"><input type="checkbox" class="form-checkbox task-check" id="doc-tl-c5"><label class="task-name" for="doc-tl-c5">Invite Jordan Reyes to the team</label></li>
+              <li class="task-item"><input type="checkbox" class="form-checkbox task-check" id="doc-tl-c6"><label class="task-name" for="doc-tl-c6">Turn on order emails</label></li>
+            </ul>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="tl-groups" class="doc-subsection">
+      <h2 class="doc-subsection-title">Groups</h2>
+      <p class="doc-section-desc">A longer job usually falls into stages. Wrap each stage in a <code>.task-group</code> with a <code>.task-group-title</code> heading above its list. Number the headings when the stages run in order, so people can see that going live comes after setting up, even though the tasks inside each stage can be done in any order.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Preview</span></div>
+        <div class="doc-example-preview">
+          <div class="task-group">
+            <h3 class="task-group-title">1. Set up the store</h3>
+            <ul class="task-list">
+              <li class="task-item"><a class="task-name" href="#tl-groups" aria-describedby="doc-tl-g1">Store details</a><span class="badge badge-green" id="doc-tl-g1">Completed</span></li>
+              <li class="task-item"><a class="task-name" href="#tl-groups" aria-describedby="doc-tl-g2">Payment setup</a><span class="badge badge-green" id="doc-tl-g2">Completed</span></li>
+              <li class="task-item"><a class="task-name" href="#tl-groups" aria-describedby="doc-tl-g3">Shipping rates</a><span class="badge badge-blue" id="doc-tl-g3">In progress</span></li>
+            </ul>
+          </div>
+          <div class="task-group">
+            <h3 class="task-group-title">2. Go live</h3>
+            <ul class="task-list">
+              <li class="task-item"><a class="task-name" href="#tl-groups" aria-describedby="doc-tl-g4">Invite staff</a><span class="badge badge-gray" id="doc-tl-g4">Not started</span></li>
+              <li class="task-item"><span class="task-name">Review and launch</span><span class="badge badge-gray">Cannot start yet</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="tl-a11y" class="doc-subsection">
+      <h2 class="doc-subsection-title">Accessibility</h2>
+      <p class="doc-section-desc">The status badge is text, which is why it must never be color alone: a green tick with no word is invisible to a screen reader and ambiguous to anyone who cannot tell it from the gray one. Point the link's <code>aria-describedby</code> at the badge, and at the hint when there is one, so a screen reader announces "Payment setup, link, In progress" on the link itself rather than leaving the status to be found afterward.</p>
+      <p class="doc-section-desc">Making an unavailable task plain text rather than a link is the other half. It keeps the row out of the tab order, so someone moving by keyboard passes over what they cannot do rather than landing on it, and every link in the list goes somewhere. The whole row is the link's click area, but only the name is the link, so it is announced once. A list element also gives the count for free, so somebody hears how many tasks there are before working through them.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Classes</span></div>
+        <div class="doc-example-code visible"><pre data-sample="keep">&lt;p class="task-summary"&gt;2 of 5 tasks done.&lt;/p&gt;
+&lt;ul class="task-list"&gt;
+    &lt;li class="task-item"&gt;
+        &lt;a class="task-name" href="/setup/payment"
+           aria-describedby="payment-status"&gt;Payment setup&lt;/a&gt;
+        &lt;span class="badge badge-blue" id="payment-status"&gt;In progress&lt;/span&gt;
+    &lt;/li&gt;
+
+    &lt;!-- cannot start: plain text, not a dead link --&gt;
+    &lt;li class="task-item"&gt;
+        &lt;span class="task-name"&gt;Review and launch&lt;/span&gt;
+        &lt;span class="task-hint"&gt;Available once the other four are done.&lt;/span&gt;
+        &lt;span class="badge badge-gray"&gt;Cannot start yet&lt;/span&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;</pre></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var root = document.getElementById('doc-tl-live');
+    if (!root) return;
+    var names = ['Store details', 'Payment setup', 'Shipping rates', 'Product catalog', 'Review and launch'];
+    var start = [2, 1, 0, 0, 0];
+    var state = start.slice();
+    var looks = [['badge-gray', 'Not started'], ['badge-blue', 'In progress'], ['badge-green', 'Completed']];
+    var list = root.querySelector('.task-list');
+    var count = document.getElementById('doc-tl-count');
+    var draw = function (focusAt) {
+      var ready = state.slice(0, 4).every(function (s) { return s === 2; });
+      var done = state.filter(function (s) { return s === 2; }).length;
+      list.replaceChildren();
+      names.forEach(function (name, i) {
+        var li = document.createElement('li');
+        li.className = 'task-item';
+        var badge = document.createElement('span');
+        badge.id = 'doc-tl-s' + (i + 1);
+        var item;
+        if (i === 4 && !ready) {
+          item = document.createElement('span');
+          item.className = 'task-name';
+          item.textContent = name;
+          var hint = document.createElement('span');
+          hint.className = 'task-hint';
+          hint.textContent = 'Available once the other four are done.';
+          badge.className = 'badge badge-gray';
+          badge.textContent = 'Cannot start yet';
+          li.append(item, hint, badge);
+        } else {
+          item = document.createElement('a');
+          item.className = 'task-name';
+          item.href = '#tl-basic';
+          item.dataset.task = String(i);
+          item.setAttribute('aria-describedby', badge.id);
+          item.textContent = name;
+          badge.className = 'badge ' + looks[state[i]][0];
+          badge.textContent = i === 4 && state[i] === 2 ? 'Launched' : looks[state[i]][1];
+          li.append(item, badge);
+        }
+        list.appendChild(li);
+      });
+      count.textContent = state[4] === 2 ? 'All 5 tasks done. The store is live.'
+        : done + ' of 5 tasks done.' + (ready ? ' Everything is ready to launch.' : ' You can launch once the first four are done.');
+      if (focusAt !== undefined) {
+        var again = list.querySelector('[data-task="' + focusAt + '"]');
+        if (again) again.focus();
+      }
+    };
+    list.addEventListener('click', function (e) {
+      var a = e.target.closest('a.task-name');
+      if (!a) return;
+      e.preventDefault();
+      var i = Number(a.dataset.task);
+      if (state[i] < 2) state[i]++;
+      draw(i);
+      if (i === 4 && state[4] === 2) WebziconUI.toast.show('Store launched. Customers can order now.', { variant: 'success' });
+    });
+    document.getElementById('doc-tl-reset').addEventListener('click', function () { state = start.slice(); draw(); });
+    draw();
+
+    var checks = document.getElementById('doc-tl-check');
+    var checkCount = document.getElementById('doc-tl-check-count');
+    if (checks && checkCount) {
+      checks.addEventListener('change', function () {
+        var boxes = checks.querySelectorAll('.task-check');
+        var done = checks.querySelectorAll('.task-check:checked').length;
+        checkCount.textContent = done === boxes.length ? 'All ' + done + ' checks done. Ready to launch.' : done + ' of ' + boxes.length + ' checks done.';
+      });
+    }
+  });
+</script>

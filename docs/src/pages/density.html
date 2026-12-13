@@ -1,0 +1,199 @@
+<section id="density" class="doc-section">
+  <h2 class="doc-section-title">Density</h2>
+  <p class="doc-section-desc">Compact density is for screens where someone works through many records at once. Set <code>data-density="compact"</code> on the <code>&lt;html&gt;</code> element or on any container, and buttons, fields, table rows, cards, list rows, menu items and sidebar links lose a step of padding. Text sizes and the page's overall layout stay as they are.</p>
+  <p class="doc-section-desc">It suits staff tools, not public pages. Someone checking two hundred orders gains from seeing more of them at once. Someone filling in one form gains nothing, and smaller targets cost them accuracy.</p>
+
+  <div id="dn-try" class="doc-subsection">
+    <h2 class="doc-subsection-title">Comfortable and compact</h2>
+    <p class="doc-section-desc">The panel below is a slice of an Order Desk screen with room for a fixed height of orders. Switch it to compact and count how many more fit without scrolling. The switch sets <code>data-density</code> on the panel only, which is how one dense area sits inside a comfortable page.</p>
+    <div class="doc-example">
+      <div class="doc-example-header" data-no-source><span class="doc-example-title">Try it: one panel, two densities</span></div>
+      <div class="doc-example-preview">
+        <div class="stack">
+          <div class="segmented" role="radiogroup" aria-label="Density of the panel" id="doc-dn-pick">
+            <label class="segmented-option"><input type="radio" name="doc-dn-pick" value="comfortable" checked><span class="segmented-label">Comfortable</span></label>
+            <label class="segmented-option"><input type="radio" name="doc-dn-pick" value="compact"><span class="segmented-label">Compact</span></label>
+          </div>
+          <div class="card doc-dn-panel" id="doc-dn-panel">
+            <div class="card-header doc-dn-head">
+              <h3 class="card-title">Open orders</h3>
+              <div class="cluster-sm">
+                <input type="search" class="form-input doc-dn-search" placeholder="Search orders" aria-label="Search orders">
+                <button type="button" class="btn btn-outline">Export</button>
+              </div>
+            </div>
+            <div class="scroll-area doc-dn-scroll" id="doc-dn-scroll" tabindex="0" role="region" aria-label="Open orders">
+              <table class="table">
+                <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Status</th><th scope="col" class="table-num">Total</th></tr></thead>
+                <tbody>
+                  <tr><td>WZ-2026-0052</td><td>Leila Ahmed</td><td><span class="badge badge-amber">Packing</span></td><td class="table-num">$312.00</td></tr>
+                  <tr><td>WZ-2026-0051</td><td>Daniel Bishop</td><td><span class="badge badge-blue">Invoiced</span></td><td class="table-num">$1,048.50</td></tr>
+                  <tr><td>WZ-2026-0050</td><td>Sana Chowdhury</td><td><span class="badge badge-green">Shipped</span></td><td class="table-num">$86.00</td></tr>
+                  <tr><td>WZ-2026-0049</td><td>Rosa Delgado</td><td><span class="badge badge-amber">Packing</span></td><td class="table-num">$24.00</td></tr>
+                  <tr><td>WZ-2026-0048</td><td>Kate Evans</td><td><span class="badge badge-blue">Invoiced</span></td><td class="table-num">$640.00</td></tr>
+                  <tr><td>WZ-2026-0047</td><td>Leila Ahmed</td><td><span class="badge badge-green">Shipped</span></td><td class="table-num">$158.25</td></tr>
+                  <tr><td>WZ-2026-0046</td><td>Daniel Bishop</td><td><span class="badge badge-green">Shipped</span></td><td class="table-num">$2,310.00</td></tr>
+                  <tr><td>WZ-2026-0045</td><td>Sana Chowdhury</td><td><span class="badge badge-red">On hold</span></td><td class="table-num">$412.80</td></tr>
+                  <tr><td>WZ-2026-0044</td><td>Rosa Delgado</td><td><span class="badge badge-green">Shipped</span></td><td class="table-num">$96.00</td></tr>
+                  <tr><td>WZ-2026-0043</td><td>Kate Evans</td><td><span class="badge badge-blue">Invoiced</span></td><td class="table-num">$705.40</td></tr>
+                  <tr><td>WZ-2026-0042</td><td>Leila Ahmed</td><td><span class="badge badge-green">Shipped</span></td><td class="table-num">$61.00</td></tr>
+                  <tr><td>WZ-2026-0041</td><td>Thomas Brennan</td><td><span class="badge badge-blue">Invoiced</span></td><td class="table-num">$1,284.00</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="doc-dn-count" id="doc-dn-count" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="dn-measure" class="doc-subsection">
+    <h2 class="doc-subsection-title">What compact changes</h2>
+    <p class="doc-section-desc">Each row below is measured in your browser from the real components, so it stays true if the stylesheet changes. Only padding moves. Every target stays well above the 24 pixel minimum in WCAG 2.2, and text sizes do not change at all.</p>
+    <div class="doc-example">
+      <div class="doc-example-header" data-no-source><span class="doc-example-title">Heights, measured on this page</span></div>
+      <div class="doc-example-preview">
+        <div class="table-container doc-dn-measure-table">
+          <table class="table">
+            <thead><tr><th scope="col">Part</th><th scope="col" class="table-num">Comfortable</th><th scope="col" class="table-num">Compact</th></tr></thead>
+            <tbody id="doc-dn-measure"></tbody>
+          </table>
+        </div>
+        <div class="doc-dn-probes" id="doc-dn-probes" aria-hidden="true" inert></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="dn-pref" class="doc-subsection">
+    <h2 class="doc-subsection-title">A preference people keep</h2>
+    <p class="doc-section-desc">Offer density as a setting and remember it, the way the theme is remembered. <code>WebziconTheme.setDensity()</code> sets <code>data-density</code> on <code>&lt;html&gt;</code>, keeps the choice on the device under <code>webzicon-ui-density</code>, and applies it before the first paint on every page. A radio group, a select or a menu with <code>data-density-control</code> does all of that with no code of your own.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: this changes the whole page</span></div>
+      <div class="doc-example-preview">
+        <div class="stack-xs">
+          <span class="form-label" id="doc-dn-pref-label">Density</span>
+          <div class="segmented doc-dn-pref" role="radiogroup" aria-labelledby="doc-dn-pref-label" data-density-control>
+            <label class="segmented-option"><input type="radio" value="comfortable"><span class="segmented-label">Comfortable</span></label>
+            <label class="segmented-option"><input type="radio" value="compact"><span class="segmented-label">Compact</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">The preference from script</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep" data-code-language="js">WebziconTheme.setDensity('compact');      // or 'comfortable', which forgets the choice
+WebziconTheme.currentDensity();           // 'comfortable' | 'compact'
+
+document.addEventListener('webzicon:theme-change', (e) =&gt; {
+    console.log(e.detail.density);
+});</pre></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="dn-scope" class="doc-subsection">
+      <h2 class="doc-subsection-title">Where to apply it</h2>
+      <p class="doc-section-desc">On <code>&lt;html&gt;</code> it is an application-wide preference, which is the usual case: someone who wants dense tables wants them everywhere. On a container, it is for the one screen that really differs, such as a data grid inside an otherwise comfortable page, as in the panel above.</p>
+    </div>
+    <div id="dn-sizes" class="doc-subsection">
+      <h2 class="doc-subsection-title">Explicit sizes stay as they are</h2>
+      <p class="doc-section-desc">Density changes the default size only. A control that names its own size, such as <code>.btn-lg</code> or <code>.form-input-sm</code>, keeps it in compact mode, because that size was a decision about that control. <a href="sizing.html#sz-density">Sizing</a> shows it live.</p>
+    </div>
+  </div>
+
+  <div id="dn-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Compact keeps every target above the WCAG 2.2 minimum of 24 by 24 pixels. That is the line the library will not cross, and it is why compact removes padding rather than shrinking controls. A denser table is useful; a 20 pixel button is not.</p>
+    <p class="doc-section-desc">Density does not change text size, which is a separate preference with its own <a href="font-size.html">control</a>. Someone can have compact rows and large text at once: one setting decides how much fits on a screen, the other whether the words can be read.</p>
+    <p class="doc-section-desc">Do not force compact on anyone. Comfortable suits touch screens, imprecise pointing and people new to the application. If yours starts in compact because the team likes it dense, put the way back somewhere easy to find.</p>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var $ = function (id) { return document.getElementById(id); };
+
+    /* ---- the panel: comfortable or compact, and how many orders fit ---- */
+    var panel = $('doc-dn-panel');
+    var scroll = $('doc-dn-scroll');
+    function count() {
+      var top = scroll.getBoundingClientRect().top;
+      var bottom = scroll.getBoundingClientRect().bottom;
+      var rows = scroll.querySelectorAll('tbody tr');
+      var fit = 0;
+      rows.forEach(function (r) {
+        var b = r.getBoundingClientRect();
+        if (b.top >= top - 1 && b.bottom <= bottom + 1) fit += 1;
+      });
+      var pageCompact = document.documentElement.getAttribute('data-density') === 'compact';
+      var compact = pageCompact || panel.getAttribute('data-density') === 'compact';
+      $('doc-dn-count').textContent = fit + ' of ' + rows.length + ' orders fit without scrolling in ' + (compact ? 'compact' : 'comfortable') + ' density.'
+        + (pageCompact ? ' The whole page is set to compact below, so the panel is compact either way.' : '');
+    }
+    $('doc-dn-pick').addEventListener('change', function (e) {
+      if (e.target.value === 'compact') panel.setAttribute('data-density', 'compact');
+      else panel.removeAttribute('data-density');
+      scroll.scrollTop = 0;
+      count();
+    });
+    count();
+
+    /* ---- what compact changes, measured from real components ---- */
+    var PARTS = [
+      ['Button', '<button type="button" class="btn btn-primary">Save</button>', '.btn'],
+      ['Field', '<input class="form-input" aria-label="probe">', '.form-input'],
+      ['Table row', '<table class="table"><tbody><tr><td>WZ-2026-0041</td></tr></tbody></table>', 'tr'],
+      ['Card body padding', '<div class="card"><div class="card-body">x</div></div>', '.card-body', 'padding'],
+      ['List group row', '<ul class="list-group"><li class="list-group-item">Leila Ahmed</li></ul>', '.list-group-item'],
+      ['Menu item', '<div class="menu-list"><button type="button" class="menu-item">Duplicate</button></div>', '.menu-item'],
+      ['Sidebar link', '<nav class="sidebar"><a class="sidebar-link" href="#dn-measure">Orders</a></nav>', '.sidebar-link']
+    ];
+    var probes = $('doc-dn-probes');
+    /* the probes are static markup written here, not user input */
+    function build(compact) {
+      var box = document.createElement('div');
+      if (compact) box.setAttribute('data-density', 'compact');
+      PARTS.forEach(function (p) {
+        var t = document.createElement('template');
+        t.innerHTML = p[1];
+        box.appendChild(t.content);
+      });
+      probes.appendChild(box);
+      return box;
+    }
+    function measure() {
+      /* lift a page-wide compact setting for this one synchronous read, so
+         the comfortable column is really comfortable; nothing paints between */
+      var html = document.documentElement;
+      var pageDensity = html.getAttribute('data-density');
+      if (pageDensity) html.removeAttribute('data-density');
+      probes.textContent = '';
+      var a = build(false);
+      var b = build(true);
+      var body = $('doc-dn-measure');
+      body.textContent = '';
+      PARTS.forEach(function (p) {
+        var read = function (box) {
+          var el = box.querySelector(p[2]);
+          if (p[3] === 'padding') return Math.round(parseFloat(getComputedStyle(el).paddingTop)) + 'px';
+          return Math.round(el.getBoundingClientRect().height) + 'px';
+        };
+        var tr = document.createElement('tr');
+        [p[0] + (p[3] === 'padding' ? '' : ' height'), read(a), read(b)].forEach(function (v, i) {
+          var td = document.createElement('td');
+          td.textContent = v;
+          if (i) td.className = 'table-num';
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+      if (pageDensity) html.setAttribute('data-density', pageDensity);
+    }
+    measure();
+    var again = function () { measure(); count(); };
+    document.addEventListener('webzicon:theme-change', again);
+    WebziconDocs.leave(function () { document.removeEventListener('webzicon:theme-change', again); });
+  });
+</script>

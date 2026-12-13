@@ -1,0 +1,450 @@
+<!-- ============================================================ -->
+<!--  CARDS                                                       -->
+<!-- ============================================================ -->
+<section id="cards" class="doc-section">
+  <h2 class="doc-section-title">Cards</h2>
+  <p class="doc-section-desc">A card holds one self-contained thing, such as an order, a metric or a group of settings, in an optional header, body and footer. Cards sit among peers, so they share one look that a recipe sets for the whole interface, while a shade, a glow or a corner class lets a single card step forward when it has a reason to.</p>
+
+  <div id="cards-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a card when a piece of content stands on its own and sits among peers: a project in a catalog, a metric on a dashboard, a panel of related settings. A card that leads somewhere or selects something becomes one target with <code>.card-interactive</code> and a stretched link or button.</p>
+    <p class="doc-section-desc">Use something lighter when the items are rows rather than objects. A list of places to go is a <a href="list-group.html">list group</a>, facts about one record are a <a href="summary-list.html">summary list</a>, and the same facts across many records are a <a href="tables.html">table</a>. A note about nearby content is a <a href="callout.html">callout</a>, not a card.</p>
+  </div>
+
+  <div id="cards-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Basic</h2>
+    <p class="doc-section-desc">A card is <code>.card</code> with up to three bands inside it. <code>.card-header</code> holds the title and an optional subtitle, <code>.card-body</code> holds the content and gives it the padding most cards need, and <code>.card-footer</code> holds the actions. The header and footer are separated from the body by a rule, and any of the three can be left out.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">An order card</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-card-one">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Order WZ-2026-0046</h3>
+              <p class="card-subtitle">Daniel Bishop, placed November 12</p>
+            </div>
+            <div class="card-body">
+              <p>Three items, packed and ready to ship. Daniel asked for delivery before November 21.</p>
+            </div>
+            <div class="card-footer cluster-sm">
+              <button type="button" class="btn btn-secondary btn-sm">View order</button>
+              <button type="button" class="btn btn-primary btn-sm">Mark as shipped</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="cards-shades" class="doc-subsection">
+    <h2 class="doc-subsection-title">Shades</h2>
+    <p class="doc-section-desc">A card has the same fill as a panel, a dialog or another card, so when it sits on one of those only its border sets it apart. A shade moves the card's fill a few steps toward the text color, so it always steps away from what it sits on: slightly gray in the light theme and slightly lighter in the dark one, in every theme and accent. <code>.card-shade-soft</code>, <code>.card-shade</code> and <code>.card-shade-strong</code> are three strengths of that step. <code>.card-sunken</code> goes the other way, to the page color, for a recessed well that holds things rather than presenting them.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">The four shades beside the default; the HTML shows each class</span></div>
+      <div class="doc-example-preview">
+        <div class="auto-grid doc-card-grid doc-card-grid-wide">
+          <div class="card"><div class="card-body"><h3 class="card-title">Default</h3><p class="card-subtitle">The panel's own fill</p></div></div>
+          <div class="card card-shade-soft"><div class="card-body"><h3 class="card-title">Soft</h3><p class="card-subtitle">3% toward the text</p></div></div>
+          <div class="card card-shade"><div class="card-body"><h3 class="card-title">Shade</h3><p class="card-subtitle">5% toward the text</p></div></div>
+          <div class="card card-shade-strong"><div class="card-body"><h3 class="card-title">Strong</h3><p class="card-subtitle">8% toward the text</p></div></div>
+          <div class="card card-sunken"><div class="card-body"><h3 class="card-title">Sunken</h3><p class="card-subtitle">The page color</p></div></div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <p class="doc-section-desc">The class sets the card's <code>--card-bg</code>, and because a custom property is inherited, you can put it on a container instead of on each card. Every card inside then takes the shade, which is how you shade a whole dashboard or the cards inside one panel in one place. Pick the shade by what the card sits on, not by how important it is. A card on the page background already stands apart and needs none, a card inside a panel wants <code>.card-shade</code>, and the strong shade is for a card inside a card.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">One class on the container shades every card inside</span></div>
+      <div class="doc-example-preview">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Order WZ-2026-0045</h3>
+            <p class="card-subtitle">Sana Chowdhury, sent in three shipments</p>
+          </div>
+          <div class="card-body auto-grid doc-card-grid card-shade">
+            <div class="card"><div class="card-body"><h4 class="card-title">Shipment 1</h4><p class="card-subtitle">Delivered November 14</p></div></div>
+            <div class="card"><div class="card-body"><h4 class="card-title">Shipment 2</h4><p class="card-subtitle">Out for delivery</p></div></div>
+            <div class="card"><div class="card-body"><h4 class="card-title">Shipment 3</h4><p class="card-subtitle">Packing, ships November 20</p></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <p class="doc-section-desc">The shades are built for text to stay readable on them. On <code>.card-shade</code> and <code>.card-shade-strong</code> the lightest text color steps up one role, as it does on a selected card, so quiet text such as a subtitle keeps 4.5:1 contrast. A clickable card hovers one step further from its shade instead of jumping back to the plain surface. For a step between the built-in ones, keep the class and set <code>--card-shade-amount</code>, the share of the text color mixed in: 3%, 5% and 8% are the three built in.</p>
+  </div>
+
+  <div id="cards-glow" class="doc-subsection">
+    <h2 class="doc-subsection-title">A card that stands out</h2>
+    <p class="doc-section-desc">When one card among many needs attention, such as the order waiting for your review or the plan you recommend, a <a href="border-beam.html">border beam</a> with a glow draws the eye without changing the card's layout. The moving version sends a soft light around the edge, and the still version with <code>.beam-static</code> rings the card in a steady halo. Both come from the flair package, and under reduced motion the moving one settles into the still look on its own. Keep it to one card at a time, since two glowing cards compete and neither stands out.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Moving and still</span></div>
+      <div class="doc-example-preview">
+        <div class="auto-grid doc-card-grid doc-card-glow">
+          <div class="card beam beam-glow">
+            <div class="card-body stack-sm">
+              <span class="badge badge-amber">Waiting for review</span>
+              <h3 class="card-title">Order WZ-2026-0045</h3>
+              <p class="card-subtitle">Sana Chowdhury asked to change the delivery address.</p>
+            </div>
+          </div>
+          <div class="card beam beam-ring beam-glow beam-static">
+            <div class="card-body stack-sm">
+              <span class="badge badge-blue">Recommended</span>
+              <h3 class="card-title">Weekly delivery</h3>
+              <p class="card-subtitle">One shipment every Monday, with tracking for each order.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="card-interactive" class="doc-subsection">
+    <h2 class="doc-subsection-title">A card that is one link</h2>
+    <p class="doc-section-desc">When a whole card leads somewhere, such as a project in a catalog, add <code>.card-interactive</code> to the card and <code>.stretched-link</code> to the link in its title. The link's hit area stretches over the whole card, so clicking anywhere on it follows the link, while the title remains the one link a screen reader announces. On hover the card's surface takes a light tint, its border strengthens and its quieter text brightens, the same highlight a clickable list row shows, so the link itself is not underlined. It draws a focus ring when the link has keyboard focus, and buttons inside the card sit above the stretched area and stay separately clickable.</p>
+    <p class="doc-section-desc">Actions that would clutter every card, such as edit and delete, can wait until they are wanted. Mark the card (or any row) <code>.reveal-host</code> and wrap the actions in <code>.reveal</code>. They fade in when the card is hovered or holds focus, stay in the tab order so keyboard users reach them, and are always visible on touch screens, where nothing can be hovered.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Preview: hover the card, or tab into it</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-card-one">
+          <div class="card card-interactive reveal-host">
+            <div class="card-body stack-sm">
+              <div class="split">
+                <span class="icon-tile tint-sky"><span class="icon icon-cart" aria-hidden="true"></span></span>
+                <div class="reveal cluster-sm">
+                  <button type="button" class="btn-icon btn-sm" aria-label="Edit Order portal" data-tooltip-title="Edit"><span class="icon icon-edit" aria-hidden="true"></span></button>
+                  <button type="button" class="btn-icon btn-sm" aria-label="Delete Order portal" data-tooltip-title="Delete"><span class="icon icon-delete" aria-hidden="true"></span></button>
+                </div>
+              </div>
+              <h3 class="card-title"><a class="stretched-link" href="#card-interactive">Order portal</a></h3>
+              <p class="text-softer">Customer self-service for orders and invoices.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="card-selectable" class="doc-subsection">
+    <h2 class="doc-subsection-title">A card that is one toggle</h2>
+    <p class="doc-section-desc">When clicking a card selects it rather than going somewhere, such as picking the table whose notes a sidebar shows, make the title a <code>&lt;button class="stretched-link" aria-pressed="false"&gt;</code> instead of a link. It loses the button look, covers the card the same way, and is the one control a screen reader announces, named by the title and read as a toggle. Your app sets <code>aria-pressed</code> when it is clicked, and the library draws the pressed card with a tint, a primary border and a bar on its leading edge, so the selection shows in every theme without relying on color. Other buttons in the card still sit above the surface and keep their own clicks and focus, which avoids nesting one control inside another.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Preview: click a card to select it</span></div>
+      <div class="doc-example-preview">
+        <div class="auto-grid doc-card-grid" data-doc-select>
+          <div class="card card-interactive reveal-host">
+            <div class="card-body stack-sm">
+              <div class="split">
+                <h3 class="card-title"><button type="button" class="stretched-link" aria-pressed="true">Orders</button></h3>
+                <div class="reveal"><button type="button" class="btn-icon btn-sm" aria-label="Edit Orders" data-tooltip-title="Edit"><span class="icon icon-edit" aria-hidden="true"></span></button></div>
+              </div>
+              <span class="text-softer">Twelve columns, three indexes.</span>
+            </div>
+          </div>
+          <div class="card card-interactive reveal-host">
+            <div class="card-body stack-sm">
+              <div class="split">
+                <h3 class="card-title"><button type="button" class="stretched-link" aria-pressed="false">Customers</button></h3>
+                <div class="reveal"><button type="button" class="btn-icon btn-sm" aria-label="Edit Customers" data-tooltip-title="Edit"><span class="icon icon-edit" aria-hidden="true"></span></button></div>
+              </div>
+              <span class="text-softer">Eight columns, one index.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="cards-corners" class="doc-subsection">
+    <h2 class="doc-subsection-title">Corners</h2>
+    <p class="doc-section-desc">Corner radius is not only a card question, so the classes that set it are not card classes. <code>corner-square</code>, <code>corner-sharp</code>, <code>corner-soft</code> and <code>corner-full</code> work the same way on a card, a button, a field, a badge or an alert. Most cards should carry none of them: the default is the right answer, and these are for the cards with a reason.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it</span></div>
+      <div class="doc-example-preview">
+        <div class="auto-grid doc-card-grid doc-card-corners">
+          <div class="card corner-square"><div class="card-body"><h3 class="card-title">Square</h3><p class="card-subtitle"><code>.corner-square</code></p></div></div>
+          <div class="card corner-sharp"><div class="card-body"><h3 class="card-title">Sharp</h3><p class="card-subtitle"><code>.corner-sharp</code></p></div></div>
+          <div class="card"><div class="card-body"><h3 class="card-title">Default</h3><p class="card-subtitle">No class</p></div></div>
+          <div class="card corner-soft"><div class="card-body"><h3 class="card-title">Soft</h3><p class="card-subtitle"><code>.corner-soft</code></p></div></div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <p class="doc-section-desc">Two cases genuinely call for one. Media that bleeds to a card's edge usually wants less rounding, because a rounded photograph inside a rounded box shows two arcs that never quite agree. A card nested inside another should also be tighter than its parent, since matching radii make the inner one look loose. Mixing them without a reason reads as a mistake rather than a choice, so a project-wide answer belongs in <code>--card-radius</code>, a <a href="?page=styles#style-corners">style</a> or a recipe. <code>corner-full</code> is left out above because it turns a card into a pill, which suits a one-line chip rather than a card.</p>
+    <p class="doc-section-desc">They are named for their shape rather than <code>-sm</code> and <code>-lg</code> on purpose. Everywhere else in the library those two suffixes mean a smaller or larger <em>component</em>, and the <a href="sizing.html">size scale</a> is generated from them, so using them for a corner radius would give one pair of words two meanings. These reuse the vocabulary the <a href="styles.html">style axis</a> already uses for shape. The full explanation, including why the values are fixed rather than scaled with the style, is on the <a href="?page=styles#style-corners">Styles page</a>.</p>
+  </div>
+
+  <div id="cards-recipes" class="doc-subsection">
+    <h2 class="doc-subsection-title">Recipes</h2>
+    <p class="doc-section-desc">Whether a card is outlined, shadowed, both or neither is a question about the whole interface rather than about one card. <code>data-recipe</code> answers it once, alongside the buttons, badges, alerts and fields.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">The same card under each recipe</span></div>
+      <div class="doc-example-preview">
+{{CARD_RECIPES}}
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <p class="doc-section-desc">Notice that the tinted card loses its outline and its shadow but keeps the rule under its header. That is deliberate, and it is why <code>--card-divider</code> is a separate knob from <code>--card-border</code>: flattening the outside of a card is a common request, and losing its internal structure along with it almost never is. A card with no edges and no divider is not a card, it is a paragraph.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">A custom card recipe: flat, no outline, dividers kept</span></div>
+      <div class="doc-example-code visible"><pre data-code-language="css" data-sample="keep">.app {
+    --card-border-width: 0;
+    --card-shadow: none;
+    --card-radius: var(--radius-lg);
+    --card-divider: var(--border-subtle);
+}</pre></div>
+    </div>
+    <p class="doc-section-desc">A card that is only a background against the page needs that background to differ from it, or the card disappears. In the dark theme especially, check the result rather than assuming: <code>--surface-raised</code> and <code>--surface</code> are the same color there, so a flat card inside a panel needs a <a href="#cards-shades">shade</a>.</p>
+  </div>
+</section>
+
+<section id="statistic" class="doc-section">
+  <h2 class="doc-section-title">Statistic</h2>
+  <p class="doc-section-desc">A stat card shows one number with a label above it and an optional change line below. <code>.stat-card</code> is a card in its own right, padding included, so it takes the recipes and shades like any other.</p>
+  <div class="doc-example">
+    <div class="doc-example-header"><span class="doc-example-title">Preview</span></div>
+    <div class="doc-example-preview">
+      <div class="auto-grid doc-card-grid doc-stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">Orders</div>
+          <div class="stat-value" data-count-up>1,284</div>
+          <div class="stat-change up">12.4% vs last month</div>
+          <div id="doc-stat-spark"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Average days to ship</div>
+          <div class="stat-value" data-count-up>18.6</div>
+          <div class="stat-change down is-good">2.1 days faster</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Open returns</div>
+          <div class="stat-value">37</div>
+          <div class="stat-change flat">No change</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Late orders</div>
+          <div class="stat-value">9</div>
+          <div class="stat-change up is-bad">3 more than last week</div>
+        </div>
+      </div>
+    </div>
+    <div class="doc-example-code"><pre></pre></div>
+  </div>
+  <p class="doc-section-desc">Give <code>.stat-change</code> the class <code>up</code>, <code>down</code> or <code>flat</code> and the arrow is drawn for you. The markup stays plain text, so the words are what a screen reader reads. Add <code>data-count-up</code> to the value and it counts up when it scrolls into view, which is skipped under reduced motion, and <code>WebziconUI.chart.spark</code> draws a trend line beneath it (see <a href="charts.html#ch-spark">Sparkline</a> on the Charts page).</p>
+  <div class="doc-callout doc-callout-info">
+    <div>A falling number is not always bad news. By default the color follows the arrow: green going up, red going down. For a figure where less is better, such as waiting time or late orders, add <code>is-good</code> or <code>is-bad</code> to set the color apart from the direction: "2.1 days faster" is <code>down is-good</code>, and "3 more than last week" is <code>up is-bad</code>. Color is never the only signal, so keep the meaning in the words too.</div>
+  </div>
+</section>
+
+<section id="flip-card" class="doc-section">
+  <h2 class="doc-section-title">Flip Card</h2>
+  <p class="doc-section-desc">A flip card has two faces and shows the second in place of the first, such as a term on the front and its definition on the back. Put <code>data-flip</code> on a <code>.flip-card</code> with two <code>.flip-card-face</code> children, and the library adds the turn button and keeps the hidden face out of reach. Keep anything people actually need on the front, since a flip is a reveal, not a place to hide information.</p>
+
+  <div id="flip-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Basic</h2>
+    <p class="doc-section-desc">The button in the corner turns the card and works from the keyboard like any other button. It sits outside the turning part, so it stays where it is, the right way round, while the card turns. The face turned away is made <code>inert</code>, so nothing on it can be tabbed into or read out, which stops a flip card from trapping a screen reader user. Both faces share one grid cell, so the taller face sizes the card, and cards in the same row match each other's height.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: use the button in the corner</span></div>
+      <div class="doc-example-preview">
+        <div class="auto-grid doc-card-grid doc-flip-tall">
+          <div class="flip-card" data-flip data-flip-label="Show the definition">
+            <div class="flip-card-face flip-card-front">
+              <h3 class="card-title">On time</h3>
+              <p class="card-subtitle">Use the button to see what this means.</p>
+            </div>
+            <div class="flip-card-face flip-card-back">
+              <p>An order is on time when every line ships before the date the customer was promised.</p>
+            </div>
+          </div>
+          <div class="flip-card" data-flip data-flip-label="Show contact details">
+            <div class="flip-card-face flip-card-front">
+              <h3 class="card-title">Regional office</h3>
+              <p class="card-subtitle">Northeast region</p>
+            </div>
+            <div class="flip-card-face flip-card-back">
+              <p><strong>Northeast region</strong><br>Open weekdays, 8am to 4pm<br><a href="#flip-basic">Directions</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="flip-motion" class="doc-subsection">
+    <h2 class="doc-subsection-title">Motion: turn, fade, or swap</h2>
+    <p class="doc-section-desc"><code>data-flip-motion</code> chooses how the change is shown. The default, <code>turn</code>, is a half-second turn in three dimensions that behaves like a physical card, which suits a flashcard or a reveal you want noticed. <code>fade</code> cross-fades the faces where they stand, which is quieter on a page of several cards. <code>swap</code> changes them instantly with no animation, the right choice when someone will turn the card over again and again.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: turn each one and compare</span></div>
+      <div class="doc-example-preview">
+        <div class="auto-grid doc-card-grid doc-flip-mid">
+          <div class="flip-card" data-flip data-flip-label="Turn the card that rotates">
+            <div class="flip-card-face flip-card-front"><h3 class="card-title">Turn</h3><p class="card-subtitle">The default, which turns in 3D.</p></div>
+            <div class="flip-card-face flip-card-back"><p>Half a second, like a physical card.</p></div>
+          </div>
+          <div class="flip-card" data-flip data-flip-motion="fade" data-flip-label="Turn the card that fades">
+            <div class="flip-card-face flip-card-front"><h3 class="card-title">Fade</h3><p class="card-subtitle">Cross-fades in place.</p></div>
+            <div class="flip-card-face flip-card-back"><p>Quieter, for a page of several cards.</p></div>
+          </div>
+          <div class="flip-card" data-flip data-flip-motion="swap" data-flip-label="Turn the card that swaps">
+            <div class="flip-card-face flip-card-front"><h3 class="card-title">Swap</h3><p class="card-subtitle">No animation at all.</p></div>
+            <div class="flip-card-face flip-card-back"><p>Instant, for repeated use.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="flip-direction" class="doc-subsection">
+    <h2 class="doc-subsection-title">Direction of the turn</h2>
+    <p class="doc-section-desc"><code>data-flip-direction</code> sets which way a turning card goes. The default, <code>right</code>, turns around the vertical axis, and <code>left</code> turns the other way around it. <code>up</code> and <code>down</code> turn around the horizontal axis, which reads better when cards are stacked in a column. The setting only affects the <code>turn</code> motion.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: each card turns a different way</span></div>
+      <div class="doc-example-preview">
+        <div class="auto-grid doc-card-grid doc-flip-short">
+          <div class="flip-card" data-flip data-flip-label="Turn right">
+            <div class="flip-card-face flip-card-front"><h3 class="card-title">Right</h3><p class="card-subtitle">The default</p></div>
+            <div class="flip-card-face flip-card-back"><p class="card-subtitle">Turned to the right</p></div>
+          </div>
+          <div class="flip-card" data-flip data-flip-direction="left" data-flip-label="Turn left">
+            <div class="flip-card-face flip-card-front"><h3 class="card-title">Left</h3><p class="card-subtitle">The same axis, reversed</p></div>
+            <div class="flip-card-face flip-card-back"><p class="card-subtitle">Turned to the left</p></div>
+          </div>
+          <div class="flip-card" data-flip data-flip-direction="up" data-flip-label="Turn up">
+            <div class="flip-card-face flip-card-front"><h3 class="card-title">Up</h3><p class="card-subtitle">Around the horizontal axis</p></div>
+            <div class="flip-card-face flip-card-back"><p class="card-subtitle">Turned upward</p></div>
+          </div>
+          <div class="flip-card" data-flip data-flip-direction="down" data-flip-label="Turn down">
+            <div class="flip-card-face flip-card-front"><h3 class="card-title">Down</h3><p class="card-subtitle">The horizontal axis, reversed</p></div>
+            <div class="flip-card-face flip-card-back"><p class="card-subtitle">Turned downward</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <div class="doc-callout doc-callout-info">
+      <div>Cards in one row already match each other's height. Once the row wraps, as it does on a phone, each card sits alone and takes the height of its own content, so a column of cards with different amounts of text ends up uneven, with the turn button at a different level on each. Set <code>--flip-height</code> when a column of cards should match too; every demo on this page sets it for that reason.</div>
+    </div>
+  </div>
+
+  <div id="flip-hover" class="doc-subsection">
+    <h2 class="doc-subsection-title">Turning on hover or on a click</h2>
+    <p class="doc-section-desc">Two values make the card itself react to the pointer. <code>data-flip="hover"</code> turns it while the pointer is over it, which suits a back that people only glance at. <code>data-flip="click"</code> turns it on a click anywhere on it and leaves it turned until the next click, for a back that people stay to read. Click is the one to choose when touch matters, since a touch screen has no hover.</p>
+    <p class="doc-section-desc">The turn button stays in both cases on purpose. A keyboard cannot hover or click a plain <code>div</code>, and a screen reader gets no hint that it does anything, so without the button the back face would be out of reach for everyone not using a mouse. In click mode, a click on a link, a button, a form control or the turn button is left alone, and so is a click that ends a text selection, so the card does not turn away just as someone highlights a sentence.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: hover, or use the button</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-card-one doc-flip-mid">
+          <div class="flip-card" data-flip="hover" data-flip-label="Show the details behind this number">
+            <div class="flip-card-face flip-card-front">
+              <h3 class="card-title">1,284</h3>
+              <p class="card-subtitle">Orders this month</p>
+            </div>
+            <div class="flip-card-face flip-card-back">
+              <p class="card-subtitle">Up 12.4% on last month, with 96% shipped inside the five day target.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: click the card, or use the button</span></div>
+      <div class="doc-example-preview">
+        <div class="auto-grid doc-card-grid doc-flip-mid">
+          <div class="flip-card" data-flip="click" data-flip-label="Show what counts as complete">
+            <div class="flip-card-face flip-card-front">
+              <h3 class="card-title">Complete</h3>
+              <p class="card-subtitle">Click anywhere on the card</p>
+            </div>
+            <div class="flip-card-face flip-card-back">
+              <p class="card-subtitle">An order is complete once every line has shipped, the invoice has been issued and the customer has paid it.</p>
+            </div>
+          </div>
+          <div class="flip-card" data-flip="click" data-flip-label="Show what counts as decided">
+            <div class="flip-card-face flip-card-front">
+              <h3 class="card-title">Decided</h3>
+              <p class="card-subtitle">The link on the back still works</p>
+            </div>
+            <div class="flip-card-face flip-card-back">
+              <p class="card-subtitle">A decision has been recorded and the customer has been told. <a href="?page=cards#flip-api">See the API</a>; clicking it does not turn the card.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="flip-api" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility &amp; API</h2>
+    <p class="doc-section-desc">Give the turn button a purposeful name through <code>data-flip-label</code>: "Show the definition" is far more useful than "Turn card over" when several cards sit in a grid. The button reports the state through <code>aria-expanded</code>. Under reduced motion the turn becomes a cross-fade, since a card spinning in three dimensions is exactly the movement that setting exists to stop, and a card set to <code>swap</code> stays instant. Three custom properties tune it: <code>--flip-duration</code> (half a second by default), <code>--flip-perspective</code> (smaller is more dramatic) and <code>--flip-height</code>. The faces read the card tokens, so recipes, shades and corner classes reach a flip card too.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Attributes &amp; API</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;div class="flip-card" data-flip data-flip-label="Show the definition"&gt;
+    &lt;div class="flip-card-face flip-card-front"&gt;…&lt;/div&gt;
+    &lt;div class="flip-card-face flip-card-back"&gt;…&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- how the change is shown: turn (default), fade, swap --&gt;
+&lt;div class="flip-card" data-flip data-flip-motion="swap"&gt;…&lt;/div&gt;
+
+&lt;!-- which way it turns: right (default), left, up, down --&gt;
+&lt;div class="flip-card" data-flip data-flip-direction="up"&gt;…&lt;/div&gt;
+
+&lt;!-- tuning the turn --&gt;
+&lt;div class="flip-card" data-flip style="
+     --flip-duration: 500ms;      /* how long the turn takes        */
+     --flip-perspective: 1000px;  /* smaller = more dramatic        */
+     --flip-height: 12rem;        /* matches a column of cards      */
+"&gt;…&lt;/div&gt;
+
+&lt;!-- the card itself turns on hover, or on a click --&gt;
+&lt;div class="flip-card" data-flip="hover"&gt;…&lt;/div&gt;
+&lt;div class="flip-card" data-flip="click"&gt;…&lt;/div&gt;
+
+WebziconUI.flipCard.init(el);
+el.wzFlip.flip();
+el.wzFlip.isFlipped();   // true
+
+el.addEventListener('webzicon:flip-change', e =&gt; {
+    e.detail.flipped;    // true
+});</pre></div>
+    </div>
+    <p class="doc-section-desc">Two attributes are read by the stylesheet rather than the script, so they also work on a card the script has not reached yet. They don't appear in the JavaScript reference below, so here they are.</p>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Read by</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-flip-motion</code></td><td>Stylesheet</td><td class="desc">How the change is shown: <code>turn</code> (the default), <code>fade</code> or <code>swap</code>.</td></tr>
+        <tr><td><code>data-flip-direction</code></td><td>Stylesheet</td><td class="desc">Which way a turn goes: <code>right</code> (the default), <code>left</code>, <code>up</code> or <code>down</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* the app owns the selection; this demo lets one item be pressed at a time */
+    document.querySelectorAll('[data-doc-select]').forEach(function (group) {
+      group.addEventListener('click', function (e) {
+        var btn = e.target.closest('.stretched-link[aria-pressed]');
+        if (!btn) return;
+        var on = btn.getAttribute('aria-pressed') !== 'true';
+        group.querySelectorAll('.stretched-link[aria-pressed]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+        btn.setAttribute('aria-pressed', String(on));
+      });
+    });
+  });
+  WebziconDocs.ready(function () {
+    WebziconUI.chart.spark(document.getElementById('doc-stat-spark'), {
+      data: [8, 11, 9, 14, 13, 18, 17, 22, 26],
+      label: 'Orders trend, rising over nine months',
+    });
+  });
+</script>

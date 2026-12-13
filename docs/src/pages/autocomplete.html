@@ -1,0 +1,308 @@
+<!-- ============================================================ -->
+<!--  AUTOCOMPLETE                                                -->
+<!-- ============================================================ -->
+<section id="autocomplete-combo" class="doc-section">
+  <h2 class="doc-section-title">Autocomplete</h2>
+  <p class="doc-section-desc">A filter-as-you-type combobox following the APG pattern: focus stays in the input, the active option is referenced with <code>aria-activedescendant</code>, arrows move, Home and End jump, Enter selects and Escape closes. Options can be plain strings, objects with a value, description and group, or a nested <code>&lt;select&gt;</code>, which keeps working without JavaScript and carries the value in form submissions. The list renders in the top layer, so it is never clipped by a card or a scrolling panel.</p>
+
+  <div id="autocomplete-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use an autocomplete when the list is too long to scroll through and people know roughly what they are looking for, such as a customer, a product or a warehouse. It also suits options fetched from a server while someone types, and fields that accept a new entry that is not in the list yet.</p>
+    <p class="doc-section-desc">For a short list of a dozen or so choices, a <a href="select.html">select</a> is simpler. When people pick several values, use a <a href="multi-select.html">multi-select</a>, or a <a href="tag-input.html">tag input</a> for free-form tags. To search for commands and pages across the whole app, use the <a href="command-palette.html">command palette</a>.</p>
+  </div>
+
+  <div class="doc-callout doc-callout-info">
+    <div>Every <a href="select.html#select-rich"><code>.form-select</code></a> now draws the library's own themed list, in the browsers that support it, with no JavaScript. Use a select when all you want is a list that matches the page. Come here for what a select still cannot do: filtering as you type, entries that are not in the list, or options fetched while someone types.</div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="combo-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">The simplest form is a comma-separated <code>data-options</code> list. Matched text is highlighted as you type, and the list keeps the field's corners and width.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: type "desk" or "brass"</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <label class="form-label" for="doc-combo">Product</label>
+            <div class="autocomplete" data-autocomplete data-options="Walnut desk organizer,Walnut monitor stand,Brass desk lamp,Brass pen cup,Linen notebook set,Leather desk mat,Oak bookshelf,Felt cable tray,Ceramic mug,Cork pin board">
+              <input type="text" id="doc-combo" class="form-input" placeholder="Start typing a product">
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="combo-rich" class="doc-subsection">
+      <h2 class="doc-subsection-title">Groups, descriptions and disabled options</h2>
+      <p class="doc-section-desc">Pass objects to <code>WebziconUI.autocomplete.init</code>: <code>{ value, label, description, group, disabled, icon }</code>. Options sharing a <code>group</code> are collected under a labeled <code>role="group"</code>, descriptions render as a second line, and disabled options are dimmed and skipped by the arrow keys. An <code>icon</code> is a name from <a href="icons.html"><code>webzicon-icons.css</code></a> (<code>'package'</code> for <code>.icon-package</code>) and leads the row; on a native <code>&lt;option&gt;</code>, use <code>data-icon</code>. Load the icon stylesheet for it to draw.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: type "p" or press the down arrow</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <label class="form-label" for="doc-combo-rich">Plan</label>
+            <div class="autocomplete" id="doc-combo-rich-root" data-autocomplete-clear>
+              <input type="text" id="doc-combo-rich" class="form-input" placeholder="Search plans and add-ons">
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-sample="keep">WebziconUI.autocomplete.init(root, {
+    clearable: true,
+    options: [
+        { value: 'starter', label: 'Starter plan',
+          description: 'For a shop shipping a few orders a day', group: 'Plans' },
+        { value: 'business', label: 'Business plan', group: 'Plans', icon: 'package' },
+        { value: 'priority', label: 'Priority support',
+          description: 'Answers within the hour', group: 'Add-ons' },
+        { value: 'onboarding', label: 'Onboarding service', group: 'Services',
+          disabled: true, description: 'Available from July' },
+    ],
+});</pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="combo-select" class="doc-subsection">
+      <h2 class="doc-subsection-title">Backed by a &lt;select&gt;</h2>
+      <p class="doc-section-desc">Wrap a real <code>&lt;select&gt;</code> and the combobox reads its options, with <code>&lt;optgroup&gt;</code> labels becoming groups, then writes the chosen value back to it. The select stays in the page, so the field submits with the form and native validation still applies; without JavaScript people simply get the plain select. <code>data-autocomplete-strict</code> is on here: only a listed option may be entered, so unmatched text reverts when the field loses focus.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: the hidden select keeps the value</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <label class="form-label" for="doc-combo-select">Ship from</label>
+            <div class="autocomplete" data-autocomplete data-autocomplete-strict data-autocomplete-clear>
+              <input type="text" id="doc-combo-select" class="form-input" placeholder="Start typing a warehouse" aria-describedby="doc-combo-value">
+              <select name="warehouse" id="doc-combo-native">
+                <optgroup label="West">
+                  <option value="portland">Portland</option>
+                  <option value="sacramento">Sacramento</option>
+                </optgroup>
+                <optgroup label="Central">
+                  <option value="denver">Denver</option>
+                  <option value="chicago">Chicago</option>
+                </optgroup>
+                <optgroup label="East">
+                  <option value="atlanta">Atlanta</option>
+                  <option value="boston">Boston</option>
+                </optgroup>
+              </select>
+            </div>
+            <p class="form-help" id="doc-combo-value">Submitted value: (none)</p>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="combo-create" class="doc-subsection">
+      <h2 class="doc-subsection-title">Creating new values</h2>
+      <p class="doc-section-desc"><code>data-autocomplete-create</code> offers an "Add" row whenever the typed text matches nothing. Choosing it adds the option, selects it, and fires <code>webzicon:autocomplete-create</code>, which suits categories, tags, or any list people extend as they work.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: type a category that is not there</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <label class="form-label" for="doc-combo-create">Product category</label>
+            <div class="autocomplete" data-autocomplete data-autocomplete-create data-autocomplete-clear data-options="Desk accessories,Lighting,Storage,Stationery">
+              <input type="text" id="doc-combo-create" class="form-input" placeholder="Pick or add a category">
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="combo-async" class="doc-subsection">
+      <h2 class="doc-subsection-title">Async sources</h2>
+      <p class="doc-section-desc">Give <code>load(query)</code> a function returning a promise and the combobox debounces typing, shows a loading row, and discards stale responses, so a slow request can never overwrite a newer one. Pair it with <code>minChars</code> to avoid querying on the first keystroke.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: type at least two letters</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <label class="form-label" for="doc-combo-async">Search the team</label>
+            <div class="autocomplete" id="doc-combo-async-root">
+              <input type="text" id="doc-combo-async" class="form-input" placeholder="Type two letters">
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-sample="keep">WebziconUI.autocomplete.init(root, {
+    minChars: 2,
+    debounce: 250,
+    load: function (query) {
+        return fetch('/api/team?q=' + encodeURIComponent(query))
+            .then(function (r) { return r.json(); })
+            .then(function (rows) {
+                return rows.map(function (r) {
+                    return { value: r.id, label: r.name, description: r.role };
+                });
+            });
+    },
+});</pre></div>
+      </div>
+    </div>
+
+    <div id="combo-trigger" class="doc-subsection">
+      <h2 class="doc-subsection-title">Opening the list without typing</h2>
+      <p class="doc-section-desc">Reopening a combobox that already holds a value puts the cursor on that option and scrolls it into view. <code>data-autocomplete-trigger</code> adds a caret button that shows everything on offer, quicker than typing when the list is short, and the usual pattern for recently used values where the field still accepts anything. Pair it with <code>data-autocomplete-clear</code> for the ×. The caret stays out of the tab order on purpose: the down arrow on the field is the keyboard route to the same list.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: click the caret</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <label class="form-label" for="doc-combo-trigger">Assign to</label>
+            <div class="autocomplete" data-autocomplete data-autocomplete-trigger data-autocomplete-clear data-options="Dana Mitchell,Kim Lee,Maria Alvarez,Priya Shah">
+              <input type="text" id="doc-combo-trigger" class="form-input" placeholder="Recently assigned, or any name" aria-describedby="doc-combo-trigger-help">
+            </div>
+            <p class="form-help" id="doc-combo-trigger-help">Any name is allowed; the list is a shortcut.</p>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="combo-sizes" class="doc-subsection">
+      <h2 class="doc-subsection-title">Sizes</h2>
+      <p class="doc-section-desc">Put <code>.form-input-sm</code> or <code>.form-input-lg</code> on the field as usual. The clear and caret buttons and the room kept for them follow the field's size.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: each size</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields stack">
+            <span class="doc-size doc-size-block"><span class="autocomplete" data-autocomplete data-autocomplete-trigger data-autocomplete-clear data-options="Portland,Denver,Boston"><input type="text" class="form-input form-input-sm" value="Denver" aria-label="Warehouse, small"></span><span class="doc-size-tag">form-input-sm</span></span>
+            <span class="doc-size doc-size-block"><span class="autocomplete" data-autocomplete data-autocomplete-trigger data-autocomplete-clear data-options="Portland,Denver,Boston"><input type="text" class="form-input" value="Denver" aria-label="Warehouse, default"></span><span class="doc-size-tag doc-size-default">default</span></span>
+            <span class="doc-size doc-size-block"><span class="autocomplete" data-autocomplete data-autocomplete-trigger data-autocomplete-clear data-options="Portland,Denver,Boston"><input type="text" class="form-input form-input-lg" value="Denver" aria-label="Warehouse, large"></span><span class="doc-size-tag">form-input-lg</span></span>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="combo-states" class="doc-subsection">
+      <h2 class="doc-subsection-title">States</h2>
+      <p class="doc-section-desc">An error works as on any field: <code>aria-invalid</code> on the input draws the red border, and the message is linked with <code>aria-describedby</code>. A disabled or read-only field opens no list and shows no clear button, and its caret is disabled with it, following the field if that changes later.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: only the first opens</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields stack">
+            <div class="form-group">
+              <label class="form-label" for="doc-combo-err">Customer</label>
+              <div class="autocomplete" data-autocomplete data-autocomplete-trigger data-options="Leila Ahmed,Daniel Bishop,Sana Chowdhury,Rosa Delgado,Kate Evans">
+                <input type="text" id="doc-combo-err" class="form-input" value="Leila Ahmad" aria-invalid="true" aria-describedby="doc-combo-err-msg">
+              </div>
+              <p class="form-error" id="doc-combo-err-msg">Choose a customer from the list, or add them first.</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-combo-dis">Warehouse</label>
+              <div class="autocomplete" data-autocomplete data-autocomplete-trigger data-options="Portland,Denver,Boston">
+                <input type="text" id="doc-combo-dis" class="form-input" value="Denver" disabled aria-describedby="doc-combo-dis-help">
+              </div>
+              <p class="form-help" id="doc-combo-dis-help">Set by the order's region.</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-combo-ro">Created by</label>
+              <div class="autocomplete" data-autocomplete data-autocomplete-trigger data-options="Alex Morgan,Dana Mitchell">
+                <input type="text" id="doc-combo-ro" class="form-input" value="Dana Mitchell" readonly>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="combo-textarea" class="doc-subsection">
+    <h2 class="doc-subsection-title">Completion inside a textarea</h2>
+    <p class="doc-section-desc">Point the combobox at a <code>&lt;textarea&gt;</code> and it completes the token at the caret rather than the whole field, one value per line by default, like an address list. Press <kbd>Ctrl</kbd>+<kbd>Space</kbd> for suggestions (the editor convention), arrow through them, and Enter takes the option instead of inserting a new line. The list is anchored to the caret, so it follows you down the field. Set <code>data-autocomplete-separator="comma"</code> for comma-separated values, <code>data-autocomplete-append</code> to insert the separator after each completion, and <code>data-autocomplete-auto</code> to suggest as you type instead of on demand.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: type a letter or two, then press Ctrl+Space</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-in-fields">
+          <label class="form-label" for="doc-combo-emails">Notify when it ships (one address per line)</label>
+          <div class="autocomplete" data-autocomplete data-autocomplete-append data-options="alex.morgan@example.com,dana.mitchell@example.com,kim.lee@example.com,maria.alvarez@example.com,priya.shah@example.com">
+            <textarea id="doc-combo-emails" class="form-textarea" rows="4" placeholder="One address per line; Ctrl+Space for suggestions"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <div class="doc-callout doc-callout-info">
+      <div>The textarea keeps its own role: HTML-ARIA forbids <code>role="combobox"</code> on a textarea, and its implicit <code>textbox</code> role does not allow <code>aria-expanded</code>. The completion list is announced with the attributes a textbox does support, <code>aria-haspopup="listbox"</code>, <code>aria-controls</code>, <code>aria-autocomplete</code> and <code>aria-activedescendant</code>, so the multiline meaning survives.</div>
+    </div>
+  </div>
+
+  <div id="autocomplete-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The autocomplete follows the APG combobox pattern. The script gives the input <code>role="combobox"</code> (a textarea keeps its own role, as explained above), <code>aria-expanded</code>, <code>aria-controls</code> and <code>aria-autocomplete="list"</code>. The list is a <code>role="listbox"</code> of <code>role="option"</code> items with <code>aria-selected</code>, groups get <code>role="group"</code> labeled by their heading, and a disabled option carries <code>aria-disabled="true"</code>. Focus stays in the input while the up and down arrows move the active option through <code>aria-activedescendant</code>. Home and End jump while the list is open, Enter selects the active option, Escape closes the list, and Tab closes it and moves on. The clear and caret buttons are named "Clear" and "Show options", and the caret reports <code>aria-expanded</code>. A nested <code>&lt;select&gt;</code> is hidden from assistive technology but still submits.</p>
+    <p class="doc-section-desc">You provide a visible <code>&lt;label&gt;</code> for the input, and a <code>data-autocomplete-empty</code> text that tells people what to try when nothing matches. See the keyboard table on the <a href="accessibility.html">accessibility</a> page.</p>
+  </div>
+
+  <div id="combo-api" class="doc-subsection">
+    <h2 class="doc-subsection-title">Attributes &amp; API</h2>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute / option</th><th class="desc">Effect</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-autocomplete</code></td><td class="desc">Initializes the combobox on a <code>.autocomplete</code> wrapper containing an input.</td></tr>
+        <tr><td><code>data-options="A,B,C"</code></td><td class="desc">Simple string options. Objects and <code>&lt;select&gt;</code> markup are the richer alternatives.</td></tr>
+        <tr><td><code>data-autocomplete-strict</code></td><td class="desc">Only listed options may be entered; unmatched text reverts on blur.</td></tr>
+        <tr><td><code>data-autocomplete-create</code></td><td class="desc">Offer "Add" for unmatched text; fires <code>webzicon:autocomplete-create</code>.</td></tr>
+        <tr><td><code>data-autocomplete-clear</code></td><td class="desc">Show a clear button when the field has a value and can be edited.</td></tr>
+        <tr><td><code>data-autocomplete-min-chars</code></td><td class="desc">Characters required before the list opens (default 0).</td></tr>
+        <tr><td><code>data-autocomplete-max-results</code></td><td class="desc">Cap the number of rendered options (default 50).</td></tr>
+        <tr><td><code>data-autocomplete-filter="contains|starts"</code></td><td class="desc">Matching mode; pass <code>filter(option, query)</code> for anything else.</td></tr>
+        <tr><td><code>data-autocomplete-empty</code></td><td class="desc">Text for the no-results row (default "No results").</td></tr>
+        <tr><td><code>data-autocomplete-trigger</code></td><td class="desc">Caret button that opens the full list without typing; disabled with a disabled or read-only field.</td></tr>
+        <tr><td><code>data-autocomplete-autohighlight</code></td><td class="desc">Make the first match the active option while typing, so Enter takes it without arrowing first. On by default when <code>data-autocomplete-strict</code> is set (there is no free text to protect); opt in explicitly otherwise.</td></tr>
+        <tr><td><code>data-autocomplete-separator</code></td><td class="desc">Textarea token separator: <code>newline</code> (default), <code>comma</code>, or any literal string.</td></tr>
+        <tr><td><code>data-autocomplete-append</code></td><td class="desc">Insert the separator after a completion (textarea).</td></tr>
+        <tr><td><code>data-autocomplete-auto</code></td><td class="desc">Suggest as you type in a textarea instead of only on Ctrl+Space.</td></tr>
+        <tr><td><code>data-autocomplete-name</code></td><td class="desc">Generates a hidden field of that name carrying the value (when there is no nested select).</td></tr>
+        <tr><td><code>options</code>, <code>load(query)</code>, <code>debounce</code>, <code>filter</code>, <code>clearable</code>, <code>strict</code>, <code>create</code></td><td class="desc">The same settings through <code>WebziconUI.autocomplete.init(el, opts)</code>.</td></tr>
+        <tr><td><code>el.wzCombo</code></td><td class="desc"><code>{ getValue, getOption, setValue, setOptions, open, close, refresh }</code>.</td></tr>
+        <tr><td><code>webzicon:autocomplete-change</code></td><td class="desc">Fired on selection and on clear; <code>detail.value</code>, <code>detail.option</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    WebziconUI.autocomplete.init(document.getElementById('doc-combo-rich-root'), {
+      clearable: true,
+      options: [
+        { value: 'starter', label: 'Starter plan', description: 'For a shop shipping a few orders a day', group: 'Plans' },
+        { value: 'business', label: 'Business plan', description: 'For a team packing orders all day', group: 'Plans', icon: 'package' },
+        { value: 'priority', label: 'Priority support', description: 'Answers within the hour', group: 'Add-ons' },
+        { value: 'onboarding', label: 'Onboarding service', description: 'Available from July', group: 'Services', disabled: true },
+      ],
+    });
+
+    var team = [
+      ['Alex Morgan', 'Administrator'], ['Dana Mitchell', 'Order desk'], ['Kim Lee', 'Order desk'],
+      ['Maria Alvarez', 'Warehouse'], ['Priya Shah', 'Accounts'], ['Thomas Brennan', 'Warehouse'],
+      ['Jordan Reyes', 'Customer care'], ['Owen Walsh', 'Customer care'],
+    ];
+    WebziconUI.autocomplete.init(document.getElementById('doc-combo-async-root'), {
+      minChars: 2,
+      debounce: 250,
+      load: function (query) {
+        return new Promise(function (resolve) {
+          setTimeout(function () {
+            resolve(team.filter(function (t) { return t[0].toLowerCase().indexOf(query.toLowerCase()) !== -1; })
+              .map(function (t) { return { value: t[0].toLowerCase().replace(/\W+/g, '-'), label: t[0], description: t[1] }; }));
+          }, 400);
+        });
+      },
+    });
+
+    var out = document.getElementById('doc-combo-value');
+    var nativeSelect = document.getElementById('doc-combo-native');
+    if (out && nativeSelect) {
+      nativeSelect.closest('.autocomplete').addEventListener('webzicon:autocomplete-change', function () {
+        out.textContent = 'Submitted value: ' + (nativeSelect.value || '(none)');
+      });
+    }
+  });
+</script>

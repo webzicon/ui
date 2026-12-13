@@ -1,0 +1,61 @@
+/*  Webzicon UI site: settings shared by every page of the site (the landing
+ *  page, the templates gallery, the showcase and the documentation).
+ *
+ *  Emitted to /site.css by build/docs.mjs and linked after webzicon-ui.css,
+ *  so a value here overrides the library's default for the whole site at
+ *  once. An area that needs something different sets the same property on
+ *  its own container, and only that area changes.
+ */
+
+:root {
+  /* The reading measure: how wide a line of prose may run. It is in ch (the
+     width of a zero in the current font), so it holds about 120 characters
+     at any text size, the ruler most developers keep in their editor.
+     The library's .prose reads it too. */
+  --measure: 100ch;
+
+  /* The size of running prose: 14px up to a laptop, about 16px at 1920 and
+     18px at 2560 and beyond, so on a big monitor the lines grow in pixels
+     while each keeps about 120 characters. Interface text (cards, labels,
+     buttons) keeps the library's own sizes. */
+  --prose-size: clamp(var(--text-sm), 0.625rem + 0.3125vw, 1.125rem);
+}
+
+/* Moving between the site's pages is a view transition: a short cross-fade,
+   timed by the library's --duration-page (reduced motion turns it off). */
+@view-transition { navigation: auto; }
+
+/* A template opens by zooming out of its card. A template page is named
+   tpl-zoom as a whole, and site.js gives the clicked card's preview the same
+   name as the gallery or landing page is left, so the browser grows the one
+   into the other; Back plays it in reverse. Each snapshot fills the moving
+   box from its top-left corner, as the preview is drawn, so it is cropped
+   rather than stretched while the shapes differ. */
+html[data-template-page] { view-transition-name: tpl-zoom; }
+
+::view-transition-group(tpl-zoom) {
+  /* a little quicker than a page change (320ms against 400ms) */
+  animation-duration: calc(var(--duration-page) * 0.8);
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-image-pair(tpl-zoom) { overflow: clip; }
+
+/* A template's Back to templates button keeps only its arrow on a phone;
+   the label is hidden from sight but still read out. */
+.tpl-back { flex-shrink: 0; }
+@media (max-width: 30rem) {
+  .tpl-back-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+::view-transition-old(tpl-zoom),
+::view-transition-new(tpl-zoom) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}

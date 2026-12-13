@@ -1,0 +1,531 @@
+<div class="doc-content" data-slug="packages" data-title="Packages">
+  <h1 class="sr-only" tabindex="-1">Packages — Webzicon UI documentation</h1>
+<section id="packages" class="doc-section">
+  <h2 class="doc-section-title">Packages</h2>
+  <p class="doc-section-desc">The library ships two ways. The all-in-one files, <code>webzicon-ui.css</code> and <code>webzicon-ui.js</code>, carry every component. The <code>packages/</code> folder holds the same library split up: a core with the themes and the components almost every application uses, and optional packages for the rest, each a stylesheet, a script or both. A page that loads core and only the packages it uses gets exactly the same result as the all-in-one files, and the test suite checks that element by element.</p>
+  <p class="doc-section-desc">This page lists every package, what it holds and what it weighs. Tick the components a page uses below, and it tells you which packages to load, in what order, and what they add up to. Every size here is measured by the build from the files it ships, minified and gzipped the way a server sends them, so none of them can go stale.</p>
+
+  <div id="pkg-pick" class="doc-subsection">
+    <h2 class="doc-subsection-title">Pick what a page uses</h2>
+    <p class="doc-section-desc">Tick the components on one page of your app. The panel beside the list stays in view as you scroll, and shows the packages they need, with core always first and any package another one depends on loaded before it, and the tags to paste into the page. A component whose page takes some variants from another package brings that package too, so everything on its docs page works. The optional <code>theme.js</code>, which remembers the theme, is separate from the packages; see <a href="?page=install">Installation</a>.</p>
+    <div class="doc-pkg-picker">
+      <div class="doc-pkg-choose">
+        <div class="doc-pkg-tools">
+          <input type="search" class="form-input" id="doc-pkg-filter" placeholder="Filter components" aria-label="Filter components" autocomplete="off">
+          <button type="button" class="btn btn-secondary" id="doc-pkg-clear">Clear</button>
+        </div>
+        <div id="doc-pkg-list" class="doc-pkg-list" role="group" aria-label="Components on the page"></div>
+      </div>
+      <div class="doc-pkg-result">
+        <p class="doc-pkg-total" id="doc-pkg-total" aria-live="polite"></p>
+        <ol class="doc-pkg-needed" id="doc-pkg-needed" aria-label="Packages to load, in order"></ol>
+        <div class="doc-code-block doc-pkg-tags">
+          <div class="doc-code-block-header"><span class="doc-code-block-label">Tags to paste</span></div>
+          <pre id="doc-pkg-tags" data-code-language="html" data-sample="keep"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pkg-all" class="doc-subsection">
+    <h2 class="doc-subsection-title">Every package</h2>
+    <p class="doc-section-desc">Each package with its two files, minified and gzipped, and how many components it holds. Select a package to see its components and what's inside it. Load core first and then the packages a page needs, in any order, except that a package that needs another comes after it. The scripts follow the same rule.</p>
+    <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Every package and its size"><table class="doc-prop-table doc-pkg-summary">
+  <thead><tr><th scope="col">Package</th><th scope="col" class="table-num">Stylesheet</th><th scope="col" class="table-num">Script</th><th scope="col" class="table-num">Together</th><th scope="col" class="table-num">Components</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><a href="#pkg-core">Core</a> <code>webzicon-core</code></th><td class="table-num" data-label="Stylesheet">32 KB</td><td class="table-num" data-label="Script">21 KB</td><td class="table-num" data-label="Together">53 KB</td><td class="table-num" data-label="Components">56</td></tr>
+    <tr><th scope="row"><a href="#pkg-theming">Theming extras</a> <code>webzicon-theming</code></th><td class="table-num" data-label="Stylesheet">2.1 KB</td><td class="table-num" data-label="Script">—</td><td class="table-num" data-label="Together">2.1 KB</td><td class="table-num" data-label="Components">3</td></tr>
+    <tr><th scope="row"><a href="#pkg-forms">Advanced form controls</a> <code>webzicon-forms</code></th><td class="table-num" data-label="Stylesheet">6.4 KB</td><td class="table-num" data-label="Script">13 KB</td><td class="table-num" data-label="Together">19 KB</td><td class="table-num" data-label="Components">13</td></tr>
+    <tr><th scope="row"><a href="#pkg-navigation">Advanced navigation</a> <code>webzicon-navigation</code></th><td class="table-num" data-label="Stylesheet">3.9 KB</td><td class="table-num" data-label="Script">10 KB</td><td class="table-num" data-label="Together">14 KB</td><td class="table-num" data-label="Components">6</td></tr>
+    <tr><th scope="row"><a href="#pkg-data">Data tables and filters</a> <code>webzicon-data</code></th><td class="table-num" data-label="Stylesheet">4.1 KB</td><td class="table-num" data-label="Script">4.5 KB</td><td class="table-num" data-label="Together">8.7 KB</td><td class="table-num" data-label="Components">5</td></tr>
+    <tr><th scope="row"><a href="#pkg-patterns">Application patterns</a> <code>webzicon-patterns</code></th><td class="table-num" data-label="Stylesheet">5.6 KB</td><td class="table-num" data-label="Script">2.3 KB</td><td class="table-num" data-label="Together">7.9 KB</td><td class="table-num" data-label="Components">4</td></tr>
+    <tr><th scope="row"><a href="#pkg-content">Content and code</a> <code>webzicon-content</code></th><td class="table-num" data-label="Stylesheet">2.4 KB</td><td class="table-num" data-label="Script">5.4 KB</td><td class="table-num" data-label="Together">7.8 KB</td><td class="table-num" data-label="Components">3</td></tr>
+    <tr><th scope="row"><a href="#pkg-property-grid">Property grid</a> <code>webzicon-property-grid</code></th><td class="table-num" data-label="Stylesheet">2.0 KB</td><td class="table-num" data-label="Script">4.9 KB</td><td class="table-num" data-label="Together">6.9 KB</td><td class="table-num" data-label="Components">1</td></tr>
+    <tr><th scope="row"><a href="#pkg-splitter">Splitter</a> <code>webzicon-splitter</code></th><td class="table-num" data-label="Stylesheet">1.8 KB</td><td class="table-num" data-label="Script">2.5 KB</td><td class="table-num" data-label="Together">4.3 KB</td><td class="table-num" data-label="Components">1</td></tr>
+    <tr><th scope="row"><a href="#pkg-color-picker">Color picker</a> <code>webzicon-color-picker</code></th><td class="table-num" data-label="Stylesheet">1.7 KB</td><td class="table-num" data-label="Script">3.1 KB</td><td class="table-num" data-label="Together">4.8 KB</td><td class="table-num" data-label="Components">1</td></tr>
+    <tr><th scope="row"><a href="#pkg-data-viz">Charts and figures</a> <code>webzicon-data-viz</code></th><td class="table-num" data-label="Stylesheet">1.9 KB</td><td class="table-num" data-label="Script">6.0 KB</td><td class="table-num" data-label="Together">7.9 KB</td><td class="table-num" data-label="Components">1</td></tr>
+    <tr><th scope="row"><a href="#pkg-data-viz-extra">More charts</a> <code>webzicon-data-viz-extra</code></th><td class="table-num" data-label="Stylesheet">1.5 KB</td><td class="table-num" data-label="Script">3.5 KB</td><td class="table-num" data-label="Together">5.0 KB</td><td class="table-num" data-label="Components">on <a href="?page=charts">Charts</a></td></tr>
+    <tr><th scope="row"><a href="#pkg-flair">Flair</a> <code>webzicon-flair</code></th><td class="table-num" data-label="Stylesheet">2.3 KB</td><td class="table-num" data-label="Script">1.3 KB</td><td class="table-num" data-label="Together">3.6 KB</td><td class="table-num" data-label="Components">1</td></tr>
+    <tr><th scope="row"><a href="#pkg-drag">Drag and drop</a> <code>webzicon-drag</code></th><td class="table-num" data-label="Stylesheet">0.5 KB</td><td class="table-num" data-label="Script">4.1 KB</td><td class="table-num" data-label="Together">4.5 KB</td><td class="table-num" data-label="Components">1</td></tr>
+    <tr><th scope="row"><a href="#pkg-toc">In-page navigation</a> <code>webzicon-toc</code></th><td class="table-num" data-label="Stylesheet">1.4 KB</td><td class="table-num" data-label="Script">3.3 KB</td><td class="table-num" data-label="Together">4.8 KB</td><td class="table-num" data-label="Components">1</td></tr>
+  </tbody>
+</table></div>
+  </div>
+
+  <div id="pkg-sizes" class="doc-subsection">
+    <h2 class="doc-subsection-title">What the sizes mean</h2>
+    <p class="doc-section-desc">Size matters most on the first visit. With the long cache headers a static host sends for versioned files, a returning visitor's browser keeps the files and doesn't download them again. Browsers keep a separate cache for each site, though, so a visitor who has the same file from someone else's site still downloads yours once.</p>
+    <p class="doc-section-desc">Script costs a little on every visit, cached or not, because the browser still reads and runs it each time a page loads, and that's noticeable on an inexpensive phone. A stylesheet holds up the first paint, since the page can't draw until it arrives. Both are good reasons to load only what a page uses, and splitting into several small files costs little on a modern server, which sends them over one connection.</p>
+    <p class="doc-section-desc">The sizes of a package's parts below are estimates. Each part is minified and gzipped on its own, and the package's real size is shared out in proportion, because gzip compresses a whole file better than its pieces. The parts add up to the real size, but no single part is exact. The size of every shipped file has a budget the test suite enforces, so the library can't grow without anyone noticing.</p>
+  </div>
+
+    <div id="pkg-core" class="doc-subsection">
+    <h2 class="doc-subsection-title">Core</h2>
+    <p class="doc-section-desc">Tokens for the light, dark and high-contrast themes, the base reset, layout and text helpers, and the components almost every application uses: buttons, badges, cards, alerts, forms, tables, tabs, dialogs, drawers, dropdowns, tooltips, toasts, the app shell, sidebar and navbar, the theme and motion switches, and the motion rules. Download <a class="link-download" href="../packages/webzicon-core.min.css" download><code>webzicon-core.min.css</code></a> and <a class="link-download" href="../packages/webzicon-core.min.js" download><code>webzicon-core.min.js</code></a>. Minified and gzipped, the stylesheet is 32 KB and the script is 21 KB: 53 KB together.</p>
+    <div class="doc-pkg-detail">
+      <div>
+        <h3 class="doc-pkg-heading">Components (56)</h3>
+        <ul class="doc-pkg-components"><li><a href="?page=accordion">Accordion</a></li><li><a href="?page=app-shell">App Shell</a></li><li><a href="?page=cards">Cards</a></li><li><a href="?page=dividers">Dividers</a></li><li><a href="?page=footer">Footer</a></li><li><a href="?page=layout-utilities">Layout Utilities</a></li><li><a href="?page=page-header">Page Header</a></li><li><a href="?page=button-group">Button Group</a></li><li><a href="?page=buttons">Buttons</a></li><li><a href="?page=copy-button">Copy Button</a></li><li><a href="?page=dropdowns">Dropdowns</a></li><li><a href="?page=confirm">Confirm Dialog</a></li><li><a href="?page=drawer">Drawer</a></li><li><a href="?page=modals">Modals</a></li><li><a href="?page=popover">Popover</a></li><li><a href="?page=tooltip">Tooltip</a></li><li><a href="?page=avatar">Avatar</a></li><li><a href="?page=badges">Badges</a></li><li><a href="?page=list-group">List Group</a></li><li><a href="?page=status-dots">Status Indicators</a></li><li><a href="?page=summary-list">Summary List</a></li><li><a href="?page=alerts">Alerts</a></li><li><a href="?page=brand-logos">Brand Logos</a></li><li><a href="?page=callout">Callout</a></li><li><a href="?page=confirmation-panel">Confirmation Panel</a></li><li><a href="?page=icons">Icons</a></li><li><a href="?page=site-banner">Site Banner</a></li><li><a href="?page=char-counter">Character Counter</a></li><li><a href="?page=checkbox-radio">Checkbox &amp; Radio</a></li><li><a href="?page=fieldset">Fieldset &amp; Legend</a></li><li><a href="?page=form-layout">Form Layout</a></li><li><a href="?page=input-group">Input Group</a></li><li><a href="?page=inputs">Inputs</a></li><li><a href="?page=password">Password Input</a></li><li><a href="?page=select">Select</a></li><li><a href="?page=switch">Switch</a></li><li><a href="?page=textarea">Textarea</a></li><li><a href="?page=validation">Validation</a></li><li><a href="?page=wizard">Wizard</a></li><li><a href="?page=date-input">Date Input</a></li><li><a href="?page=back-to-top">Back to Top</a></li><li><a href="?page=breadcrumb">Breadcrumb</a></li><li><a href="?page=links">Links</a></li><li><a href="?page=navbar">Navbar</a></li><li><a href="?page=pagination">Pagination</a></li><li><a href="?page=sidebar">Sidebar</a></li><li><a href="?page=tabs">Tabs</a></li><li><a href="?page=task-list">Task List</a></li><li><a href="?page=top-bar">Top Bar</a></li><li><a href="?page=empty-states">Empty States</a></li><li><a href="?page=exit-page">Exit This Page</a></li><li><a href="?page=loading-overlay">Loading Overlay</a></li><li><a href="?page=session-timeout">Session Timeout</a></li><li><a href="?page=skeletons">Skeleton Loading</a></li><li><a href="?page=spinner-progress">Spinner &amp; Progress</a></li><li><a href="?page=toasts">Toasts</a></li></ul>
+        
+      </div>
+      <div class="doc-table-scroll" tabindex="0" role="region" aria-label="What is inside Core"><table class="doc-prop-table doc-pkg-parts">
+        <thead><tr><th scope="col">Part</th><th scope="col" class="table-num">Stylesheet</th><th scope="col" class="table-num">Script</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Design tokens for the three themes</th><td class="table-num" data-label="Stylesheet">≈ 3.2 KB</td><td class="table-num" data-label="Script">—</td></tr>
+          <tr><th scope="row">Dropdown</th><td class="table-num" data-label="Stylesheet">≈ 0.7 KB</td><td class="table-num" data-label="Script">≈ 0.9 KB</td></tr>
+          <tr><th scope="row">Forms</th><td class="table-num" data-label="Stylesheet">≈ 1.5 KB</td><td class="table-num" data-label="Script">—</td></tr>
+          <tr><th scope="row">Tabs</th><td class="table-num" data-label="Stylesheet">≈ 1.1 KB</td><td class="table-num" data-label="Script">≈ 0.4 KB</td></tr>
+          <tr><th scope="row">Tooltip</th><td class="table-num" data-label="Stylesheet">≈ 0.3 KB</td><td class="table-num" data-label="Script">≈ 1.1 KB</td></tr>
+          <tr><th scope="row">Tab panel transition</th><td class="table-num" data-label="Stylesheet">—</td><td class="table-num" data-label="Script">≈ 1.3 KB</td></tr>
+          <tr><th scope="row">Session timeout</th><td class="table-num" data-label="Stylesheet">—</td><td class="table-num" data-label="Script">≈ 1.3 KB</td></tr>
+          <tr><th scope="row">Toast</th><td class="table-num" data-label="Stylesheet">—</td><td class="table-num" data-label="Script">≈ 1.3 KB</td></tr>
+          <tr><th scope="row">Start-up and the WebziconUI object</th><td class="table-num" data-label="Stylesheet">—</td><td class="table-num" data-label="Script">≈ 1.3 KB</td></tr>
+          <tr><th scope="row">Modal</th><td class="table-num" data-label="Stylesheet">—</td><td class="table-num" data-label="Script">≈ 1.1 KB</td></tr>
+          <tr><th scope="row">Confirm</th><td class="table-num" data-label="Stylesheet">—</td><td class="table-num" data-label="Script">≈ 1.1 KB</td></tr>
+          <tr><th scope="row">Exit this page</th><td class="table-num" data-label="Stylesheet">≈ 0.6 KB</td><td class="table-num" data-label="Script">≈ 0.5 KB</td></tr>
+          <tr><th scope="row">79 smaller parts</th><td class="table-num" data-label="Stylesheet">≈ 24 KB</td><td class="table-num" data-label="Script">≈ 11 KB</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div id="pkg-theming" class="doc-subsection">
+    <h2 class="doc-subsection-title">Theming extras</h2>
+    <p class="doc-section-desc">Accents (data-accent), styles (data-style) and button recipes (data-recipe). Core already has the light, dark and high-contrast themes. Download <a class="link-download" href="../packages/webzicon-theming.min.css" download><code>webzicon-theming.min.css</code></a>. Minified and gzipped, the stylesheet is 2.1 KB: 2.1 KB together.</p>
+    <div class="doc-pkg-detail">
+      <div>
+        <h3 class="doc-pkg-heading">Components (3)</h3>
+        <ul class="doc-pkg-components"><li><a href="?page=themes">Themes</a></li><li><a href="?page=theme-generator">Theme Generator</a></li><li><a href="?page=styles">Styles</a></li></ul>
+        <p class="doc-pkg-also">Some variants on <a href="?page=buttons">Buttons</a> come from here too.</p>
+      </div>
+      <div class="doc-table-scroll" tabindex="0" role="region" aria-label="What is inside Theming extras"><table class="doc-prop-table doc-pkg-parts">
+        <thead><tr><th scope="col">Part</th><th scope="col" class="table-num">Stylesheet</th><th scope="col" class="table-num">Script</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Accents, styles and button recipes</th><td class="table-num" data-label="Stylesheet">≈ 2.1 KB</td><td class="table-num" data-label="Script">—</td></tr>
+
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div id="pkg-forms" class="doc-subsection">
+    <h2 class="doc-subsection-title">Advanced form controls</h2>
+    <p class="doc-section-desc">Combobox, multi-select, tag input, date and time pickers, calendar, number input, PIN input, input masks, file upload, range slider, rating and stepper. Download <a class="link-download" href="../packages/webzicon-forms.min.css" download><code>webzicon-forms.min.css</code></a> and <a class="link-download" href="../packages/webzicon-forms.min.js" download><code>webzicon-forms.min.js</code></a>. Minified and gzipped, the stylesheet is 6.4 KB and the script is 13 KB: 19 KB together.</p>
+    <div class="doc-pkg-detail">
+      <div>
+        <h3 class="doc-pkg-heading">Components (13)</h3>
+        <ul class="doc-pkg-components"><li><a href="?page=calendar">Calendar</a></li><li><a href="?page=file-upload">File Upload</a></li><li><a href="?page=autocomplete">Autocomplete</a></li><li><a href="?page=date-picker">Date Picker</a></li><li><a href="?page=input-mask">Input Masking</a></li><li><a href="?page=multi-select">Multi-Select</a></li><li><a href="?page=number-input">Number Input</a></li><li><a href="?page=pin-input">PIN Input</a></li><li><a href="?page=range">Range Slider</a></li><li><a href="?page=rating">Rating</a></li><li><a href="?page=tag-input">Tag Input</a></li><li><a href="?page=time-picker">Time Picker</a></li><li><a href="?page=stepper">Stepper</a></li></ul>
+        <p class="doc-pkg-also">Some variants on <a href="?page=dropdowns">Dropdowns</a>, <a href="?page=badges">Badges</a>, <a href="?page=wizard">Wizard</a> come from here too.</p>
+      </div>
+      <div class="doc-table-scroll" tabindex="0" role="region" aria-label="What is inside Advanced form controls"><table class="doc-prop-table doc-pkg-parts">
+        <thead><tr><th scope="col">Part</th><th scope="col" class="table-num">Stylesheet</th><th scope="col" class="table-num">Script</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Autocomplete / combobox</th><td class="table-num" data-label="Stylesheet">—</td><td class="table-num" data-label="Script">≈ 3.0 KB</td></tr>
+          <tr><th scope="row">Date picker</th><td class="table-num" data-label="Stylesheet">≈ 0.7 KB</td><td class="table-num" data-label="Script">≈ 2.0 KB</td></tr>
+          <tr><th scope="row">Calendar</th><td class="table-num" data-label="Stylesheet">≈ 0.7 KB</td><td class="table-num" data-label="Script">≈ 1.6 KB</td></tr>
+          <tr><th scope="row">Tag input</th><td class="table-num" data-label="Stylesheet">≈ 0.7 KB</td><td class="table-num" data-label="Script">≈ 0.7 KB</td></tr>
+          <tr><th scope="row">Rating</th><td class="table-num" data-label="Stylesheet">≈ 0.6 KB</td><td class="table-num" data-label="Script">≈ 0.7 KB</td></tr>
+          <tr><th scope="row">Multi-select</th><td class="table-num" data-label="Stylesheet">≈ 0.2 KB</td><td class="table-num" data-label="Script">≈ 1.0 KB</td></tr>
+          <tr><th scope="row">Number input</th><td class="table-num" data-label="Stylesheet">≈ 0.5 KB</td><td class="table-num" data-label="Script">≈ 0.7 KB</td></tr>
+          <tr><th scope="row">Stepper</th><td class="table-num" data-label="Stylesheet">≈ 1.1 KB</td><td class="table-num" data-label="Script">—</td></tr>
+          <tr><th scope="row">PIN / one-time code input</th><td class="table-num" data-label="Stylesheet">—</td><td class="table-num" data-label="Script">≈ 0.9 KB</td></tr>
+          <tr><th scope="row">Autocomplete</th><td class="table-num" data-label="Stylesheet">≈ 0.6 KB</td><td class="table-num" data-label="Script">≈ 0.0 KB</td></tr>
+          <tr><th scope="row">Time picker</th><td class="table-num" data-label="Stylesheet">≈ 0.1 KB</td><td class="table-num" data-label="Script">≈ 0.6 KB</td></tr>
+          <tr><th scope="row">File drop</th><td class="table-num" data-label="Stylesheet">—</td><td class="table-num" data-label="Script">≈ 0.6 KB</td></tr>
+          <tr><th scope="row">Input masking</th><td class="table-num" data-label="Stylesheet">—</td><td class="table-num" data-label="Script">≈ 0.5 KB</td></tr>
+          <tr><th scope="row">File upload</th><td class="table-num" data-label="Stylesheet">≈ 0.5 KB</td><td class="table-num" data-label="Script">—</td></tr>
+          <tr><th scope="row">Range slider</th><td class="table-num" data-label="Stylesheet">≈ 0.4 KB</td><td class="table-num" data-label="Script">—</td></tr>
+          <tr><th scope="row">Date input</th><td class="table-num" data-label="Stylesheet">—</td><td class="table-num" data-label="Script">≈ 0.4 KB</td></tr>
+          <tr><th scope="row">Range output</th><td class="table-num" data-label="Stylesheet">—</td><td class="table-num" data-label="Script">≈ 0.4 KB</td></tr>
+          <tr><th scope="row">PIN input</th><td class="table-num" data-label="Stylesheet">≈ 0.3 KB</td><td class="table-num" data-label="Script">—</td></tr>
+
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div id="pkg-navigation" class="doc-subsection">
+    <h2 class="doc-subsection-title">Advanced navigation</h2>
+    <p class="doc-section-desc">Action and context menus, split button, mega menu, command palette, tree view, toolbar, the keyboard shortcuts overlay and the pagination script (its styles are in core). Download <a class="link-download" href="../packages/webzicon-navigation.min.css" download><code>webzicon-navigation.min.css</code></a> and <a class="link-download" href="../packages/webzicon-navigation.min.js" download><code>webzicon-navigation.min.js</code></a>. Minified and gzipped, the stylesheet is 3.9 KB and the script is 10 KB: 14 KB together.</p>
+    <div class="doc-pkg-detail">
+      <div>
+        <h3 class="doc-pkg-heading">Components (6)</h3>
+        <ul class="doc-pkg-components"><li><a href="?page=menu">Action Menu</a></li><li><a href="?page=toolbar">Toolbar</a></li><li><a href="?page=command-palette">Command Palette</a></li><li><a href="?page=shortcuts">Keyboard Shortcuts</a></li><li><a href="?page=mega-menu">Mega Menu</a></li><li><a href="?page=tree-view">Tree View</a></li></ul>
+        <p class="doc-pkg-also">Some variants on <a href="?page=navbar">Navbar</a> come from here too.</p>
+      </div>
+      <div class="doc-table-scroll" tabindex="0" role="region" aria-label="What is inside Advanced navigation"><table class="doc-prop-table doc-pkg-parts">
+        <thead><tr><th scope="col">Part</th><th scope="col" class="table-num">Stylesheet</th><th scope="col" class="table-num">Script</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Action menu</th><td class="table-num" data-label="Stylesheet">≈ 0.8 KB</td><td class="table-num" data-label="Script">≈ 2.0 KB</td></tr>
+          <tr><th scope="row">Command palette</th><td class="table-num" data-label="Stylesheet">≈ 0.7 KB</td><td class="table-num" data-label="Script">≈ 1.9 KB</td></tr>
+          <tr><th scope="row">Keyboard shortcuts overlay</th><td class="table-num" data-label="Stylesheet">≈ 0.3 KB</td><td class="table-num" data-label="Script">≈ 2.1 KB</td></tr>
+          <tr><th scope="row">Tree view</th><td class="table-num" data-label="Stylesheet">≈ 0.7 KB</td><td class="table-num" data-label="Script">≈ 1.6 KB</td></tr>
+          <tr><th scope="row">Mega menu</th><td class="table-num" data-label="Stylesheet">≈ 0.8 KB</td><td class="table-num" data-label="Script">≈ 0.8 KB</td></tr>
+          <tr><th scope="row">Pagination</th><td class="table-num" data-label="Stylesheet">—</td><td class="table-num" data-label="Script">≈ 1.2 KB</td></tr>
+          <tr><th scope="row">Toolbar</th><td class="table-num" data-label="Stylesheet">≈ 0.4 KB</td><td class="table-num" data-label="Script">≈ 0.6 KB</td></tr>
+          <tr><th scope="row">Split button</th><td class="table-num" data-label="Stylesheet">≈ 0.2 KB</td><td class="table-num" data-label="Script">—</td></tr>
+
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div id="pkg-data" class="doc-subsection">
+    <h2 class="doc-subsection-title">Data tables and filters</h2>
+    <p class="doc-section-desc">Sortable, selectable, expandable and virtual tables, keyboard row navigation, table variants, the bulk action bar, the permission matrix, filter chips and the filter bar, and the timeline. Download <a class="link-download" href="../packages/webzicon-data.min.css" download><code>webzicon-data.min.css</code></a> and <a class="link-download" href="../packages/webzicon-data.min.js" download><code>webzicon-data.min.js</code></a>. Minified and gzipped, the stylesheet is 4.1 KB and the script is 4.5 KB: 8.7 KB together.</p>
+    <div class="doc-pkg-detail">
+      <div>
+        <h3 class="doc-pkg-heading">Components (5)</h3>
+        <ul class="doc-pkg-components"><li><a href="?page=bulk-action-bar">Bulk Action Bar</a></li><li><a href="?page=filter-bar">Filter Bar &amp; Chips</a></li><li><a href="?page=permission-matrix">Permission Matrix</a></li><li><a href="?page=tables">Tables</a></li><li><a href="?page=timeline">Timeline</a></li></ul>
+        <p class="doc-pkg-also">Some variants on <a href="?page=app-shell">App Shell</a>, <a href="?page=badges">Badges</a> come from here too.</p>
+      </div>
+      <div class="doc-table-scroll" tabindex="0" role="region" aria-label="What is inside Data tables and filters"><table class="doc-prop-table doc-pkg-parts">
+        <thead><tr><th scope="col">Part</th><th scope="col" class="table-num">Stylesheet</th><th scope="col" class="table-num">Script</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Permission matrix</th><td class="table-num" data-label="Stylesheet">≈ 0.8 KB</td><td class="table-num" data-label="Script">≈ 1.4 KB</td></tr>
+          <tr><th scope="row">Bulk action bar</th><td class="table-num" data-label="Stylesheet">≈ 0.5 KB</td><td class="table-num" data-label="Script">≈ 0.6 KB</td></tr>
+          <tr><th scope="row">Timeline</th><td class="table-num" data-label="Stylesheet">≈ 1.0 KB</td><td class="table-num" data-label="Script">—</td></tr>
+          <tr><th scope="row">Table row helpers and virtual tables</th><td class="table-num" data-label="Stylesheet">—</td><td class="table-num" data-label="Script">≈ 0.8 KB</td></tr>
+          <tr><th scope="row">Table keyboard row navigation</th><td class="table-num" data-label="Stylesheet">≈ 0.1 KB</td><td class="table-num" data-label="Script">≈ 0.7 KB</td></tr>
+          <tr><th scope="row">Filter chips &amp; filter bar</th><td class="table-num" data-label="Stylesheet">≈ 0.7 KB</td><td class="table-num" data-label="Script">—</td></tr>
+          <tr><th scope="row">Table variants</th><td class="table-num" data-label="Stylesheet">≈ 0.6 KB</td><td class="table-num" data-label="Script">—</td></tr>
+          <tr><th scope="row">Table: selection, expansion, stacking</th><td class="table-num" data-label="Stylesheet">≈ 0.5 KB</td><td class="table-num" data-label="Script">—</td></tr>
+          <tr><th scope="row">Sortable table headers</th><td class="table-num" data-label="Stylesheet">—</td><td class="table-num" data-label="Script">≈ 0.5 KB</td></tr>
+          <tr><th scope="row">Table row selection</th><td class="table-num" data-label="Stylesheet">—</td><td class="table-num" data-label="Script">≈ 0.4 KB</td></tr>
+          <tr><th scope="row">Expandable table rows</th><td class="table-num" data-label="Stylesheet">—</td><td class="table-num" data-label="Script">≈ 0.2 KB</td></tr>
+
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div id="pkg-patterns" class="doc-subsection">
+    <h2 class="doc-subsection-title">Application patterns</h2>
+    <p class="doc-section-desc">The tint modifier, icon tiles, interactive cards and revealed actions, list rows, expanders, group select-all, filter parts, key/value tiles, compact empty states, the zoned header, the entry animation, the icon picker, the comment thread, the meter, the readiness checklist and the task board. Download <a class="link-download" href="../packages/webzicon-patterns.min.css" download><code>webzicon-patterns.min.css</code></a> and <a class="link-download" href="../packages/webzicon-patterns.min.js" download><code>webzicon-patterns.min.js</code></a>. Minified and gzipped, the stylesheet is 5.6 KB and the script is 2.3 KB: 7.9 KB together.</p>
+    <div class="doc-pkg-detail">
+      <div>
+        <h3 class="doc-pkg-heading">Components (4)</h3>
+        <ul class="doc-pkg-components"><li><a href="?page=board">Board</a></li><li><a href="?page=comment-thread">Comment Thread</a></li><li><a href="?page=meter">Meter</a></li><li><a href="?page=readiness-checklist">Readiness Checklist</a></li></ul>
+        <p class="doc-pkg-also">Some variants on <a href="?page=accordion">Accordion</a>, <a href="?page=cards">Cards</a>, <a href="?page=dropdowns">Dropdowns</a>, <a href="?page=avatar">Avatar</a>, <a href="?page=badges">Badges</a>, <a href="?page=calendar">Calendar</a>, <a href="?page=filter-bar">Filter Bar &amp; Chips</a>, <a href="?page=list-group">List Group</a>, <a href="?page=summary-list">Summary List</a>, <a href="?page=icons">Icons</a>, <a href="?page=tag-input">Tag Input</a>, <a href="?page=sidebar">Sidebar</a>, <a href="?page=top-bar">Top Bar</a>, <a href="?page=empty-states">Empty States</a> come from here too.</p>
+      </div>
+      <div class="doc-table-scroll" tabindex="0" role="region" aria-label="What is inside Application patterns"><table class="doc-prop-table doc-pkg-parts">
+        <thead><tr><th scope="col">Part</th><th scope="col" class="table-num">Stylesheet</th><th scope="col" class="table-num">Script</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Application patterns</th><td class="table-num" data-label="Stylesheet">≈ 2.6 KB</td><td class="table-num" data-label="Script">—</td></tr>
+          <tr><th scope="row">Readiness checklist</th><td class="table-num" data-label="Stylesheet">≈ 0.8 KB</td><td class="table-num" data-label="Script">≈ 1.0 KB</td></tr>
+          <tr><th scope="row">Comment thread</th><td class="table-num" data-label="Stylesheet">≈ 0.9 KB</td><td class="table-num" data-label="Script">—</td></tr>
+          <tr><th scope="row">Icon picker</th><td class="table-num" data-label="Stylesheet">—</td><td class="table-num" data-label="Script">≈ 0.8 KB</td></tr>
+          <tr><th scope="row">Meter</th><td class="table-num" data-label="Stylesheet">≈ 0.8 KB</td><td class="table-num" data-label="Script">—</td></tr>
+          <tr><th scope="row">Board</th><td class="table-num" data-label="Stylesheet">≈ 0.6 KB</td><td class="table-num" data-label="Script">—</td></tr>
+          <tr><th scope="row">Group select-all</th><td class="table-num" data-label="Stylesheet">—</td><td class="table-num" data-label="Script">≈ 0.4 KB</td></tr>
+          <tr><th scope="row">Expander</th><td class="table-num" data-label="Stylesheet">—</td><td class="table-num" data-label="Script">≈ 0.2 KB</td></tr>
+
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div id="pkg-content" class="doc-subsection">
+    <h2 class="doc-subsection-title">Content and code</h2>
+    <p class="doc-section-desc">Long-form prose typography, the code block with syntax highlighting in fourteen languages, line numbers and wrapping, and the media frame for an image, a video or a document. Download <a class="link-download" href="../packages/webzicon-content.min.css" download><code>webzicon-content.min.css</code></a> and <a class="link-download" href="../packages/webzicon-content.min.js" download><code>webzicon-content.min.js</code></a>. Minified and gzipped, the stylesheet is 2.4 KB and the script is 5.4 KB: 7.8 KB together.</p>
+    <div class="doc-pkg-detail">
+      <div>
+        <h3 class="doc-pkg-heading">Components (3)</h3>
+        <ul class="doc-pkg-components"><li><a href="?page=code-block">Code Block &amp; Kbd</a></li><li><a href="?page=media-frame">Media Frame</a></li><li><a href="?page=prose">Prose</a></li></ul>
+        
+      </div>
+      <div class="doc-table-scroll" tabindex="0" role="region" aria-label="What is inside Content and code"><table class="doc-prop-table doc-pkg-parts">
+        <thead><tr><th scope="col">Part</th><th scope="col" class="table-num">Stylesheet</th><th scope="col" class="table-num">Script</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Code block syntax highlighting</th><td class="table-num" data-label="Stylesheet">—</td><td class="table-num" data-label="Script">≈ 5.4 KB</td></tr>
+          <tr><th scope="row">Prose</th><td class="table-num" data-label="Stylesheet">≈ 1.1 KB</td><td class="table-num" data-label="Script">—</td></tr>
+          <tr><th scope="row">Code block</th><td class="table-num" data-label="Stylesheet">≈ 0.9 KB</td><td class="table-num" data-label="Script">—</td></tr>
+          <tr><th scope="row">Media frame</th><td class="table-num" data-label="Stylesheet">≈ 0.4 KB</td><td class="table-num" data-label="Script">—</td></tr>
+
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div id="pkg-property-grid" class="doc-subsection">
+    <h2 class="doc-subsection-title">Property grid</h2>
+    <p class="doc-section-desc">The object inspector: grouped, searchable, editable properties. Its date, time and set editors are the forms package's controls, so load webzicon-forms first. Download <a class="link-download" href="../packages/webzicon-property-grid.min.css" download><code>webzicon-property-grid.min.css</code></a> and <a class="link-download" href="../packages/webzicon-property-grid.min.js" download><code>webzicon-property-grid.min.js</code></a>. Minified and gzipped, the stylesheet is 2.0 KB and the script is 4.9 KB: 6.9 KB together. It needs <a href="#pkg-forms">webzicon-forms</a> loaded first.</p>
+    <div class="doc-pkg-detail">
+      <div>
+        <h3 class="doc-pkg-heading">Components (1)</h3>
+        <ul class="doc-pkg-components"><li><a href="?page=property-grid">Property Grid</a></li></ul>
+        
+      </div>
+      <div class="doc-table-scroll" tabindex="0" role="region" aria-label="What is inside Property grid"><table class="doc-prop-table doc-pkg-parts">
+        <thead><tr><th scope="col">Part</th><th scope="col" class="table-num">Stylesheet</th><th scope="col" class="table-num">Script</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Property grid</th><td class="table-num" data-label="Stylesheet">≈ 2.0 KB</td><td class="table-num" data-label="Script">≈ 4.9 KB</td></tr>
+
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div id="pkg-splitter" class="doc-subsection">
+    <h2 class="doc-subsection-title">Splitter</h2>
+    <p class="doc-section-desc">Resizable, collapsible split panes. The app shell's resizable drawers are in core. Download <a class="link-download" href="../packages/webzicon-splitter.min.css" download><code>webzicon-splitter.min.css</code></a> and <a class="link-download" href="../packages/webzicon-splitter.min.js" download><code>webzicon-splitter.min.js</code></a>. Minified and gzipped, the stylesheet is 1.8 KB and the script is 2.5 KB: 4.3 KB together.</p>
+    <div class="doc-pkg-detail">
+      <div>
+        <h3 class="doc-pkg-heading">Components (1)</h3>
+        <ul class="doc-pkg-components"><li><a href="?page=splitter">Splitter</a></li></ul>
+        
+      </div>
+      <div class="doc-table-scroll" tabindex="0" role="region" aria-label="What is inside Splitter"><table class="doc-prop-table doc-pkg-parts">
+        <thead><tr><th scope="col">Part</th><th scope="col" class="table-num">Stylesheet</th><th scope="col" class="table-num">Script</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Splitter</th><td class="table-num" data-label="Stylesheet">≈ 1.8 KB</td><td class="table-num" data-label="Script">≈ 2.5 KB</td></tr>
+
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div id="pkg-color-picker" class="doc-subsection">
+    <h2 class="doc-subsection-title">Color picker</h2>
+    <p class="doc-section-desc">The color picker panel with swatches, a saturation area, hue and alpha sliders. Download <a class="link-download" href="../packages/webzicon-color-picker.min.css" download><code>webzicon-color-picker.min.css</code></a> and <a class="link-download" href="../packages/webzicon-color-picker.min.js" download><code>webzicon-color-picker.min.js</code></a>. Minified and gzipped, the stylesheet is 1.7 KB and the script is 3.1 KB: 4.8 KB together.</p>
+    <div class="doc-pkg-detail">
+      <div>
+        <h3 class="doc-pkg-heading">Components (1)</h3>
+        <ul class="doc-pkg-components"><li><a href="?page=color-picker">Color Picker</a></li></ul>
+        
+      </div>
+      <div class="doc-table-scroll" tabindex="0" role="region" aria-label="What is inside Color picker"><table class="doc-prop-table doc-pkg-parts">
+        <thead><tr><th scope="col">Part</th><th scope="col" class="table-num">Stylesheet</th><th scope="col" class="table-num">Script</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Color picker</th><td class="table-num" data-label="Stylesheet">≈ 1.7 KB</td><td class="table-num" data-label="Script">≈ 3.1 KB</td></tr>
+
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div id="pkg-data-viz" class="doc-subsection">
+    <h2 class="doc-subsection-title">Charts and figures</h2>
+    <p class="doc-section-desc">The everyday charts: donut and pie, bar, column, line and area, the sparkline, the gauge and count-up figures, in the theme's chart colors. Download <a class="link-download" href="../packages/webzicon-data-viz.min.css" download><code>webzicon-data-viz.min.css</code></a> and <a class="link-download" href="../packages/webzicon-data-viz.min.js" download><code>webzicon-data-viz.min.js</code></a>. Minified and gzipped, the stylesheet is 1.9 KB and the script is 6.0 KB: 7.9 KB together.</p>
+    <div class="doc-pkg-detail">
+      <div>
+        <h3 class="doc-pkg-heading">Components (1)</h3>
+        <ul class="doc-pkg-components"><li><a href="?page=charts">Charts</a></li></ul>
+        <p class="doc-pkg-also">Some variants on <a href="?page=cards">Cards</a> come from here too.</p>
+      </div>
+      <div class="doc-table-scroll" tabindex="0" role="region" aria-label="What is inside Charts and figures"><table class="doc-prop-table doc-pkg-parts">
+        <thead><tr><th scope="col">Part</th><th scope="col" class="table-num">Stylesheet</th><th scope="col" class="table-num">Script</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Charts</th><td class="table-num" data-label="Stylesheet">≈ 1.6 KB</td><td class="table-num" data-label="Script">≈ 4.3 KB</td></tr>
+          <tr><th scope="row">Gauge</th><td class="table-num" data-label="Stylesheet">≈ 0.3 KB</td><td class="table-num" data-label="Script">≈ 0.7 KB</td></tr>
+          <tr><th scope="row">Count-up</th><td class="table-num" data-label="Stylesheet">—</td><td class="table-num" data-label="Script">≈ 0.5 KB</td></tr>
+          <tr><th scope="row">Sparkline</th><td class="table-num" data-label="Stylesheet">—</td><td class="table-num" data-label="Script">≈ 0.5 KB</td></tr>
+
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div id="pkg-data-viz-extra" class="doc-subsection">
+    <h2 class="doc-subsection-title">More charts</h2>
+    <p class="doc-section-desc">The treemap, scatter (and bubble), heatmap and radar charts. They draw on the everyday charts, so load webzicon-data-viz first. Download <a class="link-download" href="../packages/webzicon-data-viz-extra.min.css" download><code>webzicon-data-viz-extra.min.css</code></a> and <a class="link-download" href="../packages/webzicon-data-viz-extra.min.js" download><code>webzicon-data-viz-extra.min.js</code></a>. Minified and gzipped, the stylesheet is 1.5 KB and the script is 3.5 KB: 5.0 KB together. It needs <a href="#pkg-data-viz">webzicon-data-viz</a> loaded first.</p>
+    <div class="doc-pkg-detail">
+      <div>
+        <h3 class="doc-pkg-heading">Components</h3>
+        <p class="doc-pkg-also">No page of its own: what it holds is documented on <a href="?page=charts">Charts</a>.</p>
+        
+      </div>
+      <div class="doc-table-scroll" tabindex="0" role="region" aria-label="What is inside More charts"><table class="doc-prop-table doc-pkg-parts">
+        <thead><tr><th scope="col">Part</th><th scope="col" class="table-num">Stylesheet</th><th scope="col" class="table-num">Script</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">More charts</th><td class="table-num" data-label="Stylesheet">≈ 1.5 KB</td><td class="table-num" data-label="Script">≈ 3.5 KB</td></tr>
+
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div id="pkg-flair" class="doc-subsection">
+    <h2 class="doc-subsection-title">Flair</h2>
+    <p class="doc-section-desc">Decorative effects: the flip card, the border beam with its glow and pointer following, and the divider beam. Download <a class="link-download" href="../packages/webzicon-flair.min.css" download><code>webzicon-flair.min.css</code></a> and <a class="link-download" href="../packages/webzicon-flair.min.js" download><code>webzicon-flair.min.js</code></a>. Minified and gzipped, the stylesheet is 2.3 KB and the script is 1.3 KB: 3.6 KB together.</p>
+    <div class="doc-pkg-detail">
+      <div>
+        <h3 class="doc-pkg-heading">Components (1)</h3>
+        <ul class="doc-pkg-components"><li><a href="?page=border-beam">Border Beam</a></li></ul>
+        <p class="doc-pkg-also">Some variants on <a href="?page=cards">Cards</a>, <a href="?page=dividers">Dividers</a> come from here too.</p>
+      </div>
+      <div class="doc-table-scroll" tabindex="0" role="region" aria-label="What is inside Flair"><table class="doc-prop-table doc-pkg-parts">
+        <thead><tr><th scope="col">Part</th><th scope="col" class="table-num">Stylesheet</th><th scope="col" class="table-num">Script</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Border beam</th><td class="table-num" data-label="Stylesheet">≈ 1.3 KB</td><td class="table-num" data-label="Script">≈ 0.6 KB</td></tr>
+          <tr><th scope="row">Flip card</th><td class="table-num" data-label="Stylesheet">≈ 1.0 KB</td><td class="table-num" data-label="Script">≈ 0.8 KB</td></tr>
+
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div id="pkg-drag" class="doc-subsection">
+    <h2 class="doc-subsection-title">Drag and drop</h2>
+    <p class="doc-section-desc">Lists whose items people drag to reorder them or move them between lists, such as the cards of a task board, by mouse, touch or keyboard. Download <a class="link-download" href="../packages/webzicon-drag.min.css" download><code>webzicon-drag.min.css</code></a> and <a class="link-download" href="../packages/webzicon-drag.min.js" download><code>webzicon-drag.min.js</code></a>. Minified and gzipped, the stylesheet is 0.5 KB and the script is 4.1 KB: 4.5 KB together.</p>
+    <div class="doc-pkg-detail">
+      <div>
+        <h3 class="doc-pkg-heading">Components (1)</h3>
+        <ul class="doc-pkg-components"><li><a href="?page=drag-and-drop">Drag and Drop</a></li></ul>
+        <p class="doc-pkg-also">Some variants on <a href="?page=board">Board</a> come from here too.</p>
+      </div>
+      <div class="doc-table-scroll" tabindex="0" role="region" aria-label="What is inside Drag and drop"><table class="doc-prop-table doc-pkg-parts">
+        <thead><tr><th scope="col">Part</th><th scope="col" class="table-num">Stylesheet</th><th scope="col" class="table-num">Script</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Drag and drop</th><td class="table-num" data-label="Stylesheet">≈ 0.5 KB</td><td class="table-num" data-label="Script">≈ 4.1 KB</td></tr>
+
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div id="pkg-toc" class="doc-subsection">
+    <h2 class="doc-subsection-title">In-page navigation</h2>
+    <p class="doc-section-desc">The scrollspy table of contents with reading progress. dist/webzicon-toc.* remains the standalone build for pages without the library. Download <a class="link-download" href="../packages/webzicon-toc.min.css" download><code>webzicon-toc.min.css</code></a> and <a class="link-download" href="../packages/webzicon-toc.min.js" download><code>webzicon-toc.min.js</code></a>. Minified and gzipped, the stylesheet is 1.4 KB and the script is 3.3 KB: 4.8 KB together.</p>
+    <div class="doc-pkg-detail">
+      <div>
+        <h3 class="doc-pkg-heading">Components (1)</h3>
+        <ul class="doc-pkg-components"><li><a href="?page=in-page-nav">In-Page Nav</a></li></ul>
+        
+      </div>
+      <div class="doc-table-scroll" tabindex="0" role="region" aria-label="What is inside In-page navigation"><table class="doc-prop-table doc-pkg-parts">
+        <thead><tr><th scope="col">Part</th><th scope="col" class="table-num">Stylesheet</th><th scope="col" class="table-num">Script</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">In-page nav</th><td class="table-num" data-label="Stylesheet">≈ 1.4 KB</td><td class="table-num" data-label="Script">≈ 3.3 KB</td></tr>
+
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var DATA = {"bundle":136928,"packages":[{"id":"core","title":"Core","requires":[],"css":32329,"js":21860},{"id":"theming","title":"Theming extras","requires":[],"css":2165,"js":0},{"id":"forms","title":"Advanced form controls","requires":[],"css":6593,"js":13248},{"id":"navigation","title":"Advanced navigation","requires":[],"css":3961,"js":10556},{"id":"data","title":"Data tables and filters","requires":[],"css":4248,"js":4617},{"id":"patterns","title":"Application patterns","requires":[],"css":5753,"js":2372},{"id":"content","title":"Content and code","requires":[],"css":2492,"js":5526},{"id":"property-grid","title":"Property grid","requires":["forms"],"css":2003,"js":5029},{"id":"splitter","title":"Splitter","requires":[],"css":1804,"js":2597},{"id":"color-picker","title":"Color picker","requires":[],"css":1697,"js":3175},{"id":"data-viz","title":"Charts and figures","requires":[],"css":1940,"js":6119},{"id":"data-viz-extra","title":"More charts","requires":["data-viz"],"css":1524,"js":3610},{"id":"flair","title":"Flair","requires":[],"css":2338,"js":1378},{"id":"drag","title":"Drag and drop","requires":[],"css":466,"js":4176},{"id":"toc","title":"In-page navigation","requires":[],"css":1480,"js":3396}],"components":[{"slug":"themes","title":"Themes","group":"Theming & Customization","package":"theming","alsoUses":[]},{"slug":"theme-generator","title":"Theme Generator","group":"Theming & Customization","package":"theming","alsoUses":[]},{"slug":"styles","title":"Styles","group":"Theming & Customization","package":"theming","alsoUses":[]},{"slug":"accordion","title":"Accordion","group":"Layout","package":"core","alsoUses":["patterns"]},{"slug":"app-shell","title":"App Shell","group":"Layout","package":"core","alsoUses":["data"]},{"slug":"board","title":"Board","group":"Layout","package":"patterns","alsoUses":["drag"]},{"slug":"border-beam","title":"Border Beam","group":"Layout","package":"flair","alsoUses":[]},{"slug":"cards","title":"Cards","group":"Layout","package":"core","alsoUses":["patterns","data-viz","flair"]},{"slug":"dividers","title":"Dividers","group":"Layout","package":"core","alsoUses":["flair"]},{"slug":"footer","title":"Footer","group":"Layout","package":"core","alsoUses":[]},{"slug":"layout-utilities","title":"Layout Utilities","group":"Layout","package":"core","alsoUses":[]},{"slug":"page-header","title":"Page Header","group":"Layout","package":"core","alsoUses":[]},{"slug":"splitter","title":"Splitter","group":"Layout","package":"splitter","alsoUses":[]},{"slug":"menu","title":"Action Menu","group":"Actions","package":"navigation","alsoUses":[]},{"slug":"bulk-action-bar","title":"Bulk Action Bar","group":"Actions","package":"data","alsoUses":[]},{"slug":"button-group","title":"Button Group","group":"Actions","package":"core","alsoUses":[]},{"slug":"buttons","title":"Buttons","group":"Actions","package":"core","alsoUses":["theming"]},{"slug":"copy-button","title":"Copy Button","group":"Actions","package":"core","alsoUses":[]},{"slug":"drag-and-drop","title":"Drag and Drop","group":"Actions","package":"drag","alsoUses":[]},{"slug":"dropdowns","title":"Dropdowns","group":"Actions","package":"core","alsoUses":["forms","patterns"]},{"slug":"toolbar","title":"Toolbar","group":"Actions","package":"navigation","alsoUses":[]},{"slug":"confirm","title":"Confirm Dialog","group":"Overlays","package":"core","alsoUses":[]},{"slug":"drawer","title":"Drawer","group":"Overlays","package":"core","alsoUses":[]},{"slug":"modals","title":"Modals","group":"Overlays","package":"core","alsoUses":[]},{"slug":"popover","title":"Popover","group":"Overlays","package":"core","alsoUses":[]},{"slug":"tooltip","title":"Tooltip","group":"Overlays","package":"core","alsoUses":[]},{"slug":"avatar","title":"Avatar","group":"Data Display","package":"core","alsoUses":["patterns"]},{"slug":"badges","title":"Badges","group":"Data Display","package":"core","alsoUses":["patterns","data","forms"]},{"slug":"calendar","title":"Calendar","group":"Data Display","package":"forms","alsoUses":["patterns"]},{"slug":"charts","title":"Charts","group":"Data Display","package":"data-viz","alsoUses":["data-viz-extra"]},{"slug":"code-block","title":"Code Block & Kbd","group":"Data Display","package":"content","alsoUses":[]},{"slug":"comment-thread","title":"Comment Thread","group":"Data Display","package":"patterns","alsoUses":[]},{"slug":"filter-bar","title":"Filter Bar & Chips","group":"Data Display","package":"data","alsoUses":["patterns"]},{"slug":"list-group","title":"List Group","group":"Data Display","package":"core","alsoUses":["patterns"]},{"slug":"meter","title":"Meter","group":"Data Display","package":"patterns","alsoUses":[]},{"slug":"permission-matrix","title":"Permission Matrix","group":"Data Display","package":"data","alsoUses":[]},{"slug":"property-grid","title":"Property Grid","group":"Data Display","package":"property-grid","alsoUses":[]},{"slug":"status-dots","title":"Status Indicators","group":"Data Display","package":"core","alsoUses":[]},{"slug":"summary-list","title":"Summary List","group":"Data Display","package":"core","alsoUses":["patterns"]},{"slug":"tables","title":"Tables","group":"Data Display","package":"data","alsoUses":[]},{"slug":"timeline","title":"Timeline","group":"Data Display","package":"data","alsoUses":[]},{"slug":"alerts","title":"Alerts","group":"Content","package":"core","alsoUses":[]},{"slug":"brand-logos","title":"Brand Logos","group":"Content","package":"core","alsoUses":[]},{"slug":"callout","title":"Callout","group":"Content","package":"core","alsoUses":[]},{"slug":"confirmation-panel","title":"Confirmation Panel","group":"Content","package":"core","alsoUses":[]},{"slug":"icons","title":"Icons","group":"Content","package":"core","alsoUses":["patterns"]},{"slug":"media-frame","title":"Media Frame","group":"Content","package":"content","alsoUses":[]},{"slug":"prose","title":"Prose","group":"Content","package":"content","alsoUses":[]},{"slug":"site-banner","title":"Site Banner","group":"Content","package":"core","alsoUses":[]},{"slug":"char-counter","title":"Character Counter","group":"Forms","package":"core","alsoUses":[]},{"slug":"checkbox-radio","title":"Checkbox & Radio","group":"Forms","package":"core","alsoUses":[]},{"slug":"fieldset","title":"Fieldset & Legend","group":"Forms","package":"core","alsoUses":[]},{"slug":"file-upload","title":"File Upload","group":"Forms","package":"forms","alsoUses":[]},{"slug":"form-layout","title":"Form Layout","group":"Forms","package":"core","alsoUses":[]},{"slug":"input-group","title":"Input Group","group":"Forms","package":"core","alsoUses":[]},{"slug":"inputs","title":"Inputs","group":"Forms","package":"core","alsoUses":[]},{"slug":"password","title":"Password Input","group":"Forms","package":"core","alsoUses":[]},{"slug":"select","title":"Select","group":"Forms","package":"core","alsoUses":[]},{"slug":"switch","title":"Switch","group":"Forms","package":"core","alsoUses":[]},{"slug":"textarea","title":"Textarea","group":"Forms","package":"core","alsoUses":[]},{"slug":"validation","title":"Validation","group":"Forms","package":"core","alsoUses":[]},{"slug":"wizard","title":"Wizard","group":"Forms","package":"core","alsoUses":["forms"]},{"slug":"autocomplete","title":"Autocomplete","group":"Pickers & Rich Inputs","package":"forms","alsoUses":[]},{"slug":"color-picker","title":"Color Picker","group":"Pickers & Rich Inputs","package":"color-picker","alsoUses":[]},{"slug":"date-input","title":"Date Input","group":"Pickers & Rich Inputs","package":"core","alsoUses":[]},{"slug":"date-picker","title":"Date Picker","group":"Pickers & Rich Inputs","package":"forms","alsoUses":[]},{"slug":"input-mask","title":"Input Masking","group":"Pickers & Rich Inputs","package":"forms","alsoUses":[]},{"slug":"multi-select","title":"Multi-Select","group":"Pickers & Rich Inputs","package":"forms","alsoUses":[]},{"slug":"number-input","title":"Number Input","group":"Pickers & Rich Inputs","package":"forms","alsoUses":[]},{"slug":"pin-input","title":"PIN Input","group":"Pickers & Rich Inputs","package":"forms","alsoUses":[]},{"slug":"range","title":"Range Slider","group":"Pickers & Rich Inputs","package":"forms","alsoUses":[]},{"slug":"rating","title":"Rating","group":"Pickers & Rich Inputs","package":"forms","alsoUses":[]},{"slug":"tag-input","title":"Tag Input","group":"Pickers & Rich Inputs","package":"forms","alsoUses":["patterns"]},{"slug":"time-picker","title":"Time Picker","group":"Pickers & Rich Inputs","package":"forms","alsoUses":[]},{"slug":"back-to-top","title":"Back to Top","group":"Navigation","package":"core","alsoUses":[]},{"slug":"breadcrumb","title":"Breadcrumb","group":"Navigation","package":"core","alsoUses":[]},{"slug":"command-palette","title":"Command Palette","group":"Navigation","package":"navigation","alsoUses":[]},{"slug":"in-page-nav","title":"In-Page Nav","group":"Navigation","package":"toc","alsoUses":[]},{"slug":"shortcuts","title":"Keyboard Shortcuts","group":"Navigation","package":"navigation","alsoUses":[]},{"slug":"links","title":"Links","group":"Navigation","package":"core","alsoUses":[]},{"slug":"mega-menu","title":"Mega Menu","group":"Navigation","package":"navigation","alsoUses":[]},{"slug":"navbar","title":"Navbar","group":"Navigation","package":"core","alsoUses":["navigation"]},{"slug":"pagination","title":"Pagination","group":"Navigation","package":"core","alsoUses":[]},{"slug":"sidebar","title":"Sidebar","group":"Navigation","package":"core","alsoUses":["patterns"]},{"slug":"stepper","title":"Stepper","group":"Navigation","package":"forms","alsoUses":[]},{"slug":"tabs","title":"Tabs","group":"Navigation","package":"core","alsoUses":[]},{"slug":"task-list","title":"Task List","group":"Navigation","package":"core","alsoUses":[]},{"slug":"top-bar","title":"Top Bar","group":"Navigation","package":"core","alsoUses":["patterns"]},{"slug":"tree-view","title":"Tree View","group":"Navigation","package":"navigation","alsoUses":[]},{"slug":"empty-states","title":"Empty States","group":"Feedback","package":"core","alsoUses":["patterns"]},{"slug":"exit-page","title":"Exit This Page","group":"Feedback","package":"core","alsoUses":[]},{"slug":"loading-overlay","title":"Loading Overlay","group":"Feedback","package":"core","alsoUses":[]},{"slug":"readiness-checklist","title":"Readiness Checklist","group":"Feedback","package":"patterns","alsoUses":[]},{"slug":"session-timeout","title":"Session Timeout","group":"Feedback","package":"core","alsoUses":[]},{"slug":"skeletons","title":"Skeleton Loading","group":"Feedback","package":"core","alsoUses":[]},{"slug":"spinner-progress","title":"Spinner & Progress","group":"Feedback","package":"core","alsoUses":[]},{"slug":"toasts","title":"Toasts","group":"Feedback","package":"core","alsoUses":[]}]};
+    var list = document.getElementById('doc-pkg-list');
+    var filter = document.getElementById('doc-pkg-filter');
+    var total = document.getElementById('doc-pkg-total');
+    var needed = document.getElementById('doc-pkg-needed');
+    var tags = document.getElementById('doc-pkg-tags');
+    if (!list) return;
+    var byId = {};
+    DATA.packages.forEach(function (p) { byId[p.id] = p; });
+    var kb = function (bytes) { var k = bytes / 1024; return (k < 10 ? k.toFixed(1) : k.toFixed(0)) + ' KB'; };
+
+    /* one fieldset per sidebar group, a checkbox per component */
+    var groups = [];
+    DATA.components.forEach(function (c) {
+      if (groups.indexOf(c.group) < 0) groups.push(c.group);
+    });
+    groups.forEach(function (g) {
+      var set = document.createElement('fieldset');
+      set.className = 'doc-pkg-group';
+      var legend = document.createElement('legend');
+      legend.textContent = g;
+      set.appendChild(legend);
+      DATA.components.filter(function (c) { return c.group === g; }).forEach(function (c) {
+        var label = document.createElement('label');
+        label.className = 'form-checkbox-label';
+        var box = document.createElement('input');
+        box.type = 'checkbox';
+        box.className = 'form-checkbox';
+        box.value = c.slug;
+        label.appendChild(box);
+        label.appendChild(document.createTextNode(' ' + c.title + ' '));
+        var pkg = document.createElement('span');
+        pkg.className = 'doc-pkg-of';
+        pkg.textContent = c.package === 'core' ? 'core' : c.package;
+        label.appendChild(pkg);
+        set.appendChild(label);
+      });
+      list.appendChild(set);
+    });
+
+    function update() {
+      var want = { core: true };
+      list.querySelectorAll('input:checked').forEach(function (box) {
+        var c = DATA.components.filter(function (x) { return x.slug === box.value; })[0];
+        [c.package].concat(c.alsoUses).forEach(function (id) { want[id] = true; });
+      });
+      /* a package brings the ones it needs */
+      var grew = true;
+      while (grew) {
+        grew = false;
+        Object.keys(want).forEach(function (id) {
+          (byId[id].requires || []).forEach(function (r) { if (!want[r]) { want[r] = true; grew = true; } });
+        });
+      }
+      var chosen = DATA.packages.filter(function (p) { return want[p.id]; });
+      var sum = chosen.reduce(function (n, p) { return n + p.css + p.js; }, 0);
+      var picked = list.querySelectorAll('input:checked').length;
+      total.textContent = (picked ? picked + (picked === 1 ? ' component' : ' components') : 'Core alone') + ': '
+        + chosen.length + (chosen.length === 1 ? ' package, ' : ' packages, ') + kb(sum) + ' minified and gzipped, against '
+        + kb(DATA.bundle) + ' for the all-in-one files.';
+      needed.textContent = '';
+      chosen.forEach(function (p) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = '#pkg-' + p.id;
+        a.textContent = p.title;
+        li.appendChild(a);
+        li.appendChild(document.createTextNode(' ' + kb(p.css + p.js)));
+        needed.appendChild(li);
+      });
+      var lines = chosen.filter(function (p) { return p.css; }).map(function (p) { return '<link rel="stylesheet" href="css/webzicon-' + p.id + '.min.css">'; })
+        .concat(chosen.filter(function (p) { return p.js; }).map(function (p) { return '<script src="js/webzicon-' + p.id + '.min.js"><\/script>'; }));
+      tags.textContent = lines.join('\n');
+      /* new text, so clear the marker that says it was highlighted already */
+      tags.removeAttribute('data-highlighted');
+      if (window.WebziconUI && WebziconUI.codeBlock) WebziconUI.codeBlock.highlight(tags, 'html');
+    }
+
+    list.addEventListener('change', update);
+    filter.addEventListener('input', function () {
+      var q = filter.value.trim().toLowerCase();
+      list.querySelectorAll('.doc-pkg-group').forEach(function (set) {
+        var any = false;
+        set.querySelectorAll('label').forEach(function (label) {
+          var show = !q || label.textContent.toLowerCase().indexOf(q) >= 0;
+          label.hidden = !show;
+          if (show) any = true;
+        });
+        set.hidden = !any;
+      });
+    });
+    document.getElementById('doc-pkg-clear').addEventListener('click', function () {
+      list.querySelectorAll('input:checked').forEach(function (box) { box.checked = false; });
+      update();
+    });
+    update();
+  });
+</script>
+
+
+
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/packages.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Packages&amp;body=Page%3A%20Packages%20(%3Fpage%3Dpackages)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fpackages.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=install">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Installation</span>
+      <span class="doc-pager-group">Getting Started</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=starter">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Starter Page</span>
+      <span class="doc-pager-group">Getting Started</span>
+    </a>
+</nav>
+</div>

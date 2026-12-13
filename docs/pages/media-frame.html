@@ -1,0 +1,470 @@
+<div class="doc-content" data-slug="media-frame" data-title="Media Frame">
+  <h1 class="sr-only" tabindex="-1">Media Frame — Webzicon UI documentation</h1>
+<section id="media-frame" class="doc-section">
+  <h2 class="doc-section-title">Media Frame</h2>
+  <p class="doc-requires"><span class="badge badge-green">CSS only</span><span>Link <code>webzicon-ui.css</code> — no JavaScript involved.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In the <a href="?page=packages#pkg-content">Content and code</a> (<code>webzicon-content</code>) package. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A frame of fixed height for one image, video or document, so a viewer keeps the same size whatever it shows. An image fits inside it at its own size or smaller, centered on a sunken background; a PDF or a page in an <code>iframe</code> fills it. It clips what it holds to its rounded corners, and placed directly in a card it runs to the card's edges.</p>
+  <div class="doc-example">
+    <div class="doc-example-header">
+        <span class="doc-example-title">Order Desk: an order's files</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+    <div class="doc-example-preview">
+      <div class="doc-mf-viewer">
+        <ul class="list-group" aria-label="Files on order WZ-2026-0051">
+          <li><button type="button" class="list-group-item" data-mf-file="photo" aria-current="true" aria-controls="doc-mf-shown"><span><span class="list-group-title">walnut-desk-organizer.svg</span><span class="list-group-desc">Product photo · 360 × 360</span></span></button></li>
+          <li><button type="button" class="list-group-item" data-mf-file="lamp" aria-controls="doc-mf-shown"><span><span class="list-group-title">brass-lamp-wide.svg</span><span class="list-group-desc">Product photo · 1600 × 1000</span></span></button></li>
+          <li><button type="button" class="list-group-item" data-mf-file="invoice" aria-controls="doc-mf-shown"><span><span class="list-group-title">invoice-wz-2026-0051.pdf</span><span class="list-group-desc">Invoice · PDF, 2 KB</span></span></button></li>
+          <li><button type="button" class="list-group-item" data-mf-file="labels" aria-controls="doc-mf-shown"><span><span class="list-group-title">shipping-labels.zip</span><span class="list-group-desc">Shipping labels · ZIP, 48 KB</span></span></button></li>
+        </ul>
+        <section class="card" id="doc-mf-shown" aria-labelledby="doc-mf-name">
+          <div class="card-header"><h3 class="card-title" id="doc-mf-name">walnut-desk-organizer.svg</h3></div>
+          <div class="media-frame" id="doc-mf-frame" style="--media-frame-height: 26rem">
+            <img src="/images/samples/walnut-desk-organizer.svg" alt="A walnut desk organizer with three compartments holding pencils, a ruler and sticky notes" width="360" height="360">
+          </div>
+          <div class="card-footer" id="doc-mf-foot"><a href="/images/samples/walnut-desk-organizer.svg">Open the photo (SVG, 2 KB)</a></div>
+        </section>
+      </div>
+    </div>
+    <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-mf-viewer"&gt;
+  &lt;ul class="list-group" aria-label="Files on order WZ-2026-0051"&gt;
+    &lt;li&gt;&lt;button type="button" class="list-group-item" data-mf-file="photo" aria-current="true" aria-controls="doc-mf-shown"&gt;&lt;span&gt;&lt;span class="list-group-title"&gt;walnut-desk-organizer.svg&lt;/span&gt;&lt;span class="list-group-desc"&gt;Product photo · 360 × 360&lt;/span&gt;&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="list-group-item" data-mf-file="lamp" aria-controls="doc-mf-shown"&gt;&lt;span&gt;&lt;span class="list-group-title"&gt;brass-lamp-wide.svg&lt;/span&gt;&lt;span class="list-group-desc"&gt;Product photo · 1600 × 1000&lt;/span&gt;&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="list-group-item" data-mf-file="invoice" aria-controls="doc-mf-shown"&gt;&lt;span&gt;&lt;span class="list-group-title"&gt;invoice-wz-2026-0051.pdf&lt;/span&gt;&lt;span class="list-group-desc"&gt;Invoice · PDF, 2 KB&lt;/span&gt;&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" class="list-group-item" data-mf-file="labels" aria-controls="doc-mf-shown"&gt;&lt;span&gt;&lt;span class="list-group-title"&gt;shipping-labels.zip&lt;/span&gt;&lt;span class="list-group-desc"&gt;Shipping labels · ZIP, 48 KB&lt;/span&gt;&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;section class="card" id="doc-mf-shown" aria-labelledby="doc-mf-name"&gt;
+    &lt;div class="card-header"&gt;&lt;h3 class="card-title" id="doc-mf-name"&gt;walnut-desk-organizer.svg&lt;/h3&gt;&lt;/div&gt;
+    &lt;div class="media-frame" id="doc-mf-frame" style="--media-frame-height: 26rem"&gt;
+      &lt;img src="/images/samples/walnut-desk-organizer.svg" alt="A walnut desk organizer with three compartments holding pencils, a ruler and sticky notes" width="360" height="360"&gt;
+    &lt;/div&gt;
+    &lt;div class="card-footer" id="doc-mf-foot"&gt;&lt;a href="/images/samples/walnut-desk-organizer.svg"&gt;Open the photo (SVG, 2 KB)&lt;/a&gt;&lt;/div&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* the files on an order: picking one swaps what the frame holds;
+the
+   frame keeps its height, so nothing around it moves */
+var frame = document.getElementById('doc-mf-frame');
+var name = document.getElementById('doc-mf-name');
+var foot = document.getElementById('doc-mf-foot');
+var files = {
+  photo: { name: 'walnut-desk-organizer.svg', src: '/images/samples/walnut-desk-organizer.svg', alt: 'A walnut desk organizer with three compartments holding pencils, a ruler and sticky notes', w: 360, h: 360, open: 'Open the photo (SVG, 2 KB)' },
+  lamp: { name: 'brass-lamp-wide.svg', src: '/images/samples/brass-lamp-wide.svg', alt: 'A brass desk lamp lighting a walnut desk', w: 1600, h: 1000, open: 'Open the photo (SVG, 2 KB)' },
+  invoice: { name: 'invoice-wz-2026-0051.pdf', src: '/images/samples/invoice-wz-2026-0051.pdf', title: 'Invoice WZ-INV-2026-0051 for Leila Ahmed, $129.50', open: 'Open the invoice (PDF, 2 KB)' },
+  labels: { name: 'shipping-labels.zip' }
+};
+function el(tag, cls, text) {
+  var node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text) node.textContent = text;
+  return node;
+}
+function show(key) {
+  var f = files[key];
+  var child;
+  if (f.title) {
+    child = el('iframe');
+    child.src = f.src;
+    child.title = f.title;
+  } else if (f.src) {
+    child = el('img');
+    child.src = f.src;
+    child.alt = f.alt;
+    child.width = f.w;
+    child.height = f.h;
+  } else {
+    /* nothing the browser can show: say so, and offer the download */
+    child = el('div', 'empty-state');
+    var icon = el('span', 'icon icon-no-file');
+    icon.setAttribute('aria-hidden', 'true');
+    var download = el('button', 'btn btn-outline btn-sm', 'Download');
+    download.type = 'button';
+    download.style.marginTop = '0.75rem';
+    download.addEventListener('click', function () {
+      WebziconUI.toast.show('In Order Desk this would download ' + f.name);
+    });
+    child.append(icon, el('p', 'empty-title', 'No preview for ZIP files'), el('p', 'empty-description', 'Download ' + f.name + ' to open it.'), download);
+  }
+  frame.replaceChildren(child);
+  name.textContent = f.name;
+  if (f.src) {
+    var link = el('a', '', f.open);
+    link.href = f.src;
+    foot.replaceChildren(link);
+  } else {
+    /* the same one line as a link, so the card keeps its height */
+    foot.replaceChildren(el('span', '', 'Shipping labels, ZIP, 48 KB'));
+  }
+}
+document.querySelectorAll('[data-mf-file]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('[data-mf-file]').forEach(function (b) { b.removeAttribute('aria-current'); });
+    btn.setAttribute('aria-current', 'true');
+    show(btn.getAttribute('data-mf-file'));
+  });
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+  </div>
+  <p class="doc-section-desc">Pick each file in the list. A square photo, a wide one, a PDF and a file that can't be shown all take the same room, so the card and the page around it never move.</p>
+
+  <div id="mf-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a media frame where one image or document has to sit in a space of known size: a document viewer, an attachment preview, a product photo on a record, a PDF beside the order it belongs to. Images of any shape then take the same room, so the page around them doesn't jump as someone moves from one file to the next.</p>
+    <p class="doc-section-desc">An image inside written text belongs in <a href="?page=prose">prose</a>, which sizes it to the measure. A grid of thumbnails is a set of <a href="?page=cards">cards</a>, each with its own image. Code and text files read better in a <a href="?page=code-block">code block</a> than in a frame.</p>
+  </div>
+
+  <div class="doc-mf-pair">
+    <div id="mf-fit" class="doc-subsection">
+      <h2 class="doc-subsection-title">Images fit, and never grow</h2>
+      <p class="doc-section-desc">Put an <code>img</code>, <code>video</code>, <code>picture</code>, <code>svg</code> or <code>canvas</code> directly in the <code>.media-frame</code>. A small image stays at its own size, centered, rather than being stretched until it blurs. A large one shrinks to fit the frame's width and height, keeping its shape. Give the image its <code>width</code> and <code>height</code> so the page saves its room before it loads.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">A small photo and a wide one</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-mf-split">
+            <div class="media-frame" style="--media-frame-height: 16rem">
+              <img src="/images/samples/walnut-desk-organizer.svg" alt="A walnut desk organizer with three compartments" width="360" height="360">
+            </div>
+            <div class="media-frame" style="--media-frame-height: 16rem">
+              <img src="/images/samples/brass-lamp-wide.svg" alt="A brass desk lamp lighting a walnut desk" width="1600" height="1000">
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-mf-split"&gt;
+  &lt;div class="media-frame" style="--media-frame-height: 16rem"&gt;
+    &lt;img src="/images/samples/walnut-desk-organizer.svg" alt="A walnut desk organizer with three compartments" width="360" height="360"&gt;
+  &lt;/div&gt;
+  &lt;div class="media-frame" style="--media-frame-height: 16rem"&gt;
+    &lt;img src="/images/samples/brass-lamp-wide.svg" alt="A brass desk lamp lighting a walnut desk" width="1600" height="1000"&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="mf-cover" class="doc-subsection">
+      <h2 class="doc-subsection-title">Cover</h2>
+      <p class="doc-section-desc">Add <code>.media-frame-cover</code> and the image fills the frame instead, cropped at the edges that don't fit. Use it where the frame's shape matters more than the whole picture, such as a banner or a product header. The crop keeps the middle of the image by default; when the subject sits elsewhere, set <code>--media-frame-position</code> to the part to keep, as an <code>object-position</code> such as <code>30% 25%</code>. A document never takes cover, since cropping a page loses its words.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">A product banner</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="media-frame media-frame-cover doc-mf-fill" style="--media-frame-height: 12rem; --media-frame-position: 30% 35%">
+            <img src="/images/samples/brass-lamp-wide.svg" alt="A brass desk lamp lighting a walnut desk" width="1600" height="1000">
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="media-frame media-frame-cover doc-mf-fill" style="--media-frame-height: 12rem; --media-frame-position: 30% 35%"&gt;
+  &lt;img src="/images/samples/brass-lamp-wide.svg" alt="A brass desk lamp lighting a walnut desk" width="1600" height="1000"&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="mf-states" class="doc-subsection">
+    <h2 class="doc-subsection-title">Loading, and files with no preview</h2>
+    <p class="doc-section-desc">The frame centers whatever it holds, so it also shows the two moments a viewer has nothing to frame. While a large file loads, put a <a href="?page=spinner-progress">spinner</a> in it with <code>role="status"</code> and words for screen readers. For a file the browser can't show, such as a ZIP archive or a spreadsheet, put a small <a href="?page=empty-states">empty state</a> in it that says so and offers the download. Inside a frame an empty state takes a tighter padding than on a page, and it scrolls rather than being cut off when the frame is short.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Loading, and no preview</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-mf-split">
+          <div class="media-frame" style="--media-frame-height: 14rem">
+            <span class="spinner spinner-lg" role="status"><span class="sr-only">Loading the invoice</span></span>
+          </div>
+          <div class="media-frame" style="--media-frame-height: 14rem">
+            <div class="empty-state">
+              <span class="icon icon-no-file" aria-hidden="true"></span>
+              <p class="empty-title">No preview for ZIP files</p>
+              <p class="empty-description">Download shipping-labels.zip to open it.</p>
+              <button type="button" class="btn btn-outline btn-sm" style="margin-top:0.75rem;"><span class="icon icon-download" aria-hidden="true"></span>Download</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-mf-split"&gt;
+  &lt;div class="media-frame" style="--media-frame-height: 14rem"&gt;
+    &lt;span class="spinner spinner-lg" role="status"&gt;&lt;span class="sr-only"&gt;Loading the invoice&lt;/span&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="media-frame" style="--media-frame-height: 14rem"&gt;
+    &lt;div class="empty-state"&gt;
+      &lt;span class="icon icon-no-file" aria-hidden="true"&gt;&lt;/span&gt;
+      &lt;p class="empty-title"&gt;No preview for ZIP files&lt;/p&gt;
+      &lt;p class="empty-description"&gt;Download shipping-labels.zip to open it.&lt;/p&gt;
+      &lt;button type="button" class="btn btn-outline btn-sm" style="margin-top:0.75rem;"&gt;&lt;span class="icon icon-download" aria-hidden="true"&gt;&lt;/span&gt;Download&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="mf-documents" class="doc-subsection">
+    <h2 class="doc-subsection-title">Documents and pages</h2>
+    <p class="doc-section-desc">An <code>iframe</code>, <code>embed</code> or <code>object</code> fills the frame edge to edge, so a PDF opens in the browser's own viewer with its page controls, and the frame's corners clip it. Set the height with <code>--media-frame-height</code>; the frame never grows past <code>--media-frame-max-height</code>, 85% of the screen's height by default, so it always fits the screen, even on a phone turned sideways; for a reading view that fills the window below a header and toolbar, a value such as <code>calc(100dvh - 14rem)</code> works. Give every <code>iframe</code> a <code>title</code> that names the document, since that is what a screen reader announces.</p>
+    <p class="doc-section-desc">Two things are outside the frame's control. Phone browsers often won't show a PDF inside a page, and show a blank frame or a download button instead, so always put a plain link to the file next to it, as the viewer above does for every file. And a site's Content Security Policy decides what may be framed: <code>frame-src</code> must allow the document's origin, and <code>object-src</code> must allow it for an <code>embed</code> or <code>object</code>.</p>
+  </div>
+
+  <div id="mf-card" class="doc-subsection">
+    <h2 class="doc-subsection-title">In a card</h2>
+    <p class="doc-section-desc">Placed directly inside a <code>.card</code>, the frame drops its own border and corners and runs to the card's edges, so the card never shows a rounded box inside a square one. Where it is the card's first or last part it takes the card's corners instead, the same way a <a href="?page=tables">table</a> does. Anywhere else, in a card's body or on the page, it keeps its own border and rounded corners.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Flush in a card, and inside its body</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-mf-split">
+          <section class="card" aria-labelledby="doc-mf-flush">
+            <div class="card-header"><h3 class="card-title" id="doc-mf-flush">Brass desk lamp</h3></div>
+            <div class="media-frame" style="--media-frame-height: 12rem">
+              <img src="/images/samples/brass-lamp-wide.svg" alt="A brass desk lamp lighting a walnut desk" width="1600" height="1000">
+            </div>
+            <div class="card-footer">The frame is the card's own part</div>
+          </section>
+          <section class="card" aria-labelledby="doc-mf-inner">
+            <div class="card-header"><h3 class="card-title" id="doc-mf-inner">Brass desk lamp</h3></div>
+            <div class="card-body stack">
+              <p class="card-subtitle">Lights the whole desk, with a weighted brass base.</p>
+              <div class="media-frame" style="--media-frame-height: 10rem">
+                <img src="/images/samples/brass-lamp-wide.svg" alt="" width="1600" height="1000">
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-mf-split"&gt;
+  &lt;section class="card" aria-labelledby="doc-mf-flush"&gt;
+    &lt;div class="card-header"&gt;&lt;h3 class="card-title" id="doc-mf-flush"&gt;Brass desk lamp&lt;/h3&gt;&lt;/div&gt;
+    &lt;div class="media-frame" style="--media-frame-height: 12rem"&gt;
+      &lt;img src="/images/samples/brass-lamp-wide.svg" alt="A brass desk lamp lighting a walnut desk" width="1600" height="1000"&gt;
+    &lt;/div&gt;
+    &lt;div class="card-footer"&gt;The frame is the card's own part&lt;/div&gt;
+  &lt;/section&gt;
+  &lt;section class="card" aria-labelledby="doc-mf-inner"&gt;
+    &lt;div class="card-header"&gt;&lt;h3 class="card-title" id="doc-mf-inner"&gt;Brass desk lamp&lt;/h3&gt;&lt;/div&gt;
+    &lt;div class="card-body stack"&gt;
+      &lt;p class="card-subtitle"&gt;Lights the whole desk, with a weighted brass base.&lt;/p&gt;
+      &lt;div class="media-frame" style="--media-frame-height: 10rem"&gt;
+        &lt;img src="/images/samples/brass-lamp-wide.svg" alt="" width="1600" height="1000"&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="mf-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The frame adds no meaning of its own, so what it holds has to carry it. Write <code>alt</code> text that says what the image shows, or <code>alt=""</code> when the words beside it already say so. Name every <code>iframe</code> with a <code>title</code>, and keep a link to the file nearby for anyone whose browser can't show it in the page. A <code>video</code> gets <code>controls</code> and captions, and doesn't play by itself.</p>
+    <p class="doc-section-desc">The letterbox is the sunken surface in light and dark, and in Windows high contrast the frame keeps a real border, so its edge shows in every theme.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Classes</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;!-- an image: its own size or smaller, centered --&gt;
+&lt;div class="media-frame" style="--media-frame-height: 24rem"&gt;
+    &lt;img src="photo.webp" alt="…" width="1200" height="800"&gt;
+&lt;/div&gt;
+
+&lt;!-- a document: fills the frame --&gt;
+&lt;div class="media-frame" style="--media-frame-height: calc(100dvh - 14rem)"&gt;
+    &lt;iframe src="invoice.pdf" title="Invoice WZ-INV-2026-0051"&gt;&lt;/iframe&gt;
+&lt;/div&gt;
+&lt;a href="invoice.pdf"&gt;Open the invoice (PDF)&lt;/a&gt;
+
+&lt;!-- .media-frame-cover: an image fills the frame, cropped --&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* the files on an order: picking one swaps what the frame holds; the
+       frame keeps its height, so nothing around it moves */
+    var frame = document.getElementById('doc-mf-frame');
+    var name = document.getElementById('doc-mf-name');
+    var foot = document.getElementById('doc-mf-foot');
+    var files = {
+      photo: { name: 'walnut-desk-organizer.svg', src: '/images/samples/walnut-desk-organizer.svg', alt: 'A walnut desk organizer with three compartments holding pencils, a ruler and sticky notes', w: 360, h: 360, open: 'Open the photo (SVG, 2 KB)' },
+      lamp: { name: 'brass-lamp-wide.svg', src: '/images/samples/brass-lamp-wide.svg', alt: 'A brass desk lamp lighting a walnut desk', w: 1600, h: 1000, open: 'Open the photo (SVG, 2 KB)' },
+      invoice: { name: 'invoice-wz-2026-0051.pdf', src: '/images/samples/invoice-wz-2026-0051.pdf', title: 'Invoice WZ-INV-2026-0051 for Leila Ahmed, $129.50', open: 'Open the invoice (PDF, 2 KB)' },
+      labels: { name: 'shipping-labels.zip' }
+    };
+    function el(tag, cls, text) {
+      var node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text) node.textContent = text;
+      return node;
+    }
+    function show(key) {
+      var f = files[key];
+      var child;
+      if (f.title) {
+        child = el('iframe');
+        child.src = f.src;
+        child.title = f.title;
+      } else if (f.src) {
+        child = el('img');
+        child.src = f.src;
+        child.alt = f.alt;
+        child.width = f.w;
+        child.height = f.h;
+      } else {
+        /* nothing the browser can show: say so, and offer the download */
+        child = el('div', 'empty-state');
+        var icon = el('span', 'icon icon-no-file');
+        icon.setAttribute('aria-hidden', 'true');
+        var download = el('button', 'btn btn-outline btn-sm', 'Download');
+        download.type = 'button';
+        download.style.marginTop = '0.75rem';
+        download.addEventListener('click', function () {
+          WebziconUI.toast.show('In Order Desk this would download ' + f.name);
+        });
+        child.append(icon, el('p', 'empty-title', 'No preview for ZIP files'), el('p', 'empty-description', 'Download ' + f.name + ' to open it.'), download);
+      }
+      frame.replaceChildren(child);
+      name.textContent = f.name;
+      if (f.src) {
+        var link = el('a', '', f.open);
+        link.href = f.src;
+        foot.replaceChildren(link);
+      } else {
+        /* the same one line as a link, so the card keeps its height */
+        foot.replaceChildren(el('span', '', 'Shipping labels, ZIP, 48 KB'));
+      }
+    }
+    document.querySelectorAll('[data-mf-file]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('[data-mf-file]').forEach(function (b) { b.removeAttribute('aria-current'); });
+        btn.setAttribute('aria-current', 'true');
+        show(btn.getAttribute('data-mf-file'));
+      });
+    });
+  });
+</script>
+
+<section id="media-frame-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Media Frame classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.media-frame</code></td><td>Component</td><td class="desc">A frame of fixed height that fits an image or video inside it, centered, or fills with an iframe.</td></tr>
+        <tr><td><code>.media-frame-cover</code></td><td>Modifier, with <code>.media-frame</code></td><td class="desc"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="media-frame-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;ul class=&quot;list-group&quot;></code>
+          <span class="anatomy-role">A stack of rows, written as a &lt;ul>; the dividers and corners work whether the rows are the items or the &lt;li>s around them.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;button class=&quot;list-group-item&quot;></code>
+            <span class="anatomy-count">×4</span>
+            <span class="anatomy-role">One row: an anchor or button inside an &lt;li> when it leads somewhere (it highlights on hover), or the &lt;li> itself when it is just content.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;list-group-title&quot;></code>
+              <span class="anatomy-role">The row's main line.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;list-group-desc&quot;></code>
+              <span class="anatomy-role">Supporting line under it; keep it to a few words, since it is read as part of the link's name.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;section class=&quot;card&quot;></code>
+          <span class="anatomy-role">The card container.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;card-header&quot;></code>
+            <span class="anatomy-role">Top band, usually the title and subtitle.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;h3 class=&quot;card-title&quot;></code>
+              <span class="anatomy-role">Card heading.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;media-frame&quot;></code>
+            <span class="anatomy-role">A frame of fixed height that fits an image or video inside it, centered, or fills with an iframe.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;card-footer&quot;></code>
+            <span class="anatomy-role">Bottom band, usually the actions.</span>
+          </div>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/media-frame.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Media%20Frame&amp;body=Page%3A%20Media%20Frame%20(%3Fpage%3Dmedia-frame)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fmedia-frame.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=icons">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Icons</span>
+      <span class="doc-pager-group">Content</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=prose">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Prose</span>
+      <span class="doc-pager-group">Content</span>
+    </a>
+</nav>
+</div>

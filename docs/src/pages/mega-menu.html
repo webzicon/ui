@@ -1,0 +1,147 @@
+<section id="mega-menu" class="doc-section">
+  <h2 class="doc-section-title">Mega Menu</h2>
+  <p class="doc-section-desc">A large navigation panel in columns: sections of links with icons, descriptions and badges, an optional featured column, and a footer row. It shares the action menu's top-layer machinery, so a nav bar can clip its own overflow without trapping the panel, but deliberately <strong>not</strong> its ARIA. A mega menu holds links, so it follows the disclosure pattern: the trigger is a button with <code>aria-expanded</code>, the panel is a plain region, and <kbd>Tab</kbd> walks the links normally. Use the <a href="menu.html">action menu</a> when the items are commands rather than destinations.</p>
+
+  <div id="mega-menu-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a mega menu in a site's header when one heading leads to many pages that fall into groups, such as the departments of a shop or the topics of a help center, and a short description helps people choose. It shows the whole group at once, so readers can compare destinations without opening nested menus.</p>
+    <p class="doc-section-desc">For a handful of top-level pages, plain links in a <a href="navbar.html">navbar</a> are enough. In an application with many screens, a <a href="sidebar.html">sidebar</a> keeps navigation in view. When the items run commands rather than open pages, use an <a href="menu.html">action menu</a>, and to choose a value, a <a href="dropdowns.html">dropdown</a>.</p>
+  </div>
+
+  <div id="mega-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Columns, icons, descriptions and a footer</h2>
+    <p class="doc-section-desc">Put <code>.mega-col</code> sections inside <code>.mega-columns</code>, three by default; set <code>--mega-columns</code> to change it. Each <code>.mega-link</code> takes an optional <code>.mega-icon</code> (an inline <code>&lt;svg&gt;</code> or the library's <code>.icon</code>, sized to 1.25rem either way), a <code>.mega-label</code> with a <code>.mega-description</code> second line, and any trailing content such as a badge. The panel is 44rem wide unless you set <code>--mega-width</code>, and never wider than the screen. Its columns stack when the panel itself is narrower than 36rem, so a narrow panel stacks on any screen.</p>
+    <p class="doc-section-desc">Mark the current page with <code>aria-current="page"</code> on its link and <code>aria-current="true"</code> on the trigger of the panel that holds it, so the section is marked in the bar while the panel is closed. A panel taller than the room below its trigger scrolls its columns inside itself, keeping the footer in view, and opens above the trigger when there is more room there.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: open Shop</span></div>
+      <div class="doc-example-preview">
+        <div class="mega" data-mega id="doc-mega-basic">
+          <button type="button" class="mega-trigger" aria-current="true">Shop</button>
+          <div class="mega-panel hidden">
+            <div class="mega-columns">
+              <div class="mega-col">
+                <div class="mega-heading">Shop by room</div>
+                <a class="mega-link" href="#mega-basic">
+                  <span class="icon icon-restaurant mega-icon" aria-hidden="true"></span>
+                  <span class="mega-label">Kitchen<span class="mega-description">Linens, storage and serving pieces</span></span>
+                </a>
+                <a class="mega-link" href="#mega-basic">
+                  <span class="icon icon-home mega-icon" aria-hidden="true"></span>
+                  <span class="mega-label">Living room<span class="mega-description">Throws, cushions and candles</span></span>
+                </a>
+                <a class="mega-link" href="#mega-basic">
+                  <span class="icon icon-sunrise mega-icon" aria-hidden="true"></span>
+                  <span class="mega-label">Bedroom<span class="mega-description">Bedding and soft lighting</span></span>
+                </a>
+              </div>
+              <div class="mega-col">
+                <div class="mega-heading">Gifts</div>
+                <a class="mega-link" href="#mega-basic" aria-current="page">
+                  <span class="icon icon-gift mega-icon" aria-hidden="true"></span>
+                  <span class="mega-label">Gift sets<span class="mega-description">Boxed and ready to send</span></span>
+                </a>
+                <a class="mega-link" href="#mega-basic">
+                  <span class="icon icon-payment mega-icon" aria-hidden="true"></span>
+                  <span class="mega-label">Gift cards</span>
+                  <span class="badge badge-blue">New</span>
+                </a>
+                <a class="mega-link" href="#mega-basic">
+                  <span class="icon icon-discount mega-icon" aria-hidden="true"></span>
+                  <span class="mega-label">Under $25</span>
+                </a>
+              </div>
+              <div class="mega-col mega-col-feature">
+                <div class="mega-heading">Featured</div>
+                <a class="mega-link" href="#mega-basic"><span class="mega-label">Winter catalog<span class="mega-description">Everything in the shop this season, in one PDF.</span></span></a>
+                <a class="btn btn-primary btn-sm" href="#mega-basic" style="margin-top:var(--space-2);">Download the catalog</a>
+              </div>
+            </div>
+            <div class="mega-footer">
+              <span class="text-softer">Not sure what to choose?</span>
+              <a href="#mega-basic">Ask Priya Shah for a recommendation</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="mega-navbar" class="doc-subsection">
+    <h2 class="doc-subsection-title">In a nav bar, hover mode, full width</h2>
+    <p class="doc-section-desc">Add <code>data-mega-hover</code> to open on hover, with a short intent delay; moving between neighboring triggers switches at once, and a grace period keeps the panel open while the pointer travels to it. <code>data-mega-full="selector"</code> aligns the panel to a container instead of the trigger, the usual full-width bar treatment, while it still opens directly beneath the trigger.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: hover Shop, then Help</span></div>
+      <div class="doc-example-preview">
+        <nav id="doc-mega-bar" class="navbar doc-bar-frame" aria-label="Shop">
+          <a class="navbar-brand" href="#mega-navbar">Order Desk</a>
+          <div class="cluster-sm">
+            <div class="mega" data-mega data-mega-hover data-mega-full="#doc-mega-bar" id="doc-mega-shop">
+              <button type="button" class="mega-trigger">Shop</button>
+              <div class="mega-panel hidden" style="--mega-columns:2;">
+                <div class="mega-columns">
+                  <div class="mega-col">
+                    <div class="mega-heading">Departments</div>
+                    <a class="mega-link" href="#mega-navbar"><span class="mega-label">Kitchen<span class="mega-description">Linens, storage and serving pieces</span></span></a>
+                    <a class="mega-link" href="#mega-navbar"><span class="mega-label">Living room</span></a>
+                  </div>
+                  <div class="mega-col">
+                    <div class="mega-heading">Gifts</div>
+                    <a class="mega-link" href="#mega-navbar"><span class="mega-label">Gift sets</span></a>
+                    <a class="mega-link" href="#mega-navbar"><span class="mega-label">Gift cards</span></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mega" data-mega data-mega-hover data-mega-full="#doc-mega-bar" id="doc-mega-help">
+              <button type="button" class="mega-trigger">Help</button>
+              <div class="mega-panel hidden" style="--mega-columns:2;">
+                <div class="mega-columns">
+                  <div class="mega-col">
+                    <div class="mega-heading">Your order</div>
+                    <a class="mega-link" href="#mega-navbar"><span class="mega-label">Track an order</span></a>
+                    <a class="mega-link" href="#mega-navbar"><span class="mega-label">Returns and refunds<span class="mega-description">Free returns within 30 days</span></span></a>
+                  </div>
+                  <div class="mega-col">
+                    <div class="mega-heading">Contact</div>
+                    <a class="mega-link" href="#mega-navbar"><span class="mega-label">Chat with us<span class="mega-description">Weekdays, 8 AM to 6 PM</span></span></a>
+                    <a class="mega-link" href="#mega-navbar"><span class="mega-label">Email support</span></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <div class="doc-callout doc-callout-info">
+      <div><strong>The panel is never clipped.</strong> The frame around the bar above clips its overflow on purpose (<code>overflow: hidden</code>), and the panel still opens over the page because it renders in the browser's top layer, the same mechanism the action menu, dropdowns and pickers use.</div>
+    </div>
+  </div>
+
+  <div id="mega-menu-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The mega menu follows the APG disclosure pattern rather than the menu pattern, because it holds links. The script gives the trigger <code>aria-expanded</code> and <code>aria-controls</code> pointing at the panel. A click, <kbd>Enter</kbd> or <kbd>Space</kbd> on the trigger opens the panel without moving focus, while <kbd>ArrowDown</kbd> opens it and moves focus to the first link. Inside the panel, <kbd>Tab</kbd> and <kbd>Shift</kbd>+<kbd>Tab</kbd> move through the links as usual. <kbd>Escape</kbd> closes the panel and returns focus to the trigger, and the panel also closes when focus leaves it, when a link is followed, or on a click outside. Hover mode only adds pointer behavior; the keyboard works the same way.</p>
+    <p class="doc-section-desc">Write the trigger as a <code>&lt;button&gt;</code> with a clear text label, and the links with text that makes sense on its own. A <code>.mega-heading</code> is styling only, so if you want the sections in a screen reader's list of headings, use a heading element for it. Put the whole bar inside a <code>&lt;nav&gt;</code> with an <code>aria-label</code>. See the <a href="accessibility.html">accessibility</a> page for the library-wide rules.</p>
+  </div>
+
+  <div id="mega-api" class="doc-subsection">
+    <h2 class="doc-subsection-title">Attributes &amp; API</h2>
+    <table class="doc-prop-table">
+      <thead><tr><th>Class / attribute</th><th class="desc">Effect</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-mega</code></td><td class="desc">Sets up a <code>.mega-trigger</code> button and its <code>.mega-panel</code>; a click or <kbd>ArrowDown</kbd> opens, <kbd>Escape</kbd> closes and returns focus, tabbing out closes, following a link closes.</td></tr>
+        <tr><td><code>data-mega-hover</code></td><td class="desc">Open on hover with an intent delay, instant switching between neighboring panels, and a grace period on leave.</td></tr>
+        <tr><td><code>data-mega-full="selector"</code></td><td class="desc">Align the panel's width and left edge to a container (a nav bar or page container) instead of the trigger. With no selector it uses the nearest <code>.navbar</code> or <code>.app-shell</code>.</td></tr>
+        <tr><td><code>--mega-width</code></td><td class="desc">The panel's width (default 44rem), never wider than the screen.</td></tr>
+        <tr><td><code>--mega-columns</code></td><td class="desc">Column count for <code>.mega-columns</code> (default 3); the columns stack when the panel is narrower than 36rem.</td></tr>
+        <tr><td><code>aria-current</code></td><td class="desc"><code>"page"</code> on the current link and <code>"true"</code> on the trigger of the panel that holds it; both are marked.</td></tr>
+        <tr><td><code>.mega-col-feature</code></td><td class="desc">Highlighted column for a promotion or a featured item.</td></tr>
+        <tr><td><code>.mega-heading</code>, <code>.mega-link</code>, <code>.mega-icon</code>, <code>.mega-label</code>, <code>.mega-description</code>, <code>.mega-footer</code></td><td class="desc">Section label, link row, leading icon, label column with an optional second line, and the footer strip.</td></tr>
+        <tr><td><code>webzicon:mega-toggle</code></td><td class="desc">Fired on open and close; <code>detail.open</code>.</td></tr>
+        <tr><td><code>WebziconUI.megaMenu.open(el)</code> / <code>.close(el)</code></td><td class="desc">Open or close from script.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>

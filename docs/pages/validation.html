@@ -1,0 +1,320 @@
+<div class="doc-content" data-slug="validation" data-title="Validation">
+  <h1 class="sr-only" tabindex="-1">Validation — Webzicon UI documentation</h1>
+<section id="error-summary" class="doc-section">
+  <h2 class="doc-section-title">Validation &amp; Error Summary</h2>
+  <p class="doc-requires"><span class="badge badge-blue">Requires webzicon-ui.js</span><span>Needs <code>webzicon-ui.js</code> for <code>WebziconUI.errorSummary</code>.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">When a form fails, three things have to happen: the person must know something went wrong, must know what and where, and must be able to get there. Four red borders scattered down a long form do the first and fail the other two, especially for anyone using a screen reader or a magnifier, who may never see a field that failed off screen. This is the GOV.UK pattern, proven on forms with millions of users: a summary appears at the top, takes focus, and lists every problem as a link that jumps to its field.</p>
+
+  <div id="validation-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use the error summary whenever a submitted form fails, so every problem is listed in one place that takes focus and links to its field. Each field still shows its own inline message, and <code>WebziconUI.errorSummary.show</code> adds those for you.</p>
+    <p class="doc-section-desc">For a message about something that happened outside any one field, use an <a href="?page=alerts">alert</a>. To ask before a destructive action, use a <a href="?page=confirm">confirm dialog</a>, and to acknowledge a successful save, a <a href="?page=toasts">toast</a>. The timing of checks is covered under "When to validate" below.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="val-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">One call does all of it. <code>WebziconUI.errorSummary.show</code> takes the form and a list of problems, each naming a field and what to do about it. It builds the summary, moves focus to it, and marks each named field with <code>aria-invalid</code>, the error border and an inline message connected by <code>aria-describedby</code>. Call <code>clear</code> when the form passes.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: submit it empty, then fix it</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <form class="doc-fl-form" novalidate onsubmit="event.preventDefault(); docDemoValidate(this);">
+            <div class="form-group">
+              <label class="form-label" for="doc-val-email">Email for order updates <span class="required" aria-hidden="true">*</span></label>
+              <input type="email" id="doc-val-email" class="form-input" autocomplete="email" required>
+            </div>
+            <div class="form-actions"><button type="submit" class="btn btn-primary">Save</button></div>
+          </form>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;form class="doc-fl-form" novalidate onsubmit="event.preventDefault(); docDemoValidate(this);"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-val-email"&gt;Email for order updates &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+    &lt;input type="email" id="doc-val-email" class="form-input" autocomplete="email" required&gt;
+  &lt;/div&gt;
+  &lt;div class="form-actions"&gt;&lt;button type="submit" class="btn btn-primary"&gt;Save&lt;/button&gt;&lt;/div&gt;
+&lt;/form&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>WebziconUI.errorSummary.show(form, errors, opts);
+WebziconUI.errorSummary.clear(form);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="val-messages" class="doc-subsection">
+      <h2 class="doc-subsection-title">Writing the messages</h2>
+      <p class="doc-section-desc">An error message should say what to do, not that something is wrong. "Enter your full name" is a repair; "Name is required" restates the asterisk, and "Invalid input" is neither. Name the field in the message, because the summary lists it out of context, and say the same thing in both places: the summary link and the inline message carry identical wording, so someone following the link finds what they just read.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: place the order empty, then fill in one field</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <form class="doc-fl-form" novalidate id="doc-val-form2" onsubmit="event.preventDefault(); docValDemo2(this);">
+            <div class="form-group">
+              <label class="form-label" for="doc-val-name">Full name <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" id="doc-val-name" class="form-input" autocomplete="name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-val-date">Requested delivery date <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" id="doc-val-date" class="form-input" placeholder="mm/dd/yyyy" required pattern="\d{2}/\d{2}/\d{4}">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-val-speed">Shipping speed <span class="required" aria-hidden="true">*</span></label>
+              <select id="doc-val-speed" class="form-select" required>
+                <option value="">Select a speed</option>
+                <option>Standard, 5 to 7 business days</option>
+                <option>Two-day</option>
+                <option>Overnight</option>
+              </select>
+            </div>
+            <div class="form-actions"><button type="submit" class="btn btn-primary">Place order</button></div>
+          </form>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;form class="doc-fl-form" novalidate id="doc-val-form2" onsubmit="event.preventDefault(); docValDemo2(this);"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-val-name"&gt;Full name &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+    &lt;input type="text" id="doc-val-name" class="form-input" autocomplete="name" required&gt;
+  &lt;/div&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-val-date"&gt;Requested delivery date &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+    &lt;input type="text" id="doc-val-date" class="form-input" placeholder="mm/dd/yyyy" required pattern="\d{2}/\d{2}/\d{4}"&gt;
+  &lt;/div&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-val-speed"&gt;Shipping speed &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+    &lt;select id="doc-val-speed" class="form-select" required&gt;
+      &lt;option value=""&gt;Select a speed&lt;/option&gt;
+      &lt;option&gt;Standard, 5 to 7 business days&lt;/option&gt;
+      &lt;option&gt;Two-day&lt;/option&gt;
+      &lt;option&gt;Overnight&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+  &lt;div class="form-actions"&gt;&lt;button type="submit" class="btn btn-primary"&gt;Place order&lt;/button&gt;&lt;/div&gt;
+&lt;/form&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+window.docValDemo2 = function (form) {
+  var problems = [];
+  var name = document.getElementById('doc-val-name');
+  var date = document.getElementById('doc-val-date');
+  if (!name.value.trim()) problems.push({ id: 'doc-val-name', message: 'Enter your full name' });
+  if (!date.value.trim() || !date.validity.valid) problems.push({ id: 'doc-val-date', message: 'Enter a delivery date in mm/dd/yyyy format' });
+  if (!document.getElementById('doc-val-speed').value) problems.push({ id: 'doc-val-speed', message: 'Select a shipping speed' });
+  if (problems.length) WebziconUI.errorSummary.show(form, problems);
+  else {
+    WebziconUI.errorSummary.clear(form);
+    WebziconUI.toast.show('Order placed.', { variant: 'success' });
+  }
+};</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="val-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to validate</h2>
+    <p class="doc-section-desc">Validate on submit. Validating as someone types tells them their half-finished email address is wrong before they have finished typing it, which is discouraging and inaccurate. Validating when a field loses focus is better but still fires when someone tabs past a field they meant to come back to.</p>
+    <p class="doc-section-desc">The exception is a field that has already failed. Once someone is fixing a known problem, clearing the error as soon as the value is right confirms the repair without another submit, and <code>show</code> does that for you: a marked field that is edited until it passes its own checks (<code>required</code>, its <code>type</code>, its <code>pattern</code>) loses its error at once, its link leaves the summary, and the summary goes when nothing is left. Try it in either form above. Pass <code>{ live: false }</code> to keep every error until the next submit. So: strict on the way in, forgiving on the way back.</p>
+    <div class="doc-callout doc-callout-info">
+      <div>Use <code>novalidate</code> on the form so the browser's own bubbles do not compete with yours. They cannot be styled, they vanish on the next click, they are not announced consistently, and they show one problem at a time. Keep the <code>type</code>, <code>required</code> and <code>pattern</code> attributes for their meaning, and because they are what the summary checks a fixed field against; just take over the reporting.</div>
+    </div>
+  </div>
+
+  <div id="val-focus" class="doc-subsection">
+    <h2 class="doc-subsection-title">Where focus goes</h2>
+    <p class="doc-section-desc">By default the summary takes focus, which is the GOV.UK pattern, and the reason is screen readers. Landing on the summary, a screen reader reads it whole: "There is a problem", then every error, so the person knows how many things failed before fixing any. Landing on the first failed field instead, they hear that field's error alone, and may fix it, submit again and fail again without ever learning about the others. The summary is not a control, so it takes focus without drawing a focus ring; its red border already marks it.</p>
+    <p class="doc-section-desc">Where a form is short and most people will fix one thing at a time, pass <code>{ focus: 'field' }</code> to put the cursor in the first failed field instead. The summary still appears, and as a <code>role="alert"</code> it is still announced, though some screen readers cut that announcement short when focus moves. The choice is yours; the default is the one that leaves nobody behind.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it: submit empty, and the cursor lands in the field</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <form class="doc-fl-form" novalidate id="doc-val-form3" onsubmit="event.preventDefault(); docValDemo3(this);">
+          <div class="form-group">
+            <label class="form-label" for="doc-val-promo">Discount code <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="doc-val-promo" class="form-input" required autocomplete="off">
+          </div>
+          <div class="form-actions"><button type="submit" class="btn btn-primary">Apply</button></div>
+        </form>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;form class="doc-fl-form" novalidate id="doc-val-form3" onsubmit="event.preventDefault(); docValDemo3(this);"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-val-promo"&gt;Discount code &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;
+    &lt;input type="text" id="doc-val-promo" class="form-input" required autocomplete="off"&gt;
+  &lt;/div&gt;
+  &lt;div class="form-actions"&gt;&lt;button type="submit" class="btn btn-primary"&gt;Apply&lt;/button&gt;&lt;/div&gt;
+&lt;/form&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+window.docValDemo3 = function (form) {
+  var code = document.getElementById('doc-val-promo');
+  if (!code.value.trim()) {
+    WebziconUI.errorSummary.show(form, [{ id: 'doc-val-promo', message: 'Enter a discount code' }], { focus: 'field' });
+  } else {
+    WebziconUI.errorSummary.clear(form);
+    WebziconUI.toast.show('Discount applied.', { variant: 'success' });
+  }
+};</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="val-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Focus moving to the summary is what makes the pattern work. Without it, a screen-reader user submits, hears nothing, and is left at the button with no idea anything happened; with it, the summary is read out immediately and every problem is a link away. Each link moves focus to its field, so following one puts the cursor where the fix belongs.</p>
+    <p class="doc-section-desc">The field markings do the rest. <code>aria-invalid</code> is what makes the failure audible, since the red border says nothing to a screen reader or to anyone who cannot distinguish it, and <code>aria-describedby</code> attaches the message so it is read when focus arrives. All of that is applied, and taken away again as fields are fixed, by <code>show</code>, which is the reason to use it rather than assembling the pieces by hand.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">API</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// on submit, after your own checks
+WebziconUI.errorSummary.show(form, [
+    { id: 'name', message: 'Enter your full name' },
+    { id: 'date', message: 'Enter a delivery date in mm/dd/yyyy format' },
+]);
+// builds the summary, focuses it, and for each field sets
+// aria-invalid + .is-error + an inline .form-error linked by
+// aria-describedby; a field fixed until it passes its own checks
+// is cleared at once
+
+// focus the first failed field instead of the summary
+WebziconUI.errorSummary.show(form, problems, { focus: 'field' });
+
+// keep every error until the next submit
+WebziconUI.errorSummary.show(form, problems, { live: false });
+
+WebziconUI.errorSummary.clear(form);   // once the form passes</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  window.docValDemo2 = function (form) {
+    var problems = [];
+    var name = document.getElementById('doc-val-name');
+    var date = document.getElementById('doc-val-date');
+    if (!name.value.trim()) problems.push({ id: 'doc-val-name', message: 'Enter your full name' });
+    if (!date.value.trim() || !date.validity.valid) problems.push({ id: 'doc-val-date', message: 'Enter a delivery date in mm/dd/yyyy format' });
+    if (!document.getElementById('doc-val-speed').value) problems.push({ id: 'doc-val-speed', message: 'Select a shipping speed' });
+    if (problems.length) WebziconUI.errorSummary.show(form, problems);
+    else {
+      WebziconUI.errorSummary.clear(form);
+      WebziconUI.toast.show('Order placed.', { variant: 'success' });
+    }
+  };
+  window.docValDemo3 = function (form) {
+    var code = document.getElementById('doc-val-promo');
+    if (!code.value.trim()) {
+      WebziconUI.errorSummary.show(form, [{ id: 'doc-val-promo', message: 'Enter a discount code' }], { focus: 'field' });
+    } else {
+      WebziconUI.errorSummary.clear(form);
+      WebziconUI.toast.show('Discount applied.', { variant: 'success' });
+    }
+  };
+</script>
+
+<section id="validation-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">When <code>WebziconUI.errorSummary.show</code> runs, focus moves to the summary, or to the first failed field with focus: 'field'. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Validation keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd></th><td class="desc">On a link in the error summary, moves focus to the field that link names.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="validation-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;form-group&quot;></code>
+          <span class="anatomy-role">One field and everything belonging to it: label, control, help, error.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;label class=&quot;form-label&quot;></code>
+            <span class="anatomy-role">The label; connect it to its control with <code>for</code>.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;required&quot;></code>
+              <span class="anatomy-role">Marks a required field in its label.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;input class=&quot;form-input&quot;></code>
+            <span class="anatomy-role">A text-like input.</span>
+          </div>
+        </li>
+        </ul>
+      </li>
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;form-actions&quot;></code>
+          <span class="anatomy-role">The button row at the end of a form.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;button class=&quot;btn btn-primary&quot;></code>
+            <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+          </div>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="validation-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="validation-js-errorSummary" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.errorSummary</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// call it yourself — after adding markup, or to drive it
+WebziconUI.errorSummary.show(form, errors, opts);
+WebziconUI.errorSummary.clear(form);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/validation.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Validation&amp;body=Page%3A%20Validation%20(%3Fpage%3Dvalidation)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fvalidation.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=textarea">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Textarea</span>
+      <span class="doc-pager-group">Forms</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=wizard">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Wizard</span>
+      <span class="doc-pager-group">Forms</span>
+    </a>
+</nav>
+</div>

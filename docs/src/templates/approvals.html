@@ -1,0 +1,109 @@
+      <div class="page-header">
+        <div>
+          <h1 class="page-header-title">Approvals</h1>
+          <div class="page-header-meta">
+            <span class="badge badge-amber">5 waiting for you</span>
+            <span>Oldest waiting 3 days</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="tab-nav" aria-label="Approval lists">
+        <button type="button" class="tab-btn" aria-selected="true" data-tab-target="apv-waiting">Waiting for me</button>
+        <button type="button" class="tab-btn" data-tab-target="apv-decided">Decided</button>
+      </nav>
+
+      <div id="apv-waiting" style="padding-top:var(--space-6);">
+        <div class="with-aside" style="--with-aside-main: 3fr; --with-aside-min: 20rem;">
+
+          <section class="stack" aria-labelledby="apv-list-title">
+            <h2 id="apv-list-title" class="sr-only">Requests waiting for a decision</h2>
+            <div class="bulk-bar hidden" data-bulk-for="#apv-table" data-bulk-label="{n} requests selected" data-bulk-label-one="{n} request selected">
+              <span class="bulk-count">0 requests selected</span>
+              <div class="bulk-actions">
+                <button type="button" class="btn btn-primary btn-sm">Approve</button>
+                <button type="button" class="btn btn-outline btn-sm">Reject</button>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" data-bulk-clear>Clear selection</button>
+            </div>
+            <div class="table-container">
+              <table class="table" id="apv-table" data-selectable>
+                <caption class="sr-only">Requests waiting for a decision</caption>
+                <thead><tr>
+                  <th class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-all" aria-label="Select all requests"></th>
+                  <th scope="col">Request</th><th scope="col">From</th><th scope="col" class="table-num">Amount</th><th scope="col">Waiting</th>
+                </tr></thead>
+                <tbody>
+                  <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select REQ-3107"></td>
+                    <td><a href="#apv-detail" aria-current="true">REQ-3107 · Conference travel</a></td><td>Priya Shah</td><td class="table-num">$1,840.00</td><td><span class="badge badge-red">3 days</span></td></tr>
+                  <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select REQ-3112"></td>
+                    <td><a href="#apv-detail">REQ-3112 · Software license renewal</a></td><td>Dana Mitchell</td><td class="table-num">$4,200.00</td><td><span class="badge badge-amber">2 days</span></td></tr>
+                  <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select REQ-3118"></td>
+                    <td><a href="#apv-detail">REQ-3118 · Office equipment</a></td><td>Thomas Brennan</td><td class="table-num">$612.50</td><td><span class="badge badge-gray">1 day</span></td></tr>
+                  <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select REQ-3120"></td>
+                    <td><a href="#apv-detail">REQ-3120 · Contractor hours, October</a></td><td>Maria Alvarez</td><td class="table-num">$9,350.00</td><td><span class="badge badge-gray">Today</span></td></tr>
+                  <tr><td class="table-select-cell"><input type="checkbox" class="form-checkbox table-select-row" aria-label="Select REQ-3121"></td>
+                    <td><a href="#apv-detail">REQ-3121 · Training course</a></td><td>Alex Morgan</td><td class="table-num">$950.00</td><td><span class="badge badge-gray">Today</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card" id="apv-detail" aria-labelledby="apv-detail-title">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="apv-detail-title">REQ-3107 · Conference travel</h2>
+                <p class="card-subtitle">Submitted by Priya Shah on Nov 14, 2026</p>
+              </div>
+            </div>
+            <div class="card-body stack">
+              <dl class="summary-list">
+                <div class="summary-row"><dt>Amount</dt><dd>$1,840.00</dd></div>
+                <div class="summary-row"><dt>Cost center</dt><dd>Research, 4410</dd></div>
+                <div class="summary-row"><dt>Dates</dt><dd>Jan 12 to 15, 2027</dd></div>
+                <div class="summary-row"><dt>Budget left</dt><dd>$6,200.00 of $12,000.00</dd></div>
+              </dl>
+
+              <ol class="stepper" aria-label="Approval steps">
+                <li class="stepper-step is-complete"><span class="stepper-marker" aria-hidden="true">1</span><span class="stepper-label"><span class="sr-only">Completed: </span>Team lead</span></li>
+                <li class="stepper-step is-current" aria-current="step"><span class="stepper-marker" aria-hidden="true">2</span><span class="stepper-label">You</span></li>
+                <li class="stepper-step"><span class="stepper-marker" aria-hidden="true">3</span><span class="stepper-label">Finance</span></li>
+              </ol>
+
+              <h3 style="margin:0;font-size:var(--text-sm);">Comments</h3>
+              <ol class="thread">
+                <li><article class="thread-item">
+                  <span class="avatar avatar-sm" aria-hidden="true"><img src="/images/people/dana-mitchell.webp" alt=""></span>
+                  <div class="thread-content">
+                    <header class="thread-head"><span class="thread-author">Dana Mitchell</span><time class="thread-meta" datetime="2026-11-15T09:30">Nov 15 · Team lead approved</time></header>
+                    <div class="thread-body"><p>Approved. Registration closes on Dec 1, so a quick decision would help.</p></div>
+                  </div>
+                </article></li>
+              </ol>
+
+              <form class="thread-composer" onsubmit="event.preventDefault();">
+                <label class="form-label" for="apv-comment">Comment <span class="text-softer">(required to reject)</span></label>
+                <textarea class="form-textarea" id="apv-comment" rows="3"></textarea>
+                <div class="thread-composer-actions">
+                  <button type="button" class="btn btn-outline">Reject</button>
+                  <button type="submit" class="btn btn-primary">Approve</button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div id="apv-decided" style="padding-top:var(--space-6);">
+        <div class="table-container">
+          <table class="table">
+            <caption class="sr-only">Requests you decided</caption>
+            <thead><tr><th scope="col">Request</th><th scope="col">From</th><th scope="col">Decision</th><th scope="col">Decided</th></tr></thead>
+            <tbody>
+              <tr><td>REQ-3098 · Printer lease</td><td>Thomas Brennan</td><td><span class="badge badge-green">Approved</span></td><td>Nov 13, 2026</td></tr>
+              <tr><td>REQ-3093 · Team offsite</td><td>Maria Alvarez</td><td><span class="badge badge-red">Rejected</span></td><td>Nov 11, 2026</td></tr>
+              <tr><td>REQ-3090 · Laptop replacement</td><td>Alex Morgan</td><td><span class="badge badge-green">Approved</span></td><td>Nov 10, 2026</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>

@@ -1,0 +1,169 @@
+<section id="form-checkbox" class="doc-section">
+  <h2 class="doc-section-title">Checkbox &amp; Radio</h2>
+  <p class="doc-section-desc">The two controls people mix up most often, and the difference is worth stating plainly: a checkbox is an independent yes or no, and a radio is one choice out of a set. Three checkboxes are three separate questions; three radios are one question with three answers. If someone might reasonably want to pick two of your options, they are checkboxes, and if they must pick exactly one and there is no sensible default, they are radios with none pre-selected.</p>
+  <p class="doc-section-desc">Both are the browser's own inputs, drawn by the library at a size that sits well beside a field: a rounded box with a bold check, and a ring with a dot. Add <code>.form-checkbox-sm</code> or <code>.form-radio-sm</code> for the standard small size where space is tight, or <code>-lg</code> for a larger one.</p>
+
+  <div id="checkbox-radio-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a checkbox for an independent yes or no, and a group of checkboxes when someone may pick any number of options from a short list. Use radios when they must pick exactly one from a short set they should see all at once.</p>
+    <p class="doc-section-desc">When the list is long enough to swamp the form, a <a href="select.html">select</a> handles one answer and a <a href="multi-select.html">multi-select</a> handles several. A setting that takes effect the moment it is flipped, with no Save button, is a <a href="switch.html">switch</a> rather than a checkbox. Group related options in a <a href="fieldset.html">fieldset</a> with a legend.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="cr-checkbox" class="doc-subsection">
+      <h2 class="doc-subsection-title">Checkboxes</h2>
+      <p class="doc-section-desc">Wrap the input and its text in a <code>.form-checkbox-label</code> so the text is clickable too, not just the box. The label is only as wide as the box and its text, so the empty space beside a short label does not toggle it; each label still takes its own line. Each checkbox needs its own label, and a group needs a legend saying what the group is for. When the text runs to more than one line, the box keeps its size and stays beside the first line.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: click the words, not just the box</span></div>
+        <div class="doc-example-preview">
+          <fieldset class="form-fieldset">
+            <legend class="form-legend">Send order updates by</legend>
+            <div class="stack-sm">
+              <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" checked> Email</label>
+              <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox"> Text message</label>
+              <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox"> Phone call, only when an order is delayed</label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="cr-radio" class="doc-subsection">
+      <h2 class="doc-subsection-title">Radios</h2>
+      <p class="doc-section-desc">Radios in a set share a <code>name</code>: that is what makes them one question rather than several, and what lets the arrow keys move between them. Stack them vertically unless there are exactly two very short options. Leave them all unselected when there is no safe default, because a pre-selected radio is an answer nobody gave. For a required set, put <code>required</code> on the radios and keep the legend's asterisk <code>aria-hidden</code>.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: the arrow keys move between them</span></div>
+        <div class="doc-example-preview">
+          <fieldset class="form-fieldset">
+            <legend class="form-legend">Shipping speed <span class="required" aria-hidden="true">*</span></legend>
+            <div class="stack-sm">
+              <label class="form-checkbox-label"><input type="radio" name="doc-cr-speed" class="form-radio" required> Standard, 5 to 7 business days</label>
+              <label class="form-checkbox-label"><input type="radio" name="doc-cr-speed" class="form-radio" required> Two-day</label>
+              <label class="form-checkbox-label"><input type="radio" name="doc-cr-speed" class="form-radio" required> Overnight</label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+      <div class="doc-callout doc-callout-info">
+        <div>Radios cannot be unset once one is chosen; there is no way back to "no answer" without a reset. If "no preference" is a real answer, make it an option rather than leaving people stuck with a choice they made by accident.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="cr-all" class="doc-subsection">
+      <h2 class="doc-subsection-title">Select all, and partly checked</h2>
+      <p class="doc-section-desc">A checkbox over a list that checks or clears every item is the most common checkbox in an admin screen. When some items are checked and some are not, it shows a dash: the partly-checked state. That state can only be set from script, with <code>checkbox.indeterminate = true</code>, and it is cleared the moment someone clicks the box, which then checks everything.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: check some items, then the top box</span></div>
+        <div class="doc-example-preview">
+          <fieldset class="form-fieldset">
+            <legend class="form-legend">Packing WZ-2026-0051</legend>
+            <div class="stack-sm">
+              <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" id="doc-cr-all" aria-controls="doc-cr-items"> Pack all items</label>
+              <div class="stack-sm doc-cr-items" id="doc-cr-items">
+                <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" checked> Walnut desk organizer</label>
+                <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox"> Brass desk lamp</label>
+                <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox"> Linen notebook set</label>
+                <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox"> Gift card</label>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="cr-grouping" class="doc-subsection">
+      <h2 class="doc-subsection-title">Grouping and states</h2>
+      <p class="doc-section-desc">A <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code> ties a group together, and it is not decoration: a screen reader reads the legend with every control inside, so "Overnight" becomes "Shipping speed, Overnight". A disabled option dims its words as well as its box, and should say why. A box that fails validation takes <code>aria-invalid="true"</code>, which draws a red edge, with the reason in a <code>.form-error</code> under the group.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">A disabled option, and a required one left unchecked</span></div>
+        <div class="doc-example-preview">
+          <div class="stack">
+            <fieldset class="form-fieldset">
+              <legend class="form-legend">Extras</legend>
+              <div class="stack-sm">
+                <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" checked> Gift wrap</label>
+                <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" disabled> Signature on delivery, not offered for gift cards</label>
+              </div>
+            </fieldset>
+            <div class="form-group">
+              <fieldset class="form-fieldset">
+                <legend class="form-legend">Address check <span class="required" aria-hidden="true">*</span></legend>
+                <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" required aria-invalid="true" aria-describedby="doc-cr-err"> The shipping address is correct</label>
+              </fieldset>
+              <p class="form-error" id="doc-cr-err">Confirm the shipping address before placing the order.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cr-sizes" class="doc-subsection">
+    <h2 class="doc-subsection-title">Sizes</h2>
+    <p class="doc-section-desc">The default box is 20px, sized to sit beside a field or a select without looking lost. <code>-sm</code> is the standard 16px box, for a dense table or a long list where space is tight, and <code>-lg</code> is 24px, for a touch screen or a short form where the choice is the main task.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Each size, checked and not</span></div>
+      <div class="doc-example-preview">
+        <div class="cluster" style="gap:2rem;">
+          <span class="doc-size"><span class="cluster-sm"><input type="checkbox" class="form-checkbox form-checkbox-sm" checked aria-label="Small checkbox, checked"><input type="checkbox" class="form-checkbox form-checkbox-sm" aria-label="Small checkbox"><input type="radio" name="doc-cr-sz-sm" class="form-radio form-radio-sm" checked aria-label="Small radio, chosen"><input type="radio" name="doc-cr-sz-sm" class="form-radio form-radio-sm" aria-label="Small radio"></span><span class="doc-size-tag">form-checkbox-sm form-radio-sm</span></span>
+          <span class="doc-size"><span class="cluster-sm"><input type="checkbox" class="form-checkbox" checked aria-label="Checkbox, checked"><input type="checkbox" class="form-checkbox" aria-label="Checkbox"><input type="radio" name="doc-cr-sz-md" class="form-radio" checked aria-label="Radio, chosen"><input type="radio" name="doc-cr-sz-md" class="form-radio" aria-label="Radio"></span><span class="doc-size-tag doc-size-default">default</span></span>
+          <span class="doc-size"><span class="cluster-sm"><input type="checkbox" class="form-checkbox form-checkbox-lg" checked aria-label="Large checkbox, checked"><input type="checkbox" class="form-checkbox form-checkbox-lg" aria-label="Large checkbox"><input type="radio" name="doc-cr-sz-lg" class="form-radio form-radio-lg" checked aria-label="Large radio, chosen"><input type="radio" name="doc-cr-sz-lg" class="form-radio form-radio-lg" aria-label="Large radio"></span><span class="doc-size-tag">form-checkbox-lg form-radio-lg</span></span>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="cr-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">These are native inputs. The library draws their box (<code>appearance: none</code>) but keeps the element, so the keyboard, the form value, the focus ring and what a screen reader announces are all the browser's. The checked box keeps at least 3:1 against the page in every theme, and in Windows High Contrast the system's own box comes back, so it always shows.</p>
+    <p class="doc-section-desc">The keyboard contract differs between the two, and it surprises people. <kbd>Tab</kbd> reaches each checkbox individually and <kbd>Space</kbd> toggles it. A radio group is a single tab stop: <kbd>Tab</kbd> moves to the selected radio, or the first one if none is selected, and the arrow keys move between the options, selecting as they go. That last part is why a radio group should never trigger navigation or submit on change: someone arrowing through five options would fire it five times.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Classes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;fieldset class="form-fieldset"&gt;
+    &lt;legend class="form-legend"&gt;Send order updates by&lt;/legend&gt;
+    &lt;label class="form-checkbox-label"&gt;
+        &lt;input type="checkbox" class="form-checkbox"&gt; Email
+    &lt;/label&gt;
+&lt;/fieldset&gt;
+
+&lt;!-- one question, one name, one tab stop --&gt;
+&lt;label class="form-checkbox-label"&gt;
+    &lt;input type="radio" name="speed" class="form-radio" required&gt; Two-day
+&lt;/label&gt;
+
+&lt;!-- partly checked, from script --&gt;
+&lt;script&gt;allBox.indeterminate = true;&lt;/script&gt;
+
+&lt;!-- the standard small box, or a large one --&gt;
+&lt;input type="checkbox" class="form-checkbox form-checkbox-sm"&gt;
+&lt;input type="radio" class="form-radio form-radio-lg"&gt;</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* select all: the top box reflects the items (all, none, or some, the
+       partly-checked dash), and checking it checks or clears them all */
+    var all = document.getElementById('doc-cr-all');
+    var items = document.querySelectorAll('#doc-cr-items .form-checkbox');
+    function sync() {
+      var checked = Array.prototype.filter.call(items, function (c) { return c.checked; }).length;
+      all.checked = checked === items.length;
+      all.indeterminate = checked > 0 && checked < items.length;
+    }
+    all.addEventListener('change', function () {
+      items.forEach(function (c) { c.checked = all.checked; });
+      sync();
+    });
+    items.forEach(function (c) { c.addEventListener('change', sync); });
+    sync();
+  });
+</script>

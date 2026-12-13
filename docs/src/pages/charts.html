@@ -1,0 +1,687 @@
+<section id="charts" class="doc-section">
+  <h2 class="doc-section-title">Charts</h2>
+  <p class="doc-section-desc">Small, dependency-free charts for an application's own figures: donut and pie, bar, column, line and area, treemap, scatter, heatmap and radar, the sparkline and the gauge. They take the theme's chart colors, so they follow light, dark and high contrast, and they need no library and no relaxed content-security policy. Point at a bar, a slice or a week, or reach it with the arrow keys, and its tooltip gives the exact figure.</p>
+  <p class="doc-section-desc">They're meant to be quick and simple: the chart in a dashboard card or on a report page. When you need zooming, thousands of points, maps, live data or a chart type that isn't here, reach for a charting library such as Chart.js or D3. Those can read the same <code>--chart-1</code> to <code>--chart-8</code> colors, so their charts still match the rest of the page.</p>
+  <div class="doc-example">
+    <div class="doc-example-header"><span class="doc-example-title">Order Desk's numbers for November</span></div>
+    <div class="doc-example-preview">
+      <div class="doc-ch-grid">
+        <section class="card" aria-labelledby="doc-ch-t1">
+          <div class="card-header"><h3 class="card-title" id="doc-ch-t1">Orders by status</h3></div>
+          <div class="card-body"><div id="doc-chart-donut"></div></div>
+        </section>
+        <section class="card" aria-labelledby="doc-ch-t2">
+          <div class="card-header"><h3 class="card-title" id="doc-ch-t2">Orders by region</h3></div>
+          <div class="card-body"><div id="doc-chart-bar"></div></div>
+        </section>
+        <section class="card" aria-labelledby="doc-ch-t3">
+          <div class="card-header"><h3 class="card-title" id="doc-ch-t3">Orders by month and channel</h3></div>
+          <div class="card-body"><div id="doc-chart-column"></div></div>
+        </section>
+        <section class="card" aria-labelledby="doc-ch-t4">
+          <div class="card-header"><h3 class="card-title" id="doc-ch-t4">Orders per week</h3></div>
+          <div class="card-body"><div id="doc-chart-area"></div></div>
+        </section>
+      </div>
+    </div>
+    <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">WebziconUI.chart.donut(el, {
+    label: 'Orders by status',
+    centerText: '1,284', centerLabel: 'orders',
+    data: [
+        { label: 'Shipped', value: 796, tint: 'green' },
+        { label: 'Processing', value: 312, tint: 'blue' },
+        { label: 'On hold', value: 98, tint: 'amber' },
+        { label: 'Canceled', value: 78, tint: 'gray' },
+    ],
+});
+
+WebziconUI.chart.bar(el, {
+    label: 'Orders by region',
+    data: [{ label: 'Northeast', value: 412 }, { label: 'Southeast', value: 296 }, …],
+});
+
+WebziconUI.chart.column(el, {
+    label: 'Orders by month and channel',
+    labels: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'],
+    series: [
+        { label: 'Online', data: [612, 655, 701, 688, 742, 806] },
+        { label: 'Phone', data: [214, 198, 221, 205, 189, 176] },
+    ],
+});
+
+WebziconUI.chart.area(el, {
+    label: 'Orders per week',
+    labels: ['Sep 7', 'Sep 14', …, 'Nov 23'],
+    data: [212, 236, 228, 251, 247, 270, 289, 276, 302, 318, 311, 341],
+    endValue: true,
+});</pre></div>
+  </div>
+
+  <div id="ch-choosing" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use which chart</h2>
+    <p class="doc-section-desc">Pick the chart by the question it answers. A donut or pie answers "how is this split", and only when the parts make up a meaningful whole and there are few of them: past about five slices nobody can compare the wedges, and a bar chart is more accurate and easier to label. A bar chart answers "which is biggest", and it suits long category names, since each label sits on its own row. A column chart answers "how did this change month to month" for a handful of periods, and it can set two series side by side or stack them. A line answers "which way is this going" over many points, and it carries several series without crowding. An area is a line whose volume matters, and a sparkline is a line small enough to sit inside a stat card.</p>
+    <p class="doc-section-desc">The other four answer rarer questions. A treemap shows a whole split into many parts or into groups of parts, where a donut would need too many wedges. A scatter chart asks whether two measures go together, and which items stand apart from the rest. A heatmap shows when or where something peaks across two dimensions, such as weekday and hour. A radar compares two or three things across a handful of measures on one scale.</p>
+    <p class="doc-section-desc">Bars and columns always start at zero, because a bar's length is its value and a cut-off axis exaggerates every difference. A line may start where the data does (<code>min: 'auto'</code>), since you read its slope rather than its length. If none of these is your question, the answer is probably a table, and a single number is a <a href="cards.html#statistic">statistic</a> rather than a chart.</p>
+  </div>
+
+  <div id="ch-donut" class="doc-subsection">
+    <h2 class="doc-subsection-title">Donut and pie</h2>
+    <p class="doc-section-desc">A donut shows the parts of a whole with room in the middle for the total. Set <code>hole: 0</code> for a pie, or anything up to <code>0.9</code> for a thinner ring. Each part can take a <code>tint</code>, a hue name such as <code>'green'</code> or a status such as <code>'warning'</code>; parts without one take the chart colors in order. The legend lists each part with its value and share. It sits beside the ring when there's room and drops beneath it when there isn't, and the ring grows with its container up to 14rem (set <code>size</code> to change that).</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Orders by status, and how customers paid</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-ch-pair">
+          <div id="doc-ch-status"></div>
+          <div id="doc-ch-pay"></div>
+        </div>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">WebziconUI.chart.donut(statusEl, {
+    label: 'Orders by status',
+    centerText: '1,284', centerLabel: 'orders',
+    data: [
+        { label: 'Shipped', value: 796, tint: 'green' },
+        { label: 'Processing', value: 312, tint: 'blue' },
+        { label: 'On hold', value: 98, tint: 'amber' },
+        { label: 'Canceled', value: 78, tint: 'gray' },
+    ],
+});
+
+WebziconUI.chart.donut(paymentEl, {
+    label: 'Orders by payment method',
+    hole: 0,   // a pie
+    data: [
+        { label: 'Card', value: 642 },
+        { label: 'PayPal', value: 318 },
+        { label: 'Invoice', value: 204 },
+        { label: 'Gift card', value: 120 },
+    ],
+});</pre></div>
+    </div>
+  </div>
+
+  <div id="ch-bar" class="doc-subsection">
+    <h2 class="doc-subsection-title">Bar</h2>
+    <p class="doc-section-desc">A bar chart puts each category on its own row: the label, the bar and the value. Bars share one color by default, because coloring categories differently adds nothing the labels don't already say; give a row a <code>tint</code> when one of them needs to stand out. On a narrow chart the label moves above its bar, so long names still fit.</p>
+    <p class="doc-section-desc">Several series stack along each row, with the total as the row's value, a legend below and every part in the row's tooltip. A single row with no label is a part-to-whole bar, a lighter way to show a split than a donut.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Regions, on-time shipping, and today's orders by stage</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-ch-pair">
+          <div id="doc-ch-region"></div>
+          <div class="stack" style="gap:var(--space-6);">
+            <div id="doc-ch-ontime"></div>
+            <div id="doc-ch-stage"></div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">WebziconUI.chart.bar(regionEl, {
+    label: 'Orders by region',
+    data: [
+        { label: 'Northeast', value: 412 },
+        { label: 'Southeast', value: 296 },
+        { label: 'Midwest', value: 238 },
+        { label: 'West', value: 214 },
+        { label: 'Southwest', value: 124, tint: 'orange' },   // the one to look at
+    ],
+});
+
+WebziconUI.chart.bar(onTimeEl, {
+    label: 'Orders shipped on time and late, by region',
+    labels: ['Northeast', 'Southeast', 'Midwest', 'West', 'Southwest'],
+    series: [
+        { label: 'On time', data: [388, 271, 224, 197, 101], tint: 'teal' },
+        { label: 'Late', data: [24, 25, 14, 17, 23], tint: 'orange' },
+    ],
+});
+
+WebziconUI.chart.bar(stageEl, {
+    label: 'Orders today by stage',
+    labels: [''],   // one row, no label: a part-to-whole bar
+    series: [
+        { label: 'Picking', data: [46] },
+        { label: 'Packing', data: [31] },
+        { label: 'Ready to ship', data: [58] },
+    ],
+});</pre></div>
+    </div>
+  </div>
+
+  <div id="ch-column" class="doc-subsection">
+    <h2 class="doc-subsection-title">Column</h2>
+    <p class="doc-section-desc">A column chart sets periods or ordered categories along the bottom, with the values up the side on a scale that steps in round numbers. Each period is one target for the pointer and the keyboard, and its tooltip lists every series in it. Two or three series sit side by side; <code>stacked: true</code> piles them up instead and adds each period's total to the tooltip. Negative values hang below the zero line.</p>
+    <p class="doc-section-desc">Every chart returns <code>{ update }</code>, which takes any options that changed and redraws in place: each column grows or shrinks from where it was to its new height. Here the switch above the chart calls <code>update({ stacked })</code>. With reduced motion the change is instant.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Online and phone orders, side by side or stacked</span></div>
+      <div class="doc-example-preview">
+        <div class="stack" style="gap:var(--space-4);">
+          <div class="btn-group" role="group" aria-label="Show the channels" data-segmented id="doc-ch-stack-switch">
+            <button type="button" class="btn btn-outline btn-sm" aria-pressed="true" value="side">Side by side</button>
+            <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="stacked">Stacked</button>
+          </div>
+          <div id="doc-ch-channels"></div>
+        </div>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">const orders = WebziconUI.chart.column(el, {
+    label: 'Orders by month and channel',
+    labels: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'],
+    series: [
+        { label: 'Online', data: [612, 655, 701, 688, 742, 806] },
+        { label: 'Phone', data: [214, 198, 221, 205, 189, 176] },
+    ],
+});
+
+switcher.addEventListener('webzicon:segment-change', (e) =&gt; {
+    orders.update({ stacked: e.detail.value === 'stacked' });
+});</pre></div>
+    </div>
+  </div>
+
+  <div id="ch-line" class="doc-subsection">
+    <h2 class="doc-subsection-title">Line and area</h2>
+    <p class="doc-section-desc">A line follows a value across many points, and several series share the scale. With a dozen or so points each one shows a dot; with more, the dots appear only under the pointer or focus, and the last point always keeps its dot. <code>chart.area</code> is the same chart with the space under the line filled, for one series whose volume matters. <code>endValue: true</code> writes the latest figure beside its point, and <code>format</code> writes every value, here as dollars.</p>
+    <p class="doc-section-desc">Category labels thin out to fit: with more than a dozen, every second or third one shows, and on a narrow chart every other one of those. The tooltip still names every point.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Weekly orders against last year, and weekly revenue</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-ch-pair doc-ch-pair-wide">
+          <div id="doc-ch-weeks"></div>
+          <div id="doc-ch-revenue"></div>
+        </div>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">const weeks = ['Sep 7', 'Sep 14', 'Sep 21', 'Sep 28', 'Oct 5', 'Oct 12',
+               'Oct 19', 'Oct 26', 'Nov 2', 'Nov 9', 'Nov 16', 'Nov 23'];
+
+WebziconUI.chart.line(weeksEl, {
+    label: 'Orders per week, this year and last',
+    labels: weeks,
+    series: [
+        { label: 'This year', data: [212, 236, 228, 251, 247, 270, 289, 276, 302, 318, 311, 341] },
+        { label: 'Last year', data: [198, 204, 215, 209, 226, 231, 240, 236, 251, 262, 270, 284] },
+    ],
+});
+
+WebziconUI.chart.area(revenueEl, {
+    label: 'Revenue per week',
+    labels: weeks,
+    data: [18.4, 20.9, 19.7, 22.6, 21.8, 24.1, 26.3, 24.8, 27.9, 29.4, 28.2, 31.6],
+    format: (v) =&gt; '$' + v + 'k',
+    endValue: true,
+});</pre></div>
+    </div>
+  </div>
+
+  <div id="ch-treemap" class="doc-subsection">
+    <h2 class="doc-subsection-title">Treemap</h2>
+    <p class="doc-section-desc">A treemap shows a whole split into many parts, or into groups of parts, as rectangles sized by value. It answers the same question as a donut when there are too many parts for wedges, and it shows two levels at once. Give an item <code>children</code> and it becomes a group in one color, with its children tiled inside it under its name and total. The biggest items come first, laid out so the tiles stay close to square. A tile too small for its words keeps only its color; its tooltip and spoken name still carry the figures.</p>
+    <p class="doc-section-desc">The treemap, scatter, heatmap and radar are in their own package, <code>webzicon-data-viz-extra</code>, which loads after <code>webzicon-data-viz</code>. A page that only needs the everyday charts doesn't load them.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">November sales by category and product</span></div>
+      <div class="doc-example-preview">
+        <div id="doc-ch-treemap"></div>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">WebziconUI.chart.treemap(el, {
+    label: 'November sales by category and product',
+    format: (v) =&gt; '$' + v + 'k',
+    data: [
+        { label: 'Apparel', children: [
+            { label: 'Jackets', value: 18.4 }, { label: 'T-shirts', value: 9.6 }, { label: 'Hats', value: 4.1 },
+        ] },
+        { label: 'Home', children: [
+            { label: 'Blankets', value: 11.8 }, { label: 'Mugs', value: 7.2 }, { label: 'Candles', value: 5.3 },
+        ] },
+        { label: 'Office', children: [
+            { label: 'Desk lamps', value: 8.7 }, { label: 'Notebooks', value: 6.4 }, { label: 'Pens', value: 2.9 },
+        ] },
+        { label: 'Gift cards', value: 12.0 },
+    ],
+});</pre></div>
+    </div>
+  </div>
+
+  <div id="ch-scatter" class="doc-subsection">
+    <h2 class="doc-subsection-title">Scatter and bubble</h2>
+    <p class="doc-section-desc">A scatter chart puts each item on two scales at once, so you can see whether one measure goes with another and which items stand apart. Each point is <code>{ x, y, label }</code>; add <code>size</code> and the points become bubbles whose area follows a third measure. <code>xLabel</code>, <code>yLabel</code> and <code>sizeLabel</code> name the measures on the axes, in the tooltips and in the table, and <code>xFormat</code> and <code>format</code> write the two scales. The scales start at zero unless you set <code>xMin</code> or <code>yMin</code> (a number, or <code>'auto'</code> to fit the data).</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Products: orders against return rate, sized by revenue</span></div>
+      <div class="doc-example-preview">
+        <div id="doc-ch-scatter"></div>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">WebziconUI.chart.scatter(el, {
+    label: 'Products by orders and return rate',
+    xLabel: 'Orders', yLabel: 'Return rate', sizeLabel: 'Revenue',
+    format: (v) =&gt; v + '%',
+    sizeFormat: (v) =&gt; '$' + v + 'k',
+    data: [
+        { label: 'Jackets', x: 212, y: 6.8, size: 18.4 },
+        { label: 'Blankets', x: 168, y: 2.1, size: 11.8 },
+        { label: 'Mugs', x: 304, y: 1.2, size: 7.2 },
+        …
+    ],
+});</pre></div>
+    </div>
+  </div>
+
+  <div id="ch-heatmap" class="doc-subsection">
+    <h2 class="doc-subsection-title">Heatmap</h2>
+    <p class="doc-section-desc">A heatmap is a table whose cells are shaded by value, from faint to the full color, with the scale beneath it. It's good for spotting when or where something peaks across two dimensions, such as orders by weekday and hour. Pass <code>rows</code>, <code>columns</code> and <code>data</code> as one list of values per row; <code>tint</code> picks the color, and <code>min</code> and <code>max</code> fix the ends of the scale. Each cell is a mark: the arrow keys move along a row and up and down a column, and the tooltip gives the exact count.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Orders by weekday and hour, last four weeks</span></div>
+      <div class="doc-example-preview">
+        <div id="doc-ch-heatmap"></div>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">WebziconUI.chart.heatmap(el, {
+    label: 'Orders by weekday and hour',
+    rows: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    columns: ['8 AM', '9 AM', '10 AM', …, '8 PM'],
+    data: [
+        [11, 19, 30, 36, 30, 19, 12, 14, 22, 28, 22, 12, 7],   // Mon
+        …
+    ],
+    tint: 'teal',
+});</pre></div>
+    </div>
+  </div>
+
+  <div id="ch-radar" class="doc-subsection">
+    <h2 class="doc-subsection-title">Radar</h2>
+    <p class="doc-section-desc">A radar chart compares a few things across five to eight measures on one scale, one spoke per measure, so each thing's shape shows where it's strong and where it's weak. Keep it to two or three series; more than that and the shapes hide each other, and a grouped column chart reads better. The measure names around it are the marks: each one's tooltip lists every series' value on that spoke. <code>max</code> sets the outer ring.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Two warehouses, scored out of 100</span></div>
+      <div class="doc-example-preview">
+        <div id="doc-ch-radar"></div>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">WebziconUI.chart.radar(el, {
+    label: 'Warehouse scores',
+    labels: ['Picking speed', 'Accuracy', 'On-time shipping', 'Capacity', 'Safety', 'Cost per order'],
+    max: 100,
+    series: [
+        { label: 'Northeast', data: [82, 96, 91, 64, 88, 70] },
+        { label: 'West', data: [68, 89, 84, 90, 93, 81] },
+    ],
+});</pre></div>
+    </div>
+  </div>
+
+  <div id="ch-spark" class="doc-subsection">
+    <h2 class="doc-subsection-title">Sparkline</h2>
+    <p class="doc-section-desc">A sparkline is a trend with no axes, small enough to sit in a <a href="cards.html#statistic">stat card</a> under the number it belongs to. It ends in a dot on the latest value. It's decorative unless you give it a <code>label</code>, because the number above it usually says what matters; label it when the trend itself is the point. A <code>tint</code> colors it like any other chart.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">This month at a glance</span></div>
+      <div class="doc-example-preview">
+        <div class="auto-grid doc-ch-stats">
+          <div class="stat-card">
+            <div class="stat-label">Orders</div>
+            <div class="stat-value">1,284</div>
+            <div class="stat-change up is-good">12.4% vs October</div>
+            <div id="doc-ch-spark-orders"></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Average order</div>
+            <div class="stat-value">$86.40</div>
+            <div class="stat-change up is-good">3.1% vs October</div>
+            <div id="doc-ch-spark-average"></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Days to ship</div>
+            <div class="stat-value">2.4</div>
+            <div class="stat-change down is-good">0.6 days faster</div>
+            <div id="doc-ch-spark-days"></div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">WebziconUI.chart.spark(el, {
+    data: [980, 1010, 1060, 1105, 1150, 1284],
+    label: 'Orders per month, rising from 980 to 1,284',   // optional
+});
+
+WebziconUI.chart.spark(daysEl, { data: [3.4, 3.2, 3.1, 2.9, 3.0, 2.4], tint: 'teal' });</pre></div>
+    </div>
+  </div>
+
+  <div id="ch-numbers" class="doc-subsection">
+    <h2 class="doc-subsection-title">Put the numbers nearby</h2>
+    <p class="doc-section-desc">The strongest version of any chart is the chart plus a small table of the same data. Readers who can see it get the shape and the figures, everyone gets the figures, and the figures survive where the drawing doesn't, in an email or a printout. Pass <code>table: true</code> and the chart draws that table from its own data, so the two can't drift apart. A donut then shows its colors in the table's first column instead of a separate legend. <code>headers</code> names the columns.</p>
+    <p class="doc-section-desc">Where a visible table would crowd the page, <code>table: 'hidden'</code> draws it for screen readers only, captioned with the chart's <code>label</code>.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Orders by status, drawn and tabled from one set of data</span></div>
+      <div class="doc-example-preview">
+        <div id="doc-ch-pair"></div>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">WebziconUI.chart.donut(el, {
+    label: 'Orders by status',
+    centerText: '1,284', centerLabel: 'orders',
+    table: true,                       // or 'hidden' for screen readers only
+    headers: ['Status', 'Orders', 'Share'],
+    data: [
+        { label: 'Shipped', value: 796, tint: 'green' },
+        { label: 'Processing', value: 312, tint: 'blue' },
+        { label: 'On hold', value: 98, tint: 'amber' },
+        { label: 'Canceled', value: 78, tint: 'gray' },
+    ],
+});</pre></div>
+    </div>
+  </div>
+
+  <div id="ch-colors" class="doc-subsection">
+    <h2 class="doc-subsection-title">Colors</h2>
+    <p class="doc-section-desc">Series take <code>--chart-1</code> to <code>--chart-8</code> in order. Each theme sets its own eight: in light mode every one is at least 3:1 against the page, in dark mode at least 5:1, and in high contrast at least 4.5:1, and neighbors in the order differ in both hue and lightness so two adjacent series stay apart. A <code>tint</code> on a series or a part overrides its color: a hue name (<code>'teal'</code>, <code>'rose'</code>, any of the <a href="badges.html#badge-tint">tint hues</a>), a status (<code>'success'</code>, <code>'warning'</code>, <code>'danger'</code>, <code>'info'</code>) or any CSS color.</p>
+    <p class="doc-section-desc">Color is never the only way to tell series apart here: every mark has a label, a tooltip and a spoken name, and the legend names each color. Keep it that way when you choose tints, and don't use red and green as the only difference between two series.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">The eight chart colors in this theme</span></div>
+      <div class="doc-example-preview">
+        <ul class="doc-ch-swatches">
+          <li><span class="chart-swatch" style="background:var(--chart-1)"></span><code>--chart-1</code> blue</li>
+          <li><span class="chart-swatch" style="background:var(--chart-2)"></span><code>--chart-2</code> orange</li>
+          <li><span class="chart-swatch" style="background:var(--chart-3)"></span><code>--chart-3</code> teal</li>
+          <li><span class="chart-swatch" style="background:var(--chart-4)"></span><code>--chart-4</code> rose</li>
+          <li><span class="chart-swatch" style="background:var(--chart-5)"></span><code>--chart-5</code> violet</li>
+          <li><span class="chart-swatch" style="background:var(--chart-6)"></span><code>--chart-6</code> lime</li>
+          <li><span class="chart-swatch" style="background:var(--chart-7)"></span><code>--chart-7</code> fuchsia</li>
+          <li><span class="chart-swatch" style="background:var(--chart-8)"></span><code>--chart-8</code> gray</li>
+        </ul>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// A Chart.js chart in the same colors: read the tokens, and read them again
+// when the theme changes.
+const css = getComputedStyle(document.documentElement);
+const palette = [1, 2, 3, 4, 5, 6, 7, 8].map((n) =&gt; css.getPropertyValue('--chart-' + n).trim());</pre></div>
+    </div>
+  </div>
+
+  <div id="gauge" class="doc-subsection">
+    <h2 class="doc-subsection-title">Gauge</h2>
+    <p class="doc-section-desc">A gauge is a semicircular dial for one reading against a range: <code>WebziconUI.chart.gauge(el, { value, min, max, label, unit })</code>. It suits a dashboard tile where the reading is the headline. Inside a form, a table or a list, use the <a href="meter.html">meter</a> instead: it's the same <code>role="meter"</code> as a thin bar that fits on a line. The gauge grows with its container up to 12rem (set <code>size</code> to change that), and its readout scales with it.</p>
+    <p class="doc-section-desc"><code>thresholds</code> changes the color as the value climbs; each takes a share of the range and a status, a hue or any CSS color. <code>needle: true</code> draws a pointer instead of a filled arc. <code>update({ value })</code> moves the arc or the needle to the new reading.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">The warehouse today</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-ch-gauges">
+          <div id="doc-gauge-1"></div>
+          <div id="doc-gauge-2"></div>
+          <div id="doc-gauge-3"></div>
+        </div>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">WebziconUI.chart.gauge(el, {
+    value: 68, unit: '%', label: 'Warehouse capacity',
+    thresholds: [{ at: 0.75, color: 'warning' }, { at: 0.9, color: 'danger' }],
+});
+
+WebziconUI.chart.gauge(el, {
+    value: 92, unit: '%', label: 'Warehouse B capacity',
+    thresholds: [{ at: 0.75, color: 'warning' }, { at: 0.9, color: 'danger' }],
+});
+
+WebziconUI.chart.gauge(el, { value: 2.4, max: 5, label: 'Days to ship', needle: true });</pre></div>
+    </div>
+  </div>
+
+  <div id="ch-markup" class="doc-subsection">
+    <h2 class="doc-subsection-title">The markup it draws</h2>
+    <p class="doc-section-desc">The script writes all of this, so you never write it by hand. It's shown here so you know the parts to style and to find in a test, and this copy is a picture you can't press. A column chart is a <code>.chart-frame</code> grid: <code>.chart-y</code> holds the value labels, <code>.chart-plot</code> holds the gridlines (<code>.chart-zero</code> is the zero line) and one <code>.chart-slot</code> per category, and <code>.chart-x</code> holds the category labels. In each slot, <code>.chart-group</code> holds a <code>.chart-col</code> per series (one for a stacked chart), and each <code>.chart-fill</code> is scaled to its value, which is what lets a column grow to a new value smoothly.</p>
+    <p class="doc-section-desc">A line chart draws its <code>.chart-line</code> and <code>.chart-area-fill</code> paths in a <code>.chart-lines</code> drawing behind the slots, and each point is a <code>.chart-dot</code> on a <code>.chart-rail</code>, with <code>.chart-end</code> for the last value. A bar chart is <code>.chart-rows</code> of <code>.chart-row</code>, each a <code>.chart-row-label</code>, a <code>.chart-track</code> holding the <code>.chart-fill</code> parts, and a <code>.chart-row-value</code>. A donut is a <code>.chart-donut-figure</code> of <code>.chart-slice</code> rings with <code>.chart-donut-center</code> in the hole. Every reachable part carries <code>.chart-mark</code>.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Two months of a column chart</span></div>
+      <div class="doc-example-preview" data-anatomy>
+        <div class="chart chart-column doc-ch-static" role="figure" aria-label="Orders by channel, October and November" inert>
+          <div class="chart-frame">
+            <div class="chart-y" aria-hidden="true"><span style="bottom:0%">0</span><span style="bottom:50%">500</span><span style="bottom:100%">1,000</span><span class="chart-y-size">1,000</span></div>
+            <div class="chart-plot">
+              <div class="chart-grid" aria-hidden="true"><span class="chart-zero" style="bottom:0%"></span><span style="bottom:50%"></span><span style="bottom:100%"></span></div>
+              <div class="chart-slots">
+            <div class="chart-slot chart-mark" role="img" tabindex="0" aria-label="Oct: Online: 742, Phone: 189" data-chart-key="xOct" data-tooltip-title="Oct" data-tooltip="Online: 742&#10;Phone: 189">
+              <div class="chart-group"><div class="chart-col"><span class="chart-fill" style="background:var(--chart-1);bottom:0%;height:100%;transform:scaleY(0.742)"></span></div><div class="chart-col"><span class="chart-fill" style="background:var(--chart-2);bottom:0%;height:100%;transform:scaleY(0.189)"></span></div></div>
+            </div>
+            <div class="chart-slot chart-mark" role="img" tabindex="-1" aria-label="Nov: Online: 806, Phone: 176" data-chart-key="xNov" data-tooltip-title="Nov" data-tooltip="Online: 806&#10;Phone: 176">
+              <div class="chart-group"><div class="chart-col"><span class="chart-fill" style="background:var(--chart-1);bottom:0%;height:100%;transform:scaleY(0.806)"></span></div><div class="chart-col"><span class="chart-fill" style="background:var(--chart-2);bottom:0%;height:100%;transform:scaleY(0.176)"></span></div></div>
+            </div>
+              </div>
+            </div>
+            <div class="chart-x" aria-hidden="true"><span>Oct</span><span>Nov</span></div>
+          </div>
+          <ul class="chart-legend">
+            <li><span class="chart-swatch" style="background:var(--chart-1)"></span><span>Online</span></li>
+            <li><span class="chart-swatch" style="background:var(--chart-2)"></span><span>Phone</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="ch-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">A chart with a <code>label</code> is a figure named by it, so write the label as what the chart is about: "Orders by status" rather than "Donut chart". Inside, each slice, bar row, period, tile, point, cell or radar measure is a named image of its own ("Shipped: 796 (62%)"), so a screen reader can step through the figures. The chart is one stop in the tab order; the arrow keys, Home and End then move between its marks (in a heatmap, Up and Down move a whole row), and the focused mark shows its tooltip, which is also its description. Value labels and gridlines are hidden from screen readers, since every mark already says its value.</p>
+    <p class="doc-section-desc">The gauge is different: it's one <code>role="meter"</code> carrying the value, so it's read as a number. A sparkline is decorative until you label it. And a chart is still a picture: it doesn't reflow like text or magnify cleanly, so give the figures in text or a table as well (see <a href="#ch-numbers">Put the numbers nearby</a>).</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">API</span></div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">WebziconUI.chart.donut(el, { data, label, hole, centerText, centerLabel, size });
+WebziconUI.chart.bar(el, { data | labels + series, label, max });
+WebziconUI.chart.column(el, { data | labels + series, label, stacked, height, axis });
+WebziconUI.chart.line(el, { data | labels + series, label, min, height, axis, endValue });
+WebziconUI.chart.area(el, { …the same as line });
+WebziconUI.chart.treemap(el, { data: [{ label, value, tint, children }], label, height });
+WebziconUI.chart.scatter(el, { data | series, label, xLabel, yLabel, sizeLabel, xFormat, sizeFormat, xMin, yMin, height });
+WebziconUI.chart.heatmap(el, { rows, columns, data, label, tint, min, max });
+WebziconUI.chart.radar(el, { labels + series | data, label, max });
+WebziconUI.chart.spark(el, { data, tint, label, width, height });
+WebziconUI.chart.gauge(el, { value, min, max, label, unit, tint, thresholds, needle, size });
+
+// every chart also takes format, legend, table and headers,
+// and returns { update(changedOptions) }, also on el.wzChart</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* the overview: four chart cards */
+    WebziconUI.chart.donut(document.getElementById('doc-chart-donut'), {
+      label: 'Orders by status',
+      centerText: '1,284',
+      centerLabel: 'orders',
+      data: [
+        { label: 'Shipped', value: 796, tint: 'green' },
+        { label: 'Processing', value: 312, tint: 'blue' },
+        { label: 'On hold', value: 98, tint: 'amber' },
+        { label: 'Canceled', value: 78, tint: 'gray' },
+      ],
+    });
+    WebziconUI.chart.bar(document.getElementById('doc-chart-bar'), {
+      label: 'Orders by region',
+      data: [
+        { label: 'Northeast', value: 412 },
+        { label: 'Southeast', value: 296 },
+        { label: 'Midwest', value: 238 },
+        { label: 'West', value: 214 },
+        { label: 'Southwest', value: 124 },
+      ],
+    });
+    WebziconUI.chart.column(document.getElementById('doc-chart-column'), {
+      label: 'Orders by month and channel',
+      labels: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'],
+      series: [
+        { label: 'Online', data: [612, 655, 701, 688, 742, 806] },
+        { label: 'Phone', data: [214, 198, 221, 205, 189, 176] },
+      ],
+    });
+    WebziconUI.chart.area(document.getElementById('doc-chart-area'), {
+      label: 'Orders per week',
+      labels: ['Sep 7', 'Sep 14', 'Sep 21', 'Sep 28', 'Oct 5', 'Oct 12', 'Oct 19', 'Oct 26', 'Nov 2', 'Nov 9', 'Nov 16', 'Nov 23'],
+      data: [212, 236, 228, 251, 247, 270, 289, 276, 302, 318, 311, 341],
+      endValue: true,
+    });
+
+    /* donut and pie */
+    WebziconUI.chart.donut(document.getElementById('doc-ch-status'), {
+      label: 'Orders by status',
+      centerText: '1,284',
+      centerLabel: 'orders',
+      data: [
+        { label: 'Shipped', value: 796, tint: 'green' },
+        { label: 'Processing', value: 312, tint: 'blue' },
+        { label: 'On hold', value: 98, tint: 'amber' },
+        { label: 'Canceled', value: 78, tint: 'gray' },
+      ],
+    });
+    WebziconUI.chart.donut(document.getElementById('doc-ch-pay'), {
+      label: 'Orders by payment method',
+      hole: 0,
+      data: [
+        { label: 'Card', value: 642 },
+        { label: 'PayPal', value: 318 },
+        { label: 'Invoice', value: 204 },
+        { label: 'Gift card', value: 120 },
+      ],
+    });
+
+    /* bars */
+    WebziconUI.chart.bar(document.getElementById('doc-ch-region'), {
+      label: 'Orders by region',
+      data: [
+        { label: 'Northeast', value: 412 },
+        { label: 'Southeast', value: 296 },
+        { label: 'Midwest', value: 238 },
+        { label: 'West', value: 214 },
+        { label: 'Southwest', value: 124, tint: 'orange' },
+      ],
+    });
+    WebziconUI.chart.bar(document.getElementById('doc-ch-ontime'), {
+      label: 'Orders shipped on time and late, by region',
+      labels: ['Northeast', 'Southeast', 'Midwest', 'West', 'Southwest'],
+      series: [
+        { label: 'On time', data: [388, 271, 224, 197, 101], tint: 'teal' },
+        { label: 'Late', data: [24, 25, 14, 17, 23], tint: 'orange' },
+      ],
+    });
+    WebziconUI.chart.bar(document.getElementById('doc-ch-stage'), {
+      label: 'Orders today by stage',
+      labels: [''],
+      series: [
+        { label: 'Picking', data: [46] },
+        { label: 'Packing', data: [31] },
+        { label: 'Ready to ship', data: [58] },
+      ],
+    });
+
+    /* columns, side by side or stacked by the switch */
+    var channels = WebziconUI.chart.column(document.getElementById('doc-ch-channels'), {
+      label: 'Orders by month and channel',
+      labels: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'],
+      series: [
+        { label: 'Online', data: [612, 655, 701, 688, 742, 806] },
+        { label: 'Phone', data: [214, 198, 221, 205, 189, 176] },
+      ],
+    });
+    document.getElementById('doc-ch-stack-switch').addEventListener('webzicon:segment-change', function (e) {
+      channels.update({ stacked: e.detail.value === 'stacked' });
+    });
+
+    /* lines */
+    var weeks = ['Sep 7', 'Sep 14', 'Sep 21', 'Sep 28', 'Oct 5', 'Oct 12', 'Oct 19', 'Oct 26', 'Nov 2', 'Nov 9', 'Nov 16', 'Nov 23'];
+    WebziconUI.chart.line(document.getElementById('doc-ch-weeks'), {
+      label: 'Orders per week, this year and last',
+      labels: weeks,
+      series: [
+        { label: 'This year', data: [212, 236, 228, 251, 247, 270, 289, 276, 302, 318, 311, 341] },
+        { label: 'Last year', data: [198, 204, 215, 209, 226, 231, 240, 236, 251, 262, 270, 284] },
+      ],
+    });
+    WebziconUI.chart.area(document.getElementById('doc-ch-revenue'), {
+      label: 'Revenue per week',
+      labels: weeks,
+      data: [18.4, 20.9, 19.7, 22.6, 21.8, 24.1, 26.3, 24.8, 27.9, 29.4, 28.2, 31.6],
+      format: function (v) { return '$' + v + 'k'; },
+      endValue: true,
+    });
+
+
+    /* treemap, scatter, heatmap and radar (the data-viz-extra package) */
+    WebziconUI.chart.treemap(document.getElementById('doc-ch-treemap'), {
+      label: 'November sales by category and product',
+      format: function (v) { return '$' + v + 'k'; },
+      data: [
+        { label: 'Apparel', children: [{ label: 'Jackets', value: 18.4 }, { label: 'T-shirts', value: 9.6 }, { label: 'Hats', value: 4.1 }] },
+        { label: 'Home', children: [{ label: 'Blankets', value: 11.8 }, { label: 'Mugs', value: 7.2 }, { label: 'Candles', value: 5.3 }] },
+        { label: 'Office', children: [{ label: 'Desk lamps', value: 8.7 }, { label: 'Notebooks', value: 6.4 }, { label: 'Pens', value: 2.9 }] },
+        { label: 'Gift cards', value: 12.0 },
+      ],
+    });
+    WebziconUI.chart.scatter(document.getElementById('doc-ch-scatter'), {
+      label: 'Products by orders and return rate',
+      xLabel: 'Orders',
+      yLabel: 'Return rate',
+      sizeLabel: 'Revenue',
+      format: function (v) { return v + '%'; },
+      sizeFormat: function (v) { return '$' + v + 'k'; },
+      data: [
+        { label: 'Jackets', x: 212, y: 6.8, size: 18.4 },
+        { label: 'T-shirts', x: 386, y: 3.4, size: 9.6 },
+        { label: 'Hats', x: 141, y: 2.6, size: 4.1 },
+        { label: 'Blankets', x: 168, y: 2.1, size: 11.8 },
+        { label: 'Mugs', x: 304, y: 1.2, size: 7.2 },
+        { label: 'Candles', x: 197, y: 1.8, size: 5.3 },
+        { label: 'Desk lamps', x: 96, y: 4.9, size: 8.7 },
+        { label: 'Notebooks', x: 352, y: 0.9, size: 6.4 },
+        { label: 'Pens', x: 418, y: 0.6, size: 2.9 },
+        { label: 'Gift cards', x: 240, y: 0.2, size: 12.0 },
+      ],
+    });
+    WebziconUI.chart.heatmap(document.getElementById('doc-ch-heatmap'), {
+      label: 'Orders by weekday and hour',
+      rows: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+      columns: ['8 AM', '9 AM', '10 AM', '11 AM', '12 PM', '1 PM', '2 PM', '3 PM', '4 PM', '5 PM', '6 PM', '7 PM', '8 PM'],
+      data: [
+        [11,  19,  30,  36,  30,  19,  12,  14,  22,  28,  22,  12,  7],
+        [10,  18,  29,  34,  29,  18,  11,  13,  21,  27,  21,  12,  7],
+        [10,  18,  28,  33,  28,  18,  11,  12,  21,  26,  20,  11,  7],
+        [10,  19,  29,  35,  29,  19,  12,  13,  22,  27,  21,  12,  7],
+        [9,  16,  26,  31,  26,  16,  10,  11,  19,  24,  19,  11,  6],
+        [9,  11,  14,  19,  24,  26,  24,  19,  14,  11,  9,  8,  8],
+        [6,  7,  10,  13,  16,  17,  16,  13,  10,  7,  6,  5,  5],
+      ],
+      tint: 'teal',
+    });
+    WebziconUI.chart.radar(document.getElementById('doc-ch-radar'), {
+      label: 'Warehouse scores',
+      labels: ['Picking speed', 'Accuracy', 'On-time shipping', 'Capacity', 'Safety', 'Cost per order'],
+      max: 100,
+      series: [
+        { label: 'Northeast', data: [82, 96, 91, 64, 88, 70] },
+        { label: 'West', data: [68, 89, 84, 90, 93, 81] },
+      ],
+    });
+
+    /* sparklines in stat cards */
+    WebziconUI.chart.spark(document.getElementById('doc-ch-spark-orders'), {
+      data: [980, 1010, 1060, 1105, 1150, 1284],
+      label: 'Orders per month, rising from 980 to 1,284',
+    });
+    WebziconUI.chart.spark(document.getElementById('doc-ch-spark-average'), { data: [79.1, 80.6, 82.2, 81.9, 83.8, 86.4] });
+    WebziconUI.chart.spark(document.getElementById('doc-ch-spark-days'), { data: [3.4, 3.2, 3.1, 2.9, 3.0, 2.4], tint: 'teal' });
+
+    /* the chart and its table */
+    WebziconUI.chart.donut(document.getElementById('doc-ch-pair'), {
+      label: 'Orders by status',
+      centerText: '1,284',
+      centerLabel: 'orders',
+      table: true,
+      headers: ['Status', 'Orders', 'Share'],
+      data: [
+        { label: 'Shipped', value: 796, tint: 'green' },
+        { label: 'Processing', value: 312, tint: 'blue' },
+        { label: 'On hold', value: 98, tint: 'amber' },
+        { label: 'Canceled', value: 78, tint: 'gray' },
+      ],
+    });
+
+    /* gauges */
+    WebziconUI.chart.gauge(document.getElementById('doc-gauge-1'), {
+      value: 68, unit: '%', label: 'Warehouse capacity',
+      thresholds: [{ at: 0.75, color: 'warning' }, { at: 0.9, color: 'danger' }],
+    });
+    WebziconUI.chart.gauge(document.getElementById('doc-gauge-2'), {
+      value: 92, unit: '%', label: 'Warehouse B capacity',
+      thresholds: [{ at: 0.75, color: 'warning' }, { at: 0.9, color: 'danger' }],
+    });
+    WebziconUI.chart.gauge(document.getElementById('doc-gauge-3'), { value: 2.4, max: 5, label: 'Days to ship', needle: true });
+  });
+</script>

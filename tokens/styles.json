@@ -1,0 +1,59 @@
+{
+  "$description": "Styles. A style changes how components look without changing how they behave or what they mean: corner radius, type metrics, motion. It is a third axis alongside data-theme and data-accent, and composes freely with both.",
+
+  "$rationale": "The point of the library is that components behave consistently, not that every project using it looks the same. A style lets a service take on its own character while keeping the keyboard handling, the focus management and the accessibility work identical underneath. Two applications can look nothing alike and still be operated the same way, which is the half that actually matters to somebody using them.",
+
+  "$constraint": "A style may only override non-color primitives. That is enforced by build/build.mjs and it is what keeps this cheap: color belongs to data-theme and data-accent, which are contrast-checked in CI, so a style cannot break a contrast ratio and the test matrix does not multiply. Shadows are deliberately out of scope for now — they are semantic rather than primitive because a dark theme needs different ones, so styling them needs the per-theme treatment accents use.",
+
+  "styles": {
+    "default": {
+      "label": "Default",
+      "note": "The balanced baseline: moderate corners, comfortable line height. No attribute needed.",
+      "default": true,
+      "tokens": {}
+    },
+
+    "sharp": {
+      "label": "Sharp",
+      "note": "Small corners, tight lines and quick motion. Suits dense administrative screens where a lot of information is on show and the interface should stay out of the way.",
+      "tokens": {
+        "--radius-sm": "2px",
+        "--radius-md": "3px",
+        "--radius-lg": "4px",
+        "--radius-xl": "6px",
+        "--leading-tight": "1.2",
+        "--leading-normal": "1.45",
+        "--transition-fast": "100ms",
+        "--transition-base": "130ms"
+      }
+    },
+
+    "soft": {
+      "label": "Soft",
+      "note": "Generous corners and roomier lines. Suits public-facing services and anything somebody uses once, where approachability matters more than density.",
+      "tokens": {
+        "--radius-sm": "0.5rem",
+        "--radius-md": "0.75rem",
+        "--radius-lg": "1rem",
+        "--radius-xl": "1.5rem",
+        "--leading-tight": "1.35",
+        "--leading-normal": "1.65",
+        "--transition-fast": "180ms",
+        "--transition-base": "240ms"
+      }
+    },
+
+    "square": {
+      "label": "Square",
+      "note": "No corner radius at all. Suits formal and print-adjacent contexts: records, statements, anything read on paper as often as on screen.",
+      "tokens": {
+        "--radius-sm": "0",
+        "--radius-md": "0",
+        "--radius-lg": "0",
+        "--radius-xl": "0",
+        "--leading-tight": "1.3",
+        "--leading-normal": "1.55"
+      }
+    }
+  }
+}

@@ -1,0 +1,438 @@
+<div class="doc-content" data-slug="status-dots" data-title="Status Indicators">
+  <h1 class="sr-only" tabindex="-1">Status Indicators — Webzicon UI documentation</h1>
+<section id="status-dots" class="doc-section">
+  <h2 class="doc-section-title">Status Indicators</h2>
+  <p class="doc-requires"><span class="badge badge-green">CSS only</span><span>Link <code>webzicon-ui.css</code> — no JavaScript involved.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A small colored dot beside a word. The dot is the quick signal and the word is the meaning: always both, never the dot alone. A dot suits something that is true right now and changes on its own, such as a service being up or a person being available. Where the status belongs to a record, a <a href="?page=badges">badge</a> is usually the better shape.</p>
+
+  <div class="doc-example">
+    <div class="doc-example-header">
+        <span class="doc-example-title">Order Desk: system status and who's on shift</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+    <div class="doc-example-preview">
+      <div class="doc-sd-scene">
+        <section class="card doc-sd-system" aria-labelledby="doc-sd-system-title">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title" id="doc-sd-system-title">System status</h3>
+              <p class="card-subtitle">Updated <span id="doc-sd-updated">9:42 AM</span></p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="doc-sd-outage">Simulate an outage</button>
+          </div>
+          <div class="card-body">
+            <ul class="doc-sd-services">
+              <li><span>Orders</span><span class="status"><span class="status-dot dot-online" aria-hidden="true"></span>Operational</span></li>
+              <li><span>Payments</span><span class="status" id="doc-sd-payments"><span class="status-dot dot-online" aria-hidden="true"></span><span>Operational</span></span></li>
+              <li><span>UPS labels</span><span class="status"><span class="status-dot dot-online" aria-hidden="true"></span>Operational</span></li>
+              <li><span>FedEx labels</span><span class="status"><span class="status-dot dot-warning" aria-hidden="true"></span>Slow: about a minute a label</span></li>
+              <li><span>Order emails</span><span class="status"><span class="status-dot dot-online" aria-hidden="true"></span>Operational</span></li>
+              <li><span>Customer import</span><span class="status"><span class="status-dot dot-running" aria-hidden="true"></span>Running: 1,240 of 3,000</span></li>
+              <li><span>Northeast label printer</span><span class="status"><span class="status-dot dot-offline" aria-hidden="true"></span>Offline since 8:15 AM</span></li>
+            </ul>
+            <p class="sr-only" role="status" id="doc-sd-announce"></p>
+          </div>
+        </section>
+        <section class="card doc-sd-shift" aria-labelledby="doc-sd-shift-title">
+          <div class="card-header"><h3 class="card-title" id="doc-sd-shift-title">Who's on shift</h3></div>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item doc-sd-person">
+              <span class="avatar-wrap"><span class="avatar" aria-hidden="true">DM<img src="/images/people/dana-mitchell.webp" alt=""></span><span class="status-dot dot-online" aria-hidden="true"></span></span>
+              <span><span class="list-group-title">Dana Mitchell</span><span class="status doc-sd-presence"><span class="status-dot dot-online" aria-hidden="true"></span>Available</span></span>
+            </li>
+            <li class="list-group-item doc-sd-person">
+              <span class="avatar-wrap"><span class="avatar" aria-hidden="true">KL<img src="/images/people/kim-lee.webp" alt=""></span><span class="status-dot dot-busy" aria-hidden="true"></span></span>
+              <span><span class="list-group-title">Kim Lee</span><span class="status doc-sd-presence"><span class="status-dot dot-busy" aria-hidden="true"></span>In a meeting until 10:30</span></span>
+            </li>
+            <li class="list-group-item doc-sd-person">
+              <span class="avatar-wrap"><span class="avatar" aria-hidden="true">MA<img src="/images/people/maria-alvarez.webp" alt=""></span><span class="status-dot dot-away" aria-hidden="true"></span></span>
+              <span><span class="list-group-title">Maria Alvarez</span><span class="status doc-sd-presence"><span class="status-dot dot-away" aria-hidden="true"></span>Away</span></span>
+            </li>
+            <li class="list-group-item doc-sd-person">
+              <span class="avatar-wrap"><span class="avatar" aria-hidden="true">OW<img src="/images/people/owen-walsh.webp" alt=""></span><span class="status-dot dot-offline" aria-hidden="true"></span></span>
+              <span><span class="list-group-title">Owen Walsh</span><span class="status doc-sd-presence"><span class="status-dot dot-offline" aria-hidden="true"></span>Off until 2:00 PM</span></span>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+    <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-sd-scene"&gt;
+  &lt;section class="card doc-sd-system" aria-labelledby="doc-sd-system-title"&gt;
+    &lt;div class="card-header"&gt;
+      &lt;div&gt;
+        &lt;h3 class="card-title" id="doc-sd-system-title"&gt;System status&lt;/h3&gt;
+        &lt;p class="card-subtitle"&gt;Updated &lt;span id="doc-sd-updated"&gt;9:42 AM&lt;/span&gt;&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;button type="button" class="btn btn-secondary btn-sm" id="doc-sd-outage"&gt;Simulate an outage&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="card-body"&gt;
+      &lt;ul class="doc-sd-services"&gt;
+        &lt;li&gt;&lt;span&gt;Orders&lt;/span&gt;&lt;span class="status"&gt;&lt;span class="status-dot dot-online" aria-hidden="true"&gt;&lt;/span&gt;Operational&lt;/span&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;span&gt;Payments&lt;/span&gt;&lt;span class="status" id="doc-sd-payments"&gt;&lt;span class="status-dot dot-online" aria-hidden="true"&gt;&lt;/span&gt;&lt;span&gt;Operational&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;span&gt;UPS labels&lt;/span&gt;&lt;span class="status"&gt;&lt;span class="status-dot dot-online" aria-hidden="true"&gt;&lt;/span&gt;Operational&lt;/span&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;span&gt;FedEx labels&lt;/span&gt;&lt;span class="status"&gt;&lt;span class="status-dot dot-warning" aria-hidden="true"&gt;&lt;/span&gt;Slow: about a minute a label&lt;/span&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;span&gt;Order emails&lt;/span&gt;&lt;span class="status"&gt;&lt;span class="status-dot dot-online" aria-hidden="true"&gt;&lt;/span&gt;Operational&lt;/span&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;span&gt;Customer import&lt;/span&gt;&lt;span class="status"&gt;&lt;span class="status-dot dot-running" aria-hidden="true"&gt;&lt;/span&gt;Running: 1,240 of 3,000&lt;/span&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;span&gt;Northeast label printer&lt;/span&gt;&lt;span class="status"&gt;&lt;span class="status-dot dot-offline" aria-hidden="true"&gt;&lt;/span&gt;Offline since 8:15 AM&lt;/span&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;p class="sr-only" role="status" id="doc-sd-announce"&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+  &lt;section class="card doc-sd-shift" aria-labelledby="doc-sd-shift-title"&gt;
+    &lt;div class="card-header"&gt;&lt;h3 class="card-title" id="doc-sd-shift-title"&gt;Who's on shift&lt;/h3&gt;&lt;/div&gt;
+    &lt;ul class="list-group list-group-flush"&gt;
+      &lt;li class="list-group-item doc-sd-person"&gt;
+        &lt;span class="avatar-wrap"&gt;&lt;span class="avatar" aria-hidden="true"&gt;DM&lt;img src="/images/people/dana-mitchell.webp" alt=""&gt;&lt;/span&gt;&lt;span class="status-dot dot-online" aria-hidden="true"&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span&gt;&lt;span class="list-group-title"&gt;Dana Mitchell&lt;/span&gt;&lt;span class="status doc-sd-presence"&gt;&lt;span class="status-dot dot-online" aria-hidden="true"&gt;&lt;/span&gt;Available&lt;/span&gt;&lt;/span&gt;
+      &lt;/li&gt;
+      &lt;li class="list-group-item doc-sd-person"&gt;
+        &lt;span class="avatar-wrap"&gt;&lt;span class="avatar" aria-hidden="true"&gt;KL&lt;img src="/images/people/kim-lee.webp" alt=""&gt;&lt;/span&gt;&lt;span class="status-dot dot-busy" aria-hidden="true"&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span&gt;&lt;span class="list-group-title"&gt;Kim Lee&lt;/span&gt;&lt;span class="status doc-sd-presence"&gt;&lt;span class="status-dot dot-busy" aria-hidden="true"&gt;&lt;/span&gt;In a meeting until 10:30&lt;/span&gt;&lt;/span&gt;
+      &lt;/li&gt;
+      &lt;li class="list-group-item doc-sd-person"&gt;
+        &lt;span class="avatar-wrap"&gt;&lt;span class="avatar" aria-hidden="true"&gt;MA&lt;img src="/images/people/maria-alvarez.webp" alt=""&gt;&lt;/span&gt;&lt;span class="status-dot dot-away" aria-hidden="true"&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span&gt;&lt;span class="list-group-title"&gt;Maria Alvarez&lt;/span&gt;&lt;span class="status doc-sd-presence"&gt;&lt;span class="status-dot dot-away" aria-hidden="true"&gt;&lt;/span&gt;Away&lt;/span&gt;&lt;/span&gt;
+      &lt;/li&gt;
+      &lt;li class="list-group-item doc-sd-person"&gt;
+        &lt;span class="avatar-wrap"&gt;&lt;span class="avatar" aria-hidden="true"&gt;OW&lt;img src="/images/people/owen-walsh.webp" alt=""&gt;&lt;/span&gt;&lt;span class="status-dot dot-offline" aria-hidden="true"&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span&gt;&lt;span class="list-group-title"&gt;Owen Walsh&lt;/span&gt;&lt;span class="status doc-sd-presence"&gt;&lt;span class="status-dot dot-offline" aria-hidden="true"&gt;&lt;/span&gt;Off until 2:00 PM&lt;/span&gt;&lt;/span&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* the app's side: a status changes, its dot and word change together,
+   the time updates, and the change is announced */
+var button = document.getElementById('doc-sd-outage');
+if (!button) return;
+var payments = document.getElementById('doc-sd-payments');
+var dot = payments.querySelector('.status-dot');
+var word = payments.lastElementChild;
+var updated = document.getElementById('doc-sd-updated');
+var announce = document.getElementById('doc-sd-announce');
+var down = false;
+button.addEventListener('click', function () {
+  down = !down;
+  dot.classList.toggle('dot-online', !down);
+  dot.classList.toggle('dot-warning', down);
+  word.textContent = down ? 'Degraded: card payments are slow' : 'Operational';
+  updated.textContent = down ? '9:47 AM' : '9:52 AM';
+  button.textContent = down ? 'Resolve the outage' : 'Simulate an outage';
+  announce.textContent = down ? 'Payments is now degraded.' : 'Payments is operational again.';
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+  </div>
+
+  <div id="status-dots-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a status dot for something that is true right now, such as a service being up or a person being available, always beside a word that names the state. It suits live states that change on their own rather than because someone edited a record.</p>
+    <p class="doc-section-desc">When the status belongs to a record, such as Draft or Shipped, a <a href="?page=badges">badge</a> is the better shape. To show the stages something has passed through, use a <a href="?page=timeline">timeline</a>. When something has gone wrong and the person needs to read about it, use an <a href="?page=alerts">alert</a>.</p>
+  </div>
+
+  <div id="sd-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">A dot and its word</h2>
+    <p class="doc-section-desc">Put the dot and its word in a <code>.status</code>: it keeps them together with a small gap, and holds the dot on the middle of the first line, so it stays beside the start of a label that wraps. Mark the dot <code>aria-hidden</code> and let the word be the announcement. A screen reader reading "Operational" needs nothing else.</p>
+    <p class="doc-section-desc">Each state's color is a theme token at least 3:1 against the page: <code>--dot-online</code>, <code>--dot-warning</code>, <code>--dot-error</code>, <code>--dot-info</code> and <code>--dot-offline</code>. Offline is a hollow ring rather than a fill, so it differs from online by shape as well as color.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Service states</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-sd-row">
+          <span class="status"><span class="status-dot dot-online" aria-hidden="true"></span>Operational</span>
+          <span class="status"><span class="status-dot dot-warning" aria-hidden="true"></span>Degraded</span>
+          <span class="status"><span class="status-dot dot-error" aria-hidden="true"></span>Down</span>
+          <span class="status"><span class="status-dot dot-info" aria-hidden="true"></span>Maintenance at 11:00 PM</span>
+          <span class="status"><span class="status-dot dot-offline" aria-hidden="true"></span>Offline</span>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-sd-row"&gt;
+  &lt;span class="status"&gt;&lt;span class="status-dot dot-online" aria-hidden="true"&gt;&lt;/span&gt;Operational&lt;/span&gt;
+  &lt;span class="status"&gt;&lt;span class="status-dot dot-warning" aria-hidden="true"&gt;&lt;/span&gt;Degraded&lt;/span&gt;
+  &lt;span class="status"&gt;&lt;span class="status-dot dot-error" aria-hidden="true"&gt;&lt;/span&gt;Down&lt;/span&gt;
+  &lt;span class="status"&gt;&lt;span class="status-dot dot-info" aria-hidden="true"&gt;&lt;/span&gt;Maintenance at 11:00 PM&lt;/span&gt;
+  &lt;span class="status"&gt;&lt;span class="status-dot dot-offline" aria-hidden="true"&gt;&lt;/span&gt;Offline&lt;/span&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="sd-presence" class="doc-subsection">
+    <h2 class="doc-subsection-title">People: available, away, busy and offline</h2>
+    <p class="doc-section-desc">For a person, use <code>.dot-online</code> for available, <code>.dot-away</code> for away and <code>.dot-busy</code> for busy, which adds a bar across the dot so "do not disturb" reads by shape as well as color. Offline is the same ring as a service's. Say what the state means for the people looking, such as "In a meeting until 10:30" rather than just "Busy", since that tells them when to try again.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Presence</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-sd-row">
+          <span class="status"><span class="status-dot dot-online" aria-hidden="true"></span>Available</span>
+          <span class="status"><span class="status-dot dot-away" aria-hidden="true"></span>Away</span>
+          <span class="status"><span class="status-dot dot-busy" aria-hidden="true"></span>In a meeting</span>
+          <span class="status"><span class="status-dot dot-offline" aria-hidden="true"></span>Offline</span>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-sd-row"&gt;
+  &lt;span class="status"&gt;&lt;span class="status-dot dot-online" aria-hidden="true"&gt;&lt;/span&gt;Available&lt;/span&gt;
+  &lt;span class="status"&gt;&lt;span class="status-dot dot-away" aria-hidden="true"&gt;&lt;/span&gt;Away&lt;/span&gt;
+  &lt;span class="status"&gt;&lt;span class="status-dot dot-busy" aria-hidden="true"&gt;&lt;/span&gt;In a meeting&lt;/span&gt;
+  &lt;span class="status"&gt;&lt;span class="status-dot dot-offline" aria-hidden="true"&gt;&lt;/span&gt;Offline&lt;/span&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="sd-live" class="doc-subsection">
+    <h2 class="doc-subsection-title">Live states and colors</h2>
+    <p class="doc-section-desc"><code>.dot-running</code> is info with a pulse: a ring grows from the dot and fades, for something happening right now, such as an import or a print run. Add <code>.dot-pulse</code> to any other dot to make it live. The pulse uses only <code>transform</code> and <code>opacity</code>, and stops under reduced motion, leaving a still dot that says the same thing. Where color encodes data rather than health, such as an order's priority, use <code>.dot-</code> with a palette hue (<code>dot-red</code>, <code>dot-amber</code>, <code>dot-sky</code>); the <a href="?page=badges#badge-tint">badges page</a> explains how dots, badges and tints divide the work.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Work in progress and priorities</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-sd-pair">
+          <ul class="doc-sd-list" aria-label="Background work">
+            <li><span class="status"><span class="status-dot dot-running" aria-hidden="true"></span>Customer import running</span></li>
+            <li><span class="status"><span class="status-dot dot-running" aria-hidden="true"></span>Printing 14 labels</span></li>
+            <li><span class="status"><span class="status-dot dot-info" aria-hidden="true"></span>Nightly backup queued for 2:00 AM</span></li>
+          </ul>
+          <ul class="doc-sd-list" aria-label="Orders by priority">
+            <li><span class="status"><span class="status-dot dot-red" aria-hidden="true"></span>WZ-2026-0041 · Rush</span></li>
+            <li><span class="status"><span class="status-dot dot-amber" aria-hidden="true"></span>WZ-2026-0044 · High</span></li>
+            <li><span class="status"><span class="status-dot dot-sky" aria-hidden="true"></span>WZ-2026-0045 · Normal</span></li>
+            <li><span class="status"><span class="status-dot dot-slate" aria-hidden="true"></span>WZ-2026-0048 · Low</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-sd-pair"&gt;
+  &lt;ul class="doc-sd-list" aria-label="Background work"&gt;
+    &lt;li&gt;&lt;span class="status"&gt;&lt;span class="status-dot dot-running" aria-hidden="true"&gt;&lt;/span&gt;Customer import running&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span class="status"&gt;&lt;span class="status-dot dot-running" aria-hidden="true"&gt;&lt;/span&gt;Printing 14 labels&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span class="status"&gt;&lt;span class="status-dot dot-info" aria-hidden="true"&gt;&lt;/span&gt;Nightly backup queued for 2:00 AM&lt;/span&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;ul class="doc-sd-list" aria-label="Orders by priority"&gt;
+    &lt;li&gt;&lt;span class="status"&gt;&lt;span class="status-dot dot-red" aria-hidden="true"&gt;&lt;/span&gt;WZ-2026-0041 · Rush&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span class="status"&gt;&lt;span class="status-dot dot-amber" aria-hidden="true"&gt;&lt;/span&gt;WZ-2026-0044 · High&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span class="status"&gt;&lt;span class="status-dot dot-sky" aria-hidden="true"&gt;&lt;/span&gt;WZ-2026-0045 · Normal&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span class="status"&gt;&lt;span class="status-dot dot-slate" aria-hidden="true"&gt;&lt;/span&gt;WZ-2026-0048 · Low&lt;/span&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="sd-standalone" class="doc-subsection">
+    <h2 class="doc-subsection-title">Where there is no room for a word</h2>
+    <p class="doc-section-desc">Sometimes the layout cannot carry a label: a dot on an <a href="?page=avatar">avatar</a>, or a marker beside a carrier's name in a dense queue. Then the dot needs a name of its own: <code>role="img"</code> with an <code>aria-label</code>, so the state is still there for somebody who cannot see the color. That is when the 3:1 contrast matters most, because the dot is the only sign.</p>
+    <p class="doc-section-desc">Treat that as the exception. Color is the least reliable channel in any interface: it fails for color-blind readers, in high-contrast mode, in print and on a projector. A labeled dot is a workaround rather than a good outcome.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">An avatar and a dense queue</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-sd-pair">
+          <span class="avatar-wrap">
+            <span class="avatar avatar-lg" aria-hidden="true">PS<img src="/images/people/priya-shah.webp" alt=""></span>
+            <span class="status-dot dot-away" role="img" aria-label="Priya Shah: away"></span>
+          </span>
+          <div class="table-container doc-sd-queue">
+            <table class="table table-compact">
+              <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Carrier</th></tr></thead>
+              <tbody>
+                <tr><td>WZ-2026-0041</td><td>Leila Ahmed</td><td><span class="status"><span class="status-dot dot-online" role="img" aria-label="Labels working"></span>UPS</span></td></tr>
+                <tr><td>WZ-2026-0042</td><td>Daniel Bishop</td><td><span class="status"><span class="status-dot dot-warning" role="img" aria-label="Labels slow"></span>FedEx</span></td></tr>
+                <tr><td>WZ-2026-0045</td><td>Kate Evans</td><td><span class="status"><span class="status-dot dot-online" role="img" aria-label="Labels working"></span>USPS</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-sd-pair"&gt;
+  &lt;span class="avatar-wrap"&gt;
+    &lt;span class="avatar avatar-lg" aria-hidden="true"&gt;PS&lt;img src="/images/people/priya-shah.webp" alt=""&gt;&lt;/span&gt;
+    &lt;span class="status-dot dot-away" role="img" aria-label="Priya Shah: away"&gt;&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;div class="table-container doc-sd-queue"&gt;
+    &lt;table class="table table-compact"&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Order&lt;/th&gt;&lt;th scope="col"&gt;Customer&lt;/th&gt;&lt;th scope="col"&gt;Carrier&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;&lt;td&gt;WZ-2026-0041&lt;/td&gt;&lt;td&gt;Leila Ahmed&lt;/td&gt;&lt;td&gt;&lt;span class="status"&gt;&lt;span class="status-dot dot-online" role="img" aria-label="Labels working"&gt;&lt;/span&gt;UPS&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;WZ-2026-0042&lt;/td&gt;&lt;td&gt;Daniel Bishop&lt;/td&gt;&lt;td&gt;&lt;span class="status"&gt;&lt;span class="status-dot dot-warning" role="img" aria-label="Labels slow"&gt;&lt;/span&gt;FedEx&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;WZ-2026-0045&lt;/td&gt;&lt;td&gt;Kate Evans&lt;/td&gt;&lt;td&gt;&lt;span class="status"&gt;&lt;span class="status-dot dot-online" role="img" aria-label="Labels working"&gt;&lt;/span&gt;USPS&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="sd-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The component is one decision, made twice. When a word is beside the dot, hide the dot: two announcements of one fact is noise. When the dot stands alone, name it: an unlabeled colored circle tells a screen reader nothing, and the same color differences are lost on a good share of sighted readers too.</p>
+    <p class="doc-section-desc">Green and amber are the pair people most often cannot tell apart, and they are exactly the pair used for "up" and "degraded". That is why the word comes first and the dot is the accent, and why offline is a ring and busy carries a bar: shape survives where color does not. Every dot is at least 3:1 against the page in each theme.</p>
+    <p class="doc-section-desc">When a status changes while the page is open, announce it in a polite live region, as the system status card does: pressing "Simulate an outage" turns Payments to Degraded and a <code>role="status"</code> region says "Payments is now degraded". A dot silently turning amber is a change nobody hears.</p>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* the app's side: a status changes, its dot and word change together,
+       the time updates, and the change is announced */
+    var button = document.getElementById('doc-sd-outage');
+    if (!button) return;
+    var payments = document.getElementById('doc-sd-payments');
+    var dot = payments.querySelector('.status-dot');
+    var word = payments.lastElementChild;
+    var updated = document.getElementById('doc-sd-updated');
+    var announce = document.getElementById('doc-sd-announce');
+    var down = false;
+    button.addEventListener('click', function () {
+      down = !down;
+      dot.classList.toggle('dot-online', !down);
+      dot.classList.toggle('dot-warning', down);
+      word.textContent = down ? 'Degraded: card payments are slow' : 'Operational';
+      updated.textContent = down ? '9:47 AM' : '9:52 AM';
+      button.textContent = down ? 'Resolve the outage' : 'Simulate an outage';
+      announce.textContent = down ? 'Payments is now degraded.' : 'Payments is operational again.';
+    });
+  });
+</script>
+
+<section id="status-dots-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Status Indicators classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.status</code></td><td>Component</td><td class="desc">A dot and its word as one unit: a small gap, the dot on the middle of the first line, and the two kept together.</td></tr>
+        <tr><td><code>.dot-amber</code></td><td>Modifier, with <code>.status-dot</code></td><td class="desc"></td></tr>
+        <tr><td><code>.dot-away</code></td><td>Modifier, with <code>.status-dot</code></td><td class="desc">A person who is away: amber.</td></tr>
+        <tr><td><code>.dot-blue</code></td><td>Modifier, with <code>.status-dot</code></td><td class="desc"></td></tr>
+        <tr><td><code>.dot-busy</code></td><td>Modifier, with <code>.status-dot</code></td><td class="desc">A person who is busy or not to be disturbed: red with a bar across it, so it reads by shape too.</td></tr>
+        <tr><td><code>.dot-error</code></td><td>Modifier, with <code>.status-dot</code></td><td class="desc"></td></tr>
+        <tr><td><code>.dot-green</code></td><td>Modifier, with <code>.status-dot</code></td><td class="desc"></td></tr>
+        <tr><td><code>.dot-info</code></td><td>Modifier, with <code>.status-dot</code></td><td class="desc"></td></tr>
+        <tr><td><code>.dot-offline</code></td><td>Modifier, with <code>.status-dot</code></td><td class="desc"></td></tr>
+        <tr><td><code>.dot-online</code></td><td>Modifier, with <code>.status-dot</code></td><td class="desc"></td></tr>
+        <tr><td><code>.dot-orange</code></td><td>Modifier, with <code>.status-dot</code></td><td class="desc"></td></tr>
+        <tr><td><code>.dot-purple</code></td><td>Modifier, with <code>.status-dot</code></td><td class="desc"></td></tr>
+        <tr><td><code>.dot-red</code></td><td>Modifier, with <code>.status-dot</code></td><td class="desc"></td></tr>
+        <tr><td><code>.dot-running</code></td><td>Modifier, with <code>.status-dot</code></td><td class="desc"></td></tr>
+        <tr><td><code>.dot-sky</code></td><td>Modifier, with <code>.status-dot</code></td><td class="desc"></td></tr>
+        <tr><td><code>.dot-slate</code></td><td>Modifier, with <code>.status-dot</code></td><td class="desc"></td></tr>
+        <tr><td><code>.dot-warning</code></td><td>Modifier, with <code>.status-dot</code></td><td class="desc"></td></tr>
+        <tr><td><code>.status-dot</code></td><td>Modifier, with <code>.status</code></td><td class="desc">Colored dot; always pair it with words, never color alone. Each state's color is at least 3:1 against the page; offline is a hollow ring and busy has a bar across it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="status-dots-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;section class=&quot;card&quot;></code>
+          <span class="anatomy-count">×2</span>
+          <span class="anatomy-role">The card container.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;card-header&quot;></code>
+            <span class="anatomy-role">Top band, usually the title and subtitle.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;h3 class=&quot;card-title&quot;></code>
+              <span class="anatomy-role">Card heading.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;p class=&quot;card-subtitle&quot;></code>
+              <span class="anatomy-role">Supporting line under the title.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;button class=&quot;btn btn-secondary btn-sm&quot;></code>
+              <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;card-body&quot;></code>
+            <span class="anatomy-role">Main content area, and the padding most cards need.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;status&quot;></code>
+              <span class="anatomy-count">×7</span>
+              <span class="anatomy-role">A dot and its word as one unit: a small gap, the dot on the middle of the first line, and the two kept together.</span>
+            </div>
+            <ul class="anatomy-tree">
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;span class=&quot;status-dot dot-online&quot;></code>
+                <span class="anatomy-role">Colored dot; always pair it with words, never color alone. Each state's color is at least 3:1 against the page; offline is a hollow ring and busy has a bar across it.</span>
+              </div>
+            </li>
+            </ul>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;p class=&quot;sr-only&quot;></code>
+              <span class="anatomy-role">Text for screen readers only — it carries the name the visual design leaves implicit.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/status-dots.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Status%20Indicators&amp;body=Page%3A%20Status%20Indicators%20(%3Fpage%3Dstatus-dots)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fstatus-dots.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=property-grid">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Property Grid</span>
+      <span class="doc-pager-group">Data Display</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=summary-list">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Summary List</span>
+      <span class="doc-pager-group">Data Display</span>
+    </a>
+</nav>
+</div>

@@ -1,0 +1,296 @@
+<section id="empty-states" class="doc-section">
+  <h2 class="doc-section-title">Empty States</h2>
+  <p class="doc-section-desc">What fills a list, table or panel that has nothing in it. An empty area with no explanation looks the same as one that failed to load, and it is where people decide a system is broken. Four quite different situations leave a region empty, and each wants different words: nothing has been created yet, a filter matched nothing, something went wrong, or the person is not allowed to see what is there.</p>
+
+  <div id="empty-states-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use an empty state wherever a list, table or panel can end up with nothing in it. Inside a card or an empty table body, the small <code>.empty-state-sm</code> keeps the card's proportions, and the one-line <code>.empty-inline</code> keeps a list's shape.</p>
+    <p class="doc-section-desc">While the content is still loading, show <a href="skeletons.html">skeletons</a> or a <a href="loading-overlay.html">loading overlay</a> instead, so the region never claims to be empty before you know it is. When a problem affects more than the one region, report it with an <a href="alerts.html">alert</a> in the page.</p>
+  </div>
+
+  <div id="es-try" class="doc-subsection">
+    <h2 class="doc-subsection-title">In a table</h2>
+    <p class="doc-section-desc">Keep the surrounding furniture. An empty table keeps its column headers and its filters, so people can see what would have been there and change the filter without going anywhere. The empty state goes in a single row that spans every column, and the count above the table says what happened, so a screen reader hears it too.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: filter Order Desk's orders until nothing matches, fail a load, or start with no orders</span></div>
+      <div class="doc-example-preview">
+        <div class="stack-sm doc-es-demo">
+          <div class="filter-bar">
+            <div class="btn-group" role="group" aria-label="Order status" data-segmented id="doc-es-status">
+              <button type="button" class="btn btn-outline btn-sm" aria-pressed="true" value="">All</button>
+              <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="New">New</button>
+              <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="Packed">Packed</button>
+              <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="Shipped">Shipped</button>
+            </div>
+            <label class="filter-field">Region
+              <select id="doc-es-region" class="form-select doc-es-region">
+                <option value="">Any</option>
+                <option value="Northeast">Northeast</option>
+                <option value="Central">Central</option>
+                <option value="Southwest">Southwest</option>
+                <option value="West">West</option>
+              </select>
+            </label>
+            <p class="filter-summary" id="doc-es-count" role="status">Showing 6 of 6 orders</p>
+          </div>
+          <div class="table-container">
+            <table class="table" id="doc-es-table">
+              <caption class="sr-only">Orders</caption>
+              <thead>
+                <tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Region</th><th scope="col">Status</th><th scope="col" class="table-num">Total</th></tr>
+              </thead>
+              <tbody id="doc-es-rows"></tbody>
+            </table>
+          </div>
+          <div class="cluster">
+            <button type="button" class="btn btn-outline btn-sm" id="doc-es-fail">Reload, and fail</button>
+            <button type="button" class="btn btn-outline btn-sm" id="doc-es-fresh">Start with no orders</button>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="es-first" class="doc-subsection">
+      <h2 class="doc-subsection-title">Nothing yet</h2>
+      <p class="doc-section-desc">The first-run case, and the only one that is an opportunity. Say what would appear here, and give the action that puts something in it. This is the one empty state worth a little warmth: somebody is looking at a feature for the first time, and the words are the only explanation they get.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">No orders yet</span></div>
+        <div class="doc-example-preview doc-preview-flush">
+          <div class="empty-state">
+            <span class="icon icon-package" aria-hidden="true"></span>
+            <div class="empty-title">No orders yet</div>
+            <div class="empty-description">Orders you start will appear here, with their status and order number.</div>
+            <div class="empty-actions"><button type="button" class="btn btn-primary">Create an order</button></div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="es-filtered" class="doc-subsection">
+      <h2 class="doc-subsection-title">Nothing matched</h2>
+      <p class="doc-section-desc">There is data; the filter excluded it. Say which filter is responsible and offer to loosen it. "No orders in the Northeast with the status Shipped" tells somebody exactly what to change, where "No results found" leaves them guessing whether the system is empty or their search was too narrow.</p>
+      <p class="doc-section-desc">Never offer "create one" here. The person was looking for something that exists, and suggesting they make a new one can produce a duplicate record.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">No orders match</span></div>
+        <div class="doc-example-preview doc-preview-flush">
+          <div class="empty-state">
+            <span class="icon icon-search" aria-hidden="true"></span>
+            <div class="empty-title">No orders match these filters</div>
+            <div class="empty-description">Nothing in the Northeast has the status Shipped in the last 30 days. Try a wider date range or clear the region filter.</div>
+            <div class="empty-actions"><button type="button" class="btn btn-outline">Clear all filters</button></div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="es-error" class="doc-subsection">
+      <h2 class="doc-subsection-title">Something went wrong</h2>
+      <p class="doc-section-desc">A failure is not an empty state and must not be dressed as one. If the data could not be fetched, say so and offer a retry: showing a load failure as "No orders" tells the person their records are gone, which is both alarming and false.</p>
+      <p class="doc-section-desc">Add <code>.empty-state-danger</code> so the illustration takes the danger color and a failure looks different from the gray "nothing here" states at a glance. The words still do the work; the color only backs them up. Put the technical detail in <code>.empty-detail</code>, set in a small monospace face that wraps. A short reference is kinder than a raw error, with the full detail behind an icon <a href="copy-button.html#cb-check">copy button</a> so it can go into a support request.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: copy the error details</span></div>
+        <div class="doc-example-preview doc-preview-flush">
+          <div class="empty-state empty-state-danger">
+            <span class="icon icon-warning" aria-hidden="true"></span>
+            <div class="empty-title">We could not load your orders</div>
+            <div class="empty-description">The connection timed out. Your orders are safe; this is a problem reading them.</div>
+            <div class="empty-detail">Reference ORD-4C19E2 <button type="button" class="btn-icon btn-sm" data-copy="TimeoutError: GET /api/orders took longer than 30s (reference ORD-4C19E2)" aria-label="Copy the error details"><span class="icon icon-copy copy-icon" aria-hidden="true"></span><span class="icon icon-check copy-check" aria-hidden="true"></span></button></div>
+            <div class="empty-actions"><button type="button" class="btn btn-primary">Try again</button></div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="es-access" class="doc-subsection">
+      <h2 class="doc-subsection-title">No access</h2>
+      <p class="doc-section-desc">The data exists, but this person is not allowed to see it. Say so plainly, and never show it as an empty list: "No reports" makes someone think there is nothing to find, and they stop looking. Name who can grant access and offer to ask, so the next step does not involve guessing who to email.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: request access</span></div>
+        <div class="doc-example-preview doc-preview-flush">
+          <div class="empty-state">
+            <span class="icon icon-locked" aria-hidden="true"></span>
+            <div class="empty-title">You don't have access to payment reports</div>
+            <div class="empty-description">Payment reports are limited to the finance team. Kim Lee in Finance or Alex Morgan, your administrator, can give you access.</div>
+            <div class="empty-actions"><button type="button" class="btn btn-outline" id="doc-es-ask">Request access</button></div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="es-sizes" class="doc-subsection">
+    <h2 class="doc-subsection-title">Sizes</h2>
+    <p class="doc-section-desc">The default suits a page or a large panel. <code>.empty-state-sm</code> suits a card, a side panel or an empty table body, with a smaller illustration and title and less padding. To tune the padding for a whole grid of panels at once, set the <code>--empty-state-padding</code> knob on the grid instead of styling each empty state; the <a href="../templates/states.html">Empty and error states template</a> does that. For an empty list inside a card, such as "No open work items", <code>.empty-inline</code> is a short dashed placeholder that keeps the card's shape.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">The two sizes and the inline placeholder</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-es-sizes">
+          <div class="doc-size doc-size-block">
+            <div class="card"><div class="empty-state empty-state-sm"><span class="icon icon-inbox" aria-hidden="true"></span><div class="empty-title">No messages</div><div class="empty-description">Customer messages about orders land here.</div></div></div>
+            <span class="doc-size-tag">empty-state-sm</span>
+          </div>
+          <div class="doc-size doc-size-block">
+            <div class="card"><div class="empty-state"><span class="icon icon-inbox" aria-hidden="true"></span><div class="empty-title">No messages</div><div class="empty-description">Customer messages about orders land here.</div></div></div>
+            <span class="doc-size-tag doc-size-default">default</span>
+          </div>
+          <div class="doc-size doc-size-block">
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Work items</h3></div>
+              <div class="card-body"><div class="empty-inline"><span class="icon icon-task-done" aria-hidden="true"></span>No open work items</div></div>
+            </div>
+            <span class="doc-size-tag">empty-inline</span>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="es-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The illustration is decoration, so mark it <code>aria-hidden</code>: a drawing of an empty box adds nothing to "No orders yet". The title and description carry everything, which is why they have to be specific rather than atmospheric.</p>
+    <p class="doc-section-desc">When an empty state replaces content after a filter or a search, that is a change nobody is looking at. Say it in a status line that is always on the page, such as the count above a table, because a live region that arrives with its message already in it is often not read at all. A first-run empty state on a page that just loaded needs nothing extra. A load that failed after the page was in use is urgent, so give that one <code>role="alert"</code>. Any action is a real button in the tab order, never a line of text that happens to be clickable.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Classes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;!-- a status line that stays on the page announces the change --&gt;
+&lt;p class="filter-summary" role="status"&gt;No orders match these filters&lt;/p&gt;
+
+&lt;div class="empty-state"&gt;  &lt;!-- add empty-state-sm in a card, empty-state-danger for a failure --&gt;
+    &lt;span class="icon icon-search" aria-hidden="true"&gt;&lt;/span&gt;  &lt;!-- or an &lt;svg aria-hidden="true"&gt; --&gt;
+    &lt;div class="empty-title"&gt;No orders match these filters&lt;/div&gt;
+    &lt;div class="empty-description"&gt;
+        Nothing in the Northeast has the status Shipped.
+    &lt;/div&gt;
+    &lt;div class="empty-detail"&gt;…a reference or an error message, if any…&lt;/div&gt;
+    &lt;div class="empty-actions"&gt;
+        &lt;button type="button" class="btn btn-outline"&gt;Clear all filters&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- four situations, four different messages:
+     nothing yet: say what will appear, offer the action
+     nothing matched: name the filter, offer to loosen it
+     load failed: say so and offer a retry, never "no results"
+     no access: say who can grant it, and offer to ask --&gt;</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var rows = document.getElementById('doc-es-rows');
+    if (!rows) return;
+    var ORDERS = [
+      ['#1042', 'Leila Ahmed', 'Northeast', 'Packed', 184],
+      ['#1043', 'Daniel Bishop', 'Central', 'Shipped', 96.5],
+      ['#1044', 'Sana Chowdhury', 'West', 'New', 312],
+      ['#1045', 'Rosa Delgado', 'Southwest', 'Shipped', 58.25],
+      ['#1046', 'Kate Evans', 'Northeast', 'New', 140],
+      ['#1047', 'Leila Ahmed', 'West', 'Shipped', 72],
+    ];
+    var orders = ORDERS.slice();
+    var failed = false;
+    var count = document.getElementById('doc-es-count');
+    var statusGroup = document.getElementById('doc-es-status');
+    var region = document.getElementById('doc-es-region');
+
+    function status() {
+      var on = statusGroup.querySelector('[aria-pressed="true"]');
+      return on ? on.value : '';
+    }
+    function cell(row, text, cls) {
+      var td = document.createElement('td');
+      if (cls) td.className = cls;
+      td.textContent = text;
+      row.appendChild(td);
+    }
+    function emptyRow(opts) {
+      var tr = document.createElement('tr');
+      var td = document.createElement('td');
+      td.colSpan = 5;
+      var box = document.createElement('div');
+      box.className = 'empty-state empty-state-sm' + (opts.danger ? ' empty-state-danger' : '');
+      var icon = document.createElement('span');
+      icon.className = 'icon ' + opts.icon;
+      icon.setAttribute('aria-hidden', 'true');
+      var title = document.createElement('div');
+      title.className = 'empty-title';
+      title.textContent = opts.title;
+      var desc = document.createElement('div');
+      desc.className = 'empty-description';
+      desc.textContent = opts.text;
+      var actions = document.createElement('div');
+      actions.className = 'empty-actions';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-sm ' + (opts.primary ? 'btn-primary' : 'btn-outline');
+      btn.textContent = opts.action;
+      btn.addEventListener('click', opts.onAction);
+      actions.appendChild(btn);
+      box.append(icon, title, desc, actions);
+      td.appendChild(box);
+      tr.appendChild(td);
+      rows.replaceChildren(tr);
+    }
+    function clearFilters() {
+      statusGroup.querySelector('button[value=""]').click();
+      region.value = '';
+      region.dispatchEvent(new Event('change', { bubbles: true }));
+      render();
+    }
+    function render() {
+      if (failed) {
+        count.textContent = 'The orders could not be loaded.';
+        emptyRow({ danger: true, icon: 'icon-warning', title: 'We could not load your orders', text: 'The connection timed out. Your orders are safe; this is a problem reading them.', action: 'Try again', primary: true, onAction: function () { failed = false; render(); } });
+        return;
+      }
+      if (!orders.length) {
+        count.textContent = 'No orders yet.';
+        emptyRow({ icon: 'icon-package', title: 'No orders yet', text: 'Orders you start will appear here, with their status and order number.', action: 'Create an order', primary: true, onAction: function () { orders = ORDERS.slice(); render(); } });
+        return;
+      }
+      var s = status();
+      var r = region.value;
+      var shown = orders.filter(function (o) { return (!s || o[3] === s) && (!r || o[2] === r); });
+      if (!shown.length) {
+        var what = [];
+        if (r) what.push('in the ' + r);
+        if (s) what.push('with the status ' + s);
+        count.textContent = 'No orders match these filters.';
+        emptyRow({ icon: 'icon-search', title: 'No orders match these filters', text: 'No orders ' + what.join(' ') + '. Try another status or region.', action: 'Clear all filters', onAction: clearFilters });
+        return;
+      }
+      count.textContent = 'Showing ' + shown.length + ' of ' + orders.length + ' orders';
+      var frag = document.createDocumentFragment();
+      shown.forEach(function (o) {
+        var tr = document.createElement('tr');
+        cell(tr, o[0], 'text-mono');
+        cell(tr, o[1]);
+        cell(tr, o[2]);
+        cell(tr, o[3]);
+        cell(tr, '$' + o[4].toFixed(2), 'table-num');
+        frag.appendChild(tr);
+      });
+      rows.replaceChildren(frag);
+    }
+    statusGroup.addEventListener('click', function (e) { if (e.target.closest('button')) setTimeout(render); });
+    region.addEventListener('change', render);
+    document.getElementById('doc-es-fail').addEventListener('click', function () { failed = true; render(); });
+    document.getElementById('doc-es-fresh').addEventListener('click', function () { failed = false; orders = []; render(); });
+    document.getElementById('doc-es-ask').addEventListener('click', function (e) {
+      e.currentTarget.disabled = true;
+      e.currentTarget.textContent = 'Access requested';
+      WebziconUI.toast.show('Kim Lee and Alex Morgan were asked to give you access to payment reports.', { variant: 'success', title: 'Request sent' });
+    });
+    render();
+  });
+</script>

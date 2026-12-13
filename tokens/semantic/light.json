@@ -1,0 +1,192 @@
+{
+  "color": {
+    "primary":           { "$value": "{blue.600}", "$type": "color" },
+    "primary-hover":     { "$value": "{blue.700}", "$type": "color" },
+    "primary-contrast":  { "$value": "{white}",    "$type": "color" },
+    "primary-ring":      { "$value": "{blue.500}", "$type": "color" },
+    "primary-soft":      { "$value": "{blue.50}",  "$type": "color" },
+    "primary-soft-text": { "$value": "{blue.700}", "$type": "color" },
+    "primary-text":      { "$value": "{blue.600}", "$type": "color", "$description": "Primary-colored text/borders on the base surface (outline buttons, active tabs)." }
+  },
+  "focus": {
+    "ring":        { "$value": "rgba(37, 99, 235, 0.25)",  "$type": "color", "$description": "Box-shadow focus ring for fields." },
+    "ring-danger": { "$value": "rgba(239, 68, 68, 0.25)", "$type": "color" }
+  },
+  "surface": {
+    "default": { "$value": "{white}",    "$type": "color" },
+    "raised":  { "$value": "{white}",    "$type": "color" },
+    "sunken":  { "$value": "{gray.50}",  "$type": "color" },
+    "field":   { "$value": "{white}", "$type": "color", "$description": "Fill of a field (input, select, textarea, dropdown trigger): white, the lightest thing on the page, so an enabled field never reads as grayed out. On a white card it stands apart by its 3:1 border and the faint inner shadow of field-inset." },
+    "field-readonly": { "$value": "{gray.100}", "$type": "color", "$description": "Fill of a read-only field: a step darker than an editable one, with full-strength text, so it reads as something to copy rather than type in." },
+    "field-disabled": { "$value": "{gray.200}", "$type": "color", "$description": "Fill of a disabled field: darker still, with text-disabled, so it clearly reads as switched off." },
+    "field-inset": { "$value": "rgba(17, 24, 39, 0.08)", "$type": "color", "$description": "Color of the faint inner shadow along a field's top edge, which sets a white field into a white card." },
+    "field-sink": { "$value": "rgba(0, 0, 0, 0.16)", "$type": "color", "$description": "Color of the deeper inner shadow the raised recipe gives a field, so it sinks into the page." },
+    "field-sunk": { "$value": "{white}", "$type": "color", "$description": "Fill of a field under the raised recipe: white, the same as any field; the deeper field-sink shadow sets it in." },
+    "field-bevel-shade": { "$value": "rgba(17, 24, 39, 0.22)", "$type": "color", "$description": "The bevel recipe's shadow line inside a field's top and left edges, so the edge looks cut into the page." },
+    "field-bevel-light": { "$value": "rgba(255, 255, 255, 1)", "$type": "color", "$description": "The bevel recipe's lit line inside a field's bottom and right edges (white, so on a white field the shadow side carries the bevel)." },
+    "muted":   { "$value": "{gray.100}", "$type": "color" },
+    "overlay": { "$value": "rgba(0, 0, 0, 0.5)", "$type": "color" }
+  },
+  "hover": {
+    "soft":   { "$value": "{gray.50}",  "$type": "color", "$description": "Quietest hover: table rows, outline buttons, dropdown items." },
+    "muted":  { "$value": "{gray.100}", "$type": "color", "$description": "Ghost/icon buttons, sidebar links." },
+    "strong": { "$value": "{gray.200}", "$type": "color", "$description": "Hover for controls that already have a muted background." }
+  },
+  "border": {
+    "default": { "$value": "{gray.200}", "$type": "color" },
+    "strong": { "$value": "{gray.300}", "$type": "color" },
+    "field-disabled": { "$value": "{gray.300}", "$type": "color", "$description": "Border of a disabled field: paler than border-control, since a disabled control needs no 3:1 edge (WCAG 1.4.11 exempts it) and should look unavailable." },
+    "control": { "$value": "#848b97", "$type": "color", "$description": "Boundary of an interactive control (fields, dropdown triggers, switch tracks). WCAG 1.4.11 needs 3:1: this is 3.4:1 on a white field or card, 3.3:1 on the gray.50 page and 3.1:1 on a gray.100 read-only field. Set just above the minimum so fields do not outweigh the rest of the page: gray.500 (4.8:1) reads as heavy, and gray.300 is only 1.5:1." },
+    "subtle": { "$value": "{gray.100}", "$type": "color", "$description": "Table row and menu dividers." }
+  },
+  "text": {
+    "default":   { "$value": "{gray.900}", "$type": "color" },
+    "label":     { "$value": "{gray.900}", "$type": "color", "$description": "Form labels, table cells, sidebar links." },
+    "soft":      { "$value": "{gray.700}", "$type": "color", "$description": "Secondary/outline button text." },
+    "softer":    { "$value": "{gray.600}", "$type": "color", "$description": "Ghost buttons, pill tabs." },
+    "secondary": { "$value": "{gray.500}", "$type": "color" },
+    "disabled":  { "$value": "{gray.500}", "$type": "color", "$description": "Text in a disabled field: dimmer than the field's own text, at full opacity (WCAG 1.4.3 exempts disabled controls)." },
+    "tertiary":  { "$value": "{gray.400}", "$type": "color" },
+    "inverse":   { "$value": "{white}",    "$type": "color" },
+    "link":      { "$value": "{blue.600}", "$type": "color" }
+  },
+  "placeholder": { "$value": "{gray.600}", "$type": "color", "$description": "Placeholder text must meet 4.5:1 too: gray.500 passes on white but not on the gray.100 field fill (4.4:1); gray.600 passes on both." },
+  "shadow": {
+    "sm": { "$value": [{ "offsetX": "0", "offsetY": "1px", "blur": "2px", "spread": "0", "color": "rgba(0, 0, 0, 0.05)" }], "$type": "shadow" },
+    "md": { "$value": [
+      { "offsetX": "0", "offsetY": "4px", "blur": "6px", "spread": "-1px", "color": "rgba(0, 0, 0, 0.1)" },
+      { "offsetX": "0", "offsetY": "2px", "blur": "4px", "spread": "-2px", "color": "rgba(0, 0, 0, 0.1)" }
+    ], "$type": "shadow" },
+    "lg": { "$value": [
+      { "offsetX": "0", "offsetY": "10px", "blur": "15px", "spread": "-3px", "color": "rgba(0, 0, 0, 0.1)" },
+      { "offsetX": "0", "offsetY": "4px", "blur": "6px", "spread": "-4px", "color": "rgba(0, 0, 0, 0.1)" }
+    ], "$type": "shadow" },
+    "xl": { "$value": [
+      { "offsetX": "0", "offsetY": "20px", "blur": "25px", "spread": "-5px", "color": "rgba(0, 0, 0, 0.1)" },
+      { "offsetX": "0", "offsetY": "8px", "blur": "10px", "spread": "-6px", "color": "rgba(0, 0, 0, 0.1)" }
+    ], "$type": "shadow" }
+  },
+  "status": {
+    "info": {
+      "solid-bg":    { "$value": "{blue.600}", "$type": "color" },
+      "solid-hover": { "$value": "{blue.700}", "$type": "color" },
+      "solid-text":  { "$value": "{white}",    "$type": "color" },
+      "soft-bg":     { "$value": "{blue.50}",  "$type": "color" },
+      "soft-text":   { "$value": "{blue.800}", "$type": "color" },
+      "soft-border": { "$value": "{blue.200}", "$type": "color" },
+      "text":        { "$value": "{blue.700}", "$type": "color" },
+      "accent":      { "$value": "{blue.500}", "$type": "color" }
+    },
+    "success": {
+      "solid-bg":    { "$value": "{green.700}", "$type": "color", "$description": "green.600 fails 4.5:1 with white text; green.700 passes." },
+      "solid-hover": { "$value": "{green.800}", "$type": "color" },
+      "solid-text":  { "$value": "{white}",     "$type": "color" },
+      "soft-bg":     { "$value": "{green.50}",  "$type": "color" },
+      "soft-text":   { "$value": "{green.800}", "$type": "color" },
+      "soft-border": { "$value": "{green.100}", "$type": "color" },
+      "text":        { "$value": "{green.700}", "$type": "color", "$description": "green.600 is 3.3:1 on white; green.700 passes for small text." },
+      "accent":      { "$value": "{green.500}", "$type": "color" }
+    },
+    "warning": {
+      "solid-bg":    { "$value": "{amber.500}", "$type": "color" },
+      "solid-hover": { "$value": "{amber.600}", "$type": "color" },
+      "solid-text":  { "$value": "{gray.900}",  "$type": "color", "$description": "White on amber is ~2.1:1; dark text passes on both bg and hover." },
+      "soft-bg":     { "$value": "{amber.50}",  "$type": "color" },
+      "soft-text":   { "$value": "{amber.800}", "$type": "color" },
+      "soft-border": { "$value": "{amber.100}", "$type": "color" },
+      "text":        { "$value": "{amber.700}", "$type": "color", "$description": "amber.600 fails 4.5:1 on white." },
+      "accent":      { "$value": "{amber.500}", "$type": "color" }
+    },
+    "danger": {
+      "solid-bg":    { "$value": "{red.600}", "$type": "color" },
+      "solid-hover": { "$value": "{red.700}", "$type": "color" },
+      "solid-text":  { "$value": "{white}",   "$type": "color" },
+      "soft-bg":     { "$value": "{red.50}",  "$type": "color" },
+      "soft-text":   { "$value": "{red.800}", "$type": "color" },
+      "soft-border": { "$value": "{red.100}", "$type": "color" },
+      "text":        { "$value": "{red.600}", "$type": "color" },
+      "accent":      { "$value": "{red.500}", "$type": "color" }
+    }
+  },
+  "highlight": {
+    "bg":   { "$value": "{yellow.200}", "$type": "color", "$description": "Matched text in search results and filters (mark)." },
+    "text": { "$value": "{gray.900}", "$type": "color" }
+  },
+  "tint": {
+    "gray":   { "bg": { "$value": "{gray.100}",   "$type": "color" }, "text": { "$value": "{gray.700}",   "$type": "color" } },
+    "blue":   { "bg": { "$value": "{blue.100}",   "$type": "color" }, "text": { "$value": "{blue.700}",   "$type": "color" } },
+    "green":  { "bg": { "$value": "{green.100}",  "$type": "color" }, "text": { "$value": "{green.700}",  "$type": "color" } },
+    "red":    { "bg": { "$value": "{red.100}",    "$type": "color" }, "text": { "$value": "{red.700}",    "$type": "color" } },
+    "amber":  { "bg": { "$value": "{amber.100}",  "$type": "color" }, "text": { "$value": "{amber.700}",  "$type": "color" } },
+    "indigo": { "bg": { "$value": "{indigo.100}", "$type": "color" }, "text": { "$value": "{indigo.700}", "$type": "color" } },
+    "violet": { "bg": { "$value": "{violet.100}", "$type": "color" }, "text": { "$value": "{violet.700}", "$type": "color" } },
+    "teal":    { "bg": { "$value": "{teal.100}", "$type": "color" }, "text": { "$value": "{teal.700}", "$type": "color" } },
+    "rose":    { "bg": { "$value": "{rose.100}", "$type": "color" }, "text": { "$value": "{rose.700}", "$type": "color" } },
+    "slate":   { "bg": { "$value": "{slate.100}", "$type": "color" }, "text": { "$value": "{slate.700}", "$type": "color" } },
+    "zinc":    { "bg": { "$value": "{zinc.100}", "$type": "color" }, "text": { "$value": "{zinc.700}", "$type": "color" } },
+    "stone":   { "bg": { "$value": "{stone.100}", "$type": "color" }, "text": { "$value": "{stone.700}", "$type": "color" } },
+    "orange":  { "bg": { "$value": "{orange.100}", "$type": "color" }, "text": { "$value": "{orange.800}", "$type": "color" } },
+    "yellow":  { "bg": { "$value": "{yellow.100}", "$type": "color" }, "text": { "$value": "{yellow.800}", "$type": "color" } },
+    "lime":    { "bg": { "$value": "{lime.100}", "$type": "color" }, "text": { "$value": "{lime.800}", "$type": "color" } },
+    "emerald": { "bg": { "$value": "{emerald.100}", "$type": "color" }, "text": { "$value": "{emerald.700}", "$type": "color" } },
+    "cyan":    { "bg": { "$value": "{cyan.100}", "$type": "color" }, "text": { "$value": "{cyan.700}", "$type": "color" } },
+    "sky":     { "bg": { "$value": "{sky.100}", "$type": "color" }, "text": { "$value": "{sky.700}", "$type": "color" } },
+    "purple":  { "bg": { "$value": "{purple.100}", "$type": "color" }, "text": { "$value": "{purple.700}", "$type": "color" } },
+    "fuchsia": { "bg": { "$value": "{fuchsia.100}", "$type": "color" }, "text": { "$value": "{fuchsia.700}", "$type": "color" } },
+    "pink":    { "bg": { "$value": "{pink.100}", "$type": "color" }, "text": { "$value": "{pink.700}", "$type": "color" } }
+  },
+  "table": {
+    "header-bg": { "$value": "{gray.50}", "$type": "color" }
+  },
+  "pagination": {
+    "bg":       { "$value": "{white}",    "$type": "color" },
+    "border":   { "$value": "{gray.300}", "$type": "color" },
+    "text":     { "$value": "{gray.900}", "$type": "color" },
+    "hover-bg": { "$value": "{gray.50}",  "$type": "color" }
+  },
+  "skeleton": {
+    "base":      { "$value": "{gray.200}", "$type": "color" },
+    "highlight": { "$value": "{gray.100}", "$type": "color" }
+  },
+  "code": {
+    "comment-text": { "$value": "{gray.600}", "$type": "color", "$description": "Code comments: the lightest gray that still passes 4.5:1 on surface.sunken (gray.50)." },
+    "symbol-text":  { "$value": "{red.600}", "$type": "color", "$description": "Code punctuation/operators." }
+  },
+  "scrollbar": {
+    "thumb":       { "$value": "{gray.300}", "$type": "color" },
+    "thumb-hover": { "$value": "{gray.400}", "$type": "color" },
+    "track":       { "$value": "{gray.100}", "$type": "color" }
+  },
+  "input": {
+    "muted-bg": { "$value": "{gray.50}", "$type": "color", "$description": "Inset fields inside menus (dropdown search)." }
+  },
+  "tooltip": {
+    "bg":     { "$value": "{gray.900}", "$type": "color", "$description": "Near-black in light mode, so a tooltip reads as a passing note rather than another card (white text, 17.7:1)." },
+    "text":   { "$value": "{white}", "$type": "color" },
+    "border": { "$value": "{gray.900}", "$type": "color" }
+  },
+  "chart": {
+    "1": { "$value": "{blue.600}", "$type": "color", "$description": "Series colors for charts, in order: blue, orange, teal, rose, violet, lime, fuchsia, gray. Each is at least 3:1 against the white and gray.50 surfaces (WCAG 1.4.11), and neighbors in the order differ in hue and lightness so adjacent series stay apart. An app drawing its own charts (Chart.js, D3) can read these too." },
+    "2": { "$value": "{orange.600}", "$type": "color" },
+    "3": { "$value": "{teal.600}", "$type": "color" },
+    "4": { "$value": "{rose.600}", "$type": "color" },
+    "5": { "$value": "{violet.600}", "$type": "color" },
+    "6": { "$value": "{lime.700}", "$type": "color" },
+    "7": { "$value": "{fuchsia.600}", "$type": "color" },
+    "8": { "$value": "{gray.500}", "$type": "color" }
+  },
+  "meter": {
+    "track": { "$value": "{gray.100}", "$type": "color", "$description": "The empty part of a meter." },
+    "edge":  { "$value": "transparent", "$type": "color", "$description": "A line around the meter's track. None in light and dark mode; the high-contrast theme draws one so the full length shows." },
+    "good":  { "$value": "{green.700}", "$type": "color", "$description": "A meter's fill in its good range. The fills are at least 3:1 against the track (WCAG 1.4.11): 4.56:1 here." },
+    "fair":  { "$value": "{amber.700}", "$type": "color", "$description": "A meter's fill once it passes low or high into the range that needs attention (4.56:1 against the track)." },
+    "poor":  { "$value": "{red.600}", "$type": "color", "$description": "A meter's fill in its worst range (4.39:1 against the track)." }
+  },
+  "dot": {
+    "online":  { "$value": "{green.600}", "$type": "color", "$description": "A status dot's fill. Each is at least 3:1 against white and the gray.50 surfaces (WCAG 1.4.11), so a dot that stands alone on an avatar still reads: green.600 is 3.3:1, where green.500 would be only 2.3:1." },
+    "warning": { "$value": "{amber.600}", "$type": "color", "$description": "3.2:1 against white, where amber.500 would be only 2.2:1." },
+    "error":   { "$value": "{red.500}", "$type": "color", "$description": "3.8:1 against white." },
+    "info":    { "$value": "{blue.500}", "$type": "color", "$description": "3.7:1 against white." },
+    "offline": { "$value": "{gray.500}", "$type": "color", "$description": "The ring of an offline dot, 4.8:1 against white, where gray.400 would be only 2.5:1." }
+  }
+}

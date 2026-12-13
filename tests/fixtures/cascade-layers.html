@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cascade layers fixture</title>
+  <link rel="stylesheet" href="../../webzicon-ui.css">
+  <link rel="stylesheet" href="../../webzicon-icons.css">
+  <!-- The application's own stylesheet: unlayered, and deliberately written
+       with the weakest selectors (bare element names) so that winning proves
+       the layer order, not specificity. -->
+  <style>
+    button { border-radius: 7px; }
+    .btn-order { background-color: rgb(1, 2, 3); }
+    aside { display: block; }
+    span { width: 40px; }
+  </style>
+</head>
+<body>
+  <h1>Cascade layers fixture</h1>
+  <button id="order" class="btn btn-primary btn-order" type="button">Place order</button>
+  <aside id="shown" class="hidden">An app shows this despite .hidden</aside>
+  <div id="still-hidden" class="hidden">Still hidden</div>
+  <span id="glyph" class="icon icon-search" aria-hidden="true"></span>
+</body>
+</html>

@@ -1,0 +1,404 @@
+<div class="doc-content" data-slug="site-banner" data-title="Site Banner">
+  <h1 class="sr-only" tabindex="-1">Site Banner — Webzicon UI documentation</h1>
+<section id="site-banner" class="doc-section">
+  <h2 class="doc-section-title">Site Banner</h2>
+  <p class="doc-requires"><span class="badge badge-gray">JS optional</span><span>Works with the stylesheet alone; <code>webzicon-ui.js</code> adds <code>data-offline-banner</code>, <code>data-wz-dismiss</code>. Only the dismiss button and the offline banner need it.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A full-width strip above the application, for something that applies to the whole site rather than to the page someone happens to be on: planned maintenance, holiday hours, an outage, a change to how something works. It sits above the <a href="?page=app-shell">app shell</a>, outside it. Because it appears on every page, it costs everyone attention on every visit, which is the argument for having at most one and removing it the moment it stops being true.</p>
+  <div class="doc-example">
+    <div class="doc-example-header">
+        <span class="doc-example-title">Order Desk: holiday hours above the app</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+    <div class="doc-example-preview">
+      <div class="doc-sb-frame">
+        <div class="site-banner">
+          Support is closed on December 24 and 25, 2026. Orders still ship on the usual schedule. <a href="#site-banner">Holiday hours</a>
+          <button type="button" class="banner-dismiss" data-wz-dismiss aria-label="Dismiss: holiday hours"></button>
+        </div>
+        <div class="top-bar">
+          <span class="top-bar-title">Orders</span>
+          <div class="cluster-sm">
+            <span class="avatar avatar-sm" role="img" aria-label="Signed in as Alex Morgan">AM</span>
+          </div>
+        </div>
+        <div class="doc-sb-page">
+          <p>12 orders are waiting to ship today. The afternoon pickup is at 3:00 PM.</p>
+        </div>
+      </div>
+    </div>
+    <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-sb-frame"&gt;
+  &lt;div class="site-banner"&gt;
+    Support is closed on December 24 and 25, 2026. Orders still ship on the usual schedule. &lt;a href="#site-banner"&gt;Holiday hours&lt;/a&gt;
+    &lt;button type="button" class="banner-dismiss" data-wz-dismiss aria-label="Dismiss: holiday hours"&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="top-bar"&gt;
+    &lt;span class="top-bar-title"&gt;Orders&lt;/span&gt;
+    &lt;div class="cluster-sm"&gt;
+      &lt;span class="avatar avatar-sm" role="img" aria-label="Signed in as Alex Morgan"&gt;AM&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="doc-sb-page"&gt;
+    &lt;p&gt;12 orders are waiting to ship today. The afternoon pickup is at 3:00 PM.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+  </div>
+
+  <div id="site-banner-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a site banner for news that matters to everyone, whatever page they are on: planned maintenance, holiday hours, an outage, a change to how the service works. Keep one at most, and take it down the moment it stops being true.</p>
+    <p class="doc-section-desc">If the message is about one page or one task, put an <a href="?page=alerts">alert</a> or a <a href="?page=callout">callout</a> on that page instead. If it confirms something the person just did, use a <a href="?page=toasts">toast</a>.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="sb-variants" class="doc-subsection">
+      <h2 class="doc-subsection-title">Tones</h2>
+      <p class="doc-section-desc">Three tones, each with its own icon in front of the first word, so the tone reads without its color. The default is information, like planned maintenance. <code>.site-banner-warning</code> is for something that changes people's plans, like late pickups. <code>.site-banner-emergency</code> is for an outage happening now, and it should be genuinely rare: a site that shows an emergency banner every week has taught everyone to look past that color.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">One banner in each tone</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="stack-sm doc-sb-fill">
+            <div class="site-banner">Order Desk is down for maintenance on December 6, 2026, from 1:00 to 3:00 AM Eastern. <a href="#sb-variants">What to expect</a></div>
+            <div class="site-banner site-banner-warning">Carrier pickups are running a day late this week. Delivery dates on new orders allow for it.</div>
+            <div class="site-banner site-banner-emergency">Card payments can't be taken right now. Orders are saved and will be charged once it's fixed. <a href="#sb-variants">Status page</a></div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack-sm doc-sb-fill"&gt;
+  &lt;div class="site-banner"&gt;Order Desk is down for maintenance on December 6, 2026, from 1:00 to 3:00 AM Eastern. &lt;a href="#sb-variants"&gt;What to expect&lt;/a&gt;&lt;/div&gt;
+  &lt;div class="site-banner site-banner-warning"&gt;Carrier pickups are running a day late this week. Delivery dates on new orders allow for it.&lt;/div&gt;
+  &lt;div class="site-banner site-banner-emergency"&gt;Card payments can't be taken right now. Orders are saved and will be charged once it's fixed. &lt;a href="#sb-variants"&gt;Status page&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="sb-align" class="doc-subsection">
+      <h2 class="doc-subsection-title">Alignment and icons</h2>
+      <p class="doc-section-desc">A banner's words flow as one centered paragraph, so a sentence and its link wrap together on a phone. Two sentences read more easily from the start of the line: set <code>--site-banner-align: start</code> on the banner, or on the page to align every banner. To show a different icon, put your own <code>.icon</code> or <code>svg</code> first, marked <code>aria-hidden="true"</code>. To show none, set <code>--site-banner-icon: none</code>.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Set at the start, your own icon, and none</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="stack-sm doc-sb-fill">
+            <div class="site-banner" style="--site-banner-align: start">Prices for 12 products change on December 1, 2026. Orders placed before then keep the old prices, even if they ship later. <a href="#sb-align">See the list</a></div>
+            <div class="site-banner"><span class="icon icon-gift" aria-hidden="true"></span>Gift wrapping is free on every order until December 19, 2026.</div>
+            <div class="site-banner" style="--site-banner-icon: none">New: print packing slips for a whole batch of orders at once.</div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack-sm doc-sb-fill"&gt;
+  &lt;div class="site-banner" style="--site-banner-align: start"&gt;Prices for 12 products change on December 1, 2026. Orders placed before then keep the old prices, even if they ship later. &lt;a href="#sb-align"&gt;See the list&lt;/a&gt;&lt;/div&gt;
+  &lt;div class="site-banner"&gt;&lt;span class="icon icon-gift" aria-hidden="true"&gt;&lt;/span&gt;Gift wrapping is free on every order until December 19, 2026.&lt;/div&gt;
+  &lt;div class="site-banner" style="--site-banner-icon: none"&gt;New: print packing slips for a whole batch of orders at once.&lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="sb-dismiss" class="doc-subsection">
+      <h2 class="doc-subsection-title">Closing one</h2>
+      <p class="doc-section-desc">Add an empty <code>.banner-dismiss</code> button with <code>data-wz-dismiss</code> and an <code>aria-label</code> that says what it closes. It draws its own cross with a 24px target at the end of the strip, and the text stays centered. Offer it for anything informational: someone who has read about the holiday hours doesn't need telling on every page for a month. Don't offer it on an emergency banner, since closing "payments can't be taken" hides the one fact that explains why checkout fails.</p>
+      <p class="doc-section-desc">Closing fires <code>webzicon:site-banner-dismiss</code> and moves focus on to the next thing you can tab to. It lasts only for the page unless the app remembers it. If it does, remember that one banner by a key of its own, like <code>holiday-hours-2026</code>, rather than banners in general, or the next announcement is hidden before anyone sees it. Store it on the device and list it in the app's privacy note.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: close it</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="stack-sm doc-sb-fill" id="doc-sb-dismiss">
+            <div class="site-banner" data-banner="holiday-hours-2026">
+              Support is closed on December 24 and 25, 2026. <a href="#sb-dismiss">Holiday hours</a>
+              <button type="button" class="banner-dismiss" data-wz-dismiss aria-label="Dismiss: holiday hours"></button>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack-sm doc-sb-fill" id="doc-sb-dismiss"&gt;
+  &lt;div class="site-banner" data-banner="holiday-hours-2026"&gt;
+    Support is closed on December 24 and 25, 2026. &lt;a href="#sb-dismiss"&gt;Holiday hours&lt;/a&gt;
+    &lt;button type="button" class="banner-dismiss" data-wz-dismiss aria-label="Dismiss: holiday hours"&gt;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* the app's side of webzicon:site-banner-dismiss: here it only reports what closed */
+var said = document.getElementById('doc-sb-dismissed');
+document.getElementById('doc-sb-dismiss').addEventListener('webzicon:site-banner-dismiss', function (e) {
+  said.textContent = 'Dismissed: ' + e.target.getAttribute('data-banner') + '. The app could remember this key and not show the banner again.';
+});
+
+/* the real banner follows the browser's connection;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+      <p class="form-help" id="doc-sb-dismissed" aria-live="polite">Nothing dismissed yet.</p>
+    </div>
+
+    <div id="sb-offline" class="doc-subsection">
+      <h2 class="doc-subsection-title">When the connection drops</h2>
+      <p class="doc-section-desc">A warning banner with <code>data-offline-banner</code> shows itself while the browser reports it is offline and hides again when the connection comes back. Start it with the <code>hidden</code> class so it stays out of the way on load; the script gives it <code>role="status"</code> so the change is announced. Or let the script add one at the top of the page with <code>WebziconUI.offlineBanner.init()</code>, which takes a <code>message</code> of your own.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: pretend the connection dropped</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="stack-sm doc-sb-fill">
+            <div><button type="button" class="btn btn-secondary btn-sm" id="doc-sb-offline-toggle" aria-pressed="false">Pretend the connection dropped</button></div>
+            <div class="site-banner site-banner-warning hidden" data-offline-banner id="doc-sb-offline">You’re offline. Changes you make now may not be saved.</div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-sample="keep" data-panel="html">&lt;div class="site-banner site-banner-warning hidden" data-offline-banner&gt;
+    You’re offline. Changes you make now may not be saved.
+&lt;/div&gt;
+
+&lt;!-- or let the script add one at the top of the page --&gt;
+&lt;script&gt;
+    WebziconUI.offlineBanner.init({ message: 'You’re offline. Orders you save now are kept until you reconnect.' });
+&lt;/script&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* the app's side of webzicon:site-banner-dismiss: here it only reports what closed */
+var said = document.getElementById('doc-sb-dismissed');
+document.getElementById('doc-sb-dismiss').addEventListener('webzicon:site-banner-dismiss', function (e) {
+  said.textContent = 'Dismissed: ' + e.target.getAttribute('data-banner') + '. The app could remember this key and not show the banner again.';
+});
+
+/* the real banner follows the browser's connection;
+this button only
+   shows what it looks like, since the page can't take you offline */
+var toggle = document.getElementById('doc-sb-offline-toggle');
+var banner = document.getElementById('doc-sb-offline');
+toggle.addEventListener('click', function () {
+  var off = toggle.getAttribute('aria-pressed') !== 'true';
+  toggle.setAttribute('aria-pressed', String(off));
+  banner.classList.toggle('hidden', !off);
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sb-writing" class="doc-subsection">
+    <h2 class="doc-subsection-title">Writing one</h2>
+    <p class="doc-section-desc">Lead with the fact and follow with the consequence: "Card payments can't be taken right now. Orders are saved and will be charged once it's fixed." The second sentence is the useful half. It tells people what they can still do, which is what they came to find out.</p>
+    <p class="doc-section-desc">Keep it to one or two sentences. The banner appears above everything on a phone as well as a monitor, and a four-line banner pushes the page's own heading off the screen. If the announcement needs more room than that, put a link in the banner and the detail on a page of its own.</p>
+    <div class="doc-callout doc-callout-info">
+      <div>Date-stamp your banners in whatever manages them. The most common failure is not a badly written banner but a correct one that nobody took down. "Closed today" is misleading the following week, and it undermines every banner after it.</div>
+    </div>
+  </div>
+
+  <div id="sb-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">A banner present when the page loads needs no ARIA. It is at the top of the document, so it is the first thing read, which is what a site-wide announcement should be. Adding <code>role="alert"</code> to it makes a screen reader interrupt itself to announce something it was about to read anyway.</p>
+    <p class="doc-section-desc">A banner added after load is the case that needs the role, because otherwise nothing announces it and the person may never learn it appeared. Use <code>role="alert"</code> for an emergency and <code>role="status"</code> for anything that can wait for a pause in what is being read, as the offline banner does.</p>
+    <p class="doc-section-desc">The icon is decoration and isn't read; the words carry the message. The close button is a real button with a label saying what it closes, and closing moves focus on rather than dropping it. Since the banner is the first thing in the document, that button is also the first tab stop on every page, which is a good reason to keep banners short-lived, and a reason the emergency banner doesn't offer one. In Windows high contrast the banner keeps an edge against the page, and the icon and cross are drawn in the text color.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Classes</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;!-- above the app shell, first in the document --&gt;
+&lt;div class="site-banner"&gt;
+    Support is closed on December 24 and 25, 2026. &lt;a href="/hours"&gt;Holiday hours&lt;/a&gt;
+    &lt;button type="button" class="banner-dismiss" data-wz-dismiss
+            aria-label="Dismiss: holiday hours"&gt;&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;!-- tones: .site-banner-warning .site-banner-emergency; each draws its icon,
+     your own .icon or svg first replaces it, --site-banner-icon: none hides it,
+     --site-banner-align: start sets the text at the start --&gt;
+
+&lt;!-- added after load, and urgent --&gt;
+&lt;div class="site-banner site-banner-emergency" role="alert"&gt;…&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* the app's side of webzicon:site-banner-dismiss: here it only reports what closed */
+    var said = document.getElementById('doc-sb-dismissed');
+    document.getElementById('doc-sb-dismiss').addEventListener('webzicon:site-banner-dismiss', function (e) {
+      said.textContent = 'Dismissed: ' + e.target.getAttribute('data-banner') + '. The app could remember this key and not show the banner again.';
+    });
+
+    /* the real banner follows the browser's connection; this button only
+       shows what it looks like, since the page can't take you offline */
+    var toggle = document.getElementById('doc-sb-offline-toggle');
+    var banner = document.getElementById('doc-sb-offline');
+    toggle.addEventListener('click', function () {
+      var off = toggle.getAttribute('aria-pressed') !== 'true';
+      toggle.setAttribute('aria-pressed', String(off));
+      banner.classList.toggle('hidden', !off);
+    });
+  });
+</script>
+
+<section id="site-banner-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">These keys work once <code>webzicon-ui.js</code> is loaded. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Site Banner keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">On a dismiss button (<code>data-wz-dismiss</code>), closes the banner and fires <code>webzicon:site-banner-dismiss</code>. Focus moves to the <code>data-dismiss-return</code> target, or else to the next focusable element after the banner, or the one before it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="site-banner-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Site Banner classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.site-banner</code></td><td>Component</td><td class="desc">The full-width announcement strip above the app shell. Its words flow as one centered paragraph with the tone's icon in front; .site-banner-warning and .site-banner-emergency set the tone.</td></tr>
+        <tr><td><code>.banner-dismiss</code></td><td>Part, inside <code>.site-banner</code></td><td class="desc">The banner's close button, at the end of the strip. Empty, it draws its own cross with a 24px target; a button that still holds a glyph keeps it.</td></tr>
+        <tr><td><code>.site-banner-emergency</code></td><td>Modifier, with <code>.site-banner</code></td><td class="desc"></td></tr>
+        <tr><td><code>.site-banner-warning</code></td><td>Modifier, with <code>.site-banner</code></td><td class="desc"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="site-banner-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;site-banner&quot;></code>
+          <span class="anatomy-role">The full-width announcement strip above the app shell. Its words flow as one centered paragraph with the tone's icon in front; .site-banner-warning and .site-banner-emergency set the tone.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;button class=&quot;banner-dismiss&quot; data-wz-dismiss></code>
+            <span class="anatomy-role">The banner's close button, at the end of the strip. Empty, it draws its own cross with a 24px target; a button that still holds a glyph keeps it.</span>
+          </div>
+        </li>
+        </ul>
+      </li>
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;top-bar&quot;></code>
+          <span class="anatomy-role">The application bar across the top.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;span class=&quot;top-bar-title&quot;></code>
+            <span class="anatomy-role">What the bar names.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;span class=&quot;avatar avatar-sm&quot;></code>
+            <span class="anatomy-role">The circle holding initials, a photo, or both (the photo over the initials, which show if it fails to load). Takes a <code>.tint-&lt;hue></code>.</span>
+          </div>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="site-banner-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="site-banner-js-data-wz-dismiss" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>data-wz-dismiss</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">el.addEventListener('webzicon:chip-remove', (event) => {
+    event.detail.chip;
+    event.detail.value;
+    event.detail.remaining;
+});
+
+el.addEventListener('webzicon:callout-dismiss', (event) => {
+    event.detail.button;
+});
+
+el.addEventListener('webzicon:site-banner-dismiss', (event) => {
+    event.detail.button;
+});
+
+el.addEventListener('webzicon:alert-dismiss', (event) => {
+    event.detail.button;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-chips-return</code></td><td>Option</td><td class="desc">On a .filter-chips row: where focus goes once the last chip is removed. The search in the filter bar when it is not set.</td></tr>
+        <tr><td><code>data-dismiss-return</code></td><td>Option</td><td class="desc">On an alert, banner or callout: the selector of the element that takes focus once it is dismissed, instead of the next focusable element after it.</td></tr>
+        <tr><td><code>data-value</code></td><td>Option</td><td class="desc">The value an item stands for when it differs from its text: a menu item's choice (such as a text size), a tree item, a filter chip, or a rating's current score.</td></tr>
+        <tr><td><code>data-wz-dismiss</code></td><td>Option</td><td class="desc">Removes the alert, banner, callout or filter chip it sits in. An alert, banner or callout fires webzicon:alert-dismiss, webzicon:site-banner-dismiss or webzicon:callout-dismiss first and passes focus to data-dismiss-return or the next focusable element; a chip fires webzicon:chip-remove and passes focus to the next chip.</td></tr>
+      </tbody>
+    </table>
+    <table class="doc-prop-table">
+      <thead><tr><th>Event</th><th>event.detail</th><th class="desc">When it fires</th></tr></thead>
+      <tbody>
+        <tr><td><code>webzicon:chip-remove</code></td><td><code>chip</code>, <code>value</code>, <code>remaining</code></td><td class="desc">A filter chip is about to come off (cancelable); detail.value is its data-value.</td></tr>
+        <tr><td><code>webzicon:callout-dismiss</code></td><td><code>button</code></td><td class="desc">A callout is about to be dismissed (cancelable); detail.button is the button that closed it.</td></tr>
+        <tr><td><code>webzicon:site-banner-dismiss</code></td><td><code>button</code></td><td class="desc">A site banner is about to be dismissed (cancelable); detail.button is the button that closed it.</td></tr>
+        <tr><td><code>webzicon:alert-dismiss</code></td><td><code>button</code></td><td class="desc">An alert is about to be dismissed (cancelable); detail.button is the button that closed it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div id="site-banner-js-offlineBanner" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.offlineBanner</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-offline-banner]');
+
+// call it yourself — after adding markup, or to drive it
+WebziconUI.offlineBanner.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-offline-banner</code></td><td>Option</td><td class="desc">Shows the banner whenever the browser reports the connection has dropped.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/site-banner.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Site%20Banner&amp;body=Page%3A%20Site%20Banner%20(%3Fpage%3Dsite-banner)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fsite-banner.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=prose">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Prose</span>
+      <span class="doc-pager-group">Content</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=char-counter">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Character Counter</span>
+      <span class="doc-pager-group">Forms</span>
+    </a>
+</nav>
+</div>

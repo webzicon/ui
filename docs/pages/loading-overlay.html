@@ -1,0 +1,309 @@
+<div class="doc-content" data-slug="loading-overlay" data-title="Loading Overlay">
+  <h1 class="sr-only" tabindex="-1">Loading Overlay — Webzicon UI documentation</h1>
+<section id="loading-overlay" class="doc-section">
+  <h2 class="doc-section-title">Loading Overlay</h2>
+  <p class="doc-requires"><span class="badge badge-blue">Requires webzicon-ui.js</span><span>Needs <code>webzicon-ui.js</code> for <code>WebziconUI.loading</code>.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A translucent cover over one region while its content is replaced. It suits a refresh, such as a table reloading after a filter or a panel fetching new figures, because the old content stays readable underneath while the new arrives, and the region keeps its size so nothing jumps. For a first load, where there is nothing underneath to keep, use <a href="?page=skeletons">skeletons</a> instead: an overlay over an empty box says only that something is happening somewhere.</p>
+
+  <div id="loading-overlay-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a loading overlay when a region that already shows content is being replaced. The old content stays readable underneath, and the region keeps its size.</p>
+    <p class="doc-section-desc">For a first load with nothing underneath, use <a href="?page=skeletons">skeletons</a>. For a wait tied to one control, a spinner in the button that was pressed keeps the wait next to the action; see <a href="?page=spinner-progress">spinner and progress</a>. Cover the smallest region that is changing, never the whole page for a local update.</p>
+  </div>
+
+  <div id="lo-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Basic</h2>
+    <p class="doc-section-desc"><code>WebziconUI.loading.show(el, 'Refreshing today\'s orders…')</code> covers the element and <code>hide(el)</code> lifts the cover. The region is marked busy at once, but the overlay itself waits 300 ms before it shows, so a refresh that finishes sooner never flashes a cover at all; <code>delay</code> changes the wait, and 0 shows it at once. It fades in and out, and while it shows, the content under it cannot be reached by the keyboard any more than by the pointer.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it: refresh slowly, refresh quickly, or export</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack doc-lo-demo">
+          <div class="card doc-lo-panel" id="doc-lo-host">
+            <div class="card-body doc-lo-stats">
+              <div><div class="stat-label">Orders today</div><div class="stat-value" id="doc-lo-orders">18</div></div>
+              <div><div class="stat-label">Sales today</div><div class="stat-value" id="doc-lo-sales">$1,240</div></div>
+              <div><div class="stat-label">Waiting to pack</div><div class="stat-value" id="doc-lo-waiting">5</div></div>
+            </div>
+            <div class="card-footer"><a href="#lo-basic" class="text-link">Open the packing list</a></div>
+          </div>
+          <div class="cluster">
+            <button type="button" class="btn btn-outline btn-sm" id="doc-lo-slow">Refresh (2 seconds)</button>
+            <button type="button" class="btn btn-outline btn-sm" id="doc-lo-fast">Refresh (0.2 seconds)</button>
+            <button type="button" class="btn btn-outline btn-sm" id="doc-lo-export">Export with progress</button>
+            <span role="status" class="form-help doc-lo-out" id="doc-lo-status"></span>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack doc-lo-demo"&gt;
+  &lt;div class="card doc-lo-panel" id="doc-lo-host"&gt;
+    &lt;div class="card-body doc-lo-stats"&gt;
+      &lt;div&gt;&lt;div class="stat-label"&gt;Orders today&lt;/div&gt;&lt;div class="stat-value" id="doc-lo-orders"&gt;18&lt;/div&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;div class="stat-label"&gt;Sales today&lt;/div&gt;&lt;div class="stat-value" id="doc-lo-sales"&gt;$1,240&lt;/div&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;div class="stat-label"&gt;Waiting to pack&lt;/div&gt;&lt;div class="stat-value" id="doc-lo-waiting"&gt;5&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="card-footer"&gt;&lt;a href="#lo-basic" class="text-link"&gt;Open the packing list&lt;/a&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="cluster"&gt;
+    &lt;button type="button" class="btn btn-outline btn-sm" id="doc-lo-slow"&gt;Refresh (2 seconds)&lt;/button&gt;
+    &lt;button type="button" class="btn btn-outline btn-sm" id="doc-lo-fast"&gt;Refresh (0.2 seconds)&lt;/button&gt;
+    &lt;button type="button" class="btn btn-outline btn-sm" id="doc-lo-export"&gt;Export with progress&lt;/button&gt;
+    &lt;span role="status" class="form-help doc-lo-out" id="doc-lo-status"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+var host = document.getElementById('doc-lo-host');
+if (!host) return;
+var status = document.getElementById('doc-lo-status');
+function refresh(ms) {
+  status.textContent = '';
+  WebziconUI.loading.show(host, 'Refreshing today\'s orders…');
+  setTimeout(function () {
+    orders += 1;
+    document.getElementById('doc-lo-orders').textContent = String(orders);
+    document.getElementById('doc-lo-sales').textContent = '$' + (1240 + (orders - 18) * 86).toLocaleString('en-US');
+    WebziconUI.loading.hide(host);
+    status.textContent = 'Refreshed: ' + orders + ' orders today.';
+  }, ms);
+}
+document.getElementById('doc-lo-slow').addEventListener('click', function () { refresh(2000); });
+document.getElementById('doc-lo-fast').addEventListener('click', function () { refresh(200); });
+/* the export: a bar it moves, and a cancel that stops it */
+document.getElementById('doc-lo-export').addEventListener('click', function () {
+  var done = 0;
+  var tick = null;
+  status.textContent = '';
+  WebziconUI.loading.show(host, {
+    text: 'Exporting August orders…',
+    delay: 0,
+    progress: 0,
+    cancelLabel: 'Stop export',
+    cancel: function () {
+      clearInterval(tick);
+      status.textContent = 'Export stopped at ' + done + ' of 238 orders.';
+    },
+  });
+  tick = setInterval(function () {
+    done = Math.min(238, done + 34);
+    WebziconUI.loading.update(host, { text: 'Exporting ' + done + ' of 238 orders…', progress: Math.round(done / 238 * 100) });
+    if (done &lt; 238) return;
+    clearInterval(tick);
+    WebziconUI.loading.hide(host);
+    status.textContent = '238 orders exported.';
+  }, 400);
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="lo-options" class="doc-subsection">
+      <h2 class="doc-subsection-title">Cancel and progress</h2>
+      <p class="doc-section-desc">Pass the options as an object: <code>{ text, delay, cancel, cancelLabel, progress }</code>. <code>cancel</code> adds a Cancel button that lifts the overlay and runs your function, which should stop the request. <code>progress</code>, from 0 to 100, adds a progress bar named by the message. <code>WebziconUI.loading.update(el, { text, progress })</code> changes the message and the bar while the overlay shows, as the export above does.</p>
+      <p class="doc-section-desc">Always have a way out of a long wait. If a request can take more than a few seconds, offer the cancel, and make sure a failure lifts the overlay: an overlay left behind by an error nobody caught is an application that appears to have frozen.</p>
+    </div>
+
+    <div id="lo-scope" class="doc-subsection">
+      <h2 class="doc-subsection-title">Cover the smallest thing that changed</h2>
+      <p class="doc-section-desc">Pass the element that is actually being replaced. Covering a whole page for a refresh in one panel takes away everything the person could otherwise be reading, and it makes a fast update feel slow because the whole screen flickers.</p>
+      <p class="doc-section-desc">It matters more than it looks, because an overlay blocks what it covers. Cover a whole page and somebody cannot cancel, cannot leave and cannot use the search box while a background table reloads, all for an update that did not concern them.</p>
+    </div>
+  </div>
+
+  <div id="lo-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">On <code>show</code> the region gets <code>aria-busy="true"</code>, which tells assistive technology its contents are mid-update, and the message goes into a <code>role="status"</code> region, so it is announced at the next pause rather than cutting across whatever is being read. Write that message as what is loading, "Refreshing today's orders", not the word "Loading": it is all a person who cannot see the spinner receives, and it says which part of the page is busy.</p>
+    <p class="doc-section-desc">While the overlay shows, everything it covers is <code>inert</code>, so <kbd>Tab</kbd> cannot land on a link or a button hidden under it. If focus was inside the region, it moves to the overlay's Cancel button, or to the overlay itself, and goes back to where it was when the overlay lifts. Where a refresh replaces the very control someone was using, move focus deliberately once it is done.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">API</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">WebziconUI.loading.show(el, 'Refreshing today\'s orders…');
+// aria-busy at once; the overlay after 300 ms, then the content under it is inert
+
+WebziconUI.loading.show(el, {
+    text: 'Exporting August orders…',
+    delay: 0,                       // show at once (default 300)
+    progress: 0,                    // a bar, 0 to 100
+    cancel: () => controller.abort(),
+    cancelLabel: 'Stop export',     // default 'Cancel'
+});
+WebziconUI.loading.update(el, { text: 'Exporting 120 of 238…', progress: 50 });
+
+try {
+    await refresh();
+} finally {
+    WebziconUI.loading.hide(el);    // a failed request must not leave it covered
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var host = document.getElementById('doc-lo-host');
+    if (!host) return;
+    var status = document.getElementById('doc-lo-status');
+    var orders = 18;
+    function refresh(ms) {
+      status.textContent = '';
+      WebziconUI.loading.show(host, 'Refreshing today\'s orders…');
+      setTimeout(function () {
+        orders += 1;
+        document.getElementById('doc-lo-orders').textContent = String(orders);
+        document.getElementById('doc-lo-sales').textContent = '$' + (1240 + (orders - 18) * 86).toLocaleString('en-US');
+        WebziconUI.loading.hide(host);
+        status.textContent = 'Refreshed: ' + orders + ' orders today.';
+      }, ms);
+    }
+    document.getElementById('doc-lo-slow').addEventListener('click', function () { refresh(2000); });
+    document.getElementById('doc-lo-fast').addEventListener('click', function () { refresh(200); });
+
+    /* the export: a bar it moves, and a cancel that stops it */
+    document.getElementById('doc-lo-export').addEventListener('click', function () {
+      var done = 0;
+      var tick = null;
+      status.textContent = '';
+      WebziconUI.loading.show(host, {
+        text: 'Exporting August orders…',
+        delay: 0,
+        progress: 0,
+        cancelLabel: 'Stop export',
+        cancel: function () {
+          clearInterval(tick);
+          status.textContent = 'Export stopped at ' + done + ' of 238 orders.';
+        },
+      });
+      tick = setInterval(function () {
+        done = Math.min(238, done + 34);
+        WebziconUI.loading.update(host, { text: 'Exporting ' + done + ' of 238 orders…', progress: Math.round(done / 238 * 100) });
+        if (done < 238) return;
+        clearInterval(tick);
+        WebziconUI.loading.hide(host);
+        status.textContent = '238 orders exported.';
+      }, 400);
+    });
+  });
+</script>
+
+<section id="loading-overlay-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">These keys work once <code>webzicon-ui.js</code> is loaded. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Loading Overlay keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></th><td class="desc">Passes over everything the overlay covers, which is inert while it shows. Focus that was inside moves to the Cancel button or the overlay, and goes back when the overlay lifts.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">On the Cancel button, cancels the work and lifts the overlay.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="loading-overlay-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;card&quot;></code>
+          <span class="anatomy-role">The card container.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;card-body&quot;></code>
+            <span class="anatomy-role">Main content area, and the padding most cards need.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;div class=&quot;stat-label&quot;></code>
+              <span class="anatomy-role">What the number counts.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;div class=&quot;stat-value&quot;></code>
+              <span class="anatomy-role">The number itself.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;div class=&quot;stat-label&quot;></code>
+              <span class="anatomy-role">What the number counts.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;div class=&quot;stat-value&quot;></code>
+              <span class="anatomy-role">The number itself.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;div class=&quot;stat-label&quot;></code>
+              <span class="anatomy-role">What the number counts.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;div class=&quot;stat-value&quot;></code>
+              <span class="anatomy-role">The number itself.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;card-footer&quot;></code>
+            <span class="anatomy-role">Bottom band, usually the actions.</span>
+          </div>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="loading-overlay-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="loading-overlay-js-loading" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.loading</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// call it yourself — after adding markup, or to drive it
+WebziconUI.loading.show(host, text, opts);
+WebziconUI.loading.update(host, opts);
+WebziconUI.loading.hide(host);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/loading-overlay.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Loading%20Overlay&amp;body=Page%3A%20Loading%20Overlay%20(%3Fpage%3Dloading-overlay)%0ASource%3A%20docs%2Fsrc%2Fpages%2Floading-overlay.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=exit-page">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Exit This Page</span>
+      <span class="doc-pager-group">Feedback</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=readiness-checklist">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Readiness Checklist</span>
+      <span class="doc-pager-group">Feedback</span>
+    </a>
+</nav>
+</div>

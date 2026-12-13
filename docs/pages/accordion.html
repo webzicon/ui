@@ -1,0 +1,797 @@
+<div class="doc-content" data-slug="accordion" data-title="Accordion">
+  <h1 class="sr-only" tabindex="-1">Accordion — Webzicon UI documentation</h1>
+<!-- ============================================================ -->
+<!--  ACCORDION                                                   -->
+<!-- ============================================================ -->
+<section id="accordion" class="doc-section">
+  <h2 class="doc-section-title">Accordion</h2>
+  <p class="doc-requires"><span class="badge badge-gray">JS optional</span><span>Works with the stylesheet alone; <code>webzicon-ui.js</code> adds <code>data-accordion-always-open</code>, <code>data-expander</code>, <code>data-select-all</code>. A plain accordion needs none of it; keeping one section always open, the expander toggle and select-all need it.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. Some variants on this page come from <a href="?page=packages#pkg-patterns">Application patterns</a> (<code>webzicon-patterns</code>). The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">Collapsible sections built on native <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code>. The browser supplies the keyboard support and what screen readers announce, and every look on this page is a CSS class, so a plain accordion needs no JavaScript. Only two behaviors need <code>webzicon-ui.js</code>: keeping one section always open, and the expander's toggle and select-all at the end of the page. Don't put anything essential in a collapsed section.</p>
+  <p class="doc-section-desc">In Chrome and Edge, a section slides open and closed, and the motion becomes instant under reduced motion. Safari and Firefox cannot yet animate the height of a <code>&lt;details&gt;</code> element, so there a section opens and closes instantly. Nothing else differs.</p>
+
+  <div id="accordion-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use an accordion to shorten a long page of sections that people scan by title and open one or two of, such as an FAQ, optional settings, or a page of help topics. It suits a narrow screen, because the sections stack.</p>
+    <p class="doc-section-desc">When people switch between a few views of equal weight, use <a href="?page=tabs">tabs</a> instead. When the section header needs its own buttons or a select-all checkbox, use the <a href="#acc-expander">expander</a> described at the end of this page. For a deep hierarchy of items, a <a href="?page=tree-view">tree view</a> fits better than nested accordions.</p>
+  </div>
+
+  <div id="accordion-default" class="doc-subsection">
+    <h2 class="doc-subsection-title">Basic</h2>
+    <p class="doc-section-desc">One bordered card whose sections share dividers. Add <code>open</code> to an item to start it expanded.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="accordion" style="width:100%;max-width:36rem;">
+          <details class="accordion-item" open>
+            <summary class="accordion-trigger">When does my order ship?</summary>
+            <div class="accordion-body">Orders approved before 2 PM ship the same business day. You get an email with the tracking number when it leaves.</div>
+          </details>
+          <details class="accordion-item">
+            <summary class="accordion-trigger">Can I change an order after placing it?</summary>
+            <div class="accordion-body">Yes, until it is approved. Open the order and choose Edit; after approval, ask the order desk.</div>
+          </details>
+          <details class="accordion-item">
+            <summary class="accordion-trigger">How do I return an item?</summary>
+            <div class="accordion-body">Start a return from the order within 30 days of delivery. The label arrives by email.</div>
+          </details>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="accordion" style="width:100%;max-width:36rem;"&gt;
+  &lt;details class="accordion-item" open&gt;
+    &lt;summary class="accordion-trigger"&gt;When does my order ship?&lt;/summary&gt;
+    &lt;div class="accordion-body"&gt;Orders approved before 2 PM ship the same business day. You get an email with the tracking number when it leaves.&lt;/div&gt;
+  &lt;/details&gt;
+  &lt;details class="accordion-item"&gt;
+    &lt;summary class="accordion-trigger"&gt;Can I change an order after placing it?&lt;/summary&gt;
+    &lt;div class="accordion-body"&gt;Yes, until it is approved. Open the order and choose Edit; after approval, ask the order desk.&lt;/div&gt;
+  &lt;/details&gt;
+  &lt;details class="accordion-item"&gt;
+    &lt;summary class="accordion-trigger"&gt;How do I return an item?&lt;/summary&gt;
+    &lt;div class="accordion-body"&gt;Start a return from the order within 30 days of delivery. The label arrives by email.&lt;/div&gt;
+  &lt;/details&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="accordion-borders" class="doc-subsection">
+    <h2 class="doc-subsection-title">Borders</h2>
+    <p class="doc-section-desc">The basic accordion is one joined card. <code>.accordion-separated</code> makes each section its own card with space between. <code>.accordion-flush</code> drops the outer border and background, for an accordion that sits inside a card or panel that already draws its own. <code>.accordion-divided</code> adds a rule between an open section's title and its text. <code>.accordion-borderless</code> draws no lines at all, and <code>.accordion-underline</code> draws one under every section; add <code>.accordion-trim-last</code> to drop the one under the last section. The classes combine freely.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Preview</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="auto-grid" style="width:100%;--auto-grid-min:18rem;">
+          <div class="stack-sm">
+            <span class="doc-variant-label"><code>.accordion-separated</code></span>
+            <div class="accordion accordion-separated">
+              <details class="accordion-item" open>
+                <summary class="accordion-trigger">Items</summary>
+                <div class="accordion-body">Three items, $1,284.00 in total.</div>
+              </details>
+              <details class="accordion-item">
+                <summary class="accordion-trigger">Shipping address</summary>
+                <div class="accordion-body">1200 Market Street, Philadelphia, PA 19107.</div>
+              </details>
+            </div>
+          </div>
+          <div class="stack-sm">
+            <span class="doc-variant-label"><code>.accordion-flush</code>, inside a card</span>
+            <div class="card" style="padding:0;">
+              <div class="accordion accordion-flush">
+                <details class="accordion-item" open>
+                  <summary class="accordion-trigger">Items</summary>
+                  <div class="accordion-body">The accordion borrows the card's border instead of drawing its own.</div>
+                </details>
+                <details class="accordion-item">
+                  <summary class="accordion-trigger">Shipping address</summary>
+                  <div class="accordion-body">The dividers between sections remain.</div>
+                </details>
+              </div>
+            </div>
+          </div>
+          <div class="stack-sm">
+            <span class="doc-variant-label"><code>.accordion-divided</code></span>
+            <div class="accordion accordion-divided">
+              <details class="accordion-item" open>
+                <summary class="accordion-trigger">Items</summary>
+                <div class="accordion-body">A rule separates this text from its title while the section is open.</div>
+              </details>
+              <details class="accordion-item">
+                <summary class="accordion-trigger">Shipping address</summary>
+                <div class="accordion-body">A closed section shows no rule.</div>
+              </details>
+            </div>
+          </div>
+          <div class="stack-sm">
+            <span class="doc-variant-label"><code>.accordion-borderless</code></span>
+            <div class="accordion accordion-borderless">
+              <details class="accordion-item" open>
+                <summary class="accordion-trigger">Items</summary>
+                <div class="accordion-body">No outer border and no dividers.</div>
+              </details>
+              <details class="accordion-item">
+                <summary class="accordion-trigger">Shipping address</summary>
+                <div class="accordion-body">Still nothing drawn between sections.</div>
+              </details>
+            </div>
+          </div>
+          <div class="stack-sm">
+            <span class="doc-variant-label"><code>.accordion-underline</code> with <code>.accordion-trim-last</code></span>
+            <div class="accordion accordion-underline accordion-trim-last">
+              <details class="accordion-item" open>
+                <summary class="accordion-trigger">Items</summary>
+                <div class="accordion-body">A line under each section.</div>
+              </details>
+              <details class="accordion-item">
+                <summary class="accordion-trigger">Shipping address</summary>
+                <div class="accordion-body">Underlined too.</div>
+              </details>
+              <details class="accordion-item">
+                <summary class="accordion-trigger">Payment</summary>
+                <div class="accordion-body">No line under the last section.</div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="auto-grid" style="width:100%;--auto-grid-min:18rem;"&gt;
+  &lt;div class="stack-sm"&gt;
+    &lt;span class="doc-variant-label"&gt;&lt;code&gt;.accordion-separated&lt;/code&gt;&lt;/span&gt;
+    &lt;div class="accordion accordion-separated"&gt;
+      &lt;details class="accordion-item" open&gt;
+        &lt;summary class="accordion-trigger"&gt;Items&lt;/summary&gt;
+        &lt;div class="accordion-body"&gt;Three items, $1,284.00 in total.&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;details class="accordion-item"&gt;
+        &lt;summary class="accordion-trigger"&gt;Shipping address&lt;/summary&gt;
+        &lt;div class="accordion-body"&gt;1200 Market Street, Philadelphia, PA 19107.&lt;/div&gt;
+      &lt;/details&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="stack-sm"&gt;
+    &lt;span class="doc-variant-label"&gt;&lt;code&gt;.accordion-flush&lt;/code&gt;, inside a card&lt;/span&gt;
+    &lt;div class="card" style="padding:0;"&gt;
+      &lt;div class="accordion accordion-flush"&gt;
+        &lt;details class="accordion-item" open&gt;
+          &lt;summary class="accordion-trigger"&gt;Items&lt;/summary&gt;
+          &lt;div class="accordion-body"&gt;The accordion borrows the card's border instead of drawing its own.&lt;/div&gt;
+        &lt;/details&gt;
+        &lt;details class="accordion-item"&gt;
+          &lt;summary class="accordion-trigger"&gt;Shipping address&lt;/summary&gt;
+          &lt;div class="accordion-body"&gt;The dividers between sections remain.&lt;/div&gt;
+        &lt;/details&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="stack-sm"&gt;
+    &lt;span class="doc-variant-label"&gt;&lt;code&gt;.accordion-divided&lt;/code&gt;&lt;/span&gt;
+    &lt;div class="accordion accordion-divided"&gt;
+      &lt;details class="accordion-item" open&gt;
+        &lt;summary class="accordion-trigger"&gt;Items&lt;/summary&gt;
+        &lt;div class="accordion-body"&gt;A rule separates this text from its title while the section is open.&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;details class="accordion-item"&gt;
+        &lt;summary class="accordion-trigger"&gt;Shipping address&lt;/summary&gt;
+        &lt;div class="accordion-body"&gt;A closed section shows no rule.&lt;/div&gt;
+      &lt;/details&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="stack-sm"&gt;
+    &lt;span class="doc-variant-label"&gt;&lt;code&gt;.accordion-borderless&lt;/code&gt;&lt;/span&gt;
+    &lt;div class="accordion accordion-borderless"&gt;
+      &lt;details class="accordion-item" open&gt;
+        &lt;summary class="accordion-trigger"&gt;Items&lt;/summary&gt;
+        &lt;div class="accordion-body"&gt;No outer border and no dividers.&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;details class="accordion-item"&gt;
+        &lt;summary class="accordion-trigger"&gt;Shipping address&lt;/summary&gt;
+        &lt;div class="accordion-body"&gt;Still nothing drawn between sections.&lt;/div&gt;
+      &lt;/details&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="stack-sm"&gt;
+    &lt;span class="doc-variant-label"&gt;&lt;code&gt;.accordion-underline&lt;/code&gt; with &lt;code&gt;.accordion-trim-last&lt;/code&gt;&lt;/span&gt;
+    &lt;div class="accordion accordion-underline accordion-trim-last"&gt;
+      &lt;details class="accordion-item" open&gt;
+        &lt;summary class="accordion-trigger"&gt;Items&lt;/summary&gt;
+        &lt;div class="accordion-body"&gt;A line under each section.&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;details class="accordion-item"&gt;
+        &lt;summary class="accordion-trigger"&gt;Shipping address&lt;/summary&gt;
+        &lt;div class="accordion-body"&gt;Underlined too.&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;details class="accordion-item"&gt;
+        &lt;summary class="accordion-trigger"&gt;Payment&lt;/summary&gt;
+        &lt;div class="accordion-body"&gt;No line under the last section.&lt;/div&gt;
+      &lt;/details&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="accordion-indicators" class="doc-subsection">
+    <h2 class="doc-subsection-title">Indicators and icons</h2>
+    <p class="doc-section-desc">The indicator at the end of each title is a masked icon, so changing it takes one class. The default is a chevron that turns over. <code>.accordion-plus</code> switches between plus and minus, <code>.accordion-triangle</code> shows a filled triangle that turns down, and <code>.accordion-arrow</code> an arrow that turns down. <code>.accordion-indicator-left</code> moves the indicator in front of the title, and <code>.accordion-no-indicator</code> removes it; use that sparingly, because the indicator is the main sign that a row opens.</p>
+    <p class="doc-section-desc">To bring your own indicator, set <code>--accordion-icon</code> to an SVG mask URL, and optionally <code>--accordion-icon-open</code> and <code>--accordion-icon-open-transform</code> for the open state. Put an <code>svg.accordion-icon</code> at the start of a title for a leading icon; the indicator stays where it was.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Preview</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="auto-grid" style="width:100%;--auto-grid-min:18rem;">
+          <div class="stack-sm">
+            <span class="doc-variant-label"><code>.accordion-plus</code></span>
+            <div class="accordion accordion-plus">
+              <details class="accordion-item" open>
+                <summary class="accordion-trigger">Order notes</summary>
+                <div class="accordion-body">Leave at the loading dock.</div>
+              </details>
+              <details class="accordion-item">
+                <summary class="accordion-trigger">History</summary>
+                <div class="accordion-body">Placed Nov 15, approved Nov 16.</div>
+              </details>
+            </div>
+          </div>
+          <div class="stack-sm">
+            <span class="doc-variant-label"><code>.accordion-triangle</code></span>
+            <div class="accordion accordion-triangle">
+              <details class="accordion-item" open>
+                <summary class="accordion-trigger">Order notes</summary>
+                <div class="accordion-body">Leave at the loading dock.</div>
+              </details>
+              <details class="accordion-item">
+                <summary class="accordion-trigger">History</summary>
+                <div class="accordion-body">Placed Nov 15, approved Nov 16.</div>
+              </details>
+            </div>
+          </div>
+          <div class="stack-sm">
+            <span class="doc-variant-label"><code>.accordion-arrow</code> with <code>.accordion-indicator-left</code></span>
+            <div class="accordion accordion-arrow accordion-indicator-left">
+              <details class="accordion-item" open>
+                <summary class="accordion-trigger">Order notes</summary>
+                <div class="accordion-body">Leave at the loading dock.</div>
+              </details>
+              <details class="accordion-item">
+                <summary class="accordion-trigger">History</summary>
+                <div class="accordion-body">Placed Nov 15, approved Nov 16.</div>
+              </details>
+            </div>
+          </div>
+          <div class="stack-sm">
+            <span class="doc-variant-label"><code>--accordion-icon</code>, a long arrow that flips</span>
+            <div class="accordion" style="--accordion-icon: url('data:image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; fill=&quot;none&quot; viewBox=&quot;0 0 24 24&quot; stroke-width=&quot;2&quot; stroke=&quot;black&quot;><path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; d=&quot;M12 4.5v15m0 0-6.75-6.75M12 19.5l6.75-6.75&quot;/></svg>'); --accordion-icon-open-transform: rotate(180deg);">
+              <details class="accordion-item" open>
+                <summary class="accordion-trigger">Order notes</summary>
+                <div class="accordion-body">Leave at the loading dock.</div>
+              </details>
+              <details class="accordion-item">
+                <summary class="accordion-trigger">History</summary>
+                <div class="accordion-body">Placed Nov 15, approved Nov 16.</div>
+              </details>
+            </div>
+          </div>
+          <div class="stack-sm">
+            <span class="doc-variant-label"><code>.accordion-icon</code>, leading icons</span>
+            <div class="accordion">
+              <details class="accordion-item" open>
+                <summary class="accordion-trigger"><svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" /></svg>Customer</summary>
+                <div class="accordion-body">Bishop, Daniel. A customer since 2021.</div>
+              </details>
+              <details class="accordion-item">
+                <summary class="accordion-trigger"><svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" /></svg>Notifications</summary>
+                <div class="accordion-body">Email Daniel when the order ships.</div>
+              </details>
+            </div>
+          </div>
+          <div class="stack-sm">
+            <span class="doc-variant-label"><code>.accordion-no-indicator</code></span>
+            <div class="accordion accordion-no-indicator">
+              <details class="accordion-item" open>
+                <summary class="accordion-trigger">Order notes</summary>
+                <div class="accordion-body">Leave at the loading dock.</div>
+              </details>
+              <details class="accordion-item">
+                <summary class="accordion-trigger">History</summary>
+                <div class="accordion-body">Placed Nov 15, approved Nov 16.</div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="auto-grid" style="width:100%;--auto-grid-min:18rem;"&gt;
+  &lt;div class="stack-sm"&gt;
+    &lt;span class="doc-variant-label"&gt;&lt;code&gt;.accordion-plus&lt;/code&gt;&lt;/span&gt;
+    &lt;div class="accordion accordion-plus"&gt;
+      &lt;details class="accordion-item" open&gt;
+        &lt;summary class="accordion-trigger"&gt;Order notes&lt;/summary&gt;
+        &lt;div class="accordion-body"&gt;Leave at the loading dock.&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;details class="accordion-item"&gt;
+        &lt;summary class="accordion-trigger"&gt;History&lt;/summary&gt;
+        &lt;div class="accordion-body"&gt;Placed Nov 15, approved Nov 16.&lt;/div&gt;
+      &lt;/details&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="stack-sm"&gt;
+    &lt;span class="doc-variant-label"&gt;&lt;code&gt;.accordion-triangle&lt;/code&gt;&lt;/span&gt;
+    &lt;div class="accordion accordion-triangle"&gt;
+      &lt;details class="accordion-item" open&gt;
+        &lt;summary class="accordion-trigger"&gt;Order notes&lt;/summary&gt;
+        &lt;div class="accordion-body"&gt;Leave at the loading dock.&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;details class="accordion-item"&gt;
+        &lt;summary class="accordion-trigger"&gt;History&lt;/summary&gt;
+        &lt;div class="accordion-body"&gt;Placed Nov 15, approved Nov 16.&lt;/div&gt;
+      &lt;/details&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="stack-sm"&gt;
+    &lt;span class="doc-variant-label"&gt;&lt;code&gt;.accordion-arrow&lt;/code&gt; with &lt;code&gt;.accordion-indicator-left&lt;/code&gt;&lt;/span&gt;
+    &lt;div class="accordion accordion-arrow accordion-indicator-left"&gt;
+      &lt;details class="accordion-item" open&gt;
+        &lt;summary class="accordion-trigger"&gt;Order notes&lt;/summary&gt;
+        &lt;div class="accordion-body"&gt;Leave at the loading dock.&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;details class="accordion-item"&gt;
+        &lt;summary class="accordion-trigger"&gt;History&lt;/summary&gt;
+        &lt;div class="accordion-body"&gt;Placed Nov 15, approved Nov 16.&lt;/div&gt;
+      &lt;/details&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="stack-sm"&gt;
+    &lt;span class="doc-variant-label"&gt;&lt;code&gt;--accordion-icon&lt;/code&gt;, a long arrow that flips&lt;/span&gt;
+    &lt;div class="accordion" style="--accordion-icon: url('data:image/svg+xml;utf8,&lt;svg xmlns=&amp;quot;http://www.w3.org/2000/svg&amp;quot; fill=&amp;quot;none&amp;quot; viewBox=&amp;quot;0 0 24 24&amp;quot; stroke-width=&amp;quot;2&amp;quot; stroke=&amp;quot;black&amp;quot;&gt;&lt;path stroke-linecap=&amp;quot;round&amp;quot; stroke-linejoin=&amp;quot;round&amp;quot; d=&amp;quot;M12 4.5v15m0 0-6.75-6.75M12 19.5l6.75-6.75&amp;quot;/&gt;&lt;/svg&gt;'); --accordion-icon-open-transform: rotate(180deg);"&gt;
+      &lt;details class="accordion-item" open&gt;
+        &lt;summary class="accordion-trigger"&gt;Order notes&lt;/summary&gt;
+        &lt;div class="accordion-body"&gt;Leave at the loading dock.&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;details class="accordion-item"&gt;
+        &lt;summary class="accordion-trigger"&gt;History&lt;/summary&gt;
+        &lt;div class="accordion-body"&gt;Placed Nov 15, approved Nov 16.&lt;/div&gt;
+      &lt;/details&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="stack-sm"&gt;
+    &lt;span class="doc-variant-label"&gt;&lt;code&gt;.accordion-icon&lt;/code&gt;, leading icons&lt;/span&gt;
+    &lt;div class="accordion"&gt;
+      &lt;details class="accordion-item" open&gt;
+        &lt;summary class="accordion-trigger"&gt;&lt;svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" /&gt;&lt;/svg&gt;Customer&lt;/summary&gt;
+        &lt;div class="accordion-body"&gt;Bishop, Daniel. A customer since 2021.&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;details class="accordion-item"&gt;
+        &lt;summary class="accordion-trigger"&gt;&lt;svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" /&gt;&lt;/svg&gt;Notifications&lt;/summary&gt;
+        &lt;div class="accordion-body"&gt;Email Daniel when the order ships.&lt;/div&gt;
+      &lt;/details&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="stack-sm"&gt;
+    &lt;span class="doc-variant-label"&gt;&lt;code&gt;.accordion-no-indicator&lt;/code&gt;&lt;/span&gt;
+    &lt;div class="accordion accordion-no-indicator"&gt;
+      &lt;details class="accordion-item" open&gt;
+        &lt;summary class="accordion-trigger"&gt;Order notes&lt;/summary&gt;
+        &lt;div class="accordion-body"&gt;Leave at the loading dock.&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;details class="accordion-item"&gt;
+        &lt;summary class="accordion-trigger"&gt;History&lt;/summary&gt;
+        &lt;div class="accordion-body"&gt;Placed Nov 15, approved Nov 16.&lt;/div&gt;
+      &lt;/details&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="accordion-exclusive" class="doc-subsection">
+    <h2 class="doc-subsection-title">How many sections stay open</h2>
+    <p class="doc-section-desc">Give the items a shared <code>name</code> attribute and the browser closes the others when one opens, with no JavaScript. Add <code>data-accordion-always-open</code> to the accordion and the open section can't be closed, so at least one stays open, and the first opens on its own if none is. Together they give exactly one open section at a time, which suits steps people work through in order. Keeping one open is the one accordion behavior that needs <code>webzicon-ui.js</code>.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="auto-grid" style="width:100%;--auto-grid-min:20rem;">
+          <div class="stack-sm">
+            <span class="doc-variant-label">One at a time, with <code>name</code></span>
+            <div class="accordion">
+              <details class="accordion-item" name="faq" open>
+                <summary class="accordion-trigger">How do I approve an order?</summary>
+                <div class="accordion-body">Open it from Orders to approve and choose Approve.</div>
+              </details>
+              <details class="accordion-item" name="faq">
+                <summary class="accordion-trigger">How do I put an order on hold?</summary>
+                <div class="accordion-body">Choose Hold and say why; the customer is told.</div>
+              </details>
+              <details class="accordion-item" name="faq">
+                <summary class="accordion-trigger">How do I cancel an order?</summary>
+                <div class="accordion-body">Choose Cancel. A canceled order can't be reopened.</div>
+              </details>
+            </div>
+          </div>
+          <div class="stack-sm">
+            <span class="doc-variant-label">Always one open, with <code>data-accordion-always-open</code></span>
+            <div id="doc-accordion-always" class="accordion" data-accordion-always-open>
+              <details class="accordion-item" name="step" open>
+                <summary class="accordion-trigger">1. Customer</summary>
+                <div class="accordion-body">Try closing this section by its title: it stays open until another opens.</div>
+              </details>
+              <details class="accordion-item" name="step">
+                <summary class="accordion-trigger">2. Items</summary>
+                <div class="accordion-body">Opening this one closes the one before.</div>
+              </details>
+              <details class="accordion-item" name="step">
+                <summary class="accordion-trigger">3. Review</summary>
+                <div class="accordion-body">Exactly one section is open at any time.</div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="auto-grid" style="width:100%;--auto-grid-min:20rem;"&gt;
+  &lt;div class="stack-sm"&gt;
+    &lt;span class="doc-variant-label"&gt;One at a time, with &lt;code&gt;name&lt;/code&gt;&lt;/span&gt;
+    &lt;div class="accordion"&gt;
+      &lt;details class="accordion-item" name="faq" open&gt;
+        &lt;summary class="accordion-trigger"&gt;How do I approve an order?&lt;/summary&gt;
+        &lt;div class="accordion-body"&gt;Open it from Orders to approve and choose Approve.&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;details class="accordion-item" name="faq"&gt;
+        &lt;summary class="accordion-trigger"&gt;How do I put an order on hold?&lt;/summary&gt;
+        &lt;div class="accordion-body"&gt;Choose Hold and say why; the customer is told.&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;details class="accordion-item" name="faq"&gt;
+        &lt;summary class="accordion-trigger"&gt;How do I cancel an order?&lt;/summary&gt;
+        &lt;div class="accordion-body"&gt;Choose Cancel. A canceled order can't be reopened.&lt;/div&gt;
+      &lt;/details&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="stack-sm"&gt;
+    &lt;span class="doc-variant-label"&gt;Always one open, with &lt;code&gt;data-accordion-always-open&lt;/code&gt;&lt;/span&gt;
+    &lt;div id="doc-accordion-always" class="accordion" data-accordion-always-open&gt;
+      &lt;details class="accordion-item" name="step" open&gt;
+        &lt;summary class="accordion-trigger"&gt;1. Customer&lt;/summary&gt;
+        &lt;div class="accordion-body"&gt;Try closing this section by its title: it stays open until another opens.&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;details class="accordion-item" name="step"&gt;
+        &lt;summary class="accordion-trigger"&gt;2. Items&lt;/summary&gt;
+        &lt;div class="accordion-body"&gt;Opening this one closes the one before.&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;details class="accordion-item" name="step"&gt;
+        &lt;summary class="accordion-trigger"&gt;3. Review&lt;/summary&gt;
+        &lt;div class="accordion-body"&gt;Exactly one section is open at any time.&lt;/div&gt;
+      &lt;/details&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('#doc-accordion-always');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.accordion.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="accordion-nested" class="doc-subsection">
+    <h2 class="doc-subsection-title">Nested</h2>
+    <p class="doc-section-desc">An accordion inside a section's text works as it is. A flush inner accordion with a different indicator keeps the nesting light and the two levels apart.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="accordion" style="width:100%;max-width:36rem;">
+          <details class="accordion-item" open>
+            <summary class="accordion-trigger">Waiting for approval</summary>
+            <div class="accordion-body">
+              Two orders, oldest first.
+              <div class="accordion accordion-flush accordion-triangle">
+                <details class="accordion-item">
+                  <summary class="accordion-trigger">WZ-2026-0045 · Chowdhury, Sana</summary>
+                  <div class="accordion-body">$412.99, placed Nov 17 in Central. On hold.</div>
+                </details>
+                <details class="accordion-item">
+                  <summary class="accordion-trigger">WZ-2026-0046 · Bishop, Daniel</summary>
+                  <div class="accordion-body">$86.50, placed Nov 18 in the Northeast.</div>
+                </details>
+              </div>
+            </div>
+          </details>
+          <details class="accordion-item">
+            <summary class="accordion-trigger">Shipped this week</summary>
+            <div class="accordion-body">Twelve orders have shipped since Monday.</div>
+          </details>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="accordion" style="width:100%;max-width:36rem;"&gt;
+  &lt;details class="accordion-item" open&gt;
+    &lt;summary class="accordion-trigger"&gt;Waiting for approval&lt;/summary&gt;
+    &lt;div class="accordion-body"&gt;
+      Two orders, oldest first.
+      &lt;div class="accordion accordion-flush accordion-triangle"&gt;
+        &lt;details class="accordion-item"&gt;
+          &lt;summary class="accordion-trigger"&gt;WZ-2026-0045 · Chowdhury, Sana&lt;/summary&gt;
+          &lt;div class="accordion-body"&gt;$412.99, placed Nov 17 in Central. On hold.&lt;/div&gt;
+        &lt;/details&gt;
+        &lt;details class="accordion-item"&gt;
+          &lt;summary class="accordion-trigger"&gt;WZ-2026-0046 · Bishop, Daniel&lt;/summary&gt;
+          &lt;div class="accordion-body"&gt;$86.50, placed Nov 18 in the Northeast.&lt;/div&gt;
+        &lt;/details&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/details&gt;
+  &lt;details class="accordion-item"&gt;
+    &lt;summary class="accordion-trigger"&gt;Shipped this week&lt;/summary&gt;
+    &lt;div class="accordion-body"&gt;Twelve orders have shipped since Monday.&lt;/div&gt;
+  &lt;/details&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="acc-expander" class="doc-subsection">
+    <h2 class="doc-subsection-title">Expanders with actions in the header</h2>
+    <p class="doc-section-desc">The accordion is built on <code>&lt;details&gt;</code>, which is the right choice for plain expanding text, but its summary is a poor home for buttons. When a section's header needs its own actions, use an <code>.expander</code>: the header holds a real <code>.expander-toggle</code> button with <code>aria-expanded</code> and <code>aria-controls</code>, and an <code>.expander-actions</code> group beside it. The body shows and hides from <code>aria-expanded</code> alone, so a framework can set the attribute itself; add <code>data-expander</code> and the library flips it on click.</p>
+    <p class="doc-section-desc">For a group of choices with a header checkbox, mark the header <code>data-select-all="name"</code> and each member <code>data-select-group="name"</code>. Checking the header checks the group, clearing it clears the group, and the header shows checked, clear or indeterminate as the members change.</p>
+    <p class="doc-section-desc">Use <code>data-select-all</code> with plain markup. The script sets the members' <code>checked</code> and sends each a <code>change</code> event, but a framework that renders the checkboxes from its own state will not take that change: React's checkbox <code>onChange</code> listens for clicks, so it never hears it, and its next render puts the members back. In a framework app, leave both attributes off and keep the group in your state, as you would for a framework-rendered table. The header's <code>checked</code> is every member checked, and its <code>indeterminate</code> property, which has no HTML attribute, is some but not all of them, so set it on the element itself (in React, from a ref in an effect). The classes, such as <code>.select-group-header</code>, look the same either way.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div style="width:100%;max-width:36rem;">
+          <section class="expander" data-expander>
+            <div class="expander-header">
+              <button type="button" class="expander-toggle" aria-expanded="true" aria-controls="doc-exp-1">Suggested changes to WZ-2026-0045</button>
+              <div class="expander-actions">
+                <span class="count-chip">3</span>
+                <button type="button" class="btn btn-sm btn-outline">Apply selected</button>
+              </div>
+            </div>
+            <div class="expander-body" id="doc-exp-1">
+              <div class="select-group-header"><input type="checkbox" class="form-checkbox" id="doc-sel-all" data-select-all="doc-suggest"><label for="doc-sel-all">All suggestions</label></div>
+              <div class="stack-sm" style="padding:0.5rem 0.75rem;">
+                <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" data-select-group="doc-suggest" checked> Status: On hold to Approved</label>
+                <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" data-select-group="doc-suggest"> Shipping: Ground to Express</label>
+                <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" data-select-group="doc-suggest"> Ship date: Nov 24 to Nov 21</label>
+              </div>
+            </div>
+          </section>
+          <section class="expander" data-expander>
+            <div class="expander-header">
+              <button type="button" class="expander-toggle" aria-expanded="false" aria-controls="doc-exp-2">Chowdhury, Sana</button>
+              <div class="expander-actions"><button type="button" class="btn-icon btn-sm" aria-label="Copy Sana Chowdhury's email address" data-tooltip-title="Copy email address"><span class="icon icon-copy" aria-hidden="true"></span></button></div>
+            </div>
+            <div class="expander-body" id="doc-exp-2">A customer since 2023, with four orders this year.</div>
+          </section>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div style="width:100%;max-width:36rem;"&gt;
+  &lt;section class="expander" data-expander&gt;
+    &lt;div class="expander-header"&gt;
+      &lt;button type="button" class="expander-toggle" aria-expanded="true" aria-controls="doc-exp-1"&gt;Suggested changes to WZ-2026-0045&lt;/button&gt;
+      &lt;div class="expander-actions"&gt;
+        &lt;span class="count-chip"&gt;3&lt;/span&gt;
+        &lt;button type="button" class="btn btn-sm btn-outline"&gt;Apply selected&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="expander-body" id="doc-exp-1"&gt;
+      &lt;div class="select-group-header"&gt;&lt;input type="checkbox" class="form-checkbox" id="doc-sel-all" data-select-all="doc-suggest"&gt;&lt;label for="doc-sel-all"&gt;All suggestions&lt;/label&gt;&lt;/div&gt;
+      &lt;div class="stack-sm" style="padding:0.5rem 0.75rem;"&gt;
+        &lt;label class="form-checkbox-label"&gt;&lt;input type="checkbox" class="form-checkbox" data-select-group="doc-suggest" checked&gt; Status: On hold to Approved&lt;/label&gt;
+        &lt;label class="form-checkbox-label"&gt;&lt;input type="checkbox" class="form-checkbox" data-select-group="doc-suggest"&gt; Shipping: Ground to Express&lt;/label&gt;
+        &lt;label class="form-checkbox-label"&gt;&lt;input type="checkbox" class="form-checkbox" data-select-group="doc-suggest"&gt; Ship date: Nov 24 to Nov 21&lt;/label&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+  &lt;section class="expander" data-expander&gt;
+    &lt;div class="expander-header"&gt;
+      &lt;button type="button" class="expander-toggle" aria-expanded="false" aria-controls="doc-exp-2"&gt;Chowdhury, Sana&lt;/button&gt;
+      &lt;div class="expander-actions"&gt;&lt;button type="button" class="btn-icon btn-sm" aria-label="Copy Sana Chowdhury's email address" data-tooltip-title="Copy email address"&gt;&lt;span class="icon icon-copy" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="expander-body" id="doc-exp-2"&gt;A customer since 2023, with four orders this year.&lt;/div&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('#doc-sel-all');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="accordion-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The accordion uses native <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code>, so the browser supplies the role, the expanded or collapsed state that screen readers announce, a place in the tab order, and Enter and Space to toggle. No script is involved, except that <code>data-accordion-always-open</code> re-opens an item when someone closes the last open one. The CSS adds a focus ring to <code>.accordion-trigger</code>, and the open and close animation runs on the motion tokens, so it becomes instant under reduced motion.</p>
+    <p class="doc-section-desc">You provide a short, specific title in each <code>&lt;summary&gt;</code>, since that text is the button's name. Keep interactive controls out of the summary; when a header needs actions, the expander above has a real <code>.expander-toggle</code> button whose <code>aria-expanded</code> the script flips on click (with <code>data-expander</code>), and you set its <code>aria-controls</code> to the body's id. Keep what is essential to the task outside the collapsed sections, because a closed section's content is hidden from everyone. See the <a href="?page=accessibility">accessibility</a> page for the library-wide rules.</p>
+  </div>
+
+</section>
+
+<section id="accordion-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">The browser provides these keys, because the component is built on a native element. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <h3 class="doc-kb-name">Accordion</h3>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Accordion keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">On a section's summary, opens or closes that section. Items that share a name close the others when one opens, and with <code>data-accordion-always-open</code> the last open section cannot be closed. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="doc-kb-name">Expander</h3>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Expander keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">On the expander toggle button, opens or closes the expander's body. With <code>data-expander</code>, the script updates the button's <code>aria-expanded</code>. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Space</kbd></th><td class="desc">On a select-all checkbox, checks or clears every checkbox in its group. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="accordion-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Accordion classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.accordion</code></td><td>Component</td><td class="desc">Wrapper around the set of sections.</td></tr>
+        <tr><td><code>.expander</code></td><td>Component</td><td class="desc">A collapsible section whose header can hold its own buttons.</td></tr>
+        <tr><td><code>.accordion-body</code></td><td>Part, inside <code>.accordion</code></td><td class="desc">Content revealed when the section is open.</td></tr>
+        <tr><td><code>.accordion-icon</code></td><td>Part, inside <code>.accordion</code></td><td class="desc">A leading icon, an svg at the start of the title.</td></tr>
+        <tr><td><code>.accordion-item</code></td><td>Part, inside <code>.accordion</code></td><td class="desc">One collapsible section, a native &lt;details>.</td></tr>
+        <tr><td><code>.accordion-trigger</code></td><td>Part, inside <code>.accordion</code></td><td class="desc">The &lt;summary> that opens and closes its section.</td></tr>
+        <tr><td><code>.expander-actions</code></td><td>Part, inside <code>.expander</code></td><td class="desc">Buttons and counts beside the toggle.</td></tr>
+        <tr><td><code>.expander-body</code></td><td>Part, inside <code>.expander</code></td><td class="desc">Content shown while the toggle's aria-expanded is true.</td></tr>
+        <tr><td><code>.expander-header</code></td><td>Part, inside <code>.expander</code></td><td class="desc">The row holding the toggle and the actions.</td></tr>
+        <tr><td><code>.expander-toggle</code></td><td>Part, inside <code>.expander</code></td><td class="desc">The button that opens and closes the body; its aria-expanded drives the body.</td></tr>
+        <tr><td><code>.select-group-header</code></td><td>Part, inside <code>.expander</code></td><td class="desc">The header row of a checkbox group, holding the select-all checkbox.</td></tr>
+        <tr><td><code>.accordion-arrow</code></td><td>Modifier, with <code>.accordion</code></td><td class="desc">An arrow indicator that turns down when open.</td></tr>
+        <tr><td><code>.accordion-borderless</code></td><td>Modifier, with <code>.accordion</code></td><td class="desc">No border and no dividers.</td></tr>
+        <tr><td><code>.accordion-divided</code></td><td>Modifier, with <code>.accordion</code></td><td class="desc">A rule between an open section's title and its text.</td></tr>
+        <tr><td><code>.accordion-flush</code></td><td>Modifier, with <code>.accordion</code></td><td class="desc">No outer border or background, for an accordion inside a card or panel.</td></tr>
+        <tr><td><code>.accordion-indicator-left</code></td><td>Modifier, with <code>.accordion</code></td><td class="desc">Puts the indicator in front of the title.</td></tr>
+        <tr><td><code>.accordion-no-indicator</code></td><td>Modifier, with <code>.accordion</code></td><td class="desc">Removes the indicator; the title alone has to say the row opens.</td></tr>
+        <tr><td><code>.accordion-plus</code></td><td>Modifier, with <code>.accordion</code></td><td class="desc">A plus and minus indicator instead of the turning chevron.</td></tr>
+        <tr><td><code>.accordion-separated</code></td><td>Modifier, with <code>.accordion</code></td><td class="desc">Each section is its own card, with space between, instead of one joined card.</td></tr>
+        <tr><td><code>.accordion-triangle</code></td><td>Modifier, with <code>.accordion</code></td><td class="desc">A filled triangle indicator that turns down when open.</td></tr>
+        <tr><td><code>.accordion-trim-last</code></td><td>Modifier, with <code>.accordion</code></td><td class="desc">With .accordion-underline, drops the line under the last section.</td></tr>
+        <tr><td><code>.accordion-underline</code></td><td>Modifier, with <code>.accordion</code></td><td class="desc">A line under every section.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="accordion-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;accordion&quot;></code>
+          <span class="anatomy-role">Wrapper around the set of sections.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;details class=&quot;accordion-item&quot;></code>
+            <span class="anatomy-count">×3</span>
+            <span class="anatomy-role">One collapsible section, a native &lt;details>.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;summary class=&quot;accordion-trigger&quot;></code>
+              <span class="anatomy-role">The &lt;summary> that opens and closes its section.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;div class=&quot;accordion-body&quot;></code>
+              <span class="anatomy-role">Content revealed when the section is open.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="accordion-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="accordion-js-accordion" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.accordion</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-accordion-always-open]');
+
+// call it yourself — after adding markup, or to drive it
+WebziconUI.accordion.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-accordion-always-open</code></td><td>Option</td><td class="desc">Keeps at least one section open; with a shared name on the items, exactly one.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div id="accordion-js-data-expander" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>data-expander</code></h2>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-expander</code></td><td>Option</td><td class="desc">Flips the expander toggle's aria-expanded on click; the stylesheet shows or hides the body from it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div id="accordion-js-data-select-all" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>data-select-all</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('input[data-select-all]');</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-select-all</code></td><td>Option</td><td class="desc">Makes the checkbox head a group: it checks or clears the group and shows indeterminate when some are checked. For plain markup; a framework app keeps the group in its own state.</td></tr>
+        <tr><td><code>data-select-group</code></td><td>Option</td><td class="desc">Names the group a checkbox belongs to, matching a data-select-all header.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/accordion.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Accordion&amp;body=Page%3A%20Accordion%20(%3Fpage%3Daccordion)%0ASource%3A%20docs%2Fsrc%2Fpages%2Faccordion.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=api-index">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">API and Events Index</span>
+      <span class="doc-pager-group">Guides</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=app-shell">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">App Shell</span>
+      <span class="doc-pager-group">Layout</span>
+    </a>
+</nav>
+</div>

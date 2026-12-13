@@ -1,0 +1,225 @@
+<section id="in-page-nav" class="doc-section">
+  <h2 class="doc-section-title">In-Page Nav</h2>
+  <p class="doc-section-desc">A table of contents that follows the reader. Point <code>data-toc-for</code> at a container and the script reads its headings (giving any heading without an <code>id</code> one), builds the nested list of links, and tracks the reading position as the page scrolls.</p>
+  <p class="doc-section-desc">A segment slides along the track to cover exactly the sections on screen, keeping up even during fast scrolling. The nav finds the right scroll container by itself (a scrolling panel, an App Shell workspace or the window), scrolls its own list to keep the current range in view, and hands focus to the heading when a link is followed.</p>
+
+  <div id="in-page-nav-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use the in-page nav beside a long page of headed sections, such as a help article, a policy or a long order review, so readers can see where they are and jump to a section. It builds itself from the headings, so it stays in step with the content.</p>
+    <p class="doc-section-desc">To move between pages of an app, use a <a href="sidebar.html">sidebar</a> or a <a href="navbar.html">navbar</a>, and to show where a page sits in a hierarchy, a <a href="breadcrumb.html">breadcrumb</a>. When the sections are alternatives that people view one at a time, <a href="tabs.html">tabs</a> fit better. On a short page, a <a href="back-to-top.html">back to top</a> button may be all you need.</p>
+  </div>
+
+  <div id="ip-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Basic</h2>
+    <p class="doc-section-desc">Put the article and its nav in a <code>.toc-layout</code>, which sets them side by side with the nav at the end. The layout measures its own width: under 44rem, as on a phone, the nav moves above the article and folds into an "On this page" button, so the article keeps the full width. Drag the frame's corner to watch it fold, and use the switches to try the options on the same nav.</p>
+    <div class="doc-ip-controls">
+      <label class="switch"><input type="checkbox" role="switch" class="switch-input" id="doc-ip-progress" checked><span class="switch-track"></span> Reading progress</label>
+      <label class="switch"><input type="checkbox" role="switch" class="switch-input" id="doc-ip-title" checked><span class="switch-track"></span> Title</label>
+      <div class="cluster-sm">
+        <span class="form-help">Headings</span>
+        <div class="btn-group" role="group" aria-label="Headings in the nav" data-segmented id="doc-ip-depth">
+          <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="h2">h2</button>
+          <button type="button" class="btn btn-outline btn-sm" aria-pressed="true" value="h2, h3">h2, h3</button>
+          <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="h2, h3, h4">h2 to h4</button>
+        </div>
+      </div>
+      <div class="cluster-sm">
+        <span class="form-help">Indicator</span>
+        <div class="btn-group" role="group" aria-label="Indicator color" data-segmented id="doc-ip-ink">
+          <button type="button" class="btn btn-outline btn-sm" aria-pressed="true" value="solid">Solid</button>
+          <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="gradient">Gradient</button>
+        </div>
+      </div>
+    </div>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: scroll the article, or drag the corner narrower</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-resize">
+          <div class="toc-layout">
+            <div class="doc-ip-panel" tabindex="0" role="region" aria-label="Returns guide">
+              <article class="doc-ip-article" id="doc-ip-article">
+                <h2>Who can return</h2>
+                <p>Customers can return most items within 30 days of delivery. Custom and clearance orders are final sale, and the order page says so before checkout.</p>
+                <h2>Before you start</h2>
+                <p>Two things to check before booking the return, so it is not refused at the warehouse.</p>
+                <h3>Find the order number</h3>
+                <p>Every order has a number starting with OD, such as OD-20417. It is on the confirmation email and at the top of the order page.</p>
+                <h3>Check the condition</h3>
+                <p>Items come back unused and in their original packaging. Thomas Brennan's operations team checks each return the day it arrives.</p>
+                <h2>Sending it back</h2>
+                <p>The return label is on the order page as soon as the return is booked.</p>
+                <h3>Packing</h3>
+                <p>Use the original box where you can. Tape the return label over the old shipping label so the carrier scans the right one.</p>
+                <h3>Drop-off or pickup</h3>
+                <p>Drop the parcel at any carrier location, or book a pickup from the order page for orders over $200.</p>
+                <h2>Refunds</h2>
+                <p>Refunds start once the return is checked in.</p>
+                <h3>How refunds are paid</h3>
+                <p>Refunds go back to the original payment method within five business days of the return being checked in.</p>
+                <h4>Store credit</h4>
+                <p>Customers can choose store credit instead, which arrives at once and adds 10 percent.</p>
+                <h4>Partial refunds</h4>
+                <p>Items returned damaged or incomplete get a partial refund, and Kim Lee in finance emails the customer to explain why.</p>
+                <h2>Exchanges</h2>
+                <p>An exchange is booked like a return, and the new item ships as soon as the old one is scanned by the carrier.</p>
+                <h3>A different size or color</h3>
+                <p>Choose the new size or color on the return page. If it costs the same, nothing more is charged.</p>
+                <h3>A different product</h3>
+                <p>Return the item for a refund and place a new order, so the new product ships at once rather than waiting for the return.</p>
+                <h2>Damaged or wrong items</h2>
+                <p>Report a damaged or wrong item within seven days of delivery, and Order Desk pays for the return.</p>
+                <h3>Photos</h3>
+                <p>Add a photo of the damage and of the box. Priya Shah reviews them the same day and approves most claims at once.</p>
+                <h3>Keep the packaging</h3>
+                <p>The carrier may ask to see the box, so keep it until the claim is settled.</p>
+                <h2>Business accounts</h2>
+                <p>Approved business accounts have a longer return window and can return in bulk.</p>
+                <h3>Bulk returns</h3>
+                <p>Return up to 50 items on one label from the account page. Thomas Brennan arranges anything larger.</p>
+                <h4>Pickup windows</h4>
+                <p>Bulk pickups run Tuesday and Thursday mornings, booked at least two days ahead.</p>
+                <h4>Credit on account</h4>
+                <p>Business refunds can go to the account as credit, which the next invoice uses first.</p>
+                <h2>Questions</h2>
+                <p>Dana Mitchell's team answers questions about returns on weekdays from 8 a.m. to 6 p.m.</p>
+              </article>
+            </div>
+            <nav data-toc data-toc-for="#doc-ip-article" data-toc-progress data-toc-offset="16" id="doc-ip-nav"></nav>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="ip-fold" class="doc-subsection">
+      <h2 class="doc-subsection-title">Folded at any width</h2>
+      <p class="doc-section-desc">Outside a <code>.toc-layout</code>, add <code>data-toc-collapse</code> to fold the list behind its button at any width, such as at the top of an article in a narrow side panel. The button reports <code>aria-expanded</code>, <kbd>Escape</kbd> folds the list again, and following a link folds it as the page moves to the section.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: open the list and pick a section</span></div>
+        <div class="doc-example-preview">
+          <div class="stack">
+            <nav data-toc data-toc-for="#doc-ip-fold-article" data-toc-collapse data-toc-offset="16"></nav>
+            <div class="doc-ip-panel doc-ip-panel-short" tabindex="0" role="region" aria-label="Shipping guide">
+              <article class="doc-ip-article" id="doc-ip-fold-article">
+                <h2>Delivery times</h2>
+                <p>Orders placed before 2 p.m. leave the warehouse the same day, and most arrive in two to four business days.</p>
+                <h2>Shipping rates</h2>
+                <p>Standard shipping is free over $75. Express costs $18 and arrives the next business day.</p>
+                <h2>Tracking</h2>
+                <p>The tracking link appears on the order page once the carrier scans the parcel, usually by evening.</p>
+                <h2>Missing parcels</h2>
+                <p>If a parcel shows as delivered but has not arrived, Thomas Brennan opens a claim with the carrier within one business day.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="ip-rtl" class="doc-subsection">
+      <h2 class="doc-subsection-title">Right-to-left</h2>
+      <p class="doc-section-desc">The nav is built on logical properties, so in right-to-left text the track and the indents move to the right edge and the layout puts the nav on the left, with no extra class. The article stays left to right here so it reads in this guide.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: scroll the article</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-ip-split" dir="rtl">
+            <div class="doc-ip-panel" tabindex="0" role="region" aria-label="Payment guide" dir="ltr">
+              <article class="doc-ip-article" id="doc-ip-rtl-article">
+                <h2>Payment methods</h2>
+                <p>Order Desk takes cards, bank transfers and purchase orders from approved accounts.</p>
+                <h3>Purchase orders</h3>
+                <p>Approved accounts pay purchase orders within 30 days of the invoice date.</p>
+                <h2>Invoices</h2>
+                <p>Every order sends an invoice by email when it ships, and the order page keeps a copy.</p>
+                <h2>Late payments</h2>
+                <p>Kim Lee in finance sends a reminder seven days after an invoice falls due.</p>
+              </article>
+            </div>
+            <nav data-toc data-toc-for="#doc-ip-rtl-article" data-toc-offset="16"></nav>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="in-page-nav-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Write the container as a <code>&lt;nav&gt;</code> so it is a navigation landmark; the script names it "Table of contents" unless you set your own <code>aria-label</code>. The list is made of ordinary links, so <kbd>Tab</kbd> moves through them and <kbd>Enter</kbd> follows one. The links for the sections on screen carry <code>aria-current="location"</code>, which may mark more than one link at a time.</p>
+    <p class="doc-section-desc">Following a link scrolls to the heading (at once rather than smoothly under reduced motion) and moves keyboard focus to it, with a temporary <code>tabindex="-1"</code> that is removed when focus moves on, so a screen reader continues reading from that section. When the nav is folded, its button is a real button with <code>aria-expanded</code> and <code>aria-controls</code>, and while the nav is not folded the button is hidden entirely, so it is never announced. The sliding indicator is an SVG hidden with <code>aria-hidden="true"</code>, and its slide runs on the motion tokens, so it is instant under reduced motion. With <code>data-toc-progress</code>, the percentage is a <code>role="status"</code> element labeled "Reading progress".</p>
+    <p class="doc-section-desc">The entries come from your headings, so use a correct heading order and wording that makes sense out of context. See the <a href="accessibility.html">accessibility</a> page for the library-wide rules.</p>
+  </div>
+
+  <div id="in-page-nav-options" class="doc-subsection">
+    <h2 class="doc-subsection-title">Options</h2>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute / option</th><th class="desc">Effect</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-toc-for="selector"</code></td><td class="desc">The container whose headings become the list (default <code>main</code>). Headings without <code>id</code>s get slugs assigned.</td></tr>
+        <tr><td><code>data-toc-headings="h2, h3"</code></td><td class="desc">Which headings to include (the default). Deeper levels indent automatically.</td></tr>
+        <tr><td><code>data-toc-title="…"</code></td><td class="desc">Header text, which is also the fold button's label; <code>data-toc-title=""</code> removes the header. Default "On this page".</td></tr>
+        <tr><td><code>data-toc-progress</code></td><td class="desc">Show a reading-progress percentage in the header.</td></tr>
+        <tr><td><code>data-toc-hash</code></td><td class="desc">Keep the URL hash on the current section while scrolling. It uses <code>replaceState</code>, so the history does not fill up.</td></tr>
+        <tr><td><code>data-toc-offset="80"</code></td><td class="desc">Reading-line offset in pixels, for content under sticky chrome.</td></tr>
+        <tr><td><code>data-toc-collapse</code></td><td class="desc">Fold the list behind an "On this page" button at any width. Inside a <code>.toc-layout</code> the nav folds by itself once the layout stacks.</td></tr>
+        <tr><td><code>.toc-layout</code></td><td class="desc">The article and its nav side by side, stacked with the nav folded on top under 44rem of the layout's own width. <code>--toc-width</code> sets the nav's width (13rem) and <code>--toc-top</code> how far from the top of the window it sticks.</td></tr>
+        <tr><td><code>WebziconUI.toc.init(nav, opts)</code></td><td class="desc">All of the above as options, plus <code>items</code> (provide <code>{id, text, level}</code> entries and skip extraction) and <code>gradient</code> (an array of colors for a gradient indicator). Returns <code>{ refresh, destroy, element }</code>.</td></tr>
+        <tr><td><code>webzicon:toc-change</code></td><td class="desc">Fired on the nav whenever the active set changes; <code>detail.activeIds</code> lists the on-screen sections.</td></tr>
+      </tbody>
+    </table>
+    <div class="doc-callout doc-callout-info">
+      <div><strong>Theming:</strong> set <code>--toc-indicator</code>, <code>--toc-track</code> and <code>--toc-stroke</code> on the nav. They default to semantic tokens, so the light and dark themes work untouched. For a gradient indicator, pass colors to <code>WebziconUI.toc.init</code>, such as <code>gradient: ['var(--chart-1)', 'var(--chart-3)']</code>; tokens keep it in step with the theme.</div>
+    </div>
+  </div>
+
+  <div id="in-page-nav-standalone" class="doc-subsection">
+    <h2 class="doc-subsection-title">Standalone (no library)</h2>
+    <p class="doc-section-desc">This component also ships on its own for sites that don't use the library: <code>dist/webzicon-toc.js</code> and <code>dist/webzicon-toc.css</code> are generated from the same source at build time, so they never drift. The CSS inlines scoped defaults for every design token it uses (light values, plus a dark block under <code>[data-theme="dark"]</code> or a <code>.dark</code> ancestor), and the JS exposes <code>window.WebziconToc</code> with <code>init</code> and <code>extract</code>, starting every <code>[data-toc]</code> on load.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Markup</span></div>
+      <div class="doc-example-code visible"><pre>&lt;link rel="stylesheet" href="webzicon-toc.css"&gt;
+
+&lt;div class="toc-layout"&gt;
+    &lt;article id="article"&gt;…headings…&lt;/article&gt;
+    &lt;nav data-toc data-toc-for="#article" data-toc-progress&gt;&lt;/nav&gt;
+&lt;/div&gt;
+
+&lt;script src="webzicon-toc.js"&gt;&lt;/script&gt;
+&lt;!-- or by hand: WebziconToc.init(nav, { showProgress: true }) --&gt;</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var nav = document.getElementById('doc-ip-nav');
+    if (!nav) return;
+    var progress = document.getElementById('doc-ip-progress');
+    var title = document.getElementById('doc-ip-title');
+    var depth = document.getElementById('doc-ip-depth');
+    var ink = document.getElementById('doc-ip-ink');
+    var pressed = function (group) {
+      var b = group.querySelector('[aria-pressed="true"]');
+      return b ? b.value : '';
+    };
+    var rebuild = function () {
+      if (nav.wzToc) nav.wzToc.destroy();
+      nav.classList.remove('is-open');
+      nav.toggleAttribute('data-toc-progress', progress.checked);
+      if (title.checked) nav.removeAttribute('data-toc-title');
+      else nav.setAttribute('data-toc-title', '');
+      nav.setAttribute('data-toc-headings', pressed(depth));
+      WebziconUI.toc.init(nav, pressed(ink) === 'gradient' ? { gradient: ['var(--chart-1)', 'var(--chart-3)'] } : undefined);
+    };
+    progress.addEventListener('change', rebuild);
+    title.addEventListener('change', rebuild);
+    [depth, ink].forEach(function (group) {
+      group.addEventListener('click', function (e) {
+        if (e.target.closest('button')) setTimeout(rebuild);
+      });
+    });
+  });
+</script>

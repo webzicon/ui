@@ -1,0 +1,29 @@
+{
+  "duration": {
+    "fast": { "$value": "150ms", "$type": "duration" },
+    "base": { "$value": "200ms", "$type": "duration" },
+    "slow": { "$value": "300ms", "$type": "duration" },
+    "page": { "$value": "400ms", "$type": "duration", "$description": "Page-level and view transitions; the upper limit for anything that moves." }
+  },
+  "ease": {
+    "in-out": { "$value": [0.42, 0, 0.58, 1], "$type": "cubicBezier", "$description": "Equivalent to CSS ease-in-out." },
+    "out":    { "$value": [0.2, 0, 0, 1], "$type": "cubicBezier", "$description": "Gentle deceleration for things entering or sliding into place (indicators, panels)." }
+  },
+  "transition": {
+    "fast": {
+      "$value": { "duration": "{duration.fast}", "delay": "0ms", "timingFunction": "{ease.in-out}" },
+      "$type": "transition"
+    },
+    "base": {
+      "$value": { "duration": "{duration.base}", "delay": "0ms", "timingFunction": "{ease.in-out}" },
+      "$type": "transition"
+    }
+  },
+  "z": {
+    "top-bar":  { "$value": 10, "$type": "number" },
+    "dropdown": { "$value": 40, "$type": "number" },
+    "modal":    { "$value": 50, "$type": "number" },
+    "toast":    { "$value": 60, "$type": "number" },
+    "tooltip":  { "$value": 70, "$type": "number" }
+  }
+}

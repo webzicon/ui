@@ -1,0 +1,218 @@
+<section id="shortcuts" class="doc-section">
+  <h2 class="doc-section-title">Keyboard Shortcuts Overlay</h2>
+  <p class="doc-section-desc">A dialog listing every keyboard shortcut the application offers, opened with <kbd>?</kbd> from anywhere outside a text field. Shortcuts are invisible by nature: nothing on screen says that <kbd><kbd data-kbd="mod">Ctrl</kbd><kbd>K</kbd></kbd> does anything, so a reference is what turns them from a secret into a feature. Give it the shortcuts with what each one runs, and the library binds the keys as well as listing them, so the list and the keys can never disagree. It is the natural companion to the <a href="command-palette.html">command palette</a>.</p>
+
+  <div id="shortcuts-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use the keyboard shortcuts overlay once your application offers shortcuts of its own, so people can find them by pressing <kbd>?</kbd>. It is a reference: it lists the keys and what each one does. If the application has no shortcuts, it needs no overlay.</p>
+    <p class="doc-section-desc">To find and run an action by name, use the <a href="command-palette.html">command palette</a> alongside it. To show the shortcut for a single command where people already look for it, put a <code>.menu-hint</code> on that item in an <a href="menu.html">action menu</a>.</p>
+  </div>
+
+  <div id="sc-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Shortcuts that work</h2>
+    <p class="doc-section-desc">Each shortcut is <code>{ keys, description, run }</code>. Here the Order Desk list below answers to <kbd>J</kbd> and <kbd>K</kbd> for the next and previous order, <span class="kbd-seq"><kbd>G</kbd><kbd>C</kbd></span> for the customers, <kbd>N</kbd> for a new order and <kbd>/</kbd> for the search. A key pressed on its own never fires while you type in a field, so <kbd>N</kbd> in the search box is just the letter N. With nine shortcuts in three groups the reference is wide enough for two columns, and <code>filter: true</code> puts a box above them.</p>
+    <p class="doc-section-desc">The hint under the list says how to open the reference, and the button opens it too: a feature that you need a keystroke to find helps nobody, so give the dialog a visible trigger.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: press ?, then J and K, G then C, N or /</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-sc-desk" id="doc-sc-desk">
+          <div class="doc-sc-bar">
+            <h3 class="doc-sc-view" id="doc-sc-view">Orders</h3>
+            <input type="search" class="form-input form-input-sm doc-sc-search" id="doc-sc-search" placeholder="Search orders" aria-label="Search orders">
+            <button type="button" class="btn btn-outline btn-sm" id="doc-sc-open">Keyboard shortcuts</button>
+          </div>
+          <ul class="list-group" id="doc-sc-list" aria-labelledby="doc-sc-view">
+            <li class="list-group-item" aria-current="true"><span><span class="list-group-title">WZ-2026-0047</span><span class="list-group-desc">Leila Ahmed · Paid</span></span><span class="list-group-end">$1,240.00</span></li>
+            <li class="list-group-item"><span><span class="list-group-title">WZ-2026-0046</span><span class="list-group-desc">Daniel Bishop · Shipped</span></span><span class="list-group-end">$86.50</span></li>
+            <li class="list-group-item"><span><span class="list-group-title">WZ-2026-0045</span><span class="list-group-desc">Sana Chowdhury · On hold</span></span><span class="list-group-end">$412.99</span></li>
+            <li class="list-group-item"><span><span class="list-group-title">WZ-2026-0044</span><span class="list-group-desc">Rosa Delgado · Shipped</span></span><span class="list-group-end">$2,075.00</span></li>
+            <li class="list-group-item"><span><span class="list-group-title">WZ-2026-0043</span><span class="list-group-desc">Kate Evans · Packing</span></span><span class="list-group-end">$318.25</span></li>
+          </ul>
+          <p class="form-help doc-sc-hint">Press <kbd>?</kbd> for keyboard shortcuts.</p>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="sc-keys" class="doc-subsection">
+      <h2 class="doc-subsection-title">Writing the keys</h2>
+      <p class="doc-section-desc">Write <code>keys</code> as an array for keys pressed together, <code>['Ctrl', 'K']</code>, or as a string: <code>'Ctrl+K'</code> is the same combination, and <code>'G then O'</code> is a sequence, pressed one after the other within a second. The reference draws each with the library's <a href="code-block.html#cb-kbd">key markup</a>, with a "+" or "then" between the keys, so a sequence never reads as two keys held at once.</p>
+      <p class="doc-section-desc">Name modifiers as <code>Ctrl</code>, <code>Alt</code> and <code>Shift</code>. On a Mac they show as ⌘, ⌥ and ⇧, and are read as Command, Option and Shift, and <code>Ctrl</code> matches the <kbd>Cmd</kbd> key there too, so one list serves both.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">How the reference draws each kind</span></div>
+        <div class="doc-example-preview">
+          <dl class="shortcuts-list doc-sc-kinds">
+            <div class="shortcuts-row"><dt>One key</dt><dd class="shortcuts-keys"><kbd>N</kbd></dd></div>
+            <div class="shortcuts-row"><dt>A combination</dt><dd class="shortcuts-keys"><kbd><kbd data-kbd="mod">Ctrl</kbd><kbd>K</kbd></kbd></dd></div>
+            <div class="shortcuts-row"><dt>A sequence</dt><dd class="shortcuts-keys"><span class="kbd-seq"><kbd>G</kbd><kbd>O</kbd></span></dd></div>
+          </dl>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="sc-single" class="doc-subsection">
+      <h2 class="doc-subsection-title">Turning single keys off</h2>
+      <p class="doc-section-desc">A shortcut that is one key on its own, such as <kbd>N</kbd> or <kbd>?</kbd>, must be possible to turn off. That is a WCAG requirement, and the reason is speech input: a person dictating text can trigger every single-key shortcut in your application by talking. The reference carries a switch for it at the bottom, remembered on the device, and while it is off those shortcuts are dimmed in the list and do nothing. That includes <kbd>?</kbd>, so give the reference a visible button as well.</p>
+      <p class="doc-section-desc"><code>WebziconUI.shortcuts.singleKeys(false)</code> does the same from a settings page of your own, and <code>singleKeys()</code> says which way it is. Shortcuts with <kbd>Ctrl</kbd> or <kbd>Alt</kbd> keep working either way.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: turn them off, then press N</span></div>
+        <div class="doc-example-preview">
+          <div class="stack-sm">
+            <label class="switch"><input type="checkbox" role="switch" class="switch-input" id="doc-sc-single" checked><span class="switch-track"></span> Single-key shortcuts</label>
+            <p class="form-help" id="doc-sc-single-out" aria-live="polite">On: N starts a new order.</p>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sc-options" class="doc-subsection">
+    <h2 class="doc-subsection-title">Options and groups</h2>
+    <p class="doc-section-desc">I list shortcuts either flat, as <code>shortcuts</code>, or under headings, as <code>groups</code> of <code>{ title, shortcuts }</code>; when you pass both, the flat ones come first without a heading. Past about eight shortcuts, groups such as Navigation, Orders and Help make the list much quicker to scan, and with more than one group and more than eight shortcuts the dialog widens and stands the groups in two columns where it has room. A shortcut without <code>run</code> is only listed, which suits keys the browser or another component already handles, such as <kbd>Esc</kbd>.</p>
+    <p class="doc-section-desc"><code>hotkeys</code> names the keys that open and close the reference, <code>['?']</code> by default. A bare key such as <kbd>?</kbd> is ignored while you type in a field and while <kbd>Ctrl</kbd>, <kbd>Alt</kbd> or <kbd>Meta</kbd> is held, so it never steals a character. A combination such as <code>'Ctrl+/'</code> works inside a field too, the way <kbd><kbd data-kbd="mod">Ctrl</kbd><kbd>K</kbd></kbd> opens the command palette. No shortcut fires and no hotkey opens the reference over another dialog, such as the command palette or an unfinished form, and <code>hotkey: false</code> binds no hotkey at all.</p>
+    <p class="doc-section-desc">There is one reference per page. Calling <code>init</code> again replaces the first one, so a framework component can run it every time it mounts, and <code>destroy()</code> removes the dialog and its keys when the component goes away. <code>WebziconUI.shortcuts.open()</code>, <code>close()</code>, <code>singleKeys()</code> and <code>destroy()</code> act on the current reference without keeping the handle.</p>
+  </div>
+
+  <div id="sc-choosing" class="doc-subsection">
+    <h2 class="doc-subsection-title">Choosing shortcuts</h2>
+    <p class="doc-section-desc">Do not override what the browser and the operating system already own. <kbd><kbd data-kbd="mod">Ctrl</kbd><kbd>F</kbd></kbd>, <kbd><kbd data-kbd="mod">Ctrl</kbd><kbd>W</kbd></kbd> and the tab-switching combinations belong to the user; taking one breaks a habit that works everywhere else, and on some assistive technology it removes a control the person depends on.</p>
+    <p class="doc-section-desc">Prefer single letters for frequent actions and modifier combinations for consequential ones. Anything destructive should not have a bare-letter shortcut at all: a stray keystroke should never cancel an order. Sequences such as <span class="kbd-seq"><kbd>G</kbd><kbd>O</kbd></span> give you room for "go to" shortcuts without using up the letters.</p>
+  </div>
+
+  <div id="sc-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The overlay is the standard modal, so focus is trapped, <kbd>Escape</kbd> closes, and focus returns to where it was. The shortcuts are listed as text with <code>&lt;kbd&gt;</code> elements rather than as pictures of keys, so they can be read out, magnified and searched on the page, and the "+" and "then" between the keys are read with them. Each list is a description list: a screen reader announces the number of shortcuts, reads each description as a term with its keys after it, and each group is a section named by its heading.</p>
+    <p class="doc-section-desc">Put a hint that <kbd>?</kbd> opens the reference somewhere visible, such as a line in a footer or a header, and give the dialog a visible trigger too. Every shortcut must also have an ordinary route through the interface; a shortcut is an accelerator, never the only way.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">API</span></div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">const shortcuts = WebziconUI.shortcuts.init({
+    title: 'Keyboard shortcuts',     // the default
+    hotkeys: ['?', 'Ctrl+/'],        // default ['?']
+    filter: true,                    // a box above the list (default false)
+    groups: [
+        { title: 'Navigation', shortcuts: [
+            { keys: 'G then O', description: 'Go to orders', run: showOrders },
+            { keys: 'J', description: 'Next order', run: nextOrder },
+        ] },
+        { title: 'Help', shortcuts: [
+            { keys: ['Ctrl', '/'], description: 'Show this reference from a field' },
+            { keys: 'Esc', description: 'Close dialogs and menus' },   // listed only
+        ] },
+    ],
+});
+
+shortcuts.open();
+shortcuts.close();
+shortcuts.singleKeys(false);   // single-key shortcuts off, remembered on the device
+shortcuts.destroy();           // when the component that owns it goes away
+
+// every one of these must also be reachable through the UI</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var desk = document.getElementById('doc-sc-desk');
+    if (!desk) return;
+    var list = document.getElementById('doc-sc-list');
+    var view = document.getElementById('doc-sc-view');
+    var search = document.getElementById('doc-sc-search');
+    var ORDERS = [
+      ['WZ-2026-0047', 'Leila Ahmed · Paid', '$1,240.00'],
+      ['WZ-2026-0046', 'Daniel Bishop · Shipped', '$86.50'],
+      ['WZ-2026-0045', 'Sana Chowdhury · On hold', '$412.99'],
+      ['WZ-2026-0044', 'Rosa Delgado · Shipped', '$2,075.00'],
+      ['WZ-2026-0043', 'Kate Evans · Packing', '$318.25'],
+    ];
+    var CUSTOMERS = [
+      ['Leila Ahmed', 'Portland · 4 orders', '$3,180.00'],
+      ['Daniel Bishop', 'Reno · 2 orders', '$212.40'],
+      ['Sana Chowdhury', 'Seattle · 6 orders', '$1,904.75'],
+      ['Rosa Delgado', 'Portland · 12 orders', '$8,410.00'],
+      ['Kate Evans', 'Boise · 1 order', '$318.25'],
+    ];
+    var next = 48;
+
+    function span(cls, text) {
+      var s = document.createElement('span');
+      if (cls) s.className = cls;
+      if (text) s.textContent = text;
+      return s;
+    }
+    /* draws the list of orders or customers, the first row current */
+    function show(name, rows) {
+      view.textContent = name;
+      search.placeholder = 'Search ' + name.toLowerCase();
+      search.setAttribute('aria-label', 'Search ' + name.toLowerCase());
+      list.textContent = '';
+      rows.forEach(function (r, i) {
+        var li = document.createElement('li');
+        li.className = 'list-group-item';
+        if (i === 0) li.setAttribute('aria-current', 'true');
+        var text = span();
+        text.appendChild(span('list-group-title', r[0]));
+        text.appendChild(span('list-group-desc', r[1]));
+        li.appendChild(text);
+        li.appendChild(span('list-group-end', r[2]));
+        list.appendChild(li);
+      });
+    }
+    /* J and K move the current row */
+    function move(step) {
+      var items = [].slice.call(list.children);
+      var at = items.findIndex(function (li) { return li.hasAttribute('aria-current'); });
+      var to = Math.min(items.length - 1, Math.max(0, at + step));
+      items[at].removeAttribute('aria-current');
+      items[to].setAttribute('aria-current', 'true');
+    }
+
+    var shortcuts = WebziconUI.shortcuts.init({
+      hotkeys: ['?', 'Ctrl+/'],
+      filter: true,
+      groups: [
+        { title: 'Navigation', shortcuts: [
+          { keys: 'G then O', description: 'Go to orders', run: function () { show('Orders', ORDERS); } },
+          { keys: 'G then C', description: 'Go to customers', run: function () { show('Customers', CUSTOMERS); } },
+          { keys: 'J', description: 'Next in the list', run: function () { move(1); } },
+          { keys: 'K', description: 'Previous in the list', run: function () { move(-1); } },
+        ] },
+        { title: 'Orders', shortcuts: [
+          { keys: 'N', description: 'Start a new order', run: function () {
+            WebziconUI.toast.show('New order WZ-2026-00' + (next++) + ' started.', { variant: 'success' });
+          } },
+          { keys: '/', description: 'Search the list', run: function () { search.focus(); } },
+        ] },
+        { title: 'Help', shortcuts: [
+          { keys: '?', description: 'Show this reference' },
+          { keys: ['Ctrl', '/'], description: 'Show this reference from a field' },
+          { keys: 'Esc', description: 'Close dialogs and menus' },
+        ] },
+      ],
+    });
+    document.getElementById('doc-sc-open').addEventListener('click', function () { shortcuts.open(); });
+
+    /* the switch: single-key shortcuts on or off, as the one in the reference */
+    var single = document.getElementById('doc-sc-single');
+    var out = document.getElementById('doc-sc-single-out');
+    function says() {
+      single.checked = shortcuts.singleKeys();
+      out.textContent = single.checked ? 'On: N starts a new order.' : 'Off: N does nothing, and Ctrl+/ still opens the reference.';
+    }
+    single.addEventListener('change', function () { shortcuts.singleKeys(single.checked); says(); });
+    /* the reference's own switch may have changed it */
+    document.addEventListener('webzicon:modal-close', says);
+    says();
+
+    /* this page's shortcuts end when you leave it for another page */
+    document.addEventListener('keydown', function leave() {
+      if (desk.isConnected) return;
+      shortcuts.destroy();
+      document.removeEventListener('keydown', leave, true);
+    }, true);
+  });
+</script>

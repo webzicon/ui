@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Empty and error states, a Webzicon UI 1.0.0 page template. Put webzicon-ui.css,
+       theme.js and webzicon-ui.js beside this file, or change the three paths. -->
+  <title>Empty and error states</title>
+  <meta name="description" content="The five ways a panel shows no data — nothing yet, nothing matched, failed to load, still loading, no access — each with an action that works.">
+  <link rel="stylesheet" href="webzicon-ui.css">
+  <script src="theme.js"></script>
+</head>
+<body class="app-shell">
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="shell-header navbar">
+    <a class="navbar-brand" href="#main">Order Desk</a>
+    <div class="navbar-end">
+      <div class="theme-switch theme-switch-compact" role="radiogroup" aria-label="Theme" data-theme-switch>
+        <label class="theme-switch-option"><input type="radio" value="system"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25" /></svg><span class="theme-switch-label">System</span></label>
+        <label class="theme-switch-option"><input type="radio" value="light"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" /></svg><span class="theme-switch-label">Light</span></label>
+        <label class="theme-switch-option"><input type="radio" value="dark"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" /></svg><span class="theme-switch-label">Dark</span></label>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell-workspace" id="main" tabindex="-1">
+    <div style="padding:var(--space-6) clamp(var(--space-4), 3vw, var(--space-12));">
+      <div class="page-header">
+        <div>
+          <h1 class="page-header-title">Good morning, Maria</h1>
+          <div class="page-header-meta">
+            <span>Thursday, November 19, 2026</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- A panel can show no data for different reasons, and each needs
+           different words: nothing exists yet, a filter hid everything,
+           loading failed, it is still loading, or this person may not see it.
+           Showing a failure as "No results" tells people their data is gone,
+           and showing missing access as an empty list tells them there is
+           nothing to find, so the states are kept apart. Every action here
+           works: clear the filters, retry the payments, reload the activity,
+           or ask for access. -->
+      <div class="stack">
+        <!-- a problem that reaches past one panel belongs in the page -->
+        <div class="alert alert-warning" role="status">
+          <div><strong>Payments are running slowly today.</strong> Orders still save, but payment totals may be a few minutes behind.</div>
+        </div>
+
+        <!-- the panels set the library's knobs once, here: up to three
+             across, and a tighter empty state than a full page needs -->
+        <div class="auto-grid" id="ws-grid" style="--auto-grid-min:18rem;--auto-grid-max-columns:3;--empty-state-padding:var(--space-3) var(--space-4);">
+
+          <!-- 1. Nothing yet: say what will appear, and offer the action that puts it there -->
+          <section class="card" aria-labelledby="ws-saved">
+            <div class="card-header"><h2 id="ws-saved" class="card-title">Saved searches</h2></div>
+            <div class="empty-state">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" /></svg>
+              <div class="empty-title">No saved searches yet</div>
+              <div class="empty-description">Save a search from the order list and it appears here, one click away.</div>
+              <div class="empty-actions"><a class="btn btn-primary" href="records.html">Go to orders</a></div>
+            </div>
+          </section>
+
+          <!-- 2. Nothing matched: name the filters, offer to loosen them, never "create one" -->
+          <section class="card" id="ws-orders" aria-labelledby="ws-match">
+            <div class="card-header cluster" style="justify-content:space-between;">
+              <h2 id="ws-match" class="card-title">Orders to approve</h2>
+              <span class="badge badge-gray" data-filters>Southwest · This week</span>
+            </div>
+            <div class="empty-state" data-state="empty">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
+              <div class="empty-title">No orders match these filters</div>
+              <div class="empty-description">Nothing in the Southwest is waiting for approval this week. Try every region, or the whole month.</div>
+              <div class="empty-actions"><button type="button" class="btn btn-outline" data-action="clear">Clear filters</button></div>
+            </div>
+            <div class="card-body stack-sm hidden" data-state="list">
+              <ul class="list-group list-group-chevron">
+                <li><a class="list-group-item" href="records.html"><span><span class="list-group-title">WZ-2026-0046 · Bishop, Daniel</span><span class="list-group-desc">Northeast · Nov 18</span></span><span class="list-group-end">$86.50</span></a></li>
+                <li><a class="list-group-item" href="records.html"><span><span class="list-group-title">WZ-2026-0045 · Chowdhury, Sana</span><span class="list-group-desc">Central · Nov 17</span></span><span class="list-group-end"><span class="badge badge-amber badge-sm">On hold</span>$412.99</span></a></li>
+              </ul>
+              <p class="form-help">Every region, this month. <button type="button" class="btn btn-link" data-action="restore">Restore filters</button></p>
+            </div>
+            <p class="sr-only" role="status" data-status></p>
+          </section>
+
+          <!-- 3. Failed to load: say so, reassure, offer a retry. People see a
+               short reference; the copy button carries the full detail for a
+               support request. -->
+          <section class="card" id="ws-payments" aria-labelledby="ws-pay">
+            <div class="card-header"><h2 id="ws-pay" class="card-title">Recent payments</h2></div>
+            <div class="empty-state empty-state-danger" data-state="error">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" /></svg>
+              <div class="empty-title">We could not load recent payments</div>
+              <div class="empty-description" data-why>The payment service did not answer in time. Your payments are safe; this is a problem reading them.</div>
+              <div class="empty-detail">Reference <span data-ref>PAY-7F3A21</span> <button type="button" class="btn-icon btn-sm" data-copy="TimeoutError: GET /api/payments took longer than 30s (reference PAY-7F3A21)" aria-label="Copy the error details"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+              <div class="empty-actions"><button type="button" class="btn btn-primary" data-action="retry">Try again</button></div>
+            </div>
+            <div class="card-body stack-sm hidden" data-state="loading" tabindex="-1" aria-busy="true">
+              <div class="skeleton skeleton-text" aria-hidden="true"></div>
+              <div class="skeleton skeleton-text" aria-hidden="true" style="width:85%;"></div>
+              <div class="skeleton skeleton-text" aria-hidden="true" style="width:70%;"></div>
+            </div>
+            <div class="card-body hidden" data-state="list" tabindex="-1">
+              <div class="table-container">
+                <table class="table">
+                  <thead><tr><th scope="col">Customer</th><th scope="col">Received</th><th scope="col" class="table-num">Amount</th></tr></thead>
+                  <tbody>
+                    <tr><td>Ahmed, Leila</td><td>Today, 8:12 AM</td><td class="table-num">$1,240.00</td></tr>
+                    <tr><td>Delgado, Rosa</td><td>Nov 17</td><td class="table-num">$2,075.00</td></tr>
+                    <tr><td>Fischer, Lena</td><td>Nov 16</td><td class="table-num">$318.40</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="sr-only" role="status" data-status></p>
+          </section>
+
+          <!-- 4. Still loading: skeletons shaped like what is coming, so the
+               panel never claims to be empty before it knows -->
+          <section class="card" id="ws-activity" aria-labelledby="ws-loading">
+            <div class="card-header cluster" style="justify-content:space-between;">
+              <h2 id="ws-loading" class="card-title">Team activity</h2>
+              <button type="button" class="btn btn-ghost btn-sm" data-action="reload">Reload</button>
+            </div>
+            <div class="card-body stack" data-state="loading" aria-busy="true">
+              <div class="cluster-sm" aria-hidden="true" style="flex-wrap:nowrap;"><div class="skeleton skeleton-avatar"></div><div class="stack-sm" style="flex:1;"><div class="skeleton skeleton-text" style="width:90%;"></div><div class="skeleton skeleton-text" style="width:40%;"></div></div></div>
+              <div class="cluster-sm" aria-hidden="true" style="flex-wrap:nowrap;"><div class="skeleton skeleton-avatar"></div><div class="stack-sm" style="flex:1;"><div class="skeleton skeleton-text" style="width:75%;"></div><div class="skeleton skeleton-text" style="width:35%;"></div></div></div>
+              <div class="cluster-sm" aria-hidden="true" style="flex-wrap:nowrap;"><div class="skeleton skeleton-avatar"></div><div class="stack-sm" style="flex:1;"><div class="skeleton skeleton-text" style="width:85%;"></div><div class="skeleton skeleton-text" style="width:45%;"></div></div></div>
+            </div>
+            <ul class="list-group list-group-flush hidden" data-state="list">
+              <li class="list-group-item"><span class="avatar" aria-hidden="true"><img src="/images/people/dana-mitchell.webp" alt=""></span><span><span class="list-group-title">Dana Mitchell shipped WZ-2026-0042</span><span class="list-group-desc">Task board · 12 minutes ago</span></span></li>
+              <li class="list-group-item"><span class="avatar" aria-hidden="true"><img src="/images/people/kim-lee.webp" alt=""></span><span><span class="list-group-title">Kim Lee started a credit review</span><span class="list-group-desc">Delgado, Rosa · 40 minutes ago</span></span></li>
+              <li class="list-group-item"><span class="avatar" aria-hidden="true">TB</span><span><span class="list-group-title">Thomas Brennan held WZ-2026-0045</span><span class="list-group-desc">Orders · 2 hours ago</span></span></li>
+            </ul>
+            <p class="sr-only" role="status" data-status>Loading team activity</p>
+          </section>
+
+          <!-- 5. No access: the data exists, but not for this person. Name
+               who can grant it and offer to ask, never show an empty list. -->
+          <section class="card" id="ws-access" aria-labelledby="ws-payroll">
+            <div class="card-header"><h2 id="ws-payroll" class="card-title">Payroll reports</h2></div>
+            <div class="empty-state">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" /></svg>
+              <div class="empty-title">You don't have access to payroll reports</div>
+              <div class="empty-description" data-why>Payroll reports are limited to the finance team. Ask Alex Morgan, your administrator, for access.</div>
+              <div class="empty-actions"><button type="button" class="btn btn-outline" data-action="request">Request access</button></div>
+            </div>
+            <p class="sr-only" role="status" data-status></p>
+          </section>
+        </div>
+      </div>
+
+      <script>
+        /* Each panel swaps between its states by showing one part and hiding
+           the others; nothing is built from strings. The part that appears
+           fades in (opacity and a small slide, instant under reduced motion),
+           focus moves to something sensible when the focused button goes
+           away, and each panel's status line tells screen reader users what
+           changed. A real application would fetch the data; this page waits
+           a moment instead. */
+        (function () {
+          var root = document.documentElement;
+          function reduced() {
+            var m = root.getAttribute('data-motion');
+            if (m === 'reduced') return true;
+            if (m === 'full') return false;
+            return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          }
+          function panel(id) {
+            var el = document.getElementById(id);
+            return {
+              el: el,
+              part: function (name) { return el.querySelector('[data-state="' + name + '"]'); },
+              say: function (text) { el.querySelector('[data-status]').textContent = text; },
+              show: function (name) {
+                var next = null;
+                el.querySelectorAll('[data-state]').forEach(function (part) {
+                  var on = part.getAttribute('data-state') === name;
+                  part.classList.toggle('hidden', !on);
+                  if (on) next = part;
+                });
+                if (next && !reduced()) {
+                  var style = getComputedStyle(root);
+                  next.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], {
+                    duration: parseFloat(style.getPropertyValue('--duration-base')) || 0,
+                    easing: style.getPropertyValue('--ease-out').trim() || 'ease-out',
+                  });
+                }
+                return next;
+              },
+            };
+          }
+          function clock() {
+            return new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+          }
+
+          /* 2. clearing the filters shows what they were hiding */
+          var orders = panel('ws-orders');
+          var filters = orders.el.querySelector('[data-filters]');
+          orders.el.addEventListener('click', function (e) {
+            var btn = e.target.closest('[data-action]');
+            if (!btn) return;
+            if (btn.getAttribute('data-action') === 'clear') {
+              filters.textContent = 'All regions · This month';
+              orders.show('list').querySelector('a').focus();
+              orders.say('Filters cleared. 2 orders are waiting for approval.');
+            } else if (btn.getAttribute('data-action') === 'restore') {
+              filters.textContent = 'Southwest · This week';
+              orders.show('empty').querySelector('[data-action="clear"]').focus();
+              orders.say('Filters restored. No orders match them.');
+            }
+          });
+
+          /* 3. the first retry fails again with a new reference; the second
+             one works */
+          var payments = panel('ws-payments');
+          var tries = 0;
+          payments.el.addEventListener('click', function (e) {
+            if (!e.target.closest('[data-action="retry"]')) return;
+            tries += 1;
+            payments.show('loading').focus();
+            payments.say('Trying again to load recent payments.');
+            setTimeout(function () {
+              if (tries === 1) {
+                var ref = 'PAY-8B2E04';
+                var error = payments.part('error');
+                error.querySelector('[data-why]').textContent = 'Still no answer when we tried again at ' + clock()
+                  + '. Your payments are safe; try again in a moment.';
+                error.querySelector('[data-ref]').textContent = ref;
+                error.querySelector('[data-copy]').setAttribute('data-copy',
+                  'TimeoutError: GET /api/payments took longer than 30s (reference ' + ref + ')');
+                payments.show('error').querySelector('[data-action="retry"]').focus();
+                payments.say('Recent payments still could not be loaded. Reference ' + ref + '.');
+              } else {
+                payments.show('list').focus();
+                payments.say('Recent payments loaded: 3 payments.');
+              }
+            }, 1200);
+          });
+
+          /* 4. the activity arrives after a moment; Reload plays it again */
+          var activity = panel('ws-activity');
+          var reload = activity.el.querySelector('[data-action="reload"]');
+          function load(wait) {
+            activity.show('loading');
+            activity.say('Loading team activity');
+            reload.setAttribute('aria-disabled', 'true');
+            setTimeout(function () {
+              activity.show('list');
+              activity.say('Team activity loaded: 3 updates.');
+              reload.removeAttribute('aria-disabled');
+            }, wait);
+          }
+          reload.addEventListener('click', function () {
+            if (reload.getAttribute('aria-disabled') !== 'true') load(1500);
+          });
+          load(2500);
+
+          /* 5. asking for access; the button stays focusable and says what happened */
+          var access = panel('ws-access');
+          var ask = access.el.querySelector('[data-action="request"]');
+          ask.addEventListener('click', function () {
+            if (ask.getAttribute('aria-disabled') === 'true') return;
+            ask.setAttribute('aria-disabled', 'true');
+            ask.textContent = 'Request sent';
+            access.el.querySelector('[data-why]').textContent = 'We asked Alex Morgan to give you access to payroll reports. You will get an email when it is granted.';
+            access.say('Request sent to Alex Morgan.');
+          });
+        })();
+      </script>
+    </div>
+  </main>
+
+  <script src="webzicon-ui.js"></script>
+</body>
+</html>

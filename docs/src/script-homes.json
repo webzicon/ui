@@ -1,0 +1,18 @@
+{
+  "$description": "Owners for the script hooks and WebziconUI functions the docs build finds in live examples (build/docs.mjs). The line under each page title, and the page's JavaScript reference, count only what the page's own component owns. A hook normally belongs to the component page whose examples use it most. Pin it here, to one page or several, when that guess is wrong (a demo raises toasts more often than the Toasts page does), when two pages tie, or when the behavior really is part of several components (dismiss buttons on alerts, callouts, banners and filter chips).",
+  "owners": {
+    "WebziconUI.toast": ["toasts"],
+    "data-font-size-control": ["font-size", "typography"],
+    "data-font-control": ["typography"],
+    "data-density-control": ["density"],
+    "data-motion-switch": ["themes"],
+    "data-theme-switch": ["themes"],
+    "data-theme-cycle": ["themes"],
+    "data-wz-dismiss": ["alerts", "callout", "site-banner", "filter-bar"],
+    "data-wz-toggle": ["buttons", "filter-bar", "toolbar"],
+    "data-segmented": ["button-group", "toolbar"],
+    "data-beam-follow": ["border-beam", "dividers"],
+    "data-drag-list": ["drag-and-drop", "board"],
+    "data-selectable": ["tables"]
+  }
+}

@@ -1,0 +1,128 @@
+<section id="font-size" class="doc-section">
+  <h2 class="doc-section-title">Font-Size Control</h2>
+  <p class="doc-section-desc">A text size preference with three steps: Normal, Large at 112.5 percent and Extra large at 125 percent. It is remembered on the device like the theme and applied before the first paint. Every size in the library is in rem, so changing the root size scales the whole interface: buttons, fields, padding, icons and gaps grow with the words.</p>
+  <p class="doc-section-desc">That is what separates it from making one paragraph's text bigger. Text that grows inside a box that does not is text that spills out.</p>
+
+  <div id="fs-try" class="doc-subsection">
+    <h2 class="doc-subsection-title">An icon-only button for the header</h2>
+    <p class="doc-section-desc">The most compact form is a small button showing a small A beside a large one, which opens a menu of the three sizes, each with its A drawn at that size. It fits in a header beside the theme switch, where people look for display settings. Pick a size and the whole page changes; the numbers below are measured from the page each time.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: this changes the whole page</span></div>
+      <div class="doc-example-preview">
+        <div class="stack">
+          <div class="doc-fs-bar">
+            <span class="doc-fs-brand">Order Desk</span>
+            <div class="menu" data-menu>
+              <button type="button" class="btn-icon menu-trigger" aria-label="Text size"
+                      data-tooltip-title="Text size" data-tooltip="Make the text larger or smaller, remembered on this device">
+                <span class="text-size-glyph" aria-hidden="true"><span>A</span><span>A</span></span>
+              </button>
+              <div class="menu-list hidden" role="menu" aria-label="Text size" data-font-size-control>
+                <button type="button" class="menu-item" data-menu-radio="text-size" data-menu-close data-value="normal"><span class="text-size-sample text-size-sample-normal" aria-hidden="true">A</span><span class="menu-label">Normal</span></button>
+                <button type="button" class="menu-item" data-menu-radio="text-size" data-menu-close data-value="large"><span class="text-size-sample text-size-sample-large" aria-hidden="true">A</span><span class="menu-label">Large</span></button>
+                <button type="button" class="menu-item" data-menu-radio="text-size" data-menu-close data-value="xl"><span class="text-size-sample text-size-sample-extra-large" aria-hidden="true">A</span><span class="menu-label">Extra large</span></button>
+              </div>
+            </div>
+          </div>
+          <dl class="doc-fs-readout" id="doc-fs-readout" aria-live="polite">
+            <dt>Text size</dt><dd data-fs="name"></dd>
+            <dt>Root size</dt><dd data-fs="root"></dd>
+            <dt>Body text</dt><dd data-fs="body"></dd>
+            <dt>Button height</dt><dd data-fs="button"></dd>
+            <dt>Field height</dt><dd data-fs="field"></dd>
+          </dl>
+          <div class="doc-fs-probe" aria-hidden="true" inert><button type="button" class="btn btn-primary" tabindex="-1">Save</button><input class="form-input" tabindex="-1" aria-label="probe"></div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <p class="doc-section-desc">The button is a <code>.btn-icon</code> holding a <code>.text-size-glyph</code>, with a label and a tooltip, because an icon alone does not say what it does. The menu's items are radio items (<code>data-menu-radio</code>) carrying <code>data-value</code>, so the menu announces the current size and marks it, and <code>data-font-size-control</code> on the list applies the choice. Each item's A is a <code>.text-size-sample</code> at that step.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="fs-segmented" class="doc-subsection">
+      <h2 class="doc-subsection-title">A segmented control</h2>
+      <p class="doc-section-desc">On a settings page, show the three sizes at once with a segmented control. It takes <code>data-font-size-control</code> the same way and stays in step with the header button.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: this changes the whole page</span></div>
+        <div class="doc-example-preview">
+          <div class="stack-xs">
+            <span class="form-label" id="doc-fs-seg-label">Text size</span>
+            <div class="segmented doc-fs-seg" role="radiogroup" aria-labelledby="doc-fs-seg-label" data-font-size-control>
+              <label class="segmented-option"><input type="radio" value="normal"><span class="segmented-label">Normal</span></label>
+              <label class="segmented-option"><input type="radio" value="large"><span class="segmented-label">Large</span></label>
+              <label class="segmented-option"><input type="radio" value="xl"><span class="segmented-label">Extra large</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+    <div id="fs-select" class="doc-subsection">
+      <h2 class="doc-subsection-title">A select</h2>
+      <p class="doc-section-desc">A labeled select works too, for a form full of settings. All three forms read and set the same preference, so any mix of them on one page agrees.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: this changes the whole page</span></div>
+        <div class="doc-example-preview">
+          <div class="form-group doc-fs-select">
+            <label class="form-label" for="doc-fs">Text size</label>
+            <select id="doc-fs" class="form-select" data-font-size-control>
+              <option value="normal">Normal</option>
+              <option value="large">Large</option>
+              <option value="xl">Extra large</option>
+            </select>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="fs-script" class="doc-subsection">
+    <h2 class="doc-subsection-title">The preference from script</h2>
+    <p class="doc-section-desc"><code>theme.js</code> stores the choice under <code>webzicon-ui-font-size</code> and sets <code>data-font-size</code> on <code>&lt;html&gt;</code> before the page draws, so nobody sees a flash of the small size. <code>webzicon-ui.js</code> wires the controls. For a reading font beside the size, see <a href="typography.html#typ-choose">Typography</a>.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Reading and following it</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep" data-code-language="js">WebziconTheme.setFontSize('large');   // 'normal' | 'large' | 'xl'
+WebziconTheme.currentFontSize();      // the size in use
+
+document.addEventListener('webzicon:theme-change', (e) =&gt; {
+    redrawChart(e.detail.fontSize);   // labels drawn in a canvas follow
+});</pre></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="fs-zoom" class="doc-subsection">
+      <h2 class="doc-subsection-title">It works beside browser zoom</h2>
+      <p class="doc-section-desc">Browser zoom already exists and works everywhere, so this control adds to it rather than replacing it. Zoom scales everything, including the layout: at 200 percent a three-column page becomes one column with a lot of scrolling. This control grows the type and the controls while the layout keeps its shape.</p>
+      <p class="doc-section-desc">Both must keep working. Test at 200 percent zoom and at Extra large, and check that nothing is cut off, overlapping or scrolling sideways. Reflow at that zoom is a WCAG requirement in its own right.</p>
+    </div>
+    <div id="fs-a11y" class="doc-subsection">
+      <h2 class="doc-subsection-title">Accessibility</h2>
+      <p class="doc-section-desc">It works because the library uses rem throughout. A component with a pixel height, or a box with a fixed pixel width holding text, is what breaks: the text grows and the box does not. If you add a component, size it in rem so it grows with everything else.</p>
+      <p class="doc-section-desc">Applying the choice before the first paint matters more than it sounds. Someone who needs large text should never see the small version first, because that is the moment they cannot read the page. And put the control where people who need it will find it, in the header or the footer, not deep in a settings page they would have to read at the size they are struggling with.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var NAMES = { normal: 'Normal', large: 'Large (112.5%)', xl: 'Extra large (125%)' };
+    var out = document.getElementById('doc-fs-readout');
+    var probe = document.querySelector('.doc-fs-probe');
+    function read() {
+      var size = window.WebziconTheme ? window.WebziconTheme.currentFontSize() : 'normal';
+      var px = function (el, prop) { return Math.round(parseFloat(getComputedStyle(el)[prop]) * 10) / 10 + 'px'; };
+      var set = function (key, value) { out.querySelector('[data-fs="' + key + '"]').textContent = value; };
+      set('name', NAMES[size] || size);
+      set('root', px(document.documentElement, 'fontSize'));
+      set('body', px(document.body, 'fontSize'));
+      set('button', Math.round(probe.querySelector('.btn').getBoundingClientRect().height) + 'px');
+      set('field', Math.round(probe.querySelector('.form-input').getBoundingClientRect().height) + 'px');
+    }
+    read();
+    document.addEventListener('webzicon:theme-change', read);
+    WebziconDocs.leave(function () { document.removeEventListener('webzicon:theme-change', read); });
+  });
+</script>

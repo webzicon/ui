@@ -1,0 +1,190 @@
+<section id="page-header" class="doc-section">
+  <h2 class="doc-section-title">Page Header</h2>
+  <p class="doc-section-desc">The band at the top of a content page holds the heading, the details that qualify it, and the actions that apply to the whole page. It answers the two questions someone has on arrival: what am I looking at, and what can I do with it. Keep it to that. A page header that grows filters, tabs and a search box has become a toolbar with a title in it.</p>
+
+  <div id="page-header-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a page header at the top of each content page to hold the page's <code>&lt;h1&gt;</code>, a short meta line, and the actions that apply to the whole page. Use one per page, and use <code>.section-header</code> for the smaller headings of panels inside it.</p>
+    <p class="doc-section-desc">Controls that change what a list shows belong in a <a href="filter-bar.html">filter bar</a> above that list, and a strip of editing or view controls belongs in a <a href="toolbar.html">toolbar</a>. What must be reachable from every screen, such as the account and a search, belongs in the <a href="top-bar.html">top bar</a>, and the trail back up belongs in a <a href="breadcrumb.html">breadcrumb</a> inside the header.</p>
+  </div>
+
+  <div id="ph-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Structure</h2>
+    <p class="doc-section-desc">A page header has two children and no more: a block holding the title and its meta line, and <code>.page-header-actions</code>. The header lays them out as a row with one at each end, so anything else placed directly inside ends up beside the title rather than above or below it.</p>
+    <p class="doc-section-desc">The title scales with the width it has, from the <code>--text-xl</code> size on a phone to <code>--text-3xl</code> on a large monitor. It measures the nearest container that sets <code>container-type</code>, or the window when there is none, so a header in a narrow panel gets a phone-sized title. To keep one size everywhere, set <code>--page-header-title-size</code> in your stylesheet, for example <code>--page-header-title-size: var(--text-2xl)</code>.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">A list page</span></div>
+      <div class="doc-example-preview">
+        <div class="page-header">
+          <div>
+            <h3 class="page-header-title">Orders</h3>
+            <div class="page-header-meta"><span class="badge badge-blue">238 orders</span><span>Updated 5 minutes ago</span></div>
+          </div>
+          <div class="page-header-actions">
+            <button type="button" class="btn btn-primary">New order</button>
+            <button type="button" class="btn btn-outline">Export</button>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="ph-meta" class="doc-subsection">
+    <h2 class="doc-subsection-title">The meta line</h2>
+    <p class="doc-section-desc"><code>.page-header-meta</code> holds the facts that qualify the title, such as a status, a count, when it last changed, or who it belongs to. Put there what a person would otherwise have to hunt for, and leave out anything they can see further down. A meta line that repeats the first paragraph is a line of noise above the content.</p>
+    <p class="doc-section-desc">A dot separates plain facts, so "Rosa Delgado" and "Northeast region" don't read as one phrase. A badge is set apart by its own shape, so it gets no dot on either side. The dots sit in the gaps between facts, so when the line wraps on a phone, the new line starts with a fact rather than a dot. Screen readers skip the dots.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">A record page with several facts</span></div>
+      <div class="doc-example-preview">
+        <div class="page-header">
+          <div>
+            <h3 class="page-header-title">Order WZ-2026-0044</h3>
+            <div class="page-header-meta" id="ph-meta-line">
+              <span class="badge badge-amber badge-dot">Awaiting approval</span>
+              <span>Rosa Delgado</span>
+              <span>Northeast region</span>
+              <span>Placed August 14, 2026</span>
+              <span>$1,284.50</span>
+            </div>
+          </div>
+          <div class="page-header-actions">
+            <button type="button" class="btn btn-primary">Approve</button>
+            <button type="button" class="btn btn-outline">Print</button>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="ph-breadcrumb" class="doc-subsection">
+    <h2 class="doc-subsection-title">With a breadcrumb</h2>
+    <p class="doc-section-desc">A page below the top level usually carries a <a href="breadcrumb.html">breadcrumb</a> so people can step back up. It goes inside the title block, above the heading, so it stays with the title when the actions wrap below it. The breadcrumb's last step names the current page, and the heading repeats it in full.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">A customer page with a breadcrumb</span></div>
+      <div class="doc-example-preview">
+        <div class="page-header">
+          <div>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <ol>
+                <li><a href="#ph-breadcrumb">Customers</a></li>
+                <li aria-current="page">Daniel Bishop</li>
+              </ol>
+            </nav>
+            <h3 class="page-header-title">Daniel Bishop</h3>
+            <div class="page-header-meta"><span>Customer since 2021</span><span>14 orders</span><span>Last order WZ-2026-0046</span></div>
+          </div>
+          <div class="page-header-actions">
+            <button type="button" class="btn btn-primary">New order</button>
+            <button type="button" class="btn btn-outline">Edit details</button>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="ph-actions" class="doc-subsection">
+    <h2 class="doc-subsection-title">Actions</h2>
+    <p class="doc-section-desc">Give the header one primary action, and only one. The header is where someone looks for the main thing the page is for, and two primary buttons are a page that hasn't decided. Beyond about three actions, move the rest behind an <a href="menu.html">action menu</a> rather than growing the row. Keep destructive actions out of the row entirely, because a Delete button beside Save in a fixed position gets pressed by muscle memory eventually.</p>
+    <p class="doc-section-desc">When the screen is too narrow for the title and the actions on one line, the actions wrap below the title. When even that line is too short for all of them, the buttons wrap among themselves rather than running past the edge. That's why the primary action comes first in the markup: it stays first in the tab order and first on the wrapped line, on the smallest screen as much as the largest. The example shows the same header at full width and in a column about as narrow as a phone.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">The same header at full width and in a phone-width column</span></div>
+      <div class="doc-example-preview">
+        <div class="stack-lg">
+          <p class="doc-phone-label">At full width</p>
+          <div class="page-header">
+            <div>
+              <h3 class="page-header-title">Customers</h3>
+              <div class="page-header-meta"><span>1,204 customers</span><span>36 new this month</span></div>
+            </div>
+            <div class="page-header-actions">
+              <button type="button" class="btn btn-primary">Add a customer</button>
+              <button type="button" class="btn btn-outline">Import</button>
+              <div class="menu" data-menu>
+                <button type="button" class="btn btn-outline menu-trigger">More</button>
+                <div class="menu-list hidden">
+                  <button type="button" class="menu-item">Export as CSV</button>
+                  <button type="button" class="menu-item">Print the list</button>
+                  <div class="menu-separator"></div>
+                  <button type="button" class="menu-item menu-item-danger">Archive inactive customers</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="doc-phone-label">In a 20rem column, about the width of a phone</p>
+          <div class="doc-phone-frame">
+            <div class="page-header" id="ph-phone">
+              <div>
+                <h3 class="page-header-title">Customers</h3>
+                <div class="page-header-meta"><span>1,204 customers</span><span>36 new this month</span></div>
+              </div>
+              <div class="page-header-actions" id="ph-phone-actions">
+                <button type="button" class="btn btn-primary">Add a customer</button>
+                <button type="button" class="btn btn-outline">Import</button>
+                <div class="menu" data-menu>
+                  <button type="button" class="btn btn-outline menu-trigger">More</button>
+                  <div class="menu-list hidden">
+                    <button type="button" class="menu-item">Export as CSV</button>
+                    <button type="button" class="menu-item">Print the list</button>
+                    <div class="menu-separator"></div>
+                    <button type="button" class="menu-item menu-item-danger">Archive inactive customers</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <p class="doc-section-desc">The page header itself needs no JavaScript. The More button in this example is an <a href="menu.html">action menu</a>, which has its own page and needs <code>webzicon-ui.js</code>.</p>
+  </div>
+
+  <div id="ph-section" class="doc-subsection">
+    <h2 class="doc-subsection-title">Section headers</h2>
+    <p class="doc-section-desc">A page has one page header, but it often holds several panels that each need a heading with buttons beside it. <code>.section-header</code> is that smaller row. It has the same three parts, <code>.section-header-title</code>, <code>.section-header-meta</code> and <code>.section-header-actions</code>, with a <code>--text-lg</code> semibold title and no rule underneath. Use whichever heading level fits your outline, usually an <code>h2</code> or <code>h3</code>. The class sets the size, and the level stays yours. The actions wrap below the title when the column gets narrow.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">A section inside a record page</span></div>
+      <div class="doc-example-preview">
+        <div class="section-header">
+          <div>
+            <h3 class="section-header-title">Documents</h3>
+            <div class="section-header-meta"><span>12 files</span><span class="badge badge-amber">2 need review</span></div>
+          </div>
+          <div class="section-header-actions">
+            <button type="button" class="btn btn-primary btn-sm">Upload</button>
+            <button type="button" class="btn btn-outline btn-sm">Request a document</button>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="ph-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The title should be the page's <code>&lt;h1&gt;</code>, one per page, and this is where it belongs. The examples here use <code>h3</code> only because they sit inside a documentation page that already has its own headings. In a real page, make it an <code>h1</code> and let the rest of the content descend from it.</p>
+    <p class="doc-section-desc">The markup puts the title block first and the actions second, which matches what you see: the title on the left and the actions on the right. Reading order and visual order agree, and that breaks the moment someone reorders them with CSS, so keep the DOM order as it is. The meta line is plain text in the reading order, so a status badge there is announced along with the title, which is the context somebody needs on arrival.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">The markup</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;div class="page-header"&gt;
+    &lt;div&gt;
+        &lt;nav class="breadcrumb" aria-label="Breadcrumb"&gt;…&lt;/nav&gt;
+        &lt;h1 class="page-header-title"&gt;Order WZ-2026-0044&lt;/h1&gt;
+        &lt;div class="page-header-meta"&gt;
+            &lt;span class="badge badge-amber badge-dot"&gt;Awaiting approval&lt;/span&gt;
+            &lt;span&gt;Rosa Delgado&lt;/span&gt;
+            &lt;span&gt;Placed August 14, 2026&lt;/span&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="page-header-actions"&gt;
+        &lt;button type="button" class="btn btn-primary"&gt;Approve&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- exactly two children: the title block and the actions --&gt;</pre></div>
+    </div>
+  </div>
+</section>

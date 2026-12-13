@@ -1,0 +1,385 @@
+<div class="doc-content" data-slug="tag-input" data-title="Tag Input">
+  <h1 class="sr-only" tabindex="-1">Tag Input — Webzicon UI documentation</h1>
+<section id="tag-input" class="doc-section">
+  <h2 class="doc-section-title">Tag Input</h2>
+  <p class="doc-requires"><span class="badge badge-blue">Requires webzicon-ui.js</span><span>Needs <code>webzicon-ui.js</code> for <code>data-tag-input</code>.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In the <a href="?page=packages#pkg-forms">Advanced form controls</a> (<code>webzicon-forms</code>) package. Some variants on this page come from <a href="?page=packages#pkg-patterns">Application patterns</a> (<code>webzicon-patterns</code>). The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">Free-form entry of several values, each becoming a removable tag. It suits answers that are a list of short things nobody can enumerate in advance: keywords on a product, labels on an order, email addresses. When the values come from a known set, a <a href="?page=multi-select">multi-select</a> is better, because it shows what is available instead of asking people to guess the vocabulary. Reach for this when the vocabulary is theirs, not yours.</p>
+
+  <div id="tag-input-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a tag input when the answer is several short values that nobody can list in advance. When the values come from a known set, a <a href="?page=multi-select">multi-select</a> shows what is available instead of making people guess, and an <a href="?page=autocomplete">autocomplete</a> suits one value from a long known list.</p>
+    <p class="doc-section-desc">Each value becomes a tag, a removable chip drawn exactly like a <a href="?page=filter-bar#fb-chips">filter chip</a>. A fixed, read-only label on a record is a <a href="?page=badges">badge</a> instead, and the <a href="?page=badges#badge-family">Badges</a> page sets badges, chips and tags side by side. For a single free-text answer, a plain <a href="?page=inputs">text input</a> is enough.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="tag-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc"><kbd>Enter</kbd> or a comma adds what has been typed, and so does leaving the field, so nothing typed is ever left behind unsent. Duplicates are ignored rather than added twice. Pasting a list separated by commas or new lines adds one tag per item. <kbd>Backspace</kbd> in an empty field removes the last tag, and every tag carries its own labeled remove button, so nothing depends on knowing the shortcut.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: type a word and press Enter, or paste "oak, brass, linen"</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <label class="form-label" for="doc-tags-kw">Search keywords</label>
+            <div class="tag-input" data-tag-input data-name="keywords" id="doc-tags-live">
+              <input class="tag-input-field" type="text" id="doc-tags-kw" placeholder="Add a keyword" aria-describedby="doc-tags-help">
+            </div>
+            <p class="form-help" id="doc-tags-help">Press Enter or type a comma after each. Would submit: <code id="doc-tags-out">(nothing yet)</code></p>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;label class="form-label" for="doc-tags-kw"&gt;Search keywords&lt;/label&gt;
+  &lt;div class="tag-input" data-tag-input data-name="keywords" id="doc-tags-live"&gt;
+    &lt;input class="tag-input-field" type="text" id="doc-tags-kw" placeholder="Add a keyword" aria-describedby="doc-tags-help"&gt;
+  &lt;/div&gt;
+  &lt;p class="form-help" id="doc-tags-help"&gt;Press Enter or type a comma after each. Would submit: &lt;code id="doc-tags-out"&gt;(nothing yet)&lt;/code&gt;&lt;/p&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+var root = document.getElementById('doc-tags-live');
+var out = document.getElementById('doc-tags-out');
+if (!root || !out) return;
+root.addEventListener('webzicon:tags-change', function () {
+  var hidden = root.querySelector('input[type="hidden"]');
+  out.textContent = hidden &amp;&amp; hidden.value ? hidden.value : '(nothing yet)';
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="tag-prefill" class="doc-subsection">
+      <h2 class="doc-subsection-title">Starting with values</h2>
+      <p class="doc-section-desc">Tags written into the markup are there when the page loads, which is how you show what was saved last time. Write each as a <code>.tag-chip</code> with its value in <code>data-value</code> and a <code>.tag-remove</code> button; they count as values from the start, so the hidden field named by <code>data-name</code> posts them even if nobody edits the list. Tags are neutral by default, and a <code>.tint-&lt;hue&gt;</code> class colors them: on one <code>.tag-chip</code>, or on the <code>.tag-input</code> to color every tag in it. The tint classes come from the patterns package.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: remove one</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields">
+            <label class="form-label" for="doc-tags-pre">Labels on WZ-2026-0051</label>
+            <div class="tag-input tint-blue" data-tag-input data-name="labels">
+              <span class="tag-chip" data-value="Gift wrap">Gift wrap<button type="button" class="tag-remove" aria-label="Remove Gift wrap"></button></span>
+              <span class="tag-chip" data-value="Fragile">Fragile<button type="button" class="tag-remove" aria-label="Remove Fragile"></button></span>
+              <input class="tag-input-field" type="text" id="doc-tags-pre" placeholder="Add a label">
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields"&gt;
+  &lt;label class="form-label" for="doc-tags-pre"&gt;Labels on WZ-2026-0051&lt;/label&gt;
+  &lt;div class="tag-input tint-blue" data-tag-input data-name="labels"&gt;
+    &lt;span class="tag-chip" data-value="Gift wrap"&gt;Gift wrap&lt;button type="button" class="tag-remove" aria-label="Remove Gift wrap"&gt;&lt;/button&gt;&lt;/span&gt;
+    &lt;span class="tag-chip" data-value="Fragile"&gt;Fragile&lt;button type="button" class="tag-remove" aria-label="Remove Fragile"&gt;&lt;/button&gt;&lt;/span&gt;
+    &lt;input class="tag-input-field" type="text" id="doc-tags-pre" placeholder="Add a label"&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('.rating-readonly[data-value]');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);
+
+const el = document.querySelector('[data-tag-input]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.tagInput.init(el);
+
+el.addEventListener('webzicon:tags-change', (event) =&gt; {
+    event.detail.tags;
+    event.detail.added;
+    event.detail.removed;
+    event.detail.controlled;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="tag-sizes" class="doc-subsection">
+      <h2 class="doc-subsection-title">Sizes</h2>
+      <p class="doc-section-desc">A tag input is at least a field's height, so it lines up with an input beside it, and grows a row at a time as tags wrap. <code>.tag-input-sm</code> and <code>.tag-input-lg</code> on the wrapper match <code>.form-input-sm</code> and <code>.form-input-lg</code>, with the tags scaled to fit.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: each size</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields stack">
+            <span class="doc-size doc-size-block"><span class="tag-input tag-input-sm" data-tag-input><span class="tag-chip" data-value="Walnut">Walnut<button type="button" class="tag-remove" aria-label="Remove Walnut"></button></span><input class="tag-input-field" type="text" aria-label="Materials, small"></span><span class="doc-size-tag">tag-input-sm</span></span>
+            <span class="doc-size doc-size-block"><span class="tag-input" data-tag-input><span class="tag-chip" data-value="Walnut">Walnut<button type="button" class="tag-remove" aria-label="Remove Walnut"></button></span><input class="tag-input-field" type="text" aria-label="Materials, default"></span><span class="doc-size-tag doc-size-default">default</span></span>
+            <span class="doc-size doc-size-block"><span class="tag-input tag-input-lg" data-tag-input><span class="tag-chip" data-value="Walnut">Walnut<button type="button" class="tag-remove" aria-label="Remove Walnut"></button></span><input class="tag-input-field" type="text" aria-label="Materials, large"></span><span class="doc-size-tag">tag-input-lg</span></span>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields stack"&gt;
+  &lt;span class="tag-input tag-input-sm" data-tag-input&gt;&lt;span class="tag-chip" data-value="Walnut"&gt;Walnut&lt;button type="button" class="tag-remove" aria-label="Remove Walnut"&gt;&lt;/button&gt;&lt;/span&gt;&lt;input class="tag-input-field" type="text" aria-label="Materials, small"&gt;&lt;/span&gt;
+  &lt;span class="tag-input" data-tag-input&gt;&lt;span class="tag-chip" data-value="Walnut"&gt;Walnut&lt;button type="button" class="tag-remove" aria-label="Remove Walnut"&gt;&lt;/button&gt;&lt;/span&gt;&lt;input class="tag-input-field" type="text" aria-label="Materials, default"&gt;&lt;/span&gt;
+  &lt;span class="tag-input tag-input-lg" data-tag-input&gt;&lt;span class="tag-chip" data-value="Walnut"&gt;Walnut&lt;button type="button" class="tag-remove" aria-label="Remove Walnut"&gt;&lt;/button&gt;&lt;/span&gt;&lt;input class="tag-input-field" type="text" aria-label="Materials, large"&gt;&lt;/span&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('.rating-readonly[data-value]');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);
+
+const el = document.querySelector('[data-tag-input]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.tagInput.init(el);
+
+el.addEventListener('webzicon:tags-change', (event) =&gt; {
+    event.detail.tags;
+    event.detail.added;
+    event.detail.removed;
+    event.detail.controlled;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="tag-states" class="doc-subsection">
+      <h2 class="doc-subsection-title">States</h2>
+      <p class="doc-section-desc"><code>aria-invalid</code> on the field draws the red border around the whole tag input; link the message with <code>aria-describedby</code>. A disabled or read-only field takes the field colors, and its tags' remove buttons are disabled with it, following the field if that changes later.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: the disabled tags cannot be removed</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-in-fields stack">
+            <div class="form-group">
+              <label class="form-label" for="doc-tags-err">Notify these addresses</label>
+              <div class="tag-input" data-tag-input>
+                <span class="tag-chip" data-value="kate.evans@example">kate.evans@example<button type="button" class="tag-remove" aria-label="Remove kate.evans@example"></button></span>
+                <input class="tag-input-field" type="text" id="doc-tags-err" aria-invalid="true" aria-describedby="doc-tags-err-msg">
+              </div>
+              <p class="form-error" id="doc-tags-err-msg">kate.evans@example is missing its ending, like .com.</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-tags-dis">Customer groups</label>
+              <div class="tag-input" data-tag-input>
+                <span class="tag-chip" data-value="Wholesale">Wholesale<button type="button" class="tag-remove" aria-label="Remove Wholesale"></button></span>
+                <span class="tag-chip" data-value="Net 30">Net 30<button type="button" class="tag-remove" aria-label="Remove Net 30"></button></span>
+                <input class="tag-input-field" type="text" id="doc-tags-dis" disabled aria-describedby="doc-tags-dis-help">
+              </div>
+              <p class="form-help" id="doc-tags-dis-help">Set by Alex Morgan for this customer.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-in-fields stack"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-tags-err"&gt;Notify these addresses&lt;/label&gt;
+    &lt;div class="tag-input" data-tag-input&gt;
+      &lt;span class="tag-chip" data-value="kate.evans@example"&gt;kate.evans@example&lt;button type="button" class="tag-remove" aria-label="Remove kate.evans@example"&gt;&lt;/button&gt;&lt;/span&gt;
+      &lt;input class="tag-input-field" type="text" id="doc-tags-err" aria-invalid="true" aria-describedby="doc-tags-err-msg"&gt;
+    &lt;/div&gt;
+    &lt;p class="form-error" id="doc-tags-err-msg"&gt;kate.evans@example is missing its ending, like .com.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="doc-tags-dis"&gt;Customer groups&lt;/label&gt;
+    &lt;div class="tag-input" data-tag-input&gt;
+      &lt;span class="tag-chip" data-value="Wholesale"&gt;Wholesale&lt;button type="button" class="tag-remove" aria-label="Remove Wholesale"&gt;&lt;/button&gt;&lt;/span&gt;
+      &lt;span class="tag-chip" data-value="Net 30"&gt;Net 30&lt;button type="button" class="tag-remove" aria-label="Remove Net 30"&gt;&lt;/button&gt;&lt;/span&gt;
+      &lt;input class="tag-input-field" type="text" id="doc-tags-dis" disabled aria-describedby="doc-tags-dis-help"&gt;
+    &lt;/div&gt;
+    &lt;p class="form-help" id="doc-tags-dis-help"&gt;Set by Alex Morgan for this customer.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('.rating-readonly[data-value]');
+// wired automatically on DOMContentLoaded; rescan a
+// container after adding markup to it later
+WebziconUI.init(el);
+
+const el = document.querySelector('[data-tag-input]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.tagInput.init(el);
+
+el.addEventListener('webzicon:tags-change', (event) =&gt; {
+    event.detail.tags;
+    event.detail.added;
+    event.detail.removed;
+    event.detail.controlled;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="tag-form" class="doc-subsection">
+      <h2 class="doc-subsection-title">Submitting the values</h2>
+      <p class="doc-section-desc">Give the wrapper a <code>data-name</code> and the library keeps a hidden field holding the values joined with commas, so an ordinary form post carries them with no JavaScript on your side. A value containing a comma cannot survive that round trip, so if yours can, listen for <code>webzicon:tags-change</code> and send the array yourself. Set <code>data-tag-commit="enter"</code> if leaving the field should not add what was typed.</p>
+      <div class="doc-callout doc-callout-info">
+        <div>A tag input accepts anything, which means it will happily collect five spellings of the same thing. If consistency matters more than freedom, use an <a href="?page=autocomplete">autocomplete</a> with <code>data-autocomplete-strict</code>, or one that offers suggestions while still allowing new entries.</div>
+      </div>
+    </div>
+
+    <div id="tag-controlled" class="doc-subsection">
+      <h2 class="doc-subsection-title">When a framework renders the tags</h2>
+      <p class="doc-section-desc">In React, Blazor or any app whose framework owns the markup, the script must not add and remove tags behind the framework's back. Write <code>data-tag-input="controlled"</code> and it stops doing so. It still handles the keys, pastes, leaving the field and the remove buttons, and still announces each change, but it only proposes: <code>webzicon:tags-change</code> carries the list as it would be in <code>detail.tags</code>, with <code>detail.added</code> or <code>detail.removed</code>, and your app renders that list, or refuses it. No hidden input is created in this mode, since your app owns the form value.</p>
+    </div>
+  </div>
+
+  <div class="doc-example">
+    <div class="doc-example-header">
+        <span class="doc-example-title">React</span>
+      </div>
+    <div class="doc-example-code visible"><pre data-sample="keep" data-code-language="javascript">// the app owns the list; the library proposes changes to it
+const [tags, setTags] = useState(['Gift wrap']);
+useEffect(() =&gt; {
+    const root = ref.current;
+    const onChange = (e) =&gt; setTags(e.detail.tags);
+    root.addEventListener('webzicon:tags-change', onChange);
+    return () =&gt; root.removeEventListener('webzicon:tags-change', onChange);
+}, []);
+
+&lt;div className="tag-input" data-tag-input="controlled" ref={ref}&gt;
+    {tags.map((t) =&gt; (
+        &lt;span key={t} className="tag-chip" data-value={t}&gt;{t}
+            &lt;button type="button" className="tag-remove" aria-label={`Remove ${t}`} /&gt;
+        &lt;/span&gt;
+    ))}
+    &lt;input className="tag-input-field" aria-label="Labels" /&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+  </div>
+
+  <div id="tag-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Adding and removing a tag is announced, which matters because both change something the person is not looking at: the tag appears beside the field they are typing in, and <kbd>Backspace</kbd> would otherwise remove one silently. Each remove button names the value it removes, so "Remove Fragile" is what gets read rather than a row of buttons all called "Remove".</p>
+    <p class="doc-section-desc">The field itself is an ordinary text input with a real label, so nothing about typing is unusual. Say in help text how to add a value, since <kbd>Enter</kbd> or a comma is a convention nobody can see. Because leaving the field adds what was typed, the most common complaint about this pattern, a value silently discarded, cannot happen here.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Attributes &amp; API</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;label class="form-label" for="labels"&gt;Labels&lt;/label&gt;
+&lt;div class="tag-input" data-tag-input data-name="labels"&gt;
+    &lt;!-- values already saved --&gt;
+    &lt;span class="tag-chip" data-value="Fragile"&gt;Fragile
+        &lt;button type="button" class="tag-remove" aria-label="Remove Fragile"&gt;&lt;/button&gt;
+    &lt;/span&gt;
+    &lt;input class="tag-input-field" type="text" id="labels"&gt;
+&lt;/div&gt;
+
+&lt;!-- sizes: class="tag-input tag-input-sm" or tag-input-lg;
+     data-tag-commit="enter": leaving the field adds nothing --&gt;
+
+el.addEventListener('webzicon:tags-change', (event) =&gt; {
+    event.detail.tags;   // ['Gift wrap', 'Fragile']
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var root = document.getElementById('doc-tags-live');
+    var out = document.getElementById('doc-tags-out');
+    if (!root || !out) return;
+    root.addEventListener('webzicon:tags-change', function () {
+      var hidden = root.querySelector('input[type="hidden"]');
+      out.textContent = hidden && hidden.value ? hidden.value : '(nothing yet)';
+    });
+  });
+</script>
+
+<section id="tag-input-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">These keys work once <code>webzicon-ui.js</code> is loaded. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Tag Input keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>,</kbd></th><td class="desc">Adds what has been typed as a tag and empties the field. A blank entry or a duplicate is ignored.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Backspace</kbd></th><td class="desc">In an empty field, removes the last tag and announces it.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">On a tag's remove button, removes that tag and moves focus back to the field.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Tab</kbd></th><td class="desc">Leaving the field adds what was typed as a tag, unless the input carries <code>data-tag-commit=&quot;enter&quot;</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="tag-input-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Tag Input classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.tag-input</code></td><td>Component</td><td class="desc">Wrapper holding the chips and the field that adds them.</td></tr>
+        <tr><td><code>.tag-chip</code></td><td>Part, inside <code>.tag-input</code></td><td class="desc"></td></tr>
+        <tr><td><code>.tag-input-field</code></td><td>Part, inside <code>.tag-input</code></td><td class="desc">Where a new value is typed; Enter or a comma commits it.</td></tr>
+        <tr><td><code>.tag-remove</code></td><td>Part, inside <code>.tag-chip</code></td><td class="desc"></td></tr>
+        <tr><td><code>.tag-input-lg</code></td><td>Modifier, with <code>.tag-input</code></td><td class="desc"></td></tr>
+        <tr><td><code>.tag-input-sm</code></td><td>Modifier, with <code>.tag-input</code></td><td class="desc"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="tag-input-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="tag-input-js-tagInput" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.tagInput</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-tag-input]');
+
+// call it yourself — after adding markup, or to drive it
+WebziconUI.tagInput.init(el);
+
+el.addEventListener('webzicon:tags-change', (event) => {
+    event.detail.tags;
+    event.detail.added;
+    event.detail.removed;
+    event.detail.controlled;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-name</code></td><td>Option</td><td class="desc">Name for the hidden field that carries the value, so the form submits one string.</td></tr>
+        <tr><td><code>data-tag-commit</code></td><td>Option</td><td class="desc">enter keeps Enter and the comma as the only ways to add a tag; by default leaving the field adds what was typed.</td></tr>
+        <tr><td><code>data-tag-input</code></td><td>Option</td><td class="desc">Turns the field into a tag input, with each accepted value becoming a chip.</td></tr>
+        <tr><td><code>data-value</code></td><td>Option</td><td class="desc">The value an item stands for when it differs from its text: a menu item's choice (such as a text size), a tree item, a filter chip, or a rating's current score.</td></tr>
+      </tbody>
+    </table>
+    <table class="doc-prop-table">
+      <thead><tr><th>Event</th><th>event.detail</th><th class="desc">When it fires</th></tr></thead>
+      <tbody>
+        <tr><td><code>webzicon:tags-change</code></td><td><code>tags</code>, <code>added</code>, <code>removed</code>, <code>controlled</code></td><td class="desc">A tag was added or removed.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/tag-input.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Tag%20Input&amp;body=Page%3A%20Tag%20Input%20(%3Fpage%3Dtag-input)%0ASource%3A%20docs%2Fsrc%2Fpages%2Ftag-input.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=rating">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Rating</span>
+      <span class="doc-pager-group">Pickers &amp; Rich Inputs</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=time-picker">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Time Picker</span>
+      <span class="doc-pager-group">Pickers &amp; Rich Inputs</span>
+    </a>
+</nav>
+</div>

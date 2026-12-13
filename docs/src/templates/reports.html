@@ -1,0 +1,112 @@
+      <div class="page-header">
+        <div>
+          <h1 class="page-header-title">Reports</h1>
+          <div class="page-header-meta">
+            <span>Grant program · figures compared with the previous period</span>
+          </div>
+        </div>
+        <div class="page-header-actions">
+          <select class="form-select" aria-label="Reporting period" style="width:12rem;">
+            <option>Last 30 days</option>
+            <option selected>This quarter</option>
+            <option>This year</option>
+            <option>Custom range…</option>
+          </select>
+          <button type="button" class="btn btn-outline">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="stack-lg">
+        <section aria-labelledby="rep-figures">
+          <h2 id="rep-figures" class="sr-only">Key figures</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:var(--space-4);">
+            <div class="stat-card card-body">
+              <div class="stat-label">Applications received</div>
+              <div class="stat-value" data-count-up>1,486</div>
+              <div class="stat-change up">+18% on last quarter</div>
+            </div>
+            <div class="stat-card card-body">
+              <div class="stat-label">Approved</div>
+              <div class="stat-value" data-count-up>612</div>
+              <div class="stat-change up">+9%</div>
+            </div>
+            <div class="stat-card card-body">
+              <div class="stat-label">Funds awarded</div>
+              <div class="stat-value" data-count-up>$2.84M</div>
+              <div class="stat-change up">+$310K</div>
+            </div>
+            <div class="stat-card card-body">
+              <div class="stat-label">Median days to decide</div>
+              <div class="stat-value" data-count-up>19</div>
+              <div class="stat-change down">-3 days</div>
+            </div>
+          </div>
+        </section>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:var(--space-6);">
+          <section class="card" aria-labelledby="rep-trend">
+            <div class="card-header"><h2 class="card-title" id="rep-trend">Applications per week</h2></div>
+            <div class="card-body">
+              <div id="rep-trend-chart"></div>
+              <p class="form-help" style="margin:var(--space-2) 0 0;">From 84 in the first week of the quarter to 141 in the last.</p>
+            </div>
+          </section>
+          <section class="card" aria-labelledby="rep-region">
+            <div class="card-header"><h2 class="card-title" id="rep-region">Awards by region</h2></div>
+            <div class="card-body"><div id="rep-region-chart"></div></div>
+          </section>
+          <section class="card" aria-labelledby="rep-outcome">
+            <div class="card-header"><h2 class="card-title" id="rep-outcome">Outcomes of decided applications</h2></div>
+            <div class="card-body"><div id="rep-outcome-chart"></div></div>
+          </section>
+        </div>
+
+        <section class="card" aria-labelledby="rep-breakdown">
+          <div class="card-header"><h2 class="card-title" id="rep-breakdown">Breakdown by program</h2></div>
+          <div class="table-container">
+            <table class="table">
+              <caption class="sr-only">Applications and awards by program this quarter</caption>
+              <thead><tr><th scope="col">Program</th><th scope="col" class="table-num">Applications</th><th scope="col" class="table-num">Approved</th><th scope="col" class="table-num">Approval rate</th><th scope="col" class="table-num">Awarded</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Community facilities</th><td class="table-num">402</td><td class="table-num">171</td><td class="table-num">43%</td><td class="table-num">$1,120,000</td></tr>
+                <tr><th scope="row">Arts and culture</th><td class="table-num">318</td><td class="table-num">142</td><td class="table-num">45%</td><td class="table-num">$486,000</td></tr>
+                <tr><th scope="row">Youth programs</th><td class="table-num">296</td><td class="table-num">131</td><td class="table-num">44%</td><td class="table-num">$604,000</td></tr>
+                <tr><th scope="row">Small business</th><td class="table-num">470</td><td class="table-num">168</td><td class="table-num">36%</td><td class="table-num">$630,000</td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row">Total</th><td class="table-num">1,486</td><td class="table-num">612</td><td class="table-num">41%</td><td class="table-num">$2,840,000</td></tr></tfoot>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <script>
+        /* The charts are drawn by webzicon-ui.js once the page has loaded; the
+           exact figures are in the text and the table beside them. */
+        document.addEventListener('DOMContentLoaded', function () {
+          var chart = window.WebziconUI && window.WebziconUI.chart;
+          if (!chart) return;
+          chart.area(document.getElementById('rep-trend-chart'), {
+            height: 120,
+            data: [84, 92, 88, 101, 97, 110, 116, 109, 124, 131, 128, 141],
+            label: 'Applications per week this quarter, rising from 84 to 141',
+          });
+          chart.bar(document.getElementById('rep-region-chart'), {
+            label: 'Funds awarded by region, in thousands of dollars',
+            data: [
+              { label: 'North', value: 910 },
+              { label: 'South', value: 740 },
+              { label: 'East', value: 655 },
+              { label: 'West', value: 535 },
+            ],
+          });
+          chart.donut(document.getElementById('rep-outcome-chart'), {
+            label: 'Outcomes of the 1,302 decided applications',
+            centerText: '1,302',
+            data: [
+              { label: 'Approved', value: 612 },
+              { label: 'Declined', value: 538 },
+              { label: 'Withdrawn', value: 152 },
+            ],
+          });
+        });
+      </script>

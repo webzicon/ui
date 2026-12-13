@@ -1,0 +1,249 @@
+<section id="spinner-progress" class="doc-section">
+  <h2 class="doc-section-title">Spinner &amp; Progress</h2>
+  <p class="doc-section-desc">Ways of saying "wait", and the choice between them is whether you know how long. A spinner means something is happening and cannot say how far along; a progress bar or ring means you can measure it. Use a measure whenever you genuinely can, because a proportion is reassuring and an endless spin is not, and never fake one with a guess: a bar that sticks at 90 per cent is worse than an honest spinner.</p>
+
+  <div id="spinner-progress-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a spinner when work is under way and you cannot say how far along it is, ideally inside the button that started it. Use a progress bar whenever you can measure the work, a ring where a bar has no room, and an indeterminate bar for the moment before the measure is known.</p>
+    <p class="doc-section-desc">When a region that already shows content is being refreshed, use a <a href="loading-overlay.html">loading overlay</a> so the old content stays readable. For a first load, where there is nothing yet to show, <a href="skeletons.html">skeletons</a> hold the layout in place. To show how far someone is through the steps of a task, use a <a href="stepper.html">stepper</a> rather than a progress bar.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="sp-spinner" class="doc-subsection">
+      <h2 class="doc-subsection-title">Spinner</h2>
+      <p class="doc-section-desc">Three sizes: <code>.spinner-sm</code> beside a short label or in a button, the default beside a line of text, <code>.spinner-lg</code> for a region. The spinner is a drawn shape with no text, so pair it with a message: visible where there is room, screen-reader-only where there is not. On a colored surface, <code>.spinner-current</code> draws it in the surrounding text color, as it already is inside a button.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">The three sizes</span></div>
+        <div class="doc-example-preview">
+          <div class="cluster doc-sp-sizes">
+            <span class="doc-size"><span class="spinner spinner-sm" role="img" aria-label="Loading, small"></span><span class="doc-size-tag">spinner-sm</span></span>
+            <span class="doc-size"><span class="spinner" role="img" aria-label="Loading"></span><span class="doc-size-tag doc-size-default">default</span></span>
+            <span class="doc-size"><span class="spinner spinner-lg" role="img" aria-label="Loading, large"></span><span class="doc-size-tag">spinner-lg</span></span>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="sp-button" class="doc-subsection">
+      <h2 class="doc-subsection-title">A button that is working</h2>
+      <p class="doc-section-desc">Set <code>aria-busy="true"</code> on a button while its action runs, and <code>aria-disabled="true"</code> (or <code>disabled</code>) so it cannot be pressed twice. A spinner in the text color takes the place of the button's leading icon, or leads the label when it has none, and the label stays where it is, so nothing jumps. Remove both attributes when the work is done, and say how it went in a <code>role="status"</code> region: <code>aria-busy</code> on a button is not announced.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: the button works for two seconds</span></div>
+        <div class="doc-example-preview">
+          <div class="cluster">
+            <button type="button" class="btn btn-primary" id="doc-sp-busy"><span class="icon icon-save" aria-hidden="true"></span>Save order</button>
+            <span role="status" class="form-help doc-sp-out" id="doc-sp-busy-status"></span>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sp-progress" class="doc-subsection">
+    <h2 class="doc-subsection-title">Progress bar</h2>
+    <p class="doc-section-desc">A track and a fill, carrying <code>role="progressbar"</code> with its value and range, and a name saying what is progressing. Set the fill with <code>--progress</code>, the same number from 0 to 100 as <code>aria-valuenow</code>: the fill scales with <code>transform</code>, so a change slides without moving any layout, and it lands at once under reduced motion. Put the name and the value above the bar in a <code>.progress-label</code>, the value in a <code>.progress-value</code>. In right-to-left text the bar fills from the right.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: upload the invoice</span></div>
+      <div class="doc-example-preview">
+        <div class="stack doc-sp-upload">
+          <div>
+            <div class="progress-label"><span id="doc-sp-label">Uploading invoice WZ-INV-2026-0042.pdf</span><span class="progress-value" id="doc-sp-value">0%</span></div>
+            <div class="progress" role="progressbar" id="doc-sp-bar" aria-labelledby="doc-sp-label" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill" style="--progress:0;"></div>
+            </div>
+          </div>
+          <div class="cluster">
+            <button type="button" class="btn btn-outline btn-sm" id="doc-sp-upload">Upload</button>
+            <span role="status" class="form-help doc-sp-out" id="doc-sp-upload-status"></span>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="sp-sizes" class="doc-subsection">
+      <h2 class="doc-subsection-title">Sizes and tones</h2>
+      <p class="doc-section-desc"><code>.progress-sm</code> suits a bar inside a list row, the default a bar under its label, and <code>.progress-lg</code> a bar that is the main thing on its card. The tones, <code>.progress-success</code>, <code>-warning</code> and <code>-danger</code>, suit a bar that reports a level rather than a task, such as a quota or a stock count, and say the level in the label as well.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Three sizes, and a level near its limit</span></div>
+        <div class="doc-example-preview">
+          <div class="stack doc-sp-upload">
+            <div class="doc-size doc-size-block"><div class="progress progress-sm" role="progressbar" aria-label="Packed today, small" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="--progress:40;"></div></div><span class="doc-size-tag">progress-sm</span></div>
+            <div class="doc-size doc-size-block"><div class="progress" role="progressbar" aria-label="Packed today" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="--progress:40;"></div></div><span class="doc-size-tag doc-size-default">default</span></div>
+            <div class="doc-size doc-size-block"><div class="progress progress-lg" role="progressbar" aria-label="Packed today, large" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="--progress:40;"></div></div><span class="doc-size-tag">progress-lg</span></div>
+            <div>
+              <div class="progress-label"><span id="doc-sp-stock">Harbor candles in stock, nearly gone</span><span class="progress-value">9 of 100</span></div>
+              <div class="progress progress-danger" role="progressbar" aria-labelledby="doc-sp-stock" aria-valuenow="9" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="--progress:9;"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="sp-indeterminate" class="doc-subsection">
+      <h2 class="doc-subsection-title">Before the measure is known</h2>
+      <p class="doc-section-desc">Add <code>.progress-indeterminate</code> and leave out <code>aria-valuenow</code> while the work has started but its size is not known yet, such as an export that first has to count its rows. A segment slides along the track, and under reduced motion it keeps sliding, slowly, as the spinner keeps turning. Switch to the measured bar as soon as you can, so the person sees how far along it is.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: prepare the export</span></div>
+        <div class="doc-example-preview">
+          <div class="stack doc-sp-upload">
+            <div>
+              <div class="progress-label"><span id="doc-sp-export-label">Export of August orders</span><span class="progress-value" id="doc-sp-export-value">Not started</span></div>
+              <div class="progress" role="progressbar" id="doc-sp-export" aria-labelledby="doc-sp-export-label" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="--progress:0;"></div></div>
+            </div>
+            <div class="cluster"><button type="button" class="btn btn-outline btn-sm" id="doc-sp-export-go">Prepare the export</button></div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sp-ring" class="doc-subsection">
+    <h2 class="doc-subsection-title">Progress ring</h2>
+    <p class="doc-section-desc"><code>.progress-ring</code> shows the same value as a ring that fills clockwise from the top, for a place a bar does not fit: a card's corner, a file in an upload list, a step on a dashboard. It takes <code>--progress</code> and the same progressbar attributes as the bar, and a <code>.progress-ring-value</code> inside shows the number. <code>.progress-ring-sm</code> has no room for the number, so give it an <code>aria-label</code> and the value beside it; <code>.progress-ring-lg</code> is the main figure of a panel. The tone classes color it, and <code>--progress-ring-size</code> and <code>--progress-ring-width</code> set any size.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: pack another order</span></div>
+      <div class="doc-example-preview">
+        <div class="stack-sm">
+          <div class="cluster doc-sp-sizes" id="doc-sp-rings">
+            <span class="doc-size"><span class="progress-ring progress-ring-sm" role="progressbar" aria-label="Orders packed today" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="--progress:40;"><span class="progress-ring-value">40%</span></span><span class="doc-size-tag">progress-ring-sm</span></span>
+            <span class="doc-size"><span class="progress-ring" role="progressbar" aria-label="Orders packed today" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="--progress:40;"><span class="progress-ring-value">40%</span></span><span class="doc-size-tag doc-size-default">default</span></span>
+            <span class="doc-size"><span class="progress-ring progress-ring-lg progress-success" role="progressbar" aria-label="Orders packed today" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="--progress:40;"><span class="progress-ring-value">40%</span></span><span class="doc-size-tag">progress-ring-lg</span></span>
+          </div>
+          <div class="cluster"><button type="button" class="btn btn-outline btn-sm" id="doc-sp-pack">Pack 6 more orders</button><span class="form-help doc-sp-out" id="doc-sp-pack-count">12 of 30 orders packed today.</span></div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="sp-timing" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to show anything at all</h2>
+    <p class="doc-section-desc">Under about a third of a second, show nothing: an indicator that flashes up and vanishes reads as a glitch and makes the interface feel less stable, not more. Past a few seconds, a spinner alone stops being enough: say what is happening and, if it will be long, roughly how long.</p>
+    <p class="doc-section-desc">Put the indicator where the change will appear rather than over the whole page. A spinner in the button that was pressed keeps the connection between the action and the wait; a full-screen overlay for a small update takes the whole page away for something local. The <a href="loading-overlay.html">loading overlay</a> covers the case where a region genuinely is being replaced.</p>
+    <div class="doc-callout doc-callout-info">
+      <div>A button that is doing something should say so and be disabled while it does. Leaving it live invites a second press, and a second press is a duplicate submission, one of the most common ways a form creates two records.</div>
+    </div>
+  </div>
+
+  <div id="sp-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The spinner beside a message is <code>aria-hidden</code>, and the message is what speaks, in a <code>role="status"</code> region so it is announced politely when it appears. The progress bar and ring are the opposite: each is a real <code>progressbar</code> with a value, so a screen reader can report the percentage on demand rather than being told each increment. Do not put either inside a live region; announce the start and the finish instead, as the upload above does.</p>
+    <p class="doc-section-desc">Under <code>prefers-reduced-motion</code> the spinner and the indeterminate bar keep moving, slowly, rather than stopping. That is a deliberate exception: a frozen spinner looks like a hung application, which is the opposite of what it is there to say. In Windows high contrast the ring is drawn in the system's highlight color.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Classes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;!-- the shape is decoration; the words are the announcement --&gt;
+&lt;span class="spinner" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span role="status"&gt;Loading orders…&lt;/span&gt;
+&lt;!-- sizes: .spinner-sm, default, .spinner-lg; .spinner-current on a colored surface --&gt;
+
+&lt;div class="progress-label"&gt;
+    &lt;span id="upload-label"&gt;Uploading invoice.pdf&lt;/span&gt;&lt;span class="progress-value"&gt;62%&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class="progress" role="progressbar" aria-labelledby="upload-label"
+     aria-valuenow="62" aria-valuemin="0" aria-valuemax="100"&gt;
+    &lt;div class="progress-fill" style="--progress:62;"&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;!-- sizes: .progress-sm, default, .progress-lg
+     tones: .progress-success .progress-warning .progress-danger
+     unknown size: .progress-indeterminate, without aria-valuenow --&gt;
+
+&lt;div class="progress-ring" role="progressbar" aria-label="Orders packed today"
+     aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="--progress:40;"&gt;
+    &lt;span class="progress-ring-value"&gt;40%&lt;/span&gt;
+&lt;/div&gt;
+&lt;!-- sizes: .progress-ring-sm (no value inside), default, .progress-ring-lg --&gt;</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var btn = document.getElementById('doc-sp-busy');
+    if (!btn) return;
+    var status = document.getElementById('doc-sp-busy-status');
+    btn.addEventListener('click', function () {
+      if (btn.getAttribute('aria-busy') === 'true') return;
+      btn.setAttribute('aria-busy', 'true');
+      btn.setAttribute('aria-disabled', 'true');
+      status.textContent = 'Saving…';
+      setTimeout(function () {
+        btn.removeAttribute('aria-busy');
+        btn.removeAttribute('aria-disabled');
+        status.textContent = 'Order saved.';
+      }, 2000);
+    });
+
+    /* a bar that moves with its value, the value in its label */
+    function setBar(bar, value, label) {
+      bar.setAttribute('aria-valuenow', String(value));
+      bar.querySelector('.progress-fill').style.setProperty('--progress', String(value));
+      if (label) label.textContent = value + '%';
+    }
+
+    /* the upload fills in steps, then says it is done */
+    var bar = document.getElementById('doc-sp-bar');
+    var value = document.getElementById('doc-sp-value');
+    var upload = document.getElementById('doc-sp-upload');
+    var upStatus = document.getElementById('doc-sp-upload-status');
+    upload.addEventListener('click', function () {
+      upload.disabled = true;
+      upStatus.textContent = 'Uploading…';
+      var at = 0;
+      setBar(bar, 0, value);
+      var tick = setInterval(function () {
+        at = Math.min(100, at + 12 + Math.round(Math.random() * 10));
+        setBar(bar, at, value);
+        if (at < 100) return;
+        clearInterval(tick);
+        upStatus.textContent = 'Invoice uploaded.';
+        upload.disabled = false;
+        upload.textContent = 'Upload again';
+      }, 300);
+    });
+
+    /* the export: no measure while it counts the rows, then a measured bar */
+    var exp = document.getElementById('doc-sp-export');
+    var expValue = document.getElementById('doc-sp-export-value');
+    var go = document.getElementById('doc-sp-export-go');
+    go.addEventListener('click', function () {
+      go.disabled = true;
+      exp.classList.add('progress-indeterminate');
+      exp.removeAttribute('aria-valuenow');
+      expValue.textContent = 'Counting orders…';
+      setTimeout(function () {
+        exp.classList.remove('progress-indeterminate');
+        var at = 0;
+        setBar(exp, 0, expValue);
+        var tick = setInterval(function () {
+          at = Math.min(100, at + 20);
+          setBar(exp, at, expValue);
+          if (at < 100) return;
+          clearInterval(tick);
+          expValue.textContent = '238 orders exported';
+          go.disabled = false;
+        }, 300);
+      }, 2000);
+    });
+
+    /* the rings: six more orders packed each time, back to the start at the end */
+    var packed = 12;
+    var count = document.getElementById('doc-sp-pack-count');
+    document.getElementById('doc-sp-pack').addEventListener('click', function () {
+      packed = packed >= 30 ? 0 : Math.min(30, packed + 6);
+      var pct = Math.round(packed / 30 * 100);
+      document.querySelectorAll('#doc-sp-rings .progress-ring').forEach(function (ring) {
+        ring.style.setProperty('--progress', String(pct));
+        ring.setAttribute('aria-valuenow', String(pct));
+        ring.querySelector('.progress-ring-value').textContent = pct + '%';
+      });
+      count.textContent = packed + ' of 30 orders packed today.';
+    });
+  });
+</script>

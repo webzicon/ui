@@ -1,0 +1,84 @@
+<div class="doc-content" data-slug="browser-support" data-title="Browser Support">
+  <h1 class="sr-only" tabindex="-1">Browser Support — Webzicon UI documentation</h1>
+
+<!-- ============================================================ -->
+<!--  BROWSER SUPPORT                                             -->
+<!-- ============================================================ -->
+<section id="browser-support" class="doc-section">
+  <h2 class="doc-section-title">Browser Support</h2>
+  <p class="doc-section-desc">The library targets current evergreen browsers: Chrome, Edge, Firefox and Safari, on desktop and on phones. Every change to the main branch, and every pull request, runs the full test suite in Chromium, Firefox and WebKit, the engines behind those browsers, so a change that works in one and breaks in another fails the build. This page says where the floor is, what happens just below it, and what the library does not support at all.</p>
+
+  <div id="browser-support-floor" class="doc-subsection">
+    <h2 class="doc-subsection-title">Minimum versions</h2>
+    <p class="doc-section-desc">The floor is set by two CSS features the library uses in load-bearing places: <code>color-mix()</code>, which derives tints and focus rings from the accent color, and <code>:has()</code>, which lets a container react to what is inside it.</p>
+    <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Minimum browser versions">
+      <table class="doc-prop-table">
+        <thead><tr><th scope="col">Browser</th><th scope="col">Minimum</th><th scope="col">Set by</th></tr></thead>
+        <tbody>
+          <tr><td>Chrome and Edge</td><td>111</td><td><code>color-mix()</code></td></tr>
+          <tr><td>Firefox</td><td>121</td><td><code>:has()</code></td></tr>
+          <tr><td>Safari, macOS and iOS</td><td>16.4</td><td><code>color-mix()</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="doc-section-desc">Below those versions nothing collapses, because both features degrade rather than break. Without <code>color-mix()</code>, a non-default accent loses its focus-ring tint and its soft background in the dark theme; the default blue states those colors directly and is unaffected. Without <code>:has()</code>, the splitter's collapse buttons stop appearing on keyboard focus. That is a real accessibility regression on those browsers, but the layout still works.</p>
+    <p class="doc-section-desc">A few properties still needed a <code>-webkit-</code> prefix at those versions: masks before Chrome and Edge 120 (every icon is a mask), <code>backdrop-filter</code> before Safari 18, and <code>user-select</code> in Safari. The sources are written in standard CSS, and the build adds exactly the prefixes the floor needs to both the readable and the minified files, so you have nothing to add.</p>
+  </div>
+
+  <div id="browser-support-enhancements" class="doc-subsection">
+    <h2 class="doc-subsection-title">Progressive enhancements</h2>
+    <p class="doc-section-desc">Some features are newer than the floor. Each one only adds to a page that already works, so a browser without it gets the same page, a little plainer. The table says what each one does and what a reader sees without it.</p>
+    <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Newer features and what happens without them">
+      <table class="doc-prop-table">
+        <thead><tr><th scope="col">Feature</th><th scope="col">Supported in</th><th scope="col">What it adds</th><th scope="col">Without it</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>appearance: base-select</code></th><td>Chrome and Edge 135</td><td>A <code>.form-select</code> list drawn in the library's style.</td><td>The operating system's own list, fully working.</td></tr>
+          <tr><th scope="row"><code>field-sizing: content</code></th><td>Chrome and Edge 123</td><td>A <code>.form-textarea-autosize</code> that grows as someone types.</td><td>The box keeps its <code>rows</code> height and its drag handle.</td></tr>
+          <tr><th scope="row"><code>interpolate-size</code> and <code>::details-content</code></th><td>Chrome and Edge 131</td><td>Accordion and <code>&lt;details&gt;</code> sections that slide open.</td><td>Sections open and close at once.</td></tr>
+          <tr><th scope="row"><code>@starting-style</code></th><td>Chrome and Edge 117, Firefox 129, Safari 17.5</td><td>Chips, tags and the bulk action bar fade in as they appear.</td><td>They appear without the fade.</td></tr>
+          <tr><th scope="row"><code>@property</code></th><td>Chrome and Edge 85, Firefox 128, Safari 16.4</td><td>The progress ring and the border beam animate smoothly.</td><td>The ring jumps to its value and the beam stands still.</td></tr>
+          <tr><th scope="row">View transitions</th><td>Chrome and Edge 111, Safari 18</td><td>A cross-fade when the theme changes.</td><td>The theme changes at once.</td></tr>
+          <tr><th scope="row">Popover API</th><td>Chrome and Edge 114, Firefox 125, Safari 17</td><td>Menus and lists in the top layer, so no container can clip them.</td><td>They open in place, positioned by the script.</td></tr>
+          <tr><th scope="row"><code>:dir()</code></th><td>Chrome and Edge 120, Firefox 49, Safari 16.4</td><td>Segmented controls, progress bars and a few others that mirror in right-to-left text.</td><td>They keep the left-to-right direction.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="doc-section-desc">The script checks for the popover API and view transitions before it uses them. The CSS features need no check: a browser ignores a rule it does not understand.</p>
+  </div>
+
+  <div id="browser-support-preferences" class="doc-subsection">
+    <h2 class="doc-subsection-title">Reader preferences the library honors</h2>
+    <p class="doc-section-desc">The library follows the operating system's light or dark setting until the reader picks a theme, and it honors reduced motion by replacing slides and fades with instant changes. It supports Windows High Contrast and other forced-colors modes, where the system's colors replace the library's and every control keeps a visible boundary. Text sizes are in <code>rem</code>, so a reader who raises the browser's default font size gets a larger interface, not just larger body text.</p>
+  </div>
+
+  <div id="browser-support-not" class="doc-subsection">
+    <h2 class="doc-subsection-title">Not supported</h2>
+    <p class="doc-section-desc">Right-to-left languages are partly supported and not yet audited. Much of the stylesheet uses logical properties such as <code>margin-inline-start</code>, which follow the text direction on their own, and some components also mirror on purpose: tabs, the tree, the date picker and the segmented control turn their arrow keys around, and the progress bar, the toast timer, the skeleton sweep, the switch, the rating and the arrows in pagination, breadcrumbs and links run from the right. Other components have not been checked in an Arabic or Hebrew interface, so test any screen you build for one, and report what looks wrong.</p>
+    <p class="doc-section-desc">Internet Explorer and the old, pre-Chromium Edge are not supported, and there is no build step that could add support for them. The stylesheet depends on custom properties, cascade layers and modern selectors those browsers never had, and the script on APIs such as promises and mutation observers.</p>
+  </div>
+</section>
+
+
+
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/browser-support.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Browser%20Support&amp;body=Page%3A%20Browser%20Support%20(%3Fpage%3Dbrowser-support)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fbrowser-support.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=server-rendering">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Server-Rendered Pages</span>
+      <span class="doc-pager-group">Guides</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=content-security-policy">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Content Security Policy</span>
+      <span class="doc-pager-group">Guides</span>
+    </a>
+</nav>
+</div>

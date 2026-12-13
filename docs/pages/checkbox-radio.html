@@ -1,0 +1,351 @@
+<div class="doc-content" data-slug="checkbox-radio" data-title="Checkbox &amp; Radio">
+  <h1 class="sr-only" tabindex="-1">Checkbox &amp; Radio — Webzicon UI documentation</h1>
+<section id="form-checkbox" class="doc-section">
+  <h2 class="doc-section-title">Checkbox &amp; Radio</h2>
+  <p class="doc-requires"><span class="badge badge-green">CSS only</span><span>Link <code>webzicon-ui.css</code> — no JavaScript involved.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">The two controls people mix up most often, and the difference is worth stating plainly: a checkbox is an independent yes or no, and a radio is one choice out of a set. Three checkboxes are three separate questions; three radios are one question with three answers. If someone might reasonably want to pick two of your options, they are checkboxes, and if they must pick exactly one and there is no sensible default, they are radios with none pre-selected.</p>
+  <p class="doc-section-desc">Both are the browser's own inputs, drawn by the library at a size that sits well beside a field: a rounded box with a bold check, and a ring with a dot. Add <code>.form-checkbox-sm</code> or <code>.form-radio-sm</code> for the standard small size where space is tight, or <code>-lg</code> for a larger one.</p>
+
+  <div id="checkbox-radio-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a checkbox for an independent yes or no, and a group of checkboxes when someone may pick any number of options from a short list. Use radios when they must pick exactly one from a short set they should see all at once.</p>
+    <p class="doc-section-desc">When the list is long enough to swamp the form, a <a href="?page=select">select</a> handles one answer and a <a href="?page=multi-select">multi-select</a> handles several. A setting that takes effect the moment it is flipped, with no Save button, is a <a href="?page=switch">switch</a> rather than a checkbox. Group related options in a <a href="?page=fieldset">fieldset</a> with a legend.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="cr-checkbox" class="doc-subsection">
+      <h2 class="doc-subsection-title">Checkboxes</h2>
+      <p class="doc-section-desc">Wrap the input and its text in a <code>.form-checkbox-label</code> so the text is clickable too, not just the box. The label is only as wide as the box and its text, so the empty space beside a short label does not toggle it; each label still takes its own line. Each checkbox needs its own label, and a group needs a legend saying what the group is for. When the text runs to more than one line, the box keeps its size and stays beside the first line.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: click the words, not just the box</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <fieldset class="form-fieldset">
+            <legend class="form-legend">Send order updates by</legend>
+            <div class="stack-sm">
+              <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" checked> Email</label>
+              <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox"> Text message</label>
+              <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox"> Phone call, only when an order is delayed</label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;fieldset class="form-fieldset"&gt;
+  &lt;legend class="form-legend"&gt;Send order updates by&lt;/legend&gt;
+  &lt;div class="stack-sm"&gt;
+    &lt;label class="form-checkbox-label"&gt;&lt;input type="checkbox" class="form-checkbox" checked&gt; Email&lt;/label&gt;
+    &lt;label class="form-checkbox-label"&gt;&lt;input type="checkbox" class="form-checkbox"&gt; Text message&lt;/label&gt;
+    &lt;label class="form-checkbox-label"&gt;&lt;input type="checkbox" class="form-checkbox"&gt; Phone call, only when an order is delayed&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="cr-radio" class="doc-subsection">
+      <h2 class="doc-subsection-title">Radios</h2>
+      <p class="doc-section-desc">Radios in a set share a <code>name</code>: that is what makes them one question rather than several, and what lets the arrow keys move between them. Stack them vertically unless there are exactly two very short options. Leave them all unselected when there is no safe default, because a pre-selected radio is an answer nobody gave. For a required set, put <code>required</code> on the radios and keep the legend's asterisk <code>aria-hidden</code>.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: the arrow keys move between them</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <fieldset class="form-fieldset">
+            <legend class="form-legend">Shipping speed <span class="required" aria-hidden="true">*</span></legend>
+            <div class="stack-sm">
+              <label class="form-checkbox-label"><input type="radio" name="doc-cr-speed" class="form-radio" required> Standard, 5 to 7 business days</label>
+              <label class="form-checkbox-label"><input type="radio" name="doc-cr-speed" class="form-radio" required> Two-day</label>
+              <label class="form-checkbox-label"><input type="radio" name="doc-cr-speed" class="form-radio" required> Overnight</label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;fieldset class="form-fieldset"&gt;
+  &lt;legend class="form-legend"&gt;Shipping speed &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/legend&gt;
+  &lt;div class="stack-sm"&gt;
+    &lt;label class="form-checkbox-label"&gt;&lt;input type="radio" name="doc-cr-speed" class="form-radio" required&gt; Standard, 5 to 7 business days&lt;/label&gt;
+    &lt;label class="form-checkbox-label"&gt;&lt;input type="radio" name="doc-cr-speed" class="form-radio" required&gt; Two-day&lt;/label&gt;
+    &lt;label class="form-checkbox-label"&gt;&lt;input type="radio" name="doc-cr-speed" class="form-radio" required&gt; Overnight&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+      <div class="doc-callout doc-callout-info">
+        <div>Radios cannot be unset once one is chosen; there is no way back to "no answer" without a reset. If "no preference" is a real answer, make it an option rather than leaving people stuck with a choice they made by accident.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="cr-all" class="doc-subsection">
+      <h2 class="doc-subsection-title">Select all, and partly checked</h2>
+      <p class="doc-section-desc">A checkbox over a list that checks or clears every item is the most common checkbox in an admin screen. When some items are checked and some are not, it shows a dash: the partly-checked state. That state can only be set from script, with <code>checkbox.indeterminate = true</code>, and it is cleared the moment someone clicks the box, which then checks everything.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: check some items, then the top box</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <fieldset class="form-fieldset">
+            <legend class="form-legend">Packing WZ-2026-0051</legend>
+            <div class="stack-sm">
+              <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" id="doc-cr-all" aria-controls="doc-cr-items"> Pack all items</label>
+              <div class="stack-sm doc-cr-items" id="doc-cr-items">
+                <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" checked> Walnut desk organizer</label>
+                <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox"> Brass desk lamp</label>
+                <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox"> Linen notebook set</label>
+                <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox"> Gift card</label>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;fieldset class="form-fieldset"&gt;
+  &lt;legend class="form-legend"&gt;Packing WZ-2026-0051&lt;/legend&gt;
+  &lt;div class="stack-sm"&gt;
+    &lt;label class="form-checkbox-label"&gt;&lt;input type="checkbox" class="form-checkbox" id="doc-cr-all" aria-controls="doc-cr-items"&gt; Pack all items&lt;/label&gt;
+    &lt;div class="stack-sm doc-cr-items" id="doc-cr-items"&gt;
+      &lt;label class="form-checkbox-label"&gt;&lt;input type="checkbox" class="form-checkbox" checked&gt; Walnut desk organizer&lt;/label&gt;
+      &lt;label class="form-checkbox-label"&gt;&lt;input type="checkbox" class="form-checkbox"&gt; Brass desk lamp&lt;/label&gt;
+      &lt;label class="form-checkbox-label"&gt;&lt;input type="checkbox" class="form-checkbox"&gt; Linen notebook set&lt;/label&gt;
+      &lt;label class="form-checkbox-label"&gt;&lt;input type="checkbox" class="form-checkbox"&gt; Gift card&lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* select all: the top box reflects the items (all, none, or some, the
+   partly-checked dash), and checking it checks or clears them all */
+var all = document.getElementById('doc-cr-all');
+var items = document.querySelectorAll('#doc-cr-items .form-checkbox');
+function sync() {
+  var checked = Array.prototype.filter.call(items, function (c) { return c.checked; }).length;
+  all.checked = checked === items.length;
+  all.indeterminate = checked &gt; 0 &amp;&amp; checked &lt; items.length;
+}
+all.addEventListener('change', function () {
+  items.forEach(function (c) { c.checked = all.checked; });
+  sync();
+});
+items.forEach(function (c) { c.addEventListener('change', sync); });</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="cr-grouping" class="doc-subsection">
+      <h2 class="doc-subsection-title">Grouping and states</h2>
+      <p class="doc-section-desc">A <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code> ties a group together, and it is not decoration: a screen reader reads the legend with every control inside, so "Overnight" becomes "Shipping speed, Overnight". A disabled option dims its words as well as its box, and should say why. A box that fails validation takes <code>aria-invalid="true"</code>, which draws a red edge, with the reason in a <code>.form-error</code> under the group.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">A disabled option, and a required one left unchecked</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="stack">
+            <fieldset class="form-fieldset">
+              <legend class="form-legend">Extras</legend>
+              <div class="stack-sm">
+                <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" checked> Gift wrap</label>
+                <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" disabled> Signature on delivery, not offered for gift cards</label>
+              </div>
+            </fieldset>
+            <div class="form-group">
+              <fieldset class="form-fieldset">
+                <legend class="form-legend">Address check <span class="required" aria-hidden="true">*</span></legend>
+                <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" required aria-invalid="true" aria-describedby="doc-cr-err"> The shipping address is correct</label>
+              </fieldset>
+              <p class="form-error" id="doc-cr-err">Confirm the shipping address before placing the order.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack"&gt;
+  &lt;fieldset class="form-fieldset"&gt;
+    &lt;legend class="form-legend"&gt;Extras&lt;/legend&gt;
+    &lt;div class="stack-sm"&gt;
+      &lt;label class="form-checkbox-label"&gt;&lt;input type="checkbox" class="form-checkbox" checked&gt; Gift wrap&lt;/label&gt;
+      &lt;label class="form-checkbox-label"&gt;&lt;input type="checkbox" class="form-checkbox" disabled&gt; Signature on delivery, not offered for gift cards&lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/fieldset&gt;
+  &lt;div class="form-group"&gt;
+    &lt;fieldset class="form-fieldset"&gt;
+      &lt;legend class="form-legend"&gt;Address check &lt;span class="required" aria-hidden="true"&gt;*&lt;/span&gt;&lt;/legend&gt;
+      &lt;label class="form-checkbox-label"&gt;&lt;input type="checkbox" class="form-checkbox" required aria-invalid="true" aria-describedby="doc-cr-err"&gt; The shipping address is correct&lt;/label&gt;
+    &lt;/fieldset&gt;
+    &lt;p class="form-error" id="doc-cr-err"&gt;Confirm the shipping address before placing the order.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cr-sizes" class="doc-subsection">
+    <h2 class="doc-subsection-title">Sizes</h2>
+    <p class="doc-section-desc">The default box is 20px, sized to sit beside a field or a select without looking lost. <code>-sm</code> is the standard 16px box, for a dense table or a long list where space is tight, and <code>-lg</code> is 24px, for a touch screen or a short form where the choice is the main task.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Each size, checked and not</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="cluster" style="gap:2rem;">
+          <span class="doc-size"><span class="cluster-sm"><input type="checkbox" class="form-checkbox form-checkbox-sm" checked aria-label="Small checkbox, checked"><input type="checkbox" class="form-checkbox form-checkbox-sm" aria-label="Small checkbox"><input type="radio" name="doc-cr-sz-sm" class="form-radio form-radio-sm" checked aria-label="Small radio, chosen"><input type="radio" name="doc-cr-sz-sm" class="form-radio form-radio-sm" aria-label="Small radio"></span><span class="doc-size-tag">form-checkbox-sm form-radio-sm</span></span>
+          <span class="doc-size"><span class="cluster-sm"><input type="checkbox" class="form-checkbox" checked aria-label="Checkbox, checked"><input type="checkbox" class="form-checkbox" aria-label="Checkbox"><input type="radio" name="doc-cr-sz-md" class="form-radio" checked aria-label="Radio, chosen"><input type="radio" name="doc-cr-sz-md" class="form-radio" aria-label="Radio"></span><span class="doc-size-tag doc-size-default">default</span></span>
+          <span class="doc-size"><span class="cluster-sm"><input type="checkbox" class="form-checkbox form-checkbox-lg" checked aria-label="Large checkbox, checked"><input type="checkbox" class="form-checkbox form-checkbox-lg" aria-label="Large checkbox"><input type="radio" name="doc-cr-sz-lg" class="form-radio form-radio-lg" checked aria-label="Large radio, chosen"><input type="radio" name="doc-cr-sz-lg" class="form-radio form-radio-lg" aria-label="Large radio"></span><span class="doc-size-tag">form-checkbox-lg form-radio-lg</span></span>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="cluster" style="gap:2rem;"&gt;
+  &lt;span class="cluster-sm"&gt;&lt;input type="checkbox" class="form-checkbox form-checkbox-sm" checked aria-label="Small checkbox, checked"&gt;&lt;input type="checkbox" class="form-checkbox form-checkbox-sm" aria-label="Small checkbox"&gt;&lt;input type="radio" name="doc-cr-sz-sm" class="form-radio form-radio-sm" checked aria-label="Small radio, chosen"&gt;&lt;input type="radio" name="doc-cr-sz-sm" class="form-radio form-radio-sm" aria-label="Small radio"&gt;&lt;/span&gt;
+  &lt;span class="cluster-sm"&gt;&lt;input type="checkbox" class="form-checkbox" checked aria-label="Checkbox, checked"&gt;&lt;input type="checkbox" class="form-checkbox" aria-label="Checkbox"&gt;&lt;input type="radio" name="doc-cr-sz-md" class="form-radio" checked aria-label="Radio, chosen"&gt;&lt;input type="radio" name="doc-cr-sz-md" class="form-radio" aria-label="Radio"&gt;&lt;/span&gt;
+  &lt;span class="cluster-sm"&gt;&lt;input type="checkbox" class="form-checkbox form-checkbox-lg" checked aria-label="Large checkbox, checked"&gt;&lt;input type="checkbox" class="form-checkbox form-checkbox-lg" aria-label="Large checkbox"&gt;&lt;input type="radio" name="doc-cr-sz-lg" class="form-radio form-radio-lg" checked aria-label="Large radio, chosen"&gt;&lt;input type="radio" name="doc-cr-sz-lg" class="form-radio form-radio-lg" aria-label="Large radio"&gt;&lt;/span&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="cr-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">These are native inputs. The library draws their box (<code>appearance: none</code>) but keeps the element, so the keyboard, the form value, the focus ring and what a screen reader announces are all the browser's. The checked box keeps at least 3:1 against the page in every theme, and in Windows High Contrast the system's own box comes back, so it always shows.</p>
+    <p class="doc-section-desc">The keyboard contract differs between the two, and it surprises people. <kbd>Tab</kbd> reaches each checkbox individually and <kbd>Space</kbd> toggles it. A radio group is a single tab stop: <kbd>Tab</kbd> moves to the selected radio, or the first one if none is selected, and the arrow keys move between the options, selecting as they go. That last part is why a radio group should never trigger navigation or submit on change: someone arrowing through five options would fire it five times.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Classes</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;fieldset class="form-fieldset"&gt;
+    &lt;legend class="form-legend"&gt;Send order updates by&lt;/legend&gt;
+    &lt;label class="form-checkbox-label"&gt;
+        &lt;input type="checkbox" class="form-checkbox"&gt; Email
+    &lt;/label&gt;
+&lt;/fieldset&gt;
+
+&lt;!-- one question, one name, one tab stop --&gt;
+&lt;label class="form-checkbox-label"&gt;
+    &lt;input type="radio" name="speed" class="form-radio" required&gt; Two-day
+&lt;/label&gt;
+
+&lt;!-- partly checked, from script --&gt;
+&lt;script&gt;allBox.indeterminate = true;&lt;/script&gt;
+
+&lt;!-- the standard small box, or a large one --&gt;
+&lt;input type="checkbox" class="form-checkbox form-checkbox-sm"&gt;
+&lt;input type="radio" class="form-radio form-radio-lg"&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* select all: the top box reflects the items (all, none, or some, the
+       partly-checked dash), and checking it checks or clears them all */
+    var all = document.getElementById('doc-cr-all');
+    var items = document.querySelectorAll('#doc-cr-items .form-checkbox');
+    function sync() {
+      var checked = Array.prototype.filter.call(items, function (c) { return c.checked; }).length;
+      all.checked = checked === items.length;
+      all.indeterminate = checked > 0 && checked < items.length;
+    }
+    all.addEventListener('change', function () {
+      items.forEach(function (c) { c.checked = all.checked; });
+      sync();
+    });
+    items.forEach(function (c) { c.addEventListener('change', sync); });
+    sync();
+  });
+</script>
+
+<section id="checkbox-radio-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">These are native inputs, so the keyboard behavior is the browser's. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Checkbox &amp; Radio keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Space</kbd></th><td class="desc">Toggles the focused checkbox. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Tab</kbd></th><td class="desc">Reaches each checkbox in turn. A radio group is one tab stop, so Tab lands on the selected radio, or the first one when none is selected. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd></th><td class="desc">In a radio group, moves to the previous or next radio and selects it. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="checkbox-radio-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Checkbox &amp; Radio classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.form-radio</code></td><td>Component</td><td class="desc">The native radio.</td></tr>
+        <tr><td><code>.form-radio-lg</code></td><td>Modifier, with <code>.form-radio</code></td><td class="desc"></td></tr>
+        <tr><td><code>.form-radio-sm</code></td><td>Modifier, with <code>.form-radio</code></td><td class="desc"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="checkbox-radio-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;fieldset class=&quot;form-fieldset&quot;></code>
+          <span class="anatomy-role">Groups related controls under one legend.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;legend class=&quot;form-legend&quot;></code>
+            <span class="anatomy-role">The group's label — a screen reader reads it with every control inside.</span>
+          </div>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;label class=&quot;form-checkbox-label&quot;></code>
+            <span class="anatomy-count">×3</span>
+            <span class="anatomy-role">Label wrapping the checkbox, so the text is part of the target.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;input class=&quot;form-checkbox&quot;></code>
+              <span class="anatomy-role">The native checkbox.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/checkbox-radio.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Checkbox%20%26%20Radio&amp;body=Page%3A%20Checkbox%20%26%20Radio%20(%3Fpage%3Dcheckbox-radio)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fcheckbox-radio.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=char-counter">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Character Counter</span>
+      <span class="doc-pager-group">Forms</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=fieldset">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Fieldset &amp; Legend</span>
+      <span class="doc-pager-group">Forms</span>
+    </a>
+</nav>
+</div>

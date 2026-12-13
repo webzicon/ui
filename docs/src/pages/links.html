@@ -1,0 +1,197 @@
+<section id="links" class="doc-section">
+  <h2 class="doc-section-title">Back, External and Download Links</h2>
+  <p class="doc-section-desc">Three small conventions that carry more weight than their size suggests. A back link at the top of a page returns to the previous step in a journey. An external link says, before it is followed, that it leaves the site, and says so again when it opens a new tab. A download link says it hands over a file, and what kind and how big. All three exist because the browser cannot say any of this on the page's behalf.</p>
+
+  <div id="links-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a back link at the top of a step in a journey, where people need a way back to the previous page. Mark a link as external whenever it leaves the site, and as a download whenever it gives a file rather than a page.</p>
+    <p class="doc-section-desc">To show the full path up through a nested site, use a <a href="breadcrumb.html">breadcrumb</a> rather than a back link. To show progress through a fixed sequence of steps, use a <a href="stepper.html">stepper</a>. When the control performs an action instead of going somewhere, it is a <a href="buttons.html">button</a>, not a link.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="lk-back" class="doc-subsection">
+      <h2 class="doc-subsection-title">Back link</h2>
+      <p class="doc-section-desc">It belongs at the top of the page, above the heading, where somebody looks for a way out of a step they have landed in. Point it at a real URL or use real history, never a dead <code>#</code> with a click handler, which breaks middle-click and open-in-new-tab and leaves nothing in the status bar.</p>
+      <p class="doc-section-desc">Say where it goes. "Back" alone is fine when the previous page is obvious; "Back to your orders" is better in a list-and-detail flow, because someone arriving from a search wants to know they are returning to the search rather than to the start.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: open an order, then go back</span></div>
+        <div class="doc-example-preview">
+          <div class="doc-lk-app" id="doc-lk-app">
+            <div id="doc-lk-list">
+              <h3 class="doc-lk-title">Your orders</h3>
+              <div class="list-group">
+                <a class="list-group-item" href="#lk-back" data-order="WZ-2026-0042"><span><span class="list-group-title">WZ-2026-0042</span><span class="list-group-desc">Placed Aug 14, 2026 · Shipped</span></span><span class="list-group-end">$184.50</span></a>
+                <a class="list-group-item" href="#lk-back" data-order="WZ-2026-0039"><span><span class="list-group-title">WZ-2026-0039</span><span class="list-group-desc">Placed Jul 2, 2026 · Delivered</span></span><span class="list-group-end">$62.00</span></a>
+              </div>
+            </div>
+            <div id="doc-lk-order" hidden>
+              <a class="back-link" href="#lk-back" id="doc-lk-back">Back to your orders</a>
+              <h3 class="doc-lk-title" id="doc-lk-order-title" tabindex="-1">Order WZ-2026-0042</h3>
+              <p class="doc-lk-text" id="doc-lk-order-text">Two Harbor candles and a gift box, shipped Aug 15, 2026.</p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="lk-back-rtl" class="doc-subsection">
+      <h2 class="doc-subsection-title">In right-to-left text</h2>
+      <p class="doc-section-desc">The chevron is drawn, not typed, so it turns to point the way back in a right-to-left page, where the previous step lies to the right. The underline on hover runs under the words only, and keyboard focus shows the ring around the link alone, as it does in a left-to-right page.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">An Arabic page's back link</span></div>
+        <div class="doc-example-preview">
+          <div dir="rtl" lang="ar">
+            <a class="back-link" href="#lk-back-rtl">العودة إلى طلباتك</a>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="lk-external" class="doc-subsection">
+      <h2 class="doc-subsection-title">External links</h2>
+      <p class="doc-section-desc"><code>.link-external</code> adds the mark, and the mark follows what the link does. A link that leaves the site in the same tab gets an arrow pointing up and away; one with <code>target="_blank"</code> gets the arrow leaving a box, the sign most people read as "opens in a new window", so the two never look alike. The mark is drawn, so it says nothing to a screen reader: the hidden text carries the warning, and it is not optional. Say "(external site)" for a link that leaves in the same tab, and "(opens in new tab)" for one that opens a new tab, with <code>rel="noopener"</code> beside <code>target="_blank"</code> as a security measure.</p>
+      <p class="doc-section-desc">Think twice before opening a new tab at all. It takes the back button away, and someone using a screen reader or a magnifier may not notice the context changed. Keep it for the cases where it saves work, such as a help page opened from a half-finished form.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Leaving in the same tab, and in a new one</span></div>
+        <div class="doc-example-preview">
+          <div class="stack-sm">
+            <p class="doc-lk-text">Contrast minimums come from the <a class="link-external" href="https://www.w3.org/TR/WCAG21/">Web Content Accessibility Guidelines<span class="sr-only"> (external site)</span></a>, success criteria 1.4.3 and 1.4.11.</p>
+            <p class="doc-lk-text">While you fill in the return, keep the <a class="link-external" href="https://www.w3.org/WAI/" target="_blank" rel="noopener">W3C Web Accessibility Initiative<span class="sr-only"> (opens in new tab)</span></a> open beside it.</p>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="lk-download" class="doc-subsection">
+      <h2 class="doc-subsection-title">Download links</h2>
+      <p class="doc-section-desc"><code>.link-download</code> marks a link that hands over a file rather than opening a page, with a tray and an arrow after the words. Put the file's type and size in the link, in a <code>.link-meta</code>, so someone on a phone knows what they are about to get and how long it will take. Add the <code>download</code> attribute when the file should be saved rather than opened in the browser.</p>
+      <p class="doc-section-desc">Name the file by what it is, "Invoice WZ-INV-2026-0042", never by its file name or "Download". The type and size are part of the link's name, so a screen reader reads them too.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: download the order's line items</span></div>
+        <div class="doc-example-preview">
+          <div class="stack-sm">
+            <a class="link-download" href="data:text/csv;charset=utf-8,Item%2CQty%2CPrice%0AHarbor%20candle%2C2%2C62.00%0AGift%20box%2C1%2C12.50%0AShipping%2C1%2C48.00" download="wz-2026-0042-line-items.csv">Line items for WZ-2026-0042 <span class="link-meta">(CSV, 1 KB)</span></a>
+            <a class="link-download" href="data:text/plain;charset=utf-8,Invoice%20WZ-INV-2026-0042%0ATotal%3A%20%24184.50" download="wz-inv-2026-0042.txt">Invoice WZ-INV-2026-0042 <span class="link-meta">(text, 1 KB)</span></a>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="lk-auto" class="doc-subsection">
+    <h2 class="doc-subsection-title">Marking external links automatically</h2>
+    <p class="doc-section-desc">Text written somewhere else, such as an article converted from Markdown or a help page from a content system, arrives with plain links. Put <code>data-external-links</code> on the container and the script marks every link in it that leaves the site: it adds <code>.link-external</code> and the hidden "(external site)" or "(opens in new tab)", and adds <code>rel="noopener"</code> to any link with <code>target="_blank"</code>. <code>data-external-links="new-tab"</code> also opens them all in a new tab. Links to this site, <code>mailto:</code> and <code>tel:</code> links and links you have marked already are left alone. Call <code>WebziconUI.init(container)</code> after adding content, and the new links are marked too.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: add a link to the article</span></div>
+      <div class="doc-example-preview">
+        <div class="stack-sm doc-lk-auto">
+          <article class="doc-lk-article" id="doc-lk-article" data-external-links>
+            <h3 class="doc-lk-title">Sending a return</h3>
+            <p class="doc-lk-text">Print the label from <a href="#lk-auto">your order's page</a> and drop the parcel at any post office. You can check the rules for shipping candles on the <a href="https://www.usps.com/ship/shipping-restrictions.htm">USPS shipping restrictions</a> page, or write to <a href="mailto:returns@example.com">returns@example.com</a> with any question.</p>
+          </article>
+          <div class="cluster-sm">
+            <button type="button" class="btn btn-outline btn-sm" id="doc-lk-add">Add a link</button>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="lk-writing" class="doc-subsection">
+    <h2 class="doc-subsection-title">Writing link text</h2>
+    <p class="doc-section-desc">Link text is read out of context constantly: screen readers list the links on a page, voice control activates them by name, and everyone else scans for them rather than reading around them. So the text has to say where it goes on its own. "Read the return policy" works in a list of links; "click here", "read more" and "this page" do not, and three links called "read more" are indistinguishable.</p>
+    <p class="doc-section-desc">Put the destination in the words rather than around them. A sentence reading "for the rules, <em>click here</em>" is a link whose name is "click here"; "read the <em>return policy</em>" is a link whose name is the thing it leads to.</p>
+    <div class="doc-callout doc-callout-info">
+      <div>A link goes somewhere; a button does something. If pressing it navigates, use an anchor with an <code>href</code>: that is what gives middle-click, open-in-new-tab, the status bar and the back button. If it acts on the page, use a <a href="buttons.html">button</a>. Styling one as the other is a cosmetic decision with real consequences.</div>
+    </div>
+  </div>
+
+  <div id="lk-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">All three patterns are about saying something the visual design implies. The chevron on a back link and the marks on external and download links are drawn shapes with no text; the hidden span and the file's type and size are the version everybody else gets. Leave the span out and the link is simply "W3C Web Accessibility Initiative", with nothing to suggest that following it leaves the site.</p>
+    <p class="doc-section-desc">Links keep their underline in body text on purpose. Underlining is the only cue that survives for a reader who cannot tell the link color from the text around it, and removing it in prose is one of the most common accessibility regressions in a redesign. Every link takes a visible focus ring, and in Windows high contrast the marks are drawn in the link color.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Classes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;!-- top of the page, above the heading, pointing at a real URL --&gt;
+&lt;a class="back-link" href="/orders"&gt;Back to your orders&lt;/a&gt;
+
+&lt;!-- leaving the site in the same tab: an arrow alone --&gt;
+&lt;a class="link-external" href="https://www.w3.org/TR/WCAG21/"&gt;
+    Web Content Accessibility Guidelines&lt;span class="sr-only"&gt; (external site)&lt;/span&gt;
+&lt;/a&gt;
+
+&lt;!-- opening a new tab: the arrow leaving a box; the hidden text is the part that speaks --&gt;
+&lt;a class="link-external" href="https://www.w3.org/WAI/"
+   target="_blank" rel="noopener"&gt;
+    W3C Web Accessibility Initiative&lt;span class="sr-only"&gt; (opens in new tab)&lt;/span&gt;
+&lt;/a&gt;
+
+&lt;!-- a file: its type and size in the link --&gt;
+&lt;a class="link-download" href="/invoices/wz-inv-2026-0042.pdf" download&gt;
+    Invoice WZ-INV-2026-0042 &lt;span class="link-meta"&gt;(PDF, 84 KB)&lt;/span&gt;
+&lt;/a&gt;
+
+&lt;!-- every link that leaves the site, marked by the script --&gt;
+&lt;article data-external-links&gt;…&lt;/article&gt;
+&lt;article data-external-links="new-tab"&gt;…&lt;/article&gt;</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* the back link: the list and the order are two views of one example */
+    var app = document.getElementById('doc-lk-app');
+    if (app) {
+      var listView = document.getElementById('doc-lk-list');
+      var orderView = document.getElementById('doc-lk-order');
+      var DETAIL = {
+        'WZ-2026-0042': 'Two Harbor candles and a gift box, shipped Aug 15, 2026.',
+        'WZ-2026-0039': 'One linen-scented candle, delivered Jul 6, 2026.',
+      };
+      var opened = null;
+      app.querySelectorAll('[data-order]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          opened = a;
+          document.getElementById('doc-lk-order-title').textContent = 'Order ' + a.dataset.order;
+          document.getElementById('doc-lk-order-text').textContent = DETAIL[a.dataset.order];
+          listView.hidden = true;
+          orderView.hidden = false;
+          document.getElementById('doc-lk-order-title').focus();
+        });
+      });
+      document.getElementById('doc-lk-back').addEventListener('click', function (e) {
+        e.preventDefault();
+        orderView.hidden = true;
+        listView.hidden = false;
+        if (opened) opened.focus();
+      });
+    }
+
+    /* the article: a link added later is marked once the script runs again */
+    var article = document.getElementById('doc-lk-article');
+    var add = document.getElementById('doc-lk-add');
+    if (article && add) {
+      add.addEventListener('click', function () {
+        var p = document.createElement('p');
+        p.className = 'doc-lk-text';
+        p.append('To have the parcel collected instead, book a ');
+        var a = document.createElement('a');
+        a.href = 'https://tools.usps.com/schedule-pickup-steps.htm';
+        a.textContent = 'USPS package pickup';
+        p.append(a, ' for the next working day.');
+        article.appendChild(p);
+        WebziconUI.init(article);
+        add.disabled = true;
+      });
+    }
+  });
+</script>

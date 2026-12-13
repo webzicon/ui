@@ -1,0 +1,319 @@
+<section id="comment-thread" class="doc-section">
+  <h2 class="doc-section-title">Comment Thread</h2>
+  <p class="doc-section-desc">The conversation that grows on a record: the messages on a support ticket, the questions on an approval, the notes a reviewer leaves. Each message shows who wrote it, their role and when, oldest first, with a box to add the next one underneath. Internal notes that only staff can see sit in the same thread, marked as such, and things that happened along the way (a status change, a new assignee) can sit between the messages. It's all markup and styles, with no script.</p>
+  <p class="doc-section-desc">Below is one of Order Desk's tickets beside its details. Write a reply or an internal note and send it: the example adds it to the thread and announces it, the way an app should.</p>
+  <div class="doc-example">
+    <div class="doc-example-header"><span class="doc-example-title">Ticket T-4821: order 1284 hasn't arrived</span></div>
+    <div class="doc-example-preview">
+      <div class="doc-ct-ticket">
+        <div>
+          <ol class="thread" id="doc-ct-thread">
+            <li class="thread-earlier"><details>
+              <summary><span class="thread-earlier-show">Show 4 earlier entries</span><span class="thread-earlier-hide">Hide earlier messages</span></summary>
+              <ol class="thread">
+                <li><article class="thread-item">
+                  <span class="avatar avatar-sm tint-sky" aria-hidden="true">LA</span>
+                  <div class="thread-content">
+                    <header class="thread-head"><span class="thread-author">Leila Ahmed</span><span class="badge badge-sm badge-gray">Customer</span><time class="thread-meta" datetime="2026-11-20T16:05">Nov 20 at 4:05 PM</time></header>
+                    <div class="thread-body"><p>I placed order 1284 this afternoon. When will it ship?</p></div>
+                  </div>
+                </article></li>
+                <li><article class="thread-item">
+                  <span class="avatar avatar-sm" aria-hidden="true">DM<img src="/images/people/dana-mitchell.webp" alt=""></span>
+                  <div class="thread-content">
+                    <header class="thread-head"><span class="thread-author">Dana Mitchell</span><span class="badge badge-sm badge-blue">Support</span><time class="thread-meta" datetime="2026-11-20T16:31">Nov 20 at 4:31 PM</time></header>
+                    <div class="thread-body"><p>Thanks, Leila. It leaves the warehouse on Monday, and you'll get the tracking link then.</p></div>
+                  </div>
+                </article></li>
+                <li class="thread-divider">Yesterday</li>
+                <li><article class="thread-item">
+                  <span class="avatar avatar-sm tint-sky" aria-hidden="true">LA</span>
+                  <div class="thread-content">
+                    <header class="thread-head"><span class="thread-author">Leila Ahmed</span><span class="badge badge-sm badge-gray">Customer</span><time class="thread-meta" datetime="2026-11-26T10:02">Yesterday at 10:02 AM</time></header>
+                    <div class="thread-body"><p>The tracking hasn't moved in three days. I've attached what it shows.</p></div>
+                    <ul class="thread-attachments">
+                      <li><a class="thread-file" href="#comment-thread"><span class="icon icon-image" aria-hidden="true"></span><span class="thread-file-name">tracking.png</span><span class="thread-file-size">214 KB</span></a></li>
+                    </ul>
+                  </div>
+                </article></li>
+                <li class="thread-event"><span class="thread-event-icon" aria-hidden="true"><span class="icon icon-refresh"></span></span><span><strong>Dana Mitchell</strong> changed the status to <strong>Investigating</strong> · <time datetime="2026-11-26T10:20">10:20 AM</time></span></li>
+              </ol>
+            </details></li>
+            <li><article class="thread-item">
+              <span class="avatar avatar-sm" aria-hidden="true">DM<img src="/images/people/dana-mitchell.webp" alt=""></span>
+              <div class="thread-content">
+                <header class="thread-head"><span class="thread-author">Dana Mitchell</span><span class="badge badge-sm badge-blue">Support</span><time class="thread-meta" datetime="2026-11-26T10:24">Yesterday at 10:24 AM</time></header>
+                <div class="thread-body"><p>Sorry for the wait, Leila. I've asked the carrier to trace the package, and I'll update you by noon tomorrow.</p></div>
+              </div>
+            </article></li>
+            <li><article class="thread-item thread-item-internal">
+              <span class="avatar avatar-sm tint-amber" aria-hidden="true">TB</span>
+              <div class="thread-content">
+                <header class="thread-head"><span class="thread-author">Thomas Brennan</span><span class="badge badge-sm badge-amber">Operations</span><span class="thread-meta">Internal note · Yesterday at 3:40 PM</span></header>
+                <div class="thread-body"><p><a class="thread-mention" href="#comment-thread">@Kim Lee</a>, if the trace comes back lost, can we reship? The order is under $200.</p></div>
+              </div>
+            </article></li>
+            <li class="thread-divider thread-divider-new">New</li>
+            <li><article class="thread-item thread-item-internal">
+              <span class="avatar avatar-sm" aria-hidden="true">KL<img src="/images/people/kim-lee.webp" alt=""></span>
+              <div class="thread-content">
+                <header class="thread-head"><span class="thread-author">Kim Lee</span><span class="badge badge-sm badge-green">Finance</span><span class="thread-meta">Internal note · Today at 8:41 AM</span></header>
+                <div class="thread-body"><p>Approved. Reship it and refund the shipping charge.</p></div>
+              </div>
+            </article></li>
+          </ol>
+          <form class="thread-composer" id="doc-ct-composer">
+            <div class="thread-composer-head">
+              <label class="form-label" for="doc-ct-message"><span class="thread-if-reply">Reply to Leila Ahmed</span><span class="thread-if-note">Internal note</span></label>
+              <div class="segmented" role="radiogroup" aria-label="Send as">
+                <label class="segmented-option"><input type="radio" name="doc-ct-mode" value="reply" checked><span class="segmented-label">Reply</span></label>
+                <label class="segmented-option"><input type="radio" name="doc-ct-mode" value="note" data-thread-note><span class="segmented-label">Internal note</span></label>
+              </div>
+            </div>
+            <textarea class="form-textarea" id="doc-ct-message" rows="3"></textarea>
+            <div class="thread-composer-actions">
+              <span class="thread-composer-hint"><span class="thread-if-reply">Leila gets this by email.</span><span class="thread-if-note">Only staff can see this note.</span></span>
+              <button type="submit" class="btn btn-primary btn-sm"><span class="thread-if-reply">Send reply</span><span class="thread-if-note">Add note</span></button>
+            </div>
+          </form>
+          <p class="sr-only" role="status" id="doc-ct-status"></p>
+        </div>
+        <aside class="card doc-ct-details" aria-labelledby="doc-ct-details-title">
+          <div class="card-body">
+            <h3 class="doc-ct-details-title" id="doc-ct-details-title">Ticket T-4821</h3>
+            <dl class="summary-list">
+              <div class="summary-row"><dt>Customer</dt><dd>Leila Ahmed</dd></div>
+              <div class="summary-row"><dt>Order</dt><dd>1284 · $185.00</dd></div>
+              <div class="summary-row"><dt>Status</dt><dd><span class="badge badge-amber">Investigating</span></dd></div>
+              <div class="summary-row"><dt>Assigned to</dt><dd>Dana Mitchell</dd></div>
+              <div class="summary-row"><dt>Opened</dt><dd>11/20/2026</dd></div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <div class="doc-example-code visible"><pre data-sample="keep">&lt;ol class="thread"&gt;
+  &lt;li class="thread-divider"&gt;Yesterday&lt;/li&gt;
+  &lt;li&gt;&lt;article class="thread-item"&gt;
+    &lt;span class="avatar avatar-sm tint-sky" aria-hidden="true"&gt;LA&lt;/span&gt;
+    &lt;div class="thread-content"&gt;
+      &lt;header class="thread-head"&gt;
+        &lt;span class="thread-author"&gt;Leila Ahmed&lt;/span&gt;
+        &lt;span class="badge badge-sm badge-gray"&gt;Customer&lt;/span&gt;
+        &lt;time class="thread-meta" datetime="2026-11-26T10:02"&gt;Yesterday at 10:02 AM&lt;/time&gt;
+      &lt;/header&gt;
+      &lt;div class="thread-body"&gt;&lt;p&gt;The tracking hasn't moved in three days.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;&lt;/li&gt;
+  …
+&lt;/ol&gt;</pre></div>
+  </div>
+
+  <div id="comment-thread-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a comment thread where people exchange messages about one record and the exchange is part of the record's history: a ticket, a request, an order under review. Seeing the whole conversation in order is what lets the next person pick it up.</p>
+    <p class="doc-section-desc">For a log of events alone (status changes, uploads, approvals), use a <a href="timeline.html">timeline</a>. A help desk often wants both in one place, which is what <a href="#ct-events">events in the thread</a> are for. For live chat between people who are both online, this is the wrong component, since it has no presence, typing or delivery states.</p>
+  </div>
+
+  <div id="ct-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Messages, roles and mentions</h2>
+    <p class="doc-section-desc">The thread is an ordered list, <code>.thread</code>, of <code>&lt;article class="thread-item"&gt;</code>s. Each has an <a href="avatar.html">avatar</a>, then a <code>.thread-content</code> with a header and the message in <code>.thread-body</code>. The header names the author in <code>.thread-author</code>, can add a small <a href="badges.html">badge</a> for their role, so a reader can tell the customer from the staff without knowing every name, and gives the time in a <code>&lt;time&gt;</code> with <code>.thread-meta</code>. Add "Edited" to the time line when a message has changed since it was sent.</p>
+    <p class="doc-section-desc">Wrap a name someone mentions in <code>.thread-mention</code>, on a link to that person where the app has one. The avatar repeats the name beside it, so it's hidden from screen readers. Messages keep to a reading width, 48rem by default (<code>--thread-measure</code>), so a long message never runs the width of a large screen.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">A customer, two staff and a mention</span></div>
+      <div class="doc-example-preview">
+        <ol class="thread">
+          <li><article class="thread-item">
+            <span class="avatar avatar-sm tint-violet" aria-hidden="true">RD</span>
+            <div class="thread-content">
+              <header class="thread-head"><span class="thread-author">Rosa Delgado</span><span class="badge badge-sm badge-gray">Customer</span><time class="thread-meta" datetime="2026-11-27T09:12">Today at 9:12 AM</time></header>
+              <div class="thread-body"><p>Can I change the jacket in order 1291 to a medium before it ships?</p></div>
+            </div>
+          </article></li>
+          <li><article class="thread-item">
+            <span class="avatar avatar-sm" aria-hidden="true">PS<img src="/images/people/priya-shah.webp" alt=""></span>
+            <div class="thread-content">
+              <header class="thread-head"><span class="thread-author">Priya Shah</span><span class="badge badge-sm badge-blue">Support</span><time class="thread-meta" datetime="2026-11-27T09:30">Today at 9:30 AM · Edited</time></header>
+              <div class="thread-body"><p>Yes, it hasn't been packed yet. <a class="thread-mention" href="#ct-basic">@Maria Alvarez</a> can you confirm we have the medium in stock?</p></div>
+            </div>
+          </article></li>
+        </ol>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="ct-internal" class="doc-subsection">
+    <h2 class="doc-subsection-title">Internal notes</h2>
+    <p class="doc-section-desc">Add <code>.thread-item-internal</code> to a note that only staff can see. It takes a warning tint, and its time line says "Internal note" in words as well, because a tint alone tells a screen reader user nothing and is easy to miss for anyone else. Keep notes in the same thread as the replies, in order, so the next person reads the whole story in one place.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">A note between staff</span></div>
+      <div class="doc-example-preview">
+        <ol class="thread">
+          <li><article class="thread-item thread-item-internal">
+            <span class="avatar avatar-sm" aria-hidden="true">MA<img src="/images/people/maria-alvarez.webp" alt=""></span>
+            <div class="thread-content">
+              <header class="thread-head"><span class="thread-author">Maria Alvarez</span><span class="badge badge-sm badge-violet">Catalog</span><span class="thread-meta">Internal note · Today at 9:41 AM</span></header>
+              <div class="thread-body"><p>Two mediums in stock in the Northeast warehouse. I've held one for this order.</p></div>
+            </div>
+          </article></li>
+        </ol>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="ct-events" class="doc-subsection">
+    <h2 class="doc-subsection-title">Days, new messages and events</h2>
+    <p class="doc-section-desc">A <code>.thread-divider</code> list item is a label between two rules: use it for the day each run of messages starts ("Yesterday", "Today", "Nov 20"), and add <code>.thread-divider-new</code> for the first message someone hasn't read yet. A <code>.thread-event</code> is something that happened rather than something said, such as a status change or a new assignee. It's one quiet line with a small icon where an avatar would be, so a help desk can show its activity and its conversation in one place without the events drowning out the messages.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">A day, an event and the first unread message</span></div>
+      <div class="doc-example-preview">
+        <ol class="thread">
+          <li class="thread-divider">Today</li>
+          <li class="thread-event"><span class="thread-event-icon" aria-hidden="true"><span class="icon icon-user"></span></span><span><strong>Owen Walsh</strong> assigned the ticket to <strong>Priya Shah</strong> · <time datetime="2026-11-27T08:15">8:15 AM</time></span></li>
+          <li class="thread-event"><span class="thread-event-icon" aria-hidden="true"><span class="icon icon-package"></span></span><span><strong>Order 1291</strong> was packed · <time datetime="2026-11-27T11:02">11:02 AM</time></span></li>
+          <li class="thread-divider thread-divider-new">New</li>
+          <li><article class="thread-item">
+            <span class="avatar avatar-sm tint-violet" aria-hidden="true">RD</span>
+            <div class="thread-content">
+              <header class="thread-head"><span class="thread-author">Rosa Delgado</span><span class="badge badge-sm badge-gray">Customer</span><time class="thread-meta" datetime="2026-11-27T11:20">Today at 11:20 AM</time></header>
+              <div class="thread-body"><p>Thank you for sorting that out so quickly.</p></div>
+            </div>
+          </article></li>
+        </ol>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="ct-files" class="doc-subsection">
+    <h2 class="doc-subsection-title">Attachments and actions</h2>
+    <p class="doc-section-desc">Files sent with a message go in a <code>.thread-attachments</code> list under it, each a <code>.thread-file</code> link with an icon, the file's name (<code>.thread-file-name</code>, cut short if it's long) and its size (<code>.thread-file-size</code>). A message's own actions, such as copying a link to it, editing it or deleting it, go in a <code>.thread-actions</code> group at the end of its header. Mark the group <code>.reveal</code> and the item <code>.reveal-host</code> and the actions appear when the pointer is over the message or focus is inside it, and they're always there on a touch screen. They stay in the tab order either way.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">A message with files, and its actions</span></div>
+      <div class="doc-example-preview">
+        <ol class="thread">
+          <li><article class="thread-item reveal-host">
+            <span class="avatar avatar-sm" aria-hidden="true">OW<img src="/images/people/owen-walsh.webp" alt=""></span>
+            <div class="thread-content">
+              <header class="thread-head">
+                <span class="thread-author">Owen Walsh</span><span class="badge badge-sm badge-blue">Support</span><time class="thread-meta" datetime="2026-11-27T13:05">Today at 1:05 PM</time>
+                <div class="thread-actions reveal">
+                  <button type="button" class="btn-icon btn-sm" aria-label="Copy a link to this message" data-tooltip-title="Copy link"><span class="icon icon-link" aria-hidden="true"></span></button>
+                  <button type="button" class="btn-icon btn-sm" aria-label="Edit this message" data-tooltip-title="Edit"><span class="icon icon-edit" aria-hidden="true"></span></button>
+                  <button type="button" class="btn-icon btn-sm" aria-label="Delete this message" data-tooltip-title="Delete"><span class="icon icon-delete" aria-hidden="true"></span></button>
+                </div>
+              </header>
+              <div class="thread-body"><p>Here's the return label and the receipt for the exchange. Drop the package at any carrier location.</p></div>
+              <ul class="thread-attachments">
+                <li><a class="thread-file" href="#ct-files"><span class="icon icon-document" aria-hidden="true"></span><span class="thread-file-name">return-label-4830.pdf</span><span class="thread-file-size">88 KB</span></a></li>
+                <li><a class="thread-file" href="#ct-files"><span class="icon icon-document" aria-hidden="true"></span><span class="thread-file-name">exchange-receipt.pdf</span><span class="thread-file-size">41 KB</span></a></li>
+              </ul>
+            </div>
+          </article></li>
+        </ol>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="ct-earlier" class="doc-subsection">
+    <h2 class="doc-subsection-title">Long threads</h2>
+    <p class="doc-section-desc">On a long ticket, fold the older messages into a <code>.thread-earlier</code> list item holding a native <code>&lt;details&gt;</code>: its <code>&lt;summary&gt;</code> is the control, and the older messages are a nested <code>.thread</code> inside it. Write both words in the summary, <code>.thread-earlier-show</code> ("Show 6 earlier messages") and <code>.thread-earlier-hide</code> ("Hide earlier messages"), and the stylesheet shows the right one. It opens smoothly where the browser can animate it and at once elsewhere, and it needs no script. The ticket at the <a href="#comment-thread">top of this page</a> folds its first four entries this way.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">The markup</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;li class="thread-earlier"&gt;&lt;details&gt;
+  &lt;summary&gt;
+    &lt;span class="thread-earlier-show"&gt;Show 6 earlier messages&lt;/span&gt;
+    &lt;span class="thread-earlier-hide"&gt;Hide earlier messages&lt;/span&gt;
+  &lt;/summary&gt;
+  &lt;ol class="thread"&gt;…the older messages…&lt;/ol&gt;
+&lt;/details&gt;&lt;/li&gt;</pre></div>
+    </div>
+  </div>
+
+  <div id="ct-reply" class="doc-subsection">
+    <h2 class="doc-subsection-title">Replying</h2>
+    <p class="doc-section-desc">Below the thread, a <code>.thread-composer</code> form holds a labeled text box and, in <code>.thread-composer-actions</code>, the send button. Where staff can write either a reply the customer sees or a note only staff see, let them choose first rather than offering two send buttons under one box. Put a <a href="button-group.html">segmented control</a> in <code>.thread-composer-head</code> beside the label, and mark the note's radio <code>data-thread-note</code>. While the note is chosen, the box takes the note's tint, and any words marked <code>.thread-if-note</code> show in place of those marked <code>.thread-if-reply</code>: here the label, the hint (<code>.thread-composer-hint</code>) and the button. The stylesheet does all of that, with no script.</p>
+    <p class="doc-section-desc">Sending is the app's job. When a new message is added without a page load, announce it in a polite live region or move focus to it, so the person who sent it knows it arrived. The ticket at the <a href="#comment-thread">top of this page</a> does the first.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">The composer's markup</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;form class="thread-composer"&gt;
+  &lt;div class="thread-composer-head"&gt;
+    &lt;label class="form-label" for="message"&gt;
+      &lt;span class="thread-if-reply"&gt;Reply to Leila Ahmed&lt;/span&gt;
+      &lt;span class="thread-if-note"&gt;Internal note&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;div class="segmented" role="radiogroup" aria-label="Send as"&gt;
+      &lt;label class="segmented-option"&gt;&lt;input type="radio" name="mode" value="reply" checked&gt;&lt;span class="segmented-label"&gt;Reply&lt;/span&gt;&lt;/label&gt;
+      &lt;label class="segmented-option"&gt;&lt;input type="radio" name="mode" value="note" data-thread-note&gt;&lt;span class="segmented-label"&gt;Internal note&lt;/span&gt;&lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;textarea class="form-textarea" id="message" rows="3"&gt;&lt;/textarea&gt;
+  &lt;div class="thread-composer-actions"&gt;
+    &lt;span class="thread-composer-hint"&gt;
+      &lt;span class="thread-if-reply"&gt;Leila gets this by email.&lt;/span&gt;
+      &lt;span class="thread-if-note"&gt;Only staff can see this note.&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;button type="submit" class="btn btn-primary btn-sm"&gt;
+      &lt;span class="thread-if-reply"&gt;Send reply&lt;/span&gt;&lt;span class="thread-if-note"&gt;Add note&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</pre></div>
+    </div>
+  </div>
+
+  <div id="ct-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The thread is an ordered list because the order carries meaning, and each message is an <code>&lt;article&gt;</code>, so a screen reader can move from one to the next. Dividers and events are list items too, read in their place. Write each time in a <code>&lt;time&gt;</code> with a machine-readable <code>datetime</code>, and keep the visible wording plain ("Yesterday at 10:02 AM") rather than only relative ("2h"), which loses its meaning when the page has been open a while. Roles and "Internal note" are words, not just colors.</p>
+    <p class="doc-section-desc">Name every icon button for what it does to this message ("Copy a link to this message"), since the icon alone says nothing to a screen reader. The earlier-messages control is a native <code>&lt;summary&gt;</code>, so it's reachable by keyboard and reports whether it's open. The reply box needs a visible label, which follows the choice of reply or note, and a sent message should be announced or receive focus.</p>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* the ticket at the top: sending adds the message to the thread and
+       announces it, as an app should; the composer's look is all CSS */
+    var form = document.getElementById('doc-ct-composer');
+    var thread = document.getElementById('doc-ct-thread');
+    var field = document.getElementById('doc-ct-message');
+    var status = document.getElementById('doc-ct-status');
+    if (!form) return;
+    function make(tag, cls, text) {
+      var node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text) node.textContent = text;
+      return node;
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var text = field.value.trim();
+      if (!text) { field.focus(); return; }
+      var note = form.querySelector('[data-thread-note]').checked;
+      var now = new Date();
+      var time = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+      var li = make('li');
+      var item = make('article', 'thread-item' + (note ? ' thread-item-internal' : ''));
+      var avatar = make('span', 'avatar avatar-sm', 'AM');
+      avatar.setAttribute('aria-hidden', 'true');
+      var content = make('div', 'thread-content');
+      var head = make('header', 'thread-head');
+      head.appendChild(make('span', 'thread-author', 'Alex Morgan'));
+      head.appendChild(make('span', 'badge badge-sm badge-blue', 'Support'));
+      var when = make(note ? 'span' : 'time', 'thread-meta', (note ? 'Internal note · ' : '') + 'Today at ' + time);
+      if (!note) when.setAttribute('datetime', now.toISOString());
+      head.appendChild(when);
+      var body = make('div', 'thread-body');
+      body.appendChild(make('p', null, text));
+      content.appendChild(head);
+      content.appendChild(body);
+      item.appendChild(avatar);
+      item.appendChild(content);
+      li.appendChild(item);
+      thread.appendChild(li);
+      field.value = '';
+      status.textContent = note ? 'Note added to the ticket.' : 'Reply sent to Leila Ahmed.';
+    });
+  });
+</script>

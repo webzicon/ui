@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tooltip fixture</title>
+  <link rel="stylesheet" href="../../webzicon-ui.css">
+  <style>
+    body { margin: 0; min-height: 100vh; font-family: system-ui, sans-serif; }
+    .spot { position: absolute; }
+  </style>
+</head>
+<body>
+  <h1 style="margin: 1rem;">Tooltip fixture</h1>
+
+  <button type="button" class="btn btn-outline spot" id="t-centre" style="top: 8rem; left: 20rem;"
+          data-tooltip="Copies the definition to the clipboard" data-tooltip-title="Copy">Copy</button>
+  <button type="button" class="btn btn-outline spot" id="t-next" style="top: 8rem; left: 26rem;"
+          data-tooltip="Downloads the definition as a .sql file">Download</button>
+  <button type="button" class="btn btn-outline spot" id="t-top" style="top: 8rem; left: 34rem;"
+          data-tooltip="Prefers to open above" data-tooltip-pos="top">Above</button>
+  <button type="button" class="btn btn-outline spot" id="t-bottom-edge" style="bottom: 0.5rem; left: 20rem;"
+          data-tooltip="No room below, so this opens above">Bottom edge</button>
+  <button type="button" class="btn btn-outline spot" id="t-right-edge" style="top: 8rem; right: 0.25rem;"
+          data-tooltip="A long explanation that cannot be centred on a control at the right edge of the window">Edge</button>
+
+  <script src="../../webzicon-ui.js"></script>
+</body>
+</html>

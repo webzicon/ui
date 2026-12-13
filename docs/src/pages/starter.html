@@ -1,0 +1,44 @@
+<section id="starter" class="doc-section">
+  <h2 class="doc-section-title">Starter Page</h2>
+  <p class="doc-section-desc">A whole page you can copy, save and open, so your first look at the library is a working screen rather than a single button. It has a header with the text size button and the theme switch, a page title with an action, a row of cards, a footer and a dialog with a small form, laid out by the <a href="app-shell.html">App Shell</a>. Every part of it comes from a documented component, and the tests check this exact file with axe in all three themes.</p>
+
+  <div id="starter-live" class="doc-subsection">
+    <h2 class="doc-subsection-title">The page, running</h2>
+    <p class="doc-section-desc">This is the page below, running in a frame exactly as you would save it. Open New project to see the dialog, pick Dark or a larger text size in its header, and resize the window to watch the cards stack.</p>
+    <div class="doc-example">
+      <div class="doc-example-header" data-no-source><span class="doc-example-title">Try it: the starter page in a frame</span></div>
+      <div class="doc-example-preview">
+        <div class="media-frame doc-starter-frame">
+          <iframe src="../templates/starter-preview.html" title="The starter page, running"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="starter-files" class="doc-subsection">
+    <h2 class="doc-subsection-title">Before you paste</h2>
+    <p class="doc-section-desc">The page expects three files in the same folder as itself: <code>webzicon-ui.css</code>, <code>theme.js</code> and <code>webzicon-ui.js</code>. Download them from the repository as described on the <a href="install.html#install-download">installation page</a>, then save the page below as <code>index.html</code> beside them and open it in a browser. Nothing needs a server or a build step; opening the file from disk works.</p>
+    <p class="doc-section-desc">If your files live somewhere else, such as <code>/css/</code> and <code>/js/</code>, change the three paths in the page to match. For production, point them at the minified files (<code>webzicon-ui.min.css</code>, <code>theme.min.js</code> and <code>webzicon-ui.min.js</code>) instead.</p>
+  </div>
+
+  <div id="starter-page" class="doc-subsection">
+    <h2 class="doc-subsection-title">The page</h2>
+    <p class="doc-section-desc">Use the Copy button in the header of the block, or <a href="../templates/starter.html">open the page on its own</a> to see it at full size before you take it.</p>
+    <div class="doc-code-block">
+      <div class="doc-code-block-header"><span class="doc-code-block-label">HTML</span></div>
+      <pre data-sample="keep">{{STARTER}}</pre>
+    </div>
+  </div>
+
+  <div id="starter-parts" class="doc-subsection">
+    <h2 class="doc-subsection-title">What each part does</h2>
+    <p class="doc-section-desc">The <code>&lt;head&gt;</code> links the stylesheet and then loads <code>theme.js</code> as a plain script, not a deferred one. That order lets the saved theme apply before the first paint, so a reader who chose dark never sees a flash of light. <code>webzicon-ui.js</code> goes last in the body, after the markup it sets up.</p>
+    <p class="doc-section-desc">The skip link is the first thing in the body, so someone using a keyboard can jump past the header to <code>&lt;main&gt;</code>. The header holds a <code>.navbar-end</code> group, which pushes itself to the end of the bar without a style attribute (a strict Content Security Policy blocks those). In it are the <a href="font-size.html">text size button</a>, a menu of three sizes, and the <a href="themes.html">theme switch</a>, which follows the system setting until the reader picks Light or Dark. <code>theme.js</code> remembers both choices on that device. The <code>.app-shell</code> class on the body fills the window, keeps the header at the top and the footer at the bottom, and scrolls only <code>&lt;main&gt;</code>. Inside it, <code>.container-fluid</code> gives side gutters that grow with the screen instead of capping the width, and <code>.auto-grid</code> puts the cards side by side when there is room and stacks them on a phone; <code>.auto-grid-fit</code> lets three cards share a wide row instead of leaving empty columns beside them.</p>
+    <p class="doc-section-desc">The New project button opens the <a href="modals.html">modal</a> through <code>data-modal-open</code>, so the dialog needs no script of your own. The library moves focus to the field marked <code>data-autofocus</code>, keeps <kbd>Tab</kbd> inside the dialog, closes it on <kbd>Escape</kbd> and returns focus to the button. The form inside is an ordinary form; give it an <code>action</code>, or handle its <code>submit</code> event, when you wire it to your application.</p>
+  </div>
+
+  <div id="starter-next" class="doc-subsection">
+    <h2 class="doc-subsection-title">Where to go next</h2>
+    <p class="doc-section-desc">Change the title, the brand name in the header and the content of <code>&lt;main&gt;</code> first, and keep one <code>&lt;h1&gt;</code> per page. When you need a navigation sidebar, add a <code>.shell-left</code> region as the <a href="app-shell.html">App Shell</a> page shows, and the <a href="templates.html">page templates</a> show a dashboard, a record list and a long form built that way. If your pages come from React or Blazor, read the <a href="react.html">React guide</a> or the <a href="blazor.html">Blazor guide</a> before you copy markup into components.</p>
+  </div>
+</section>

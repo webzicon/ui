@@ -1,0 +1,493 @@
+<div class="doc-content" data-slug="shortcuts" data-title="Keyboard Shortcuts">
+  <h1 class="sr-only" tabindex="-1">Keyboard Shortcuts — Webzicon UI documentation</h1>
+<section id="shortcuts" class="doc-section">
+  <h2 class="doc-section-title">Keyboard Shortcuts Overlay</h2>
+  <p class="doc-requires"><span class="badge badge-blue">Requires webzicon-ui.js</span><span>Needs <code>webzicon-ui.js</code> for <code>WebziconUI.shortcuts</code>, <code>data-kbd</code>.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In the <a href="?page=packages#pkg-navigation">Advanced navigation</a> (<code>webzicon-navigation</code>) package. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A dialog listing every keyboard shortcut the application offers, opened with <kbd>?</kbd> from anywhere outside a text field. Shortcuts are invisible by nature: nothing on screen says that <kbd><kbd data-kbd="mod">Ctrl</kbd><kbd>K</kbd></kbd> does anything, so a reference is what turns them from a secret into a feature. Give it the shortcuts with what each one runs, and the library binds the keys as well as listing them, so the list and the keys can never disagree. It is the natural companion to the <a href="?page=command-palette">command palette</a>.</p>
+
+  <div id="shortcuts-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use the keyboard shortcuts overlay once your application offers shortcuts of its own, so people can find them by pressing <kbd>?</kbd>. It is a reference: it lists the keys and what each one does. If the application has no shortcuts, it needs no overlay.</p>
+    <p class="doc-section-desc">To find and run an action by name, use the <a href="?page=command-palette">command palette</a> alongside it. To show the shortcut for a single command where people already look for it, put a <code>.menu-hint</code> on that item in an <a href="?page=menu">action menu</a>.</p>
+  </div>
+
+  <div id="sc-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Shortcuts that work</h2>
+    <p class="doc-section-desc">Each shortcut is <code>{ keys, description, run }</code>. Here the Order Desk list below answers to <kbd>J</kbd> and <kbd>K</kbd> for the next and previous order, <span class="kbd-seq"><kbd>G</kbd><kbd>C</kbd></span> for the customers, <kbd>N</kbd> for a new order and <kbd>/</kbd> for the search. A key pressed on its own never fires while you type in a field, so <kbd>N</kbd> in the search box is just the letter N. With nine shortcuts in three groups the reference is wide enough for two columns, and <code>filter: true</code> puts a box above them.</p>
+    <p class="doc-section-desc">The hint under the list says how to open the reference, and the button opens it too: a feature that you need a keystroke to find helps nobody, so give the dialog a visible trigger.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it: press ?, then J and K, G then C, N or /</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-sc-desk" id="doc-sc-desk">
+          <div class="doc-sc-bar">
+            <h3 class="doc-sc-view" id="doc-sc-view">Orders</h3>
+            <input type="search" class="form-input form-input-sm doc-sc-search" id="doc-sc-search" placeholder="Search orders" aria-label="Search orders">
+            <button type="button" class="btn btn-outline btn-sm" id="doc-sc-open">Keyboard shortcuts</button>
+          </div>
+          <ul class="list-group" id="doc-sc-list" aria-labelledby="doc-sc-view">
+            <li class="list-group-item" aria-current="true"><span><span class="list-group-title">WZ-2026-0047</span><span class="list-group-desc">Leila Ahmed · Paid</span></span><span class="list-group-end">$1,240.00</span></li>
+            <li class="list-group-item"><span><span class="list-group-title">WZ-2026-0046</span><span class="list-group-desc">Daniel Bishop · Shipped</span></span><span class="list-group-end">$86.50</span></li>
+            <li class="list-group-item"><span><span class="list-group-title">WZ-2026-0045</span><span class="list-group-desc">Sana Chowdhury · On hold</span></span><span class="list-group-end">$412.99</span></li>
+            <li class="list-group-item"><span><span class="list-group-title">WZ-2026-0044</span><span class="list-group-desc">Rosa Delgado · Shipped</span></span><span class="list-group-end">$2,075.00</span></li>
+            <li class="list-group-item"><span><span class="list-group-title">WZ-2026-0043</span><span class="list-group-desc">Kate Evans · Packing</span></span><span class="list-group-end">$318.25</span></li>
+          </ul>
+          <p class="form-help doc-sc-hint">Press <kbd>?</kbd> for keyboard shortcuts.</p>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-sc-desk" id="doc-sc-desk"&gt;
+  &lt;div class="doc-sc-bar"&gt;
+    &lt;h3 class="doc-sc-view" id="doc-sc-view"&gt;Orders&lt;/h3&gt;
+    &lt;input type="search" class="form-input form-input-sm doc-sc-search" id="doc-sc-search" placeholder="Search orders" aria-label="Search orders"&gt;
+    &lt;button type="button" class="btn btn-outline btn-sm" id="doc-sc-open"&gt;Keyboard shortcuts&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;ul class="list-group" id="doc-sc-list" aria-labelledby="doc-sc-view"&gt;
+    &lt;li class="list-group-item" aria-current="true"&gt;&lt;span&gt;&lt;span class="list-group-title"&gt;WZ-2026-0047&lt;/span&gt;&lt;span class="list-group-desc"&gt;Leila Ahmed · Paid&lt;/span&gt;&lt;/span&gt;&lt;span class="list-group-end"&gt;$1,240.00&lt;/span&gt;&lt;/li&gt;
+    &lt;li class="list-group-item"&gt;&lt;span&gt;&lt;span class="list-group-title"&gt;WZ-2026-0046&lt;/span&gt;&lt;span class="list-group-desc"&gt;Daniel Bishop · Shipped&lt;/span&gt;&lt;/span&gt;&lt;span class="list-group-end"&gt;$86.50&lt;/span&gt;&lt;/li&gt;
+    &lt;li class="list-group-item"&gt;&lt;span&gt;&lt;span class="list-group-title"&gt;WZ-2026-0045&lt;/span&gt;&lt;span class="list-group-desc"&gt;Sana Chowdhury · On hold&lt;/span&gt;&lt;/span&gt;&lt;span class="list-group-end"&gt;$412.99&lt;/span&gt;&lt;/li&gt;
+    &lt;li class="list-group-item"&gt;&lt;span&gt;&lt;span class="list-group-title"&gt;WZ-2026-0044&lt;/span&gt;&lt;span class="list-group-desc"&gt;Rosa Delgado · Shipped&lt;/span&gt;&lt;/span&gt;&lt;span class="list-group-end"&gt;$2,075.00&lt;/span&gt;&lt;/li&gt;
+    &lt;li class="list-group-item"&gt;&lt;span&gt;&lt;span class="list-group-title"&gt;WZ-2026-0043&lt;/span&gt;&lt;span class="list-group-desc"&gt;Kate Evans · Packing&lt;/span&gt;&lt;/span&gt;&lt;span class="list-group-end"&gt;$318.25&lt;/span&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;p class="form-help doc-sc-hint"&gt;Press &lt;kbd&gt;?&lt;/kbd&gt; for keyboard shortcuts.&lt;/p&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+var desk = document.getElementById('doc-sc-desk');
+if (!desk) return;
+var list = document.getElementById('doc-sc-list');
+var view = document.getElementById('doc-sc-view');
+var search = document.getElementById('doc-sc-search');
+function span(cls, text) {
+  var s = document.createElement('span');
+  if (cls) s.className = cls;
+  if (text) s.textContent = text;
+  return s;
+}
+/* draws the list of orders or customers, the first row current */
+function show(name, rows) {
+  view.textContent = name;
+  search.placeholder = 'Search ' + name.toLowerCase();
+  search.setAttribute('aria-label', 'Search ' + name.toLowerCase());
+  list.textContent = '';
+  rows.forEach(function (r, i) {
+    var li = document.createElement('li');
+    li.className = 'list-group-item';
+    if (i === 0) li.setAttribute('aria-current', 'true');
+    var text = span();
+    text.appendChild(span('list-group-title', r[0]));
+    text.appendChild(span('list-group-desc', r[1]));
+    li.appendChild(text);
+    li.appendChild(span('list-group-end', r[2]));
+    list.appendChild(li);
+  });
+}
+/* J and K move the current row */
+function move(step) {
+  var items = [].slice.call(list.children);
+  var at = items.findIndex(function (li) { return li.hasAttribute('aria-current'); });
+  var to = Math.min(items.length - 1, Math.max(0, at + step));
+  items[at].removeAttribute('aria-current');
+  items[to].setAttribute('aria-current', 'true');
+}
+
+var shortcuts = WebziconUI.shortcuts.init({
+  hotkeys: ['?', 'Ctrl+/'],
+  filter: true,
+  groups: [
+    { title: 'Navigation', shortcuts: [
+      { keys: 'G then O', description: 'Go to orders', run: function () { show('Orders', ORDERS); } },
+      { keys: 'G then C', description: 'Go to customers', run: function () { show('Customers', CUSTOMERS); } },
+      { keys: 'J', description: 'Next in the list', run: function () { move(1); } },
+      { keys: 'K', description: 'Previous in the list', run: function () { move(-1); } },
+    ] },
+    { title: 'Orders', shortcuts: [
+      { keys: 'N', description: 'Start a new order', run: function () {
+        WebziconUI.toast.show('New order WZ-2026-00' + (next++) + ' started.', { variant: 'success' });
+      } },
+      { keys: '/', description: 'Search the list', run: function () { search.focus(); } },
+    ] },
+    { title: 'Help', shortcuts: [
+      { keys: '?', description: 'Show this reference' },
+      { keys: ['Ctrl', '/'], description: 'Show this reference from a field' },
+      { keys: 'Esc', description: 'Close dialogs and menus' },
+    ] },
+  ],
+});
+document.getElementById('doc-sc-open').addEventListener('click', function () { shortcuts.open(); });
+/* the switch: single-key shortcuts on or off, as the one in the reference */
+var single = document.getElementById('doc-sc-single');
+var out = document.getElementById('doc-sc-single-out');
+function says() {
+  single.checked = shortcuts.singleKeys();
+  out.textContent = single.checked ? 'On: N starts a new order.' : 'Off: N does nothing, and Ctrl+/ still opens the reference.';
+}
+single.addEventListener('change', function () { shortcuts.singleKeys(single.checked); says(); });
+/* the reference's own switch may have changed it */
+document.addEventListener('webzicon:modal-close', says);
+says();
+
+/* this page's shortcuts end when you leave it for another page */
+document.addEventListener('keydown', function leave() {
+  if (desk.isConnected) return;
+  shortcuts.destroy();
+  document.removeEventListener('keydown', leave, true);
+}, true);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="sc-keys" class="doc-subsection">
+      <h2 class="doc-subsection-title">Writing the keys</h2>
+      <p class="doc-section-desc">Write <code>keys</code> as an array for keys pressed together, <code>['Ctrl', 'K']</code>, or as a string: <code>'Ctrl+K'</code> is the same combination, and <code>'G then O'</code> is a sequence, pressed one after the other within a second. The reference draws each with the library's <a href="?page=code-block#cb-kbd">key markup</a>, with a "+" or "then" between the keys, so a sequence never reads as two keys held at once.</p>
+      <p class="doc-section-desc">Name modifiers as <code>Ctrl</code>, <code>Alt</code> and <code>Shift</code>. On a Mac they show as ⌘, ⌥ and ⇧, and are read as Command, Option and Shift, and <code>Ctrl</code> matches the <kbd>Cmd</kbd> key there too, so one list serves both.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">How the reference draws each kind</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <dl class="shortcuts-list doc-sc-kinds">
+            <div class="shortcuts-row"><dt>One key</dt><dd class="shortcuts-keys"><kbd>N</kbd></dd></div>
+            <div class="shortcuts-row"><dt>A combination</dt><dd class="shortcuts-keys"><kbd><kbd data-kbd="mod">Ctrl</kbd><kbd>K</kbd></kbd></dd></div>
+            <div class="shortcuts-row"><dt>A sequence</dt><dd class="shortcuts-keys"><span class="kbd-seq"><kbd>G</kbd><kbd>O</kbd></span></dd></div>
+          </dl>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;dl class="shortcuts-list doc-sc-kinds"&gt;
+  &lt;div class="shortcuts-row"&gt;&lt;dt&gt;One key&lt;/dt&gt;&lt;dd class="shortcuts-keys"&gt;&lt;kbd&gt;N&lt;/kbd&gt;&lt;/dd&gt;&lt;/div&gt;
+  &lt;div class="shortcuts-row"&gt;&lt;dt&gt;A combination&lt;/dt&gt;&lt;dd class="shortcuts-keys"&gt;&lt;kbd&gt;&lt;kbd data-kbd="mod"&gt;Ctrl&lt;/kbd&gt;&lt;kbd&gt;K&lt;/kbd&gt;&lt;/kbd&gt;&lt;/dd&gt;&lt;/div&gt;
+  &lt;div class="shortcuts-row"&gt;&lt;dt&gt;A sequence&lt;/dt&gt;&lt;dd class="shortcuts-keys"&gt;&lt;span class="kbd-seq"&gt;&lt;kbd&gt;G&lt;/kbd&gt;&lt;kbd&gt;O&lt;/kbd&gt;&lt;/span&gt;&lt;/dd&gt;&lt;/div&gt;
+&lt;/dl&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('kbd[data-kbd]');
+// wired automatically on DOMContentLoaded; call init yourself
+// for markup you add later
+WebziconUI.kbd.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="sc-single" class="doc-subsection">
+      <h2 class="doc-subsection-title">Turning single keys off</h2>
+      <p class="doc-section-desc">A shortcut that is one key on its own, such as <kbd>N</kbd> or <kbd>?</kbd>, must be possible to turn off. That is a WCAG requirement, and the reason is speech input: a person dictating text can trigger every single-key shortcut in your application by talking. The reference carries a switch for it at the bottom, remembered on the device, and while it is off those shortcuts are dimmed in the list and do nothing. That includes <kbd>?</kbd>, so give the reference a visible button as well.</p>
+      <p class="doc-section-desc"><code>WebziconUI.shortcuts.singleKeys(false)</code> does the same from a settings page of your own, and <code>singleKeys()</code> says which way it is. Shortcuts with <kbd>Ctrl</kbd> or <kbd>Alt</kbd> keep working either way.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: turn them off, then press N</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="stack-sm">
+            <label class="switch"><input type="checkbox" role="switch" class="switch-input" id="doc-sc-single" checked><span class="switch-track"></span> Single-key shortcuts</label>
+            <p class="form-help" id="doc-sc-single-out" aria-live="polite">On: N starts a new order.</p>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack-sm"&gt;
+  &lt;label class="switch"&gt;&lt;input type="checkbox" role="switch" class="switch-input" id="doc-sc-single" checked&gt;&lt;span class="switch-track"&gt;&lt;/span&gt; Single-key shortcuts&lt;/label&gt;
+  &lt;p class="form-help" id="doc-sc-single-out" aria-live="polite"&gt;On: N starts a new order.&lt;/p&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* the switch: single-key shortcuts on or off, as the one in the reference */
+var single = document.getElementById('doc-sc-single');
+var out = document.getElementById('doc-sc-single-out');
+function says() {
+  single.checked = shortcuts.singleKeys();
+  out.textContent = single.checked ? 'On: N starts a new order.' : 'Off: N does nothing, and Ctrl+/ still opens the reference.';
+}
+single.addEventListener('change', function () { shortcuts.singleKeys(single.checked); says(); });</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sc-options" class="doc-subsection">
+    <h2 class="doc-subsection-title">Options and groups</h2>
+    <p class="doc-section-desc">I list shortcuts either flat, as <code>shortcuts</code>, or under headings, as <code>groups</code> of <code>{ title, shortcuts }</code>; when you pass both, the flat ones come first without a heading. Past about eight shortcuts, groups such as Navigation, Orders and Help make the list much quicker to scan, and with more than one group and more than eight shortcuts the dialog widens and stands the groups in two columns where it has room. A shortcut without <code>run</code> is only listed, which suits keys the browser or another component already handles, such as <kbd>Esc</kbd>.</p>
+    <p class="doc-section-desc"><code>hotkeys</code> names the keys that open and close the reference, <code>['?']</code> by default. A bare key such as <kbd>?</kbd> is ignored while you type in a field and while <kbd>Ctrl</kbd>, <kbd>Alt</kbd> or <kbd>Meta</kbd> is held, so it never steals a character. A combination such as <code>'Ctrl+/'</code> works inside a field too, the way <kbd><kbd data-kbd="mod">Ctrl</kbd><kbd>K</kbd></kbd> opens the command palette. No shortcut fires and no hotkey opens the reference over another dialog, such as the command palette or an unfinished form, and <code>hotkey: false</code> binds no hotkey at all.</p>
+    <p class="doc-section-desc">There is one reference per page. Calling <code>init</code> again replaces the first one, so a framework component can run it every time it mounts, and <code>destroy()</code> removes the dialog and its keys when the component goes away. <code>WebziconUI.shortcuts.open()</code>, <code>close()</code>, <code>singleKeys()</code> and <code>destroy()</code> act on the current reference without keeping the handle.</p>
+  </div>
+
+  <div id="sc-choosing" class="doc-subsection">
+    <h2 class="doc-subsection-title">Choosing shortcuts</h2>
+    <p class="doc-section-desc">Do not override what the browser and the operating system already own. <kbd><kbd data-kbd="mod">Ctrl</kbd><kbd>F</kbd></kbd>, <kbd><kbd data-kbd="mod">Ctrl</kbd><kbd>W</kbd></kbd> and the tab-switching combinations belong to the user; taking one breaks a habit that works everywhere else, and on some assistive technology it removes a control the person depends on.</p>
+    <p class="doc-section-desc">Prefer single letters for frequent actions and modifier combinations for consequential ones. Anything destructive should not have a bare-letter shortcut at all: a stray keystroke should never cancel an order. Sequences such as <span class="kbd-seq"><kbd>G</kbd><kbd>O</kbd></span> give you room for "go to" shortcuts without using up the letters.</p>
+  </div>
+
+  <div id="sc-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The overlay is the standard modal, so focus is trapped, <kbd>Escape</kbd> closes, and focus returns to where it was. The shortcuts are listed as text with <code>&lt;kbd&gt;</code> elements rather than as pictures of keys, so they can be read out, magnified and searched on the page, and the "+" and "then" between the keys are read with them. Each list is a description list: a screen reader announces the number of shortcuts, reads each description as a term with its keys after it, and each group is a section named by its heading.</p>
+    <p class="doc-section-desc">Put a hint that <kbd>?</kbd> opens the reference somewhere visible, such as a line in a footer or a header, and give the dialog a visible trigger too. Every shortcut must also have an ordinary route through the interface; a shortcut is an accelerator, never the only way.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">API</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">const shortcuts = WebziconUI.shortcuts.init({
+    title: 'Keyboard shortcuts',     // the default
+    hotkeys: ['?', 'Ctrl+/'],        // default ['?']
+    filter: true,                    // a box above the list (default false)
+    groups: [
+        { title: 'Navigation', shortcuts: [
+            { keys: 'G then O', description: 'Go to orders', run: showOrders },
+            { keys: 'J', description: 'Next order', run: nextOrder },
+        ] },
+        { title: 'Help', shortcuts: [
+            { keys: ['Ctrl', '/'], description: 'Show this reference from a field' },
+            { keys: 'Esc', description: 'Close dialogs and menus' },   // listed only
+        ] },
+    ],
+});
+
+shortcuts.open();
+shortcuts.close();
+shortcuts.singleKeys(false);   // single-key shortcuts off, remembered on the device
+shortcuts.destroy();           // when the component that owns it goes away
+
+// every one of these must also be reachable through the UI</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var desk = document.getElementById('doc-sc-desk');
+    if (!desk) return;
+    var list = document.getElementById('doc-sc-list');
+    var view = document.getElementById('doc-sc-view');
+    var search = document.getElementById('doc-sc-search');
+    var ORDERS = [
+      ['WZ-2026-0047', 'Leila Ahmed · Paid', '$1,240.00'],
+      ['WZ-2026-0046', 'Daniel Bishop · Shipped', '$86.50'],
+      ['WZ-2026-0045', 'Sana Chowdhury · On hold', '$412.99'],
+      ['WZ-2026-0044', 'Rosa Delgado · Shipped', '$2,075.00'],
+      ['WZ-2026-0043', 'Kate Evans · Packing', '$318.25'],
+    ];
+    var CUSTOMERS = [
+      ['Leila Ahmed', 'Portland · 4 orders', '$3,180.00'],
+      ['Daniel Bishop', 'Reno · 2 orders', '$212.40'],
+      ['Sana Chowdhury', 'Seattle · 6 orders', '$1,904.75'],
+      ['Rosa Delgado', 'Portland · 12 orders', '$8,410.00'],
+      ['Kate Evans', 'Boise · 1 order', '$318.25'],
+    ];
+    var next = 48;
+
+    function span(cls, text) {
+      var s = document.createElement('span');
+      if (cls) s.className = cls;
+      if (text) s.textContent = text;
+      return s;
+    }
+    /* draws the list of orders or customers, the first row current */
+    function show(name, rows) {
+      view.textContent = name;
+      search.placeholder = 'Search ' + name.toLowerCase();
+      search.setAttribute('aria-label', 'Search ' + name.toLowerCase());
+      list.textContent = '';
+      rows.forEach(function (r, i) {
+        var li = document.createElement('li');
+        li.className = 'list-group-item';
+        if (i === 0) li.setAttribute('aria-current', 'true');
+        var text = span();
+        text.appendChild(span('list-group-title', r[0]));
+        text.appendChild(span('list-group-desc', r[1]));
+        li.appendChild(text);
+        li.appendChild(span('list-group-end', r[2]));
+        list.appendChild(li);
+      });
+    }
+    /* J and K move the current row */
+    function move(step) {
+      var items = [].slice.call(list.children);
+      var at = items.findIndex(function (li) { return li.hasAttribute('aria-current'); });
+      var to = Math.min(items.length - 1, Math.max(0, at + step));
+      items[at].removeAttribute('aria-current');
+      items[to].setAttribute('aria-current', 'true');
+    }
+
+    var shortcuts = WebziconUI.shortcuts.init({
+      hotkeys: ['?', 'Ctrl+/'],
+      filter: true,
+      groups: [
+        { title: 'Navigation', shortcuts: [
+          { keys: 'G then O', description: 'Go to orders', run: function () { show('Orders', ORDERS); } },
+          { keys: 'G then C', description: 'Go to customers', run: function () { show('Customers', CUSTOMERS); } },
+          { keys: 'J', description: 'Next in the list', run: function () { move(1); } },
+          { keys: 'K', description: 'Previous in the list', run: function () { move(-1); } },
+        ] },
+        { title: 'Orders', shortcuts: [
+          { keys: 'N', description: 'Start a new order', run: function () {
+            WebziconUI.toast.show('New order WZ-2026-00' + (next++) + ' started.', { variant: 'success' });
+          } },
+          { keys: '/', description: 'Search the list', run: function () { search.focus(); } },
+        ] },
+        { title: 'Help', shortcuts: [
+          { keys: '?', description: 'Show this reference' },
+          { keys: ['Ctrl', '/'], description: 'Show this reference from a field' },
+          { keys: 'Esc', description: 'Close dialogs and menus' },
+        ] },
+      ],
+    });
+    document.getElementById('doc-sc-open').addEventListener('click', function () { shortcuts.open(); });
+
+    /* the switch: single-key shortcuts on or off, as the one in the reference */
+    var single = document.getElementById('doc-sc-single');
+    var out = document.getElementById('doc-sc-single-out');
+    function says() {
+      single.checked = shortcuts.singleKeys();
+      out.textContent = single.checked ? 'On: N starts a new order.' : 'Off: N does nothing, and Ctrl+/ still opens the reference.';
+    }
+    single.addEventListener('change', function () { shortcuts.singleKeys(single.checked); says(); });
+    /* the reference's own switch may have changed it */
+    document.addEventListener('webzicon:modal-close', says);
+    says();
+
+    /* this page's shortcuts end when you leave it for another page */
+    document.addEventListener('keydown', function leave() {
+      if (desk.isConnected) return;
+      shortcuts.destroy();
+      document.removeEventListener('keydown', leave, true);
+    }, true);
+  });
+</script>
+
+<section id="shortcuts-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">The keys that open the reference can be changed with the hotkeys option. The shortcuts the app defines are its own. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Keyboard Shortcuts Overlay keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>?</kbd></th><td class="desc">Opens the reference from anywhere outside a text field, or closes it when it is open. It is ignored while Ctrl, Alt or Cmd is held, while another dialog is open, and while single-key shortcuts are turned off.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Escape</kbd></th><td class="desc">Closes the reference and returns focus to where it was.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></th><td class="desc">Moves through the controls in the reference and stays inside it while it is open.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="shortcuts-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Keyboard Shortcuts classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.kbd-seq</code></td><td>Component</td><td class="desc">Keys pressed one after another, with &quot;then&quot; between them.</td></tr>
+        <tr><td><code>.shortcuts-list</code></td><td>Component</td><td class="desc"></td></tr>
+        <tr><td><code>.shortcuts-keys</code></td><td>Part, inside <code>.shortcuts-list</code></td><td class="desc"></td></tr>
+        <tr><td><code>.shortcuts-row</code></td><td>Part, inside <code>.shortcuts-list</code></td><td class="desc"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="shortcuts-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;ul class=&quot;list-group&quot;></code>
+          <span class="anatomy-role">A stack of rows, written as a &lt;ul>; the dividers and corners work whether the rows are the items or the &lt;li>s around them.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;li class=&quot;list-group-item&quot;></code>
+            <span class="anatomy-count">×5</span>
+            <span class="anatomy-role">One row: an anchor or button inside an &lt;li> when it leads somewhere (it highlights on hover), or the &lt;li> itself when it is just content.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;list-group-title&quot;></code>
+              <span class="anatomy-role">The row's main line.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;list-group-desc&quot;></code>
+              <span class="anatomy-role">Supporting line under it; keep it to a few words, since it is read as part of the link's name.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;list-group-end&quot;></code>
+              <span class="anatomy-role">Trailing end of a row for a badge, a count, an amount or a time; it never shrinks, and the text beside it wraps.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="shortcuts-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="shortcuts-js-kbd" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.kbd</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('kbd[data-kbd]');
+
+// call it yourself — after adding markup, or to drive it
+WebziconUI.kbd.init(el);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-kbd</code></td><td>Option</td><td class="desc">Shows the key this device uses: mod is ⌘ (read &quot;Command&quot;) on an Apple device and Ctrl elsewhere; alt, shift and ctrl work the same way. The written text shows without the script.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div id="shortcuts-js-shortcuts" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.shortcuts</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// call it yourself — after adding markup, or to drive it
+WebziconUI.shortcuts.init(opts);
+WebziconUI.shortcuts.open();
+WebziconUI.shortcuts.close();
+WebziconUI.shortcuts.destroy();
+WebziconUI.shortcuts.singleKeys(on);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-single-key</code></td><td>State</td><td class="desc">Written by the library — style or assert against it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/shortcuts.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Keyboard%20Shortcuts&amp;body=Page%3A%20Keyboard%20Shortcuts%20(%3Fpage%3Dshortcuts)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fshortcuts.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=in-page-nav">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">In-Page Nav</span>
+      <span class="doc-pager-group">Navigation</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=links">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Links</span>
+      <span class="doc-pager-group">Navigation</span>
+    </a>
+</nav>
+</div>

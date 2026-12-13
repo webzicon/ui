@@ -1,0 +1,140 @@
+<section id="rating" class="doc-section">
+  <h2 class="doc-section-title">Rating</h2>
+  <p class="doc-section-desc">A star rating built on a real radio group. The radios stay in the markup, so keyboard support, screen-reader announcement and form submission all come from the browser, and the control still works with JavaScript switched off; the library only tracks the chosen value and the preview so the stars can fill. Put <code>data-rating</code> on a <code>&lt;fieldset class="rating"&gt;</code> and give each star a <code>.rating-star</code> label wrapping its radio.</p>
+
+  <div id="rating-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use the rating to collect a score on a short scale of stars, such as a product review or a delivery survey, and its read-only variant to display one. When each level needs words rather than stars, plain <a href="checkbox-radio.html">radios</a> with visible labels say more, or add the words to the stars as shown below.</p>
+    <p class="doc-section-desc">For a continuous value with many steps, a <a href="range.html">range slider</a> or a <a href="number-input.html">number input</a> fits better than a row of stars.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="rating-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">Each radio needs a name, visible or screen-reader-only, because "3" on its own tells a screen-reader user nothing. Tab moves into the group, the arrow keys move between the stars, and the fill previews as the pointer or focus travels. Empty stars are drawn at 3:1 against the page, so the unchosen ones still read as part of the control.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: rate the delivery</span></div>
+        <div class="doc-example-preview">
+          <fieldset class="rating" data-rating id="doc-rating-basic" aria-describedby="doc-rating-out">
+            <legend class="form-label">How was your delivery?</legend>
+            <label class="rating-star"><input type="radio" name="doc-rating" value="1"><span class="sr-only">1 star</span></label>
+            <label class="rating-star"><input type="radio" name="doc-rating" value="2"><span class="sr-only">2 stars</span></label>
+            <label class="rating-star"><input type="radio" name="doc-rating" value="3" checked><span class="sr-only">3 stars</span></label>
+            <label class="rating-star"><input type="radio" name="doc-rating" value="4"><span class="sr-only">4 stars</span></label>
+            <label class="rating-star"><input type="radio" name="doc-rating" value="5"><span class="sr-only">5 stars</span></label>
+          </fieldset>
+          <p class="form-help" id="doc-rating-out">You chose 3 of 5.</p>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="rating-words" class="doc-subsection">
+      <h2 class="doc-subsection-title">Words, and taking it back</h2>
+      <p class="doc-section-desc"><code>data-rating-labels</code> gives each star a word. The word for the star being previewed or chosen shows beside the stars, and each star's name ends with its word, so a screen reader hears "4 stars, Very good". A radio group cannot normally be emptied once something is chosen, so add <code>data-rating-clearable</code> to let a second click on the chosen star, or <kbd>Delete</kbd> or <kbd>Backspace</kbd> on a star, take the rating back.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: choose, then click the same star again</span></div>
+        <div class="doc-example-preview">
+          <fieldset class="rating" data-rating data-rating-clearable data-rating-labels="Poor,Fair,Good,Very good,Excellent">
+            <legend class="form-label">How well was it packed?</legend>
+            <label class="rating-star"><input type="radio" name="doc-rating-words" value="1"><span class="sr-only">1 star</span></label>
+            <label class="rating-star"><input type="radio" name="doc-rating-words" value="2"><span class="sr-only">2 stars</span></label>
+            <label class="rating-star"><input type="radio" name="doc-rating-words" value="3"><span class="sr-only">3 stars</span></label>
+            <label class="rating-star"><input type="radio" name="doc-rating-words" value="4"><span class="sr-only">4 stars</span></label>
+            <label class="rating-star"><input type="radio" name="doc-rating-words" value="5"><span class="sr-only">5 stars</span></label>
+          </fieldset>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="rating-readonly" class="doc-subsection">
+      <h2 class="doc-subsection-title">Read-only display</h2>
+      <p class="doc-section-desc">To show a score rather than collect one, drop the radios. Use <code>.rating.rating-readonly</code> with <code>data-value</code>, plain <code>.rating-item</code> spans, and <code>role="img"</code> with a label that states the score in words: the stars are decoration and the label is what gets read out. Halves draw, so <code>data-value="4.5"</code> shows four and a half stars, and the script rounds any other decimal to the nearest half.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Preview: product scores</span></div>
+        <div class="doc-example-preview">
+          <div class="stack">
+            <div class="cluster" style="align-items:center;">
+              <div class="rating rating-readonly" data-value="4.5" role="img" aria-label="Rated 4.5 out of 5">
+                <span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span>
+              </div>
+              <span class="form-help">Walnut desk organizer, 4.5 from 128 reviews</span>
+            </div>
+            <div class="cluster" style="align-items:center;">
+              <div class="rating rating-readonly" data-value="3.7" role="img" aria-label="Rated 3.7 out of 5">
+                <span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span>
+              </div>
+              <span class="form-help">Brass desk lamp, 3.7 from 41 reviews</span>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="rating-size" class="doc-subsection">
+      <h2 class="doc-subsection-title">Sizes, color and disabled</h2>
+      <p class="doc-section-desc"><code>.rating-sm</code> and <code>.rating-lg</code> step the stars down or up; the read-only variant is already small, so it sits inline with body text. <code>--rating-color</code> sets the fill and <code>--rating-empty</code> the empty stars. A disabled fieldset dims its stars, drops the pointer and stops the preview.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: each size, and a disabled one</span></div>
+        <div class="doc-example-preview">
+          <div class="stack">
+            <span class="doc-size doc-size-block"><span class="rating rating-readonly rating-sm" data-value="4" role="img" aria-label="Rated 4 out of 5, small"><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span></span><span class="doc-size-tag">rating-sm</span></span>
+            <span class="doc-size doc-size-block"><span class="rating rating-readonly" data-value="4" role="img" aria-label="Rated 4 out of 5"><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span></span><span class="doc-size-tag doc-size-default">default</span></span>
+            <span class="doc-size doc-size-block"><span class="rating rating-readonly rating-lg" data-value="4" role="img" aria-label="Rated 4 out of 5, large"><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span></span><span class="doc-size-tag">rating-lg</span></span>
+            <fieldset class="rating" data-rating disabled aria-describedby="doc-rating-dis-help">
+              <legend class="form-label">Your review of WZ-2026-0051</legend>
+              <label class="rating-star"><input type="radio" name="doc-rating-dis" value="1"><span class="sr-only">1 star</span></label>
+              <label class="rating-star"><input type="radio" name="doc-rating-dis" value="2"><span class="sr-only">2 stars</span></label>
+              <label class="rating-star"><input type="radio" name="doc-rating-dis" value="3"><span class="sr-only">3 stars</span></label>
+              <label class="rating-star"><input type="radio" name="doc-rating-dis" value="4" checked><span class="sr-only">4 stars</span></label>
+              <label class="rating-star"><input type="radio" name="doc-rating-dis" value="5"><span class="sr-only">5 stars</span></label>
+            </fieldset>
+            <p class="form-help" id="doc-rating-dis-help">Reviews close 30 days after delivery.</p>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="rating-api" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility &amp; API</h2>
+    <p class="doc-section-desc">Because the group is a fieldset of radios, a screen reader announces the legend, the position in the group and the name of each star without any ARIA of our own. Do not rely on the fill color alone to convey the score: pair it with the number in text, as the examples do. The stars are drawn with a mask over a background color, so they follow forced-colors mode rather than disappearing, and clearing a rating is announced.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Attributes &amp; API</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;fieldset class="rating" data-rating data-rating-clearable
+          data-rating-labels="Poor,Fair,Good,Very good,Excellent"&gt;
+    &lt;legend class="form-label"&gt;How was your delivery?&lt;/legend&gt;
+    &lt;label class="rating-star"&gt;
+        &lt;input type="radio" name="score" value="1"&gt;
+        &lt;span class="sr-only"&gt;1 star&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;!-- four more --&gt;
+&lt;/fieldset&gt;
+
+&lt;!-- read-only, with halves --&gt;
+&lt;div class="rating rating-readonly" data-value="4.5" role="img"
+     aria-label="Rated 4.5 out of 5"&gt;…five .rating-item spans…&lt;/div&gt;
+
+el.addEventListener('webzicon:rating-change', e =&gt; {
+    e.detail.value;   // 4, or 0 once cleared
+});</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var out = document.getElementById('doc-rating-out');
+    var root = document.getElementById('doc-rating-basic');
+    if (out && root) {
+      root.addEventListener('webzicon:rating-change', function (e) {
+        out.textContent = e.detail.value ? 'You chose ' + e.detail.value + ' of 5.' : 'No rating chosen.';
+      });
+    }
+  });
+</script>

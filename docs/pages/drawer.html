@@ -1,0 +1,1280 @@
+<div class="doc-content" data-slug="drawer" data-title="Drawer">
+  <h1 class="sr-only" tabindex="-1">Drawer — Webzicon UI documentation</h1>
+<section id="drawer" class="doc-section">
+  <h2 class="doc-section-title">Drawer</h2>
+  <p class="doc-requires"><span class="badge badge-blue">Requires webzicon-ui.js</span><span>Needs <code>webzicon-ui.js</code> for <code>WebziconUI.drawer</code>, <code>WebziconUI.modal</code>. A drawer opens and closes through the same script as a modal.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A panel that slides in from the side, over the page. It shares all the dialog machinery with the <a href="?page=modals">modal</a> — focus trap, <kbd>Escape</kbd>, backdrop click, focus restore — and differs in shape and in what that shape suits. A drawer is tall and narrow, so it fits a filter panel, a detail view beside a list, or a form with several fields, and it leaves the page visible behind it, which helps when the panel is <em>about</em> something on that page.</p>
+
+  <div id="dw-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Basic</h2>
+    <p class="doc-section-desc">A <code>.drawer-backdrop</code> holding a <code>.drawer</code>, opened by id with <code>WebziconUI.drawer.open</code> or, with no script of your own, a button carrying <code>data-modal-open="id"</code> (see <a href="?page=modals#md-server">server-rendered pages</a>). The header, body and footer are separate so the body scrolls while the title and the actions stay put — which is what makes a long panel usable, since its main button never scrolls out of reach. They share one surface with no lines between them, and on a phone the header and footer keep clear of the notch and the home indicator.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Order detail</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <ul class="list-group doc-dw-list" id="doc-dw-orders" aria-label="Recent orders">
+          <li class="list-group-item doc-dw-row"><span class="doc-dw-num">WZ-2026-0041</span><span class="doc-dw-who">Leila Ahmed · $1,240.00</span><span class="badge badge-blue badge-dot">Paid</span><button type="button" class="btn btn-sm btn-outline" data-modal-open="doc-dw-order" data-order="0041" aria-label="Details for order WZ-2026-0041">Details</button></li>
+          <li class="list-group-item doc-dw-row"><span class="doc-dw-num">WZ-2026-0042</span><span class="doc-dw-who">Daniel Bishop · $86.50</span><span class="badge badge-amber badge-dot">Packing</span><button type="button" class="btn btn-sm btn-outline" data-modal-open="doc-dw-order" data-order="0042" aria-label="Details for order WZ-2026-0042">Details</button></li>
+          <li class="list-group-item doc-dw-row"><span class="doc-dw-num">WZ-2026-0043</span><span class="doc-dw-who">Sana Chowdhury · $412.99</span><span class="badge badge-green badge-dot">Shipped</span><button type="button" class="btn btn-sm btn-outline" data-modal-open="doc-dw-order" data-order="0043" aria-label="Details for order WZ-2026-0043">Details</button></li>
+        </ul>
+        <div id="doc-dw-order" class="drawer-backdrop hidden">
+          <div class="drawer drawer-lg">
+            <div class="drawer-header">
+              <h2 class="drawer-title" id="doc-dw-order-title">Order WZ-2026-0041</h2>
+              <button type="button" class="btn-icon btn-sm" aria-label="Close the order detail" data-modal-close><span class="icon icon-close" aria-hidden="true"></span></button>
+            </div>
+            <div class="drawer-body">
+              <dl class="summary-list" id="doc-dw-order-facts">
+                <div class="summary-row"><dt>Customer</dt><dd data-fact="who">Leila Ahmed</dd></div>
+                <div class="summary-row"><dt>Status</dt><dd data-fact="status">Paid</dd></div>
+                <div class="summary-row"><dt>Items</dt><dd data-fact="items">2 × Walnut desk organizer, 1 × Brass lamp</dd></div>
+                <div class="summary-row"><dt>Ship to</dt><dd data-fact="ship">221 Harbor Lane, Portland</dd></div>
+                <div class="summary-row"><dt>Total</dt><dd data-fact="total">$1,240.00</dd></div>
+              </dl>
+            </div>
+            <div class="drawer-footer">
+              <button type="button" class="btn btn-outline" data-modal-close>Close</button>
+              <button type="button" class="btn btn-primary" id="doc-dw-order-slip" data-autofocus>Print packing slip</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;ul class="list-group doc-dw-list" id="doc-dw-orders" aria-label="Recent orders"&gt;
+  &lt;li class="list-group-item doc-dw-row"&gt;&lt;span class="doc-dw-num"&gt;WZ-2026-0041&lt;/span&gt;&lt;span class="doc-dw-who"&gt;Leila Ahmed · $1,240.00&lt;/span&gt;&lt;span class="badge badge-blue badge-dot"&gt;Paid&lt;/span&gt;&lt;button type="button" class="btn btn-sm btn-outline" data-modal-open="doc-dw-order" data-order="0041" aria-label="Details for order WZ-2026-0041"&gt;Details&lt;/button&gt;&lt;/li&gt;
+  &lt;li class="list-group-item doc-dw-row"&gt;&lt;span class="doc-dw-num"&gt;WZ-2026-0042&lt;/span&gt;&lt;span class="doc-dw-who"&gt;Daniel Bishop · $86.50&lt;/span&gt;&lt;span class="badge badge-amber badge-dot"&gt;Packing&lt;/span&gt;&lt;button type="button" class="btn btn-sm btn-outline" data-modal-open="doc-dw-order" data-order="0042" aria-label="Details for order WZ-2026-0042"&gt;Details&lt;/button&gt;&lt;/li&gt;
+  &lt;li class="list-group-item doc-dw-row"&gt;&lt;span class="doc-dw-num"&gt;WZ-2026-0043&lt;/span&gt;&lt;span class="doc-dw-who"&gt;Sana Chowdhury · $412.99&lt;/span&gt;&lt;span class="badge badge-green badge-dot"&gt;Shipped&lt;/span&gt;&lt;button type="button" class="btn btn-sm btn-outline" data-modal-open="doc-dw-order" data-order="0043" aria-label="Details for order WZ-2026-0043"&gt;Details&lt;/button&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div id="doc-dw-order" class="drawer-backdrop hidden"&gt;
+  &lt;div class="drawer drawer-lg"&gt;
+    &lt;div class="drawer-header"&gt;
+      &lt;h2 class="drawer-title" id="doc-dw-order-title"&gt;Order WZ-2026-0041&lt;/h2&gt;
+      &lt;button type="button" class="btn-icon btn-sm" aria-label="Close the order detail" data-modal-close&gt;&lt;span class="icon icon-close" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="drawer-body"&gt;
+      &lt;dl class="summary-list" id="doc-dw-order-facts"&gt;
+        &lt;div class="summary-row"&gt;&lt;dt&gt;Customer&lt;/dt&gt;&lt;dd data-fact="who"&gt;Leila Ahmed&lt;/dd&gt;&lt;/div&gt;
+        &lt;div class="summary-row"&gt;&lt;dt&gt;Status&lt;/dt&gt;&lt;dd data-fact="status"&gt;Paid&lt;/dd&gt;&lt;/div&gt;
+        &lt;div class="summary-row"&gt;&lt;dt&gt;Items&lt;/dt&gt;&lt;dd data-fact="items"&gt;2 × Walnut desk organizer, 1 × Brass lamp&lt;/dd&gt;&lt;/div&gt;
+        &lt;div class="summary-row"&gt;&lt;dt&gt;Ship to&lt;/dt&gt;&lt;dd data-fact="ship"&gt;221 Harbor Lane, Portland&lt;/dd&gt;&lt;/div&gt;
+        &lt;div class="summary-row"&gt;&lt;dt&gt;Total&lt;/dt&gt;&lt;dd data-fact="total"&gt;$1,240.00&lt;/dd&gt;&lt;/div&gt;
+      &lt;/dl&gt;
+    &lt;/div&gt;
+    &lt;div class="drawer-footer"&gt;
+      &lt;button type="button" class="btn btn-outline" data-modal-close&gt;Close&lt;/button&gt;
+      &lt;button type="button" class="btn btn-primary" id="doc-dw-order-slip" data-autofocus&gt;Print packing slip&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+document.getElementById('doc-dw-orders').addEventListener('click', function (event) {
+  var btn = event.target.closest('[data-order]');
+  if (!btn) return;
+  shown = btn.getAttribute('data-order');
+  var o = orders[shown];
+  document.getElementById('doc-dw-order-title').textContent = 'Order WZ-2026-' + shown;
+  document.querySelectorAll('#doc-dw-order-facts [data-fact]').forEach(function (dd) {
+    dd.textContent = o[dd.getAttribute('data-fact')];
+  });
+});
+document.getElementById('doc-dw-order-slip').addEventListener('click', function () {
+  WebziconUI.drawer.close('doc-dw-order');
+  WebziconUI.toast.show('Packing slip for WZ-2026-' + shown + ' sent to the printer', { variant: 'success' });
+});
+/* Sizes: the opener sets the drawer's classes before it opens */
+var panel = document.getElementById('doc-dw-size-panel');
+var sizeSaid = document.getElementById('doc-dw-size-said');
+document.querySelectorAll('[data-doc-dw-size]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var extra = btn.getAttribute('data-doc-dw-size');
+    panel.className = 'drawer' + (extra ? ' ' + extra : '');
+    var width = /drawer-sm/.test(extra) ? '20rem' : /drawer-lg/.test(extra) ? '36rem' : '24rem';
+    sizeSaid.textContent = 'This drawer is ' + width + ' wide' + (/divided/.test(extra) ? ', with lines between its parts.' : '.');
+  });
+});
+
+/* Filters: the form shows what is applied each time it opens */
+var form = document.getElementById('doc-dw-filter-form');
+var opener = document.getElementById('doc-dw-filters-open');
+var count = document.getElementById('doc-dw-filter-count');
+var shownLine = document.getElementById('doc-dw-shown');
+var rows = document.querySelectorAll('#doc-dw-results li');
+var applied = { status: ['paid', 'packing'], placed: 'any' };
+opener.addEventListener('click', function () {
+  form.querySelectorAll('[name="status"]').forEach(function (box) { box.checked = applied.status.indexOf(box.value) !== -1; });
+  form.elements.placed.value = applied.placed;
+});
+function apply() {
+  var n = 0;
+  rows.forEach(function (row) {
+    var okStatus = !applied.status.length || applied.status.indexOf(row.getAttribute('data-status')) !== -1;
+    var okDays = applied.placed === 'any' || Number(row.getAttribute('data-days')) &lt;= Number(applied.placed);
+    row.hidden = !(okStatus &amp;&amp; okDays);
+    if (!row.hidden) n += 1;
+  });
+  var filters = applied.status.length + (applied.placed === 'any' ? 0 : 1);
+  count.textContent = filters;
+  count.hidden = !filters;
+  opener.setAttribute('aria-label', filters ? 'Filters, ' + filters + ' applied' : 'Filters');
+  shownLine.textContent = n ? 'Showing ' + n + ' of ' + rows.length + ' orders.' : 'No orders match these filters.';
+}
+form.addEventListener('submit', function (event) {
+  event.preventDefault();
+  applied = {
+    status: Array.prototype.filter.call(form.querySelectorAll('[name="status"]'), function (b) { return b.checked; }).map(function (b) { return b.value; }),
+    placed: form.elements.placed.value,
+  };
+  apply();
+  WebziconUI.drawer.close('doc-dw-filters');
+});
+document.getElementById('doc-dw-filter-clear').addEventListener('click', function () {
+  form.querySelectorAll('[name="status"]').forEach(function (box) { box.checked = false; });
+  form.elements.placed.value = 'any';
+});
+
+/* Edit an address: ask before closing with unsaved changes */
+var edit = document.getElementById('doc-dw-edit');
+var editForm = document.getElementById('doc-dw-edit-form');
+var address = document.getElementById('doc-dw-address');
+var saved = { street: '48 Maple Avenue', city: 'Springfield' };
+var changed = false;
+document.getElementById('doc-dw-edit-open').addEventListener('click', function () {
+  editForm.elements.street.value = saved.street;
+  editForm.elements.city.value = saved.city;
+  changed = false;
+});
+editForm.addEventListener('input', function () { changed = true; });
+edit.addEventListener('webzicon:drawer-before-close', function (event) {
+  if (!changed) return;
+  event.preventDefault();
+  WebziconUI.confirm({
+    title: 'Discard your changes?',
+    message: 'The new address for WZ-2026-0044 isn’t saved.',
+    confirmLabel: 'Discard changes',
+    cancelLabel: 'Keep editing',
+    variant: 'warning',
+  }).then(function (discard) {
+    if (!discard) return;
+    changed = false;
+    WebziconUI.drawer.close('doc-dw-edit');
+  });
+});
+editForm.addEventListener('submit', function (event) {
+  event.preventDefault();
+  saved = { street: editForm.elements.street.value.trim(), city: editForm.elements.city.value.trim() };
+  address.textContent = saved.street + ', ' + saved.city;
+  changed = false;
+  WebziconUI.drawer.close('doc-dw-edit');
+  WebziconUI.toast.show('WZ-2026-0044 now ships to ' + address.textContent, { variant: 'success' });
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="dw-side" class="doc-subsection">
+    <h2 class="doc-subsection-title">Which side</h2>
+    <p class="doc-section-desc">The default slides from the right, which suits detail and actions — the thing you opened from is on the left, and the panel arrives beside it. <code>.drawer-left</code> slides from the left, which suits navigation, because that is where navigation lives. Pick one per purpose and keep it: a panel that arrives from a different side each time is a panel people have to find.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Menu and help</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack doc-dw-work">
+          <div class="cluster">
+            <span class="doc-size"><button type="button" class="btn btn-outline" data-modal-open="doc-dw-menu"><span class="icon icon-menu" aria-hidden="true"></span>Menu</button><span class="doc-size-tag">drawer-left drawer-sm</span></span>
+            <span class="doc-size"><button type="button" class="btn btn-outline" data-modal-open="doc-dw-help"><span class="icon icon-help" aria-hidden="true"></span>Help</button><span class="doc-size-tag doc-size-default">default</span></span>
+          </div>
+          <p class="form-help doc-dw-said" id="doc-dw-menu-said" role="status">Showing Orders.</p>
+        </div>
+        <div id="doc-dw-menu" class="drawer-backdrop hidden">
+          <div class="drawer drawer-left drawer-sm">
+            <div class="drawer-header">
+              <h2 class="drawer-title" id="doc-dw-menu-title">Order Desk</h2>
+              <button type="button" class="btn-icon btn-sm" aria-label="Close the menu" data-modal-close><span class="icon icon-close" aria-hidden="true"></span></button>
+            </div>
+            <div class="drawer-body">
+              <nav class="sidebar-section" aria-label="Order Desk" id="doc-dw-nav">
+                <a class="sidebar-link" href="#dw-side" aria-current="page" data-autofocus>Orders</a>
+                <a class="sidebar-link" href="#dw-side">Customers</a>
+                <a class="sidebar-link" href="#dw-side">Products</a>
+                <a class="sidebar-link" href="#dw-side">Reports</a>
+                <a class="sidebar-link" href="#dw-side">Settings</a>
+              </nav>
+            </div>
+          </div>
+        </div>
+        <div id="doc-dw-help" class="drawer-backdrop hidden">
+          <div class="drawer">
+            <div class="drawer-header">
+              <h2 class="drawer-title" id="doc-dw-help-title">Help with orders</h2>
+              <button type="button" class="btn-icon btn-sm" aria-label="Close help" data-modal-close data-autofocus><span class="icon icon-close" aria-hidden="true"></span></button>
+            </div>
+            <div class="drawer-body prose prose-sm">
+              <h3>Canceling an order</h3>
+              <p>Open the order and choose Cancel order. The customer gets an email and a refund, and a canceled order can't be reopened.</p>
+              <h3>Changing an address</h3>
+              <p>An address can change until the order is packed. Each change is kept in the address history, so an older one can be restored.</p>
+              <h3>Packing slips</h3>
+              <p>Print a slip from the order's detail. The warehouse packs orders in the order their slips arrive.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack doc-dw-work"&gt;
+  &lt;div class="cluster"&gt;
+    &lt;button type="button" class="btn btn-outline" data-modal-open="doc-dw-menu"&gt;&lt;span class="icon icon-menu" aria-hidden="true"&gt;&lt;/span&gt;Menu&lt;/button&gt;
+    &lt;button type="button" class="btn btn-outline" data-modal-open="doc-dw-help"&gt;&lt;span class="icon icon-help" aria-hidden="true"&gt;&lt;/span&gt;Help&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p class="form-help doc-dw-said" id="doc-dw-menu-said" role="status"&gt;Showing Orders.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div id="doc-dw-menu" class="drawer-backdrop hidden"&gt;
+  &lt;div class="drawer drawer-left drawer-sm"&gt;
+    &lt;div class="drawer-header"&gt;
+      &lt;h2 class="drawer-title" id="doc-dw-menu-title"&gt;Order Desk&lt;/h2&gt;
+      &lt;button type="button" class="btn-icon btn-sm" aria-label="Close the menu" data-modal-close&gt;&lt;span class="icon icon-close" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="drawer-body"&gt;
+      &lt;nav class="sidebar-section" aria-label="Order Desk" id="doc-dw-nav"&gt;
+        &lt;a class="sidebar-link" href="#dw-side" aria-current="page" data-autofocus&gt;Orders&lt;/a&gt;
+        &lt;a class="sidebar-link" href="#dw-side"&gt;Customers&lt;/a&gt;
+        &lt;a class="sidebar-link" href="#dw-side"&gt;Products&lt;/a&gt;
+        &lt;a class="sidebar-link" href="#dw-side"&gt;Reports&lt;/a&gt;
+        &lt;a class="sidebar-link" href="#dw-side"&gt;Settings&lt;/a&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div id="doc-dw-help" class="drawer-backdrop hidden"&gt;
+  &lt;div class="drawer"&gt;
+    &lt;div class="drawer-header"&gt;
+      &lt;h2 class="drawer-title" id="doc-dw-help-title"&gt;Help with orders&lt;/h2&gt;
+      &lt;button type="button" class="btn-icon btn-sm" aria-label="Close help" data-modal-close data-autofocus&gt;&lt;span class="icon icon-close" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="drawer-body prose prose-sm"&gt;
+      &lt;h3&gt;Canceling an order&lt;/h3&gt;
+      &lt;p&gt;Open the order and choose Cancel order. The customer gets an email and a refund, and a canceled order can't be reopened.&lt;/p&gt;
+      &lt;h3&gt;Changing an address&lt;/h3&gt;
+      &lt;p&gt;An address can change until the order is packed. Each change is kept in the address history, so an older one can be restored.&lt;/p&gt;
+      &lt;h3&gt;Packing slips&lt;/h3&gt;
+      &lt;p&gt;Print a slip from the order's detail. The warehouse packs orders in the order their slips arrive.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* Menu: a link marks its section and closes the drawer */
+var said = document.getElementById('doc-dw-menu-said');
+document.getElementById('doc-dw-nav').addEventListener('click', function (event) {
+  var link = event.target.closest('.sidebar-link');
+  if (!link) return;
+  event.preventDefault();
+  this.querySelectorAll('.sidebar-link').forEach(function (a) { a.removeAttribute('aria-current'); });
+  link.setAttribute('aria-current', 'page');
+  said.textContent = 'Showing ' + link.textContent.trim() + '.';
+  WebziconUI.drawer.close('doc-dw-menu');
+});
+/* Sizes: the opener sets the drawer's classes before it opens */
+var panel = document.getElementById('doc-dw-size-panel');
+var sizeSaid = document.getElementById('doc-dw-size-said');
+document.querySelectorAll('[data-doc-dw-size]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var extra = btn.getAttribute('data-doc-dw-size');
+    panel.className = 'drawer' + (extra ? ' ' + extra : '');
+    var width = /drawer-sm/.test(extra) ? '20rem' : /drawer-lg/.test(extra) ? '36rem' : '24rem';
+    sizeSaid.textContent = 'This drawer is ' + width + ' wide' + (/divided/.test(extra) ? ', with lines between its parts.' : '.');
+  });
+});
+
+/* Filters: the form shows what is applied each time it opens */
+var form = document.getElementById('doc-dw-filter-form');
+var opener = document.getElementById('doc-dw-filters-open');
+var count = document.getElementById('doc-dw-filter-count');
+var shownLine = document.getElementById('doc-dw-shown');
+var rows = document.querySelectorAll('#doc-dw-results li');
+var applied = { status: ['paid', 'packing'], placed: 'any' };
+opener.addEventListener('click', function () {
+  form.querySelectorAll('[name="status"]').forEach(function (box) { box.checked = applied.status.indexOf(box.value) !== -1; });
+  form.elements.placed.value = applied.placed;
+});
+function apply() {
+  var n = 0;
+  rows.forEach(function (row) {
+    var okStatus = !applied.status.length || applied.status.indexOf(row.getAttribute('data-status')) !== -1;
+    var okDays = applied.placed === 'any' || Number(row.getAttribute('data-days')) &lt;= Number(applied.placed);
+    row.hidden = !(okStatus &amp;&amp; okDays);
+    if (!row.hidden) n += 1;
+  });
+  var filters = applied.status.length + (applied.placed === 'any' ? 0 : 1);
+  count.textContent = filters;
+  count.hidden = !filters;
+  opener.setAttribute('aria-label', filters ? 'Filters, ' + filters + ' applied' : 'Filters');
+  shownLine.textContent = n ? 'Showing ' + n + ' of ' + rows.length + ' orders.' : 'No orders match these filters.';
+}
+form.addEventListener('submit', function (event) {
+  event.preventDefault();
+  applied = {
+    status: Array.prototype.filter.call(form.querySelectorAll('[name="status"]'), function (b) { return b.checked; }).map(function (b) { return b.value; }),
+    placed: form.elements.placed.value,
+  };
+  apply();
+  WebziconUI.drawer.close('doc-dw-filters');
+});
+document.getElementById('doc-dw-filter-clear').addEventListener('click', function () {
+  form.querySelectorAll('[name="status"]').forEach(function (box) { box.checked = false; });
+  form.elements.placed.value = 'any';
+});
+
+/* Edit an address: ask before closing with unsaved changes */
+var edit = document.getElementById('doc-dw-edit');
+var editForm = document.getElementById('doc-dw-edit-form');
+var address = document.getElementById('doc-dw-address');
+var saved = { street: '48 Maple Avenue', city: 'Springfield' };
+var changed = false;
+document.getElementById('doc-dw-edit-open').addEventListener('click', function () {
+  editForm.elements.street.value = saved.street;
+  editForm.elements.city.value = saved.city;
+  changed = false;
+});
+editForm.addEventListener('input', function () { changed = true; });
+edit.addEventListener('webzicon:drawer-before-close', function (event) {
+  if (!changed) return;
+  event.preventDefault();
+  WebziconUI.confirm({
+    title: 'Discard your changes?',
+    message: 'The new address for WZ-2026-0044 isn’t saved.',
+    confirmLabel: 'Discard changes',
+    cancelLabel: 'Keep editing',
+    variant: 'warning',
+  }).then(function (discard) {
+    if (!discard) return;
+    changed = false;
+    WebziconUI.drawer.close('doc-dw-edit');
+  });
+});
+editForm.addEventListener('submit', function (event) {
+  event.preventDefault();
+  saved = { street: editForm.elements.street.value.trim(), city: editForm.elements.city.value.trim() };
+  address.textContent = saved.street + ', ' + saved.city;
+  changed = false;
+  WebziconUI.drawer.close('doc-dw-edit');
+  WebziconUI.toast.show('WZ-2026-0044 now ships to ' + address.textContent, { variant: 'success' });
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="dw-size" class="doc-subsection">
+    <h2 class="doc-subsection-title">Sizes and lines</h2>
+    <p class="doc-section-desc">A drawer is 24rem wide. <code>.drawer-sm</code> makes it 20rem, for a short list such as the menu above, and <code>.drawer-lg</code> makes it 36rem, for an order's detail or a longer form, so a large screen gives the panel room instead of a narrow strip. For any other width, set <code>--drawer-width</code> on the drawer. On a phone every size stops a strip short of the edge, so the page behind still shows.</p>
+    <p class="doc-section-desc">Like a <a href="?page=modals">modal</a>, a drawer draws no lines between its header, body and footer. Add <code>.drawer-divided</code> for a line under the header and over the footer, which helps when a long body scrolls between them.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Three widths</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="cluster">
+          <button type="button" class="btn btn-outline" data-modal-open="doc-dw-size" data-doc-dw-size="drawer-sm">Small</button>
+          <button type="button" class="btn btn-outline" data-modal-open="doc-dw-size" data-doc-dw-size="">Default</button>
+          <button type="button" class="btn btn-outline" data-modal-open="doc-dw-size" data-doc-dw-size="drawer-lg">Large</button>
+          <button type="button" class="btn btn-outline" data-modal-open="doc-dw-size" data-doc-dw-size="drawer-lg drawer-divided">Large, with lines</button>
+        </div>
+        <div id="doc-dw-size" class="drawer-backdrop hidden">
+          <div class="drawer" id="doc-dw-size-panel">
+            <div class="drawer-header">
+              <h2 class="drawer-title" id="doc-dw-size-title">Customer note</h2>
+              <button type="button" class="btn-icon btn-sm" aria-label="Close the customer note" data-modal-close><span class="icon icon-close" aria-hidden="true"></span></button>
+            </div>
+            <div class="drawer-body">
+              <p class="doc-dw-said" id="doc-dw-size-said">This drawer is 24rem wide.</p>
+            </div>
+            <div class="drawer-footer">
+              <button type="button" class="btn btn-primary" data-modal-close data-autofocus>Done</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="cluster"&gt;
+  &lt;button type="button" class="btn btn-outline" data-modal-open="doc-dw-size" data-doc-dw-size="drawer-sm"&gt;Small&lt;/button&gt;
+  &lt;button type="button" class="btn btn-outline" data-modal-open="doc-dw-size" data-doc-dw-size=""&gt;Default&lt;/button&gt;
+  &lt;button type="button" class="btn btn-outline" data-modal-open="doc-dw-size" data-doc-dw-size="drawer-lg"&gt;Large&lt;/button&gt;
+  &lt;button type="button" class="btn btn-outline" data-modal-open="doc-dw-size" data-doc-dw-size="drawer-lg drawer-divided"&gt;Large, with lines&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id="doc-dw-size" class="drawer-backdrop hidden"&gt;
+  &lt;div class="drawer" id="doc-dw-size-panel"&gt;
+    &lt;div class="drawer-header"&gt;
+      &lt;h2 class="drawer-title" id="doc-dw-size-title"&gt;Customer note&lt;/h2&gt;
+      &lt;button type="button" class="btn-icon btn-sm" aria-label="Close the customer note" data-modal-close&gt;&lt;span class="icon icon-close" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="drawer-body"&gt;
+      &lt;p class="doc-dw-said" id="doc-dw-size-said"&gt;This drawer is 24rem wide.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="drawer-footer"&gt;
+      &lt;button type="button" class="btn btn-primary" data-modal-close data-autofocus&gt;Done&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* Sizes: the opener sets the drawer's classes before it opens */
+var panel = document.getElementById('doc-dw-size-panel');
+var sizeSaid = document.getElementById('doc-dw-size-said');
+document.querySelectorAll('[data-doc-dw-size]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var extra = btn.getAttribute('data-doc-dw-size');
+    panel.className = 'drawer' + (extra ? ' ' + extra : '');
+    var width = /drawer-sm/.test(extra) ? '20rem' : /drawer-lg/.test(extra) ? '36rem' : '24rem';
+    sizeSaid.textContent = 'This drawer is ' + width + ' wide' + (/divided/.test(extra) ? ', with lines between its parts.' : '.');
+  });
+});
+
+/* Filters: the form shows what is applied each time it opens */
+var form = document.getElementById('doc-dw-filter-form');
+var opener = document.getElementById('doc-dw-filters-open');
+var count = document.getElementById('doc-dw-filter-count');
+var shownLine = document.getElementById('doc-dw-shown');
+var rows = document.querySelectorAll('#doc-dw-results li');
+var applied = { status: ['paid', 'packing'], placed: 'any' };
+opener.addEventListener('click', function () {
+  form.querySelectorAll('[name="status"]').forEach(function (box) { box.checked = applied.status.indexOf(box.value) !== -1; });
+  form.elements.placed.value = applied.placed;
+});
+function apply() {
+  var n = 0;
+  rows.forEach(function (row) {
+    var okStatus = !applied.status.length || applied.status.indexOf(row.getAttribute('data-status')) !== -1;
+    var okDays = applied.placed === 'any' || Number(row.getAttribute('data-days')) &lt;= Number(applied.placed);
+    row.hidden = !(okStatus &amp;&amp; okDays);
+    if (!row.hidden) n += 1;
+  });
+  var filters = applied.status.length + (applied.placed === 'any' ? 0 : 1);
+  count.textContent = filters;
+  count.hidden = !filters;
+  opener.setAttribute('aria-label', filters ? 'Filters, ' + filters + ' applied' : 'Filters');
+  shownLine.textContent = n ? 'Showing ' + n + ' of ' + rows.length + ' orders.' : 'No orders match these filters.';
+}
+form.addEventListener('submit', function (event) {
+  event.preventDefault();
+  applied = {
+    status: Array.prototype.filter.call(form.querySelectorAll('[name="status"]'), function (b) { return b.checked; }).map(function (b) { return b.value; }),
+    placed: form.elements.placed.value,
+  };
+  apply();
+  WebziconUI.drawer.close('doc-dw-filters');
+});
+document.getElementById('doc-dw-filter-clear').addEventListener('click', function () {
+  form.querySelectorAll('[name="status"]').forEach(function (box) { box.checked = false; });
+  form.elements.placed.value = 'any';
+});
+
+/* Edit an address: ask before closing with unsaved changes */
+var edit = document.getElementById('doc-dw-edit');
+var editForm = document.getElementById('doc-dw-edit-form');
+var address = document.getElementById('doc-dw-address');
+var saved = { street: '48 Maple Avenue', city: 'Springfield' };
+var changed = false;
+document.getElementById('doc-dw-edit-open').addEventListener('click', function () {
+  editForm.elements.street.value = saved.street;
+  editForm.elements.city.value = saved.city;
+  changed = false;
+});
+editForm.addEventListener('input', function () { changed = true; });
+edit.addEventListener('webzicon:drawer-before-close', function (event) {
+  if (!changed) return;
+  event.preventDefault();
+  WebziconUI.confirm({
+    title: 'Discard your changes?',
+    message: 'The new address for WZ-2026-0044 isn’t saved.',
+    confirmLabel: 'Discard changes',
+    cancelLabel: 'Keep editing',
+    variant: 'warning',
+  }).then(function (discard) {
+    if (!discard) return;
+    changed = false;
+    WebziconUI.drawer.close('doc-dw-edit');
+  });
+});
+editForm.addEventListener('submit', function (event) {
+  event.preventDefault();
+  saved = { street: editForm.elements.street.value.trim(), city: editForm.elements.city.value.trim() };
+  address.textContent = saved.street + ', ' + saved.city;
+  changed = false;
+  WebziconUI.drawer.close('doc-dw-edit');
+  WebziconUI.toast.show('WZ-2026-0044 now ships to ' + address.textContent, { variant: 'success' });
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="dw-choosing" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use it: drawer, modal or page</h2>
+    <p class="doc-section-desc">All three take the person away from what they were doing, and the question is how far. A <a href="?page=modals">modal</a> is for something short and blocking — a confirmation, one decision. A drawer is for something with a bit more to it that still belongs to the page underneath: filters over a list, the detail of a selected row, a form of five or six fields.</p>
+    <p class="doc-section-desc">Anything longer wants a page. A page has a URL, so it can be linked, shared, bookmarked and returned to with the back button; a drawer has none of that, and a drawer someone spends several minutes in is a page that has been denied an address. The clearest signal is the back button: if pressing it should close the panel and instead leaves the site, the content should have been a page.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Filter orders</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack doc-dw-work">
+          <div class="cluster">
+            <button type="button" class="btn btn-outline" data-modal-open="doc-dw-filters" id="doc-dw-filters-open" aria-label="Filters, 2 applied"><span class="icon icon-filter" aria-hidden="true"></span>Filters <span class="badge badge-blue badge-sm" id="doc-dw-filter-count" aria-hidden="true">2</span></button>
+            <p class="form-help doc-dw-said" id="doc-dw-shown" role="status">Showing 2 of 6 orders.</p>
+          </div>
+          <ul class="list-group doc-dw-list" id="doc-dw-results" aria-label="Orders">
+            <li class="list-group-item doc-dw-row" data-status="paid" data-days="2"><span class="doc-dw-num">WZ-2026-0041</span><span class="doc-dw-who">Leila Ahmed · 2 days ago</span><span class="badge badge-blue badge-dot">Paid</span></li>
+            <li class="list-group-item doc-dw-row" data-status="packing" data-days="1"><span class="doc-dw-num">WZ-2026-0042</span><span class="doc-dw-who">Daniel Bishop · yesterday</span><span class="badge badge-amber badge-dot">Packing</span></li>
+            <li class="list-group-item doc-dw-row" data-status="shipped" data-days="5" hidden><span class="doc-dw-num">WZ-2026-0043</span><span class="doc-dw-who">Sana Chowdhury · 5 days ago</span><span class="badge badge-green badge-dot">Shipped</span></li>
+            <li class="list-group-item doc-dw-row" data-status="shipped" data-days="12" hidden><span class="doc-dw-num">WZ-2026-0044</span><span class="doc-dw-who">Rosa Delgado · 12 days ago</span><span class="badge badge-green badge-dot">Shipped</span></li>
+            <li class="list-group-item doc-dw-row" data-status="delivered" data-days="20" hidden><span class="doc-dw-num">WZ-2026-0045</span><span class="doc-dw-who">Kate Evans · 20 days ago</span><span class="badge badge-gray badge-dot">Delivered</span></li>
+            <li class="list-group-item doc-dw-row" data-status="delivered" data-days="40" hidden><span class="doc-dw-num">WZ-2026-0046</span><span class="doc-dw-who">Lena Fischer · 40 days ago</span><span class="badge badge-gray badge-dot">Delivered</span></li>
+          </ul>
+        </div>
+        <div id="doc-dw-filters" class="drawer-backdrop hidden">
+          <div class="drawer">
+            <div class="drawer-header">
+              <h2 class="drawer-title" id="doc-dw-filters-title">Filter orders</h2>
+              <button type="button" class="btn-icon btn-sm" aria-label="Close the filter panel" data-modal-close><span class="icon icon-close" aria-hidden="true"></span></button>
+            </div>
+            <form id="doc-dw-filter-form">
+              <div class="drawer-body stack">
+                <fieldset class="form-fieldset">
+                  <legend class="form-legend">Status</legend>
+                  <div class="stack-sm">
+                    <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" name="status" value="paid" data-autofocus checked> Paid</label>
+                    <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" name="status" value="packing" checked> Packing</label>
+                    <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" name="status" value="shipped"> Shipped</label>
+                    <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" name="status" value="delivered"> Delivered</label>
+                  </div>
+                </fieldset>
+                <div class="form-group">
+                  <label class="form-label" for="doc-dw-placed">Placed</label>
+                  <select id="doc-dw-placed" class="form-select" name="placed">
+                    <option value="any" selected>Any time</option>
+                    <option value="7">In the last 7 days</option>
+                    <option value="30">In the last 30 days</option>
+                  </select>
+                </div>
+              </div>
+              <div class="drawer-footer">
+                <button type="button" class="btn btn-ghost" id="doc-dw-filter-clear">Clear all</button>
+                <button type="submit" class="btn btn-primary">Apply filters</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack doc-dw-work"&gt;
+  &lt;div class="cluster"&gt;
+    &lt;button type="button" class="btn btn-outline" data-modal-open="doc-dw-filters" id="doc-dw-filters-open" aria-label="Filters, 2 applied"&gt;&lt;span class="icon icon-filter" aria-hidden="true"&gt;&lt;/span&gt;Filters &lt;span class="badge badge-blue badge-sm" id="doc-dw-filter-count" aria-hidden="true"&gt;2&lt;/span&gt;&lt;/button&gt;
+    &lt;p class="form-help doc-dw-said" id="doc-dw-shown" role="status"&gt;Showing 2 of 6 orders.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;ul class="list-group doc-dw-list" id="doc-dw-results" aria-label="Orders"&gt;
+    &lt;li class="list-group-item doc-dw-row" data-status="paid" data-days="2"&gt;&lt;span class="doc-dw-num"&gt;WZ-2026-0041&lt;/span&gt;&lt;span class="doc-dw-who"&gt;Leila Ahmed · 2 days ago&lt;/span&gt;&lt;span class="badge badge-blue badge-dot"&gt;Paid&lt;/span&gt;&lt;/li&gt;
+    &lt;li class="list-group-item doc-dw-row" data-status="packing" data-days="1"&gt;&lt;span class="doc-dw-num"&gt;WZ-2026-0042&lt;/span&gt;&lt;span class="doc-dw-who"&gt;Daniel Bishop · yesterday&lt;/span&gt;&lt;span class="badge badge-amber badge-dot"&gt;Packing&lt;/span&gt;&lt;/li&gt;
+    &lt;li class="list-group-item doc-dw-row" data-status="shipped" data-days="5" hidden&gt;&lt;span class="doc-dw-num"&gt;WZ-2026-0043&lt;/span&gt;&lt;span class="doc-dw-who"&gt;Sana Chowdhury · 5 days ago&lt;/span&gt;&lt;span class="badge badge-green badge-dot"&gt;Shipped&lt;/span&gt;&lt;/li&gt;
+    &lt;li class="list-group-item doc-dw-row" data-status="shipped" data-days="12" hidden&gt;&lt;span class="doc-dw-num"&gt;WZ-2026-0044&lt;/span&gt;&lt;span class="doc-dw-who"&gt;Rosa Delgado · 12 days ago&lt;/span&gt;&lt;span class="badge badge-green badge-dot"&gt;Shipped&lt;/span&gt;&lt;/li&gt;
+    &lt;li class="list-group-item doc-dw-row" data-status="delivered" data-days="20" hidden&gt;&lt;span class="doc-dw-num"&gt;WZ-2026-0045&lt;/span&gt;&lt;span class="doc-dw-who"&gt;Kate Evans · 20 days ago&lt;/span&gt;&lt;span class="badge badge-gray badge-dot"&gt;Delivered&lt;/span&gt;&lt;/li&gt;
+    &lt;li class="list-group-item doc-dw-row" data-status="delivered" data-days="40" hidden&gt;&lt;span class="doc-dw-num"&gt;WZ-2026-0046&lt;/span&gt;&lt;span class="doc-dw-who"&gt;Lena Fischer · 40 days ago&lt;/span&gt;&lt;span class="badge badge-gray badge-dot"&gt;Delivered&lt;/span&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;div id="doc-dw-filters" class="drawer-backdrop hidden"&gt;
+  &lt;div class="drawer"&gt;
+    &lt;div class="drawer-header"&gt;
+      &lt;h2 class="drawer-title" id="doc-dw-filters-title"&gt;Filter orders&lt;/h2&gt;
+      &lt;button type="button" class="btn-icon btn-sm" aria-label="Close the filter panel" data-modal-close&gt;&lt;span class="icon icon-close" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;form id="doc-dw-filter-form"&gt;
+      &lt;div class="drawer-body stack"&gt;
+        &lt;fieldset class="form-fieldset"&gt;
+          &lt;legend class="form-legend"&gt;Status&lt;/legend&gt;
+          &lt;div class="stack-sm"&gt;
+            &lt;label class="form-checkbox-label"&gt;&lt;input type="checkbox" class="form-checkbox" name="status" value="paid" data-autofocus checked&gt; Paid&lt;/label&gt;
+            &lt;label class="form-checkbox-label"&gt;&lt;input type="checkbox" class="form-checkbox" name="status" value="packing" checked&gt; Packing&lt;/label&gt;
+            &lt;label class="form-checkbox-label"&gt;&lt;input type="checkbox" class="form-checkbox" name="status" value="shipped"&gt; Shipped&lt;/label&gt;
+            &lt;label class="form-checkbox-label"&gt;&lt;input type="checkbox" class="form-checkbox" name="status" value="delivered"&gt; Delivered&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/fieldset&gt;
+        &lt;div class="form-group"&gt;
+          &lt;label class="form-label" for="doc-dw-placed"&gt;Placed&lt;/label&gt;
+          &lt;select id="doc-dw-placed" class="form-select" name="placed"&gt;
+            &lt;option value="any" selected&gt;Any time&lt;/option&gt;
+            &lt;option value="7"&gt;In the last 7 days&lt;/option&gt;
+            &lt;option value="30"&gt;In the last 30 days&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="drawer-footer"&gt;
+        &lt;button type="button" class="btn btn-ghost" id="doc-dw-filter-clear"&gt;Clear all&lt;/button&gt;
+        &lt;button type="submit" class="btn btn-primary"&gt;Apply filters&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* Sizes: the opener sets the drawer's classes before it opens */
+var panel = document.getElementById('doc-dw-size-panel');
+var sizeSaid = document.getElementById('doc-dw-size-said');
+document.querySelectorAll('[data-doc-dw-size]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var extra = btn.getAttribute('data-doc-dw-size');
+    panel.className = 'drawer' + (extra ? ' ' + extra : '');
+    var width = /drawer-sm/.test(extra) ? '20rem' : /drawer-lg/.test(extra) ? '36rem' : '24rem';
+    sizeSaid.textContent = 'This drawer is ' + width + ' wide' + (/divided/.test(extra) ? ', with lines between its parts.' : '.');
+  });
+});
+
+/* Filters: the form shows what is applied each time it opens */
+var form = document.getElementById('doc-dw-filter-form');
+var opener = document.getElementById('doc-dw-filters-open');
+var count = document.getElementById('doc-dw-filter-count');
+var shownLine = document.getElementById('doc-dw-shown');
+var rows = document.querySelectorAll('#doc-dw-results li');
+var applied = { status: ['paid', 'packing'], placed: 'any' };
+opener.addEventListener('click', function () {
+  form.querySelectorAll('[name="status"]').forEach(function (box) { box.checked = applied.status.indexOf(box.value) !== -1; });
+  form.elements.placed.value = applied.placed;
+});
+function apply() {
+  var n = 0;
+  rows.forEach(function (row) {
+    var okStatus = !applied.status.length || applied.status.indexOf(row.getAttribute('data-status')) !== -1;
+    var okDays = applied.placed === 'any' || Number(row.getAttribute('data-days')) &lt;= Number(applied.placed);
+    row.hidden = !(okStatus &amp;&amp; okDays);
+    if (!row.hidden) n += 1;
+  });
+  var filters = applied.status.length + (applied.placed === 'any' ? 0 : 1);
+  count.textContent = filters;
+  count.hidden = !filters;
+  opener.setAttribute('aria-label', filters ? 'Filters, ' + filters + ' applied' : 'Filters');
+  shownLine.textContent = n ? 'Showing ' + n + ' of ' + rows.length + ' orders.' : 'No orders match these filters.';
+}
+form.addEventListener('submit', function (event) {
+  event.preventDefault();
+  applied = {
+    status: Array.prototype.filter.call(form.querySelectorAll('[name="status"]'), function (b) { return b.checked; }).map(function (b) { return b.value; }),
+    placed: form.elements.placed.value,
+  };
+  apply();
+  WebziconUI.drawer.close('doc-dw-filters');
+});
+document.getElementById('doc-dw-filter-clear').addEventListener('click', function () {
+  form.querySelectorAll('[name="status"]').forEach(function (box) { box.checked = false; });
+  form.elements.placed.value = 'any';
+});
+
+/* Edit an address: ask before closing with unsaved changes */
+var edit = document.getElementById('doc-dw-edit');
+var editForm = document.getElementById('doc-dw-edit-form');
+var address = document.getElementById('doc-dw-address');
+var saved = { street: '48 Maple Avenue', city: 'Springfield' };
+var changed = false;
+document.getElementById('doc-dw-edit-open').addEventListener('click', function () {
+  editForm.elements.street.value = saved.street;
+  editForm.elements.city.value = saved.city;
+  changed = false;
+});
+editForm.addEventListener('input', function () { changed = true; });
+edit.addEventListener('webzicon:drawer-before-close', function (event) {
+  if (!changed) return;
+  event.preventDefault();
+  WebziconUI.confirm({
+    title: 'Discard your changes?',
+    message: 'The new address for WZ-2026-0044 isn’t saved.',
+    confirmLabel: 'Discard changes',
+    cancelLabel: 'Keep editing',
+    variant: 'warning',
+  }).then(function (discard) {
+    if (!discard) return;
+    changed = false;
+    WebziconUI.drawer.close('doc-dw-edit');
+  });
+});
+editForm.addEventListener('submit', function (event) {
+  event.preventDefault();
+  saved = { street: editForm.elements.street.value.trim(), city: editForm.elements.city.value.trim() };
+  address.textContent = saved.street + ', ' + saved.city;
+  changed = false;
+  WebziconUI.drawer.close('doc-dw-edit');
+  WebziconUI.toast.show('WZ-2026-0044 now ships to ' + address.textContent, { variant: 'success' });
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="dw-ask" class="doc-subsection">
+    <h2 class="doc-subsection-title">Asking before losing changes</h2>
+    <p class="doc-section-desc">A drawer with a form should not throw away what someone typed because of a stray <kbd>Escape</kbd> or a click beside it. When the person closes a drawer with <kbd>Escape</kbd>, the backdrop or a <code>data-modal-close</code> button, it first fires <code>webzicon:drawer-before-close</code>, which you can cancel. Call <code>preventDefault()</code> when the form has unsaved changes, ask with a <a href="?page=confirm">confirm dialog</a>, and close it yourself with <code>WebziconUI.drawer.close</code> if the answer is to discard them; that call does not ask again. A modal fires <code>webzicon:modal-before-close</code> the same way.</p>
+    <p class="doc-section-desc">Opening fires <code>webzicon:drawer-open</code> on the backdrop once the drawer shows and focus is inside it, and closing fires <code>webzicon:drawer-close</code>, so an app can load a panel's contents only when someone opens it. The page behind does not scroll while the drawer is open, and it does not shift sideways when its scrollbar is hidden.</p>
+    <p class="doc-section-desc">This beats <code>data-static</code> on the backdrop, which blocks every outside click whether or not anything would be lost. Change the address below and then press <kbd>Escape</kbd> to see the question; close it without changing anything and it simply closes.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Edit an address</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="card doc-dw-card">
+          <div class="card-body stack">
+            <div class="doc-dw-row"><span class="doc-dw-num">WZ-2026-0044</span><span class="doc-dw-who">Rosa Delgado · ships to <span id="doc-dw-address">48 Maple Avenue, Springfield</span></span></div>
+            <div class="cluster"><button type="button" class="btn btn-outline btn-sm" data-modal-open="doc-dw-edit" id="doc-dw-edit-open">Edit address</button></div>
+          </div>
+        </div>
+        <div id="doc-dw-edit" class="drawer-backdrop hidden">
+          <div class="drawer">
+            <div class="drawer-header">
+              <h2 class="drawer-title" id="doc-dw-edit-title">Shipping address</h2>
+              <button type="button" class="btn-icon btn-sm" aria-label="Close the address form" data-modal-close><span class="icon icon-close" aria-hidden="true"></span></button>
+            </div>
+            <form id="doc-dw-edit-form">
+              <div class="drawer-body stack">
+                <div class="form-group">
+                  <label class="form-label" for="doc-dw-street">Street</label>
+                  <input type="text" class="form-input" id="doc-dw-street" name="street" value="48 Maple Avenue" autocomplete="off" data-autofocus>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="doc-dw-city">City</label>
+                  <input type="text" class="form-input" id="doc-dw-city" name="city" value="Springfield" autocomplete="off">
+                </div>
+              </div>
+              <div class="drawer-footer">
+                <button type="button" class="btn btn-outline" data-modal-close>Cancel</button>
+                <button type="submit" class="btn btn-primary">Save address</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="card doc-dw-card"&gt;
+  &lt;div class="card-body stack"&gt;
+    &lt;div class="doc-dw-row"&gt;&lt;span class="doc-dw-num"&gt;WZ-2026-0044&lt;/span&gt;&lt;span class="doc-dw-who"&gt;Rosa Delgado · ships to &lt;span id="doc-dw-address"&gt;48 Maple Avenue, Springfield&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="cluster"&gt;&lt;button type="button" class="btn btn-outline btn-sm" data-modal-open="doc-dw-edit" id="doc-dw-edit-open"&gt;Edit address&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div id="doc-dw-edit" class="drawer-backdrop hidden"&gt;
+  &lt;div class="drawer"&gt;
+    &lt;div class="drawer-header"&gt;
+      &lt;h2 class="drawer-title" id="doc-dw-edit-title"&gt;Shipping address&lt;/h2&gt;
+      &lt;button type="button" class="btn-icon btn-sm" aria-label="Close the address form" data-modal-close&gt;&lt;span class="icon icon-close" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;form id="doc-dw-edit-form"&gt;
+      &lt;div class="drawer-body stack"&gt;
+        &lt;div class="form-group"&gt;
+          &lt;label class="form-label" for="doc-dw-street"&gt;Street&lt;/label&gt;
+          &lt;input type="text" class="form-input" id="doc-dw-street" name="street" value="48 Maple Avenue" autocomplete="off" data-autofocus&gt;
+        &lt;/div&gt;
+        &lt;div class="form-group"&gt;
+          &lt;label class="form-label" for="doc-dw-city"&gt;City&lt;/label&gt;
+          &lt;input type="text" class="form-input" id="doc-dw-city" name="city" value="Springfield" autocomplete="off"&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="drawer-footer"&gt;
+        &lt;button type="button" class="btn btn-outline" data-modal-close&gt;Cancel&lt;/button&gt;
+        &lt;button type="submit" class="btn btn-primary"&gt;Save address&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* Sizes: the opener sets the drawer's classes before it opens */
+var panel = document.getElementById('doc-dw-size-panel');
+var sizeSaid = document.getElementById('doc-dw-size-said');
+document.querySelectorAll('[data-doc-dw-size]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var extra = btn.getAttribute('data-doc-dw-size');
+    panel.className = 'drawer' + (extra ? ' ' + extra : '');
+    var width = /drawer-sm/.test(extra) ? '20rem' : /drawer-lg/.test(extra) ? '36rem' : '24rem';
+    sizeSaid.textContent = 'This drawer is ' + width + ' wide' + (/divided/.test(extra) ? ', with lines between its parts.' : '.');
+  });
+});
+
+/* Filters: the form shows what is applied each time it opens */
+var form = document.getElementById('doc-dw-filter-form');
+var opener = document.getElementById('doc-dw-filters-open');
+var count = document.getElementById('doc-dw-filter-count');
+var shownLine = document.getElementById('doc-dw-shown');
+var rows = document.querySelectorAll('#doc-dw-results li');
+var applied = { status: ['paid', 'packing'], placed: 'any' };
+opener.addEventListener('click', function () {
+  form.querySelectorAll('[name="status"]').forEach(function (box) { box.checked = applied.status.indexOf(box.value) !== -1; });
+  form.elements.placed.value = applied.placed;
+});
+function apply() {
+  var n = 0;
+  rows.forEach(function (row) {
+    var okStatus = !applied.status.length || applied.status.indexOf(row.getAttribute('data-status')) !== -1;
+    var okDays = applied.placed === 'any' || Number(row.getAttribute('data-days')) &lt;= Number(applied.placed);
+    row.hidden = !(okStatus &amp;&amp; okDays);
+    if (!row.hidden) n += 1;
+  });
+  var filters = applied.status.length + (applied.placed === 'any' ? 0 : 1);
+  count.textContent = filters;
+  count.hidden = !filters;
+  opener.setAttribute('aria-label', filters ? 'Filters, ' + filters + ' applied' : 'Filters');
+  shownLine.textContent = n ? 'Showing ' + n + ' of ' + rows.length + ' orders.' : 'No orders match these filters.';
+}
+form.addEventListener('submit', function (event) {
+  event.preventDefault();
+  applied = {
+    status: Array.prototype.filter.call(form.querySelectorAll('[name="status"]'), function (b) { return b.checked; }).map(function (b) { return b.value; }),
+    placed: form.elements.placed.value,
+  };
+  apply();
+  WebziconUI.drawer.close('doc-dw-filters');
+});
+document.getElementById('doc-dw-filter-clear').addEventListener('click', function () {
+  form.querySelectorAll('[name="status"]').forEach(function (box) { box.checked = false; });
+  form.elements.placed.value = 'any';
+});
+
+/* Edit an address: ask before closing with unsaved changes */
+var edit = document.getElementById('doc-dw-edit');
+var editForm = document.getElementById('doc-dw-edit-form');
+var address = document.getElementById('doc-dw-address');
+var saved = { street: '48 Maple Avenue', city: 'Springfield' };
+var changed = false;
+document.getElementById('doc-dw-edit-open').addEventListener('click', function () {
+  editForm.elements.street.value = saved.street;
+  editForm.elements.city.value = saved.city;
+  changed = false;
+});
+editForm.addEventListener('input', function () { changed = true; });
+edit.addEventListener('webzicon:drawer-before-close', function (event) {
+  if (!changed) return;
+  event.preventDefault();
+  WebziconUI.confirm({
+    title: 'Discard your changes?',
+    message: 'The new address for WZ-2026-0044 isn’t saved.',
+    confirmLabel: 'Discard changes',
+    cancelLabel: 'Keep editing',
+    variant: 'warning',
+  }).then(function (discard) {
+    if (!discard) return;
+    changed = false;
+    WebziconUI.drawer.close('doc-dw-edit');
+  });
+});
+editForm.addEventListener('submit', function (event) {
+  event.preventDefault();
+  saved = { street: editForm.elements.street.value.trim(), city: editForm.elements.city.value.trim() };
+  address.textContent = saved.street + ', ' + saved.city;
+  changed = false;
+  WebziconUI.drawer.close('doc-dw-edit');
+  WebziconUI.toast.show('WZ-2026-0044 now ships to ' + address.textContent, { variant: 'success' });
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="dw-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Because it is a dialog, everything true of a modal is true here: focus moves in on open, is trapped while open, <kbd>Escape</kbd> closes, and focus returns to whatever opened it. Give the drawer a <code>.drawer-title</code>, which the library links as the dialog's name when it opens, and use <code>data-autofocus</code> to choose what receives focus — usually the first control, or the close button when the panel is read-only.</p>
+    <p class="doc-section-desc">Add <code>data-static</code> to the backdrop only when every way out would lose work; for a form, asking only when something changed is kinder. Filters are the common case for neither: someone who opens a filter panel and changes their mind should be able to click the list they were looking at and carry on.</p>
+    <p class="doc-section-desc">The close button needs a label naming what it closes, and it belongs in the header where people look for it. Put the main action last in the footer, after Cancel or Clear, as a confirm dialog does. On a narrow screen the drawer is nearly full width, so the visual distinction from a modal disappears — which is another reason a long drawer should have been a page.</p>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* Order detail: one drawer, filled from the row that opened it */
+    var orders = {
+      '0041': { who: 'Leila Ahmed', status: 'Paid', items: '2 × Walnut desk organizer, 1 × Brass lamp', ship: '221 Harbor Lane, Portland', total: '$1,240.00' },
+      '0042': { who: 'Daniel Bishop', status: 'Packing', items: '1 × Linen notebook set', ship: '9 Birch Court, Bend', total: '$86.50' },
+      '0043': { who: 'Sana Chowdhury', status: 'Shipped', items: '3 × Ceramic mug, 1 × Pour-over kettle', ship: '77 Cedar Street, Salem', total: '$412.99' },
+    };
+    var shown = '0041';
+    document.getElementById('doc-dw-orders').addEventListener('click', function (event) {
+      var btn = event.target.closest('[data-order]');
+      if (!btn) return;
+      shown = btn.getAttribute('data-order');
+      var o = orders[shown];
+      document.getElementById('doc-dw-order-title').textContent = 'Order WZ-2026-' + shown;
+      document.querySelectorAll('#doc-dw-order-facts [data-fact]').forEach(function (dd) {
+        dd.textContent = o[dd.getAttribute('data-fact')];
+      });
+    });
+    document.getElementById('doc-dw-order-slip').addEventListener('click', function () {
+      WebziconUI.drawer.close('doc-dw-order');
+      WebziconUI.toast.show('Packing slip for WZ-2026-' + shown + ' sent to the printer', { variant: 'success' });
+    });
+
+    /* Menu: a link marks its section and closes the drawer */
+    var said = document.getElementById('doc-dw-menu-said');
+    document.getElementById('doc-dw-nav').addEventListener('click', function (event) {
+      var link = event.target.closest('.sidebar-link');
+      if (!link) return;
+      event.preventDefault();
+      this.querySelectorAll('.sidebar-link').forEach(function (a) { a.removeAttribute('aria-current'); });
+      link.setAttribute('aria-current', 'page');
+      said.textContent = 'Showing ' + link.textContent.trim() + '.';
+      WebziconUI.drawer.close('doc-dw-menu');
+    });
+
+    /* Sizes: the opener sets the drawer's classes before it opens */
+    var panel = document.getElementById('doc-dw-size-panel');
+    var sizeSaid = document.getElementById('doc-dw-size-said');
+    document.querySelectorAll('[data-doc-dw-size]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var extra = btn.getAttribute('data-doc-dw-size');
+        panel.className = 'drawer' + (extra ? ' ' + extra : '');
+        var width = /drawer-sm/.test(extra) ? '20rem' : /drawer-lg/.test(extra) ? '36rem' : '24rem';
+        sizeSaid.textContent = 'This drawer is ' + width + ' wide' + (/divided/.test(extra) ? ', with lines between its parts.' : '.');
+      });
+    });
+
+    /* Filters: the form shows what is applied each time it opens */
+    var form = document.getElementById('doc-dw-filter-form');
+    var opener = document.getElementById('doc-dw-filters-open');
+    var count = document.getElementById('doc-dw-filter-count');
+    var shownLine = document.getElementById('doc-dw-shown');
+    var rows = document.querySelectorAll('#doc-dw-results li');
+    var applied = { status: ['paid', 'packing'], placed: 'any' };
+    opener.addEventListener('click', function () {
+      form.querySelectorAll('[name="status"]').forEach(function (box) { box.checked = applied.status.indexOf(box.value) !== -1; });
+      form.elements.placed.value = applied.placed;
+    });
+    function apply() {
+      var n = 0;
+      rows.forEach(function (row) {
+        var okStatus = !applied.status.length || applied.status.indexOf(row.getAttribute('data-status')) !== -1;
+        var okDays = applied.placed === 'any' || Number(row.getAttribute('data-days')) <= Number(applied.placed);
+        row.hidden = !(okStatus && okDays);
+        if (!row.hidden) n += 1;
+      });
+      var filters = applied.status.length + (applied.placed === 'any' ? 0 : 1);
+      count.textContent = filters;
+      count.hidden = !filters;
+      opener.setAttribute('aria-label', filters ? 'Filters, ' + filters + ' applied' : 'Filters');
+      shownLine.textContent = n ? 'Showing ' + n + ' of ' + rows.length + ' orders.' : 'No orders match these filters.';
+    }
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      applied = {
+        status: Array.prototype.filter.call(form.querySelectorAll('[name="status"]'), function (b) { return b.checked; }).map(function (b) { return b.value; }),
+        placed: form.elements.placed.value,
+      };
+      apply();
+      WebziconUI.drawer.close('doc-dw-filters');
+    });
+    document.getElementById('doc-dw-filter-clear').addEventListener('click', function () {
+      form.querySelectorAll('[name="status"]').forEach(function (box) { box.checked = false; });
+      form.elements.placed.value = 'any';
+    });
+
+    /* Edit an address: ask before closing with unsaved changes */
+    var edit = document.getElementById('doc-dw-edit');
+    var editForm = document.getElementById('doc-dw-edit-form');
+    var address = document.getElementById('doc-dw-address');
+    var saved = { street: '48 Maple Avenue', city: 'Springfield' };
+    var changed = false;
+    document.getElementById('doc-dw-edit-open').addEventListener('click', function () {
+      editForm.elements.street.value = saved.street;
+      editForm.elements.city.value = saved.city;
+      changed = false;
+    });
+    editForm.addEventListener('input', function () { changed = true; });
+    edit.addEventListener('webzicon:drawer-before-close', function (event) {
+      if (!changed) return;
+      event.preventDefault();
+      WebziconUI.confirm({
+        title: 'Discard your changes?',
+        message: 'The new address for WZ-2026-0044 isn’t saved.',
+        confirmLabel: 'Discard changes',
+        cancelLabel: 'Keep editing',
+        variant: 'warning',
+      }).then(function (discard) {
+        if (!discard) return;
+        changed = false;
+        WebziconUI.drawer.close('doc-dw-edit');
+      });
+    });
+    editForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      saved = { street: editForm.elements.street.value.trim(), city: editForm.elements.city.value.trim() };
+      address.textContent = saved.street + ', ' + saved.city;
+      changed = false;
+      WebziconUI.drawer.close('doc-dw-edit');
+      WebziconUI.toast.show('WZ-2026-0044 now ships to ' + address.textContent, { variant: 'success' });
+    });
+  });
+</script>
+
+<section id="drawer-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">A drawer is a dialog, so opening it moves focus to the control marked <code>data-autofocus</code>, or else to the first focusable control, or else to the drawer itself. A row marked Browser comes from the native element itself. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Drawer keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></th><td class="desc">Moves focus through the drawer's controls and wraps at the ends, so focus never leaves the drawer.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Escape</kbd></th><td class="desc">Closes the drawer and returns focus to the control that opened it. It is ignored while the drawer has <code>aria-busy=&quot;true&quot;</code>, and the app can cancel it from <code>webzicon:drawer-before-close</code>.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">On a control with <code>data-modal-open</code>, opens that drawer. On a control with <code>data-modal-close</code>, closes the drawer and returns focus to its opener. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="drawer-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Drawer classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.drawer-backdrop</code></td><td>Component</td><td class="desc"></td></tr>
+        <tr><td><code>.drawer</code></td><td>Part, inside <code>.drawer-backdrop</code></td><td class="desc"></td></tr>
+        <tr><td><code>.drawer-body</code></td><td>Part, inside <code>.drawer</code></td><td class="desc"></td></tr>
+        <tr><td><code>.drawer-footer</code></td><td>Part, inside <code>.drawer</code></td><td class="desc"></td></tr>
+        <tr><td><code>.drawer-header</code></td><td>Part, inside <code>.drawer</code></td><td class="desc"></td></tr>
+        <tr><td><code>.drawer-title</code></td><td>Part, inside <code>.drawer</code></td><td class="desc"></td></tr>
+        <tr><td><code>.drawer-left</code></td><td>Modifier, with <code>.drawer</code></td><td class="desc"></td></tr>
+        <tr><td><code>.drawer-lg</code></td><td>Modifier, with <code>.drawer</code></td><td class="desc">A wider drawer, 36rem, for an order’s detail or a longer form.</td></tr>
+        <tr><td><code>.drawer-sm</code></td><td>Modifier, with <code>.drawer</code></td><td class="desc">A narrower drawer, 20rem, for a short list such as a menu.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="drawer-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;ul class=&quot;list-group&quot;></code>
+          <span class="anatomy-role">A stack of rows, written as a &lt;ul>; the dividers and corners work whether the rows are the items or the &lt;li>s around them.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;li class=&quot;list-group-item&quot;></code>
+            <span class="anatomy-count">×3</span>
+            <span class="anatomy-role">One row: an anchor or button inside an &lt;li> when it leads somewhere (it highlights on hover), or the &lt;li> itself when it is just content.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;badge badge-blue badge-dot&quot;></code>
+              <span class="anatomy-role">The badge: a short label riding along with something else. A color class sets its tint.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;button class=&quot;btn btn-sm btn-outline&quot; data-modal-open></code>
+              <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;drawer-backdrop hidden&quot;></code>
+          <span class="anatomy-role"><span class="doc-api-todo">Not yet described.</span></span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;drawer drawer-lg&quot;></code>
+            <span class="anatomy-role"><span class="doc-api-todo">Not yet described.</span></span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;div class=&quot;drawer-header&quot;></code>
+              <span class="anatomy-role"><span class="doc-api-todo">Not yet described.</span></span>
+            </div>
+            <ul class="anatomy-tree">
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;h2 class=&quot;drawer-title&quot;></code>
+                <span class="anatomy-role"><span class="doc-api-todo">Not yet described.</span></span>
+              </div>
+            </li>
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;button class=&quot;btn-icon btn-sm&quot; data-modal-close></code>
+                <span class="anatomy-role">Square icon-only button — it needs its own accessible name.</span>
+              </div>
+              <ul class="anatomy-tree">
+              <li>
+                <div class="anatomy-part">
+                  <code>&lt;span class=&quot;icon&quot;></code>
+                  <span class="anatomy-role">An icon from webzicon-icons.css; one icon-&lt;name> class beside it picks which.</span>
+                </div>
+              </li>
+              </ul>
+            </li>
+            </ul>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;div class=&quot;drawer-body&quot;></code>
+              <span class="anatomy-role"><span class="doc-api-todo">Not yet described.</span></span>
+            </div>
+            <ul class="anatomy-tree">
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;dl class=&quot;summary-list&quot;></code>
+                <span class="anatomy-role">Key and value pairs for reviewing an answer or reading a record. It measures its own width: under 20rem each value moves under its key.</span>
+              </div>
+              <ul class="anatomy-tree">
+              <li>
+                <div class="anatomy-part">
+                  <code>&lt;div class=&quot;summary-row&quot;></code>
+                  <span class="anatomy-count">×5</span>
+                  <span class="anatomy-role">One key, its value, and the change link; the key column is --summary-key-width (14rem) or a third of a narrower list.</span>
+                </div>
+              </li>
+              </ul>
+            </li>
+            </ul>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;div class=&quot;drawer-footer&quot;></code>
+              <span class="anatomy-role"><span class="doc-api-todo">Not yet described.</span></span>
+            </div>
+            <ul class="anatomy-tree">
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;button class=&quot;btn btn-outline&quot; data-modal-close></code>
+                <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+              </div>
+            </li>
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;button class=&quot;btn btn-primary&quot; data-autofocus></code>
+                <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+              </div>
+            </li>
+            </ul>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="drawer-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="drawer-js-drawer" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.drawer</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// call it yourself — after adding markup, or to drive it
+WebziconUI.drawer.open(idOrEl, opener);
+WebziconUI.drawer.close(idOrEl);
+
+el.addEventListener('webzicon:drawer-open', (event) => {
+    event.detail.backdrop;
+    event.detail.opener;
+});
+
+el.addEventListener('webzicon:drawer-before-close', (event) => {
+    event.detail.backdrop;
+    event.detail.reason;
+    event.detail.trigger;
+});
+
+el.addEventListener('webzicon:drawer-close', (event) => {
+    event.detail.backdrop;
+    event.detail.exited;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-autofocus</code></td><td>Option</td><td class="desc">Marks the control inside a dialog or panel that receives focus when it opens.</td></tr>
+        <tr><td><code>data-modal-close</code></td><td>Option</td><td class="desc">On a button inside a dialog: closes it. Empty closes the dialog the button sits in; an id closes that dialog. Fires the before-close event first.</td></tr>
+        <tr><td><code>data-modal-open</code></td><td>Option</td><td class="desc">On a button: opens the modal or drawer whose backdrop has this id, with no script of your own. Focus returns to the button when it closes.</td></tr>
+      </tbody>
+    </table>
+    <table class="doc-prop-table">
+      <thead><tr><th>Event</th><th>event.detail</th><th class="desc">When it fires</th></tr></thead>
+      <tbody>
+        <tr><td><code>webzicon:drawer-open</code></td><td><code>backdrop</code>, <code>opener</code></td><td class="desc">The drawer opened and focus is inside it; detail.opener is the element that opened it.</td></tr>
+        <tr><td><code>webzicon:drawer-before-close</code></td><td><code>backdrop</code>, <code>reason</code>, <code>trigger</code></td><td class="desc">Fires before the person closes the drawer with Escape, a backdrop click or a <code>data-modal-close</code> control. Call <code>preventDefault()</code> to keep it open, for example to ask about unsaved changes, then close it with <code>WebziconUI.drawer.close</code>. <code>detail.reason</code> is <code>'escape'</code>, <code>'backdrop'</code> or <code>'button'</code>, and <code>detail.trigger</code> is the control.</td></tr>
+        <tr><td><code>webzicon:drawer-close</code></td><td><code>backdrop</code>, <code>exited</code></td><td class="desc">The drawer began to close, by any route; await detail.exited before removing it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div id="drawer-js-modal" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.modal</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// call it yourself — after adding markup, or to drive it
+WebziconUI.modal.open(idOrEl, opener);
+WebziconUI.modal.close(idOrEl);
+
+el.addEventListener('webzicon:modal-open', (event) => {
+    event.detail.backdrop;
+    event.detail.opener;
+});
+
+el.addEventListener('webzicon:modal-before-close', (event) => {
+    event.detail.backdrop;
+    event.detail.reason;
+    event.detail.trigger;
+});
+
+el.addEventListener('webzicon:modal-close', (event) => {
+    event.detail.backdrop;
+    event.detail.exited;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-autofocus</code></td><td>Option</td><td class="desc">Marks the control inside a dialog or panel that receives focus when it opens.</td></tr>
+        <tr><td><code>data-modal-close</code></td><td>Option</td><td class="desc">On a button inside a dialog: closes it. Empty closes the dialog the button sits in; an id closes that dialog. Fires the before-close event first.</td></tr>
+        <tr><td><code>data-modal-open</code></td><td>Option</td><td class="desc">On a button: opens the modal or drawer whose backdrop has this id, with no script of your own. Focus returns to the button when it closes.</td></tr>
+        <tr><td><code>data-static</code></td><td>Option</td><td class="desc">The backdrop does not dismiss the dialog, forcing an explicit choice.</td></tr>
+      </tbody>
+    </table>
+    <table class="doc-prop-table">
+      <thead><tr><th>Event</th><th>event.detail</th><th class="desc">When it fires</th></tr></thead>
+      <tbody>
+        <tr><td><code>webzicon:modal-open</code></td><td><code>backdrop</code>, <code>opener</code></td><td class="desc">The modal opened and focus is inside it; detail.opener is the element that opened it.</td></tr>
+        <tr><td><code>webzicon:modal-before-close</code></td><td><code>backdrop</code>, <code>reason</code>, <code>trigger</code></td><td class="desc">Fires before the person closes the modal with Escape, a backdrop click or a <code>data-modal-close</code> control. Call <code>preventDefault()</code> to keep it open, for example to ask about unsaved changes, then close it with <code>WebziconUI.modal.close</code>. <code>detail.reason</code> is <code>'escape'</code>, <code>'backdrop'</code> or <code>'button'</code>, and <code>detail.trigger</code> is the control.</td></tr>
+        <tr><td><code>webzicon:modal-close</code></td><td><code>backdrop</code>, <code>exited</code></td><td class="desc">The modal began to close, by any route (Escape, a backdrop click, <code>data-modal-close</code> or <code>close()</code>); await <code>detail.exited</code> before removing it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/drawer.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Drawer&amp;body=Page%3A%20Drawer%20(%3Fpage%3Ddrawer)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fdrawer.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=confirm">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Confirm Dialog</span>
+      <span class="doc-pager-group">Overlays</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=modals">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Modals</span>
+      <span class="doc-pager-group">Overlays</span>
+    </a>
+</nav>
+</div>

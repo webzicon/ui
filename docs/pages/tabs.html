@@ -1,0 +1,1322 @@
+<div class="doc-content" data-slug="tabs" data-title="Tabs">
+  <h1 class="sr-only" tabindex="-1">Tabs — Webzicon UI documentation</h1>
+<section id="tabs" class="doc-section">
+  <h2 class="doc-section-title">Tabs</h2>
+  <p class="doc-requires"><span class="badge badge-blue">Requires webzicon-ui.js</span><span>Needs <code>webzicon-ui.js</code> for <code>.pill-nav</code>, <code>.tab-nav</code>, <code>WebziconUI.refresh</code>.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">One region of a page showing one of several panels at a time. Tabs work when the panels are peers, different views of the same thing, where somebody will look at one and occasionally switch. They work badly when the content comes in order, when people need to compare two panels, or when what is hidden is something they have to fill in: a form split across tabs hides half its fields from anyone scanning for what is left, and hides them from print and from search on the page.</p>
+
+  <div id="tabs-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use tabs when one region holds a few peer panels, such as the overview, items and history of one order, and someone will read one and occasionally switch. Choosing a tab replaces one panel with another.</p>
+    <p class="doc-section-desc">If the content stays in place and only changes shape, such as a sort or a date range, use a <a href="?page=button-group">segmented control</a>. If the steps come in order, use a <a href="?page=wizard">wizard</a> or a <a href="?page=stepper">stepper</a>. If people need to open several sections at once or compare them, an <a href="?page=accordion">accordion</a> or a single long page serves them better.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="tb-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">A <code>.tab-nav</code> of <code>.tab-btn</code> buttons, each pointing at its panel with <code>data-tab-target</code>. The library adds the tablist, tab and tabpanel roles, connects each panel back to its tab and shows one panel at a time, so the markup stays a row of buttons and a set of divs. Mark the starting tab with <code>aria-selected="true"</code>; if none is marked, the first one is used. Give each panel <code>.tab-panel</code> for the space between it and the tabs.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: the arrow keys move between tabs</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div>
+            <div class="tab-bar">
+              <nav class="tab-nav" aria-label="Order WZ-2026-0042">
+                <button type="button" class="tab-btn" aria-selected="true" data-tab-target="doc-tab-p1">Overview</button>
+                <button type="button" class="tab-btn" data-tab-target="doc-tab-p2">Items</button>
+                <button type="button" class="tab-btn" data-tab-target="doc-tab-p3">Shipments</button>
+                <button type="button" class="tab-btn" data-tab-target="doc-tab-p4">History</button>
+              </nav>
+            </div>
+            <div id="doc-tab-p1" class="tab-panel">Placed Aug 14, 2026 by Rosa Delgado and paid in full, $184.50.</div>
+            <div id="doc-tab-p2" class="tab-panel hidden">Three items: two Harbor candles and a gift box.</div>
+            <div id="doc-tab-p3" class="tab-panel hidden">One parcel, shipped Aug 15, 2026 from the Portland warehouse.</div>
+            <div id="doc-tab-p4" class="tab-panel hidden">Six events since the order was placed.</div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div&gt;
+  &lt;div class="tab-bar"&gt;
+    &lt;nav class="tab-nav" aria-label="Order WZ-2026-0042"&gt;
+      &lt;button type="button" class="tab-btn" aria-selected="true" data-tab-target="doc-tab-p1"&gt;Overview&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tab-p2"&gt;Items&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tab-p3"&gt;Shipments&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tab-p4"&gt;History&lt;/button&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+  &lt;div id="doc-tab-p1" class="tab-panel"&gt;Placed Aug 14, 2026 by Rosa Delgado and paid in full, $184.50.&lt;/div&gt;
+  &lt;div id="doc-tab-p2" class="tab-panel hidden"&gt;Three items: two Harbor candles and a gift box.&lt;/div&gt;
+  &lt;div id="doc-tab-p3" class="tab-panel hidden"&gt;One parcel, shipped Aug 15, 2026 from the Portland warehouse.&lt;/div&gt;
+  &lt;div id="doc-tab-p4" class="tab-panel hidden"&gt;Six events since the order was placed.&lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('.tab-nav');
+WebziconUI.tabs.activate(btn);
+
+el.addEventListener('webzicon:tab-change', (event) =&gt; {
+    event.detail.tab;
+    event.detail.panel;
+    event.detail.previous;
+    event.detail.previousPanel;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="tb-pills" class="doc-subsection">
+      <h2 class="doc-subsection-title">Pills</h2>
+      <p class="doc-section-desc">The same behavior in a different shape. Underline tabs read as the main division of a section, and pills read as a filter over a list, such as All, Open and Shipped above a table of orders. That is a convention rather than a rule, but keeping to it means someone can tell which kind of switch they are looking at before they read the labels. Pills wrap onto a second line instead of scrolling.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: filter the orders</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div>
+            <nav class="pill-nav" aria-label="Order status">
+              <button type="button" class="pill-btn" aria-selected="true" data-tab-target="doc-pill-p1">All</button>
+              <button type="button" class="pill-btn" data-tab-target="doc-pill-p2">Open</button>
+              <button type="button" class="pill-btn" data-tab-target="doc-pill-p3">Shipped</button>
+              <button type="button" class="pill-btn" data-tab-target="doc-pill-p4">Returned</button>
+            </nav>
+            <div id="doc-pill-p1" class="tab-panel">238 orders this month.</div>
+            <div id="doc-pill-p2" class="tab-panel hidden">41 orders still open.</div>
+            <div id="doc-pill-p3" class="tab-panel hidden">182 orders shipped.</div>
+            <div id="doc-pill-p4" class="tab-panel hidden">15 orders returned.</div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div&gt;
+  &lt;nav class="pill-nav" aria-label="Order status"&gt;
+    &lt;button type="button" class="pill-btn" aria-selected="true" data-tab-target="doc-pill-p1"&gt;All&lt;/button&gt;
+    &lt;button type="button" class="pill-btn" data-tab-target="doc-pill-p2"&gt;Open&lt;/button&gt;
+    &lt;button type="button" class="pill-btn" data-tab-target="doc-pill-p3"&gt;Shipped&lt;/button&gt;
+    &lt;button type="button" class="pill-btn" data-tab-target="doc-pill-p4"&gt;Returned&lt;/button&gt;
+  &lt;/nav&gt;
+  &lt;div id="doc-pill-p1" class="tab-panel"&gt;238 orders this month.&lt;/div&gt;
+  &lt;div id="doc-pill-p2" class="tab-panel hidden"&gt;41 orders still open.&lt;/div&gt;
+  &lt;div id="doc-pill-p3" class="tab-panel hidden"&gt;182 orders shipped.&lt;/div&gt;
+  &lt;div id="doc-pill-p4" class="tab-panel hidden"&gt;15 orders returned.&lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('.tab-nav');
+WebziconUI.tabs.activate(btn);
+
+el.addEventListener('webzicon:tab-change', (event) =&gt; {
+    event.detail.tab;
+    event.detail.panel;
+    event.detail.previous;
+    event.detail.previousPanel;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="tb-labels" class="doc-subsection">
+      <h2 class="doc-subsection-title">Labels and counts</h2>
+      <p class="doc-section-desc">Tab labels should be nouns, short enough to sit on one line and different enough to tell apart at a glance. A count tells somebody whether a tab is worth opening before they open it: "Returns 1" is a different proposition from "Returns". Put an ordinary <a href="?page=badges">badge</a> inside the button rather than the corner bubble a notification icon uses, since a tab is wide enough to hold the number.</p>
+      <p class="doc-section-desc">The badge is plain text in the button, so it becomes part of the tab's name and is read as "Items 3". When the number alone would be unclear, add the missing words as hidden text inside the badge, so "Messages 2" is read as "Messages 2 unread". Leave a zero out, and keep the badge gray unless the number means something needs attention: red says "this needs you", and if every count is red, none of them is urgent.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: the counts travel with their tabs</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div>
+            <div class="tab-bar">
+              <nav class="tab-nav" aria-label="Order WZ-2026-0057">
+                <button type="button" class="tab-btn" aria-selected="true" data-tab-target="doc-tabc-p1">Overview</button>
+                <button type="button" class="tab-btn" data-tab-target="doc-tabc-p2">Items <span class="badge badge-gray badge-sm">3</span></button>
+                <button type="button" class="tab-btn" data-tab-target="doc-tabc-p3">Messages <span class="badge badge-red badge-sm">2<span class="sr-only"> unread</span></span></button>
+                <button type="button" class="tab-btn" data-tab-target="doc-tabc-p4">History</button>
+              </nav>
+            </div>
+            <div id="doc-tabc-p1" class="tab-panel">Placed Sep 2, 2026 by Daniel Bishop.</div>
+            <div id="doc-tabc-p2" class="tab-panel hidden">Three items, all in stock.</div>
+            <div id="doc-tabc-p3" class="tab-panel hidden">Two messages from Daniel Bishop are waiting on a reply.</div>
+            <div id="doc-tabc-p4" class="tab-panel hidden">Four events since the order was placed.</div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div&gt;
+  &lt;div class="tab-bar"&gt;
+    &lt;nav class="tab-nav" aria-label="Order WZ-2026-0057"&gt;
+      &lt;button type="button" class="tab-btn" aria-selected="true" data-tab-target="doc-tabc-p1"&gt;Overview&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tabc-p2"&gt;Items &lt;span class="badge badge-gray badge-sm"&gt;3&lt;/span&gt;&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tabc-p3"&gt;Messages &lt;span class="badge badge-red badge-sm"&gt;2&lt;span class="sr-only"&gt; unread&lt;/span&gt;&lt;/span&gt;&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tabc-p4"&gt;History&lt;/button&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+  &lt;div id="doc-tabc-p1" class="tab-panel"&gt;Placed Sep 2, 2026 by Daniel Bishop.&lt;/div&gt;
+  &lt;div id="doc-tabc-p2" class="tab-panel hidden"&gt;Three items, all in stock.&lt;/div&gt;
+  &lt;div id="doc-tabc-p3" class="tab-panel hidden"&gt;Two messages from Daniel Bishop are waiting on a reply.&lt;/div&gt;
+  &lt;div id="doc-tabc-p4" class="tab-panel hidden"&gt;Four events since the order was placed.&lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('.tab-nav');
+WebziconUI.tabs.activate(btn);
+
+el.addEventListener('webzicon:tab-change', (event) =&gt; {
+    event.detail.tab;
+    event.detail.panel;
+    event.detail.previous;
+    event.detail.previousPanel;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="tb-disabled" class="doc-subsection">
+      <h2 class="doc-subsection-title">A tab that is not ready</h2>
+      <p class="doc-section-desc">When a tab has nothing to show yet, say why rather than hiding it, so the set keeps its shape. Mark it <code>aria-disabled="true"</code> and give it a <a href="?page=tooltip">tooltip</a> with the reason: it stays in view and can be pointed at, but it cannot be chosen, and the arrow keys pass over it. The <code>disabled</code> attribute works too, but a disabled button cannot show a tooltip, so it can never explain itself.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: arrow past the Invoice tab</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div>
+            <div class="tab-bar">
+              <nav class="tab-nav" aria-label="Order WZ-2026-0061" id="doc-tab-disabled">
+                <button type="button" class="tab-btn" aria-selected="true" data-tab-target="doc-tabd-p1">Overview</button>
+                <button type="button" class="tab-btn" data-tab-target="doc-tabd-p2">Items</button>
+                <button type="button" class="tab-btn" aria-disabled="true" data-tab-target="doc-tabd-p3" data-tooltip-title="Not ready yet" data-tooltip="The invoice is created when the order ships.">Invoice</button>
+                <button type="button" class="tab-btn" data-tab-target="doc-tabd-p4">History</button>
+              </nav>
+            </div>
+            <div id="doc-tabd-p1" class="tab-panel">Placed Sep 3, 2026 by Sana Chowdhury, waiting to be packed.</div>
+            <div id="doc-tabd-p2" class="tab-panel hidden">Two items, both in stock.</div>
+            <div id="doc-tabd-p3" class="tab-panel hidden">Invoice WZ-INV-2026-0061.</div>
+            <div id="doc-tabd-p4" class="tab-panel hidden">One event: the order was placed.</div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div&gt;
+  &lt;div class="tab-bar"&gt;
+    &lt;nav class="tab-nav" aria-label="Order WZ-2026-0061" id="doc-tab-disabled"&gt;
+      &lt;button type="button" class="tab-btn" aria-selected="true" data-tab-target="doc-tabd-p1"&gt;Overview&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tabd-p2"&gt;Items&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" aria-disabled="true" data-tab-target="doc-tabd-p3" data-tooltip-title="Not ready yet" data-tooltip="The invoice is created when the order ships."&gt;Invoice&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tabd-p4"&gt;History&lt;/button&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+  &lt;div id="doc-tabd-p1" class="tab-panel"&gt;Placed Sep 3, 2026 by Sana Chowdhury, waiting to be packed.&lt;/div&gt;
+  &lt;div id="doc-tabd-p2" class="tab-panel hidden"&gt;Two items, both in stock.&lt;/div&gt;
+  &lt;div id="doc-tabd-p3" class="tab-panel hidden"&gt;Invoice WZ-INV-2026-0061.&lt;/div&gt;
+  &lt;div id="doc-tabd-p4" class="tab-panel hidden"&gt;One event: the order was placed.&lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('.tab-nav');
+WebziconUI.tabs.activate(btn);
+
+el.addEventListener('webzicon:tab-change', (event) =&gt; {
+    event.detail.tab;
+    event.detail.panel;
+    event.detail.previous;
+    event.detail.previousPanel;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="tb-icons" class="doc-subsection">
+      <h2 class="doc-subsection-title">Icons before the labels</h2>
+      <p class="doc-section-desc">Put an icon before the label when it helps someone find a tab they come back to, such as Shipments or History on every order. The tab lays the icon and label out in a row, sizes the icon to the label and gives it the label's color, so it turns with the selection. Mark the icon <code>aria-hidden="true"</code>, since the label already names the tab, and keep the label: an icon on its own names nothing, and a row of icons is a guessing game. Use icons on every tab in a set or on none.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: the icons turn with the selection</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div>
+            <div class="tab-bar">
+              <nav class="tab-nav" aria-label="Order WZ-2026-0042, with icons">
+                <button type="button" class="tab-btn" aria-selected="true" data-tab-target="doc-tabi-p1"><span class="icon icon-document" aria-hidden="true"></span>Overview</button>
+                <button type="button" class="tab-btn" data-tab-target="doc-tabi-p2"><span class="icon icon-package" aria-hidden="true"></span>Items <span class="badge badge-gray badge-sm">3</span></button>
+                <button type="button" class="tab-btn" data-tab-target="doc-tabi-p3"><span class="icon icon-delivered" aria-hidden="true"></span>Shipments</button>
+                <button type="button" class="tab-btn" data-tab-target="doc-tabi-p4"><span class="icon icon-history" aria-hidden="true"></span>History</button>
+              </nav>
+            </div>
+            <div id="doc-tabi-p1" class="tab-panel">Placed Aug 14, 2026 by Rosa Delgado and paid in full, $184.50.</div>
+            <div id="doc-tabi-p2" class="tab-panel hidden">Three items: two Harbor candles and a gift box.</div>
+            <div id="doc-tabi-p3" class="tab-panel hidden">One parcel, shipped Aug 15, 2026 from the Portland warehouse.</div>
+            <div id="doc-tabi-p4" class="tab-panel hidden">Eight events since the order was placed.</div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div&gt;
+  &lt;div class="tab-bar"&gt;
+    &lt;nav class="tab-nav" aria-label="Order WZ-2026-0042, with icons"&gt;
+      &lt;button type="button" class="tab-btn" aria-selected="true" data-tab-target="doc-tabi-p1"&gt;&lt;span class="icon icon-document" aria-hidden="true"&gt;&lt;/span&gt;Overview&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tabi-p2"&gt;&lt;span class="icon icon-package" aria-hidden="true"&gt;&lt;/span&gt;Items &lt;span class="badge badge-gray badge-sm"&gt;3&lt;/span&gt;&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tabi-p3"&gt;&lt;span class="icon icon-delivered" aria-hidden="true"&gt;&lt;/span&gt;Shipments&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tabi-p4"&gt;&lt;span class="icon icon-history" aria-hidden="true"&gt;&lt;/span&gt;History&lt;/button&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+  &lt;div id="doc-tabi-p1" class="tab-panel"&gt;Placed Aug 14, 2026 by Rosa Delgado and paid in full, $184.50.&lt;/div&gt;
+  &lt;div id="doc-tabi-p2" class="tab-panel hidden"&gt;Three items: two Harbor candles and a gift box.&lt;/div&gt;
+  &lt;div id="doc-tabi-p3" class="tab-panel hidden"&gt;One parcel, shipped Aug 15, 2026 from the Portland warehouse.&lt;/div&gt;
+  &lt;div id="doc-tabi-p4" class="tab-panel hidden"&gt;Eight events since the order was placed.&lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('.tab-nav');
+WebziconUI.tabs.activate(btn);
+
+el.addEventListener('webzicon:tab-change', (event) =&gt; {
+    event.detail.tab;
+    event.detail.panel;
+    event.detail.previous;
+    event.detail.previousPanel;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="tb-icons-pills" class="doc-subsection">
+      <h2 class="doc-subsection-title">Icons in pills and quiet tabs</h2>
+      <p class="doc-section-desc">Pills and <a href="#tb-panel">quiet tabs</a> take an icon the same way, sized to their smaller labels. In a filter row the icon can carry the status's meaning at a glance, such as a clock for open orders and a truck for shipped ones, while the label says it in words.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: filter the orders</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="stack">
+            <div>
+              <nav class="pill-nav" aria-label="Order status, with icons">
+                <button type="button" class="pill-btn" aria-selected="true" data-tab-target="doc-pilli-p1"><span class="icon icon-list" aria-hidden="true"></span>All</button>
+                <button type="button" class="pill-btn" data-tab-target="doc-pilli-p2"><span class="icon icon-pending" aria-hidden="true"></span>Open</button>
+                <button type="button" class="pill-btn" data-tab-target="doc-pilli-p3"><span class="icon icon-delivered" aria-hidden="true"></span>Shipped</button>
+                <button type="button" class="pill-btn" data-tab-target="doc-pilli-p4"><span class="icon icon-back" aria-hidden="true"></span>Returned</button>
+              </nav>
+              <div id="doc-pilli-p1" class="tab-panel">238 orders this month.</div>
+              <div id="doc-pilli-p2" class="tab-panel hidden">41 orders still open.</div>
+              <div id="doc-pilli-p3" class="tab-panel hidden">182 orders shipped.</div>
+              <div id="doc-pilli-p4" class="tab-panel hidden">15 orders returned.</div>
+            </div>
+            <div>
+              <div class="tab-bar">
+                <nav class="tab-nav tab-nav-quiet" aria-label="Order WZ-2026-0042, panel with icons">
+                  <button type="button" class="tab-btn" aria-selected="true" data-tab-target="doc-tabqi-p1"><span class="icon icon-activity" aria-hidden="true"></span>Activity</button>
+                  <button type="button" class="tab-btn" data-tab-target="doc-tabqi-p2"><span class="icon icon-note" aria-hidden="true"></span>Notes</button>
+                  <button type="button" class="tab-btn" data-tab-target="doc-tabqi-p3"><span class="icon icon-email" aria-hidden="true"></span>Emails</button>
+                </nav>
+              </div>
+              <div id="doc-tabqi-p1" class="tab-panel">Eight events, the latest from Priya Shah.</div>
+              <div id="doc-tabqi-p2" class="tab-panel hidden">Three notes from staff.</div>
+              <div id="doc-tabqi-p3" class="tab-panel hidden">Four emails with Rosa Delgado.</div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack"&gt;
+  &lt;div&gt;
+    &lt;nav class="pill-nav" aria-label="Order status, with icons"&gt;
+      &lt;button type="button" class="pill-btn" aria-selected="true" data-tab-target="doc-pilli-p1"&gt;&lt;span class="icon icon-list" aria-hidden="true"&gt;&lt;/span&gt;All&lt;/button&gt;
+      &lt;button type="button" class="pill-btn" data-tab-target="doc-pilli-p2"&gt;&lt;span class="icon icon-pending" aria-hidden="true"&gt;&lt;/span&gt;Open&lt;/button&gt;
+      &lt;button type="button" class="pill-btn" data-tab-target="doc-pilli-p3"&gt;&lt;span class="icon icon-delivered" aria-hidden="true"&gt;&lt;/span&gt;Shipped&lt;/button&gt;
+      &lt;button type="button" class="pill-btn" data-tab-target="doc-pilli-p4"&gt;&lt;span class="icon icon-back" aria-hidden="true"&gt;&lt;/span&gt;Returned&lt;/button&gt;
+    &lt;/nav&gt;
+    &lt;div id="doc-pilli-p1" class="tab-panel"&gt;238 orders this month.&lt;/div&gt;
+    &lt;div id="doc-pilli-p2" class="tab-panel hidden"&gt;41 orders still open.&lt;/div&gt;
+    &lt;div id="doc-pilli-p3" class="tab-panel hidden"&gt;182 orders shipped.&lt;/div&gt;
+    &lt;div id="doc-pilli-p4" class="tab-panel hidden"&gt;15 orders returned.&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;div class="tab-bar"&gt;
+      &lt;nav class="tab-nav tab-nav-quiet" aria-label="Order WZ-2026-0042, panel with icons"&gt;
+        &lt;button type="button" class="tab-btn" aria-selected="true" data-tab-target="doc-tabqi-p1"&gt;&lt;span class="icon icon-activity" aria-hidden="true"&gt;&lt;/span&gt;Activity&lt;/button&gt;
+        &lt;button type="button" class="tab-btn" data-tab-target="doc-tabqi-p2"&gt;&lt;span class="icon icon-note" aria-hidden="true"&gt;&lt;/span&gt;Notes&lt;/button&gt;
+        &lt;button type="button" class="tab-btn" data-tab-target="doc-tabqi-p3"&gt;&lt;span class="icon icon-email" aria-hidden="true"&gt;&lt;/span&gt;Emails&lt;/button&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+    &lt;div id="doc-tabqi-p1" class="tab-panel"&gt;Eight events, the latest from Priya Shah.&lt;/div&gt;
+    &lt;div id="doc-tabqi-p2" class="tab-panel hidden"&gt;Three notes from staff.&lt;/div&gt;
+    &lt;div id="doc-tabqi-p3" class="tab-panel hidden"&gt;Four emails with Rosa Delgado.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('.tab-nav');
+WebziconUI.tabs.activate(btn);
+
+el.addEventListener('webzicon:tab-change', (event) =&gt; {
+    event.detail.tab;
+    event.detail.panel;
+    event.detail.previous;
+    event.detail.previousPanel;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-callout doc-callout-info">
+    <div>Do not hide a form's required fields behind a tab nobody opened. Someone submits, validation fails on a field in a panel they never saw, and the error is invisible. If a form must be tabbed, put the <a href="?page=validation">error summary</a> above the tabs and make its links switch to the right panel before focusing the field.</div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="tb-scroll" class="doc-subsection">
+      <h2 class="doc-subsection-title">More tabs than room</h2>
+      <p class="doc-section-desc">When the tabs are wider than their space, as on a phone, the strip scrolls sideways rather than wrapping, since a wrapped row is hard to read as one set. The strip fades out at an end that has more, so a tab cut off at the edge reads as "there is more" rather than as a mistake, and choosing a tab scrolls it into view with a little of the next one showing. Beyond about five tabs, the content usually wants pages rather than panels.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: arrow along, or drag wider</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div class="doc-resize" style="width:20rem;">
+            <div class="tab-bar">
+              <nav class="tab-nav" aria-label="Order WZ-2026-0042, all sections" id="doc-tab-many">
+                <button type="button" class="tab-btn" aria-selected="true" data-tab-target="doc-tabm-p1">Overview</button>
+                <button type="button" class="tab-btn" data-tab-target="doc-tabm-p2">Items</button>
+                <button type="button" class="tab-btn" data-tab-target="doc-tabm-p3">Payments</button>
+                <button type="button" class="tab-btn" data-tab-target="doc-tabm-p4">Shipments</button>
+                <button type="button" class="tab-btn" data-tab-target="doc-tabm-p5">Returns</button>
+                <button type="button" class="tab-btn" data-tab-target="doc-tabm-p6">Messages</button>
+                <button type="button" class="tab-btn" data-tab-target="doc-tabm-p7">Files</button>
+                <button type="button" class="tab-btn" data-tab-target="doc-tabm-p8">History</button>
+              </nav>
+            </div>
+            <div id="doc-tabm-p1" class="tab-panel">The order at a glance.</div>
+            <div id="doc-tabm-p2" class="tab-panel hidden">Three items.</div>
+            <div id="doc-tabm-p3" class="tab-panel hidden">One card payment of $184.50.</div>
+            <div id="doc-tabm-p4" class="tab-panel hidden">One parcel shipped.</div>
+            <div id="doc-tabm-p5" class="tab-panel hidden">Nothing returned.</div>
+            <div id="doc-tabm-p6" class="tab-panel hidden">No messages.</div>
+            <div id="doc-tabm-p7" class="tab-panel hidden">The packing slip and the invoice.</div>
+            <div id="doc-tabm-p8" class="tab-panel hidden">Six events.</div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-resize" style="width:20rem;"&gt;
+  &lt;div class="tab-bar"&gt;
+    &lt;nav class="tab-nav" aria-label="Order WZ-2026-0042, all sections" id="doc-tab-many"&gt;
+      &lt;button type="button" class="tab-btn" aria-selected="true" data-tab-target="doc-tabm-p1"&gt;Overview&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tabm-p2"&gt;Items&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tabm-p3"&gt;Payments&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tabm-p4"&gt;Shipments&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tabm-p5"&gt;Returns&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tabm-p6"&gt;Messages&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tabm-p7"&gt;Files&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tabm-p8"&gt;History&lt;/button&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+  &lt;div id="doc-tabm-p1" class="tab-panel"&gt;The order at a glance.&lt;/div&gt;
+  &lt;div id="doc-tabm-p2" class="tab-panel hidden"&gt;Three items.&lt;/div&gt;
+  &lt;div id="doc-tabm-p3" class="tab-panel hidden"&gt;One card payment of $184.50.&lt;/div&gt;
+  &lt;div id="doc-tabm-p4" class="tab-panel hidden"&gt;One parcel shipped.&lt;/div&gt;
+  &lt;div id="doc-tabm-p5" class="tab-panel hidden"&gt;Nothing returned.&lt;/div&gt;
+  &lt;div id="doc-tabm-p6" class="tab-panel hidden"&gt;No messages.&lt;/div&gt;
+  &lt;div id="doc-tabm-p7" class="tab-panel hidden"&gt;The packing slip and the invoice.&lt;/div&gt;
+  &lt;div id="doc-tabm-p8" class="tab-panel hidden"&gt;Six events.&lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('.tab-nav');
+WebziconUI.tabs.activate(btn);
+
+el.addEventListener('webzicon:tab-change', (event) =&gt; {
+    event.detail.tab;
+    event.detail.panel;
+    event.detail.previous;
+    event.detail.previousPanel;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+
+    <div id="tb-rtl" class="doc-subsection">
+      <h2 class="doc-subsection-title">Right-to-left text</h2>
+      <p class="doc-section-desc">In a right-to-left page the tabs run from the right, and the arrow keys follow what the reader sees: Left moves to the next tab and Right to the previous one. The panel slides in from the side the new tab is on, and the fade at the ends of a scrolling strip turns around too. Nothing needs to be set beyond the page's <code>dir</code>. The labels here stay in English so the example reads in this guide.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Try it: press Left to move on</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+        <div class="doc-example-preview">
+          <div dir="rtl">
+            <div class="tab-bar">
+              <nav class="tab-nav" aria-label="Order WZ-2026-0042, right to left" id="doc-tab-rtl">
+                <button type="button" class="tab-btn" aria-selected="true" data-tab-target="doc-tabr-p1">Overview</button>
+                <button type="button" class="tab-btn" data-tab-target="doc-tabr-p2">Items</button>
+                <button type="button" class="tab-btn" data-tab-target="doc-tabr-p3">Shipments</button>
+                <button type="button" class="tab-btn" data-tab-target="doc-tabr-p4">History</button>
+              </nav>
+            </div>
+            <div id="doc-tabr-p1" class="tab-panel">Placed Aug 14, 2026 by Rosa Delgado</div>
+            <div id="doc-tabr-p2" class="tab-panel hidden">Three items</div>
+            <div id="doc-tabr-p3" class="tab-panel hidden">One parcel shipped</div>
+            <div id="doc-tabr-p4" class="tab-panel hidden">Six events</div>
+          </div>
+        </div>
+        <div class="doc-example-code"><pre data-panel="html">&lt;div dir="rtl"&gt;
+  &lt;div class="tab-bar"&gt;
+    &lt;nav class="tab-nav" aria-label="Order WZ-2026-0042, right to left" id="doc-tab-rtl"&gt;
+      &lt;button type="button" class="tab-btn" aria-selected="true" data-tab-target="doc-tabr-p1"&gt;Overview&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tabr-p2"&gt;Items&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tabr-p3"&gt;Shipments&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tabr-p4"&gt;History&lt;/button&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+  &lt;div id="doc-tabr-p1" class="tab-panel"&gt;Placed Aug 14, 2026 by Rosa Delgado&lt;/div&gt;
+  &lt;div id="doc-tabr-p2" class="tab-panel hidden"&gt;Three items&lt;/div&gt;
+  &lt;div id="doc-tabr-p3" class="tab-panel hidden"&gt;One parcel shipped&lt;/div&gt;
+  &lt;div id="doc-tabr-p4" class="tab-panel hidden"&gt;Six events&lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('.tab-nav');
+WebziconUI.tabs.activate(btn);
+
+el.addEventListener('webzicon:tab-change', (event) =&gt; {
+    event.detail.tab;
+    event.detail.panel;
+    event.detail.previous;
+    event.detail.previousPanel;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tb-panel" class="doc-subsection">
+    <h2 class="doc-subsection-title">Panel tabs with tools</h2>
+    <p class="doc-section-desc">Two styles suit a tool panel, a side panel or a dense screen, where primary-colored tabs would pull the eye away from the work. Use them for a panel that sits beside or under the main content, not for the main division of a page.</p>
+    <p class="doc-section-desc">Add <code>.tab-nav-folder</code> for tabs like the ones on a paper folder. The strip is a shade darker than the page, and the other tabs share its color with a thin divider between them. The chosen tab takes the panel's color, outlined on top and at the sides with rounded corners and open at the bottom, so it reads as the front of the panel below. In a <code>.tab-bar</code> the whole bar takes the strip's color, tools included. The chosen tab's fill is the raised surface; if the panel under it has another color, set that color in <code>--tab-page-bg</code> so the two join. In the high-contrast theme the strip turns white and the outline and dividers turn black.</p>
+    <p class="doc-section-desc">Add <code>.tab-nav-quiet</code> for a lighter look with no strip: regular-weight labels in the secondary color, the chosen one in the text color with a thin line under it, and the tabs closer together.</p>
+    <p class="doc-section-desc">Put the controls that act on the panel in a <code>.tab-bar-actions</code> after the tab list, inside the <code>.tab-bar</code>. They sit at the end of the row, centered on it, while the tabs keep their line. When there is not room for both, the controls move onto a row above the tabs rather than squeezing them, so the selected tab's line stays where it was. Keep the controls small (<code>.form-input-sm</code>, <code>.form-select-sm</code>, <code>.btn-icon.btn-sm</code>) and give each icon button a name and a tooltip. The controls come after the tabs in the tab order, so <kbd>Tab</kbd> goes from the selected tab to the controls and then into the panel.</p>
+    <div class="cluster-sm" style="margin-bottom:var(--space-3);">
+      <span class="form-help">Tab style</span>
+      <div class="btn-group" role="group" aria-label="Tab style" data-segmented id="doc-tbq-style">
+        <button type="button" class="btn btn-outline btn-sm" aria-pressed="true" value="folder">Folder</button>
+        <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="quiet">Quiet</button>
+      </div>
+    </div>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it: pick a style, filter, pick a person, maximize or close the panel</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-resize">
+          <div class="doc-tbq" id="doc-tbq">
+            <div class="tab-bar">
+              <nav class="tab-nav tab-nav-folder" aria-label="Order WZ-2026-0042, activity" id="doc-tbq-nav">
+                <button type="button" class="tab-btn" aria-selected="true" data-tab-target="doc-tbq-p1">Activity</button>
+                <button type="button" class="tab-btn" data-tab-target="doc-tbq-p2">Notes</button>
+                <button type="button" class="tab-btn" data-tab-target="doc-tbq-p3">Emails</button>
+                <button type="button" class="tab-btn" data-tab-target="doc-tbq-p4">Files</button>
+              </nav>
+              <div class="tab-bar-actions">
+                <div class="form-search doc-tbq-search">
+                  <span class="search-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg></span>
+                  <input type="search" class="form-input form-input-sm" id="doc-tbq-filter" placeholder="Filter" aria-label="Filter the panel">
+                </div>
+                <select class="form-select form-select-sm doc-tbq-who" id="doc-tbq-who" aria-label="Show entries by">
+                  <option value="">Everyone</option>
+                  <option value="dana">Dana Mitchell</option>
+                  <option value="kim">Kim Lee</option>
+                  <option value="thomas">Thomas Brennan</option>
+                  <option value="priya">Priya Shah</option>
+                  <option value="customer">The customer</option>
+                </select>
+                <button type="button" class="btn-icon btn-sm" id="doc-tbq-download" aria-label="Download this tab as a CSV file" data-tooltip-title="Download" data-tooltip="Save the entries this tab shows as a CSV file."><span class="icon icon-download" aria-hidden="true"></span></button>
+                <button type="button" class="btn-icon btn-sm" id="doc-tbq-max" aria-pressed="false" aria-label="Maximize the panel" data-tooltip-title="Maximize" data-tooltip="Give the panel more room. Press again to bring it back."><span class="icon icon-maximize" aria-hidden="true"></span></button>
+                <button type="button" class="btn-icon btn-sm" id="doc-tbq-close" aria-label="Close the panel" data-tooltip-title="Close" data-tooltip="Hide the panel. A button takes its place to bring it back."><span class="icon icon-close" aria-hidden="true"></span></button>
+              </div>
+            </div>
+            <div id="doc-tbq-p1" class="tab-panel doc-tbq-body">
+              <ul class="doc-tbq-list">
+                <li data-who="customer"><span class="doc-tbq-when">Aug 14, 9:02 AM</span><span>Rosa Delgado placed the order.</span></li>
+                <li data-who="kim"><span class="doc-tbq-when">Aug 14, 9:03 AM</span><span>Kim Lee confirmed the card payment of $184.50.</span></li>
+                <li data-who="thomas"><span class="doc-tbq-when">Aug 14, 1:40 PM</span><span>Thomas Brennan sent the order to the Portland warehouse.</span></li>
+                <li data-who="thomas"><span class="doc-tbq-when">Aug 15, 8:15 AM</span><span>Thomas Brennan marked one parcel shipped.</span></li>
+                <li data-who="system"><span class="doc-tbq-when">Aug 15, 8:16 AM</span><span>Order Desk emailed Rosa Delgado the tracking number.</span></li>
+                <li data-who="customer"><span class="doc-tbq-when">Aug 18, 11:20 AM</span><span>Rosa Delgado asked to swap one candle for another scent.</span></li>
+                <li data-who="dana"><span class="doc-tbq-when">Aug 18, 2:05 PM</span><span>Dana Mitchell approved the exchange.</span></li>
+                <li data-who="priya"><span class="doc-tbq-when">Aug 19, 10:30 AM</span><span>Priya Shah reviewed the exchange and closed the request.</span></li>
+              </ul>
+              <p class="doc-tbq-none" hidden>Nothing here matches the filter.</p>
+            </div>
+            <div id="doc-tbq-p2" class="tab-panel doc-tbq-body hidden">
+              <ul class="doc-tbq-list">
+                <li data-who="dana"><span class="doc-tbq-when">Aug 18, 2:04 PM</span><span>Dana Mitchell: Rosa is a repeat customer, so we cover the exchange shipping.</span></li>
+                <li data-who="kim"><span class="doc-tbq-when">Aug 18, 2:20 PM</span><span>Kim Lee: No refund needed. Both scents cost the same.</span></li>
+                <li data-who="priya"><span class="doc-tbq-when">Aug 19, 10:28 AM</span><span>Priya Shah: The swap is within the 30-day exchange window.</span></li>
+              </ul>
+              <p class="doc-tbq-none" hidden>Nothing here matches the filter.</p>
+            </div>
+            <div id="doc-tbq-p3" class="tab-panel doc-tbq-body hidden">
+              <ul class="doc-tbq-list">
+                <li data-who="system"><span class="doc-tbq-when">Aug 14, 9:03 AM</span><span>To Rosa Delgado: Your order is confirmed.</span></li>
+                <li data-who="thomas"><span class="doc-tbq-when">Aug 15, 8:16 AM</span><span>To Rosa Delgado: Your parcel is on its way.</span></li>
+                <li data-who="customer"><span class="doc-tbq-when">Aug 18, 11:20 AM</span><span>From Rosa Delgado: Can I swap a scent?</span></li>
+                <li data-who="dana"><span class="doc-tbq-when">Aug 18, 2:06 PM</span><span>To Rosa Delgado: Your exchange is approved.</span></li>
+              </ul>
+              <p class="doc-tbq-none" hidden>Nothing here matches the filter.</p>
+            </div>
+            <div id="doc-tbq-p4" class="tab-panel doc-tbq-body hidden">
+              <ul class="doc-tbq-list">
+                <li data-who="kim"><span class="doc-tbq-when">Aug 14, 9:04 AM</span><span>Invoice WZ-INV-2026-0042.pdf, added by Kim Lee</span></li>
+                <li data-who="thomas"><span class="doc-tbq-when">Aug 14, 1:41 PM</span><span>Packing slip WZ-2026-0042.pdf, added by Thomas Brennan</span></li>
+              </ul>
+              <p class="doc-tbq-none" hidden>Nothing here matches the filter.</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm doc-tbq-show" id="doc-tbq-show" hidden>Show the activity panel</button>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-resize"&gt;
+  &lt;div class="doc-tbq" id="doc-tbq"&gt;
+    &lt;div class="tab-bar"&gt;
+      &lt;nav class="tab-nav tab-nav-folder" aria-label="Order WZ-2026-0042, activity" id="doc-tbq-nav"&gt;
+        &lt;button type="button" class="tab-btn" aria-selected="true" data-tab-target="doc-tbq-p1"&gt;Activity&lt;/button&gt;
+        &lt;button type="button" class="tab-btn" data-tab-target="doc-tbq-p2"&gt;Notes&lt;/button&gt;
+        &lt;button type="button" class="tab-btn" data-tab-target="doc-tbq-p3"&gt;Emails&lt;/button&gt;
+        &lt;button type="button" class="tab-btn" data-tab-target="doc-tbq-p4"&gt;Files&lt;/button&gt;
+      &lt;/nav&gt;
+      &lt;div class="tab-bar-actions"&gt;
+        &lt;div class="form-search doc-tbq-search"&gt;
+          &lt;span class="search-icon" aria-hidden="true"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /&gt;&lt;/svg&gt;&lt;/span&gt;
+          &lt;input type="search" class="form-input form-input-sm" id="doc-tbq-filter" placeholder="Filter" aria-label="Filter the panel"&gt;
+        &lt;/div&gt;
+        &lt;select class="form-select form-select-sm doc-tbq-who" id="doc-tbq-who" aria-label="Show entries by"&gt;
+          &lt;option value=""&gt;Everyone&lt;/option&gt;
+          &lt;option value="dana"&gt;Dana Mitchell&lt;/option&gt;
+          &lt;option value="kim"&gt;Kim Lee&lt;/option&gt;
+          &lt;option value="thomas"&gt;Thomas Brennan&lt;/option&gt;
+          &lt;option value="priya"&gt;Priya Shah&lt;/option&gt;
+          &lt;option value="customer"&gt;The customer&lt;/option&gt;
+        &lt;/select&gt;
+        &lt;button type="button" class="btn-icon btn-sm" id="doc-tbq-download" aria-label="Download this tab as a CSV file" data-tooltip-title="Download" data-tooltip="Save the entries this tab shows as a CSV file."&gt;&lt;span class="icon icon-download" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+        &lt;button type="button" class="btn-icon btn-sm" id="doc-tbq-max" aria-pressed="false" aria-label="Maximize the panel" data-tooltip-title="Maximize" data-tooltip="Give the panel more room. Press again to bring it back."&gt;&lt;span class="icon icon-maximize" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+        &lt;button type="button" class="btn-icon btn-sm" id="doc-tbq-close" aria-label="Close the panel" data-tooltip-title="Close" data-tooltip="Hide the panel. A button takes its place to bring it back."&gt;&lt;span class="icon icon-close" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div id="doc-tbq-p1" class="tab-panel doc-tbq-body"&gt;
+      &lt;ul class="doc-tbq-list"&gt;
+        &lt;li data-who="customer"&gt;&lt;span class="doc-tbq-when"&gt;Aug 14, 9:02 AM&lt;/span&gt;&lt;span&gt;Rosa Delgado placed the order.&lt;/span&gt;&lt;/li&gt;
+        &lt;li data-who="kim"&gt;&lt;span class="doc-tbq-when"&gt;Aug 14, 9:03 AM&lt;/span&gt;&lt;span&gt;Kim Lee confirmed the card payment of $184.50.&lt;/span&gt;&lt;/li&gt;
+        &lt;li data-who="thomas"&gt;&lt;span class="doc-tbq-when"&gt;Aug 14, 1:40 PM&lt;/span&gt;&lt;span&gt;Thomas Brennan sent the order to the Portland warehouse.&lt;/span&gt;&lt;/li&gt;
+        &lt;li data-who="thomas"&gt;&lt;span class="doc-tbq-when"&gt;Aug 15, 8:15 AM&lt;/span&gt;&lt;span&gt;Thomas Brennan marked one parcel shipped.&lt;/span&gt;&lt;/li&gt;
+        &lt;li data-who="system"&gt;&lt;span class="doc-tbq-when"&gt;Aug 15, 8:16 AM&lt;/span&gt;&lt;span&gt;Order Desk emailed Rosa Delgado the tracking number.&lt;/span&gt;&lt;/li&gt;
+        &lt;li data-who="customer"&gt;&lt;span class="doc-tbq-when"&gt;Aug 18, 11:20 AM&lt;/span&gt;&lt;span&gt;Rosa Delgado asked to swap one candle for another scent.&lt;/span&gt;&lt;/li&gt;
+        &lt;li data-who="dana"&gt;&lt;span class="doc-tbq-when"&gt;Aug 18, 2:05 PM&lt;/span&gt;&lt;span&gt;Dana Mitchell approved the exchange.&lt;/span&gt;&lt;/li&gt;
+        &lt;li data-who="priya"&gt;&lt;span class="doc-tbq-when"&gt;Aug 19, 10:30 AM&lt;/span&gt;&lt;span&gt;Priya Shah reviewed the exchange and closed the request.&lt;/span&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;p class="doc-tbq-none" hidden&gt;Nothing here matches the filter.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div id="doc-tbq-p2" class="tab-panel doc-tbq-body hidden"&gt;
+      &lt;ul class="doc-tbq-list"&gt;
+        &lt;li data-who="dana"&gt;&lt;span class="doc-tbq-when"&gt;Aug 18, 2:04 PM&lt;/span&gt;&lt;span&gt;Dana Mitchell: Rosa is a repeat customer, so we cover the exchange shipping.&lt;/span&gt;&lt;/li&gt;
+        &lt;li data-who="kim"&gt;&lt;span class="doc-tbq-when"&gt;Aug 18, 2:20 PM&lt;/span&gt;&lt;span&gt;Kim Lee: No refund needed. Both scents cost the same.&lt;/span&gt;&lt;/li&gt;
+        &lt;li data-who="priya"&gt;&lt;span class="doc-tbq-when"&gt;Aug 19, 10:28 AM&lt;/span&gt;&lt;span&gt;Priya Shah: The swap is within the 30-day exchange window.&lt;/span&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;p class="doc-tbq-none" hidden&gt;Nothing here matches the filter.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div id="doc-tbq-p3" class="tab-panel doc-tbq-body hidden"&gt;
+      &lt;ul class="doc-tbq-list"&gt;
+        &lt;li data-who="system"&gt;&lt;span class="doc-tbq-when"&gt;Aug 14, 9:03 AM&lt;/span&gt;&lt;span&gt;To Rosa Delgado: Your order is confirmed.&lt;/span&gt;&lt;/li&gt;
+        &lt;li data-who="thomas"&gt;&lt;span class="doc-tbq-when"&gt;Aug 15, 8:16 AM&lt;/span&gt;&lt;span&gt;To Rosa Delgado: Your parcel is on its way.&lt;/span&gt;&lt;/li&gt;
+        &lt;li data-who="customer"&gt;&lt;span class="doc-tbq-when"&gt;Aug 18, 11:20 AM&lt;/span&gt;&lt;span&gt;From Rosa Delgado: Can I swap a scent?&lt;/span&gt;&lt;/li&gt;
+        &lt;li data-who="dana"&gt;&lt;span class="doc-tbq-when"&gt;Aug 18, 2:06 PM&lt;/span&gt;&lt;span&gt;To Rosa Delgado: Your exchange is approved.&lt;/span&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;p class="doc-tbq-none" hidden&gt;Nothing here matches the filter.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div id="doc-tbq-p4" class="tab-panel doc-tbq-body hidden"&gt;
+      &lt;ul class="doc-tbq-list"&gt;
+        &lt;li data-who="kim"&gt;&lt;span class="doc-tbq-when"&gt;Aug 14, 9:04 AM&lt;/span&gt;&lt;span&gt;Invoice WZ-INV-2026-0042.pdf, added by Kim Lee&lt;/span&gt;&lt;/li&gt;
+        &lt;li data-who="thomas"&gt;&lt;span class="doc-tbq-when"&gt;Aug 14, 1:41 PM&lt;/span&gt;&lt;span&gt;Packing slip WZ-2026-0042.pdf, added by Thomas Brennan&lt;/span&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;p class="doc-tbq-none" hidden&gt;Nothing here matches the filter.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button type="button" class="btn btn-outline btn-sm doc-tbq-show" id="doc-tbq-show" hidden&gt;Show the activity panel&lt;/button&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* the app's side of webzicon:tab-change: here it only reports the move */
+document.getElementById('doc-tab-motion').addEventListener('webzicon:tab-change', function (e) {
+  var from = e.detail.previous ? e.detail.previous.textContent.trim() : 'nothing';
+  document.getElementById('doc-tabt-said').textContent = 'webzicon:tab-change: ' + from + ' to ' + e.detail.tab.textContent.trim() + '.';
+});
+var style = document.getElementById('doc-tab-style');
+var nav = document.getElementById('doc-tab-motion');
+if (style &amp;&amp; nav) {
+  style.addEventListener('webzicon:segment-change', function (e) {
+    nav.setAttribute('data-tab-transition', e.detail.button.value);
+  });
+}
+
+/* track tabs: the corner choice restyles the same tabs, so it is a
+   segmented control, while the tabs themselves swap panels */
+var tbtNav = document.getElementById('doc-tbt-nav');
+var tbtCorners = document.getElementById('doc-tbt-corners');
+if (tbtNav &amp;&amp; tbtCorners) {
+  tbtCorners.addEventListener('webzicon:segment-change', function (e) {
+    tbtNav.classList.toggle('tab-nav-track-pill', e.detail.button.value === 'pill');
+    WebziconUI.refresh(tbtNav);
+  });
+}
+
+/* the activity panel: the filter and the person narrow every tab, and
+   the tools act on the panel */
+var frame = document.getElementById('doc-tbq');
+if (!frame) return;
+var tbqNav = document.getElementById('doc-tbq-nav');
+document.getElementById('doc-tbq-style').addEventListener('webzicon:segment-change', function (e) {
+  var folder = e.detail.button.value === 'folder';
+  tbqNav.classList.toggle('tab-nav-folder', folder);
+  tbqNav.classList.toggle('tab-nav-quiet', !folder);
+  /* the tabs moved, so the quiet line measures them again */
+  WebziconUI.refresh(tbqNav);
+});
+var filter = document.getElementById('doc-tbq-filter');
+var who = document.getElementById('doc-tbq-who');
+var max = document.getElementById('doc-tbq-max');
+var show = document.getElementById('doc-tbq-show');
+var apply = function () {
+  var text = filter.value.trim().toLowerCase();
+  frame.querySelectorAll('.doc-tbq-body').forEach(function (panel) {
+    var shown = 0;
+    panel.querySelectorAll('li').forEach(function (li) {
+      var ok = (!who.value || li.dataset.who === who.value) &amp;&amp; (!text || li.textContent.toLowerCase().indexOf(text) !== -1);
+      li.hidden = !ok;
+      if (ok) shown++;
+    });
+    panel.querySelector('.doc-tbq-none').hidden = shown &gt; 0;
+  });
+};
+filter.addEventListener('input', apply);
+who.addEventListener('change', apply);
+document.getElementById('doc-tbq-download').addEventListener('click', function () {
+  var tab = frame.querySelector('.tab-btn[aria-selected="true"]');
+  var panel = document.getElementById(tab.getAttribute('data-tab-target'));
+  var rows = panel.querySelectorAll('li:not([hidden])').length;
+  WebziconUI.toast.show('Saved ' + rows + ' ' + tab.textContent.trim().toLowerCase() + ' entr' + (rows === 1 ? 'y' : 'ies') + ' as a CSV file.', { variant: 'success' });
+});
+max.addEventListener('click', function () {
+  var on = max.getAttribute('aria-pressed') !== 'true';
+  max.setAttribute('aria-pressed', String(on));
+  max.setAttribute('aria-label', on ? 'Restore the panel size' : 'Maximize the panel');
+  max.setAttribute('data-tooltip-title', on ? 'Restore' : 'Maximize');
+  max.querySelector('.icon').className = 'icon ' + (on ? 'icon-minimize' : 'icon-maximize');
+  frame.classList.toggle('is-max', on);
+});
+document.getElementById('doc-tbq-close').addEventListener('click', function () {
+  frame.hidden = true;
+  show.hidden = false;
+  show.focus();
+});
+show.addEventListener('click', function () {
+  frame.hidden = false;
+  show.hidden = true;
+  var tab = frame.querySelector('.tab-btn[aria-selected="true"]');
+  if (tab) tab.focus();
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="tb-track" class="doc-subsection">
+    <h2 class="doc-subsection-title">Track tabs</h2>
+    <p class="doc-section-desc">Add <code>.tab-nav-track</code> for tabs drawn like a segmented control: a sunken track with a raised plate that slides to the chosen tab. They suit tabs that sit inside the content rather than across the top of a section, such as the Profile, Orders and Addresses of one customer in a card, or the Preview, HTML and JS tabs on every example on this site. The corners are slightly rounded; <code>.tab-nav-track-pill</code> rounds the ends fully, and <code>--tab-track-radius</code> sets any radius. The track is only as wide as its tabs, so it needs no <code>.tab-bar</code>.</p>
+    <p class="doc-section-desc">Track tabs and a <a href="?page=button-group">segmented control</a> look alike on purpose, so tell them apart by what they do. Track tabs show a different panel for each choice. A segmented control picks a value or changes how the same content is shown, such as the corner choice above this example, which restyles the same tabs. Track tabs also do what a segmented control does not: each tab is as wide as its label, takes an icon, a count or a disabled state, and a strip too long for its space scrolls instead of squeezing.</p>
+    <div class="cluster-sm" style="margin-bottom:var(--space-3);">
+      <span class="form-help">Corners</span>
+      <div class="btn-group" role="group" aria-label="Corners" data-segmented id="doc-tbt-corners">
+        <button type="button" class="btn btn-outline btn-sm" aria-pressed="true" value="rounded">Rounded</button>
+        <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="pill">Pill</button>
+      </div>
+    </div>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it: pick the corners, switch tabs, or drag narrower</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-resize">
+          <div>
+            <nav class="tab-nav tab-nav-track" aria-label="Customer Rosa Delgado" id="doc-tbt-nav">
+              <button type="button" class="tab-btn" aria-selected="true" data-tab-target="doc-tbt-p1">Profile</button>
+              <button type="button" class="tab-btn" data-tab-target="doc-tbt-p2">Orders <span class="badge badge-gray badge-sm">12</span></button>
+              <button type="button" class="tab-btn" data-tab-target="doc-tbt-p3">Addresses</button>
+              <button type="button" class="tab-btn" aria-disabled="true" data-tab-target="doc-tbt-p4" data-tooltip-title="Nothing yet" data-tooltip="Store credit shows here once a return is refunded as credit.">Store credit</button>
+              <button type="button" class="tab-btn" data-tab-target="doc-tbt-p5">Notes</button>
+            </nav>
+            <div id="doc-tbt-p1" class="tab-panel">Rosa Delgado, a customer since March 2024, orders for delivery to Portland.</div>
+            <div id="doc-tbt-p2" class="tab-panel hidden">Twelve orders, the latest WZ-2026-0042 on Aug 14, 2026, paid in full.</div>
+            <div id="doc-tbt-p3" class="tab-panel hidden">Two addresses: home in Portland, and her shop downtown for weekday deliveries.</div>
+            <div id="doc-tbt-p4" class="tab-panel hidden">No store credit.</div>
+            <div id="doc-tbt-p5" class="tab-panel hidden">Dana Mitchell: offer free return shipping, since Rosa orders every month.</div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-resize"&gt;
+  &lt;div&gt;
+    &lt;nav class="tab-nav tab-nav-track" aria-label="Customer Rosa Delgado" id="doc-tbt-nav"&gt;
+      &lt;button type="button" class="tab-btn" aria-selected="true" data-tab-target="doc-tbt-p1"&gt;Profile&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tbt-p2"&gt;Orders &lt;span class="badge badge-gray badge-sm"&gt;12&lt;/span&gt;&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tbt-p3"&gt;Addresses&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" aria-disabled="true" data-tab-target="doc-tbt-p4" data-tooltip-title="Nothing yet" data-tooltip="Store credit shows here once a return is refunded as credit."&gt;Store credit&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tbt-p5"&gt;Notes&lt;/button&gt;
+    &lt;/nav&gt;
+    &lt;div id="doc-tbt-p1" class="tab-panel"&gt;Rosa Delgado, a customer since March 2024, orders for delivery to Portland.&lt;/div&gt;
+    &lt;div id="doc-tbt-p2" class="tab-panel hidden"&gt;Twelve orders, the latest WZ-2026-0042 on Aug 14, 2026, paid in full.&lt;/div&gt;
+    &lt;div id="doc-tbt-p3" class="tab-panel hidden"&gt;Two addresses: home in Portland, and her shop downtown for weekday deliveries.&lt;/div&gt;
+    &lt;div id="doc-tbt-p4" class="tab-panel hidden"&gt;No store credit.&lt;/div&gt;
+    &lt;div id="doc-tbt-p5" class="tab-panel hidden"&gt;Dana Mitchell: offer free return shipping, since Rosa orders every month.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* the app's side of webzicon:tab-change: here it only reports the move */
+document.getElementById('doc-tab-motion').addEventListener('webzicon:tab-change', function (e) {
+  var from = e.detail.previous ? e.detail.previous.textContent.trim() : 'nothing';
+  document.getElementById('doc-tabt-said').textContent = 'webzicon:tab-change: ' + from + ' to ' + e.detail.tab.textContent.trim() + '.';
+});
+var style = document.getElementById('doc-tab-style');
+var nav = document.getElementById('doc-tab-motion');
+if (style &amp;&amp; nav) {
+  style.addEventListener('webzicon:segment-change', function (e) {
+    nav.setAttribute('data-tab-transition', e.detail.button.value);
+  });
+}
+
+/* track tabs: the corner choice restyles the same tabs, so it is a
+   segmented control, while the tabs themselves swap panels */
+var tbtNav = document.getElementById('doc-tbt-nav');
+var tbtCorners = document.getElementById('doc-tbt-corners');
+if (tbtNav &amp;&amp; tbtCorners) {
+  tbtCorners.addEventListener('webzicon:segment-change', function (e) {
+    tbtNav.classList.toggle('tab-nav-track-pill', e.detail.button.value === 'pill');
+    WebziconUI.refresh(tbtNav);
+  });
+}
+
+/* the activity panel: the filter and the person narrow every tab, and
+   the tools act on the panel */
+var frame = document.getElementById('doc-tbq');
+if (!frame) return;
+var tbqNav = document.getElementById('doc-tbq-nav');
+document.getElementById('doc-tbq-style').addEventListener('webzicon:segment-change', function (e) {
+  var folder = e.detail.button.value === 'folder';
+  tbqNav.classList.toggle('tab-nav-folder', folder);
+  tbqNav.classList.toggle('tab-nav-quiet', !folder);
+  /* the tabs moved, so the quiet line measures them again */
+  WebziconUI.refresh(tbqNav);
+});
+var filter = document.getElementById('doc-tbq-filter');
+var who = document.getElementById('doc-tbq-who');
+var max = document.getElementById('doc-tbq-max');
+var show = document.getElementById('doc-tbq-show');
+var apply = function () {
+  var text = filter.value.trim().toLowerCase();
+  frame.querySelectorAll('.doc-tbq-body').forEach(function (panel) {
+    var shown = 0;
+    panel.querySelectorAll('li').forEach(function (li) {
+      var ok = (!who.value || li.dataset.who === who.value) &amp;&amp; (!text || li.textContent.toLowerCase().indexOf(text) !== -1);
+      li.hidden = !ok;
+      if (ok) shown++;
+    });
+    panel.querySelector('.doc-tbq-none').hidden = shown &gt; 0;
+  });
+};
+filter.addEventListener('input', apply);
+who.addEventListener('change', apply);
+document.getElementById('doc-tbq-download').addEventListener('click', function () {
+  var tab = frame.querySelector('.tab-btn[aria-selected="true"]');
+  var panel = document.getElementById(tab.getAttribute('data-tab-target'));
+  var rows = panel.querySelectorAll('li:not([hidden])').length;
+  WebziconUI.toast.show('Saved ' + rows + ' ' + tab.textContent.trim().toLowerCase() + ' entr' + (rows === 1 ? 'y' : 'ies') + ' as a CSV file.', { variant: 'success' });
+});
+max.addEventListener('click', function () {
+  var on = max.getAttribute('aria-pressed') !== 'true';
+  max.setAttribute('aria-pressed', String(on));
+  max.setAttribute('aria-label', on ? 'Restore the panel size' : 'Maximize the panel');
+  max.setAttribute('data-tooltip-title', on ? 'Restore' : 'Maximize');
+  max.querySelector('.icon').className = 'icon ' + (on ? 'icon-minimize' : 'icon-maximize');
+  frame.classList.toggle('is-max', on);
+});
+document.getElementById('doc-tbq-close').addEventListener('click', function () {
+  frame.hidden = true;
+  show.hidden = false;
+  show.focus();
+});
+show.addEventListener('click', function () {
+  frame.hidden = false;
+  show.hidden = true;
+  var tab = frame.querySelector('.tab-btn[aria-selected="true"]');
+  if (tab) tab.focus();
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="tb-vertical" class="doc-subsection">
+    <h2 class="doc-subsection-title">Vertical tabs</h2>
+    <p class="doc-section-desc">Add <code>.tab-nav-vertical</code> to stand the tabs in a column down the start edge with the panel beside them, which suits a settings page with more sections than a row holds and labels of different lengths. Put the tab list and its panels in one parent: that parent becomes the layout and measures its own width, and under 30rem the tabs turn back into an ordinary row above the panel, so a phone or a narrow side panel still gets tabs that fit. Up and Down move between the tabs while they stand in a column, and the list reports its orientation to assistive technology. No <code>.tab-bar</code> is needed; the strip draws its own line.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it: Up and Down, or drag narrower</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-resize">
+          <div>
+            <nav class="tab-nav tab-nav-vertical" aria-label="Store settings" id="doc-tab-vertical">
+              <button type="button" class="tab-btn" aria-selected="true" data-tab-target="doc-tabv-p1">General</button>
+              <button type="button" class="tab-btn" data-tab-target="doc-tabv-p2">Shipping</button>
+              <button type="button" class="tab-btn" data-tab-target="doc-tabv-p3">Payments</button>
+              <button type="button" class="tab-btn" data-tab-target="doc-tabv-p4">Notifications</button>
+              <button type="button" class="tab-btn" data-tab-target="doc-tabv-p5">Staff</button>
+            </nav>
+            <div id="doc-tabv-p1" class="tab-panel"><p class="doc-tab-heading">General</p>The store's name, Harbor Candle Company, its address in Portland and its time zone, Pacific Time.</div>
+            <div id="doc-tabv-p2" class="tab-panel hidden"><p class="doc-tab-heading">Shipping</p>Orders ship from the Portland and Reno warehouses. Free shipping starts at $75.</div>
+            <div id="doc-tabv-p3" class="tab-panel hidden"><p class="doc-tab-heading">Payments</p>Cards and store credit are accepted. Refunds go back to the original payment.</div>
+            <div id="doc-tabv-p4" class="tab-panel hidden"><p class="doc-tab-heading">Notifications</p>Priya Shah hears about every return; Kim Lee hears about orders over $500.</div>
+            <div id="doc-tabv-p5" class="tab-panel hidden"><p class="doc-tab-heading">Staff</p>Eight people work in Order Desk, led by Alex Morgan.</div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-resize"&gt;
+  &lt;div&gt;
+    &lt;nav class="tab-nav tab-nav-vertical" aria-label="Store settings" id="doc-tab-vertical"&gt;
+      &lt;button type="button" class="tab-btn" aria-selected="true" data-tab-target="doc-tabv-p1"&gt;General&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tabv-p2"&gt;Shipping&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tabv-p3"&gt;Payments&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tabv-p4"&gt;Notifications&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tabv-p5"&gt;Staff&lt;/button&gt;
+    &lt;/nav&gt;
+    &lt;div id="doc-tabv-p1" class="tab-panel"&gt;&lt;p class="doc-tab-heading"&gt;General&lt;/p&gt;The store's name, Harbor Candle Company, its address in Portland and its time zone, Pacific Time.&lt;/div&gt;
+    &lt;div id="doc-tabv-p2" class="tab-panel hidden"&gt;&lt;p class="doc-tab-heading"&gt;Shipping&lt;/p&gt;Orders ship from the Portland and Reno warehouses. Free shipping starts at $75.&lt;/div&gt;
+    &lt;div id="doc-tabv-p3" class="tab-panel hidden"&gt;&lt;p class="doc-tab-heading"&gt;Payments&lt;/p&gt;Cards and store credit are accepted. Refunds go back to the original payment.&lt;/div&gt;
+    &lt;div id="doc-tabv-p4" class="tab-panel hidden"&gt;&lt;p class="doc-tab-heading"&gt;Notifications&lt;/p&gt;Priya Shah hears about every return; Kim Lee hears about orders over $500.&lt;/div&gt;
+    &lt;div id="doc-tabv-p5" class="tab-panel hidden"&gt;&lt;p class="doc-tab-heading"&gt;Staff&lt;/p&gt;Eight people work in Order Desk, led by Alex Morgan.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('.tab-nav');
+WebziconUI.tabs.activate(btn);
+
+el.addEventListener('webzicon:tab-change', (event) =&gt; {
+    event.detail.tab;
+    event.detail.panel;
+    event.detail.previous;
+    event.detail.previousPanel;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="tb-transition" class="doc-subsection">
+    <h2 class="doc-subsection-title">How the panels change</h2>
+    <p class="doc-section-desc">When another tab is selected, by a click, a key or <code>WebziconUI.tabs.activate</code>, the tab list fires <code>webzicon:tab-change</code>. Its <code>detail.tab</code> and <code>detail.panel</code> are the new tab and panel, and <code>detail.previous</code> and <code>detail.previousPanel</code> the ones left. Use it to load a panel's contents the first time it shows, or to keep the tab in the address. The line under the example below answers it.</p>
+    <p class="doc-section-desc">Switching tabs moves the content with the indicator: the old panel fades out as it moves a short way off, and the new one fades in from the side its tab is on, as if the tabs were a row of pages. <code>data-tab-transition</code> on the tab list picks the style: <code>slide</code> (the default), <code>fade</code> for a cross-fade with no movement, or <code>none</code> to switch at once. <code>--tab-transition-distance</code> sets how far a slide moves, 16px by default. Only opacity and position animate, the page's height changes at once, and reduced motion always makes the switch instant.</p>
+    <div class="cluster-sm" style="margin-bottom:var(--space-3);">
+      <span class="form-help">Transition</span>
+      <div class="btn-group" role="group" aria-label="Panel transition" data-segmented id="doc-tab-style">
+        <button type="button" class="btn btn-outline btn-sm" aria-pressed="true" value="slide">Slide</button>
+        <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="fade">Fade</button>
+        <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" value="none">None</button>
+      </div>
+    </div>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it: pick a transition, then switch tabs</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div>
+          <div class="tab-bar">
+            <nav class="tab-nav" aria-label="Sales period" id="doc-tab-motion" data-tab-transition="slide">
+              <button type="button" class="tab-btn" aria-selected="true" data-tab-target="doc-tabt-p1">Today</button>
+              <button type="button" class="tab-btn" data-tab-target="doc-tabt-p2">This week</button>
+              <button type="button" class="tab-btn" data-tab-target="doc-tabt-p3">This month</button>
+            </nav>
+          </div>
+          <div id="doc-tabt-p1" class="tab-panel">18 orders, $1,240 in sales.</div>
+          <div id="doc-tabt-p2" class="tab-panel hidden">96 orders, $7,815 in sales.</div>
+          <div id="doc-tabt-p3" class="tab-panel hidden">238 orders, $19,460 in sales.</div>
+          <p class="form-help" id="doc-tabt-said" role="status">Switch tabs to see webzicon:tab-change.</p>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div&gt;
+  &lt;div class="tab-bar"&gt;
+    &lt;nav class="tab-nav" aria-label="Sales period" id="doc-tab-motion" data-tab-transition="slide"&gt;
+      &lt;button type="button" class="tab-btn" aria-selected="true" data-tab-target="doc-tabt-p1"&gt;Today&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tabt-p2"&gt;This week&lt;/button&gt;
+      &lt;button type="button" class="tab-btn" data-tab-target="doc-tabt-p3"&gt;This month&lt;/button&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+  &lt;div id="doc-tabt-p1" class="tab-panel"&gt;18 orders, $1,240 in sales.&lt;/div&gt;
+  &lt;div id="doc-tabt-p2" class="tab-panel hidden"&gt;96 orders, $7,815 in sales.&lt;/div&gt;
+  &lt;div id="doc-tabt-p3" class="tab-panel hidden"&gt;238 orders, $19,460 in sales.&lt;/div&gt;
+  &lt;p class="form-help" id="doc-tabt-said" role="status"&gt;Switch tabs to see webzicon:tab-change.&lt;/p&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+/* the app's side of webzicon:tab-change: here it only reports the move */
+document.getElementById('doc-tab-motion').addEventListener('webzicon:tab-change', function (e) {
+  var from = e.detail.previous ? e.detail.previous.textContent.trim() : 'nothing';
+  document.getElementById('doc-tabt-said').textContent = 'webzicon:tab-change: ' + from + ' to ' + e.detail.tab.textContent.trim() + '.';
+});
+var style = document.getElementById('doc-tab-style');
+var nav = document.getElementById('doc-tab-motion');
+if (style &amp;&amp; nav) {
+  style.addEventListener('webzicon:segment-change', function (e) {
+    nav.setAttribute('data-tab-transition', e.detail.button.value);
+  });
+}
+
+/* track tabs: the corner choice restyles the same tabs, so it is a
+   segmented control, while the tabs themselves swap panels */
+var tbtNav = document.getElementById('doc-tbt-nav');
+var tbtCorners = document.getElementById('doc-tbt-corners');
+if (tbtNav &amp;&amp; tbtCorners) {
+  tbtCorners.addEventListener('webzicon:segment-change', function (e) {
+    tbtNav.classList.toggle('tab-nav-track-pill', e.detail.button.value === 'pill');
+    WebziconUI.refresh(tbtNav);
+  });
+}
+
+/* the activity panel: the filter and the person narrow every tab, and
+   the tools act on the panel */
+var frame = document.getElementById('doc-tbq');
+if (!frame) return;
+var tbqNav = document.getElementById('doc-tbq-nav');
+document.getElementById('doc-tbq-style').addEventListener('webzicon:segment-change', function (e) {
+  var folder = e.detail.button.value === 'folder';
+  tbqNav.classList.toggle('tab-nav-folder', folder);
+  tbqNav.classList.toggle('tab-nav-quiet', !folder);
+  /* the tabs moved, so the quiet line measures them again */
+  WebziconUI.refresh(tbqNav);
+});
+var filter = document.getElementById('doc-tbq-filter');
+var who = document.getElementById('doc-tbq-who');
+var max = document.getElementById('doc-tbq-max');
+var show = document.getElementById('doc-tbq-show');
+var apply = function () {
+  var text = filter.value.trim().toLowerCase();
+  frame.querySelectorAll('.doc-tbq-body').forEach(function (panel) {
+    var shown = 0;
+    panel.querySelectorAll('li').forEach(function (li) {
+      var ok = (!who.value || li.dataset.who === who.value) &amp;&amp; (!text || li.textContent.toLowerCase().indexOf(text) !== -1);
+      li.hidden = !ok;
+      if (ok) shown++;
+    });
+    panel.querySelector('.doc-tbq-none').hidden = shown &gt; 0;
+  });
+};
+filter.addEventListener('input', apply);
+who.addEventListener('change', apply);
+document.getElementById('doc-tbq-download').addEventListener('click', function () {
+  var tab = frame.querySelector('.tab-btn[aria-selected="true"]');
+  var panel = document.getElementById(tab.getAttribute('data-tab-target'));
+  var rows = panel.querySelectorAll('li:not([hidden])').length;
+  WebziconUI.toast.show('Saved ' + rows + ' ' + tab.textContent.trim().toLowerCase() + ' entr' + (rows === 1 ? 'y' : 'ies') + ' as a CSV file.', { variant: 'success' });
+});
+max.addEventListener('click', function () {
+  var on = max.getAttribute('aria-pressed') !== 'true';
+  max.setAttribute('aria-pressed', String(on));
+  max.setAttribute('aria-label', on ? 'Restore the panel size' : 'Maximize the panel');
+  max.setAttribute('data-tooltip-title', on ? 'Restore' : 'Maximize');
+  max.querySelector('.icon').className = 'icon ' + (on ? 'icon-minimize' : 'icon-maximize');
+  frame.classList.toggle('is-max', on);
+});
+document.getElementById('doc-tbq-close').addEventListener('click', function () {
+  frame.hidden = true;
+  show.hidden = false;
+  show.focus();
+});
+show.addEventListener('click', function () {
+  frame.hidden = false;
+  show.hidden = true;
+  var tab = frame.querySelector('.tab-btn[aria-selected="true"]');
+  if (tab) tab.focus();
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="tb-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">This follows the APG (ARIA Authoring Practices Guide) tabs pattern, and the part people get wrong is the tab order. The whole strip is a <em>single</em> tab stop: <kbd>Tab</kbd> moves into the selected tab and then straight on to the panel, while the arrow keys move between tabs. Without that, a row of eight tabs is eight tab stops between somebody and the content, which is why the library manages <code>tabIndex</code> for you and why hand-made tabs are so often worse than none.</p>
+    <p class="doc-section-desc">Activation happens on the arrow, not on a second press, so moving through the tabs shows each panel as you go. The arrows follow the reading direction, Up and Down take over in a vertical strip, and a tab marked <code>aria-disabled</code> is passed over. Each panel is focusable and named by its tab, so <kbd>Tab</kbd> from the strip lands in the content with its name announced. Give the tab list an <code>aria-label</code> when the page has more than one, and remember the labels are the tabs' names: a tab reading "More" tells nobody what is behind it.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Classes</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;div class="tab-bar"&gt;
+    &lt;nav class="tab-nav" aria-label="Order WZ-2026-0042"&gt;
+        &lt;button type="button" class="tab-btn" aria-selected="true"
+                data-tab-target="overview"&gt;Overview&lt;/button&gt;
+        &lt;button type="button" class="tab-btn"
+                data-tab-target="items"&gt;Items &lt;span class="badge badge-gray badge-sm"&gt;3&lt;/span&gt;&lt;/button&gt;
+        &lt;button type="button" class="tab-btn" aria-disabled="true"
+                data-tooltip-title="Not ready yet"
+                data-tooltip="The invoice is created when the order ships."
+                data-tab-target="invoice"&gt;Invoice&lt;/button&gt;
+    &lt;/nav&gt;
+&lt;/div&gt;
+&lt;div id="overview" class="tab-panel"&gt;…&lt;/div&gt;
+&lt;div id="items" class="tab-panel hidden"&gt;…&lt;/div&gt;
+&lt;div id="invoice" class="tab-panel hidden"&gt;…&lt;/div&gt;
+
+&lt;!-- pills: .pill-nav / .pill-btn, same behavior --&gt;
+
+&lt;!-- panel tabs with tools at the end of the row:
+     .tab-nav-folder (folder tabs) or .tab-nav-quiet (a thin line) --&gt;
+&lt;div class="tab-bar"&gt;
+    &lt;nav class="tab-nav tab-nav-folder" aria-label="Activity"&gt;…&lt;/nav&gt;
+    &lt;div class="tab-bar-actions"&gt;…small controls…&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- track tabs, drawn like a segmented control but swapping panels:
+     .tab-nav-track, plus .tab-nav-track-pill for round ends --&gt;
+&lt;nav class="tab-nav tab-nav-track" aria-label="Customer Rosa Delgado"&gt;…&lt;/nav&gt;
+
+&lt;!-- vertical: the tab list and its panels share one parent --&gt;
+&lt;div&gt;
+    &lt;nav class="tab-nav tab-nav-vertical" aria-label="Store settings"&gt;…&lt;/nav&gt;
+    &lt;div id="general" class="tab-panel"&gt;…&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- how panels change: data-tab-transition="slide" (default), "fade" or "none"
+     on the tab list; --tab-transition-distance sets the slide (16px) --&gt;
+
+&lt;!-- webzicon-ui.js adds role="tablist", role="tab" and role="tabpanel",
+     links each panel to its tab, and makes the strip one tab stop --&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* the app's side of webzicon:tab-change: here it only reports the move */
+    document.getElementById('doc-tab-motion').addEventListener('webzicon:tab-change', function (e) {
+      var from = e.detail.previous ? e.detail.previous.textContent.trim() : 'nothing';
+      document.getElementById('doc-tabt-said').textContent = 'webzicon:tab-change: ' + from + ' to ' + e.detail.tab.textContent.trim() + '.';
+    });
+    var style = document.getElementById('doc-tab-style');
+    var nav = document.getElementById('doc-tab-motion');
+    if (style && nav) {
+      style.addEventListener('webzicon:segment-change', function (e) {
+        nav.setAttribute('data-tab-transition', e.detail.button.value);
+      });
+    }
+
+    /* track tabs: the corner choice restyles the same tabs, so it is a
+       segmented control, while the tabs themselves swap panels */
+    var tbtNav = document.getElementById('doc-tbt-nav');
+    var tbtCorners = document.getElementById('doc-tbt-corners');
+    if (tbtNav && tbtCorners) {
+      tbtCorners.addEventListener('webzicon:segment-change', function (e) {
+        tbtNav.classList.toggle('tab-nav-track-pill', e.detail.button.value === 'pill');
+        WebziconUI.refresh(tbtNav);
+      });
+    }
+
+    /* the activity panel: the filter and the person narrow every tab, and
+       the tools act on the panel */
+    var frame = document.getElementById('doc-tbq');
+    if (!frame) return;
+    var tbqNav = document.getElementById('doc-tbq-nav');
+    document.getElementById('doc-tbq-style').addEventListener('webzicon:segment-change', function (e) {
+      var folder = e.detail.button.value === 'folder';
+      tbqNav.classList.toggle('tab-nav-folder', folder);
+      tbqNav.classList.toggle('tab-nav-quiet', !folder);
+      /* the tabs moved, so the quiet line measures them again */
+      WebziconUI.refresh(tbqNav);
+    });
+    var filter = document.getElementById('doc-tbq-filter');
+    var who = document.getElementById('doc-tbq-who');
+    var max = document.getElementById('doc-tbq-max');
+    var show = document.getElementById('doc-tbq-show');
+    var apply = function () {
+      var text = filter.value.trim().toLowerCase();
+      frame.querySelectorAll('.doc-tbq-body').forEach(function (panel) {
+        var shown = 0;
+        panel.querySelectorAll('li').forEach(function (li) {
+          var ok = (!who.value || li.dataset.who === who.value) && (!text || li.textContent.toLowerCase().indexOf(text) !== -1);
+          li.hidden = !ok;
+          if (ok) shown++;
+        });
+        panel.querySelector('.doc-tbq-none').hidden = shown > 0;
+      });
+    };
+    filter.addEventListener('input', apply);
+    who.addEventListener('change', apply);
+    document.getElementById('doc-tbq-download').addEventListener('click', function () {
+      var tab = frame.querySelector('.tab-btn[aria-selected="true"]');
+      var panel = document.getElementById(tab.getAttribute('data-tab-target'));
+      var rows = panel.querySelectorAll('li:not([hidden])').length;
+      WebziconUI.toast.show('Saved ' + rows + ' ' + tab.textContent.trim().toLowerCase() + ' entr' + (rows === 1 ? 'y' : 'ies') + ' as a CSV file.', { variant: 'success' });
+    });
+    max.addEventListener('click', function () {
+      var on = max.getAttribute('aria-pressed') !== 'true';
+      max.setAttribute('aria-pressed', String(on));
+      max.setAttribute('aria-label', on ? 'Restore the panel size' : 'Maximize the panel');
+      max.setAttribute('data-tooltip-title', on ? 'Restore' : 'Maximize');
+      max.querySelector('.icon').className = 'icon ' + (on ? 'icon-minimize' : 'icon-maximize');
+      frame.classList.toggle('is-max', on);
+    });
+    document.getElementById('doc-tbq-close').addEventListener('click', function () {
+      frame.hidden = true;
+      show.hidden = false;
+      show.focus();
+    });
+    show.addEventListener('click', function () {
+      frame.hidden = false;
+      show.hidden = true;
+      var tab = frame.querySelector('.tab-btn[aria-selected="true"]');
+      if (tab) tab.focus();
+    });
+  });
+</script>
+
+<section id="tabs-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">These keys work once <code>webzicon-ui.js</code> is loaded. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Tabs keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Tab</kbd></th><td class="desc">Moves into the strip on the selected tab, then on to any controls at the end of the bar and into the panel. The strip is a single tab stop.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">←</span><span class="sr-only">Left Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">→</span><span class="sr-only">Right Arrow</span></kbd></th><td class="desc">Moves to the previous or next tab and shows its panel, wrapping at the ends and passing over disabled tabs. In right-to-left text Left moves to the next tab and Right to the previous one.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></th><td class="desc">Moves to the previous or next tab instead of Left and Right while a vertical strip stands in a column.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Home</kbd> <span class="doc-kb-or">or</span> <kbd>End</kbd></th><td class="desc">Moves to the first or last tab that can be chosen and shows its panel.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="tabs-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Tabs classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.pill-nav</code></td><td>Component</td><td class="desc">Pill-shaped variant of the tab strip.</td></tr>
+        <tr><td><code>.tab-bar</code></td><td>Component</td><td class="desc">Wrapper around the tab strip that draws its line; it also holds a .tab-bar-actions at the end of the row.</td></tr>
+        <tr><td><code>.tab-nav</code></td><td>Component</td><td class="desc">The tab strip, following the APG tabs pattern.</td></tr>
+        <tr><td><code>.tab-panel</code></td><td>Component</td><td class="desc">A panel shown by a tab, with the space between it and the tab strip.</td></tr>
+        <tr><td><code>.pill-btn</code></td><td>Part, inside <code>.pill-nav</code></td><td class="desc">One pill tab.</td></tr>
+        <tr><td><code>.tab-bar-actions</code></td><td>Part, inside <code>.tab-bar</code></td><td class="desc">Small controls at the end of the tab row, centered on it; when the row is too narrow for both, they move to a row above the tabs.</td></tr>
+        <tr><td><code>.tab-btn</code></td><td>Part, inside <code>.tab-nav</code></td><td class="desc">One tab; it points at its panel with data-tab-target.</td></tr>
+        <tr><td><code>.tab-nav-folder</code></td><td>Modifier, with <code>.tab-nav</code></td><td class="desc">Folder tabs: a strip a shade below the page with dividers between the tabs, the chosen tab outlined in the panel's color and curving out into the line so it joins the panel below, and a rounded plate under a tab pointed at. --tab-strip-bg and --tab-page-bg set the two colors.</td></tr>
+        <tr><td><code>.tab-nav-quiet</code></td><td>Modifier, with <code>.tab-nav</code></td><td class="desc">Quiet tabs for a tool panel: regular-weight labels in the secondary color, the chosen one in the text color with a thin line under it, set closer together.</td></tr>
+        <tr><td><code>.tab-nav-track</code></td><td>Modifier, with <code>.tab-nav</code></td><td class="desc">Track tabs: drawn like a segmented control, a sunken track with a raised plate that slides to the chosen tab, but still tabs that swap panels. Each tab fits its label, and a long strip scrolls. Slightly rounded; --tab-track-radius sets the radius.</td></tr>
+        <tr><td><code>.tab-nav-vertical</code></td><td>Modifier, with <code>.tab-nav</code></td><td class="desc">Stands the tabs in a column with the panel beside them; the shared parent becomes the layout and turns them back into a row under 30rem. Up and Down move between them.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="tabs-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;tab-bar&quot;></code>
+          <span class="anatomy-role">Wrapper around the tab strip that draws its line; it also holds a .tab-bar-actions at the end of the row.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;nav class=&quot;tab-nav&quot;></code>
+            <span class="anatomy-role">The tab strip, following the APG tabs pattern.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;button class=&quot;tab-btn&quot; data-tab-target></code>
+              <span class="anatomy-count">×4</span>
+              <span class="anatomy-role">One tab; it points at its panel with data-tab-target.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="tabs-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="tabs-js-refresh" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.refresh</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">WebziconUI.refresh(root);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+  <div id="tabs-js-tabs" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.tabs</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('.tab-nav');
+
+// call it yourself — after adding markup, or to drive it
+WebziconUI.tabs.activate(btn);
+
+el.addEventListener('webzicon:tab-change', (event) => {
+    event.detail.tab;
+    event.detail.panel;
+    event.detail.previous;
+    event.detail.previousPanel;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-motion</code></td><td>Option</td><td class="desc">Read from &lt;html>, where theme.js sets it: reduced makes moves instant, full keeps them animated, and without it the system setting decides.</td></tr>
+        <tr><td><code>data-tab-target</code></td><td>Option</td><td class="desc">Selector for the panel a tab button reveals.</td></tr>
+        <tr><td><code>data-tab-transition</code></td><td>Option</td><td class="desc">On the tab list: how panels change. &quot;slide&quot; (default) moves them with the indicator, &quot;fade&quot; cross-fades, &quot;none&quot; switches at once; reduced motion is always instant.</td></tr>
+      </tbody>
+    </table>
+    <table class="doc-prop-table">
+      <thead><tr><th>Event</th><th>event.detail</th><th class="desc">When it fires</th></tr></thead>
+      <tbody>
+        <tr><td><code>webzicon:tab-change</code></td><td><code>tab</code>, <code>panel</code>, <code>previous</code>, <code>previousPanel</code></td><td class="desc">Another tab was selected, by click, key or <code>WebziconUI.tabs.activate</code>; detail.tab and detail.panel are the new ones, detail.previous and detail.previousPanel the ones left (null when none was selected).</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/tabs.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Tabs&amp;body=Page%3A%20Tabs%20(%3Fpage%3Dtabs)%0ASource%3A%20docs%2Fsrc%2Fpages%2Ftabs.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=stepper">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Stepper</span>
+      <span class="doc-pager-group">Navigation</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=task-list">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Task List</span>
+      <span class="doc-pager-group">Navigation</span>
+    </a>
+</nav>
+</div>

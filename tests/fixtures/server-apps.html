@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Server-rendered app fixture</title>
+  <link rel="stylesheet" href="../../webzicon-ui.css">
+  <style>body { margin: 2rem; }</style>
+</head>
+<body>
+  <h1>Server-rendered app fixture</h1>
+
+  <button type="button" id="open-rename" class="btn btn-primary" data-modal-open="rename">Rename</button>
+  <button type="button" id="open-filters" class="btn btn-outline" data-modal-open="filters">Filters</button>
+
+  <div id="rename" class="modal-backdrop hidden">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <h2 class="modal-title">Rename project</h2>
+        <button type="button" id="rename-x" class="btn-icon btn-sm" aria-label="Close" data-modal-close>x</button>
+      </div>
+      <form id="rename-form">
+        <div class="modal-body">
+          <label class="form-label" for="rename-name">Name</label>
+          <input id="rename-name" name="name" class="form-input" data-autofocus>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary">Rename</button>
+          <button type="button" id="rename-cancel" class="btn btn-outline" data-modal-close="rename">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="filters" class="drawer-backdrop hidden">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h2 class="drawer-title">Filters</h2>
+        <button type="button" id="filters-x" class="btn-icon btn-sm" aria-label="Close" data-modal-close>x</button>
+      </div>
+      <div class="drawer-body">Body</div>
+    </div>
+  </div>
+
+  <table class="table" id="sorted" data-sortable>
+    <thead><tr><th data-sort>Region</th><th data-sort>Last order</th></tr></thead>
+    <tbody>
+      <tr><td>A</td><td data-sort-value="2026-10-24">2 days ago</td></tr>
+      <tr><td>B</td><td data-sort-value="2026-10-26">Today</td></tr>
+      <tr><td>C</td><td data-sort-value="2026-08-14">Aug 14</td></tr>
+    </tbody>
+  </table>
+
+  <div class="tag-input" id="saved-tags" data-tag-input data-name="labels">
+    <span class="tag-chip" data-value="Priority">Priority<button type="button" class="tag-remove" aria-label="Remove Priority">x</button></span>
+    <span class="tag-chip" data-value="Escalated">Escalated<button type="button" class="tag-remove" aria-label="Remove Escalated">x</button></span>
+    <input class="tag-input-field" type="text" aria-label="Add a label">
+  </div>
+
+  <script src="../../webzicon-ui.js"></script>
+</body>
+</html>

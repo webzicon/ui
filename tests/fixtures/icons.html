@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Icons fixture</title>
+  <link rel="stylesheet" href="../../webzicon-ui.css">
+  <link rel="stylesheet" href="../../webzicon-icons.css">
+  <style>
+    body { margin: 2rem; font-family: system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <h1>Icons fixture</h1>
+  <p>Exercises the colour, size and container rules of webzicon-icons.css.</p>
+
+  <p id="t-text" style="color: rgb(200, 30, 30)"><span class="icon icon-table" aria-hidden="true"></span> text</p>
+  <p id="t-default" style="font-size: 16px"><span class="icon icon-table" aria-hidden="true"></span></p>
+  <p id="t-heading" style="font-size: 32px"><span class="icon icon-table" aria-hidden="true"></span></p>
+  <p><span id="t-xs" class="icon icon-table icon-xs" aria-hidden="true"></span><span id="t-xl" class="icon icon-table icon-xl" aria-hidden="true"></span></p>
+  <div id="t-var" style="--icon-size: 40px"><span class="icon icon-table" aria-hidden="true"></span></div>
+
+  <button type="button" id="t-primary" class="btn btn-primary"><span class="icon icon-add" aria-hidden="true"></span>Add</button>
+  <button type="button" id="t-btn" class="btn btn-outline"><span class="icon icon-add" aria-hidden="true"></span>Add</button>
+  <button type="button" id="t-btn-lg" class="btn btn-outline"><span class="icon icon-add icon-lg" aria-hidden="true"></span>Add</button>
+  <button type="button" id="t-icon-btn" class="btn-icon" aria-label="Copy"><span class="icon icon-copy" aria-hidden="true"></span></button>
+  <button type="button" id="t-icon-btn-sm" class="btn-icon btn-sm" aria-label="Copy"><span class="icon icon-copy" aria-hidden="true"></span></button>
+
+  <p id="t-plain">Plain <span class="icon icon-info" aria-hidden="true"></span></p>
+  <p><a id="t-link" href="#t-link"><span class="icon icon-external" aria-hidden="true"></span>A link</a></p>
+  <button type="button" id="t-disabled" class="btn btn-outline" disabled><span class="icon icon-add" aria-hidden="true"></span>Disabled</button>
+</body>
+</html>

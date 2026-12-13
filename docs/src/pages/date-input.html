@@ -1,0 +1,175 @@
+<section id="date-input" class="doc-section">
+  <h2 class="doc-section-title">Date Input</h2>
+  <p class="doc-section-desc">Three plain fields for a date somebody already knows: the day they bought something, the date on an invoice, a birth date. The distinction that decides which control to use is recall against choice. A calendar helps you pick a date you are deciding on, and gets in the way of a date you already have in your head; nobody pages back through two years of months to reach the day they placed an order. This is the GOV.UK memorable-date pattern, and USWDS reaches the same conclusion.</p>
+
+  <div id="date-input-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use the date input for a date the person already knows. Typing three short fields is faster than paging a calendar back through the months or years.</p>
+    <p class="doc-section-desc">When people are choosing a date rather than recalling one, especially relative to today or when the day of the week matters, use the <a href="date-picker.html">date picker</a> instead. To add a time of day, pair the date with a <a href="time-picker.html">time picker</a>.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="di-basic" class="doc-subsection">
+      <h2 class="doc-subsection-title">Basic</h2>
+      <p class="doc-section-desc">Three fields, each labeled, in a fieldset whose legend names the date. The legend is what makes the group mean something: "Day" on its own tells nobody which date is being asked for on a form with two. The order is month, day, year, as people in the United States write a date, and an example in help text settles it without anyone having to guess. Use <code>.date-input-2</code> for month and day and <code>.date-input-4</code> for the year, so the width of each box says how many digits it wants.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Preview: a return claim</span></div>
+        <div class="doc-example-preview">
+          <fieldset class="form-fieldset" aria-describedby="doc-di-help">
+            <legend class="form-legend">When did you buy it?</legend>
+            <p class="form-help" id="doc-di-help">For example, 3 27 2026</p>
+            <div class="date-input">
+              <div class="form-group date-input-2">
+                <label class="form-label" for="doc-di-m">Month</label>
+                <input type="text" id="doc-di-m" class="form-input" inputmode="numeric" maxlength="2">
+              </div>
+              <div class="form-group date-input-2">
+                <label class="form-label" for="doc-di-d">Day</label>
+                <input type="text" id="doc-di-d" class="form-input" inputmode="numeric" maxlength="2">
+              </div>
+              <div class="form-group date-input-4">
+                <label class="form-label" for="doc-di-y">Year</label>
+                <input type="text" id="doc-di-y" class="form-input" inputmode="numeric" maxlength="4">
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="di-helper" class="doc-subsection">
+      <h2 class="doc-subsection-title">Reading it as one date</h2>
+      <p class="doc-section-desc">Add <code>data-date-input</code> to the fieldset and mark each field with <code>data-date-part="month"</code>, <code>"day"</code> or <code>"year"</code>. The library then reads the three as one answer: with <code>data-date-name</code> it keeps a hidden field holding the date as <code>2026-03-27</code> once it is complete and real, and every edit fires <code>webzicon:date-input-change</code> with <code>value</code>, <code>complete</code> and <code>valid</code>, so your page can say what is wrong. It knows February 30 is not a date and that 2028 is a leap year; it leaves the fields themselves alone.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Try it: type 2 30 2026, then 2 29 2028</span></div>
+        <div class="doc-example-preview">
+          <fieldset class="form-fieldset" data-date-input data-date-name="invoice_date" id="doc-di-live" aria-describedby="doc-di-live-help doc-di-live-said">
+            <legend class="form-legend">Date on the invoice</legend>
+            <p class="form-help" id="doc-di-live-help">For example, 11 4 2026</p>
+            <div class="date-input">
+              <div class="form-group date-input-2">
+                <label class="form-label" for="doc-di-live-m">Month</label>
+                <input type="text" id="doc-di-live-m" class="form-input" inputmode="numeric" maxlength="2" data-date-part="month">
+              </div>
+              <div class="form-group date-input-2">
+                <label class="form-label" for="doc-di-live-d">Day</label>
+                <input type="text" id="doc-di-live-d" class="form-input" inputmode="numeric" maxlength="2" data-date-part="day">
+              </div>
+              <div class="form-group date-input-4">
+                <label class="form-label" for="doc-di-live-y">Year</label>
+                <input type="text" id="doc-di-live-y" class="form-input" inputmode="numeric" maxlength="4" data-date-part="year">
+              </div>
+            </div>
+            <p class="form-help" id="doc-di-live-said" aria-live="polite">Would submit: (nothing yet)</p>
+          </fieldset>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="di-errors" class="doc-subsection">
+      <h2 class="doc-subsection-title">Errors</h2>
+      <p class="doc-section-desc">The date is one answer, so the error belongs to the group. Put the message inside the fieldset after the help text, link both to the fieldset with <code>aria-describedby</code> so every field hears them, and mark only the fields at fault with <code>aria-invalid</code>: if the year is missing, the month and day should not turn red. The fieldset draws its red edge by itself once it holds a <code>.form-error</code>. Say what to fix: "The purchase date must include a year" repairs the problem, where "Invalid date" leaves someone rereading three boxes.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Preview: the year is missing</span></div>
+        <div class="doc-example-preview">
+          <fieldset class="form-fieldset" aria-describedby="doc-di3-help doc-di3-err">
+            <legend class="form-legend">When did you buy it? <span class="required" aria-hidden="true">*</span></legend>
+            <p class="form-help" id="doc-di3-help">For example, 3 27 2026</p>
+            <p class="form-error" id="doc-di3-err">The purchase date must include a year.</p>
+            <div class="date-input">
+              <div class="form-group date-input-2">
+                <label class="form-label" for="doc-di3-m">Month</label>
+                <input type="text" id="doc-di3-m" class="form-input" inputmode="numeric" maxlength="2" value="10" required>
+              </div>
+              <div class="form-group date-input-2">
+                <label class="form-label" for="doc-di3-d">Day</label>
+                <input type="text" id="doc-di3-d" class="form-input" inputmode="numeric" maxlength="2" value="14" required>
+              </div>
+              <div class="form-group date-input-4">
+                <label class="form-label" for="doc-di3-y">Year</label>
+                <input type="text" id="doc-di3-y" class="form-input" inputmode="numeric" maxlength="4" required aria-invalid="true">
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="di-order" class="doc-subsection">
+      <h2 class="doc-subsection-title">Field order and widths</h2>
+      <p class="doc-section-desc">The order of the fields is a locale choice. Month, day, year suits a United States audience; for people who write the day first, put the day field first and change the example to match, since the example is what people copy. Keep the fields as text with <code>inputmode="numeric"</code> rather than <code>type="number"</code>: a number field brings spinners, accepts a scroll wheel and drops a leading zero, none of which a date wants.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Preview: day first, for an audience that writes it that way</span></div>
+        <div class="doc-example-preview">
+          <fieldset class="form-fieldset" aria-describedby="doc-di2-help">
+            <legend class="form-legend">Date on the invoice</legend>
+            <p class="form-help" id="doc-di2-help">For example, 27 3 2026</p>
+            <div class="date-input">
+              <div class="form-group date-input-2">
+                <label class="form-label" for="doc-di2-d">Day</label>
+                <input type="text" id="doc-di2-d" class="form-input" inputmode="numeric" maxlength="2" value="27">
+              </div>
+              <div class="form-group date-input-2">
+                <label class="form-label" for="doc-di2-m">Month</label>
+                <input type="text" id="doc-di2-m" class="form-input" inputmode="numeric" maxlength="2" value="03">
+              </div>
+              <div class="form-group date-input-4">
+                <label class="form-label" for="doc-di2-y">Year</label>
+                <input type="text" id="doc-di2-y" class="form-input" inputmode="numeric" maxlength="4" value="2026">
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <div class="doc-example-code"><pre></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="di-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Every field keeps its own label and the fieldset supplies the question, so a screen reader announces "When did you buy it?, Month" rather than a bare "Month". That is the reason for the fieldset, and it is why this pattern is more accessible than a single field with a calendar attached even though it looks like more work.</p>
+    <p class="doc-section-desc">Do not move focus automatically from one box to the next when it fills. It feels helpful and it is not: someone correcting a typo finds the cursor has jumped away mid-edit, and anyone using a screen reader loses their place with no announcement of why. Let <kbd>Tab</kbd> do what it always does. For a birth date, the <code>autocomplete</code> tokens <code>bday-month</code>, <code>bday-day</code> and <code>bday-year</code> let the browser fill all three at once.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Classes &amp; attributes</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep">&lt;fieldset class="form-fieldset" data-date-input data-date-name="purchased"
+          aria-describedby="purchased-help"&gt;
+    &lt;legend class="form-legend"&gt;When did you buy it?&lt;/legend&gt;
+    &lt;p class="form-help" id="purchased-help"&gt;For example, 3 27 2026&lt;/p&gt;
+    &lt;div class="date-input"&gt;
+        &lt;div class="form-group date-input-2"&gt;
+            &lt;label class="form-label" for="purchased-month"&gt;Month&lt;/label&gt;
+            &lt;input type="text" id="purchased-month" class="form-input"
+                   inputmode="numeric" maxlength="2" data-date-part="month"&gt;
+        &lt;/div&gt;
+        &lt;!-- day: .date-input-2, data-date-part="day"
+             year: .date-input-4, data-date-part="year" --&gt;
+    &lt;/div&gt;
+&lt;/fieldset&gt;
+
+fieldset.addEventListener('webzicon:date-input-change', (event) =&gt; {
+    event.detail.value;      // '2026-03-27', or '' until complete and real
+    event.detail.complete;   // all three filled
+    event.detail.valid;      // a real date
+});</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var root = document.getElementById('doc-di-live');
+    var said = document.getElementById('doc-di-live-said');
+    if (!root || !said) return;
+    root.addEventListener('webzicon:date-input-change', function (e) {
+      if (!e.detail.complete) { said.className = 'form-help'; said.textContent = 'Would submit: (nothing yet)'; return; }
+      if (!e.detail.valid) { said.className = 'form-error'; said.textContent = 'That date does not exist. Check the month and day.'; return; }
+      said.className = 'form-help';
+      said.textContent = 'Would submit: ' + e.detail.value;
+    });
+  });
+</script>

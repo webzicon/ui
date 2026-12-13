@@ -1,0 +1,550 @@
+<section id="typography" class="doc-section">
+  <h2 class="doc-section-title">Typography</h2>
+  <p class="doc-section-desc">Most of what people do in an application is read: labels, values, messages, help. Type that is easy to read lets them work faster and make fewer mistakes, and type that is hard to read costs them time on every screen. This page sums up what reading research has found, explains why the library draws text in your device's own font, and shows how to change the fonts and sizes, both for a whole application and for each person who uses it.</p>
+  <p class="doc-section-desc">The short version: there is no single best font, so the library starts with the one each reader already knows best and lets them choose another. Size matters more than the font. Letters that can't be mistaken for each other matter most where people read codes and numbers.</p>
+
+  <div id="typ-research" class="doc-subsection">
+    <h2 class="doc-subsection-title">What the research says</h2>
+    <p class="doc-section-desc">Typography research is older than the web, but the studies below were done on screens or still hold there. Each finding has a practical consequence for an application, and the rest of this page builds on them. The sources are listed at the end.</p>
+  </div>
+
+  <div class="doc-pair">
+    <div id="typ-no-best" class="doc-subsection">
+      <h2 class="doc-subsection-title">There is no best font</h2>
+      <p class="doc-section-desc">The largest recent study, by Wallace and colleagues in 2022, gave 16 common fonts to 352 readers aged 18 to 71. Each reader's fastest font was about 35% faster than their slowest, with no loss of understanding. Which font was fastest changed from person to person, and people's favorite fonts didn't predict their fastest ones.</p>
+      <p class="doc-section-desc">That has two consequences. A design system can't pick the right font for everyone, so the default should be a safe one rather than a fashionable one. It also means letting people choose their own reading font has real value, which is why the library offers that choice below.</p>
+    </div>
+    <div id="typ-size" class="doc-subsection">
+      <h2 class="doc-subsection-title">Size matters more than the font</h2>
+      <p class="doc-section-desc">Rello, Pielot and Marcos (2016) tested six text sizes with online readers. Reading and understanding improved as text grew, up to 18 points, which is 24 pixels at the browser's default. The smallest sizes did worst, and line spacing mattered much less than size. Health literacy guidelines from the U.S. government put the floor at 16 pixels for reading.</p>
+      <p class="doc-section-desc">That is why body text in the library is 16 pixels. Dense parts of a screen, such as table cells, buttons, labels and toolbars, are scanned rather than read, so they stay at 14 pixels and fit more on a screen. Articles, letters, help pages and instructions deserve 16 pixels or more. Pick a size below to feel the difference.</p>
+      <div class="doc-example">
+        <div class="doc-example-header" data-no-source><span class="doc-example-title">Try it: one paragraph at six sizes</span></div>
+        <div class="doc-example-preview">
+          <div class="stack-sm">
+            <div class="segmented" role="radiogroup" aria-label="Text size for the sample" id="doc-typ-size">
+              <label class="segmented-option"><input type="radio" name="doc-typ-size" value="12"><span class="segmented-label">12px</span></label>
+              <label class="segmented-option"><input type="radio" name="doc-typ-size" value="14"><span class="segmented-label">14px</span></label>
+              <label class="segmented-option"><input type="radio" name="doc-typ-size" value="16" checked><span class="segmented-label">16px</span></label>
+              <label class="segmented-option"><input type="radio" name="doc-typ-size" value="18"><span class="segmented-label">18px</span></label>
+              <label class="segmented-option"><input type="radio" name="doc-typ-size" value="20"><span class="segmented-label">20px</span></label>
+              <label class="segmented-option"><input type="radio" name="doc-typ-size" value="24"><span class="segmented-label">24px</span></label>
+            </div>
+            <p class="doc-typ-sample" id="doc-typ-size-sample">Order WZ-2026-0041 shipped on December 3 by ground freight. Thomas Brennan will get a tracking email tonight, and the walnut desk organizer arrives in three to five business days.</p>
+            <p class="doc-typ-note" id="doc-typ-size-note" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="typ-shapes" class="doc-subsection">
+      <h2 class="doc-subsection-title">Letters must not look alike</h2>
+      <p class="doc-section-desc">Beier and Larson (2010) looked at which letters people misread. Narrow single-stroke letters (i, j, l, t, f) and round ones (e, c, a, s, o) caused the most errors, and making them more distinct helped. In ordinary words the context fills the gap, but codes have no context. Capital I, lowercase l and the digit 1 look alike in many popular fonts, and so do the capital O and the digit 0.</p>
+      <p class="doc-section-desc">Order numbers, discount codes, account numbers and serial numbers are exactly where people make expensive mistakes. Show them in a font that tells the characters apart. The library's <code>.text-mono</code> class does that with no download, and the Hyperlegible reading font does it in ordinary text.</p>
+      <div class="doc-example">
+        <div class="doc-example-header" data-no-source><span class="doc-example-title">The same discount code in three fonts</span></div>
+        <div class="doc-example-preview">
+          <dl class="doc-typ-codes">
+            <dt>Your device's font</dt><dd>WELCOME-I1l0O</dd>
+            <dt><code>.text-mono</code></dt><dd class="text-mono">WELCOME-I1l0O</dd>
+            <dt>Hyperlegible</dt><dd class="doc-typ-legible">WELCOME-I1l0O</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <div id="typ-familiar" class="doc-subsection">
+      <h2 class="doc-subsection-title">Familiar fonts read faster; serifs barely matter</h2>
+      <p class="doc-section-desc">Beier and Larson (2013) found that familiarity with a font speeds up reading, while unusual letter shapes alone did not slow it. The font a person reads fastest on day one is likely the one they see all day already, which is their device's own interface font.</p>
+      <p class="doc-section-desc">The old argument about serifs turns out to matter little. Arditi and Cho (2005) found no difference in legibility between fonts that differ only in serifs, apart from a tiny gain at very small sizes that came from the extra spacing serifs add. One caution goes the other way: guidance on Section508.gov notes that fine serifs can make text harder for people with low vision. Choose a serif font because it suits the content, not because it reads faster.</p>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="typ-dyslexia" class="doc-subsection">
+      <h2 class="doc-subsection-title">Spacing helps more than special fonts</h2>
+      <p class="doc-section-desc">Fonts sold as dyslexia fonts have been tested several times. A 2018 study of 170 children with dyslexia found that they read Dyslexie no faster or more accurately than Arial, and studies of OpenDyslexic found no benefit either. Marinus and colleagues (2016) traced the small gain Dyslexie showed in an earlier test to its wider letter spacing: when Arial was spaced the same way, the difference disappeared.</p>
+      <p class="doc-section-desc">The useful lesson is about spacing. Generous line height, room between paragraphs and a layout that survives people adding their own spacing (see Accessibility below) do more good than any special font. If a reader prefers one of those fonts, the reading font choice below lets an application offer it.</p>
+    </div>
+    <div id="typ-mood" class="doc-subsection">
+      <h2 class="doc-subsection-title">Good typography changes how reading feels</h2>
+      <p class="doc-section-desc">Larson and Picard (2005) gave people the same text set well or badly. Those who read the well-set version felt better afterward and did better on some creative tasks, and they judged the time spent reading as shorter. Their later work found that many typographic improvements show little difference on speed tests, yet readers still notice them.</p>
+      <p class="doc-section-desc">So the look of the type is not vanity. The things that made the difference were the whole setting: comfortable size, line length, spacing and contrast. Those are what the library controls for you, whatever font you choose.</p>
+    </div>
+  </div>
+
+  <div id="typ-test" class="doc-subsection">
+    <h2 class="doc-subsection-title">Find your own fastest font</h2>
+    <p class="doc-section-desc">This is a small version of the Wallace test, using the three reading fonts the library offers. You read six short passages, two in each font, in random order. Press Done when you finish each one, then answer one question about it. Only passages you answered correctly at a reading pace count, and the table ranks the fonts by your average speed. Nothing is saved or sent anywhere. Two passages per font is still a small sample, so take the result as a hint, and try it again on another day.</p>
+    <div class="doc-example">
+      <div class="doc-example-header" data-no-source><span class="doc-example-title">Try it: six passages, about two minutes</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-typ-test stack-sm" id="doc-typ-test">
+          <div id="doc-typ-test-start"><button type="button" class="btn btn-primary" id="doc-typ-test-go">Start the test</button></div>
+          <div class="stack-sm hidden" id="doc-typ-test-run">
+            <p class="doc-typ-note" id="doc-typ-test-step"></p>
+            <p class="doc-typ-passage" id="doc-typ-test-text"></p>
+            <div><button type="button" class="btn btn-primary" id="doc-typ-test-done">Done reading</button></div>
+            <fieldset class="form-fieldset hidden" id="doc-typ-test-q">
+              <legend class="form-legend" id="doc-typ-test-question"></legend>
+              <div class="stack-sm" id="doc-typ-test-answers"></div>
+              <div><button type="button" class="btn btn-primary" id="doc-typ-test-next" disabled>Next</button></div>
+            </fieldset>
+          </div>
+          <div class="stack-sm hidden" id="doc-typ-test-out">
+            <h3 class="doc-typ-results-title" id="doc-typ-test-title">Your fonts, fastest first</h3>
+            <div class="table-container">
+              <table class="table" aria-labelledby="doc-typ-test-title">
+                <thead><tr><th scope="col">Font</th><th scope="col" class="table-num">Words per minute</th><th scope="col" class="table-num">Passages counted</th></tr></thead>
+                <tbody id="doc-typ-test-rows"></tbody>
+              </table>
+            </div>
+            <p id="doc-typ-test-summary" role="status"></p>
+            <div class="cluster-sm">
+              <button type="button" class="btn btn-primary" id="doc-typ-test-use">Use my fastest font</button>
+              <button type="button" class="btn btn-outline" id="doc-typ-test-again">Take it again</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="typ-system" class="doc-subsection">
+    <h2 class="doc-subsection-title">Why the library uses your device's font</h2>
+    <p class="doc-section-desc">The library downloads no fonts. Its <code>--font-sans</code> token is a system stack, so each device draws text in its own interface font: Segoe UI on Windows, San Francisco on Apple devices, and Roboto on Android. That choice follows from the research above and from how the web works.</p>
+    <div class="doc-example">
+      <div class="doc-example-header" data-no-source><span class="doc-example-title">The font on your screen right now</span></div>
+      <div class="doc-example-preview">
+        <p class="doc-typ-detect" id="doc-typ-detect" role="status">Checking which font your device uses…</p>
+      </div>
+    </div>
+    <p class="doc-section-desc"><strong>It is the font people know best.</strong> Readers see their interface font in every menu, setting and message all day, and familiarity speeds up reading. <strong>It costs nothing to load.</strong> A web font is typically 30 to 100 KB per family. While it downloads, the browser either hides the text or shows a fallback and then reflows the page when the font arrives. A system font is already there, so text appears at once and never jumps. <strong>It keeps the application private.</strong> A font loaded from a third-party service tells that service who is visiting. <strong>It fits the device.</strong> System fonts are tuned for their own screens, and they cover the scripts and languages the device supports.</p>
+    <p class="doc-section-desc">The trade-offs are real, and you should know them. The application looks slightly different on each platform, so a brand can't count on one appearance. And the common interface fonts draw capital I and lowercase l alike, which is why codes deserve <code>.text-mono</code>. If a single look matters more than those benefits, change the font as shown below. The library works the same with any font.</p>
+  </div>
+
+  <div id="typ-scale" class="doc-subsection">
+    <h2 class="doc-subsection-title">The type scale</h2>
+    <p class="doc-section-desc">Seven sizes, four weights and two line heights cover the whole library. Every size is in rem, so it follows the browser's text size setting and the text size choice below. Body text uses <code>--text-body</code>, which is <code>--text-base</code> (16px) by default. Controls, fields, tables and labels set their own denser <code>--text-sm</code> (14px), so a screen full of data stays compact while the words people read stay comfortable. Long text inside <code>.prose</code> is 16px with a line height of 1.7, and stays within a reading width of about 75 characters (<code>--measure</code>). The sizes below are measured on this page, so they grow when you choose a larger text size.</p>
+    <div class="doc-example">
+      <div class="doc-example-header" data-no-source><span class="doc-example-title">The scale, measured on this page</span></div>
+      <div class="doc-example-preview">
+        <ul class="doc-typ-scale" id="doc-typ-scale">
+          <li data-typ-token="--text-xs"><span class="doc-typ-scale-name"><code>--text-xs</code></span><span class="doc-typ-scale-px"></span><span class="doc-typ-scale-use">Captions, counts, badges</span></li>
+          <li data-typ-token="--text-sm"><span class="doc-typ-scale-name"><code>--text-sm</code></span><span class="doc-typ-scale-px"></span><span class="doc-typ-scale-use">Controls, fields, tables, labels</span></li>
+          <li data-typ-token="--text-base"><span class="doc-typ-scale-name"><code>--text-base</code></span><span class="doc-typ-scale-px"></span><span class="doc-typ-scale-use">Body text (the default), <code>.prose</code></span></li>
+          <li data-typ-token="--text-lg"><span class="doc-typ-scale-name"><code>--text-lg</code></span><span class="doc-typ-scale-px"></span><span class="doc-typ-scale-use">Card and dialog titles</span></li>
+          <li data-typ-token="--text-xl"><span class="doc-typ-scale-name"><code>--text-xl</code></span><span class="doc-typ-scale-px"></span><span class="doc-typ-scale-use">Section headings</span></li>
+          <li data-typ-token="--text-2xl"><span class="doc-typ-scale-name"><code>--text-2xl</code></span><span class="doc-typ-scale-px"></span><span class="doc-typ-scale-use">Page headings</span></li>
+          <li data-typ-token="--text-3xl"><span class="doc-typ-scale-name"><code>--text-3xl</code></span><span class="doc-typ-scale-px"></span><span class="doc-typ-scale-use">Page titles, headline figures</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="doc-section-desc">The weights are <code>--font-normal</code> (400), <code>--font-medium</code> (500), <code>--font-semibold</code> (600) and <code>--font-bold</code> (700). The line heights are <code>--leading-tight</code> (1.25) for headings and <code>--leading-normal</code> (1.5) for everything else. Tables, totals and other numbers that should line up use tabular figures (<code>font-variant-numeric: tabular-nums</code>), so each digit takes the same width.</p>
+  </div>
+
+  <div id="typ-fonts" class="doc-subsection">
+    <h2 class="doc-subsection-title">Changing the fonts for an application</h2>
+    <p class="doc-section-desc">Every component reads three tokens. <code>--font-sans</code> is for all text, <code>--font-heading</code> is for card, dialog, drawer and page titles and for <code>.prose</code> headings, and <code>--font-mono</code> is for code, keys and codes. <code>--font-heading</code> follows <code>--font-sans</code> until you set it, so one line changes everything and a second line gives headings their own font. Pick fonts below to see the result on an Order Desk card.</p>
+    <div class="doc-example">
+      <div class="doc-example-header" data-no-source><span class="doc-example-title">Try it: body and heading fonts</span></div>
+      <div class="doc-example-preview">
+        <div class="stack">
+          <div class="doc-typ-pickers">
+            <div class="stack-xs">
+              <span class="form-label" id="doc-typ-body-label">Body (<code>--font-sans</code>)</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="doc-typ-body-label" id="doc-typ-body">
+                <label class="segmented-option"><input type="radio" name="doc-typ-body" value="" checked><span class="segmented-label">System</span></label>
+                <label class="segmented-option"><input type="radio" name="doc-typ-body" value="serif"><span class="segmented-label">Serif</span></label>
+                <label class="segmented-option"><input type="radio" name="doc-typ-body" value="legible"><span class="segmented-label">Hyperlegible</span></label>
+              </div>
+            </div>
+            <div class="stack-xs">
+              <span class="form-label" id="doc-typ-head-label">Headings (<code>--font-heading</code>)</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="doc-typ-head-label" id="doc-typ-head">
+                <label class="segmented-option"><input type="radio" name="doc-typ-head" value="" checked><span class="segmented-label">Same as body</span></label>
+                <label class="segmented-option"><input type="radio" name="doc-typ-head" value="serif"><span class="segmented-label">Serif</span></label>
+                <label class="segmented-option"><input type="radio" name="doc-typ-head" value="legible"><span class="segmented-label">Hyperlegible</span></label>
+              </div>
+            </div>
+          </div>
+          <div class="card doc-typ-specimen" id="doc-typ-specimen">
+            <div class="card-header doc-typ-head"><h3 class="card-title">Order WZ-2026-0041</h3><span class="badge badge-green">Shipped</span></div>
+            <div class="card-body stack-sm">
+              <p>Thomas Brennan's order left the warehouse on December 3. The walnut desk organizer and two cable trays travel together by ground freight.</p>
+              <div class="table-container">
+                <table class="table table-compact">
+                  <thead><tr><th scope="col">Item</th><th scope="col" class="table-num">Qty</th><th scope="col" class="table-num">Total</th></tr></thead>
+                  <tbody>
+                    <tr><td>Walnut desk organizer</td><td class="table-num">1</td><td class="table-num">$1,118.00</td></tr>
+                    <tr><td>Cable tray</td><td class="table-num">2</td><td class="table-num">$166.00</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Tracking code <span class="text-mono">1Z-I1l0-O8B7</span></p>
+              <div class="cluster-sm"><button type="button" class="btn btn-primary btn-sm">Track shipment</button><button type="button" class="btn btn-outline btn-sm">Print packing slip</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="doc-section-desc">To use a font that isn't on the device, host the font file yourself and point the token at it. The rule below does that. The <code>@font-face</code> block tells the browser where the file is and which weights it holds; one variable font file can hold all of them. <code>font-display: swap</code> shows the fallback at once and swaps in the font when it arrives, so text is never invisible. The <code>:root</code> rule points the token at the new font and keeps the system stack behind it as the fallback. Every button, field, table and dialog follows.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">A self-hosted font for the whole application</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep" data-code-language="css">@font-face {
+    font-family: "Brand Sans";
+    src: url("/fonts/brand-sans.woff2") format("woff2");
+    font-weight: 400 700;            /* a variable font: every weight in one file */
+    font-display: swap;
+}
+
+:root {
+    --font-sans: "Brand Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-heading: Georgia, "Iowan Old Style", serif;   /* optional */
+}</pre></div>
+    </div>
+    <p class="doc-section-desc">Check four things before you ship it. The font needs the weights components use: 400, 500, 600 and 700, or a variable font that covers them, or the browser will fake the missing ones. It needs tabular figures, or numbers in tables won't line up. Host it yourself rather than linking a font service: the file then comes from your own server, with no request to a third party, which is also what privacy law in the EU expects. And to stop the page shifting when the font arrives, give the fallback the same proportions with <code>size-adjust</code>; tools such as Capsize and Fontaine work out the numbers. Apps that use a heading font for their own headings, outside the library's components, set <code>font-family: var(--font-heading)</code> on them, because the library doesn't style bare <code>h1</code> to <code>h6</code> elements. Set <code>--font-sans</code> on <code>:root</code>. To give only one area its own font, set the token on that container and also <code>font-family: var(--font-sans)</code>, because the page body works out its font once and the text inside inherits the result, not the token.</p>
+  </div>
+
+  <div id="typ-sizes" class="doc-subsection">
+    <h2 class="doc-subsection-title">Changing the sizes for an application</h2>
+    <p class="doc-section-desc">Three settings cover almost every case. <code>--text-body</code> sets the size of ordinary text. It is 16px, and you can lower it to <code>var(--text-sm)</code> for a dense data-entry application whose people spend the day in it, though 16px is the better choice for anything the public reads. The seven <code>--text-*</code> tokens set the scale itself; change them together so the steps stay even. <code>--measure</code> sets the reading width of <code>.prose</code>.</p>
+    <div class="doc-example">
+      <div class="doc-example-header" data-no-source><span class="doc-example-title">Try it: 16px or 14px body text</span></div>
+      <div class="doc-example-preview">
+        <div class="stack-sm">
+          <div class="segmented" role="radiogroup" aria-label="Body text size" id="doc-typ-body-size">
+            <label class="segmented-option"><input type="radio" name="doc-typ-body-size" value="" checked><span class="segmented-label">16px, the default</span></label>
+            <label class="segmented-option"><input type="radio" name="doc-typ-body-size" value="var(--text-sm)"><span class="segmented-label">14px, dense</span></label>
+          </div>
+          <div class="card doc-typ-bodybox" id="doc-typ-bodybox">
+            <div class="card-body stack-sm">
+              <h3 class="card-title">Returns and refunds</h3>
+              <p>You can return any item within 30 days of delivery. Start the return from your order page, print the label, and drop the box at any carrier location. We refund the original payment within five business days of receiving it.</p>
+              <div class="form-group">
+                <label class="form-label" for="doc-typ-reason">Reason for the return</label>
+                <input type="text" class="form-input" id="doc-typ-reason" value="Arrived scratched">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Sizes for a dense data-entry application</span></div>
+      <div class="doc-example-code visible"><pre data-sample="keep" data-code-language="css">:root {
+    --text-body: var(--text-sm);   /* 14px body text instead of 16px */
+    --measure: 38rem;              /* a narrower reading width for .prose */
+}</pre></div>
+    </div>
+    <p class="doc-section-desc">Fields have one more rule. On a phone, iOS Safari zooms the whole page when someone taps into a field whose text is smaller than 16px, and the page stays zoomed after they leave it. So on a touch screen, every field, select and text area the library draws shows its text at 16px or more, while a mouse and keyboard keep the denser 14px fields. Larger fields keep their own size. The floor is <code>--control-text-min</code>: set it to change the minimum, or to <code>0px</code> to turn it off.</p>
+    <p class="doc-section-desc">Never set sizes in pixels on your own components. The library uses rem throughout so that a reader's browser text size, the text size choice below and browser zoom all scale the whole interface together. A box sized in pixels holding text that grows is the thing that breaks.</p>
+  </div>
+
+  <div id="typ-choose" class="doc-subsection">
+    <h2 class="doc-subsection-title">Letting each reader choose</h2>
+    <p class="doc-section-desc">Because the best font differs by reader, the library lets each person pick a reading font and a text size, remembered on their device like the theme. Reading font sets <code>data-font</code> on <code>&lt;html&gt;</code>: System is the default, Serif uses the device's own serif font, and Hyperlegible uses Atkinson Hyperlegible Next. The Braille Institute designed that font to keep every letter distinct, and the library ships it as one 33 KB file that downloads only when someone picks it. Text size sets <code>data-font-size</code>: 112.5% or 125%, which scales the whole interface, not only the words. Both choices beat any font the application sets, because the reader's need comes first.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: this changes the whole page</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-typ-pickers">
+          <div class="stack-xs">
+            <span class="form-label" id="doc-typ-font-label">Reading font</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="doc-typ-font-label" data-font-control>
+              <label class="segmented-option"><input type="radio" name="doc-typ-font" value="system"><span class="segmented-label">System</span></label>
+              <label class="segmented-option"><input type="radio" name="doc-typ-font" value="serif"><span class="segmented-label">Serif</span></label>
+              <label class="segmented-option"><input type="radio" name="doc-typ-font" value="hyperlegible"><span class="segmented-label">Hyperlegible</span></label>
+            </div>
+          </div>
+          <div class="stack-xs">
+            <span class="form-label" id="doc-typ-fs-label">Text size</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="doc-typ-fs-label" data-font-size-control>
+              <label class="segmented-option"><input type="radio" name="doc-typ-fs" value="normal"><span class="segmented-label">Normal</span></label>
+              <label class="segmented-option"><input type="radio" name="doc-typ-fs" value="large"><span class="segmented-label">Large</span></label>
+              <label class="segmented-option"><input type="radio" name="doc-typ-fs" value="xl"><span class="segmented-label">Extra large</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <p class="doc-section-desc">The controls need <code>theme.js</code>, which applies the choices before the first paint so nobody sees a flash of the wrong font, and <code>webzicon-ui.js</code>, which wires the radios. A labeled select works too. <code>theme.js</code> loads the Hyperlegible font from the <code>fonts</code> folder beside it; if you serve the fonts from somewhere else, put that address in <code>data-font-base</code> on the script tag. To offer a font of your own, define it as a <code>data-font</code> value and add a radio for it.</p>
+    <div class="doc-pair">
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">The preference from script</span></div>
+        <div class="doc-example-code visible"><pre data-sample="keep" data-code-language="js">WebziconTheme.setFont('hyperlegible');   // 'system' | 'serif' | 'hyperlegible' | your own
+WebziconTheme.currentFont();             // the reading font in use
+WebziconTheme.setFontSize('large');      // 'normal' | 'large' | 'xl'
+
+document.addEventListener('webzicon:theme-change', (e) =&gt; {
+    console.log(e.detail.font, e.detail.fontSize);
+});</pre></div>
+      </div>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">A reading font of your own</span></div>
+        <div class="doc-example-code visible"><pre data-sample="keep" data-code-language="css">/* offered as &lt;input type="radio" value="book"&gt; in the control */
+html[data-font="book"] {
+    --font-sans: "Literata", Georgia, serif;
+    --font-heading: var(--font-sans);
+}</pre></div>
+      </div>
+    </div>
+    <p class="doc-section-desc">Put the controls where the people who need them will find them, in the header or the account menu, not deep in a settings page they would have to read at the size they are struggling with. For the text size control on its own, see <a href="font-size.html">Font-Size Control</a>.</p>
+  </div>
+
+  <div id="typ-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Four WCAG 2.1 rules apply directly to type. Text must work at 200% size without being cut off (1.4.4), which the rem sizes make possible as long as your own components use rem too. Text must stay readable when a reader overrides its spacing (1.4.12), which the example below tests. Contrast must be at least 4.5 to 1 for ordinary text and 3 to 1 for large text (1.4.3), and large means at least 24px, or about 18.7px in bold. Long lines are hard to follow, and the enhanced level (1.4.8) asks for at most 80 characters, which <code>--measure</code> keeps.</p>
+    <div class="doc-example">
+      <div class="doc-example-header" data-no-source><span class="doc-example-title">Try it: the WCAG text spacing test</span></div>
+      <div class="doc-example-preview">
+        <div class="stack-sm">
+          <label class="switch"><input type="checkbox" role="switch" class="switch-input" id="doc-typ-spacing"><span class="switch-track"></span> Apply the 1.4.12 spacing: line height 1.5, letters 0.12em, words 0.16em, paragraphs 2em</label>
+          <div class="card" id="doc-typ-spacing-box">
+            <div class="card-body stack-sm">
+              <div class="cluster-sm"><h3 class="card-title">Refund approved</h3><span class="badge badge-blue">Kim Lee</span></div>
+              <p>Rosa Delgado's refund of $24.00 goes back to her card ending 4417 within five business days.</p>
+              <p>The return label was used on December 2, and the item is back in stock.</p>
+              <div class="cluster-sm"><button type="button" class="btn btn-primary btn-sm">Send receipt</button><button type="button" class="btn btn-outline btn-sm">View order</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="doc-section-desc">Turn the switch on and the card grows to fit; nothing is clipped or overlaps. That is the behavior a reader's spacing stylesheet or browser extension relies on, and it comes from components that never fix a height around text.</p>
+  </div>
+
+  <div id="typ-sources" class="doc-subsection">
+    <h2 class="doc-subsection-title">Sources</h2>
+    <ul class="doc-typ-sources">
+      <li>Wallace and colleagues, <a href="https://jeffhuang.com/papers/Readability_TOCHI22.pdf">Towards Individuated Reading Experiences: Different Fonts Increase Reading Speed for Different Individuals</a>, ACM Transactions on Computer-Human Interaction, 2022.</li>
+      <li>Rello, Pielot and Marcos, Make It Big! The Effect of Font Size and Line Spacing on Online Readability, CHI 2016, <a href="https://editingresearch.byu.edu/tag/make-it-big-the-effect-of-font-size-and-line-spacing-on-online-readability/">summarized by BYU Editing Research</a>.</li>
+      <li>U.S. Office of Disease Prevention and Health Promotion, <a href="https://odphp.health.gov/healthliteracyonline/2016/display/section-3-3/">Health Literacy Online: text size</a>.</li>
+      <li>Beier and Larson, <a href="https://www.microsoft.com/en-us/research/uploads/prod/2021/06/Beier-Larson-2010-Design-Improvements-for-Frequently-Misrecognized-Letters.pdf">Design Improvements for Frequently Misrecognized Letters</a>, 2010.</li>
+      <li>Beier and Larson, <a href="https://microsoft.com/en-us/research/uploads/prod/2021/06/Beier-Larson-2013-how-does-typeface-familiarity-affect-reading-performance-and-reader-preference.pdf">How Does Typeface Familiarity Affect Reading Performance and Reader Preference?</a>, 2013.</li>
+      <li>Arditi and Cho, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4612630">Serifs and Font Legibility</a>, Vision Research, 2005.</li>
+      <li>Section508.gov, <a href="https://www.section508.gov/develop/fonts-typography">Fonts and Typography</a>.</li>
+      <li>Kuster and colleagues, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5934461">Dyslexie Font Does Not Benefit Reading in Children with or without Dyslexia</a>, Annals of Dyslexia, 2018.</li>
+      <li>Wery and Diliberto, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5629233">The Effect of a Specialized Dyslexia Font, OpenDyslexic, on Reading Rate and Accuracy</a>, Annals of Dyslexia, 2017.</li>
+      <li>Marinus and colleagues, <a href="https://pubmed.ncbi.nlm.nih.gov/27194598/">A Special Font for People with Dyslexia: Does It Work and, If So, Why?</a>, Dyslexia, 2016.</li>
+      <li>Larson and Picard, <a href="https://www.media.mit.edu/publications/the-aesthetics-of-reading-2">The Aesthetics of Reading</a>, 2005.</li>
+      <li>W3C, <a href="https://www.w3.org/TR/WCAG21/">Web Content Accessibility Guidelines 2.1</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var STACKS = {
+      serif: 'ui-serif, "Iowan Old Style", "Apple Garamond", Baskerville, Georgia, Cambria, "Times New Roman", serif',
+      legible: '"Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif'
+    };
+    var $ = function (id) { return document.getElementById(id); };
+    /* the library's .hidden class, because a layout class such as .stack-sm
+       sets display and would beat the hidden attribute */
+    var hide = function (el, yes) { el.classList.toggle('hidden', !!yes); };
+    var cleanups = [];
+    WebziconDocs.leave(function () { cleanups.forEach(function (fn) { fn(); }); });
+
+    /* a radio group that calls back with the picked value */
+    function onPick(id, fn) {
+      var group = $(id);
+      if (!group) return;
+      group.addEventListener('change', function (e) { if (e.target.type === 'radio') fn(e.target.value); });
+    }
+
+    /* ---- size sample ---- */
+    var sample = $('doc-typ-size-sample');
+    var note = $('doc-typ-size-note');
+    var NOTES = {
+      12: '12px: the size readers did worst with. Use it only for short labels.',
+      14: '14px: fine for dense screens that are scanned, such as tables and forms.',
+      16: '16px: the floor for anything people read.',
+      18: '18px: comfortable for long text.',
+      20: '20px: reading improved up to about this size and the next.',
+      24: '24px: the size where the gains stopped in the 2016 study.'
+    };
+    function setSize(px) {
+      sample.style.fontSize = px + 'px';
+      note.textContent = NOTES[px];
+    }
+    onPick('doc-typ-size', function (v) { setSize(Number(v)); });
+    setSize(16);
+
+    /* ---- the Hyperlegible font for the demos (theme.js knows where it lives) ---- */
+    if (window.WebziconTheme && window.WebziconTheme.loadFont) window.WebziconTheme.loadFont('hyperlegible');
+
+    /* ---- which font is this? ---- */
+    function detect() {
+      var out = $('doc-typ-detect');
+      var choice = window.WebziconTheme ? window.WebziconTheme.currentFont() : 'system';
+      if (choice === 'hyperlegible') { out.textContent = 'This page is drawn in Atkinson Hyperlegible Next, the reading font you chose below.'; return; }
+      if (choice === 'serif') { out.textContent = 'This page is drawn in your device\'s serif font, the reading font you chose below.'; return; }
+      var c = document.createElement('canvas').getContext('2d');
+      var probe = 'Order WZ-2026-0041 shipped, mmmwwwiiilll 0123456789';
+      var width = function (stack) { c.font = '400 40px ' + stack; return c.measureText(probe).width; };
+      var mine = width('system-ui');
+      var names = [['Segoe UI Variable Text', 'Segoe UI Variable'], ['Segoe UI', 'Segoe UI'], ['Roboto', 'Roboto'], ['Cantarell', 'Cantarell'], ['Ubuntu', 'Ubuntu'], ['Noto Sans', 'Noto Sans'], ['Helvetica Neue', 'Helvetica Neue'], ['Arial', 'Arial']];
+      var found = null;
+      names.forEach(function (n) { if (!found && Math.abs(width('"' + n[0] + '", monospace') - mine) < 0.5) found = n[1]; });
+      var apple = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+      if (!found && apple) found = 'San Francisco';
+      out.textContent = found
+        ? 'This page is drawn in ' + found + ', your device\'s own interface font. Nothing was downloaded to show it.'
+        : 'This page is drawn in your device\'s own interface font. Nothing was downloaded to show it.';
+    }
+    detect();
+    var onChange = function () { detect(); scale(); };
+    document.addEventListener('webzicon:theme-change', onChange);
+    cleanups.push(function () { document.removeEventListener('webzicon:theme-change', onChange); });
+
+    /* ---- the scale, measured ---- */
+    function scale() {
+      document.querySelectorAll('#doc-typ-scale [data-typ-token]').forEach(function (li) {
+        var probe = document.createElement('span');
+        probe.style.fontSize = 'var(' + li.dataset.typToken + ')';
+        li.appendChild(probe);
+        var px = parseFloat(getComputedStyle(probe).fontSize);
+        probe.remove();
+        li.querySelector('.doc-typ-scale-name').style.fontSize = px + 'px';
+        li.querySelector('.doc-typ-scale-px').textContent = (Math.round(px * 10) / 10) + 'px';
+      });
+    }
+    scale();
+
+    /* ---- body and heading fonts on the specimen ---- */
+    var specimen = $('doc-typ-specimen');
+    onPick('doc-typ-body', function (v) {
+      if (v) specimen.style.setProperty('--font-sans', STACKS[v]);
+      else specimen.style.removeProperty('--font-sans');
+    });
+    onPick('doc-typ-head', function (v) {
+      if (v) specimen.style.setProperty('--font-heading', STACKS[v]);
+      else specimen.style.removeProperty('--font-heading');
+    });
+
+    /* ---- 14 or 16px body text ---- */
+    var bodybox = $('doc-typ-bodybox');
+    onPick('doc-typ-body-size', function (v) {
+      if (v) bodybox.style.setProperty('--text-body', v);
+      else bodybox.style.removeProperty('--text-body');
+    });
+
+    /* ---- the text spacing test ---- */
+    var spacing = $('doc-typ-spacing');
+    spacing.addEventListener('change', function () { $('doc-typ-spacing-box').classList.toggle('doc-typ-spaced', spacing.checked); });
+
+    /* ---- find your fastest font ---- */
+    var FONTS = [
+      { id: 'system', name: 'System', stack: 'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif' },
+      { id: 'serif', name: 'Serif', stack: STACKS.serif },
+      { id: 'hyperlegible', name: 'Hyperlegible', stack: STACKS.legible }
+    ];
+    var PASSAGES = [
+      { text: 'Returns are free for 30 days after delivery. Start the return from your order page, choose a reason, and print the prepaid label. Pack the item in its original box if you still have it; any sturdy box works if you don\'t. Drop the package at any carrier location. We email you when it arrives, and the refund goes back to the original payment within five business days.', q: 'How long do you have to return an item?', a: ['30 days', '14 days', '60 days'] },
+      { text: 'Orders placed before two in the afternoon on a weekday leave the warehouse the same day. Ground freight takes three to five business days, and express takes one or two. Large furniture travels by freight carrier, who will call you to book a delivery window. Someone over eighteen must be home to sign for it. If nobody signs, the carrier tries again the next business day.', q: 'Who must sign for large furniture?', a: ['Someone over eighteen', 'The account owner only', 'Nobody, it is left at the door'] },
+      { text: 'Every walnut organizer is cut from the same board as the others in its batch, so the grain matches across a set. Wipe it with a dry cloth; water and cleaning sprays will raise the grain. Twice a year, rub in a little furniture oil and let it dry overnight. Small scratches disappear with the oil. Deep ones can be sanded lightly with fine paper before oiling.', q: 'How often should the organizer be oiled?', a: ['Twice a year', 'Once a month', 'Never'] },
+      { text: 'Gift cards never expire and can be used for any product in the store, including sale items. You can split a payment between a gift card and a credit card at checkout. A gift card can\'t be exchanged for cash, except where state law requires it for small balances. If a card is lost, we can replace it only when you still have the purchase receipt or the order email.', q: 'When can a lost gift card be replaced?', a: ['With the receipt or order email', 'Never', 'After 30 days'] },
+      { text: 'Business accounts get net 30 terms after their first three orders are paid. Invoices go out on the day an order ships and list the purchase order number you gave us. Kim Lee in Finance answers billing questions on weekdays. Tax-exempt organizations should send their certificate before ordering, because we can\'t refund sales tax that was already charged.', q: 'When do business accounts get net 30 terms?', a: ['After three paid orders', 'Right away', 'After a year'] },
+      { text: 'Our showroom is open Tuesday through Saturday from ten until six. You can see every finish in person and order with a staff member, who can also check stock at the warehouse. Parking is free behind the building. Book a design visit online if you want help planning a whole office; visits take about an hour and cost nothing.', q: 'What does a design visit cost?', a: ['Nothing', 'Twenty-five dollars', 'It depends on the order'] }
+    ];
+    var order, step, started, results;
+    function shuffle(a) {
+      for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+      return a;
+    }
+    function radio(name, text, onChange) {
+      var label = document.createElement('label');
+      label.className = 'form-checkbox-label';
+      var input = document.createElement('input');
+      input.type = 'radio';
+      input.className = 'form-radio';
+      input.name = name;
+      input.addEventListener('change', onChange);
+      label.append(input, ' ' + text);
+      return label;
+    }
+    function showPassage() {
+      var t = order[step];
+      $('doc-typ-test-step').textContent = 'Passage ' + (step + 1) + ' of ' + order.length;
+      $('doc-typ-test-text').style.fontFamily = t.font.stack;
+      $('doc-typ-test-text').textContent = t.p.text;
+      hide($('doc-typ-test-text'), false);
+      hide($('doc-typ-test-done').parentNode, false);
+      hide($('doc-typ-test-q'), true);
+      $('doc-typ-test-done').focus();
+      started = performance.now();
+    }
+    function start() {
+      var passages = shuffle(PASSAGES.slice());
+      var fonts = shuffle(FONTS.concat(FONTS));
+      order = fonts.map(function (f, i) { return { font: f, p: passages[i] }; });
+      step = 0;
+      results = [];
+      hide($('doc-typ-test-start'), true);
+      hide($('doc-typ-test-out'), true);
+      hide($('doc-typ-test-run'), false);
+      showPassage();
+    }
+    $('doc-typ-test-go').addEventListener('click', start);
+    $('doc-typ-test-again').addEventListener('click', start);
+    $('doc-typ-test-done').addEventListener('click', function () {
+      var t = order[step];
+      var words = t.p.text.split(/\s+/).length;
+      results.push({ font: t.font, wpm: words / ((performance.now() - started) / 60000), right: false });
+      hide($('doc-typ-test-text'), true);
+      hide($('doc-typ-test-done').parentNode, true);
+      $('doc-typ-test-question').textContent = t.p.q;
+      var box = $('doc-typ-test-answers');
+      box.textContent = '';
+      shuffle(t.p.a.slice()).forEach(function (ans) {
+        box.appendChild(radio('doc-typ-test-answer', ans, function () {
+          results[results.length - 1].right = ans === t.p.a[0];
+          $('doc-typ-test-next').disabled = false;
+        }));
+      });
+      $('doc-typ-test-next').disabled = true;
+      hide($('doc-typ-test-q'), false);
+      box.querySelector('input').focus();
+    });
+    var best = null;
+    $('doc-typ-test-next').addEventListener('click', function () {
+      step += 1;
+      if (step < order.length) { showPassage(); return; }
+      /* average the passages read with understanding: a right answer, under 600 words a minute */
+      var rows = FONTS.map(function (f) {
+        var fair = results.filter(function (r) { return r.font === f && r.right && r.wpm < 600; });
+        var avg = fair.length ? fair.reduce(function (s, r) { return s + r.wpm; }, 0) / fair.length : 0;
+        return { font: f, wpm: Math.round(avg), n: fair.length };
+      }).sort(function (a, b) { return b.wpm - a.wpm; });
+      var body = $('doc-typ-test-rows');
+      body.textContent = '';
+      rows.forEach(function (r) {
+        var tr = document.createElement('tr');
+        [r.font.name, r.n ? String(r.wpm) : 'Not counted', String(r.n)].forEach(function (v, i) {
+          var td = document.createElement('td');
+          td.textContent = v;
+          if (i) td.className = 'table-num';
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+      var counted = rows.filter(function (r) { return r.n; });
+      best = counted.length ? counted[0].font : null;
+      if (counted.length < 2) {
+        $('doc-typ-test-summary').textContent = 'Too few passages were answered correctly at a reading pace to compare the fonts. Take it again and read each one normally.';
+      } else {
+        var slow = counted[counted.length - 1];
+        $('doc-typ-test-summary').textContent = best.name + ' was your fastest, ' + Math.round((counted[0].wpm / slow.wpm - 1) * 100) + '% faster than ' + slow.font.name + '. In the study, the gap between each reader\'s fastest and slowest font averaged about 35%.';
+      }
+      hide($('doc-typ-test-use'), !best);
+      hide($('doc-typ-test-run'), true);
+      hide($('doc-typ-test-out'), false);
+      $('doc-typ-test-again').focus();
+    });
+    $('doc-typ-test-use').addEventListener('click', function () {
+      if (best && window.WebziconTheme) window.WebziconTheme.setFont(best.id);
+    });
+  });
+</script>

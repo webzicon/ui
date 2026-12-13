@@ -1,0 +1,370 @@
+<div class="doc-content" data-slug="session-timeout" data-title="Session Timeout">
+  <h1 class="sr-only" tabindex="-1">Session Timeout — Webzicon UI documentation</h1>
+<section id="session-timeout" class="doc-section">
+  <h2 class="doc-section-title">Session Timeout</h2>
+  <p class="doc-requires"><span class="badge badge-blue">Requires webzicon-ui.js</span><span>Needs <code>webzicon-ui.js</code> for <code>WebziconUI.sessionTimeout</code>.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A warning before a server-side session expires, with a countdown and a way to stay signed in. Activity starts the clock again; shortly before the end a dialog says what will happen and counts down, and if nobody answers, your <code>onTimeout</code> runs once, usually a redirect to the sign-in page.</p>
+  <p class="doc-section-desc">It exists because being signed out silently is one of the worst things an application can do to somebody. They come back to a form they spent twenty minutes on, press Save, and lose all of it to a sign-in screen. The warning turns that into a moment they can recover from.</p>
+
+  <div id="session-timeout-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use the session timeout in any application whose server-side session expires after a period of inactivity, so nobody is signed out without warning halfway through a form. Start it once per page, after sign-in.</p>
+    <p class="doc-section-desc">It does not replace saving drafts as people work, which also covers a closed laptop. For any other yes-or-no question, use a <a href="?page=confirm">confirm dialog</a>, and for a notice that applies to the whole site, such as planned maintenance, use a <a href="?page=site-banner">site banner</a>.</p>
+  </div>
+
+  <div id="ss-try" class="doc-subsection">
+    <h2 class="doc-subsection-title">Try it</h2>
+    <p class="doc-section-desc">The demo runs on short timings: the warning comes after 5 seconds without a click, a key or a scroll, and gives you 20 seconds to answer. Start it and keep your hands off the page. Answer the warning with Stay signed in, Escape or Sign out now, or let it run out. Once it signs you out, it is finished: nothing on this page or any other starts it again until you press Start.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Try it: a draft note on an Order Desk order</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-ss-demo">
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Note for order #1042, Leila Ahmed</h3></div>
+            <div class="card-body stack-sm">
+              <label class="form-label" for="doc-ss-note">Packing note</label>
+              <textarea id="doc-ss-note" class="form-textarea" rows="3">Gift wrap the reading lamp and leave the receipt out.</textarea>
+              <label class="form-checkbox-label"><input type="checkbox" class="form-checkbox" id="doc-ss-fail"> Make Stay signed in fail the first time</label>
+            </div>
+            <div class="card-footer cluster">
+              <button type="button" class="btn btn-primary btn-sm" id="doc-ss-start">Start the demo</button>
+              <button type="button" class="btn btn-outline btn-sm" id="doc-ss-stop" disabled>Stop</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">What happened</h3></div>
+            <div class="card-body" role="log" aria-label="Session events"><ol class="doc-ss-log" id="doc-ss-log"><li>Not started.</li></ol></div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-sample="keep" data-panel="html">const session = WebziconUI.sessionTimeout.init({
+    timeout: 5000 + 20000,    // the demo's timings: 5 s idle, then 20 s to answer
+    warning: 20000,
+    onExtend: () =&gt; fetch('/api/session/extend', { method: 'POST' })
+        .then((r) =&gt; { if (!r.ok) throw new Error(r.status); }),
+    onTimeout: ({ reason }) =&gt; window.location.assign('/sign-in?expired=1'),
+});</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+var start = document.getElementById('doc-ss-start');
+if (!start) return;
+var stop = document.getElementById('doc-ss-stop');
+var log = document.getElementById('doc-ss-log');
+var failBox = document.getElementById('doc-ss-fail');
+function note(text) {
+  var li = document.createElement('li');
+  li.textContent = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit' }) + '  ' + text;
+  log.appendChild(li);
+  while (log.children.length &gt; 6) log.removeChild(log.firstElementChild);
+}
+function finish() {
+  session = null;
+  start.disabled = false;
+  stop.disabled = true;
+}
+start.addEventListener('click', function () {
+  if (session) session.destroy();
+  log.replaceChildren();
+  failsLeft = failBox.checked ? 1 : 0;
+  session = WebziconUI.sessionTimeout.init({
+    timeout: 25000,
+    warning: 20000,
+    channel: 'webzicon-docs-demo',
+    onExtend: function () {
+      return new Promise(function (resolve, reject) {
+        setTimeout(function () {
+          if (failsLeft &gt; 0) { failsLeft--; note('Stay signed in failed, so the warning stayed open.'); reject(new Error('demo')); return; }
+          note('Stayed signed in. The warning comes again after 5 seconds without activity.');
+          resolve();
+        }, 800);
+      });
+    },
+    onTimeout: function (detail) {
+      note(detail.reason === 'signout' ? 'Signed out with Sign out now. The demo is finished.' : 'Time ran out, so the session ended. The demo is finished.');
+      WebziconUI.toast.show(detail.reason === 'signout' ? 'You signed out (demo).' : 'Your session ended (demo).', { variant: 'info' });
+      finish();
+    },
+  });
+  start.disabled = true;
+  stop.disabled = false;
+  stop.focus();
+  note('Started. Keep your hands off the page for 5 seconds.');
+});
+stop.addEventListener('click', function () {
+  if (session) session.destroy();
+  note('Stopped.');
+  finish();
+  start.focus();
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="ss-timings" class="doc-subsection">
+      <h2 class="doc-subsection-title">How long to warn</h2>
+      <p class="doc-section-desc">The Web Content Accessibility Guidelines (WCAG) ask for at least twenty seconds and a way to extend. Two minutes, the default, is the practical minimum, because somebody may have stepped away from the desk and needs time to come back and read. Err generous: a longer warning costs nothing, and a short one costs the work somebody loses.</p>
+      <p class="doc-section-desc">The countdown runs to a fixed deadline, not by counting ticks. A browser slows the timers of a tab in the background, so a tab that wakes up after the deadline signs out at once rather than showing a warning for a session that is already gone.</p>
+    </div>
+
+    <div id="ss-server" class="doc-subsection">
+      <h2 class="doc-subsection-title">Keep the server in step</h2>
+      <p class="doc-section-desc"><code>onExtend</code> is where you actually extend the session on the server. Return its promise: Stay signed in then shows a spinner and waits, and if the request fails, the warning stays open and says so instead of telling the person they are safe. A dialog that closes without extending anything signs people out a minute later, having told them they were safe, which is worse than no warning.</p>
+      <p class="doc-section-desc">Activity restarts the clock on the page, but the server only knows about requests. Most applications talk to the server often enough that each request keeps the session, and the page's clock matches. A long form that someone types into for twenty minutes sends nothing, so the server ends the session while the page still thinks it is alive. Set <code>extendOnActivity</code> (in milliseconds, or <code>true</code> for every 5 minutes) and <code>onExtend</code> also runs while somebody works, at most that often. After your own requests, <code>session.reset()</code> restarts the page's clock.</p>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="ss-tabs" class="doc-subsection">
+      <h2 class="doc-subsection-title">Several tabs</h2>
+      <p class="doc-section-desc">People open an application in more than one tab, and the server has one session for all of them. Tabs of the same application share activity, a Stay signed in and the end over a <code>BroadcastChannel</code>, so working in one tab keeps the others from warning, and signing out in one signs out the rest. <code>channel</code> names the channel (<code>'webzicon-session'</code> by default), so two applications on one site keep apart; <code>false</code> keeps each tab on its own.</p>
+    </div>
+
+    <div id="ss-once" class="doc-subsection">
+      <h2 class="doc-subsection-title">It runs once</h2>
+      <p class="doc-section-desc">Once the session ends, by the countdown or by Sign out now, <code>onTimeout</code> runs and the handle is finished: activity no longer starts the clock, and the dialog never comes back. To begin again after a new sign-in, call <code>init</code> again. In an application that swaps pages without reloading, call <code>session.destroy()</code> when the person signs out, so nothing is left listening.</p>
+      <div class="doc-callout doc-callout-info">
+        <div>Save drafts as people work rather than relying on the warning to rescue them. A timeout dialog is the last line of defense; a form that keeps its answers through a sign-out is the actual fix, and it also covers the closed laptop and the flat battery.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ss-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">The warning is an <code>alertdialog</code>, so it interrupts, which is right here and in few other places. Something is about to happen whether or not the person acts, and there is no version of that worth waiting politely to mention.</p>
+    <p class="doc-section-desc">Focus lands on Stay signed in, the safe choice, so pressing <kbd>Enter</kbd> or a switch keeps the session. <kbd>Escape</kbd> keeps it too: closing the warning is an answer, and the safe reading of it is "I'm still here". The countdown in the message is not read out every second, because a screen reader reciting the seconds would drown out the buttons; a hidden status line says the time left at one minute, 30 seconds and 10 seconds.</p>
+    <p class="doc-section-desc">Say what happens if nothing is done, in plain words. The default message is "You will be signed out in 1:45, and any changes you have not saved will be lost", which makes the decision obvious, where "Your session is about to expire" describes a state rather than a consequence. Change it with <code>message</code>, putting <code>{time}</code> where the countdown goes.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">API</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">const session = WebziconUI.sessionTimeout.init({
+    timeout: 20 * 60 * 1000,          // idle time before the session ends
+    warning: 2 * 60 * 1000,           // the warning shows this long before the end
+    onExtend: () =&gt; fetch('/api/session/extend', { method: 'POST' }),
+    onTimeout: ({ reason }) =&gt; {      // 'timeout' or 'signout'; runs once
+        window.location.assign('/sign-in?expired=1');
+    },
+    extendOnActivity: 5 * 60 * 1000,  // also extend while somebody works (or true)
+    channel: 'order-desk-session',    // tabs that share the clock; false for none
+    title: 'Are you still there?',
+    message: 'You will be signed out in {time}, and any changes you have not saved will be lost.',
+    stayLabel: 'Stay signed in',
+    signOutLabel: 'Sign out now',     // false leaves the button out
+    extendError: 'We could not keep you signed in. Check your connection and try again.',
+});
+
+session.reset();    // after your own requests: start the clock again
+session.signOut();  // end now, as Sign out now does
+session.destroy();  // take it all away without running onTimeout</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <p class="doc-section-desc">Tell people why they landed on the sign-in page. Someone who stepped away and comes back to a sign-in form, with no word about what happened, assumes something broke. The address above carries <code>expired=1</code>, and the sign-in page reads it and shows a short notice above the form. The <a href="../templates/sign-in.html?expired=1">Sign in template</a> does exactly that.</p>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var start = document.getElementById('doc-ss-start');
+    if (!start) return;
+    var stop = document.getElementById('doc-ss-stop');
+    var log = document.getElementById('doc-ss-log');
+    var failBox = document.getElementById('doc-ss-fail');
+    var session = null;
+    var failsLeft = 0;
+
+    function note(text) {
+      var li = document.createElement('li');
+      li.textContent = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit' }) + '  ' + text;
+      log.appendChild(li);
+      while (log.children.length > 6) log.removeChild(log.firstElementChild);
+    }
+    function finish() {
+      session = null;
+      start.disabled = false;
+      stop.disabled = true;
+    }
+    start.addEventListener('click', function () {
+      if (session) session.destroy();
+      log.replaceChildren();
+      failsLeft = failBox.checked ? 1 : 0;
+      session = WebziconUI.sessionTimeout.init({
+        timeout: 25000,
+        warning: 20000,
+        channel: 'webzicon-docs-demo',
+        onExtend: function () {
+          return new Promise(function (resolve, reject) {
+            setTimeout(function () {
+              if (failsLeft > 0) { failsLeft--; note('Stay signed in failed, so the warning stayed open.'); reject(new Error('demo')); return; }
+              note('Stayed signed in. The warning comes again after 5 seconds without activity.');
+              resolve();
+            }, 800);
+          });
+        },
+        onTimeout: function (detail) {
+          note(detail.reason === 'signout' ? 'Signed out with Sign out now. The demo is finished.' : 'Time ran out, so the session ended. The demo is finished.');
+          WebziconUI.toast.show(detail.reason === 'signout' ? 'You signed out (demo).' : 'Your session ended (demo).', { variant: 'info' });
+          finish();
+        },
+      });
+      start.disabled = true;
+      stop.disabled = false;
+      stop.focus();
+      note('Started. Keep your hands off the page for 5 seconds.');
+    });
+    stop.addEventListener('click', function () {
+      if (session) session.destroy();
+      note('Stopped.');
+      finish();
+      start.focus();
+    });
+    /* leaving this page ends the demo, so the warning never follows you */
+    WebziconDocs.leave(function () { if (session) session.destroy(); session = null; });
+  });
+</script>
+
+<section id="session-timeout-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">Any key pressed before the warning counts as activity and restarts the clock. Once the warning shows, only an answer keeps the session. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Session Timeout keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">Focus starts on Stay signed in, so either key keeps the session. On Sign out now they end it.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Escape</kbd></th><td class="desc">Keeps the session, the same as Stay signed in. It is ignored while a slow extension is still being checked.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></th><td class="desc">Moves between the warning's buttons and stays inside the warning.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="session-timeout-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;card&quot;></code>
+          <span class="anatomy-count">×2</span>
+          <span class="anatomy-role">The card container.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;card-header&quot;></code>
+            <span class="anatomy-role">Top band, usually the title and subtitle.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;h3 class=&quot;card-title&quot;></code>
+              <span class="anatomy-role">Card heading.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;card-body&quot;></code>
+            <span class="anatomy-role">Main content area, and the padding most cards need.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;label class=&quot;form-label&quot;></code>
+              <span class="anatomy-role">The label; connect it to its control with <code>for</code>.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;textarea class=&quot;form-textarea&quot;></code>
+              <span class="anatomy-role">A multi-line input.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;label class=&quot;form-checkbox-label&quot;></code>
+              <span class="anatomy-role">Label wrapping the checkbox, so the text is part of the target.</span>
+            </div>
+            <ul class="anatomy-tree">
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;input class=&quot;form-checkbox&quot;></code>
+                <span class="anatomy-role">The native checkbox.</span>
+              </div>
+            </li>
+            </ul>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;card-footer&quot;></code>
+            <span class="anatomy-role">Bottom band, usually the actions.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;button class=&quot;btn btn-primary btn-sm&quot;></code>
+              <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+            </div>
+          </li>
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;button class=&quot;btn btn-outline btn-sm&quot;></code>
+              <span class="anatomy-role">A button; variant and size classes go alongside.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="session-timeout-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="session-timeout-js-sessionTimeout" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.sessionTimeout</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// call it yourself — after adding markup, or to drive it
+WebziconUI.sessionTimeout.init(opts);</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-autofocus</code></td><td>State</td><td class="desc">Marks the control inside a dialog or panel that receives focus when it opens.</td></tr>
+        <tr><td><code>data-static</code></td><td>State</td><td class="desc">The backdrop does not dismiss the dialog, forcing an explicit choice.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/session-timeout.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Session%20Timeout&amp;body=Page%3A%20Session%20Timeout%20(%3Fpage%3Dsession-timeout)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fsession-timeout.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=readiness-checklist">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Readiness Checklist</span>
+      <span class="doc-pager-group">Feedback</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=skeletons">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Skeleton Loading</span>
+      <span class="doc-pager-group">Feedback</span>
+    </a>
+</nav>
+</div>

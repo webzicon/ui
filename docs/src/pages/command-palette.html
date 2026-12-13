@@ -1,0 +1,214 @@
+<section id="command-palette" class="doc-section">
+  <h2 class="doc-section-title">Command Palette</h2>
+  <p class="doc-section-desc">A <kbd><kbd>Ctrl</kbd><kbd>K</kbd></kbd> dialog that finds an action by name and runs it. It is an accelerator for people who use a system daily and already know what they want: typing four letters beats three clicks, and it removes the need to remember which menu something lives under.</p>
+  <p class="doc-section-desc">The rule that keeps it honest: every command in the palette must also be reachable through the ordinary interface. A palette is a shortcut, not a hiding place. The moment an action exists only here, it is invisible to everyone who has not learned the keystroke, which is most people, and all of them on their first day.</p>
+
+  <div id="command-palette-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Use a command palette in an application people use daily, where they already know the action they want and typing a few letters beats hunting through menus. It is an accelerator on top of the ordinary interface, never the only way to reach a command.</p>
+    <p class="doc-section-desc">For the commands that belong to one item, an <a href="menu.html">action menu</a> keeps them next to the thing they act on. To help people discover the keys your application offers, pair the palette with the <a href="shortcuts.html">keyboard shortcuts overlay</a>. To pick a value for a form field from a long list, use an <a href="autocomplete.html">autocomplete</a>.</p>
+  </div>
+
+  <div id="cp-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Basic</h2>
+    <p class="doc-section-desc">This page's palette is an Order Desk one, with seven actions, eight pages and a search of customers and orders that answers after a short wait, as a server would. Scroll the full list, type "or" to see the typed letters marked in each match, "rosa" to find Rosa Delgado and her orders, or "od-204" for a long run of orders. Each choice is listed beside the button as the <code>webzicon:palette-select</code> event reports it.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Try it: press Ctrl+K, or the button</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-pal-split">
+          <div class="stack">
+            <button type="button" class="btn btn-outline" id="doc-cp-open"><span class="icon icon-search" aria-hidden="true"></span>Search Order Desk <kbd><kbd>Ctrl</kbd><kbd>K</kbd></kbd></button>
+            <p class="form-help">Every command here is also on the Order Desk pages; the palette is only the quick way to it.</p>
+          </div>
+          <div class="card doc-pal-log">
+            <p class="doc-pal-log-title" id="doc-cp-log-title">Chosen in the palette</p>
+            <ol class="doc-pal-log-list" id="doc-cp-log" aria-labelledby="doc-cp-log-title" aria-live="polite">
+              <li class="form-help">Nothing chosen yet.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">WebziconUI.commandPalette.init({
+    placeholder: 'Search actions, pages and customers…',
+    footer: true,
+    commands: [
+        { label: 'New order', hint: 'N', group: 'Actions', icon: 'add',
+          action: () =&gt; startOrder() },
+        { label: 'Export orders as CSV', group: 'Actions', icon: 'export',
+          action: () =&gt; exportOrders() },
+        { label: 'Orders', value: 'page:orders', hint: 'G O', group: 'Pages',
+          icon: 'table' },
+    ],
+    load: (query) =&gt; searchCustomers(query),
+});
+// Ctrl/Cmd+K is wired automatically (hotkey: false to turn it off);
+// WebziconUI.commandPalette.open() and .close() for buttons</pre></div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="cp-commands" class="doc-subsection">
+      <h2 class="doc-subsection-title">Naming the commands</h2>
+      <p class="doc-section-desc">People search a palette with the word for the thing, not the word on your menu. Name commands after the object and the verb, such as "New order" or "Export orders as CSV", and include the noun even when the context makes it obvious, because the palette is used from everywhere and has no context. A command called simply "Export" is unfindable in a system with four things that export.</p>
+      <p class="doc-section-desc">Register the core actions once at startup rather than rebuilding them on every open, and keep that set stable. A palette whose actions change depending on where you are is a palette people stop trusting to contain anything. Records are different: recent items and search results are expected to change, and a later section covers them.</p>
+    </div>
+
+    <div id="cp-groups" class="doc-subsection">
+      <h2 class="doc-subsection-title">Groups, icons, hints and descriptions</h2>
+      <p class="doc-section-desc">A palette that finds several kinds of thing needs to say which kind each row is. Give an item a <code>group</code> and it sits under that heading, a <code>description</code> for a second line, and an <code>icon</code> named from <code>webzicon-icons.css</code>, so <code>"table"</code> draws <code>.icon-table</code>. Items with no group come first, then each group in the order it first appears, and the arrow keys follow the rows as they are drawn.</p>
+      <p class="doc-section-desc">A <code>hint</code> names the item's own shortcut and is drawn as keys: <code>"Ctrl+N"</code> is a combination pressed together, and <code>"G O"</code> a sequence pressed in turn. <code>footer: true</code> adds a row under the list naming the keys that work in the palette itself.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Grouped items</span></div>
+        <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">WebziconUI.commandPalette.init({
+    footer: true,
+    commands: [
+        { label: 'Orders', value: 'page:orders', description: 'All open and past orders',
+          group: 'Pages', icon: 'table', hint: 'G O' },
+        { label: 'New order', group: 'Actions', icon: 'add', hint: 'Ctrl+N' },
+    ],
+});</pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="cp-live" class="doc-subsection">
+      <h2 class="doc-subsection-title">Commands that change, and results from a server</h2>
+      <p class="doc-section-desc"><code>setCommands(list)</code> replaces the commands at any time, and an open palette redraws straight away, so you can call it whenever your recent items change.</p>
+      <p class="doc-section-desc">For anything too large to hold in the page, pass <code>load(query)</code>, which returns items or a promise of them in the same shape. The commands still filter instantly, and the loaded results join them once they arrive, with a loading row showing meanwhile. The palette waits for 200 ms of quiet before it calls <code>load</code> (<code>debounceMs</code> changes that), and only once there is at least one character to search for (<code>minChars</code>). It throws away any response that a newer query or closing it has overtaken, so you do not need to guard against one arriving late. A rejected <code>load</code> simply ends the wait.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Local commands plus a server search</span></div>
+        <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">WebziconUI.commandPalette.init({
+    label: 'Search Order Desk',
+    loadingText: 'Searching customers…',
+    emptyText: 'Nothing matches that search',
+    commands: pages,
+    load: (query) =&gt; fetch('/api/customers?q=' + encodeURIComponent(query))
+        .then((response) =&gt; response.json()),
+});
+
+// later, when the recent list changes
+WebziconUI.commandPalette.setCommands(pages.concat(recentOrders));</pre></div>
+      </div>
+    </div>
+
+    <div id="cp-select" class="doc-subsection">
+      <h2 class="doc-subsection-title">Reporting a choice instead of running a function</h2>
+      <p class="doc-section-desc">An item's <code>action</code> has to be a function, which a server-rendered or .NET application cannot always supply. Every choice therefore also fires a bubbling <code>webzicon:palette-select</code> event, whose detail carries the item's <code>value</code>, the <code>item</code> you passed in, and the <code>query</code> that found it. The palette has closed and focus has returned by the time the event fires, and any <code>action</code> runs after it. An item with no <code>value</code> reports its label. The log in the example above is drawn from this event.</p>
+      <div class="doc-example">
+        <div class="doc-example-header"><span class="doc-example-title">Listening for a choice</span></div>
+        <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">document.addEventListener('webzicon:palette-select', (event) =&gt; {
+    openRecord(event.detail.value);
+});</pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cp-lifecycle" class="doc-subsection">
+    <h2 class="doc-subsection-title">Components that come and go</h2>
+    <p class="doc-section-desc">There is one palette per page. Calling <code>init</code> again replaces the existing one, removing its dialog and its keyboard shortcut, so a framework component can call it every time it mounts. <code>WebziconUI.commandPalette.destroy()</code> removes it entirely when the component unmounts. <code>init</code> also returns <code>open</code>, <code>close</code>, <code>setCommands</code> and <code>destroy</code> if you prefer to hold on to them.</p>
+  </div>
+
+  <div id="cp-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Focus stays in the input while the arrow keys move through the results, with the highlighted command reported through <code>aria-activedescendant</code>. That is the combobox pattern, and it is what lets somebody keep typing to narrow the list without losing their place; moving real focus into the results would end the typing. The input never loses focus while the palette is open, so instead of a ring that the dialog's rounded corners would clip, a line in the primary color under the search field marks it.</p>
+    <p class="doc-section-desc">The dialog is modal, so <kbd>Tab</kbd> stays on the input. The shortcut does nothing while a dialog or drawer is open, because a command could change the page behind someone's unfinished form. If your app calls <code>open()</code> from inside a dialog, the palette opens above it, and <kbd>Escape</kbd> closes only the palette. The <code>label</code> option names both the dialog and the input, and the default is "Command palette"; set it when your palette searches rather than runs commands. <code>emptyText</code> and <code>loadingText</code> set the two message rows, and a status region announces them, since they are not options a screen reader would reach. The footer is hidden from screen readers, which have their own way of telling people the keys.</p>
+    <p class="doc-section-desc"><kbd>Escape</kbd> closes it and returns focus to where it was, which matters more here than almost anywhere: the palette can be opened from any screen, so the thing it has to return to is different every time.</p>
+    <p class="doc-section-desc">A keyboard shortcut is not discoverable by itself. Say what it is somewhere visible, such as a hint on the trigger button or a line in the <a href="shortcuts.html">shortcuts overlay</a>, and give the palette a visible trigger too, so it can be opened by anyone who does not know the keystroke or cannot press two keys at once.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">API</span></div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">WebziconUI.commandPalette.init({
+    placeholder: 'Search actions…',
+    commands: [
+        { label: 'New order', hint: 'Ctrl+N', action: () =&gt; … },
+        { label: 'Export orders as CSV', action: () =&gt; … },
+    ],
+});
+
+WebziconUI.commandPalette.open();
+WebziconUI.commandPalette.close();
+WebziconUI.commandPalette.setCommands(list);
+WebziconUI.commandPalette.destroy();
+
+// every command must also exist in the UI</pre></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var say = function (text) { WebziconUI.toast.show(text); };
+    var customers = [
+      ['Leila Ahmed', 'Customer since 2023, 14 orders'],
+      ['Daniel Bishop', 'Customer since 2024, 6 orders'],
+      ['Sana Chowdhury', 'Customer since 2022, 31 orders'],
+      ['Rosa Delgado', 'Customer since 2025, 3 orders'],
+      ['Kate Evans', 'Customer since 2024, 9 orders'],
+    ];
+    /* 24 orders spread over the five customers, newest first */
+    var orders = [];
+    var states = ['Shipped', 'Delivered', 'Awaiting payment', 'Packing', 'Returned'];
+    for (var n = 0; n < 24; n++) {
+      var who = customers[n % 5][0];
+      var total = 180 + ((n * 137) % 1900);
+      orders.push({
+        label: 'OD-' + (20455 - n * 3),
+        value: 'order:' + (20455 - n * 3),
+        description: who + ', $' + total.toLocaleString('en-US') + '.00, ' + states[(n * 3) % 5],
+        group: 'Orders',
+        icon: 'package',
+        keywords: who,
+      });
+    }
+    WebziconUI.commandPalette.init({
+      placeholder: 'Search actions, pages, customers and orders…',
+      label: 'Search Order Desk',
+      loadingText: 'Searching customers and orders…',
+      footer: true,
+      commands: [
+        { label: 'New order', hint: 'N', group: 'Actions', icon: 'add', action: function () { say('A new order would open here.'); } },
+        { label: 'New customer', group: 'Actions', icon: 'user', action: function () { say('A new customer form would open here.'); } },
+        { label: 'Record a refund', keywords: 'return money back', group: 'Actions', icon: 'refund', action: function () { say('The refund form would open here.'); } },
+        { label: 'Print packing slips', keywords: 'warehouse', group: 'Actions', icon: 'document', action: function () { say('Today\'s packing slips would print here.'); } },
+        { label: 'Export orders as CSV', group: 'Actions', icon: 'export', action: function () { say('orders.csv would download here.'); } },
+        { label: 'Export customers as CSV', group: 'Actions', icon: 'export', action: function () { say('customers.csv would download here.'); } },
+        { label: 'Switch light and dark theme', keywords: 'dark light theme', group: 'Actions', icon: 'theme-contrast', action: function () { WebziconTheme.toggle(); } },
+        { label: 'Dashboard', value: 'page:dashboard', description: 'Today at a glance', hint: 'G D', group: 'Pages', icon: 'board' },
+        { label: 'Orders', value: 'page:orders', description: 'All open and past orders', hint: 'G O', group: 'Pages', icon: 'table' },
+        { label: 'Customers', value: 'page:customers', description: 'Accounts and contacts', hint: 'G C', group: 'Pages', icon: 'users' },
+        { label: 'Products', value: 'page:products', description: 'The catalog and stock', hint: 'G P', group: 'Pages', icon: 'product' },
+        { label: 'Returns', value: 'page:returns', description: 'Open returns and refunds', hint: 'G R', group: 'Pages', icon: 'refund' },
+        { label: 'Invoices', value: 'page:invoices', description: 'Billing and payments', group: 'Pages', icon: 'invoice' },
+        { label: 'Reports', value: 'page:reports', description: 'Sales, stock and returns', group: 'Pages', icon: 'report' },
+        { label: 'Settings', value: 'page:settings', hint: 'G S', group: 'Pages', icon: 'settings' },
+      ],
+      load: function (query) {
+        var q = query.toLowerCase();
+        return new Promise(function (resolve) {
+          setTimeout(function () {
+            var people = customers.filter(function (c) { return c[0].toLowerCase().indexOf(q) !== -1; }).map(function (c) {
+              return { label: c[0], value: 'customer:' + c[0].toLowerCase().replace(/\s+/g, '-'), description: c[1], group: 'Customers', icon: 'user' };
+            });
+            var found = orders.filter(function (o) { return o.label.toLowerCase().indexOf(q) !== -1 || o.keywords.toLowerCase().indexOf(q) !== -1; });
+            resolve(people.concat(found));
+          }, 600);
+        });
+      },
+    });
+    var openBtn = document.getElementById('doc-cp-open');
+    if (openBtn) openBtn.addEventListener('click', function () { WebziconUI.commandPalette.open(); });
+    var log = document.getElementById('doc-cp-log');
+    if (log) {
+      document.addEventListener('webzicon:palette-select', function (e) {
+        var empty = log.querySelector('.form-help');
+        if (empty) empty.remove();
+        var li = document.createElement('li');
+        var code = document.createElement('code');
+        code.textContent = String(e.detail.value);
+        li.append(code, document.createTextNode(e.detail.query ? ' from "' + e.detail.query + '"' : ' from the full list'));
+        log.prepend(li);
+        while (log.children.length > 5) log.lastElementChild.remove();
+      });
+    }
+  });
+</script>

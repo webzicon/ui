@@ -1,0 +1,601 @@
+<div class="doc-content" data-slug="dropdowns" data-title="Dropdowns">
+  <h1 class="sr-only" tabindex="-1">Dropdowns — Webzicon UI documentation</h1>
+<section id="dropdowns" class="doc-section">
+  <h2 class="doc-section-title">Dropdowns</h2>
+  <p class="doc-requires"><span class="badge badge-blue">Requires webzicon-ui.js</span><span>Needs <code>webzicon-ui.js</code> for <code>data-dropdown</code>.</span></p><p class="doc-package"><span class="badge badge-gray">Package</span><span>In core. Some variants on this page come from <a href="?page=packages#pkg-forms">Advanced form controls</a> (<code>webzicon-forms</code>) and <a href="?page=packages#pkg-patterns">Application patterns</a> (<code>webzicon-patterns</code>). The all-in-one <code>webzicon-ui</code> bundle has everything.</span></p>
+  <p class="doc-section-desc">A dropdown is a trigger that opens a list of values: pick one, the trigger shows it, and the list closes. It is the value-picking cousin of the <a href="?page=menu">action menu</a>, which looks similar but holds commands, so choosing from it does something rather than setting something.</p>
+
+  <div id="dd-choosing" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">Four components open a list, and picking the wrong one is the most common mistake in this part of the library. A <a href="?page=select">select</a> is the default for one value from a short known list: it brings its own keyboard behavior, the operating system's picker on a phone, and a themed list too. This dropdown is for the same job when the select cannot cover it: a trigger that shows more than plain text, or a list with groups, descriptions, icons and dividers in it. A <a href="?page=autocomplete">combobox</a> is for a list long enough that people need to filter it by typing. An <a href="?page=menu">action menu</a> is for commands, not values.</p>
+    <p class="doc-section-desc">The question that separates them is what the control leaves behind. If something is now <em>set</em>, it is one of the first three; if something just <em>happened</em>, it is a menu.</p>
+  </div>
+
+  <div id="dd-basic" class="doc-subsection">
+    <h2 class="doc-subsection-title">Pick one value</h2>
+    <p class="doc-section-desc">A <code>.dropdown</code> wrapper holds a trigger and a menu. The library wires the two together, opens and closes on click, closes on <kbd>Escape</kbd> and on a click outside, and moves through the items with the arrow keys. Typing a letter jumps to the next item that starts with it, as in a native select, and typing on the closed trigger opens the list there. A dropdown fills its container like any other field, and the trigger draws a chevron so it reads as a picker; put your own <code>.chevron</code> icon in the trigger to replace it. The menu renders in the top layer, so it escapes any card or scroll container it sits inside rather than being clipped by it.</p>
+    <p class="doc-section-desc">Mark the current value with <code>aria-selected="true"</code> and the trigger shows it from the start; the <code>.placeholder</code> text is only a hint for when nothing is chosen. Give each item a <code>data-value</code>, and choosing one fires <code>webzicon:dropdown-change</code> with it, which the line below the field answers.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Order status</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack-sm doc-drop-field">
+          <label class="form-label" id="doc-dd-label">Order status</label>
+          <div class="dropdown" data-dropdown id="doc-dd-status">
+            <button type="button" class="dropdown-trigger" id="doc-dd-trigger" aria-labelledby="doc-dd-label doc-dd-trigger">
+              <span class="placeholder">Choose a status</span>
+            </button>
+            <div class="dropdown-menu hidden">
+              <div class="dropdown-items">
+                <div class="dropdown-item" data-value="any">Any status</div>
+                <div class="dropdown-item" data-value="paid" aria-selected="true">Paid</div>
+                <div class="dropdown-item" data-value="shipped">Shipped</div>
+                <div class="dropdown-item" data-value="invoiced">Invoiced</div>
+                <div class="dropdown-item" data-value="refunded">Refunded</div>
+              </div>
+            </div>
+          </div>
+          <p class="form-help" style="margin:0;" role="status" id="doc-dd-status-said">Showing 2 paid orders.</p>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack-sm doc-drop-field"&gt;
+  &lt;label class="form-label" id="doc-dd-label"&gt;Order status&lt;/label&gt;
+  &lt;div class="dropdown" data-dropdown id="doc-dd-status"&gt;
+    &lt;button type="button" class="dropdown-trigger" id="doc-dd-trigger" aria-labelledby="doc-dd-label doc-dd-trigger"&gt;
+      &lt;span class="placeholder"&gt;Choose a status&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;div class="dropdown-menu hidden"&gt;
+      &lt;div class="dropdown-items"&gt;
+        &lt;div class="dropdown-item" data-value="any"&gt;Any status&lt;/div&gt;
+        &lt;div class="dropdown-item" data-value="paid" aria-selected="true"&gt;Paid&lt;/div&gt;
+        &lt;div class="dropdown-item" data-value="shipped"&gt;Shipped&lt;/div&gt;
+        &lt;div class="dropdown-item" data-value="invoiced"&gt;Invoiced&lt;/div&gt;
+        &lt;div class="dropdown-item" data-value="refunded"&gt;Refunded&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="form-help" style="margin:0;" role="status" id="doc-dd-status-said"&gt;Showing 2 paid orders.&lt;/p&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+var status = document.getElementById('doc-dd-status');
+var statusSaid = document.getElementById('doc-dd-status-said');
+if (status &amp;&amp; statusSaid) {
+  status.addEventListener('webzicon:dropdown-change', function (e) {
+    var n = counts[e.detail.value];
+    statusSaid.textContent = e.detail.value === 'any'
+      ? 'Showing all ' + n + ' orders.'
+      : 'Showing ' + n + ' ' + e.detail.label.toLowerCase() + ' order' + (n === 1 ? '' : 's') + '.';
+  });
+}
+var assign = document.getElementById('doc-dd-assign');
+var assignSaid = document.getElementById('doc-dd-assign-said');
+if (assign &amp;&amp; assignSaid) {
+  assign.addEventListener('webzicon:dropdown-change', function (e) {
+    assignSaid.textContent = 'WZ-2026-0047 assigned to ' + e.detail.label + '.';
+  });
+}
+/* the trigger has no .placeholder, so the page draws the choice itself */
+var color = document.getElementById('doc-dd-color');
+if (color) {
+  color.addEventListener('webzicon:dropdown-change', function (e) {
+    document.getElementById('doc-dd-color-swatch').className = 'swatch tint-' + e.detail.value;
+    document.getElementById('doc-dd-color-name').textContent = e.detail.label;
+  });
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="dd-rich" class="doc-subsection">
+    <h2 class="doc-subsection-title">Groups, descriptions and dividers</h2>
+    <p class="doc-section-desc">This is the reason to use a dropdown rather than a select: the list can carry structure a native one cannot. Group related options under a label, give an option a second line where the name alone leaves a question, and separate sets with a divider. Use each of those sparingly; a list where every option carries a description is a list nobody scans.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Assign an order</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack-sm doc-drop-field">
+          <label class="form-label" id="doc-dd2-label">Assign WZ-2026-0047 to</label>
+          <div class="dropdown" data-dropdown id="doc-dd-assign">
+            <button type="button" class="dropdown-trigger" id="doc-dd2-trigger" aria-labelledby="doc-dd2-label doc-dd2-trigger">
+              <span class="placeholder">Choose a person</span>
+            </button>
+            <div class="dropdown-menu hidden">
+              <div class="dropdown-items">
+                <div class="dropdown-group">
+                  <div class="dropdown-group-label">Northeast region</div>
+                  <div class="dropdown-item" data-value="dana">
+                    <span class="dropdown-item-label">Dana Mitchell</span>
+                    <span class="dropdown-item-description">4 open orders</span>
+                  </div>
+                  <div class="dropdown-item" data-value="kim">
+                    <span class="dropdown-item-label">Kim Lee</span>
+                    <span class="dropdown-item-description">11 open orders</span>
+                  </div>
+                </div>
+                <div class="dropdown-divider"></div>
+                <div class="dropdown-group">
+                  <div class="dropdown-group-label">West region</div>
+                  <div class="dropdown-item" data-value="owen">
+                    <span class="dropdown-item-label">Owen Walsh</span>
+                    <span class="dropdown-item-description">2 open orders</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="form-help" style="margin:0;" role="status" id="doc-dd-assign-said">Not assigned yet.</p>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack-sm doc-drop-field"&gt;
+  &lt;label class="form-label" id="doc-dd2-label"&gt;Assign WZ-2026-0047 to&lt;/label&gt;
+  &lt;div class="dropdown" data-dropdown id="doc-dd-assign"&gt;
+    &lt;button type="button" class="dropdown-trigger" id="doc-dd2-trigger" aria-labelledby="doc-dd2-label doc-dd2-trigger"&gt;
+      &lt;span class="placeholder"&gt;Choose a person&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;div class="dropdown-menu hidden"&gt;
+      &lt;div class="dropdown-items"&gt;
+        &lt;div class="dropdown-group"&gt;
+          &lt;div class="dropdown-group-label"&gt;Northeast region&lt;/div&gt;
+          &lt;div class="dropdown-item" data-value="dana"&gt;
+            &lt;span class="dropdown-item-label"&gt;Dana Mitchell&lt;/span&gt;
+            &lt;span class="dropdown-item-description"&gt;4 open orders&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class="dropdown-item" data-value="kim"&gt;
+            &lt;span class="dropdown-item-label"&gt;Kim Lee&lt;/span&gt;
+            &lt;span class="dropdown-item-description"&gt;11 open orders&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="dropdown-divider"&gt;&lt;/div&gt;
+        &lt;div class="dropdown-group"&gt;
+          &lt;div class="dropdown-group-label"&gt;West region&lt;/div&gt;
+          &lt;div class="dropdown-item" data-value="owen"&gt;
+            &lt;span class="dropdown-item-label"&gt;Owen Walsh&lt;/span&gt;
+            &lt;span class="dropdown-item-description"&gt;2 open orders&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="form-help" style="margin:0;" role="status" id="doc-dd-assign-said"&gt;Not assigned yet.&lt;/p&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+if (status &amp;&amp; statusSaid) {
+  status.addEventListener('webzicon:dropdown-change', function (e) {
+    var n = counts[e.detail.value];
+    statusSaid.textContent = e.detail.value === 'any'
+      ? 'Showing all ' + n + ' orders.'
+      : 'Showing ' + n + ' ' + e.detail.label.toLowerCase() + ' order' + (n === 1 ? '' : 's') + '.';
+  });
+}
+var assign = document.getElementById('doc-dd-assign');
+var assignSaid = document.getElementById('doc-dd-assign-said');
+if (assign &amp;&amp; assignSaid) {
+  assign.addEventListener('webzicon:dropdown-change', function (e) {
+    assignSaid.textContent = 'WZ-2026-0047 assigned to ' + e.detail.label + '.';
+  });
+}
+/* the trigger has no .placeholder, so the page draws the choice itself */
+var color = document.getElementById('doc-dd-color');
+if (color) {
+  color.addEventListener('webzicon:dropdown-change', function (e) {
+    document.getElementById('doc-dd-color-swatch').className = 'swatch tint-' + e.detail.value;
+    document.getElementById('doc-dd-color-name').textContent = e.detail.label;
+  });
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="dd-empty" class="doc-subsection">
+    <h2 class="doc-subsection-title">When the list is empty</h2>
+    <p class="doc-section-desc">An empty list still has to say something. A dropdown that opens onto nothing looks broken, so put a <code>.dropdown-empty</code> line in the menu explaining why, and where possible what would put options in it. The list scrolls once it is taller than 14rem; for a list people scan rather than pick from, such as search results, set <code>--dropdown-max-height</code> on the dropdown (32rem shows about a dozen two-line results). The list never grows past 70% of the window's height, so it still fits on a short screen.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">No one to choose</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="stack-sm doc-drop-field">
+          <label class="form-label" id="doc-dd3-label">Reviewer in the Mountain region</label>
+          <div class="dropdown" data-dropdown>
+            <button type="button" class="dropdown-trigger" id="doc-dd3-trigger" aria-labelledby="doc-dd3-label doc-dd3-trigger">
+              <span class="placeholder">Choose a reviewer</span>
+            </button>
+            <div class="dropdown-menu hidden">
+              <div class="dropdown-empty">No reviewers in the Mountain region yet. Add one under Settings, Team.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="stack-sm doc-drop-field"&gt;
+  &lt;label class="form-label" id="doc-dd3-label"&gt;Reviewer in the Mountain region&lt;/label&gt;
+  &lt;div class="dropdown" data-dropdown&gt;
+    &lt;button type="button" class="dropdown-trigger" id="doc-dd3-trigger" aria-labelledby="doc-dd3-label doc-dd3-trigger"&gt;
+      &lt;span class="placeholder"&gt;Choose a reviewer&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;div class="dropdown-menu hidden"&gt;
+      &lt;div class="dropdown-empty"&gt;No reviewers in the Mountain region yet. Add one under Settings, Team.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>const el = document.querySelector('[data-dropdown]');
+WebziconUI.dropdown.select(item);
+WebziconUI.dropdown.open(dropdown);
+WebziconUI.dropdown.close(dropdown, refocus);
+
+el.addEventListener('webzicon:dropdown-change', (event) =&gt; {
+    event.detail.value;
+    event.detail.label;
+    event.detail.item;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="dd-leading" class="doc-subsection">
+    <h2 class="doc-subsection-title">Icons, swatches and search results</h2>
+    <p class="doc-section-desc">A dropdown item can lead with an icon, an <a href="?page=avatar#avatar-icon-tile">icon tile</a> or a color swatch: put it first inside the <code>.dropdown-item</code>, before a <code>.dropdown-item-label</code>, and the item lays it out beside the label. A <code>.swatch</code> takes its color from a <code>.tint-&lt;hue&gt;</code> class, or from <code>--swatch</code> set inline from data.</p>
+    <p class="doc-section-desc">The trigger shows the choice through its <code>.placeholder</code>, which holds text only. When the trigger should show more, such as the chosen swatch beside its name, leave <code>.placeholder</code> out: the library then never writes into the trigger, and you update it from the event, as the Label color field does.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Swatches and icons</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+          <button type="button" class="tab-btn" data-view="js" aria-selected="false">JS</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-drop-row">
+          <div class="stack-sm doc-drop-field">
+            <label class="form-label" id="doc-dd-color-label">Label color</label>
+            <div class="dropdown" data-dropdown id="doc-dd-color">
+              <button type="button" class="dropdown-trigger" id="doc-dd-color-trigger" aria-labelledby="doc-dd-color-label doc-dd-color-trigger">
+                <span class="doc-drop-chosen"><span class="swatch tint-sky" id="doc-dd-color-swatch"></span><span id="doc-dd-color-name">Sky</span></span>
+              </button>
+              <div class="dropdown-menu hidden">
+                <div class="dropdown-items">
+                <div class="dropdown-item" data-value="sky" aria-selected="true"><span class="swatch tint-sky"></span><span class="dropdown-item-label">Sky</span></div>
+                <div class="dropdown-item" data-value="emerald"><span class="swatch tint-emerald"></span><span class="dropdown-item-label">Emerald</span></div>
+                <div class="dropdown-item" data-value="amber"><span class="swatch tint-amber"></span><span class="dropdown-item-label">Amber</span></div>
+                <div class="dropdown-item" data-value="rose"><span class="swatch tint-rose"></span><span class="dropdown-item-label">Rose</span></div>
+                <div class="dropdown-item" data-value="violet"><span class="swatch tint-violet"></span><span class="dropdown-item-label">Violet</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="stack-sm doc-drop-field">
+            <label class="form-label" id="doc-dd-ship-label">Ship with</label>
+            <div class="dropdown" data-dropdown>
+              <button type="button" class="dropdown-trigger" id="doc-dd-ship-trigger" aria-labelledby="doc-dd-ship-label doc-dd-ship-trigger">
+                <span class="placeholder">Choose a carrier</span>
+              </button>
+              <div class="dropdown-menu hidden">
+                <div class="dropdown-items">
+                <div class="dropdown-item" data-value="ground"><span class="icon icon-shipping" aria-hidden="true"></span><span class="dropdown-item-label">Ground</span></div>
+                <div class="dropdown-item" data-value="express"><span class="icon icon-bolt" aria-hidden="true"></span><span class="dropdown-item-label">Express</span></div>
+                <div class="dropdown-item" data-value="pickup"><span class="icon icon-location" aria-hidden="true"></span><span class="dropdown-item-label">Store pickup</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-drop-row"&gt;
+  &lt;div class="stack-sm doc-drop-field"&gt;
+    &lt;label class="form-label" id="doc-dd-color-label"&gt;Label color&lt;/label&gt;
+    &lt;div class="dropdown" data-dropdown id="doc-dd-color"&gt;
+      &lt;button type="button" class="dropdown-trigger" id="doc-dd-color-trigger" aria-labelledby="doc-dd-color-label doc-dd-color-trigger"&gt;
+        &lt;span class="doc-drop-chosen"&gt;&lt;span class="swatch tint-sky" id="doc-dd-color-swatch"&gt;&lt;/span&gt;&lt;span id="doc-dd-color-name"&gt;Sky&lt;/span&gt;&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;div class="dropdown-menu hidden"&gt;
+        &lt;div class="dropdown-items"&gt;
+        &lt;div class="dropdown-item" data-value="sky" aria-selected="true"&gt;&lt;span class="swatch tint-sky"&gt;&lt;/span&gt;&lt;span class="dropdown-item-label"&gt;Sky&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="dropdown-item" data-value="emerald"&gt;&lt;span class="swatch tint-emerald"&gt;&lt;/span&gt;&lt;span class="dropdown-item-label"&gt;Emerald&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="dropdown-item" data-value="amber"&gt;&lt;span class="swatch tint-amber"&gt;&lt;/span&gt;&lt;span class="dropdown-item-label"&gt;Amber&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="dropdown-item" data-value="rose"&gt;&lt;span class="swatch tint-rose"&gt;&lt;/span&gt;&lt;span class="dropdown-item-label"&gt;Rose&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="dropdown-item" data-value="violet"&gt;&lt;span class="swatch tint-violet"&gt;&lt;/span&gt;&lt;span class="dropdown-item-label"&gt;Violet&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="stack-sm doc-drop-field"&gt;
+    &lt;label class="form-label" id="doc-dd-ship-label"&gt;Ship with&lt;/label&gt;
+    &lt;div class="dropdown" data-dropdown&gt;
+      &lt;button type="button" class="dropdown-trigger" id="doc-dd-ship-trigger" aria-labelledby="doc-dd-ship-label doc-dd-ship-trigger"&gt;
+        &lt;span class="placeholder"&gt;Choose a carrier&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;div class="dropdown-menu hidden"&gt;
+        &lt;div class="dropdown-items"&gt;
+        &lt;div class="dropdown-item" data-value="ground"&gt;&lt;span class="icon icon-shipping" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="dropdown-item-label"&gt;Ground&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="dropdown-item" data-value="express"&gt;&lt;span class="icon icon-bolt" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="dropdown-item-label"&gt;Express&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="dropdown-item" data-value="pickup"&gt;&lt;span class="icon icon-location" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="dropdown-item-label"&gt;Store pickup&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><pre data-panel="js" data-code-language="javascript" hidden>// how this example is wired on this page
+if (assign &amp;&amp; assignSaid) {
+  assign.addEventListener('webzicon:dropdown-change', function (e) {
+    assignSaid.textContent = 'WZ-2026-0047 assigned to ' + e.detail.label + '.';
+  });
+}
+/* the trigger has no .placeholder, so the page draws the choice itself */
+var color = document.getElementById('doc-dd-color');
+if (color) {
+  color.addEventListener('webzicon:dropdown-change', function (e) {
+    document.getElementById('doc-dd-color-swatch').className = 'swatch tint-' + e.detail.value;
+    document.getElementById('doc-dd-color-name').textContent = e.detail.label;
+  });
+}</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <p class="doc-section-desc">For a global search, a <code>.search-result</code> holds a <code>.search-result-title</code>, a <code>.search-result-context</code> line saying where the match lives, and a <code>.search-result-snippet</code>. Wrap matched words in <code>&lt;mark&gt;</code> anywhere in the result; marks use the highlight colors in every theme. While results load, or when the search fails, show a <code>.dropdown-status</code> row (add <code>.dropdown-status-error</code> for a failure), styled like the empty row. Below, the three states of a search for "garcia" are held open side by side.</p>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">Search results, held open</span>
+        <div class="tab-nav tab-nav-track doc-example-view" aria-label="Show the example as">
+          <button type="button" class="tab-btn" data-view="preview" aria-selected="true">Preview</button>
+          <button type="button" class="tab-btn" data-view="html" aria-selected="false">HTML</button>
+        </div>
+      </div>
+      <div class="doc-example-preview">
+        <div class="doc-drop-held">
+          <div class="dropdown-menu">
+            <a class="search-result" href="#dd-leading">
+              <span class="search-result-title">Luis <mark>Garcia</mark></span>
+              <span class="search-result-context">Customers · 6 orders</span>
+              <span class="search-result-snippet">Last order WZ-2026-0040, shipped Nov 14.</span>
+            </a>
+            <a class="search-result" href="#dd-leading">
+              <span class="search-result-title"><mark>Garcia</mark> Supply Co.</span>
+              <span class="search-result-context">Customers · Business account</span>
+              <span class="search-result-snippet">Invoice terms, 30 days. Contact: Luis <mark>Garcia</mark>.</span>
+            </a>
+          </div>
+          <div class="dropdown-menu">
+            <div class="dropdown-status"><span class="spinner spinner-sm" aria-hidden="true"></span>Searching…</div>
+          </div>
+          <div class="dropdown-menu">
+            <div class="dropdown-status dropdown-status-error">The search could not be completed.</div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre data-panel="html">&lt;div class="doc-drop-held"&gt;
+  &lt;div class="dropdown-menu"&gt;
+    &lt;a class="search-result" href="#dd-leading"&gt;
+      &lt;span class="search-result-title"&gt;Luis &lt;mark&gt;Garcia&lt;/mark&gt;&lt;/span&gt;
+      &lt;span class="search-result-context"&gt;Customers · 6 orders&lt;/span&gt;
+      &lt;span class="search-result-snippet"&gt;Last order WZ-2026-0040, shipped Nov 14.&lt;/span&gt;
+    &lt;/a&gt;
+    &lt;a class="search-result" href="#dd-leading"&gt;
+      &lt;span class="search-result-title"&gt;&lt;mark&gt;Garcia&lt;/mark&gt; Supply Co.&lt;/span&gt;
+      &lt;span class="search-result-context"&gt;Customers · Business account&lt;/span&gt;
+      &lt;span class="search-result-snippet"&gt;Invoice terms, 30 days. Contact: Luis &lt;mark&gt;Garcia&lt;/mark&gt;.&lt;/span&gt;
+    &lt;/a&gt;
+  &lt;/div&gt;
+  &lt;div class="dropdown-menu"&gt;
+    &lt;div class="dropdown-status"&gt;&lt;span class="spinner spinner-sm" aria-hidden="true"&gt;&lt;/span&gt;Searching…&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="dropdown-menu"&gt;
+    &lt;div class="dropdown-status dropdown-status-error"&gt;The search could not be completed.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+  </div>
+
+  <div id="dd-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Name the trigger with <code>aria-labelledby</code> pointing at the visible label and then at the trigger itself, so its name is "Order status Paid": the field first, then the value you can see. Pointing at the label alone drops the value, which fails WCAG 2.5.3 (Label in Name) because the name no longer contains the text on the button, and someone using voice control could not say what they see. Give the trigger an <code>id</code> for this.</p>
+    <p class="doc-section-desc">The keyboard contract is what people expect from a select: arrows move through the options, <kbd>Enter</kbd> accepts, <kbd>Escape</kbd> closes and returns focus to the trigger. Focus returning to the trigger is the part hand-rolled dropdowns most often miss, and without it a keyboard user is dropped back at the top of the document.</p>
+    <p class="doc-section-desc">Because the menu renders in the top layer it is never clipped, but it is also no longer next to its trigger in the document, which is why the library maintains the relationship with ARIA rather than relying on the markup being adjacent. If you build the list from data, keep the selected item marked with <code>aria-selected="true"</code>, so the trigger shows the current value and the list opens on it; landing on an unmarked list means hunting for what is already chosen.</p>
+    <p class="doc-section-desc">Choosing an item fires <code>webzicon:dropdown-change</code> with its <code>data-value</code> in <code>detail.value</code>, its label in <code>detail.label</code> and the element itself in <code>detail.item</code>; without a <code>data-value</code>, the value is the label. Announce what the choice changed, as the status lines here do, when its effect is somewhere the person is not looking.</p>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    var counts = { any: 6, paid: 2, shipped: 2, invoiced: 1, refunded: 1 };
+    var status = document.getElementById('doc-dd-status');
+    var statusSaid = document.getElementById('doc-dd-status-said');
+    if (status && statusSaid) {
+      status.addEventListener('webzicon:dropdown-change', function (e) {
+        var n = counts[e.detail.value];
+        statusSaid.textContent = e.detail.value === 'any'
+          ? 'Showing all ' + n + ' orders.'
+          : 'Showing ' + n + ' ' + e.detail.label.toLowerCase() + ' order' + (n === 1 ? '' : 's') + '.';
+      });
+    }
+    var assign = document.getElementById('doc-dd-assign');
+    var assignSaid = document.getElementById('doc-dd-assign-said');
+    if (assign && assignSaid) {
+      assign.addEventListener('webzicon:dropdown-change', function (e) {
+        assignSaid.textContent = 'WZ-2026-0047 assigned to ' + e.detail.label + '.';
+      });
+    }
+    /* the trigger has no .placeholder, so the page draws the choice itself */
+    var color = document.getElementById('doc-dd-color');
+    if (color) {
+      color.addEventListener('webzicon:dropdown-change', function (e) {
+        document.getElementById('doc-dd-color-swatch').className = 'swatch tint-' + e.detail.value;
+        document.getElementById('doc-dd-color-name').textContent = e.detail.label;
+      });
+    }
+  });
+</script>
+
+<section id="dropdowns-keyboard" class="doc-section">
+  <h2 class="doc-section-title">Keyboard</h2>
+  <p class="doc-section-desc">These keys work once <code>webzicon-ui.js</code> is loaded. A row marked Browser comes from the native element itself. The <a href="?page=accessibility#a11y-keyboard">Accessibility page</a> lists every component's keys in one place.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Dropdown keys">
+    <table class="doc-prop-table doc-kb-table">
+      <thead><tr><th scope="col">Keys</th><th scope="col" class="desc">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd> <span class="doc-kb-or">or</span> <kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></th><td class="desc">On the trigger, opens the list and focuses the selected option, or the first option when none is selected. A list with a search field focuses the field instead.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">On the trigger, opens the list the same way, or closes it when it is open. <span class="badge badge-gray doc-kb-browser">Browser</span></td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">↓</span><span class="sr-only">Down Arrow</span></kbd></th><td class="desc">Moves focus to the next option and stops at the last one. From the search field, it moves to the first option still shown.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd><span aria-hidden="true">↑</span><span class="sr-only">Up Arrow</span></kbd></th><td class="desc">Moves focus to the previous option and stops at the first one.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Home</kbd></th><td class="desc">Moves focus to the first option.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>End</kbd></th><td class="desc">Moves focus to the last option.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Enter</kbd> <span class="doc-kb-or">or</span> <kbd>Space</kbd></th><td class="desc">Chooses the focused option, shows it on the trigger, closes the list and returns focus to the trigger.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Escape</kbd></th><td class="desc">Closes the list without changing the value and returns focus to the trigger. It does not also close a modal the dropdown sits in.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys"><kbd>Tab</kbd> <span class="doc-kb-or">or</span> <kbd><kbd>Shift</kbd><kbd>Tab</kbd></kbd></th><td class="desc">Closes the list, and focus moves on to the next or previous control on the page.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys">Typing</th><td class="desc">In a list's search field, shows only the options that contain the typed text.</td></tr>
+        <tr><th scope="row" class="doc-kb-keys">Typing</th><td class="desc">In a list with no search field, moves to the next option that starts with the typed letters (type quickly to match more than one letter; the same letter again steps through the options that start with it). On the closed trigger, opens the list at that option.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="dropdowns-classes" class="doc-section">
+  <h2 class="doc-section-title">Classes</h2>
+  <p class="doc-section-desc">Every class from the stylesheet that belongs to this page, read out of the examples across these docs when they were built. A component class goes on the outer element, a part goes inside it, and a modifier goes on the same element as the class it changes.</p>
+  <div class="doc-table-scroll" tabindex="0" role="region" aria-label="Dropdowns classes">
+    <table class="doc-prop-table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col" class="desc">Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>.dropdown</code></td><td>Component</td><td class="desc">Wrapper tying the trigger to its menu.</td></tr>
+        <tr><td><code>.dropdown-menu</code></td><td>Component</td><td class="desc">The panel of choices, rendered in the top layer.</td></tr>
+        <tr><td><code>.dropdown-trigger</code></td><td>Component</td><td class="desc">The control that opens the menu; it carries the current value.</td></tr>
+        <tr><td><code>.dropdown-divider</code></td><td>Part, inside <code>.dropdown</code></td><td class="desc"></td></tr>
+        <tr><td><code>.dropdown-empty</code></td><td>Part, inside <code>.dropdown</code></td><td class="desc"></td></tr>
+        <tr><td><code>.dropdown-group</code></td><td>Part, inside <code>.dropdown</code></td><td class="desc"></td></tr>
+        <tr><td><code>.dropdown-group-label</code></td><td>Part, inside <code>.dropdown</code></td><td class="desc"></td></tr>
+        <tr><td><code>.dropdown-item</code></td><td>Part, inside <code>.dropdown</code></td><td class="desc">One choice.</td></tr>
+        <tr><td><code>.dropdown-item-description</code></td><td>Part, inside <code>.dropdown</code></td><td class="desc"></td></tr>
+        <tr><td><code>.dropdown-item-label</code></td><td>Part, inside <code>.dropdown</code></td><td class="desc"></td></tr>
+        <tr><td><code>.dropdown-items</code></td><td>Part, inside <code>.dropdown</code></td><td class="desc">Scrolling list inside the panel.</td></tr>
+        <tr><td><code>.dropdown-search</code></td><td>Part, inside <code>.dropdown-menu</code></td><td class="desc"></td></tr>
+        <tr><td><code>.dropdown-status</code></td><td>Part, inside <code>.dropdown-menu</code></td><td class="desc"></td></tr>
+        <tr><td><code>.placeholder</code></td><td>Part, inside <code>.dropdown-trigger</code></td><td class="desc">Shown in the trigger until something is chosen.</td></tr>
+        <tr><td><code>.search-result</code></td><td>Part, inside <code>.dropdown-menu</code></td><td class="desc"></td></tr>
+        <tr><td><code>.search-result-context</code></td><td>Part, inside <code>.search-result</code></td><td class="desc"></td></tr>
+        <tr><td><code>.search-result-snippet</code></td><td>Part, inside <code>.search-result</code></td><td class="desc"></td></tr>
+        <tr><td><code>.search-result-title</code></td><td>Part, inside <code>.search-result</code></td><td class="desc"></td></tr>
+        <tr><td><code>.swatch</code></td><td>Part, inside <code>.dropdown</code></td><td class="desc"></td></tr>
+        <tr><td><code>.dropdown-status-error</code></td><td>Modifier, with <code>.dropdown</code></td><td class="desc"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="dropdowns-anatomy" class="doc-section">
+  <h2 class="doc-section-title">Anatomy</h2>
+  <p class="doc-section-desc">The parts this component is built from, read out of the first example on this page when it was built — so it describes the markup the demo above actually runs, not a shape someone wrote down once. Nesting order matters: a part only behaves as described inside the parent shown here.</p>
+  <div class="doc-anatomy">
+      <ul class="anatomy-tree">
+      <li>
+        <div class="anatomy-part">
+          <code>&lt;div class=&quot;dropdown&quot; data-dropdown></code>
+          <span class="anatomy-role">Wrapper tying the trigger to its menu.</span>
+        </div>
+        <ul class="anatomy-tree">
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;button class=&quot;dropdown-trigger&quot;></code>
+            <span class="anatomy-role">The control that opens the menu; it carries the current value.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;span class=&quot;placeholder&quot;></code>
+              <span class="anatomy-role">Shown in the trigger until something is chosen.</span>
+            </div>
+          </li>
+          </ul>
+        </li>
+        <li>
+          <div class="anatomy-part">
+            <code>&lt;div class=&quot;dropdown-menu hidden&quot;></code>
+            <span class="anatomy-role">The panel of choices, rendered in the top layer.</span>
+          </div>
+          <ul class="anatomy-tree">
+          <li>
+            <div class="anatomy-part">
+              <code>&lt;div class=&quot;dropdown-items&quot;></code>
+              <span class="anatomy-role">Scrolling list inside the panel.</span>
+            </div>
+            <ul class="anatomy-tree">
+            <li>
+              <div class="anatomy-part">
+                <code>&lt;div class=&quot;dropdown-item&quot; data-value></code>
+                <span class="anatomy-count">×5</span>
+                <span class="anatomy-role">One choice.</span>
+              </div>
+            </li>
+            </ul>
+          </li>
+          </ul>
+        </li>
+        </ul>
+      </li>
+      </ul>
+  </div>
+</section>
+<section id="dropdowns-js-api" class="doc-section">
+  <h2 class="doc-section-title">JavaScript reference</h2>
+  <p class="doc-section-desc">Read out of <code>webzicon-ui.js</code> when these pages are built, so it cannot fall out of step with the code. It lists the attributes the component reads, the state it writes back, everything you can call from script, and the events it fires along with what each one carries.</p>
+  <div id="dropdowns-js-dropdown" class="doc-subsection">
+    <h2 class="doc-subsection-title"><code>WebziconUI.dropdown</code></h2>
+    <div class="doc-example">
+      <div class="doc-example-header">
+        <span class="doc-example-title">From script</span>
+      </div>
+      <div class="doc-example-code visible"><pre data-code-language="javascript" data-sample="keep">// initialized automatically on DOMContentLoaded
+const el = document.querySelector('[data-dropdown]');
+
+// call it yourself — after adding markup, or to drive it
+WebziconUI.dropdown.select(item);
+WebziconUI.dropdown.open(dropdown);
+WebziconUI.dropdown.close(dropdown, refocus);
+
+el.addEventListener('webzicon:dropdown-change', (event) => {
+    event.detail.value;
+    event.detail.label;
+    event.detail.item;
+});</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+    </div>
+    <table class="doc-prop-table">
+      <thead><tr><th>Attribute</th><th>Kind</th><th class="desc">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>data-dropdown</code></td><td>Option</td><td class="desc">Marks the wrapper as a dropdown so the trigger and menu are wired together.</td></tr>
+        <tr><td><code>data-value</code></td><td>Option</td><td class="desc">The value an item stands for when it differs from its text: a menu item's choice (such as a text size), a tree item, a filter chip, or a rating's current score.</td></tr>
+        <tr><td><code>data-placement</code></td><td>State</td><td class="desc">Written by the library — style or assert against it.</td></tr>
+      </tbody>
+    </table>
+    <table class="doc-prop-table">
+      <thead><tr><th>Event</th><th>event.detail</th><th class="desc">When it fires</th></tr></thead>
+      <tbody>
+        <tr><td><code>webzicon:dropdown-change</code></td><td><code>value</code>, <code>label</code>, <code>item</code></td><td class="desc">An option was chosen from a dropdown list.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/dropdowns.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Dropdowns&amp;body=Page%3A%20Dropdowns%20(%3Fpage%3Ddropdowns)%0ASource%3A%20docs%2Fsrc%2Fpages%2Fdropdowns.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=drag-and-drop">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Drag and Drop</span>
+      <span class="doc-pager-group">Actions</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=toolbar">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Toolbar</span>
+      <span class="doc-pager-group">Actions</span>
+    </a>
+</nav>
+</div>

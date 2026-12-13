@@ -1,0 +1,165 @@
+<div class="doc-content" data-slug="theme-generator" data-title="Theme Generator">
+  <h1 class="sr-only" tabindex="-1">Theme Generator — Webzicon UI documentation</h1>
+<section id="theme-generator" class="doc-section">
+  <h2 class="doc-section-title">Theme Generator</h2>
+  <p class="doc-section-desc">Six built-in accents cover a lot of services, but not the one whose brand color was decided years ago by somebody else. This page takes that color and derives a conforming accent from it, the primary, its hover and ring, the soft tint and the two text roles, for all three themes at once, and shows the contrast each pair reaches before you copy anything.</p>
+  <p class="doc-section-desc">The measuring is the point. Anyone can tint a button with a brand color; the question is whether the result still carries white text at 4.5:1, whether the soft tint can hold its own text, and whether any of it survives high contrast. Those pairs fail silently in review and get caught in an audit, so the generator solves for them directly: each role moves along its lightness until the pair it is used in clears the target, which keeps it as close to the brand color as the requirement allows.</p>
+
+  <div id="tg-build" class="doc-subsection">
+    <h2 class="doc-subsection-title">Build one</h2>
+    <p class="doc-section-desc">Type or paste the brand color, or choose one of the quick picks, and name the accent. The preview is the real theme on a box of its own with your accent on top, so the documentation around it keeps the accent you chose in the header. Try Sunflower or Cyan to see the warning the generator gives when a color has to change a lot to conform.</p>
+    <div class="doc-example">
+      <div class="doc-example-header" data-no-source><span class="doc-example-title">Try it: derive an accent from a brand color</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-gen-layout" data-theme-generator>
+          <div class="stack doc-gen-controls">
+            <div class="doc-gen-grid">
+              <div class="form-group">
+                <label class="form-label" for="tg-color">Brand color</label>
+                <div class="color-picker" data-color-picker data-color-label="Choose the brand color">
+                  <input type="text" id="tg-color" class="form-input" value="#7c3aed" data-gen-color spellcheck="false" autocomplete="off" aria-describedby="tg-color-error">
+                </div>
+                <p class="form-error" id="tg-color-error" data-gen-color-error></p>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tg-name">Accent name</label>
+                <input type="text" id="tg-name" class="form-input" value="iris" data-gen-name spellcheck="false" autocomplete="off" aria-describedby="tg-name-help tg-name-warning tg-name-error">
+                <p class="form-help" id="tg-name-help">Becomes <code>data-accent</code>: lowercase letters, digits and hyphens.</p>
+                <p class="form-help text-warning" id="tg-name-warning" data-gen-name-warning aria-live="polite"></p>
+                <p class="form-error" id="tg-name-error" data-gen-name-error></p>
+              </div>
+            </div>
+
+            <div class="doc-gen-picks" role="group" aria-label="Quick picks">
+              <span class="doc-gen-picks-label">Quick picks</span>
+              <button type="button" class="doc-gen-swatch" data-gen-pick="#7c3aed" data-gen-name="iris"><span class="doc-gen-pick-dot" aria-hidden="true"></span>Iris</button>
+              <button type="button" class="doc-gen-swatch" data-gen-pick="#0f766e" data-gen-name="harbor"><span class="doc-gen-pick-dot" aria-hidden="true"></span>Harbor</button>
+              <button type="button" class="doc-gen-swatch" data-gen-pick="#c2410c" data-gen-name="clay"><span class="doc-gen-pick-dot" aria-hidden="true"></span>Clay</button>
+              <button type="button" class="doc-gen-swatch" data-gen-pick="#be185d" data-gen-name="berry"><span class="doc-gen-pick-dot" aria-hidden="true"></span>Berry</button>
+              <button type="button" class="doc-gen-swatch" data-gen-pick="#facc15" data-gen-name="sunflower"><span class="doc-gen-pick-dot" aria-hidden="true"></span>Sunflower</button>
+              <button type="button" class="doc-gen-swatch" data-gen-pick="#22d3ee" data-gen-name="cyan"><span class="doc-gen-pick-dot" aria-hidden="true"></span>Cyan</button>
+            </div>
+
+            <div class="form-group doc-gen-mode">
+              <span class="form-label" id="tg-mode-label">Preview in</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="tg-mode-label">
+                <label class="segmented-option"><input type="radio" name="tg-mode" value="light" data-gen-mode checked><span class="segmented-label">Light</span></label>
+                <label class="segmented-option"><input type="radio" name="tg-mode" value="dark" data-gen-mode><span class="segmented-label">Dark</span></label>
+                <label class="segmented-option"><input type="radio" name="tg-mode" value="high-contrast" data-gen-mode><span class="segmented-label">High contrast</span></label>
+              </div>
+            </div>
+
+            <div class="alert alert-warning hidden" data-gen-warning role="status">
+              <div data-gen-drift></div>
+            </div>
+
+            <div class="doc-gen-preview" data-gen-preview>
+              <div class="stack-sm">
+                <nav class="pill-nav" aria-label="Orders, in the preview" id="doc-gen-pills">
+                  <button type="button" class="pill-btn" aria-current="true">Open</button>
+                  <button type="button" class="pill-btn">Shipped</button>
+                  <button type="button" class="pill-btn">Returns</button>
+                </nav>
+                <p class="doc-gen-line"><a href="#tg-build">Order WZ-2026-0041</a> for Thomas Brennan is invoiced at $1,284.00.</p>
+                <div class="form-group">
+                  <label class="form-label" for="tg-demo-field">Payment reference</label>
+                  <input type="text" id="tg-demo-field" class="form-input" placeholder="Click here to see the focus ring">
+                </div>
+                <div class="cluster">
+                  <button type="button" class="btn btn-primary">Record payment</button>
+                  <button type="button" class="btn btn-outline-primary">Print invoice</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="stack-sm" data-gen-checks></div>
+          </div>
+
+          <div class="form-group doc-gen-code">
+            <div class="doc-gen-code-head">
+              <span class="form-label" id="tg-output-label">The CSS, for all three themes</span>
+              <button type="button" class="btn btn-outline btn-sm" data-copy-target="#tg-output">Copy CSS</button>
+            </div>
+            <!-- Not a <label for>: that must reference a form control, and this
+                 is a <pre>. It is focusable because a long selector makes it
+                 scroll sideways, and a region only a pointer can scroll is
+                 out of reach for the keyboard. -->
+            <pre id="tg-output" class="doc-gen-output" data-gen-output
+                 tabindex="0" aria-labelledby="tg-output-label"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-pair">
+    <div id="tg-using" class="doc-subsection">
+      <h2 class="doc-subsection-title">Using what it gives you</h2>
+      <p class="doc-section-desc">Paste the block into your own stylesheet, after <code>webzicon-ui.css</code>, and set <code>data-accent</code> to the name you chose. It is ordinary CSS against the same seven custom properties the built-in accents use, so a generated accent and a built-in one are the same kind of thing, and <code>WebziconTheme.setAccent</code> remembers yours the way it remembers the others.</p>
+      <p class="doc-section-desc">The light block carries a <code>:where(…)</code> guard, and it matters. An accent selector and a theme selector have the same specificity, so without the guard the light block would win inside the dark theme only because it comes later in the file. Keep the guard if you move the code around.</p>
+      <div class="doc-example">
+        <div class="doc-example-header">
+        <span class="doc-example-title">Wiring it up</span>
+      </div>
+        <div class="doc-example-code visible"><pre data-sample="keep">&lt;link rel="stylesheet" href="webzicon-ui.css"&gt;
+&lt;link rel="stylesheet" href="brand-accent.css"&gt;   &lt;!-- the generated block --&gt;
+&lt;script src="theme.js"&gt;&lt;/script&gt;
+
+&lt;html data-accent="harbor"&gt;</pre><button type="button" class="doc-copy copy-btn" aria-label="Copy code" data-tooltip-title="Copy code" data-tooltip="Puts this sample on the clipboard"><svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" /></svg><svg class="copy-check" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button></div>
+      </div>
+      <div class="doc-callout doc-callout-info">
+        <div>Generate the accent once and commit the result. Deriving it in the browser on every load would ship this color math to every visitor to compute a value that never changes, and would put the look of the interface behind a script that might not run.</div>
+      </div>
+    </div>
+
+    <div id="tg-limits" class="doc-subsection">
+      <h2 class="doc-subsection-title">What it will not do</h2>
+      <p class="doc-section-desc">It changes the accent, not the theme. Surfaces, text, borders and the status colors stay as the theme defines them, on purpose: those are the tokens that keep the interface readable, and letting a brand color reach into them is how a design system becomes unreadable one well-meant override at a time. If you need different surfaces, write a full <code>[data-theme]</code> block against the semantic tokens instead of stretching an accent to cover it.</p>
+      <p class="doc-section-desc">It also cannot make a light color dark without changing it. A bright yellow darkened until white text sits on it at 4.5:1 is an olive, and a pure cyan becomes a teal: conforming, but no longer the color anybody asked for. The generator warns when it has had to move that far, because a drift like that is obvious once pointed out and invisible until then. The usual answer is to keep the bright color for decoration and pick a deeper relative of it for the accent.</p>
+      <p class="doc-section-desc">Finally, the ratios shown are the ones the generator can compute: text against its own background, at the sizes the library uses. They are necessary, not sufficient. Check the result in place, in all three themes, before calling it done.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* the demo pills: a click moves the current mark */
+    ['doc-gen-pills'].forEach(function (id) {
+      var nav = document.getElementById(id);
+      if (!nav) return;
+      nav.addEventListener('click', function (e) {
+        var btn = e.target.closest('.pill-btn');
+        if (!btn) return;
+        nav.querySelectorAll('.pill-btn').forEach(function (b) {
+          if (b === btn) b.setAttribute('aria-current', 'true');
+          else b.removeAttribute('aria-current');
+        });
+      });
+    });
+  });
+</script>
+
+
+
+
+<div class="doc-page-actions">
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/edit/main/docs/src/pages/theme-generator.html" rel="noopener">
+    Edit this page
+  </a>
+  <a class="doc-page-action" href="https://github.com/webzicon/ui/issues/new?labels=documentation&amp;title=Docs%3A%20Theme%20Generator&amp;body=Page%3A%20Theme%20Generator%20(%3Fpage%3Dtheme-generator)%0ASource%3A%20docs%2Fsrc%2Fpages%2Ftheme-generator.html%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A" rel="noopener">
+    Report a problem with this page
+  </a>
+</div>
+<nav class="doc-pager" aria-label="Documentation pages">
+    <a class="doc-pager-link doc-pager-prev" rel="prev" href="?page=themes">
+      <span class="doc-pager-dir">Previous</span>
+      <span class="doc-pager-title">Themes</span>
+      <span class="doc-pager-group">Theming &amp; Customization</span>
+    </a>
+    <a class="doc-pager-link doc-pager-next" rel="next" href="?page=styles">
+      <span class="doc-pager-dir">Next</span>
+      <span class="doc-pager-title">Styles</span>
+      <span class="doc-pager-group">Theming &amp; Customization</span>
+    </a>
+</nav>
+</div>

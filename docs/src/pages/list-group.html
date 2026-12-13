@@ -1,0 +1,224 @@
+<section id="list-group" class="doc-section">
+  <h2 class="doc-section-title">List Group</h2>
+  <p class="doc-section-desc">A stack of rows, usually each one a way through to somewhere else: a queue of orders, an index of settings, a set of reports. The whole row is the target rather than just the words in it, which matters more than it sounds. A link the width of its text is a small target on a phone and a hard one for anyone whose pointing is imprecise.</p>
+
+  <div class="doc-example">
+    <div class="doc-example-header"><span class="doc-example-title">Order Desk: open orders</span></div>
+    <div class="doc-example-preview">
+      <div class="doc-lg-scene">
+        <nav aria-label="Open orders">
+          <ul class="list-group" id="doc-lg-queue">
+            <li><a class="list-group-item" href="#lg-order" data-order="0041"><span><span class="list-group-title">WZ-2026-0041 · Leila Ahmed</span><span class="list-group-desc">Southwest · 2 items</span></span><span class="list-group-end"><span class="badge badge-orange badge-sm">Rush</span>$84.00</span></a></li>
+            <li><a class="list-group-item" href="#lg-order" data-order="0042" aria-current="page"><span><span class="list-group-title">WZ-2026-0042 · Daniel Bishop</span><span class="list-group-desc">Northeast · 3 items</span></span><span class="list-group-end"><span class="badge badge-orange badge-sm">Rush</span>$129.50</span></a></li>
+            <li><a class="list-group-item" href="#lg-order" data-order="0044"><span><span class="list-group-title">WZ-2026-0044 · Rosa Delgado</span><span class="list-group-desc">Central · 5 items</span></span><span class="list-group-end">$212.00</span></a></li>
+            <li><a class="list-group-item" href="#lg-order" data-order="0045"><span><span class="list-group-title">WZ-2026-0045 · Kate Evans</span><span class="list-group-desc">Northeast · 1 item</span></span><span class="list-group-end">$58.75</span></a></li>
+            <li><a class="list-group-item" href="#lg-order" data-order="0048"><span><span class="list-group-title">WZ-2026-0048 · Kate Evans</span><span class="list-group-desc">Central · 4 items</span></span><span class="list-group-end"><span class="badge badge-orange badge-sm">Rush</span>$150.00</span></a></li>
+          </ul>
+        </nav>
+        <article class="card doc-lg-order" id="lg-order" aria-labelledby="doc-lg-order-title">
+          <div class="card-header">
+            <h3 class="card-title" id="doc-lg-order-title">WZ-2026-0042</h3>
+            <span class="badge badge-orange" id="doc-lg-order-rush">Rush</span>
+          </div>
+          <div class="card-body">
+            <dl class="kv-tiles" id="doc-lg-order-facts">
+              <div class="kv-tile"><dt>Customer</dt><dd data-field="customer">Daniel Bishop</dd></div>
+              <div class="kv-tile"><dt>Region</dt><dd data-field="region">Northeast</dd></div>
+              <div class="kv-tile"><dt>Items</dt><dd data-field="items">3</dd></div>
+              <div class="kv-tile"><dt>Total</dt><dd data-field="total">$129.50</dd></div>
+              <div class="kv-tile"><dt>Carrier</dt><dd data-field="carrier">FedEx 2Day</dd></div>
+              <div class="kv-tile"><dt>Ship by</dt><dd data-field="ship">11/28/2026</dd></div>
+              <div class="kv-tile"><dt>Packer</dt><dd data-field="packer">Kim Lee</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="doc-example-code"><pre></pre></div>
+  </div>
+
+  <div id="list-group-when" class="doc-subsection">
+    <h2 class="doc-subsection-title">When to use</h2>
+    <p class="doc-section-desc">A list group is for going somewhere. Use <a href="#lg-rows"><code>.list-rows</code></a> on this page when each row is a record with several facts and controls of its own, a <a href="summary-list.html">summary list</a> for reading the facts about one thing, and a <a href="tables.html">table</a> for comparing the same facts across many. The test is what a row does when pressed: if every row navigates, this is the right component; if some rows are values and others are actions, it is probably a summary list with actions.</p>
+    <p class="doc-section-desc">For the navigation of the whole app, use the <a href="sidebar.html">sidebar</a>, which brings the landmark, the sections and the current-page marking with it. A list group with a <code>&lt;nav&gt;</code> around it suits a smaller job inside one part of the app, such as the queue above.</p>
+    <div class="doc-callout doc-callout-info">
+      <div>Keep one link per row. Two links in a row means the row is no longer one target, and someone aiming at the middle of it gets whichever happened to be under the pointer. That is the failure this component exists to avoid. When a row needs its own controls, it is a <a href="#lg-rows">list row</a>.</div>
+    </div>
+  </div>
+
+  <div id="lg-current" class="doc-subsection">
+    <h2 class="doc-subsection-title">The current item</h2>
+    <p class="doc-section-desc">When the list sits beside the item it opened, as Order Desk's queue sits beside the open order, mark that item with <code>aria-current="page"</code>. It takes a soft tint and a bar on its leading edge, the same mark a selected <a href="#lg-rows">list row</a> gets, and screen readers announce it as current. Use <code>"page"</code> when each row has an address of its own, and <code>"true"</code> when choosing a row only changes the panel beside it.</p>
+    <p class="doc-section-desc">The queue above is wrapped in a <code>&lt;nav&gt;</code> with a label, because it is how people move from order to order in this part of the app. A set of links that is just part of the content, such as the settings index below, needs no landmark; a page full of unlabeled <code>&lt;nav&gt;</code> regions is harder to move around, not easier.</p>
+    <p class="doc-section-desc">The <code>.list-group-end</code> after the text holds what people scan down the list for: a badge, a count, an amount or a time. It never shrinks, and the text beside it wraps instead.</p>
+  </div>
+
+  <div id="lg-hub" class="doc-subsection">
+    <h2 class="doc-subsection-title">Icons, descriptions and a chevron</h2>
+    <p class="doc-section-desc">Each item is one anchor holding a title and, where it helps, a <code>.list-group-desc</code>. The description earns its place when the title alone leaves a real question: "Shipping" is clear, "Setup" is not. Where every row would need explaining, the titles are the thing to fix.</p>
+    <p class="doc-section-desc">A leading <code>.list-group-icon</code> helps the eye find a known row in a list someone visits often. It is decoration, <code>aria-hidden</code>, with the title carrying the meaning, and it goes on every row or none; one row with an icon and three without reads as a mistake. Add <code>.list-group-chevron</code> to the list to draw a chevron at the end of each linked row, which says the row leads to another page. It slides a little on hover and turns around in a right-to-left page.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Preview — Order Desk settings and reports</span></div>
+      <div class="doc-example-preview">
+        <div class="doc-lg-hubs">
+          <section aria-labelledby="doc-lg-settings">
+            <h3 class="doc-lg-hub-title" id="doc-lg-settings">Settings</h3>
+            <ul class="list-group list-group-chevron">
+              <li><a class="list-group-item" href="#lg-hub"><span class="list-group-icon icon icon-users" aria-hidden="true"></span><span><span class="list-group-title">Customers</span><span class="list-group-desc">Accounts, addresses and payment terms</span></span></a></li>
+              <li><a class="list-group-item" href="#lg-hub"><span class="list-group-icon icon icon-package" aria-hidden="true"></span><span><span class="list-group-title">Products</span><span class="list-group-desc">Catalog, prices and stock</span></span></a></li>
+              <li><a class="list-group-item" href="#lg-hub"><span class="list-group-icon icon icon-shipping" aria-hidden="true"></span><span><span class="list-group-title">Shipping</span><span class="list-group-desc">Carriers, regions and rates</span></span></a></li>
+              <li><a class="list-group-item" href="#lg-hub"><span class="list-group-icon icon icon-money" aria-hidden="true"></span><span><span class="list-group-title">Billing</span><span class="list-group-desc">Invoices and cost centers</span></span></a></li>
+            </ul>
+          </section>
+          <section aria-labelledby="doc-lg-reports">
+            <h3 class="doc-lg-hub-title" id="doc-lg-reports">Reports</h3>
+            <ul class="list-group list-group-chevron">
+              <li><a class="list-group-item" href="#lg-hub"><span><span class="list-group-title">Orders by region</span></span><span class="list-group-end">Updated 9:40 AM</span></a></li>
+              <li><a class="list-group-item" href="#lg-hub"><span><span class="list-group-title">Late shipments</span></span><span class="list-group-end"><span class="badge badge-red badge-sm">3</span></span></a></li>
+              <li><a class="list-group-item" href="#lg-hub"><span><span class="list-group-title">Returns</span></span><span class="list-group-end">This week</span></a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="lg-plain" class="doc-subsection">
+    <h2 class="doc-subsection-title">Rows that are not links, and a list inside a card</h2>
+    <p class="doc-section-desc">Put <code>.list-group-item</code> on the <code>&lt;li&gt;</code> itself when a row is content rather than a way somewhere, such as a feed of what people did. A plain row does not highlight on hover, since there is nothing to press; only an anchor, a button or a label does. A <code>&lt;button class="list-group-item"&gt;</code> fills its row the way an anchor does, for a row that acts on the page instead of leaving it.</p>
+    <p class="doc-section-desc">Inside a card or a panel that already draws its own edge, add <code>.list-group-flush</code>. It drops the list's border, corners and fill so the rows meet the card's edges, with the dividers between them kept.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Preview</span></div>
+      <div class="doc-example-preview">
+        <div class="card doc-lg-card">
+          <div class="card-header"><h3 class="card-title">Recent activity</h3></div>
+          <ul class="list-group list-group-flush" aria-label="Recent activity">
+            <li class="list-group-item"><span class="avatar avatar-sm" aria-hidden="true">DM<img src="/images/people/dana-mitchell.webp" alt=""></span><span><span class="list-group-title">Dana Mitchell shipped WZ-2026-0043</span><span class="list-group-desc">Sana Chowdhury · UPS Ground</span></span><span class="list-group-end">12 min ago</span></li>
+            <li class="list-group-item"><span class="avatar avatar-sm" aria-hidden="true">KL<img src="/images/people/kim-lee.webp" alt=""></span><span><span class="list-group-title">Kim Lee started packing WZ-2026-0042</span><span class="list-group-desc">Daniel Bishop · 3 items</span></span><span class="list-group-end">40 min ago</span></li>
+            <li class="list-group-item"><span class="avatar avatar-sm" aria-hidden="true">TB</span><span><span class="list-group-title">Thomas Brennan put WZ-2026-0044 on hold</span><span class="list-group-desc">Rosa Delgado · waiting on stock</span></span><span class="list-group-end">2 h ago</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="lg-rows" class="doc-subsection">
+    <h2 class="doc-subsection-title">Rows with details and controls</h2>
+    <p class="doc-section-desc">A list group assumes each row is one link. When a row is a record with several facts and its own controls, such as an order with its customer, region, total, ship-by date and a status select, use <code>.list-rows</code> with <code>.list-row</code> items instead. Each row has a <code>.list-row-main</code> holding a <code>.list-row-title</code> and a <code>.list-row-meta</code> line of small facts that wraps as needed, and a <code>.list-row-end</code> for the trailing controls, which never shrink.</p>
+    <p class="doc-section-desc">The title always keeps at least 12rem. On a list narrower than that leaves room for, such as on a phone, the controls move to a line of their own under the text instead of squeezing the title down to a few letters. A leading status dot lines up with the title rather than the middle of the row.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Preview</span></div>
+      <div class="doc-example-preview">
+        <ul class="list-rows doc-lg-rows">
+          <li class="list-row">
+            <span class="status-dot dot-red" aria-hidden="true"></span>
+            <div class="list-row-main">
+              <span class="list-row-title">WZ-2026-0044 · Rosa Delgado</span>
+              <span class="list-row-meta"><a href="#lg-rows">Rosa Delgado</a><span>Central</span><span>5 items</span><span>$212.00</span><span>Ship by 12/01</span></span>
+            </div>
+            <div class="list-row-end">
+              <label class="sr-only" for="lg-status-1">Status of WZ-2026-0044</label>
+              <select class="form-select form-select-sm" id="lg-status-1" style="inline-size:7rem;"><option>Open</option><option selected>On hold</option><option>Packing</option><option>Shipped</option></select>
+            </div>
+          </li>
+          <li class="list-row">
+            <span class="status-dot dot-sky" aria-hidden="true"></span>
+            <div class="list-row-main">
+              <span class="list-row-title">WZ-2026-0042 · Daniel Bishop</span>
+              <span class="list-row-meta"><a href="#lg-rows">Daniel Bishop</a><span>Northeast</span><span>3 items</span><span>$129.50</span><span>Ship by 11/28</span></span>
+            </div>
+            <div class="list-row-end">
+              <label class="sr-only" for="lg-status-2">Status of WZ-2026-0042</label>
+              <select class="form-select form-select-sm" id="lg-status-2" style="inline-size:7rem;"><option>Open</option><option>On hold</option><option selected>Packing</option><option>Shipped</option></select>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+    <p class="doc-section-desc">A row can also be one link or one toggle, the way a card can. Add <code>.list-row-interactive</code> to the row and put a <code>.stretched-link</code> in its title: a link when the row leads somewhere, or a <code>&lt;button aria-pressed&gt;</code> when clicking it selects the row, such as choosing the document whose preview a panel shows. The row highlights on hover and shows a focus ring when its title has keyboard focus. A pressed row gets a tint and a bar on its leading edge. The controls in <code>.list-row-end</code> sit above the surface and keep their own clicks and focus. Add <code>.reveal-host</code> to the row and <code>.reveal</code> to the end, and those controls appear on hover, as they do on cards.</p>
+    <div class="doc-example">
+      <div class="doc-example-header"><span class="doc-example-title">Preview — click a row to select it</span></div>
+      <div class="doc-example-preview">
+        <ul class="list-rows doc-lg-rows" data-doc-select>
+          <li class="list-row list-row-interactive reveal-host">
+            <span class="icon icon-document" aria-hidden="true"></span>
+            <div class="list-row-main">
+              <span class="list-row-title truncate"><button type="button" class="stretched-link" aria-pressed="true">Packing slip</button></span>
+              <span class="list-row-meta"><span>PDF template</span><span>48 KB</span></span>
+            </div>
+            <div class="list-row-end reveal">
+              <button type="button" class="btn-icon btn-sm" aria-label="Edit Packing slip" data-tooltip-title="Edit"><span class="icon icon-edit" aria-hidden="true"></span></button>
+              <button type="button" class="btn-icon btn-sm" aria-label="Delete Packing slip" data-tooltip-title="Delete"><span class="icon icon-delete" aria-hidden="true"></span></button>
+            </div>
+          </li>
+          <li class="list-row list-row-interactive reveal-host">
+            <span class="icon icon-document" aria-hidden="true"></span>
+            <div class="list-row-main">
+              <span class="list-row-title truncate"><button type="button" class="stretched-link" aria-pressed="false">Return policy</button></span>
+              <span class="list-row-meta"><span>Markdown</span><span>6 KB</span></span>
+            </div>
+            <div class="list-row-end reveal">
+              <button type="button" class="btn-icon btn-sm" aria-label="Edit Return policy" data-tooltip-title="Edit"><span class="icon icon-edit" aria-hidden="true"></span></button>
+              <button type="button" class="btn-icon btn-sm" aria-label="Delete Return policy" data-tooltip-title="Delete"><span class="icon icon-delete" aria-hidden="true"></span></button>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="doc-example-code"><pre></pre></div>
+    </div>
+  </div>
+
+  <div id="lg-a11y" class="doc-subsection">
+    <h2 class="doc-subsection-title">Accessibility</h2>
+    <p class="doc-section-desc">Write the list as a <code>&lt;ul&gt;</code> with the anchor inside each <code>&lt;li&gt;</code>, so a screen reader announces "list, 5 items" and someone can tell how long it is before going through it. Each row is a real anchor, so it is in the tab order, takes a visible focus ring across the whole row, and works with middle-click and open-in-new-tab like any other link. That is the argument for an anchor over a clickable div, and it is why the component is built this way.</p>
+    <p class="doc-section-desc">The accessible name of each row is everything inside the anchor read together: the title, the description, then the end. That reads well when each part is a few words and badly when the description is a sentence with its own punctuation, so keep them short. Someone listing the links on the page hears these names in a row, which is a good test of whether the titles are distinct enough to tell apart. The chevron and the icons are drawn or hidden, so they add nothing to the name.</p>
+  </div>
+</section>
+
+<script>
+  WebziconDocs.ready(function () {
+    /* the queue: in an app each row is a link to its order's page; here
+       choosing one moves the current mark and refills the panel */
+    var orders = {
+      '0041': { customer: 'Leila Ahmed', region: 'Southwest', items: '2', total: '$84.00', carrier: 'UPS Ground', ship: '11/28/2026', packer: 'Dana Mitchell', rush: true },
+      '0042': { customer: 'Daniel Bishop', region: 'Northeast', items: '3', total: '$129.50', carrier: 'FedEx 2Day', ship: '11/28/2026', packer: 'Kim Lee', rush: true },
+      '0044': { customer: 'Rosa Delgado', region: 'Central', items: '5', total: '$212.00', carrier: 'UPS Ground', ship: '12/01/2026', packer: 'Maria Alvarez', rush: false },
+      '0045': { customer: 'Kate Evans', region: 'Northeast', items: '1', total: '$58.75', carrier: 'USPS Priority', ship: '12/02/2026', packer: 'Owen Walsh', rush: false },
+      '0048': { customer: 'Kate Evans', region: 'Central', items: '4', total: '$150.00', carrier: 'FedEx 2Day', ship: '11/29/2026', packer: 'Jordan Reyes', rush: true }
+    };
+    var queue = document.getElementById('doc-lg-queue');
+    var panel = document.getElementById('lg-order');
+    if (queue && panel) {
+      queue.addEventListener('click', function (e) {
+        var link = e.target.closest('a[data-order]');
+        if (!link) return;
+        e.preventDefault();
+        var id = link.getAttribute('data-order');
+        var o = orders[id];
+        queue.querySelectorAll('a[aria-current]').forEach(function (a) { a.removeAttribute('aria-current'); });
+        link.setAttribute('aria-current', 'page');
+        document.getElementById('doc-lg-order-title').textContent = 'WZ-2026-' + id;
+        document.getElementById('doc-lg-order-rush').classList.toggle('hidden', !o.rush);
+        panel.querySelectorAll('[data-field]').forEach(function (dd) { dd.textContent = o[dd.getAttribute('data-field')]; });
+        /* the new order fades in, as a page would */
+        panel.classList.remove('doc-lg-swap');
+        void panel.offsetWidth;
+        panel.classList.add('doc-lg-swap');
+      });
+    }
+
+    /* the app owns the selection; this demo lets one item be pressed at a time */
+    document.querySelectorAll('[data-doc-select]').forEach(function (group) {
+      group.addEventListener('click', function (e) {
+        var btn = e.target.closest('.stretched-link[aria-pressed]');
+        if (!btn) return;
+        var on = btn.getAttribute('aria-pressed') !== 'true';
+        group.querySelectorAll('.stretched-link[aria-pressed]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+        btn.setAttribute('aria-pressed', String(on));
+      });
+    });
+  });
+</script>
