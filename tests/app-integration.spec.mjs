@@ -884,7 +884,9 @@ test('load adds debounced results below the commands and drops late ones', async
   /* nothing typed, nothing asked */
   await expect(items).toHaveCount(1);
   expect(await page.evaluate(() => window.calls.length)).toBe(0);
-  await input.pressSequentially('ord');
+  /* typed in one step: key by key, a slow runner can pause past the 80 ms
+     debounce between keys and ask for "or" first */
+  await input.fill('ord');
   await expect(page.locator('.command-palette-empty')).toHaveText('Searching');
   await expect(items).toHaveText(['Orders page']); /* local matches do not wait */
   await expect.poll(() => page.evaluate(() => window.calls.length)).toBe(1);
