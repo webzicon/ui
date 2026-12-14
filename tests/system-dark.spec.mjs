@@ -28,6 +28,9 @@ async function themed(page, { scheme, theme, accent }) {
     const html = document.documentElement;
     if (t) html.setAttribute('data-theme', t);
     if (a) html.setAttribute('data-accent', a);
+    /* a new theme or accent starts the button's color transition; finish
+       it, or a slow runner reads a color part way there */
+    document.getAnimations().forEach((anim) => anim.finish());
   }, [theme, accent]);
   return snapshot(page);
 }
