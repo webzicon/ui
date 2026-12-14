@@ -92,5 +92,10 @@
     "firefox >= 121",
     "safari >= 16.4",
     "ios_saf >= 16.4"
-  ]
+  ],
+  "overrides": {
+    "@bundled-es-modules/glob": {
+      "glob": "^14.0.9"
+    }
+  }
 }

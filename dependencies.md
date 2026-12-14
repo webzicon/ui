@@ -63,7 +63,7 @@ The workflows use the standard GitHub actions `actions/checkout@v7` and `actions
 
 As of 1.0.0, Lucide and Simple Icons are held one release behind on purpose: an icon update redraws glyphs and can change the icon counts a release states, so it gets its own reviewed round after 1.0.0.
 
-Four moderate advisories remain, in `glob` and `minimatch` inside `style-dictionary` 5.8.0, its latest release: they need a crafted glob pattern, the build only globs its own token files, and npm's only offered fix is a downgrade of `style-dictionary`, so I leave them until `style-dictionary` updates its dependency. One more remains in the `compression` package under `serve`, whose only fix is a forced downgrade of `serve` to an old major version; `serve` runs only on localhost during tests and never ships.
+`npm audit` reports no advisories. `style-dictionary` 5.8.0, its latest release, reaches `glob` through `@bundled-es-modules/glob`, which only allows `glob` 13, and four moderate advisories in `glob` 13 and its `minimatch` 10 are fixed only in `glob` 14 and `minimatch` 11. An `overrides` entry in `package.json` gives that one package `glob` 14, which brings `minimatch` 11 with it; the build output is byte for byte the same. I remove the override once `@bundled-es-modules/glob` or `style-dictionary` moves to `glob` 14 on its own.
 
 ## Bundled third-party material
 
