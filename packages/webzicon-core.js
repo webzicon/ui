@@ -2467,6 +2467,7 @@
        instead, for pages that scroll a little rather than a lot */
     var after = parseInt(btn.getAttribute('data-back-to-top-after'), 10);
     var lastTop = 0;
+    var lastFull = -1;
     var goingUp = false;
     var ticking = false;
     function update() {
@@ -2474,10 +2475,18 @@
       var top = box ? box.scrollTop : window.scrollY;
       var view = box ? box.clientHeight : window.innerHeight;
       var full = box ? box.scrollHeight : document.documentElement.scrollHeight;
-      /* a few pixels either way are not a change of direction */
-      if (top < lastTop - 4) goingUp = true;
-      else if (top > lastTop + 4) goingUp = false;
-      if (Math.abs(top - lastTop) > 4) lastTop = top;
+      /* Hiding the button at the end of a panel shortens it, and the
+         browser pulls the scroll position back to the new end. That is not
+         the person scrolling up, or an up-only button would flicker there.
+         Otherwise a few pixels either way are not a change of direction. */
+      var pulledBack = top < lastTop && full < lastFull && top >= full - view - 1;
+      if (pulledBack) lastTop = top;
+      else {
+        if (top < lastTop - 4) goingUp = true;
+        else if (top > lastTop + 4) goingUp = false;
+        if (Math.abs(top - lastTop) > 4) lastTop = top;
+      }
+      lastFull = full;
       var past = top >= (after >= 0 ? after : view);
       /* a focused button never vanishes from under the keyboard */
       var upOnly = btn.getAttribute('data-back-to-top-reveal') === 'up';

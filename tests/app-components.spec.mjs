@@ -3461,6 +3461,39 @@ test('back to top: inside a panel it sticks to the panel, scrolls it back and fo
   await expect(btn).toBeVisible();
 });
 
+test('back to top: an up-only button stays hidden at the end of its panel, though hiding it shortens the panel', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await gotoDoc(page, 'back-to-top');
+  const frame = page.locator('#doc-bt-frame');
+  const btn = page.locator('#doc-bt-btn');
+  await frame.scrollIntoViewIfNeeded();
+  await page.locator('#bt-basic .switch').nth(1).click();
+  await expect(btn).toHaveAttribute('data-back-to-top-reveal', 'up');
+  /* finished transitions, so the hidden button really leaves the layout */
+  const settle = () => page.evaluate(() => document.getAnimations().forEach((a) => a.finish()));
+  /* down, then a little up: shown, and the panel now scrolls further.
+     The progress reaching 1 says the library has seen the scroll. */
+  const progress = () => btn.evaluate((b) => b.style.getPropertyValue('--back-to-top-progress'));
+  await frame.evaluate((f) => { f.scrollTop = f.scrollHeight; });
+  await expect.poll(progress).toBe('1');
+  await expect(btn).toHaveClass(/\bhidden\b/);
+  await settle();
+  await frame.evaluate((f) => { f.scrollTop -= 40; });
+  await expect(btn).not.toHaveClass(/\bhidden\b/);
+  await settle();
+  const shownEnd = await frame.evaluate((f) => f.scrollHeight - f.clientHeight);
+  /* down to that end: it hides, the panel shortens and the browser pulls
+     the position back, which is not the reader scrolling up */
+  await frame.evaluate((f) => { f.scrollTop = f.scrollHeight; });
+  await expect(btn).toHaveClass(/\bhidden\b/);
+  await settle();
+  await expect.poll(() => frame.evaluate((f) => f.scrollHeight - f.clientHeight)).toBeLessThan(shownEnd);
+  await page.waitForTimeout(300);
+  await settle();
+  await expect(btn).toHaveClass(/\bhidden\b/);
+  await expect(btn).toBeHidden();
+});
+
 test('toasts: each tone draws its icon, a toast changes in place, a repeat counts up, four at most, and the time-left bar pauses', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await gotoDoc(page, 'toasts');

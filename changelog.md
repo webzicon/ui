@@ -9,6 +9,12 @@ its table of earlier releases.
 
 ## In progress
 
+### Fixed
+
+- **Back to Top.** A button inside a scrolling panel with `data-back-to-top-reveal="up"` no
+  longer comes back by itself at the end of the panel. Hiding it shortened the panel, and the
+  browser moving the scroll position to fit looked like scrolling up.
+
 ## 1.0.0, released 12/13/2026
 
 > The first public release: 94 documented components, light, dark and high-contrast themes, and
